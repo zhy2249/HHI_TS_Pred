@@ -754,12 +754,120 @@ int PU::getIntraMPMs(const CodingUnit &cu, uint8_t *mpm, uint8_t *non_mpm)
 }
 
 
-void PU::getGeoIntraMPMs(const CodingUnit &cu,
+void PU::getGeoIntraMPMs(const CodingUnit &cu, uint8_t *mpm, uint8_t splitDir, uint8_t shape)
+{
+  bool includedMode[NUM_INTRA_MODE];
+  memset(includedMode, false, sizeof(includedMode));
+
+  int numValidMPM      = 0;
+  mpm[numValidMPM++]   = g_geoAngle2IntraAng[g_geoParams[splitDir].angleIdx];
+  includedMode[mpm[0]] = true;
+
+  const CompArea &area  = cu.block(COMP_Y);
+  const Position  posA  = area.topRight().offset(0, -1);
+  const Position  posAR = area.topRight().offset(1, -1);
+  const Position  posL  = area.bottomLeft().offset(-1, 0);
+  const Position  posBL = area.bottomLeft().offset(-1, 1);
+  const Position  posAL = area.topLeft().offset(-1, -1);
+
+  if (shape == GEO_TM_SHAPE_L || shape == GEO_TM_SHAPE_AL)
+  {
+    const CodingUnit *puLeft = cu.cs->getCURestricted(posL, cu, ChannelType::LUMA);
+    if (puLeft && CU::isIntra(*puLeft))
+    {
+      mpm[numValidMPM] = PU::getIntraDirLuma(*puLeft);
+      if (!includedMode[mpm[numValidMPM]])
+      {
+        includedMode[mpm[numValidMPM++]] = true;
+        if (numValidMPM == GEO_MAX_NUM_INTRA_CANDS)
+        {
+          return;
+        }
+      }
+    }
+  }
+
+  if (shape == GEO_TM_SHAPE_A || shape == GEO_TM_SHAPE_AL)
+  {
+    const CodingUnit *puAbove = cu.cs->getCURestricted(posA, cu, ChannelType::LUMA);
+    if (puAbove && CU::isIntra(*puAbove))
+    {
+      mpm[numValidMPM] = PU::getIntraDirLuma(*puAbove);
+      if (!includedMode[mpm[numValidMPM]])
+      {
+        includedMode[mpm[numValidMPM++]] = true;
+        if (numValidMPM == GEO_MAX_NUM_INTRA_CANDS)
+        {
+          return;
+        }
+      }
+    }
+  }
+
+  if (shape == GEO_TM_SHAPE_L || shape == GEO_TM_SHAPE_AL)
+  {
+    const CodingUnit *puBelowLeft = cu.cs->getCURestricted(posBL, cu, ChannelType::LUMA);
+    if (puBelowLeft && CU::isIntra(*puBelowLeft))
+    {
+      mpm[numValidMPM] = PU::getIntraDirLuma(*puBelowLeft);
+      if (!includedMode[mpm[numValidMPM]])
+      {
+        includedMode[mpm[numValidMPM++]] = true;
+        if (numValidMPM == GEO_MAX_NUM_INTRA_CANDS)
+        {
+          return;
+        }
+      }
+    }
+  }
+
+  if (shape == GEO_TM_SHAPE_A || shape == GEO_TM_SHAPE_AL)
+  {
+    const CodingUnit *puAboveRight = cu.cs->getCURestricted(posAR, cu, ChannelType::LUMA);
+    if (puAboveRight && CU::isIntra(*puAboveRight))
+    {
+      mpm[numValidMPM] = PU::getIntraDirLuma(*puAboveRight);
+      if (!includedMode[mpm[numValidMPM]])
+      {
+        includedMode[mpm[numValidMPM++]] = true;
+        if (numValidMPM == GEO_MAX_NUM_INTRA_CANDS)
+        {
+          return;
+        }
+      }
+    }
+  }
+
+  {
+    const CodingUnit *puAboveLeft = cu.cs->getCURestricted(posAL, cu, ChannelType::LUMA);
+    if (puAboveLeft && CU::isIntra(*puAboveLeft))
+    {
+      mpm[numValidMPM] = PU::getIntraDirLuma(*puAboveLeft);
+      if (!includedMode[mpm[numValidMPM]])
+      {
+        includedMode[mpm[numValidMPM++]] = true;
+        if (numValidMPM == GEO_MAX_NUM_INTRA_CANDS)
+        {
+          return;
+        }
+      }
+    }
+  }
+
+  mpm[numValidMPM] = (mpm[0] > DIA_IDX) ? (mpm[0] - 32) : (mpm[0] + 32);
+  if (!includedMode[mpm[numValidMPM]])
+  {
+    includedMode[mpm[numValidMPM++]] = true;
+    if (numValidMPM == GEO_MAX_NUM_INTRA_CANDS)
+    {
+      return;
+    }
+  }
+  mpm[numValidMPM] = PLANAR_IDX;
+}
+
 #if fgpmintraa1_2v0
-                         uint8_t partIdx,
-#endif
-                         uint8_t *mpm, uint8_t splitDir,
-                         uint8_t shape) 
+void PU::getGeoIntraMPMs(const CodingUnit &cu, uint8_t partIdx, uint8_t *mpm, uint8_t splitDir, uint8_t shape)
 {
   {
     bool includedMode[NUM_INTRA_MODE] = { false };
@@ -793,15 +901,13 @@ void PU::getGeoIntraMPMs(const CodingUnit &cu,
       const CodingUnit *nbCu = cu.cs->getCURestricted(pos, cu, ChannelType::LUMA);
       return (nbCu && CU::isIntra(*nbCu)) ? addMode(PU::getIntraDirLuma(*nbCu)) : false;
     };
-#if fgpmintraa1_2v0
+#if fgpmintraa1_2v2
     int w  = floorLog2(cu.lwidth()) - 2;
     int h  = floorLog2(cu.lheight()) - 2;
      int t0 = postmshape[partIdx][w][h][splitDir][0];
      int  t1 = postmshape[partIdx][w][h][splitDir][1];
      int l0 = postmshape[partIdx][w][h][splitDir][2];
      int  l1 = postmshape[partIdx][w][h][splitDir][3];
-#endif
-#if fgpmintraa1_2v2
      if (t0 != -1 || l0 != -1)
      {
        int tmplist[NUM_INTRA_MODE] = { 0 };   // 统计 131 种模式出现的频率
@@ -910,6 +1016,7 @@ if (max2 > 0)
     }
   }
 }
+#endif
 
 void PU::getSgpmIntraMPMs(const CodingUnit &cu, uint8_t *mpm, uint8_t splitDir, uint8_t shape, int dimdMode)
 {
@@ -6053,7 +6160,7 @@ void PU::getAffineMergeCand(const CodingUnit &cu, AffineMergeCtx &affMrgCtx, con
 
       if (slice.isInterB())
       {
-        affMrgCtx.mvFieldNeighbours[pos][1][0].setMvField(miLeft.mv[1], miLeft.refIdx[1]);
+        affMrgCtx.mvFieldNeighbours[pos][0][1].setMvField(miLeft.mv[1], miLeft.refIdx[1]);
       }
       pos++;
     }
@@ -6861,7 +6968,21 @@ bool PU::getInterMergeSubPuMvpCand(const CodingUnit &cu, AffineMergeCtx &mrgCtx,
     return false;
   }
   Mv cTMv;
-
+#if JVET_TRANSSION_BUGFIX
+  if (count)
+  {
+    if ((mrgCtx.interDirNeighbours[0] & (1 << RPL0)) &&
+        slice.getRefPic(RPL0, mrgCtx.mvFieldNeighbours[0][0][RPL0].refIdx) == pColPic)
+    {
+      cTMv = mrgCtx.mvFieldNeighbours[0][0][RPL0].mv;
+    }
+    else if (slice.isInterB() && (mrgCtx.interDirNeighbours[0] & (1 << RPL1)) &&
+             slice.getRefPic(RPL1, mrgCtx.mvFieldNeighbours[0][0][RPL1].refIdx) == pColPic)
+    {
+      cTMv = mrgCtx.mvFieldNeighbours[0][0][RPL1].mv;
+    }
+  }
+#else   // JVET_TRANSSION_BUGFIX
   if (count)
   {
     if ((mrgCtx.interDirNeighbours[0] & (1 << RPL0)) &&
@@ -6875,6 +6996,7 @@ bool PU::getInterMergeSubPuMvpCand(const CodingUnit &cu, AffineMergeCtx &mrgCtx,
       cTMv = mrgCtx.mvFieldNeighbours[0][RPL1][0].mv;
     }
   }
+#endif   // JVET_TRANSSION_BUGFIX
 
   ///////////////////////////////////////////////////////////////////////
   ////////          GET Initial Temporal Vector                  ////////
@@ -6895,15 +7017,12 @@ bool PU::getInterMergeSubPuMvpCand(const CodingUnit &cu, AffineMergeCtx &mrgCtx,
   // use coldir.
   const bool isBSlice = slice.isInterB();
 
-  Position centerPos;
-
-  bool found  = false;
+  bool found = false;
   cTempVector = cTMv;
-
   cTempVector.changePrecision(MvPrecision::SIXTEENTH, MvPrecision::ONE);
   int tempX = cTempVector.getHor();
   int tempY = cTempVector.getVer();
-
+  Position centerPos;
   centerPos.x = puPos.x + (puSize.width >> 1) + tempX;
   centerPos.y = puPos.y + (puSize.height >> 1) + tempY;
 
@@ -6925,7 +7044,11 @@ bool PU::getInterMergeSubPuMvpCand(const CodingUnit &cu, AffineMergeCtx &mrgCtx,
       if (getColocatedMVP(cu, currRefPicList, centerPos, cColMv, refIdx, true))
       {
         // set as default, for further motion vector field spanning
+#if JVET_TRANSSION_BUGFIX
+        mrgCtx.mvFieldNeighbours[0][0][currRefListId].setMvField(cColMv, 0);
+#else   // JVET_TRANSSION_BUGFIX
         mrgCtx.mvFieldNeighbours[0][currRefListId][0].setMvField(cColMv, 0);
+#endif   // JVET_TRANSSION_BUGFIX
         mrgCtx.interDirNeighbours[0] |= (1 << currRefListId);
         mrgCtx.bcwIdx[0]   = BCW_DEFAULT;
         mrgCtx.LICFlags[0] = false;
@@ -6933,7 +7056,11 @@ bool PU::getInterMergeSubPuMvpCand(const CodingUnit &cu, AffineMergeCtx &mrgCtx,
       }
       else
       {
+#if JVET_TRANSSION_BUGFIX
+        mrgCtx.mvFieldNeighbours[0][0][currRefListId].setMvField(Mv(), NOT_VALID);
+#else   // JVET_TRANSSION_BUGFIX
         mrgCtx.mvFieldNeighbours[0][currRefListId][0].setMvField(Mv(), NOT_VALID);
+#endif   // JVET_TRANSSION_BUGFIX
         mrgCtx.interDirNeighbours[0] &= ~(1 << currRefListId);
       }
     }
@@ -6985,9 +7112,9 @@ bool PU::getInterMergeSubPuMvpCand(const CodingUnit &cu, AffineMergeCtx &mrgCtx,
       if (!found)
       {
         mi.mv[0]     = mrgCtx.mvFieldNeighbours[0][0][0].mv;
-        mi.mv[1]     = mrgCtx.mvFieldNeighbours[0][1][0].mv;
+        mi.mv[1]     = mrgCtx.mvFieldNeighbours[0][0][1].mv;
         mi.refIdx[0] = mrgCtx.mvFieldNeighbours[0][0][0].refIdx;
-        mi.refIdx[1] = mrgCtx.mvFieldNeighbours[0][1][0].refIdx;
+        mi.refIdx[1] = mrgCtx.mvFieldNeighbours[0][0][1].refIdx;
       }
 
       mi.interDir = (mi.refIdx[0] != -1 ? 1 : 0) + (mi.refIdx[1] != -1 ? 2 : 0);
