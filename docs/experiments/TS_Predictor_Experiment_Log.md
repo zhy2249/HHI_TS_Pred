@@ -1,10 +1,14 @@
 # TS predictor 实验记录
 
-最后更新：2026-10-26。这是本项目 TS predictor 研究的统一实验台账；
+最后更新：2026-12-01。这是本项目 TS predictor 研究的统一实验台账；
 后续实验在本文件追加和更新，不另建互相冲突的总记录。
 
 仅数值查询见 [实验结果台账](TS_Predictor_Results_Ledger.md) 和 [逐序列/逐 QP 明细](results/README.md)：记录码率、PSNR 与 BD-rate，不含分析。
 本文件继续记录实验过程、来源核验、分析与决策；收到新结果时同步更新结果台账。
+
+## 2026-12-01 修复版 Current 实验起点
+
+从 R15 代码 `0c3b223` 派生 `codex/ts-predictor-bugfix-anchor`，在 `2605209` 同步独立基线 `HHI_baseline_fixed_2@f0464cb` 的仿射与子块运动信息索引，以及默认 GEO 帧内候选实现。AI BasketballDrill、LB BasketballPass、RA RaceHorses 三组短测的成对码流逐字节一致，两个方向的交叉解码均为 11/11 帧通过 SEI MD5。后续正式实验配对使用修复版 Current 和对应的工作簿。既有 R 系列结果保留原基线身份。[源码差异、双向核验与复现命令](TS_Predictor_Fixed_Anchor_20261201.md)
 
 ## R15 真实量化与 TSRC 接入（2026-10-26）
 

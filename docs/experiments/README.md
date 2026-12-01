@@ -5,6 +5,7 @@
 
 ## 常用入口
 
+- [修复版 Current 的后续实验分支、源码差异与短码流验收](TS_Predictor_Fixed_Anchor_20261201.md)
 - [实验结果台账（仅数据与 BD-rate）](TS_Predictor_Results_Ledger.md)
 - [逐序列 / 逐 QP 明细与可筛选 CSV](results/README.md)
 - [R13 / R14 / R3 / R6 QP 分析汇总（2026-10-24）](TS_Predictor_Results_Ledger.md#qp-analysis) · [分量与逐序列 CSV](results/qp_bdrate.csv) · [类别汇总 CSV](results/qp_group_summary.csv)
