@@ -6,6 +6,10 @@
 仅数值查询见 [实验结果台账](TS_Predictor_Results_Ledger.md) 和 [逐序列/逐 QP 明细](results/README.md)：记录码率、PSNR 与 BD-rate，不含分析。
 本文件继续记录实验过程、来源核验、分析与决策；收到新结果时同步更新结果台账。
 
+## 2026-12-01 修复后 20 组 LB CE 复测准备
+
+固定修复分支源码 `897eb68`，选择 20 个真实 predictor 方法，分四批各五项。独立修复版 Current 的 CE 参考已核对 28 个 pass 点。按四个 QP、七条半帧序列准备 560 个测试点，原生 LBeu2 脚本沿用服务器资源模板。20 种宏默认值已编译探测，R3-1 和 R15-16 已构建完整程序并各核验 28 条原生任务。20 组的模拟 Slurm 提交、独立结果表和中断恢复已验证。本次仅准备运行，没有新增正式 RD 点。[清单与筛选证据](TS_Predictor_Bugfix20_LB_CE.md) · [编译、打包及提交命令](../../scripts/bugfix20/README.md)
+
 ## 2026-12-01 修复版 Current 实验起点
 
 从 R15 代码 `0c3b223` 派生 `codex/ts-predictor-bugfix-anchor`，在 `2605209` 同步独立基线 `HHI_baseline_fixed_2@f0464cb` 的仿射与子块运动信息索引，以及默认 GEO 帧内候选实现。AI BasketballDrill、LB BasketballPass、RA RaceHorses 三组短测的成对码流逐字节一致，两个方向的交叉解码均为 11/11 帧通过 SEI MD5。后续正式实验配对使用修复版 Current 和对应的工作簿。既有 R 系列结果保留原基线身份。[源码差异、双向核验与复现命令](TS_Predictor_Fixed_Anchor_20261201.md)

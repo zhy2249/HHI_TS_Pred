@@ -1,0 +1,135 @@
+"""Fixed bugfix regression panel, shared between build, preflight and submit."""
+import contextlib
+import csv
+import fcntl
+import hashlib
+import json
+import math
+import os
+import re
+import subprocess
+import tempfile
+
+SOURCE = "897eb689aedeec6248547b7dc710f56aad30d049"
+ANCHOR = "416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408"
+SEQUENCES = {"BasketballDrill": 250, "BQMall": 300, "PartyScene": 250, "RaceHorsesC": 150,
+             "FourPeople": 300, "Johnny": 300, "KristenAndSara": 300}
+QPS = (22, 27, 32, 37)
+POINTS = {f"{name}_Q{qp}" for name in SEQUENCES for qp in QPS}
+APPS = ("EncoderApp", "DecoderApp", "parcat")
+BASE_CFG = "encoder_lowdelay_nx2High.cfg"
+CFG_FILES = (BASE_CFG,) + tuple(f"per-sequence/{seq}.cfg" for seq in SEQUENCES)
+
+# In submission order. Five entries per independently launchable group.
+MODES = {
+    "R3-1": "r3_risk_guard", "R6-2": "r6_reject_nopred",
+    "R10-3": "r10_integer_then_fractional", "R12-1": "r12_ci_near1",
+    "R12-11": "r12_c_distance_softtrim",
+    "R9-9": "r9_expert_integer", "R11-2": "r11_query_context_tie",
+    "R12-3": "r12_current_near1", "R12-4": "r12_loo_unstable_cf",
+    "R15-16": "r15_x_eq_k3",
+    "Fixed-NoPred": "nopred", "R2-2": "r2_risk", "R7-1": "rate_raw",
+    "R13-1": "r13_keep_hit_uniform", "R13-2": "r13_keep_hit_spatial",
+    "R14-10": "r14_g2_pair2_equal", "R15-2": "r15_g_eq_k2", "R15-3": "r15_g_eq_k3",
+    "R15-14": "r15_d_eq_k3", "R15-17": "r15_g_sp_k3",
+}
+
+
+def macro(name):
+    if name == "Fixed-NoPred":
+        return "JVET_BJUT_TS_FIXED_NOPRED", 1
+    family, mode = name.split("-")
+    return f"JVET_BJUT_TS_{family}_MODE", int(mode)
+
+
+def tag(name):
+    return "BF20_" + name.replace("-", "_")
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def clean_env():
+    return {k: v for k, v in os.environ.items() if not k.startswith(("TS_", "JVET_BJUT_TS_"))}
+
+
+def probe(binary, mode):
+    p = subprocess.run([str(binary), "-h"], env=clean_env(), stdout=subprocess.PIPE,
+                       stderr=subprocess.STDOUT, timeout=30)
+    lines = p.stdout.decode(errors="replace").splitlines()
+    for expected in (f"EXPERIMENT: TS_FIXED_PREDICTOR={mode}; syntax=experimental-v1",
+                     f"TS predictor default: {mode}; selection: TypeDef.h default"):
+        if expected not in lines:
+            raise ValueError(f"{binary}: missing compiled identity {expected!r} (exit {p.returncode})")
+
+
+@contextlib.contextmanager
+def lock(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise ValueError(f"already in progress: {path}")
+        yield
+
+
+def write_json(path, value):
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as f:
+        json.dump(value, f, sort_keys=True, indent=2)
+        f.write("\n")
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(f.name, path)
+
+
+def read_json(path):
+    return json.loads(path.read_text())
+
+
+def verify_programs(root, name):
+    directory = root / name
+    record = read_json(directory / "manifest.json")
+    common = read_json(root / "build.json")
+    if (common["source"] != SOURCE or record["build_id"] != common["build_id"]
+            or record["cfg_sha256"] != common["cfg_sha256"] or record["flags"] != common["flags"]):
+        raise ValueError(f"{directory}: mixed build or CTC configuration")
+    key, value = macro(name)
+    if (record["source"], record["method"], record["mode"], record["macro"]) != (
+            SOURCE, name, MODES[name], {key: value}):
+        raise ValueError(f"{directory}: wrong source/method/macro")
+    for app in APPS:
+        binary = directory / app
+        if not os.access(binary, os.X_OK) or digest(binary) != record["sha256"][app]:
+            raise ValueError(f"{binary}: checksum or executable permission mismatch")
+        if app != "parcat":
+            probe(binary, MODES[name])
+    return record
+
+
+def result_points(path):
+    """Only complete pass rows count. Blank rows in a fresh chart stay pending."""
+    passed = set()
+    grid = set()
+    for row in csv.reader(path.read_text(encoding="utf-8-sig").splitlines()):
+        match = re.fullmatch(r"(\w+)\.Q(22|27|32|37)\.(?:ecm|\*)\.lb", row[0].strip() if row else "")
+        if not match:
+            continue
+        seq, qp = match.groups()
+        if seq not in SEQUENCES:
+            continue
+        point = f"{seq}_Q{qp}"
+        if point in grid:
+            raise ValueError(f"{path}: duplicate {point}")
+        grid.add(point)
+        if len(row) > 9 and row[9].strip().lower() == "pass":
+            if all(math.isfinite(float(x)) and float(x) > 0 for x in row[1:5]):
+                passed.add(point)
+    if grid != POINTS:
+        raise ValueError(f"{path}: incomplete CE grid ({len(grid)}/28)")
+    return passed
