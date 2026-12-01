@@ -1,4 +1,5 @@
 """Prepare the site's native LB job scripts inside a fresh experiment directory."""
+import hashlib
 import os
 import re
 import shlex
@@ -23,12 +24,28 @@ def require_template(site):
         raise ValueError(f"incomplete PSS template at {site}: {', '.join(missing)}")
 
 
-def check_template_cfg(site, ctc):
+def runtime_configs(site, programs, legacy_hashes, previous=None):
+    """Use the lane's configuration. Old prebuilt bundles can fill template placeholders."""
+    configs = {}
     for rel in CFG_FILES:
-        original = site / "LBeu2/cfg" / rel
-        if (original.is_file() and original.stat().st_size
-                and original.read_bytes().splitlines() != (ctc / rel).read_bytes().splitlines()):
-            raise ValueError(f"server and packaged CTC config differ: {rel}")
+        if previous and rel == BASE_CFG and previous[rel] is None:
+            continue  # A pending job already points to the shared lane file.
+        path = site / "LBeu2/cfg" / rel
+        if path.is_file() and path.stat().st_size:
+            data = path.read_bytes()
+        elif legacy_hashes and (programs / "ctc" / rel).is_file():
+            path = programs / "ctc" / rel
+            data = path.read_bytes()
+            if hashlib.sha256(data).hexdigest() != legacy_hashes[rel]:
+                raise ValueError(f"damaged legacy runtime configuration: {path}")
+        else:
+            continue
+        # Preserve byte-identical old plans. For new jobs PSS accepts both line endings.
+        if previous and hashlib.sha256(data).hexdigest() == previous[rel]:
+            configs[rel] = data
+        else:
+            configs[rel] = data.replace(b"\r\n", b"\n")
+    return configs
 
 
 def native_path(path):
@@ -154,10 +171,13 @@ def render(site, programs, name, inputs):
     return ini, override, xbench, source
 
 
-def inputs_for(ctc, source):
+def inputs_for(configs, source, site):
     result = {}
     for seq, frames in SEQUENCES.items():
-        lines = (ctc / f"per-sequence/{seq}.cfg").read_text().splitlines()
+        rel = f"per-sequence/{seq}.cfg"
+        if not configs.get(rel):
+            raise ValueError(f"PSS needs sequence metadata to generate jobs: missing or empty {site / 'LBeu2/cfg' / rel}")
+        lines = configs[rel].decode().splitlines()
         kv = {a.strip(): b.partition("#")[0].strip() for line in lines if ":" in line and not line.lstrip().startswith("#")
               for a, b in [line.split(":", 1)]}
         if (kv["FramesToBeEncoded"] != str(frames * 2) or kv["FrameSkip"] != "0"
@@ -222,7 +242,7 @@ def validate_jobs(run, name, inputs, program_dir):
     return plan
 
 
-def native_prepare(run, site, ctc, texts, name, inputs, program_dir, identity):
+def native_prepare(run, site, configs, texts, name, inputs, program_dir, identity):
     ini, override, xbench, _ = texts
     run.mkdir()  # exclusive creation; a foreign directory is never reset
     lane = run / "LBeu2"
@@ -231,10 +251,13 @@ def native_prepare(run, site, ctc, texts, name, inputs, program_dir, identity):
     for f in ("Simulator", "pss_clear.sh", "pss_reset.sh"):
         shutil.copyfile(site / f, run / f)
     (run / "Simulator").chmod(0o755)
-    for f in CFG_FILES:
+    for f, data in configs.items():
         dest = lane / "cfg" / f
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ctc / f, dest)
+        dest.write_bytes(data)
+    if BASE_CFG not in configs:
+        # Simulator only puts this -c argument into the job. EncoderApp opens it on the node.
+        (lane / "cfg" / BASE_CFG).symlink_to(identity["deferred_base_cfg"])
     chart = run / "AJ2017_2.csv"
     shutil.copyfile(site / "blankChart" / chart.name, chart)
     (lane / "ConfigLB.ini").write_text(ini)

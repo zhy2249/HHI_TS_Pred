@@ -13,6 +13,7 @@ import tempfile
 SOURCE = "897eb689aedeec6248547b7dc710f56aad30d049"
 # SHA256 of this revision's original build inputs plus the eight CTC files.
 REFERENCE_TREE = "5cb93c81fcf932f244a84e197552646fb5dcdf7b82e77620d65aa9f0c83acb19"
+REFERENCE_CODE_TREE = "f6f79dc0db9fd0f7d8d439a512fec0c60049e77b9d6582393aea6dcb636fb2d3"
 PANEL_REVISION = "nonexpert-v2"
 ANCHOR = "416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408"
 SEQUENCES = {"BasketballDrill": 250, "BQMall": 300, "PartyScene": 250, "RaceHorsesC": 150,
@@ -103,14 +104,15 @@ def verify_programs(root, name):
     common = read_json(root / "build.json")
     source = common["source"]
     tree = common.get("source_tree_sha256")
-    if source == SOURCE and tree not in (None, REFERENCE_TREE):
+    reference_tree = REFERENCE_TREE if "cfg_sha256" in common else REFERENCE_CODE_TREE
+    if source == SOURCE and tree != reference_tree and not (tree is None and "cfg_sha256" in common):
         raise ValueError(f"{directory}: invalid reference source identity")
     if source != SOURCE and (not isinstance(tree, str) or not re.fullmatch(r"[0-9a-f]{64}", tree)
                              or source != "sha256:" + tree or record.get("source_tree_sha256") != tree):
         raise ValueError(f"{directory}: invalid local source identity")
     if (record.get("source_tree_sha256", tree) != tree or record["build_id"] != common["build_id"]
-            or record["cfg_sha256"] != common["cfg_sha256"] or record["flags"] != common["flags"]):
-        raise ValueError(f"{directory}: mixed build or CTC configuration")
+            or record.get("cfg_sha256") != common.get("cfg_sha256") or record["flags"] != common["flags"]):
+        raise ValueError(f"{directory}: mixed build manifests")
     key, value = macro(name)
     if (record["source"], record["method"], record["mode"], record["macro"]) != (
             source, name, MODES[name], {key: value}):

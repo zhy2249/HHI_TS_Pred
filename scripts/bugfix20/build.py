@@ -1,4 +1,5 @@
 """Build each method from the files on the server, in a private CMake tree."""
+import contextlib
 import hashlib
 import platform
 import re
@@ -9,7 +10,7 @@ import tempfile
 from pathlib import Path
 
 import settings
-from panel import (APPS, CFG_FILES, MODES, PANEL_REVISION, REFERENCE_TREE, SOURCE, clean_env,
+from panel import (APPS, CFG_FILES, MODES, PANEL_REVISION, REFERENCE_CODE_TREE, REFERENCE_TREE, SOURCE, clean_env,
                    digest, lock, macro, probe, read_json, verify_programs, write_json)
 
 CONFIG = ("-DCMAKE_BUILD_TYPE=Release", "-DNX2_TOPLEVEL_OUTPUT_DIRS=ON")
@@ -17,9 +18,11 @@ HEADER = "source/Lib/CommonLib/TypeDef.h"
 GENERATED = {"source/Lib/CommonLib/version.h", "source/Lib/CommonAnalyserLib/version.h"}
 
 
-def cfg_bytes(path):
-    # PSS treats LF and CRLF as the same configuration. Publish one byte representation.
-    return path.read_bytes().replace(b"\r\n", b"\n")
+def tree_digest(files):
+    checksum = hashlib.sha256()
+    for rel, value in sorted(files.items()):
+        checksum.update(rel.encode() + b"\0" + bytes.fromhex(value))
+    return checksum.hexdigest()
 
 
 def tree_files(directory, ancestors=(), exclude=()):
@@ -42,8 +45,6 @@ class LocalSource:
         project = cmake.decode("utf-8")
         self.apps_only = bool(re.search(r"^\s*option\s*\(\s*NX2_BUILD_TS_TESTS\s", project, re.I | re.M))
         self.files = {"CMakeLists.txt": hashlib.sha256(cmake).hexdigest()}
-        for rel in CFG_FILES:
-            self.files["cfg/" + rel] = hashlib.sha256(cfg_bytes(self.root / "cfg" / rel)).hexdigest()
         paths = []
         for name in ("source", "cmake", "thirdparty", "models"):
             directory = self.root / name
@@ -67,20 +68,28 @@ class LocalSource:
                 self.files[rel] = digest(path)
         if HEADER not in self.files:
             raise ValueError(f"missing TS predictor header: {self.root / HEADER}")
-        checksum = hashlib.sha256()
-        for rel, value in sorted(self.files.items()):
-            checksum.update(rel.encode() + b"\0" + bytes.fromhex(value))
-        self.sha256 = checksum.hexdigest()
-        self.identity = SOURCE if self.sha256 == REFERENCE_TREE else "sha256:" + self.sha256
+        self.sha256 = tree_digest(self.files)
+
+    def manifest_identity(self, previous):
+        tree, reference = self.sha256, REFERENCE_CODE_TREE
+        if "cfg_sha256" in previous:
+            # Legacy receipts refer to the old build ID. Reconstruct it using only the
+            # hashes already in that manifest, even if none of those files exist here.
+            saved = previous["cfg_sha256"]
+            if set(saved) != set(CFG_FILES):
+                raise ValueError("incomplete legacy build manifest")
+            tree = tree_digest({**self.files, **{"cfg/" + rel: value for rel, value in saved.items()}})
+            reference = REFERENCE_TREE
+        identity = SOURCE if tree == reference else "sha256:" + tree
+        if previous and (previous["source"] != identity or previous.get("source_tree_sha256", tree) != tree):
+            raise ValueError("different source from the installed programs; use a new EXPERIMENT_NAME")
+        return identity, tree
 
     def snapshot(self, destination):
         for rel, expected in self.files.items():
             copied = destination / rel
             copied.parent.mkdir(parents=True, exist_ok=True)
-            if rel.startswith("cfg/"):
-                copied.write_bytes(cfg_bytes(self.root / rel))
-            else:
-                shutil.copyfile(self.root / rel, copied)
+            shutil.copyfile(self.root / rel, copied)
             if digest(copied) != expected:
                 raise ValueError(f"source changed during copy: {self.root / rel}; rerun the entry")
         shutil.copyfile(destination / HEADER, destination / ".bugfix20-base-TypeDef.h")
@@ -136,18 +145,21 @@ def build(names, source=None):
         flags.append("-DNX2_BUILD_TS_TESTS=OFF")
     if shutil.which("ccache"):
         flags += ["-DCMAKE_C_COMPILER_LAUNCHER=ccache", "-DCMAKE_CXX_COMPILER_LAUNCHER=ccache"]
-    fingerprint = hashlib.sha256(repr((source.identity, versions, flags)).encode()).hexdigest()
-    cache = settings.BUILD_CACHE.resolve() / ("local-" + fingerprint[:16])
     root = settings.PROGRAMS.resolve()
-    root.mkdir(parents=True, exist_ok=True)
-    with lock(root / ".build.lock"), lock(cache / ".lock"):
-        cfg_hashes = {f: source.files["cfg/" + f] for f in CFG_FILES}
-        common = dict(source=source.identity, build_id=fingerprint, flags=flags, cfg_sha256=cfg_hashes)
-        if (root / "build.json").exists():
-            previous = read_json(root / "build.json")
-            if (any(previous.get(k) != v for k, v in common.items())
-                    or previous.get("source_tree_sha256", source.sha256) != source.sha256):
-                raise ValueError(f"{root}: different source/toolchain/configuration; use a new experiment directory")
+    with contextlib.ExitStack() as locks:
+        locks.enter_context(lock(root / ".build.lock"))
+        manifest = root / "build.json"
+        previous = read_json(manifest) if manifest.is_file() else {}
+        identity, tree = source.manifest_identity(previous)
+        fingerprint = hashlib.sha256(repr((identity, versions, flags)).encode()).hexdigest()
+        cache = settings.BUILD_CACHE.resolve() / ("local-" + fingerprint[:16])
+        locks.enter_context(lock(cache / ".lock"))
+        common = dict(source=identity, source_tree_sha256=tree, build_id=fingerprint, flags=flags)
+        if previous:
+            if previous["build_id"] != fingerprint or previous["flags"] != flags:
+                raise ValueError(f"{root}: different toolchain or build flags; use a new experiment directory")
+            if "cfg_sha256" in previous:
+                common["cfg_sha256"] = previous["cfg_sha256"]
         src = cache / "src"
         if not src.exists():
             with tempfile.TemporaryDirectory(dir=cache) as tmp:
@@ -159,26 +171,12 @@ def build(names, source=None):
         if digest(base_header) != source.files[HEADER]:
             raise ValueError(f"damaged base header in build cache: {base_header}")
         template = base_header.read_text(encoding="utf-8")
-        if not (root / "ctc").exists():
-            with tempfile.TemporaryDirectory(dir=root) as tmp:
-                cfg = Path(tmp) / "ctc"
-                for rel in CFG_FILES:
-                    path = cfg / rel
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(src / "cfg" / rel, path)
-                write_json(cfg / "manifest.json", cfg_hashes)
-                cfg.rename(root / "ctc")
-        if read_json(root / "ctc/manifest.json") != cfg_hashes or any(
-                digest(root / "ctc" / f) != v for f, v in cfg_hashes.items()):
-            raise ValueError("packaged CTC files differ from the local source snapshot")
-        write_json(root / "build.json", dict(common, source_tree_sha256=source.sha256))
+        write_json(manifest, common)
         build_dir = cache / "cmake"
         for name in names:
             dest = root / name
             if dest.exists():
-                record = verify_programs(root, name)
-                if record["build_id"] != fingerprint or record["cfg_sha256"] != cfg_hashes:
-                    raise ValueError(f"{dest}: build fingerprint differs; use a new PROGRAMS directory")
+                verify_programs(root, name)
                 print(f"{name}: verified, skipping", flush=True)
                 continue
             header = variant_header(template, name)
@@ -197,10 +195,9 @@ def build(names, source=None):
                     if app != "parcat":
                         probe(stage / app, MODES[name])
                 key, value = macro(name)
-                write_json(stage / "manifest.json", dict(source=source.identity, source_tree_sha256=source.sha256,
-                           method=name, mode=MODES[name],
+                write_json(stage / "manifest.json", dict(common, method=name, mode=MODES[name],
                            macro={key: value}, header_sha256=hashlib.sha256(header.encode()).hexdigest(),
-                           flags=flags, toolchain=versions, build_id=fingerprint, cfg_sha256=cfg_hashes,
+                           toolchain=versions,
                            sha256={app: digest(stage / app) for app in APPS}))
                 stage.rename(dest)
             print(f"{name}: verified and published", flush=True)

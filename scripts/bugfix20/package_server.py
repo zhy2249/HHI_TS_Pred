@@ -5,7 +5,7 @@ from pathlib import Path
 
 import settings
 from panel import APPS, CFG_FILES, MODES, digest, lock, read_json, verify_programs
-from pss import SITE_FILES, check_template_cfg, require_template
+from pss import SITE_FILES, require_template, runtime_configs
 
 PROJECT = Path("zhy_HHI/HHI")
 ENTRY = "run_bugfix20_LB_CE.sh"
@@ -49,30 +49,26 @@ def copy_release(stage):
         copy_file(settings.HERE / name, scripts / "bugfix20" / name)
 
     programs = project / "bin" / settings.EXPERIMENT_NAME
-    files = ["build.json", "ctc/manifest.json", *(f"ctc/{f}" for f in CFG_FILES)]
+    files = ["build.json"]
     for name in MODES:
         files.extend(f"{name}/{f}" for f in (*APPS, "manifest.json"))
     for rel in files:
         copy_file(root / rel, programs / rel)
 
-    shared = read_json(programs / "build.json")
-    for f in CFG_FILES:
-        if digest(programs / "ctc" / f) != shared["cfg_sha256"][f]:
-            raise ValueError(f"damaged CTC configuration: {f}")
-    if read_json(programs / "ctc/manifest.json") != shared["cfg_sha256"]:
-        raise ValueError("CTC manifest differs from build")
     for name in MODES:
         verify_programs(programs, name)
     site = scripts / "test_europe_5x"
     site.mkdir()
     if any((settings.TEMPLATE / f).is_file() for f in SITE_FILES):
         require_template(settings.TEMPLATE)
-        check_template_cfg(settings.TEMPLATE, programs / "ctc")
         for rel in SITE_FILES:
             copy_file(settings.TEMPLATE / rel, site / rel)
         (site / "Simulator").chmod(0o755)
-        for rel in CFG_FILES:
-            copy_file(programs / "ctc" / rel, site / "LBeu2/cfg" / rel)
+    legacy = read_json(programs / "build.json").get("cfg_sha256")
+    for rel, data in runtime_configs(settings.TEMPLATE, root, legacy).items():
+        dest = site / "LBeu2/cfg" / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
     (stage / "zhy" / settings.EXPERIMENT_NAME).mkdir(parents=True)
     (stage / "SHA256SUMS").write_text(checksums(stage), encoding="utf-8")
 
@@ -109,8 +105,9 @@ def package(output):
             if previous.exists():
                 previous.rename(Path(tmp) / "retired")
     print(f"Server directory: {output}\nEntry: {PROJECT / 'scripts' / ENTRY}", flush=True)
-    if not (output / PROJECT / "scripts/test_europe_5x/Simulator").is_file():
-        print("Place the site's test_europe_5x template in zhy_HHI/HHI/scripts/ before submitting.")
+    site = output / PROJECT / "scripts/test_europe_5x"
+    if not (site / "Simulator").is_file() or any(not (site / "LBeu2/cfg" / f).is_file() for f in CFG_FILES):
+        print("Use the server's working test_europe_5x template for any runtime files absent from this copy.")
 
 
 if __name__ == "__main__":

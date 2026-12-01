@@ -8,7 +8,6 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -92,10 +91,6 @@ class PanelTests(unittest.TestCase):
             original = header.read_bytes()
             (root / "cmake").mkdir()
             (root / "thirdparty").mkdir()
-            for rel in panel.CFG_FILES:
-                p = root / "cfg" / rel
-                p.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(ROOT / "cfg" / rel, p)
             (root / "CMakeLists.txt").write_text(
                 "cmake_minimum_required(VERSION 3.17)\nproject(test CXX)\noption(NX2_BUILD_TS_TESTS \"test\" ON)\n"
                 "if(NX2_BUILD_TS_TESTS)\nmessage(FATAL_ERROR \"test inputs are absent\")\nendif()\n"
@@ -116,14 +111,20 @@ class PanelTests(unittest.TestCase):
                 for name in ("R3-1", "R6-2"):
                     record = panel.verify_programs(programs, name)
                     self.assertEqual(record["source"], "sha256:" + source.sha256)
-                    self.assertEqual(record["cfg_sha256"][panel.BASE_CFG], panel.digest(root / "cfg" / panel.BASE_CFG))
+                    self.assertNotIn("cfg_sha256", record)
+                self.assertFalse((programs / "ctc").exists())
+                self.assertFalse((root / "cfg").exists())
                 self.assertEqual(header.read_bytes(), original)
                 (header.parent / "version.h").write_text("generated")
-                config = root / "cfg" / panel.CFG_FILES[1]
-                config.write_bytes(build.cfg_bytes(config).replace(b"\n", b"\r\n"))
-                self.assertEqual(source.identity, build.LocalSource(root).identity)
+                (root / "cfg").mkdir()
+                (root / "cfg" / panel.BASE_CFG).write_text("arbitrary runtime settings\n")
+                self.assertEqual(source.sha256, build.LocalSource(root).sha256)
+                binaries = [programs / n / "EncoderApp" for n in ("R3-1", "R6-2")]
+                timestamps = [p.stat().st_mtime_ns for p in binaries]
+                build.build(["R3-1", "R6-2"])
+                self.assertEqual(timestamps, [p.stat().st_mtime_ns for p in binaries])
                 implementation.write_text(implementation.read_text() + "\n// copied server edit\n")
-                self.assertNotEqual(source.identity, build.LocalSource(root).identity)
+                self.assertNotEqual(source.sha256, build.LocalSource(root).sha256)
                 with self.assertRaisesRegex(ValueError, "source changed during copy"):
                     source.snapshot(Path(tmp) / "staging")
                 with self.assertRaisesRegex(ValueError, "different source"):
@@ -135,10 +136,6 @@ class PanelTests(unittest.TestCase):
             root = Path(tmp)
             for rel in ("source", "cmake", "thirdparty"):
                 (root / rel).mkdir()
-            for rel in panel.CFG_FILES:
-                path = root / "cfg" / rel
-                path.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(ROOT / "cfg" / rel, path)
             (root / "CMakeLists.txt").write_text("add_executable(Probe EXCLUDE_FROM_ALL scripts/probe.cpp)\n")
             with self.assertRaisesRegex(ValueError, "scripts/probe.cpp.*CMakeLists.txt"):
                 build.LocalSource(root)
@@ -252,9 +249,15 @@ echo "Submitted batch job $(wc -l < "{self.ids}")"
                     with p.open("wb") as target:
                         target.truncate(512 * 1024 * 1024)  # sparse; only file metadata is accessed
         self.cfg = {f: panel.digest(ctc / f) for f in panel.CFG_FILES}
-        self.source = SimpleNamespace(root=self.root, sha256=panel.REFERENCE_TREE, identity=panel.SOURCE)
+        for sub in ("source/Lib/CommonLib", "cmake", "thirdparty"):
+            (self.root / sub).mkdir(parents=True)
+        (self.root / build.HEADER).touch()
+        (self.root / "CMakeLists.txt").touch()
+        self.source = build.LocalSource(self.root)
+        tree = build.tree_digest({**self.source.files, **{"cfg/" + f: h for f, h in self.cfg.items()}})
         panel.write_json(ctc / "manifest.json", self.cfg)
-        panel.write_json(self.programs / "build.json", dict(source=panel.SOURCE, build_id="fixture", flags=[], cfg_sha256=self.cfg))
+        panel.write_json(self.programs / "build.json", dict(source="sha256:" + tree, source_tree_sha256=tree,
+                         build_id="fixture", flags=[], cfg_sha256=self.cfg))
 
     def enter(self, patcher):
         patcher.start()
@@ -277,8 +280,76 @@ echo "Submitted batch job $(wc -l < "{self.ids}")"
 echo "EXPERIMENT: TS_FIXED_PREDICTOR={mode}; syntax=experimental-v1"
 echo "TS predictor default: {mode}; selection: TypeDef.h default"''')
         k, v = panel.macro(name)
-        panel.write_json(directory / "manifest.json", dict(method=name, mode=mode, macro={k: v},
-                         source=panel.SOURCE, build_id="fixture", flags=[], cfg_sha256=self.cfg, sha256={a: panel.digest(directory / a) for a in panel.APPS}))
+        panel.write_json(directory / "manifest.json", dict(panel.read_json(self.programs / "build.json"),
+                         method=name, mode=mode, macro={k: v}, sha256={a: panel.digest(directory / a) for a in panel.APPS}))
+
+    def use_site_configs(self):
+        site = self.root / "template"
+        for rel in pss.SITE_FILES:
+            dest = site / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(SAMPLE / rel, dest)
+        for rel in panel.CFG_FILES:
+            dest = site / "LBeu2/cfg" / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(self.programs / "ctc" / rel, dest)
+        self.patch(settings, TEMPLATE=site)
+        return site / "LBeu2/cfg"
+
+    @requires_site
+    def test_template_only_submission_and_deferred_encoder_cfg(self):
+        cfg = self.use_site_configs()
+        shutil.rmtree(self.programs / "ctc")
+        tree = self.source.sha256
+        panel.write_json(self.programs / "build.json", dict(source="sha256:" + tree, source_tree_sha256=tree,
+                         build_id="fixture", flags=[]))
+        for name in ("R3-1", "R6-2"):
+            self.make_programs(name)
+        main = cfg / panel.BASE_CFG
+        main.unlink()
+        with contextlib.redirect_stdout(io.StringIO()):
+            submit.entry("submit_R3-1")
+        run = self.runs / "R3-1"
+        plan = panel.read_json(run / "plan.json")
+        self.assertEqual(len(plan["jobs"]), 28)
+        self.assertIsNone(plan["identity"]["cfg"][panel.BASE_CFG])
+        self.assertEqual(os.readlink(run / "LBeu2/cfg" / panel.BASE_CFG), str(main))
+        self.assertFalse((self.root / "cfg").exists())
+        main.write_text("# supplied by the site before execution\n")
+        submit.verify_plan(run, plan)
+        with contextlib.redirect_stdout(io.StringIO()):
+            submit.entry("submit_R3-1")
+            submit.entry("submit_R6-2")
+        self.assertEqual(len(self.ids.read_text().splitlines()), 56)
+        snapshot = self.runs / "R6-2/LBeu2/cfg" / panel.BASE_CFG
+        self.assertFalse(snapshot.is_symlink())
+        self.assertEqual(snapshot.read_bytes(), main.read_bytes())
+        self.assertEqual(panel.read_json(run / "plan.json"), plan)
+        link = run / "LBeu2/cfg" / panel.BASE_CFG
+        link.unlink()
+        link.symlink_to(snapshot)
+        with self.assertRaisesRegex(ValueError, "configuration link changed"):
+            submit.verify_plan(run, plan)
+
+    @requires_site
+    def test_site_settings_override_legacy_bundle_and_missing_sequence_is_named(self):
+        cfg = self.use_site_configs()
+        self.make_programs("R3-1")
+        self.runs.mkdir()
+        main = cfg / panel.BASE_CFG
+        main.write_text("# site LB settings\n")
+        run, plan = submit.prepare("R3-1")
+        self.assertEqual((run / "LBeu2/cfg" / panel.BASE_CFG).read_bytes(), main.read_bytes())
+        self.assertEqual(plan["identity"]["cfg"][panel.BASE_CFG], panel.digest(main))
+        main.write_text("# changed site settings\n")
+        with self.assertRaisesRegex(ValueError, "changed program/template/input identity"):
+            submit.prepare("R3-1")
+        missing = "per-sequence/Johnny.cfg"
+        (cfg / missing).write_bytes(b"")
+        (self.programs / "ctc" / missing).unlink()
+        with self.assertRaisesRegex(ValueError, "PSS needs sequence metadata.*LBeu2/cfg/per-sequence/Johnny.cfg"):
+            submit.prepare("R3-1")
+        self.assertEqual(self.ids.stat().st_size, 0)
 
     @requires_site
     def test_20_native_grids_submit_resume_and_independent_csv(self):
@@ -457,6 +528,22 @@ exec "{saved}" "$@"''')
         with self.assertRaisesRegex(ValueError, "missing methods: R9-3"):
             package_server.package(output)
         panel.verify_programs(programs, "R9-3")
+
+    @requires_site
+    def test_export_new_build_with_only_site_configs(self):
+        cfg = self.use_site_configs()
+        shutil.rmtree(self.programs / "ctc")
+        identity, tree = self.source.manifest_identity({})
+        panel.write_json(self.programs / "build.json", dict(source=identity, source_tree_sha256=tree,
+                         build_id="fixture", flags=[]))
+        main = cfg / panel.BASE_CFG
+        main.write_text("# local site LB configuration\n")
+        project = self.export_fixture() / package_server.PROJECT
+        exported = project / "scripts/test_europe_5x/LBeu2/cfg"
+        self.assertEqual(set(p.relative_to(exported).as_posix() for p in exported.rglob("*.cfg")), set(panel.CFG_FILES))
+        self.assertEqual((exported / panel.BASE_CFG).read_bytes(), main.read_bytes())
+        self.assertFalse((project / "cfg").exists())
+        self.assertFalse((project / "bin" / settings.EXPERIMENT_NAME / "ctc").exists())
 
     @requires_site
     def test_transferred_folder_preflight(self):

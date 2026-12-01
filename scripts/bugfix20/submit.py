@@ -1,6 +1,8 @@
 """Zero-argument panel entry points for the HHI PSS/Slurm submission host."""
 import csv
 import getpass
+import hashlib
+import os
 import re
 import shutil
 import subprocess
@@ -10,9 +12,9 @@ import time
 from pathlib import Path
 
 import settings
-from panel import (ANCHOR, CFG_FILES, MODES, PANEL_REVISION, POINTS, clean_env, digest, lock,
+from panel import (ANCHOR, BASE_CFG, MODES, PANEL_REVISION, POINTS, clean_env, digest, lock,
                    read_json, result_points, verify_programs, write_json)
-from pss import SITE_FILES, check_template_cfg, inputs_for, native_path, native_prepare, render, require_template, validate_jobs
+from pss import SITE_FILES, inputs_for, native_path, native_prepare, render, require_template, runtime_configs, validate_jobs
 
 
 def inside(path, parent):
@@ -33,34 +35,39 @@ def prepare(name):
     native_path(run)
     record = verify_programs(programs, name)
     require_template(site)
-    ctc = programs / "ctc"
-    hashes = {f: digest(ctc / f) for f in CFG_FILES}
-    if not hashes == record["cfg_sha256"] == read_json(ctc / "manifest.json"):
-        raise ValueError("CTC configuration checksum mismatch")
-    check_template_cfg(site, ctc)
-    texts = render(site, programs, name, settings.INPUTS)
-    inputs = inputs_for(ctc, texts[3])
-    identity = dict(protocol="bugfix20-lbce-v1", build_id=record["build_id"], method=name, mode=MODES[name], source=record["source"], anchor_sha256=ANCHOR, lane="LBeu2",
-                    run=str(run), program_dir=str(programs / name), inputs=inputs, programs=record["sha256"],
-                    cfg=hashes, site={f: digest(site / f) for f in SITE_FILES})
     if run.is_symlink():
         raise ValueError(f"unexpected symlink {run}")
     state = run / "plan.json"
-    if state.is_file():
-        plan = read_json(state)
+    owner = run / ".bugfix20-owner.json"
+    plan = read_json(state) if state.is_file() else None
+    previous = plan["identity"] if plan else {}
+    if not plan and owner.is_file():
+        previous = read_json(owner)
+    configs = runtime_configs(site, programs, record.get("cfg_sha256"), previous.get("cfg"))
+    hashes = {f: hashlib.sha256(data).hexdigest() for f, data in configs.items()}
+    texts = render(site, programs, name, settings.INPUTS)
+    inputs = inputs_for(configs, texts[3], site)
+    identity = dict(protocol="bugfix20-lbce-v1", build_id=record["build_id"], method=name, mode=MODES[name], source=record["source"], anchor_sha256=ANCHOR, lane="LBeu2",
+                    run=str(run), program_dir=str(programs / name), inputs=inputs, programs=record["sha256"],
+                    cfg=hashes, site={f: digest(site / f) for f in SITE_FILES})
+    if BASE_CFG not in configs:
+        identity["cfg"][BASE_CFG] = None
+        identity["deferred_base_cfg"] = str(site / "LBeu2/cfg" / BASE_CFG)
+        if not plan:
+            print(f"{name}: EncoderApp will read {identity['deferred_base_cfg']} when the job runs", flush=True)
+    if plan:
         if plan["identity"] != identity:
             raise ValueError(f"{name}: changed program/template/input identity; use a new RUNS directory")
         return run, plan
     if run.exists():
-        owner = run / ".bugfix20-owner.json"
-        if not owner.is_file() or read_json(owner) != identity or (run / "receipts.json").exists():
+        if previous != identity or (run / "receipts.json").exists():
             raise ValueError(f"existing unrecognised/incompatible directory, refusing reset: {run}")
         backup = Path(tempfile.mkdtemp(prefix=f".incomplete-{name}-", dir=root)) / name
         run.rename(backup)
         print(f"{name}: preserved interrupted preparation in {backup}", flush=True)
     # A fresh run path is required because native Slurm files embed absolute paths.
-    jobs = native_prepare(run, site, ctc, texts, name, inputs, programs / name, identity)
-    immutable = ("Simulator", "xbench.cfg", "Update2.txt") + tuple(f"LBeu2/cfg/{f}" for f in CFG_FILES)
+    jobs = native_prepare(run, site, configs, texts, name, inputs, programs / name, identity)
+    immutable = ("Simulator", "xbench.cfg", "Update2.txt") + tuple(f"LBeu2/cfg/{f}" for f in configs)
     plan = dict(identity=identity, jobs=jobs, order=list(jobs),
                 runtime_sha256={f: digest(run / f) for f in immutable})
     write_json(state, plan)
@@ -83,6 +90,10 @@ def verify_plan(run, plan):
         if digest(run / f) != h:
             raise ValueError(f"prepared runtime file changed: {run / f}")
     spec = plan["identity"]
+    if "deferred_base_cfg" in spec:
+        link = run / "LBeu2/cfg" / BASE_CFG
+        if not link.is_symlink() or os.readlink(link) != spec["deferred_base_cfg"]:
+            raise ValueError(f"prepared encoder configuration link changed: {link}")
     jobs = validate_jobs(run, spec["method"], spec["inputs"], Path(spec["program_dir"]))
     if jobs != plan["jobs"]:
         raise ValueError(f"generated Slurm jobs differ from saved plan: {run}")
@@ -210,9 +221,7 @@ def entry(action):
         if missing or has_sources:
             from build import LocalSource, build
             source = LocalSource(settings.REPOSITORY)
-            if common and (common["source"] != source.identity
-                           or common.get("source_tree_sha256", source.sha256) != source.sha256):
-                raise ValueError(f"{programs}: different source; use a new EXPERIMENT_NAME for the copied source")
+            source.manifest_identity(common)
             print(f"Build inputs: {source.root} (SHA256 {source.sha256})", flush=True)
     failures = []
     for name in names:
