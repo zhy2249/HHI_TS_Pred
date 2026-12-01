@@ -39,7 +39,7 @@ R12_MODES = ('r12_ci_near1', 'r12_r3_near1', 'r12_current_near1', 'r12_loo_unsta
              'r12_c_distance_softtrim', 'r12_c_and_validation_distance')  # R12-POS-01 public numbering.
 R13_MODES = ('r13_keep_hit_uniform', 'r13_keep_hit_spatial')  # R13-KH-168-v1 public numbering.
 R14_MODES = tuple(sorted(R14_MODE_NUMBERS, key=R14_MODE_NUMBERS.get))  # compact-15-v1.
-QP_ANALYSIS_ROUNDS = ('r3', 'r6', 'r13', 'r14')  # Explicitly requested result scope.
+QP_ANALYSIS_ROUNDS = ('r3', 'r6', 'r13', 'r14', 'r15')
 # R14-2's replacement upload was confirmed correct by the user on 2026-10-24.
 # Exclude only the previously rejected file, not every future R14-2 result.
 REJECTED_CSV_SOURCES = {
@@ -102,7 +102,8 @@ def catalog(root):
     for i, mode in enumerate(R12_MODES, 1):
         add('r12', f'R12-{i}', mode, f'experiments/ts_predictor_r12/R12_{i}_JVET-hhi.xlsm')
     for i, mode in enumerate(R13_MODES, 1):
-        add('r13', f'R13-{i}', mode, f'experiments/ts_predictor_r13/R13_{i}_JVET-hhi.xlsm')
+        add('r13', f'R13-{i}', mode, f'experiments/ts_predictor_r13/R13_{i}_JVET-hhi.xlsm', 'BCE')
+        specs[-1]['lb_b_csv'] = f'experiments/ts_predictor_r13/R13_{i}_B.csv'
     for i, mode in enumerate(R14_MODES, 1):
         add('r14', f'R14-{i}', mode, f'experiments/ts_predictor_r14/{i}.csv')
         specs[-1]['source_format'] = 'csv'
@@ -113,6 +114,9 @@ def catalog(root):
             reason = rejected.get(hashlib.sha256(source.read_bytes()).hexdigest())
             if reason:
                 specs[-1]['excluded_reason'] = reason
+    for i, mode in ((2, 'r15_g_eq_k2'), (3, 'r15_g_eq_k3'), (14, 'r15_d_eq_k3'), (17, 'r15_g_sp_k3')):
+        add('r15', f'R15-{i}', mode, f'experiments/ts_predictor_r15/{i}.csv')
+        specs[-1].update(source_format='csv', numbering_revision='compact-18-v1', configurations=('lb',))
     return specs
 
 
@@ -206,6 +210,33 @@ def point_values(experiment, config, seq, qp, actual, anchor):
     if imputation_allowed(experiment, config, seq, qp):
         return anchor[:], 'anchor_imputed'
     return [''] * 4, 'missing'
+
+
+def merge_lb_b_csv(path, actual, locations, test_status):
+    """Cross-check workbook points and keep the physical CSV row for CSV-only B points."""
+    values, cells, statuses = read_primary_csv(path)
+    matched, csv_only = set(), set()
+    for key, cell in cells.items():
+        seq, _, config = KEY.fullmatch(key).groups()
+        if config != 'lb' or CLASSES.get(seq) != 'B':
+            if key in values:
+                raise ValueError(f'Unexpected point outside LB B: {path}:{key}')
+            continue
+        if key in values and statuses[key] != 'pass':
+            raise ValueError(f'Non-pass numeric CSV point: {path}:{key}')
+        if key in actual:
+            if key in values:
+                if actual[key] != values[key] or test_status[key] != statuses[key]:
+                    raise ValueError(f'CSV/workbook mismatch: {path}:{key}')
+                matched.add(key)
+            continue
+        if key in values:
+            if test_status.get(key) not in ('', None, 'pass'):
+                raise ValueError(f'Conflicting workbook status: {path}:{key}')
+            actual[key] = values[key]
+        locations[key], test_status[key] = cell, statuses[key]
+        csv_only.add(key)
+    return matched, csv_only
 
 
 def sequence_result(rows, excluded_reason=''):
@@ -374,11 +405,20 @@ def build(root):
         else:
             actual, locations, test_status = read_sheet(path, 'Test')
             reference, _, reference_status = read_sheet(path, 'Reference')
+        checked, csv_only = set(), set()
+        if 'lb_b_csv' in spec:
+            source = root / spec['lb_b_csv']
+            remember(source)
+            checked, csv_only = merge_lb_b_csv(source, actual, locations, test_status)
+            if checked:
+                csv_checks.append(dict(experiment=spec['experiment'], source=spec['lb_b_csv'], matched_points=len(checked)))
         scope = {(s, 'lb') for s, cls in CLASSES.items() if cls in spec['expected_lb']}
         for key in actual:
+            seq, qp, config = KEY.fullmatch(key).groups()
+            if 'configurations' in spec and config not in spec['configurations']:
+                continue
             if test_status[key] != 'pass':
                 raise ValueError(f'Non-pass numeric Test point: {path}:{key}')
-            seq, qp, config = KEY.fullmatch(key).groups()
             if seq not in CLASSES or int(qp) not in QPS:
                 raise ValueError(f'Unregistered sequence/QP: {spec["experiment"]}:{key}')
             scope.add((seq, config))
@@ -386,7 +426,6 @@ def build(root):
             scope.update((s, 'ra') for s, cls in CLASSES.items() if cls in 'CD')
         # Check any supplied flat CSV against the governing workbook. Duplicated
         # identical exports are allowed, but conflicting RD tuples stop publication.
-        checked = set()
         for cp in csv_sources(spec, path):
             count, seen = 0, set()
             with cp.open(encoding='utf-8-sig', newline='') as f:
@@ -416,11 +455,11 @@ def build(root):
                     status = 'excluded_unreliable'
                 raw.append(dict(meta, qp=qp, **dict(zip(('anchor_' + k for k in METRICS), anchor[key])),
                                 **dict(zip(('test_' + k for k in METRICS), test)), status=status,
-                                source_file=spec['path'], source_cell=locations.get(key, ''),
+                                source_file=spec['lb_b_csv'] if key in csv_only else spec['path'], source_cell=locations.get(key, ''),
                                 anchor_file=anchor_name, anchor_cell=anchor_locations[key],
                                 anchor_record_status=anchor_status[key], test_record_status=test_status.get(key, ''),
                                 value_source='Current Reference' if status == 'anchor_imputed' else (
-                                    ('CSV' if primary_csv else 'Test') if status in ('measured', 'excluded_unreliable') else ''),
+                                    ('CSV' if primary_csv or key in csv_only else 'Test') if status in ('measured', 'excluded_unreliable') else ''),
                                 csv_rd_checked=key in checked if status == 'measured' else False))
             all_points.extend(raw)
             sequences.append(dict(meta, **sequence_result(raw, spec.get('excluded_reason', ''))))
@@ -559,6 +598,8 @@ def documents(specs, points, sequences, summaries, audit, updated):
                                   f'原始 CSV：`{spec["path"]}`；参考为 `scripts/JVET-hhi.xlsm` 的 Current Reference。'
                                   'CSV 不含独立参考曲线；原始行号和文件 SHA256 见派生 CSV / sources.json。')
             lines += [f'## {name}', '', source_description, '']
+            if 'lb_b_csv' in spec:
+                lines += [f"LB B 的配对 CSV 为 `{spec['lb_b_csv']}`。两份来源同时有数值时核对 RD 和状态，仅有 CSV 的点保留其原始行号。", '']
             if spec.get('excluded_reason'):
                 lines += [spec['excluded_reason'] + ' 下表计数仅表示已收到原始点，不表示可用实测。', '']
             configs = sorted({r['configuration'] for r in sequences if r['experiment'] == name})
@@ -621,6 +662,15 @@ def main():
     self_test()
     specs, points, sequences, summaries, audit = build(root)
     files = documents(specs, points, sequences, summaries, audit, args.date)
+    # Round pages retain their last data change date when another round is refreshed.
+    for group in {spec['round'] for spec in specs}:
+        name = group + '.md'
+        if (out / name).is_file():
+            previous = (out / name).read_text(encoding='utf-8')
+            dated = re.sub(r'^更新时间：\d{4}-\d{2}-\d{2}(?=。基线：Current。)',
+                           '更新时间：' + args.date, previous, count=1, flags=re.MULTILINE)
+            if dated == files[name]:
+                files[name] = previous
     if args.check:
         changed = [name for name, content in files.items() if not (out / name).exists() or (out / name).read_text(encoding='utf-8') != content]
         if changed:

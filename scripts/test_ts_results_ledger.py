@@ -9,7 +9,7 @@ from unittest.mock import patch
 from ts_fixed_analyze import QPS
 from ts_results_ledger import (BD, METRICS, R9_MODES, R10_MODES, R11_MODES, R12_MODES, R13_MODES, R14_MODES,
                                QP_ANALYSIS_ROUNDS, REJECTED_CSV_SOURCES, build, build_qp_analysis, catalog, csv_sources,
-                               csv_text, imputation_allowed, point_values, qp_markdown, qp_result,
+                               csv_text, imputation_allowed, merge_lb_b_csv, point_values, qp_markdown, qp_result,
                                read_primary_csv, read_sheet, sequence_result)
 
 
@@ -132,7 +132,10 @@ class QPResultsTests(unittest.TestCase):
                 (path / f'R8_{i}_JVET-hhi.xlsm').touch()
             selected = [s for s in catalog(root) if s.get('qp_analysis')]
         self.assertEqual({s['round'] for s in selected}, set(QP_ANALYSIS_ROUNDS))
-        self.assertEqual(len(selected), 28)
+        self.assertEqual(len(selected), 32)
+        r15 = [s for s in selected if s['round'] == 'r15']
+        self.assertEqual([s['experiment'] for s in r15], ['R15-2', 'R15-3', 'R15-14', 'R15-17'])
+        self.assertTrue(all(s['configurations'] == ('lb',) for s in r15))
 
 
 class ResultsLedgerTests(unittest.TestCase):
@@ -270,7 +273,28 @@ class ResultsLedgerTests(unittest.TestCase):
             self.assertEqual(metadata['revision'], 'R13-KH-168-v1')
         self.assertEqual([s['path'] for s in specs],
                          [f'experiments/ts_predictor_r13/R13_{i}_JVET-hhi.xlsm' for i in (1, 2)])
-        self.assertTrue(all(s['expected_lb'] == 'CE' for s in specs))
+        self.assertTrue(all(s['expected_lb'] == 'BCE' for s in specs))
+        self.assertEqual([s['lb_b_csv'] for s in specs],
+                         [f'experiments/ts_predictor_r13/R13_{i}_B.csv' for i in (1, 2)])
+
+    def test_lb_b_supplement_keeps_source_rows_and_rejects_conflicts(self):
+        keys = ['Cactus.Q22.ecm.lb', 'MarketPlace.Q27.ecm.lb', 'BQTerrace.Q22.ecm.lb']
+        data = [100., 38., 39., 40.]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'R13_2_B.csv'
+            path.write_text(keys[0] + ',100,38,39,40,,,,,pass\n' + keys[1] +
+                            ',110,38,39,40,,,,,pass\n' + keys[2] + '\n')
+            values, cells, states = {keys[0]: data}, {keys[0]: 'Test!B1:E1'}, {keys[0]: 'pass'}
+            matched, csv_only = merge_lb_b_csv(path, values, cells, states)
+            self.assertEqual(matched, {keys[0]})
+            self.assertEqual(csv_only, set(keys[1:]))
+            self.assertEqual(cells, dict(zip(keys, ['Test!B1:E1', 'CSV!B2:E2', 'CSV!B3:E3'])))
+            self.assertEqual(states[keys[1]], 'pass')
+            self.assertNotIn(keys[2], values)
+            for key, status in [(keys[0], 'pass'), (keys[0], 'fail'), ('Johnny.Q22.ecm.lb', 'pass')]:
+                path.write_text(key + ',99,38,39,40,,,,,' + status + '\n')
+                with self.subTest(key=key, status=status), self.assertRaises(ValueError):
+                    merge_lb_b_csv(path, {keys[0]: data}, {}, {keys[0]: 'pass'})
 
     def test_r13_csv_pairing_is_exact_and_missing_never_imputed(self):
         with tempfile.TemporaryDirectory() as folder:

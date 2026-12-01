@@ -1,16 +1,16 @@
 {
-  "updated": "2026-10-24",
+  "updated": "2026-12-01",
   "method": "PCHIP per component, then (6Y+U+V)/8; equal sequence means",
-  "experiments": 113,
-  "sequence_records": 916,
-  "point_records": 3664,
+  "experiments": 117,
+  "sequence_records": 949,
+  "point_records": 3796,
   "point_status": {
-    "measured": 3596,
+    "measured": 3728,
     "anchor_imputed": 16,
     "missing": 52
   },
   "sequence_status": {
-    "complete": 856,
+    "complete": 889,
     "imputed": 15,
     "incomplete": 44,
     "invalid_anchor": 1
@@ -281,12 +281,20 @@
       "sha256": "78cc5f045de1d8648e90fc89d48967c7d8a43bfbdf89e54f07ca52c1ec9b758d"
     },
     {
+      "path": "experiments/ts_predictor_r13/R13_1_B.csv",
+      "sha256": "aaf59e49a5c1daca048cec9bc17d1f9b3b36aa2dec809bcec8250c7db1339927"
+    },
+    {
       "path": "experiments/ts_predictor_r13/R13_1_JVET-hhi.xlsm",
-      "sha256": "8f4eb8f04e5312113afe74560824f9681caa0d99be3c683c1feae97831517b5a"
+      "sha256": "4cf09d3008c7d1964c93a32313719ddf3d8c87e62309fe447c3b8cb1a32e722b"
     },
     {
       "path": "experiments/ts_predictor_r13/R13_2.csv",
       "sha256": "7d438b19e62486ddfb0c4a6d1ef7a929b6658ae33632bcf1a48e94efa15ef0e4"
+    },
+    {
+      "path": "experiments/ts_predictor_r13/R13_2_B.csv",
+      "sha256": "3f0f9174f5f31711c9c5a04e6c3e912342779435e09cdb1479ab6e5118049a08"
     },
     {
       "path": "experiments/ts_predictor_r13/R13_2_JVET-hhi.xlsm",
@@ -351,6 +359,22 @@
     {
       "path": "experiments/ts_predictor_r14/9.csv",
       "sha256": "d7de88cee752aab07e555442092ff96bf9e9d46e3c862250af661917e5a9984a"
+    },
+    {
+      "path": "experiments/ts_predictor_r15/14.csv",
+      "sha256": "ad38643e0c0461ff4c8e025fd34d0168cb5ed6c11283283a726774db718881ce"
+    },
+    {
+      "path": "experiments/ts_predictor_r15/17.csv",
+      "sha256": "9a27846949a79dcb541ae16b5561cb11b3a12d6b4978474bf04e91a9b5e7fbcb"
+    },
+    {
+      "path": "experiments/ts_predictor_r15/2.csv",
+      "sha256": "4cc58b600d877017a2b7f57991bf3d9769cd20835e1525c434e7380ebb307350"
+    },
+    {
+      "path": "experiments/ts_predictor_r15/3.csv",
+      "sha256": "7b32e29b81e497d5d3ecb7278b7adb908e2a58b2a683ae9460d4d6240c10ff3c"
     },
     {
       "path": "experiments/ts_predictor_r2/r2_cn_frac/LB_CE/JVET-hhi.xlsm",
@@ -1369,6 +1393,11 @@
     },
     {
       "experiment": "R13-1",
+      "source": "experiments/ts_predictor_r13/R13_1_B.csv",
+      "matched_points": 20
+    },
+    {
+      "experiment": "R13-1",
       "source": "experiments/ts_predictor_r13/R13_1.csv",
       "matched_points": 28
     },
@@ -1483,6 +1512,34 @@
       "numbering_revision": "compact-15-v1",
       "independent_reference_crosscheck": false,
       "excluded_reason": ""
+    },
+    {
+      "experiment": "R15-2",
+      "source": "experiments/ts_predictor_r15/2.csv",
+      "numbering_revision": "compact-18-v1",
+      "independent_reference_crosscheck": false,
+      "excluded_reason": ""
+    },
+    {
+      "experiment": "R15-3",
+      "source": "experiments/ts_predictor_r15/3.csv",
+      "numbering_revision": "compact-18-v1",
+      "independent_reference_crosscheck": false,
+      "excluded_reason": ""
+    },
+    {
+      "experiment": "R15-14",
+      "source": "experiments/ts_predictor_r15/14.csv",
+      "numbering_revision": "compact-18-v1",
+      "independent_reference_crosscheck": false,
+      "excluded_reason": ""
+    },
+    {
+      "experiment": "R15-17",
+      "source": "experiments/ts_predictor_r15/17.csv",
+      "numbering_revision": "compact-18-v1",
+      "independent_reference_crosscheck": false,
+      "excluded_reason": ""
     }
   ],
   "qp_analysis": {
@@ -1490,13 +1547,14 @@
       "r3",
       "r6",
       "r13",
-      "r14"
+      "r14",
+      "r15"
     ],
-    "experiments": 28,
-    "sequence_qp_records": 948,
-    "group_qp_records": 420,
+    "experiments": 32,
+    "sequence_qp_records": 1080,
+    "group_qp_records": 480,
     "status": {
-      "calculated": 928,
+      "calculated": 1060,
       "invalid_anchor": 4,
       "missing": 13,
       "anchor_imputed": 3
