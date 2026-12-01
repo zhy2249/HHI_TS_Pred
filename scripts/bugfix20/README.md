@@ -3,7 +3,7 @@
 在服务器的 `zhy_HHI/HHI/` 下只运行一次：
 
 ```bash
-./scripts/run_bugfix20_LB_CE.sh
+bash scripts/run_bugfix20_LB_CE.sh
 ```
 
 入口不带参数。如果登录时位于 `zhy/`，同一条入口的相对路径为 `../zhy_HHI/HHI/scripts/run_bugfix20_LB_CE.sh`。每个方法编译和身份检查通过后，立即交给原生 PSS/Slurm 提交 28 个点，接着处理下一个方法。完整预编译集合可直接复用。重复执行同一入口会复用验证通过的程序和已有的提交回执。
@@ -14,7 +14,7 @@
 服务器共同父目录/
 ├── zhy_HHI/
 │   └── HHI/
-│       ├── source/、cfg/、cmake/
+│       ├── CMakeLists.txt、source/、cfg/、cmake/、thirdparty/
 │       ├── bin/test_bugfix20_LB_CE/
 │       │   ├── build.json、ctc/
 │       │   ├── R3-1/                 EncoderApp、DecoderApp、parcat、manifest.json
@@ -40,8 +40,11 @@
 ## 首次准备
 
 - 将站点的 `test_europe_5x/` 放入 `HHI/scripts/`。本轮读取其中的 `Simulator`、`pss_clear.sh`、`pss_reset.sh`、`xbench.cfg`、`Update2.txt`、`LBeu2/ConfigLB.ini` 和 `blankChart/AJ2017_2.csv`。队列和节点取站点模板。
-- 登录节点需要 Linux、Python 3.8+、Bash、`sbatch` 和 `squeue`。首次从源码编译还需包含固定提交 `897eb689` 的 Git 仓库、CMake 3.17+、C++17/C 编译器、Make 和 tar。`BUILD_JOBS` 默认 4，控制同时使用的编译进程数。服务器得到完整预编译集合时，入口直接检验其源码标识、运行名、配置和 SHA256。
+- 登录节点需要 Linux、Python 3.8+、Bash、`sbatch` 和 `squeue`。从源码编译使用 CMake 3.17+、C/C++17 编译器和 Make，支持离线运行。构建直接读取 `HHI/CMakeLists.txt`、`source/`、`cmake/`、`thirdparty/` 及 `cfg/` 的一份 LB 配置和七份序列配置。工程自带的 `models/` 也会随源码复制。`BUILD_JOBS` 默认 4。
+- 此前已经部署过六个脚本的服务器，更新 `scripts/bugfix20/{build.py,panel.py,submit.py}`。本项目新版的根 `CMakeLists.txt` 允许单独配置生产程序，在 `scripts/` 只有这些运行脚本时也可编译。保留旧 `CMakeLists.txt` 的部署可配合它引用的原有 C++ 测试源使用。首次部署的六个脚本是总入口和 `bugfix20/{build,panel,pss,settings,submit}.py`。
 - 默认读取 `Update2.txt` 内的 `sourcedir`。需要指定其它位置时，只在 `settings.py` 设置 `INPUTS = Path("共享YUV目录的绝对路径")`。使用 Class C、E 七条 8-bit 4:2:0 序列、QP22/27/32/37、LB 半帧，以及修复版 Current 的已有参考曲线。
+
+有源码时，总入口对本轮实际构建文件按相对路径和内容计算 SHA256。八份文本 cfg 的 CRLF 统一为 LF。源码副本放在 `build/bugfix20/local-…/src/`，每个方法在副本中单独设置 `TypeDef.h` 的实验宏。程序清单和任务计划记录实际来源。输入与历史版本完全匹配时沿用其标识 `897eb689`，其它副本用 `sha256:…` 标识。有新源码要和已有结果分开跑时，在 `settings.py` 中另设 `EXPERIMENT_NAME`。仅部署完整预编译集合时，通过清单及启动横幅校验后可直接提交。
 
 ## 提交与查询
 

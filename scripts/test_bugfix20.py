@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,19 +65,83 @@ class PanelTests(unittest.TestCase):
     def test_compiled_macro_defaults_for_all_20(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
-            original = build.git("show", f"{panel.SOURCE}:{build.HEADER}").decode()
+            original = (ROOT / build.HEADER).read_text()
+            preselected = build.variant_header(original, "R13-2")
             for h in ("CommonDef.h", "CommonSimdCfg.h", "TypeDef.h", "TsFixedPrediction.h",
                       "StandardizedMathFunctions.h", "version.h.in"):
-                (path / h).write_bytes(build.git("show", f"{panel.SOURCE}:source/Lib/CommonLib/{h}"))
+                shutil.copyfile(ROOT / "source/Lib/CommonLib" / h, path / h)
             (path / "version.h").write_text((path / "version.h.in").read_text().replace("${PROJECT_VERSION}", "1.0"))
             probe = path / "probe.cpp"
-            probe.write_bytes(build.git("show", f"{panel.SOURCE}:scripts/ts_fixed_mode_probe.cpp"))
+            shutil.copyfile(ROOT / "scripts/ts_fixed_mode_probe.cpp", probe)
             for name, mode in panel.MODES.items():
                 with self.subTest(name=name):
-                    (path / "TypeDef.h").write_text(build.variant_header(original, name))
+                    header = build.variant_header(preselected, name)
+                    self.assertEqual(header, build.variant_header(original, name))
+                    (path / "TypeDef.h").write_text(header)
                     subprocess.run(["c++", "-std=c++17", "-I", str(path), str(probe), "-o", str(path / "probe")],
                                    capture_output=True, check=True)
                     panel.probe(path / "probe", mode)
+
+    def test_local_build_uses_copied_files_and_preserves_inputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "HHI"
+            header = root / build.HEADER
+            header.parent.mkdir(parents=True)
+            header.write_text("#define JVET_BJUT_TS_FIXED_PREDICTOR 1\n#define JVET_BJUT_TS_R3_MODE 2\n"
+                              "#define JVET_BJUT_TS_R6_MODE 0\n")
+            original = header.read_bytes()
+            (root / "cmake").mkdir()
+            (root / "thirdparty").mkdir()
+            for rel in panel.CFG_FILES:
+                p = root / "cfg" / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / "cfg" / rel, p)
+            (root / "CMakeLists.txt").write_text(
+                "cmake_minimum_required(VERSION 3.17)\nproject(test CXX)\noption(NX2_BUILD_TS_TESTS \"test\" ON)\n"
+                "if(NX2_BUILD_TS_TESTS)\nmessage(FATAL_ERROR \"test inputs are absent\")\nendif()\n"
+                'set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin/release")\n'
+                "foreach(app EncoderApp DecoderApp parcat)\nadd_executable(${app} source/main.cpp)\nendforeach()\n")
+            implementation = root / "source/main.cpp"
+            implementation.write_text(
+                '#include "Lib/CommonLib/TypeDef.h"\n#include <cstdio>\nint main(){const char *m = '
+                'JVET_BJUT_TS_R3_MODE==1 ? "r3_risk_guard" : '
+                '(JVET_BJUT_TS_R6_MODE==2 && JVET_BJUT_TS_R3_MODE==0) ? "r6_reject_nopred" : "wrong";\n'
+                'std::printf("EXPERIMENT: TS_FIXED_PREDICTOR=%s; syntax=experimental-v1\\n'
+                'TS predictor default: %s; selection: TypeDef.h default\\n",m,m);}\n')
+            programs = root / "bin/panel"
+            with patch.multiple(settings, REPOSITORY=root, PROGRAMS=programs, BUILD_CACHE=root / "build"), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                build.build(["R3-1", "R6-2"])
+                source = build.LocalSource(root)
+                for name in ("R3-1", "R6-2"):
+                    record = panel.verify_programs(programs, name)
+                    self.assertEqual(record["source"], "sha256:" + source.sha256)
+                    self.assertEqual(record["cfg_sha256"][panel.BASE_CFG], panel.digest(root / "cfg" / panel.BASE_CFG))
+                self.assertEqual(header.read_bytes(), original)
+                (header.parent / "version.h").write_text("generated")
+                config = root / "cfg" / panel.CFG_FILES[1]
+                config.write_bytes(build.cfg_bytes(config).replace(b"\n", b"\r\n"))
+                self.assertEqual(source.identity, build.LocalSource(root).identity)
+                implementation.write_text(implementation.read_text() + "\n// copied server edit\n")
+                self.assertNotEqual(source.identity, build.LocalSource(root).identity)
+                with self.assertRaisesRegex(ValueError, "source changed during copy"):
+                    source.snapshot(Path(tmp) / "staging")
+                with self.assertRaisesRegex(ValueError, "different source"):
+                    build.build(["R3-1"])
+                self.assertEqual(header.read_bytes(), original)
+
+    def test_missing_diagnostics_in_older_cmake(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for rel in ("source", "cmake", "thirdparty"):
+                (root / rel).mkdir()
+            for rel in panel.CFG_FILES:
+                path = root / "cfg" / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / "cfg" / rel, path)
+            (root / "CMakeLists.txt").write_text("add_executable(Probe EXCLUDE_FROM_ALL scripts/probe.cpp)\n")
+            with self.assertRaisesRegex(ValueError, "scripts/probe.cpp.*CMakeLists.txt"):
+                build.LocalSource(root)
 
     def test_export_rollback_and_site_files(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
@@ -161,7 +226,7 @@ class NativeSchedulingTests(unittest.TestCase):
             p.mkdir()
         self.ids = self.root / "ids"
         self.ids.touch()
-        self.patch(settings, TEMPLATE=SAMPLE, RUNS=self.runs, INPUTS=inputs, PROGRAMS=self.programs)
+        self.patch(settings, REPOSITORY=self.root, TEMPLATE=SAMPLE, RUNS=self.runs, INPUTS=inputs, PROGRAMS=self.programs)
         self.addCleanup(self.enter(patch.dict(os.environ, {
             "PATH": str(scheduler) + os.pathsep + os.environ["PATH"], "TS_FIXED_PREDICTOR": "current"})).stop)
         self.tool(scheduler / "squeue", f'cat "{self.root}/queue"')
@@ -187,6 +252,7 @@ echo "Submitted batch job $(wc -l < "{self.ids}")"
                     with p.open("wb") as target:
                         target.truncate(512 * 1024 * 1024)  # sparse; only file metadata is accessed
         self.cfg = {f: panel.digest(ctc / f) for f in panel.CFG_FILES}
+        self.source = SimpleNamespace(root=self.root, sha256=panel.REFERENCE_TREE, identity=panel.SOURCE)
         panel.write_json(ctc / "manifest.json", self.cfg)
         panel.write_json(self.programs / "build.json", dict(source=panel.SOURCE, build_id="fixture", flags=[], cfg_sha256=self.cfg))
 
@@ -218,15 +284,18 @@ echo "TS predictor default: {mode}; selection: TypeDef.h default"''')
     def test_20_native_grids_submit_resume_and_independent_csv(self):
         built = []
 
-        def build_one(names):
+        def build_one(names, source):
+            self.assertIs(source, self.source)
             self.assertEqual(names, [list(panel.MODES)[len(built)]])
             self.assertEqual(len(self.ids.read_text().splitlines()), len(built) * 28)
             self.make_programs(names[0])
             built.append(names[0])
 
         with contextlib.redirect_stdout(io.StringIO()):
-            with patch.object(build, "build", side_effect=build_one):
+            with patch.object(build, "LocalSource", return_value=self.source) as snapshot, \
+                    patch.object(build, "build", side_effect=build_one):
                 submit.entry("submit_all")
+            snapshot.assert_called_once()
             self.assertEqual(built, list(panel.MODES))
             with patch.object(build, "build", side_effect=AssertionError("prebuilt panel rebuilt")):
                 submit.entry("submit_all")
@@ -250,17 +319,40 @@ echo "TS predictor default: {mode}; selection: TypeDef.h default"''')
             self.make_programs(name)
         built = []
 
-        def build_missing(names):
+        def build_missing(names, source):
+            self.assertIs(source, self.source)
             name, = names
             self.assertNotIn(name, existing)
             self.assertEqual(len(self.ids.read_text().splitlines()), group.index(name) * len(panel.POINTS))
             self.make_programs(name)
             built.append(name)
 
-        with contextlib.redirect_stdout(io.StringIO()), patch.object(build, "build", side_effect=build_missing):
+        with contextlib.redirect_stdout(io.StringIO()), patch.object(build, "LocalSource", return_value=self.source), \
+                patch.object(build, "build", side_effect=build_missing):
             submit.entry("submit_group_1")
         self.assertEqual(built, [name for name in group if name not in existing])
         self.assertEqual(len(self.ids.read_text().splitlines()), len(group) * len(panel.POINTS))
+
+    @requires_site
+    def test_source_preflight_and_local_plan_identity(self):
+        empty = self.root / "empty-source"
+        with patch.object(settings, "REPOSITORY", empty), contextlib.redirect_stdout(io.StringIO()), \
+                self.assertRaisesRegex(FileNotFoundError, "CMakeLists.txt"):
+            submit.entry("submit_all")
+        self.assertFalse(self.runs.exists())
+        name = "R3-1"
+        self.make_programs(name)
+        digest = "a" * 64
+        for p in (self.programs / "build.json", self.programs / name / "manifest.json"):
+            panel.write_json(p, dict(panel.read_json(p), source="sha256:" + digest, source_tree_sha256=digest))
+        self.runs.mkdir()
+        _, plan = submit.prepare(name)
+        self.assertEqual(plan["identity"]["source"], "sha256:" + digest)
+        with contextlib.redirect_stdout(io.StringIO()), patch.object(settings, "REPOSITORY", ROOT), \
+                patch.object(build, "LocalSource", return_value=self.source), \
+                self.assertRaisesRegex(ValueError, "different source"):
+            submit.entry("submit_" + name)
+        self.assertEqual(self.ids.stat().st_size, 0)
 
     @requires_site
     def test_partial_submission_and_unconfirmed_receipt(self):

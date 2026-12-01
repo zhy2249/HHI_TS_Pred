@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 import settings
-from panel import (ANCHOR, CFG_FILES, MODES, PANEL_REVISION, POINTS, SOURCE, clean_env, digest, lock,
+from panel import (ANCHOR, CFG_FILES, MODES, PANEL_REVISION, POINTS, clean_env, digest, lock,
                    read_json, result_points, verify_programs, write_json)
 from pss import SITE_FILES, check_template_cfg, inputs_for, native_path, native_prepare, render, require_template, validate_jobs
 
@@ -40,7 +40,7 @@ def prepare(name):
     check_template_cfg(site, ctc)
     texts = render(site, programs, name, settings.INPUTS)
     inputs = inputs_for(ctc, texts[3])
-    identity = dict(protocol="bugfix20-lbce-v1", build_id=record["build_id"], method=name, mode=MODES[name], source=SOURCE, anchor_sha256=ANCHOR, lane="LBeu2",
+    identity = dict(protocol="bugfix20-lbce-v1", build_id=record["build_id"], method=name, mode=MODES[name], source=record["source"], anchor_sha256=ANCHOR, lane="LBeu2",
                     run=str(run), program_dir=str(programs / name), inputs=inputs, programs=record["sha256"],
                     cfg=hashes, site={f: digest(site / f) for f in SITE_FILES})
     if run.is_symlink():
@@ -198,17 +198,30 @@ def entry(action):
     if submitting and any(not shutil.which(x) for x in ("sbatch", "squeue")):
         raise ValueError("squeue/sbatch unavailable; check_all.sh can prepare the jobs without Slurm")
     site, root, programs = layout()
+    source = None
     if submitting:
         require_template(site)
         render(site, programs, names[0], settings.INPUTS)
         print(f"Programs: {programs}\nTemplate: {site}\nResults: {root}", flush=True)
+        common = read_json(programs / "build.json") if (programs / "build.json").is_file() else {}
+        missing = any(not (programs / name / "manifest.json").is_file() for name in names)
+        has_sources = ((settings.HERE / "build.py").is_file() and (settings.REPOSITORY / "CMakeLists.txt").is_file()
+                       and (settings.REPOSITORY / "source/Lib/CommonLib/TypeDef.h").is_file())
+        if missing or has_sources:
+            from build import LocalSource, build
+            source = LocalSource(settings.REPOSITORY)
+            if common and (common["source"] != source.identity
+                           or common.get("source_tree_sha256", source.sha256) != source.sha256):
+                raise ValueError(f"{programs}: different source; use a new EXPERIMENT_NAME for the copied source")
+            print(f"Build inputs: {source.root} (SHA256 {source.sha256})", flush=True)
     failures = []
     for name in names:
         try:
             with lock(root / ".locks" / name):
                 if submitting and not (programs / name / "manifest.json").is_file():
-                    from build import build
-                    build([name])
+                    if source is None:
+                        raise ValueError("prebuilt program disappeared during submission; rerun the entry")
+                    build([name], source=source)
                 run, plan = prepare(name)
                 if submitting:
                     send(run, plan)

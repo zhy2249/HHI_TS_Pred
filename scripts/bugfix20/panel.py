@@ -11,6 +11,8 @@ import subprocess
 import tempfile
 
 SOURCE = "897eb689aedeec6248547b7dc710f56aad30d049"
+# SHA256 of this revision's original build inputs plus the eight CTC files.
+REFERENCE_TREE = "5cb93c81fcf932f244a84e197552646fb5dcdf7b82e77620d65aa9f0c83acb19"
 PANEL_REVISION = "nonexpert-v2"
 ANCHOR = "416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408"
 SEQUENCES = {"BasketballDrill": 250, "BQMall": 300, "PartyScene": 250, "RaceHorsesC": 150,
@@ -22,7 +24,7 @@ BASE_CFG = "encoder_lowdelay_nx2High.cfg"
 CFG_FILES = (BASE_CFG,) + tuple(f"per-sequence/{seq}.cfg" for seq in SEQUENCES)
 
 # Non-expert panel v2, five entries per independently launchable group.
-# SOURCE and per-method job identities stay stable across panel revisions.
+# SOURCE also identifies packages built with the original Git-based launcher.
 MODES = {
     "R3-1": "r3_risk_guard", "R6-2": "r6_reject_nopred",
     "R3-2": "r3_risk_guard_y", "Fixed-NoPred": "nopred", "R13-1": "r13_keep_hit_uniform",
@@ -99,12 +101,19 @@ def verify_programs(root, name):
     directory = root / name
     record = read_json(directory / "manifest.json")
     common = read_json(root / "build.json")
-    if (common["source"] != SOURCE or record["build_id"] != common["build_id"]
+    source = common["source"]
+    tree = common.get("source_tree_sha256")
+    if source == SOURCE and tree not in (None, REFERENCE_TREE):
+        raise ValueError(f"{directory}: invalid reference source identity")
+    if source != SOURCE and (not isinstance(tree, str) or not re.fullmatch(r"[0-9a-f]{64}", tree)
+                             or source != "sha256:" + tree or record.get("source_tree_sha256") != tree):
+        raise ValueError(f"{directory}: invalid local source identity")
+    if (record.get("source_tree_sha256", tree) != tree or record["build_id"] != common["build_id"]
             or record["cfg_sha256"] != common["cfg_sha256"] or record["flags"] != common["flags"]):
         raise ValueError(f"{directory}: mixed build or CTC configuration")
     key, value = macro(name)
     if (record["source"], record["method"], record["mode"], record["macro"]) != (
-            SOURCE, name, MODES[name], {key: value}):
+            source, name, MODES[name], {key: value}):
         raise ValueError(f"{directory}: wrong source/method/macro")
     for app in APPS:
         binary = directory / app

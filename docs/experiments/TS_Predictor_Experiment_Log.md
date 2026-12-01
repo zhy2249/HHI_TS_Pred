@@ -6,6 +6,12 @@
 仅数值查询见 [实验结果台账](TS_Predictor_Results_Ledger.md) 和 [逐序列/逐 QP 明细](results/README.md)：记录码率、PSNR 与 BD-rate，不含分析。
 本文件继续记录实验过程、来源核验、分析与决策；收到新结果时同步更新结果台账。
 
+## 2026-12-01 服务器直接编译已复制的源码
+
+站点日志中，旧构建脚本为 20 个方法分别尝试 `git archive`，均在提取源码时返回 128。该次启动没有编译程序或提交作业。现行入口直接读取 `zhy_HHI/HHI/`，在编译前保存构建输入的 SHA256。生成每个实验时，从私有副本的基础头文件设置独立模式。新版顶层 CMake 支持只配置生产程序，便于只部署六个运行脚本的服务器使用。[目录、更新文件和运行命令](../../scripts/bugfix20/README.md)
+
+在无 Git 的两个独立工程副本中，分别用新版 CMake 实编 R3-1、用旧版 CMake 及其测试源补编 R6-2。两组均生成 EncoderApp、DecoderApp 和 parcat，八份配置与参考配置匹配。每组的模拟队列首次接收 28 个作业，再次执行新增 0 个。16 项回归测试通过，本次真实编码作业数为 0。[源码身份与验收范围](TS_Predictor_Bugfix20_LB_CE.md#验证及下一阶段)
+
 ## 2026-12-01 服务器端合并编译与提交入口
 
 为修复版的 20 组非专家 LB CE 复测设置本轮名称 `test_bugfix20_LB_CE`。总入口 `zhy_HHI/HHI/scripts/run_bugfix20_LB_CE.sh` 从同级 `test_europe_5x/` 读取站点模板，逐个补编并核验子实验，随后提交该方法的 28 个序列/QP 点。结果按 `zhy/test_bugfix20_LB_CE/<方法>/AJ2017_2.csv` 分开。以后每轮的目录名在实验设计中指定。[服务器入口及目录示例](../../scripts/bugfix20/README.md)
