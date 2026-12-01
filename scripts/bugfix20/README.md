@@ -40,8 +40,9 @@ bash scripts/run_bugfix20_LB_CE.sh
 ## 首次准备
 
 - 将站点的 `test_europe_5x/` 放入 `HHI/scripts/`。本轮读取其中的 `Simulator`、`pss_clear.sh`、`pss_reset.sh`、`xbench.cfg`、`Update2.txt`、`LBeu2/ConfigLB.ini` 和 `blankChart/AJ2017_2.csv`。队列和节点取站点模板。
-- 登录节点需要 Linux、Python 3.8+、Bash、`sbatch` 和 `squeue`。从源码编译使用 CMake 3.17+、C/C++17 编译器和 Make。构建输入为 `HHI/CMakeLists.txt`、`source/`、`cmake/`、`thirdparty/` 及工程自带的 `models/`。`BUILD_JOBS` 默认 4。
-- 已部署上一版脚本时，只更新服务器 `HHI/scripts/bugfix20/` 下的 `build.py`、`panel.py`、`pss.py` 和 `submit.py`。首次部署的六个脚本为总入口和 `bugfix20/{build,panel,pss,settings,submit}.py`。新版根 `CMakeLists.txt` 支持只配置生产程序，保留旧版时提供它引用的 C++ 测试源即可。
+- 登录节点需要 Linux、Python 3.8+、Bash、`sbatch` 和 `squeue`。从源码编译使用 CMake 3.17+、C/C++17 编译器和 Make。构建输入为 `HHI/CMakeLists.txt`、`source/`、`cmake/`、`thirdparty/` 及工程自带的 `models/`。
+- 编译默认使用当前进程可用的逻辑 CPU 数。在 Slurm 作业内若设置了 `SLURM_CPUS_PER_TASK`，自动取两者的较小值。可在 `settings.py` 手动设 `BUILD_JOBS = 32` 使用 `-j32`，或设 `BUILD_JOBS = None` 让 GNU Make 使用无数量上限的 `-j`。每个方法开始编译时会打印实际选项。
+- 已完成上次 cfg 修复的服务器，本次并行度更新涉及 `settings.py` 和 `build.py`。保留本机自定义的 `INPUTS` 等路径。首次部署的六个脚本为总入口和 `bugfix20/{build,panel,pss,settings,submit}.py`。仍使用旧 cfg 处理逻辑的部署还需同步 `panel.py`、`pss.py` 和 `submit.py`。新版根 `CMakeLists.txt` 支持只配置生产程序，保留旧版时提供它引用的 C++ 测试源即可。
 - 默认读取 `Update2.txt` 内的 `sourcedir`。需要指定其它位置时，只在 `settings.py` 设置 `INPUTS = Path("共享YUV目录的绝对路径")`。使用 Class C、E 七条 8-bit 4:2:0 序列、QP22/27/32/37、LB 半帧，以及修复版 Current 的已有参考曲线。
 
 有源码时，总入口仅对构建输入按路径和内容计算 SHA256。源码副本放在 `build/bugfix20/local-…/src/`，每个方法在副本中单独设置 `TypeDef.h` 的实验宏。与历史参考匹配的源码沿用标识 `897eb689`，其它副本用 `sha256:…` 标识。旧程序通过已有清单恢复原构建标识和提交回执。需要用新源码单列结果时，在 `settings.py` 中另设 `EXPERIMENT_NAME`。完整预编译集合通过清单及启动横幅校验后可直接提交。

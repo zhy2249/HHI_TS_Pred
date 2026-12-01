@@ -81,6 +81,12 @@ class PanelTests(unittest.TestCase):
                                    capture_output=True, check=True)
                     panel.probe(path / "probe", mode)
 
+    def test_auto_build_jobs_use_available_cpus(self):
+        with patch("settings.os.sched_getaffinity", return_value=set(range(32))):
+            for allocation, expected in (("", 32), ("12", 12), ("64", 32)):
+                with self.subTest(allocation=allocation), patch.dict(os.environ, SLURM_CPUS_PER_TASK=allocation):
+                    self.assertEqual(settings.available_build_jobs(), expected)
+
     def test_local_build_uses_copied_files_and_preserves_inputs(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "HHI"
@@ -106,7 +112,14 @@ class PanelTests(unittest.TestCase):
             programs = root / "bin/panel"
             with patch.multiple(settings, REPOSITORY=root, PROGRAMS=programs, BUILD_CACHE=root / "build"), \
                     contextlib.redirect_stdout(io.StringIO()):
-                build.build(["R3-1", "R6-2"])
+                with patch.object(subprocess, "run", wraps=subprocess.run) as calls:
+                    with patch.object(settings, "BUILD_JOBS", 12):
+                        build.build(["R3-1"])
+                    with patch.object(settings, "BUILD_JOBS", None):
+                        build.build(["R6-2"])
+                args = [c.args[0][3:] for c in calls.call_args_list if c.args[0][:2] == ["cmake", "--build"]]
+                self.assertEqual(args, [["--parallel", "12", "--target", *panel.APPS],
+                                        ["--parallel", "--target", *panel.APPS]])
                 source = build.LocalSource(root)
                 for name in ("R3-1", "R6-2"):
                     record = panel.verify_programs(programs, name)
@@ -121,7 +134,8 @@ class PanelTests(unittest.TestCase):
                 self.assertEqual(source.sha256, build.LocalSource(root).sha256)
                 binaries = [programs / n / "EncoderApp" for n in ("R3-1", "R6-2")]
                 timestamps = [p.stat().st_mtime_ns for p in binaries]
-                build.build(["R3-1", "R6-2"])
+                with patch.object(settings, "BUILD_JOBS", 2):
+                    build.build(["R3-1", "R6-2"])
                 self.assertEqual(timestamps, [p.stat().st_mtime_ns for p in binaries])
                 implementation.write_text(implementation.read_text() + "\n// copied server edit\n")
                 self.assertNotEqual(source.sha256, build.LocalSource(root).sha256)

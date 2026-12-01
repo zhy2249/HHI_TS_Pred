@@ -123,8 +123,14 @@ def build(names, source=None):
         if name not in MODES:
             raise ValueError(f"{name} is outside panel {PANEL_REVISION}")
     print(f"bugfix20 {PANEL_REVISION} build: {', '.join(names)}", flush=True)
-    if settings.BUILD_JOBS < 1:
-        raise ValueError("BUILD_JOBS must be positive")
+    jobs = settings.BUILD_JOBS
+    parallel = ["--parallel"]
+    job_flag = "-j"
+    if jobs is not None:
+        if type(jobs) is not int or jobs < 1:
+            raise ValueError("BUILD_JOBS must be a positive integer or None")
+        parallel.append(str(jobs))
+        job_flag = f"-j{jobs}"
     if source is None:
         source = LocalSource(settings.REPOSITORY)
     env = clean_env()
@@ -181,11 +187,11 @@ def build(names, source=None):
                 continue
             header = variant_header(template, name)
             (src / HEADER).write_text(header, encoding="utf-8")
-            print(f"{name}: Release -j{settings.BUILD_JOBS}, log {cache / (name + '.log')}", flush=True)
+            print(f"{name}: Release {job_flag}, log {cache / (name + '.log')}", flush=True)
             with (cache / (name + ".log")).open("w") as log:
                 subprocess.run(["cmake", "-S", str(src), "-B", str(build_dir), *flags],
                                stdout=log, stderr=subprocess.STDOUT, env=env, check=True)
-                subprocess.run(["cmake", "--build", str(build_dir), "--parallel", str(settings.BUILD_JOBS),
+                subprocess.run(["cmake", "--build", str(build_dir), *parallel,
                                 "--target", *APPS], stdout=log, stderr=subprocess.STDOUT, env=env, check=True)
             with tempfile.TemporaryDirectory(dir=root) as tmp:
                 stage = Path(tmp) / name

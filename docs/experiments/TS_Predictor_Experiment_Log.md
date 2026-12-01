@@ -6,6 +6,10 @@
 仅数值查询见 [实验结果台账](TS_Predictor_Results_Ledger.md) 和 [逐序列/逐 QP 明细](results/README.md)：记录码率、PSNR 与 BD-rate，不含分析。
 本文件继续记录实验过程、来源核验、分析与决策；收到新结果时同步更新结果台账。
 
+## 2026-12-01 批量编译并行度
+
+20 组 LB CE 的编译入口从固定 `-j4` 改为按当前进程可用的 CPU 数并行。Slurm 作业内的自动值同时服从每任务 CPU 配额。本机分别核验了 12 个可用 CPU、限制为 6 个 CPU，以及在该限制下分配 2 个 CPU，对应 `-j12`、`-j6`、`-j2`。另用小型 CMake 工程核验固定并行度与裸 `-j`，并验证切换并行度后可复用已有程序。服务器端实际编译耗时待实测。[并行度设置](../../scripts/bugfix20/README.md#首次准备)
+
 ## 2026-12-01 修复批量入口对工程 cfg 的依赖
 
 服务器报错来自上版构建脚本预先读取 `HHI/cfg/encoder_lowdelay_nx2High.cfg`。新版从构建输入与新程序清单中移除运行 cfg，按站点 `test_europe_5x/LBeu2/` 准备任务。原生 Simulator 实测在七份 CE 序列配置齐全时可先生成 28 个任务，公共 LB 配置由计算节点执行 EncoderApp 时读取。[四个更新文件及使用方法](../../scripts/bugfix20/README.md)
