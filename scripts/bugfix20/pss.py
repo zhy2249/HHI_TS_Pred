@@ -17,6 +17,20 @@ SECTION = re.compile(r"^\s*(#\s*)?\[(\w+)\]\s*(?:#.*)?$")
 GLOBAL = {"Main", "Update", "Global", "Cmds"}
 
 
+def require_template(site):
+    missing = [rel for rel in SITE_FILES if not (site / rel).is_file() or not (site / rel).stat().st_size]
+    if missing:
+        raise ValueError(f"incomplete PSS template at {site}: {', '.join(missing)}")
+
+
+def check_template_cfg(site, ctc):
+    for rel in CFG_FILES:
+        original = site / "LBeu2/cfg" / rel
+        if (original.is_file() and original.stat().st_size
+                and original.read_bytes().splitlines() != (ctc / rel).read_bytes().splitlines()):
+            raise ValueError(f"server and packaged CTC config differ: {rel}")
+
+
 def native_path(path):
     p = str(path.resolve())
     if not re.fullmatch(r"[\w./+\-]+", p):

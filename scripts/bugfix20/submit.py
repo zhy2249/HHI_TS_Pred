@@ -12,32 +12,32 @@ from pathlib import Path
 import settings
 from panel import (ANCHOR, CFG_FILES, MODES, PANEL_REVISION, POINTS, SOURCE, clean_env, digest, lock,
                    read_json, result_points, verify_programs, write_json)
-from pss import SITE_FILES, inputs_for, native_path, native_prepare, render, validate_jobs
+from pss import SITE_FILES, check_template_cfg, inputs_for, native_path, native_prepare, render, require_template, validate_jobs
 
 
 def inside(path, parent):
     return path == parent or parent in path.parents
 
 
-def prepare(name):
+def layout():
     site, root, programs = (p.resolve() for p in (settings.TEMPLATE, settings.RUNS, settings.PROGRAMS))
     for other in (site, programs):
         if inside(root, other) or inside(other, root):
             raise ValueError(f"RUNS must be independent of template and programs: {root}, {other}")
+    return site, root, programs
+
+
+def prepare(name):
+    site, root, programs = layout()
     run = root / name
     native_path(run)
     record = verify_programs(programs, name)
-    for rel in SITE_FILES:
-        if not (site / rel).is_file() or not (site / rel).stat().st_size:
-            raise ValueError(f"missing template file {site / rel}")
+    require_template(site)
     ctc = programs / "ctc"
     hashes = {f: digest(ctc / f) for f in CFG_FILES}
     if not hashes == record["cfg_sha256"] == read_json(ctc / "manifest.json"):
         raise ValueError("CTC configuration checksum mismatch")
-    for rel in CFG_FILES:
-        old = site / "LBeu2/cfg" / rel
-        if old.is_file() and old.stat().st_size and old.read_bytes().splitlines() != (ctc / rel).read_bytes().splitlines():
-            raise ValueError(f"server and packaged CTC config differ: {rel}")
+    check_template_cfg(site, ctc)
     texts = render(site, programs, name, settings.INPUTS)
     inputs = inputs_for(ctc, texts[3])
     identity = dict(protocol="bugfix20-lbce-v1", build_id=record["build_id"], method=name, mode=MODES[name], source=SOURCE, anchor_sha256=ANCHOR, lane="LBeu2",
@@ -174,6 +174,7 @@ def status(run):
 def entry(action):
     if action == "status":
         print(f"bugfix20 {PANEL_REVISION}", flush=True)
+        print(f"Results: {settings.RUNS}", flush=True)
         for name in MODES:
             print(status(settings.RUNS / name))
         return
@@ -193,14 +194,23 @@ def entry(action):
         build(names)
         return
     print(f"bugfix20 {PANEL_REVISION} {op}: {', '.join(names)}", flush=True)
-    if op == "submit" and any(not shutil.which(x) for x in ("sbatch", "squeue")):
+    submitting = op == "submit"
+    if submitting and any(not shutil.which(x) for x in ("sbatch", "squeue")):
         raise ValueError("squeue/sbatch unavailable; check_all.sh can prepare the jobs without Slurm")
+    site, root, programs = layout()
+    if submitting:
+        require_template(site)
+        render(site, programs, names[0], settings.INPUTS)
+        print(f"Programs: {programs}\nTemplate: {site}\nResults: {root}", flush=True)
     failures = []
     for name in names:
         try:
-            with lock(settings.RUNS / ".locks" / name):
+            with lock(root / ".locks" / name):
+                if submitting and not (programs / name / "manifest.json").is_file():
+                    from build import build
+                    build([name])
                 run, plan = prepare(name)
-                if op == "submit":
+                if submitting:
                     send(run, plan)
                 else:
                     verify_plan(run, plan)

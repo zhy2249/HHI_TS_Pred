@@ -1,49 +1,68 @@
-# 修复版 Current 的 20 组 LB CE 实验（非专家版）
+# 修复版 20 组 LB CE 实验的服务器入口
 
-从源码仓库根目录进入 `scripts/bugfix20`。Linux 编译机需要 Git、Python 3.8+、CMake 3.17+、C/C++ 编译器、Make 和 tar。可用 ccache 时构建脚本会自动复用。选择和历史证据见[实验设计](https://github.com/zhy2249/HHI_TS_Pred/blob/codex/ts-predictor-bugfix-anchor/docs/experiments/TS_Predictor_Bugfix20_LB_CE.md)。
+在服务器的 `zhy_HHI/HHI/` 下只运行一次：
 
-当前清单标识为 **`nonexpert-v2`**。`status.sh` 首行显示该标识，构建、预检和提交入口会列出所选方法。
+```bash
+./scripts/run_bugfix20_LB_CE.sh
+```
 
-| 批次 | 按提交顺序排列的方法 |
+入口不带参数。如果登录时位于 `zhy/`，同一条入口的相对路径为 `../zhy_HHI/HHI/scripts/run_bugfix20_LB_CE.sh`。每个方法编译和身份检查通过后，立即交给原生 PSS/Slurm 提交 28 个点，接着处理下一个方法。完整预编译集合可直接复用。重复执行同一入口会复用验证通过的程序和已有的提交回执。
+
+## 目录约定
+
+```text
+服务器共同父目录/
+├── zhy_HHI/
+│   └── HHI/
+│       ├── source/、cfg/、cmake/
+│       ├── bin/test_bugfix20_LB_CE/
+│       │   ├── build.json、ctc/
+│       │   ├── R3-1/                 EncoderApp、DecoderApp、parcat、manifest.json
+│       │   └── …                    其它方法各自一份
+│       ├── build/bugfix20/
+│       └── scripts/
+│           ├── run_bugfix20_LB_CE.sh
+│           ├── bugfix20/             settings.py 及辅助脚本
+│           └── test_europe_5x/       站点 PSS 模板
+└── zhy/
+    └── test_bugfix20_LB_CE/           本轮运行根目录，由脚本创建
+        ├── R3-1/
+        │   ├── AJ2017_2.csv
+        │   ├── LBeu2/
+        │   ├── slurm_out/
+        │   └── slurm_err/
+        ├── R6-2/
+        └── …
+```
+
+脚本根据自身位置找到 `HHI` 和与 `zhy_HHI` 同级的 `zhy`。本轮目录名由 [settings.py](settings.py) 中的 `EXPERIMENT_NAME = "test_bugfix20_LB_CE"` 确定，同时用于程序和结果子目录。每项新实验使用自己的名称。计算节点必须能以相同绝对路径访问程序、输入与结果目录，PSS 路径使用无空格的名称。
+
+## 首次准备
+
+- 将站点的 `test_europe_5x/` 放入 `HHI/scripts/`。本轮读取其中的 `Simulator`、`pss_clear.sh`、`pss_reset.sh`、`xbench.cfg`、`Update2.txt`、`LBeu2/ConfigLB.ini` 和 `blankChart/AJ2017_2.csv`。队列和节点取站点模板。
+- 登录节点需要 Linux、Python 3.8+、Bash、`sbatch` 和 `squeue`。首次从源码编译还需包含固定提交 `897eb689` 的 Git 仓库、CMake 3.17+、C++17/C 编译器、Make 和 tar。`BUILD_JOBS` 默认 4，控制同时使用的编译进程数。服务器得到完整预编译集合时，入口直接检验其源码标识、运行名、配置和 SHA256。
+- 默认读取 `Update2.txt` 内的 `sourcedir`。需要指定其它位置时，只在 `settings.py` 设置 `INPUTS = Path("共享YUV目录的绝对路径")`。使用 Class C、E 七条 8-bit 4:2:0 序列、QP22/27/32/37、LB 半帧，以及修复版 Current 的已有参考曲线。
+
+## 提交与查询
+
+| 顺序 | 按提交顺序排列的方法 |
 |---|---|
 | 1 | R3-1、R6-2、R3-2、Fixed-NoPred、R13-1 |
 | 2 | Fixed-Directional、R2-2、R6-3、R6-5、R13-2 |
 | 3 | R7-1、R7-2、R8-12、R9-3、R14-9 |
 | 4 | R14-10、R15-2、R15-3、R15-17、R15-14 |
 
-## 编译和搬运
+清单版本为 `nonexpert-v2`。每个序列/QP 对应一次 `sbatch`，全量共 560 个作业。前一个方法的作业进入队列即可处理下一方法，运行并发由 Slurm 决定。遇到明确的提交配额限制，每 60 秒重试，单点最长等待时间由 `SUBMIT_LIMIT_WAIT_HOURS` 指定。
 
-在有修复版仓库的编译机上运行，选择与计算节点兼容的 Linux 工具链。编译并行度在 `settings.py` 的 `BUILD_JOBS`，默认 4。
+在 `HHI/` 下执行 `./scripts/bugfix20/status.sh` 查看各方法。每点完成后写入 `zhy/test_bugfix20_LB_CE/<方法>/AJ2017_2.csv`。`accepted=28/28` 表示已获 28 个 Slurm ID，`result_pass=28/28` 表示该组的有效结果收齐。逐点码流和编码、解码日志在本组的 `LBeu2/` 下，例如 `Johnny_32.bin` 和 `Johnny_32.log`。重建输出指向 `/dev/null`。
 
-```bash
-./build_all.sh
-./pack_server.sh
-```
+`plan.json` 保存输入、程序和配置指纹，`receipts.json` 保存作业 ID，`submit.log` 保存真实提交响应。再次运行总入口会补交缺少回执的点。未决回执按完整作业名在 `squeue` 核对，仍有歧义时可按 `plan.json` 中的作业名查 `sacct`。已接收但执行失败的点保留现场，排错后再处理。程序、输入或模板变更另开运行目录。原模板的清理脚本仅在方法的私有目录执行。
 
-产物是 `programs/<实验编号>/{EncoderApp,DecoderApp,parcat,manifest.json}`。将 `dist/bugfix20-nonexpert-v2-897eb689-server.tar.gz` 上传到模板的上一级目录。归档按本版清单收录程序、提交脚本和八份编码配置。服务器使用站点的 Simulator、调度模板和 YUV。四个 `build_group_1.sh` 至 `build_group_4.sh` 可以分批编译并同步已完成的方法目录、公共 `programs/build.json` 和 `programs/ctc/`。整包在 20 组都通过程序身份检查后生成。
+## 可选的本地预检与目录交付
 
-首次部署用 `tar -xzf bugfix20-nonexpert-v2-897eb689-server.tar.gz`。若服务器已有上一版且已配置 `settings.py`，在同一父目录用以下命令更新脚本和程序并保留站点配置。相同路径、程序及输入指纹下，保留方法可沿用既有作业 ID。已交给 Slurm 的作业继续由原队列管理。
+- 已有程序，可从 `HHI/` 运行 `./scripts/bugfix20/check_all.sh`，用本地占位命令生成并核对 560 个作业。该入口真实 Slurm 提交数为 0。
+- 需要从另一台机器搬运程序，可先用 `./scripts/bugfix20/build_all.sh` 编译。20 组程序就绪后，`./scripts/bugfix20/pack_server.sh` 直接生成 `scripts/bugfix20/dist/test_bugfix20_LB_CE/`。从文件夹内可用 `sha256sum -c SHA256SUMS` 核验，再将其中的 `zhy_HHI/` 和 `zhy/` 合并到服务器共同父目录，保留执行权限。
+- 交付文件夹中的程序位于 `zhy_HHI/HHI/bin/test_bugfix20_LB_CE/`。若构建机提供站点模板，随目录复制本轮必需的七份站点文件和八份 CTC 配置；若仅在服务器有模板，将其放到 `zhy_HHI/HHI/scripts/test_europe_5x/` 即可。已有部署保留站点模板、已编辑的 `settings.py` 及 `zhy/` 下的结果。运行仍使用同一个 `run_bugfix20_LB_CE.sh`。
+- 指定批次或单项入口同样会补编所选方法，例如 `./scripts/bugfix20/submit_group_1.sh` 或 `./scripts/bugfix20/submit_R3-1.sh`。
 
-```bash
-tar --exclude='bugfix20/settings.py' -xzf bugfix20-nonexpert-v2-897eb689-server.tar.gz
-```
-
-## 服务器提交
-
-默认目录是相邻的 `test_europe_5x/` 与 `bugfix20/`。在服务器的 `bugfix20/settings.py` 核对 `TEMPLATE`、`PROGRAMS`、`RUNS`。若程序已经放在共享目录，直接把 `PROGRAMS` 指向包含 20 个方法子目录的位置。`INPUTS=None` 使用模板 `Update2.txt` 的 `sourcedir`，也可填写含七个 YUV 的共享目录。所有计算节点必须能看到相同的绝对路径。原生 PSS 将路径直接拼进 shell 命令，运行目录和程序路径应使用无空格的名称。就位后运行以下无参数脚本。
-
-```bash
-./check_all.sh
-./submit_all.sh
-./status.sh
-```
-
-`check_all.sh` 在每个私有目录执行原清理脚本和 Simulator 作业生成，用本地占位提交命令接收原生脚本，再校验全部实际编码命令。只在新目录清理一次。`submit_all.sh` 可以直接运行，也可以接着已做过的预检提交。每个 `jobs/<实验编号>/` 有独立的 `LBeu2/ConfigLB.ini`、`Update2.txt`、`xbench.cfg`、`AJ2017_2.csv` 和原生 Slurm 脚本。七条序列、四个 QP、半帧、编码重建输出至 `/dev/null`。PSS 逐点写本组 CSV。
-
-每组五项。可以只运行 `./submit_group_1.sh`，也可以只运行 `./submit_R3-1.sh` 等单项入口。全提交按组排序，作业交给 Slurm 后就继续提交，无需等待上一组编码结束。Slurm 明确返回提交配额已满时每 60 秒重试，单点最长等待时间由 `SUBMIT_LIMIT_WAIT_HOURS` 控制。提交可跨组排队，实际运行数量和次序由集群调度。
-
-## 续跑和查看结果
-
-重复运行同一个提交脚本即可补交。每个 RD 点的作业 ID 保存在 `receipts.json`，发送中的点先写意图，再领取回执。中途显式拒绝可重试。回执丢失时用完整作业名核对 `squeue`，存在唯一匹配时自动恢复。队列中也查不到的未决提交会保留并报错，可按 `plan.json` 中的作业名在 `sacct` 查询，核验后只修正该点的回执。`accepted` 表示已收到 Slurm ID，`result_pass` 来自原生 CSV 的有效通过行。结果错误、已提交但未完成、无回执分别显示。已接收但执行失败的点保留现场和日志，重新提交前需核对失败原因。
-
-`prepare.txt` 和原生 `log.txt` 中的“submitted”来自预生成阶段。实际提交证据在 `submit.log` 和 `receipts.json`。换程序、输入、模板或配置时使用新的 `RUNS`。基线使用修复版 Current 的 `anchor_bugfix_20261201`；本轮无 anchor 作业。正式 BD-rate 另按逐序列分量结果与匹配的修复版参考计算。
+[20 组选择依据及验收记录](https://github.com/zhy2249/HHI_TS_Pred/blob/codex/ts-predictor-bugfix-anchor/docs/experiments/TS_Predictor_Bugfix20_LB_CE.md)

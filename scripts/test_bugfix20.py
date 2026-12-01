@@ -5,7 +5,6 @@ import os
 import shutil
 import subprocess
 import sys
-import tarfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -21,7 +20,8 @@ import pss
 import settings
 import submit
 
-SAMPLE = Path(os.environ.get("PSS_TEST_TEMPLATE", ROOT / "tmp/test_B_unfinished/test_europe_5x"))
+SAMPLE = Path(os.environ.get("PSS_TEST_TEMPLATE", ROOT / "scripts/test_europe_5x"))
+requires_site = unittest.skipUnless((SAMPLE / "Simulator").is_file(), "set PSS_TEST_TEMPLATE to the licensed PSS sample")
 
 
 class PanelTests(unittest.TestCase):
@@ -31,6 +31,9 @@ class PanelTests(unittest.TestCase):
         self.assertEqual(len(set(map(panel.macro, panel.MODES))), 20)
         self.assertNotIn("current", panel.MODES.values())
         self.assertEqual(len(panel.POINTS) * len(panel.MODES), 560)
+        entry = ROOT / "scripts/run_bugfix20_LB_CE.sh"
+        self.assertTrue(os.access(entry, os.X_OK))
+        self.assertEqual(subprocess.run([str(entry), "unexpected"], capture_output=True).returncode, 2)
         for name in panel.MODES:
             p = BUNDLE / f"submit_{name}.sh"
             self.assertTrue(os.access(p, os.X_OK))
@@ -75,6 +78,46 @@ class PanelTests(unittest.TestCase):
                                    capture_output=True, check=True)
                     panel.probe(path / "probe", mode)
 
+    def test_export_rollback_and_site_files(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            output = Path(tmp) / "dist/bugfix20"
+
+            def fixture(stage):
+                (stage / "settings.py").write_text("INPUTS = None\n")
+                (stage / "SHA256SUMS").write_text(package_server.checksums(stage))
+
+            with patch.object(package_server, "copy_release", side_effect=fixture):
+                package_server.package(output)
+                old_inode = output.stat().st_ino
+                rename = Path.rename
+
+                def fail_publish(path, target):
+                    if path.name == output.name and target == output:
+                        raise OSError("interrupted publication")
+                    return rename(path, target)
+
+                with patch.object(Path, "rename", fail_publish), self.assertRaisesRegex(OSError, "interrupted"):
+                    package_server.package(output)
+                self.assertEqual(output.stat().st_ino, old_inode)
+                previous = output.with_name(".bugfix20.previous")
+                output.rename(previous)
+                package_server.package(output)
+                self.assertFalse(previous.exists())
+
+                (output / "__pycache__").mkdir()
+                (output / "__pycache__/settings.cpython-310.pyc").touch()
+                package_server.package(output)
+                (output / "settings.py").write_text("INPUTS = '/site/yuv'\n")
+                with self.assertRaisesRegex(ValueError, "local changes"):
+                    package_server.package(output)
+                self.assertEqual((output / "settings.py").read_text(), "INPUTS = '/site/yuv'\n")
+                (output / "settings.py").write_text("INPUTS = None\n")
+                live_run = output / "zhy" / settings.EXPERIMENT_NAME / "R3-1"
+                live_run.mkdir(parents=True)
+                with self.assertRaisesRegex(ValueError, "local changes"):
+                    package_server.package(output)
+                self.assertTrue(live_run.is_dir())
+
     def test_summary_requires_28_unique_passing_curves(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "chart.csv"
@@ -105,7 +148,6 @@ class PanelTests(unittest.TestCase):
             pss.split_ini(src.replace("mem=1000", "qps=[37]\nmem=1000", 1))
 
 
-@unittest.skipUnless((SAMPLE / "Simulator").is_file(), "set PSS_TEST_TEMPLATE to the licensed PSS sample")
 class NativeSchedulingTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix="bf20-test-")
@@ -172,14 +214,22 @@ echo "TS predictor default: {mode}; selection: TypeDef.h default"''')
         panel.write_json(directory / "manifest.json", dict(method=name, mode=mode, macro={k: v},
                          source=panel.SOURCE, build_id="fixture", flags=[], cfg_sha256=self.cfg, sha256={a: panel.digest(directory / a) for a in panel.APPS}))
 
+    @requires_site
     def test_20_native_grids_submit_resume_and_independent_csv(self):
-        for name in panel.MODES:
-            self.make_programs(name)
+        built = []
+
+        def build_one(names):
+            self.assertEqual(names, [list(panel.MODES)[len(built)]])
+            self.assertEqual(len(self.ids.read_text().splitlines()), len(built) * 28)
+            self.make_programs(names[0])
+            built.append(names[0])
+
         with contextlib.redirect_stdout(io.StringIO()):
-            submit.entry("check_all")
-            self.assertEqual(self.ids.stat().st_size, 0)
-            submit.entry("submit_all")
-            submit.entry("submit_all")
+            with patch.object(build, "build", side_effect=build_one):
+                submit.entry("submit_all")
+            self.assertEqual(built, list(panel.MODES))
+            with patch.object(build, "build", side_effect=AssertionError("prebuilt panel rebuilt")):
+                submit.entry("submit_all")
         lines = self.ids.read_text().splitlines()
         self.assertEqual(len(lines), 560)
         jobnames = {next(x for x in Path(line).read_text().splitlines() if x.startswith("#SBATCH --job-name"))
@@ -192,6 +242,27 @@ echo "TS predictor default: {mode}; selection: TypeDef.h default"''')
             self.assertTrue((run / "prepare.txt").is_file())
             self.assertFalse((run / "LBeu").exists())
 
+    @requires_site
+    def test_partial_build_only_compiles_missing_methods(self):
+        group = list(panel.MODES)[:5]
+        existing = {group[0], group[3]}
+        for name in existing:
+            self.make_programs(name)
+        built = []
+
+        def build_missing(names):
+            name, = names
+            self.assertNotIn(name, existing)
+            self.assertEqual(len(self.ids.read_text().splitlines()), group.index(name) * len(panel.POINTS))
+            self.make_programs(name)
+            built.append(name)
+
+        with contextlib.redirect_stdout(io.StringIO()), patch.object(build, "build", side_effect=build_missing):
+            submit.entry("submit_group_1")
+        self.assertEqual(built, [name for name in group if name not in existing])
+        self.assertEqual(len(self.ids.read_text().splitlines()), len(group) * len(panel.POINTS))
+
+    @requires_site
     def test_partial_submission_and_unconfirmed_receipt(self):
         name = "R9-3"
         self.make_programs(name)
@@ -225,9 +296,9 @@ echo "TS predictor default: {mode}; selection: TypeDef.h default"''')
         self.assertEqual(len(self.ids.read_text().splitlines()), 25)
         self.assertEqual(chart.read_bytes(), before)
 
-    def test_quota_retry_and_server_package(self):
-        for name in panel.MODES:
-            self.make_programs(name)
+    @requires_site
+    def test_quota_retry(self):
+        self.make_programs("R3-1")
         self.runs.mkdir()
         run, plan = submit.prepare("R3-1")
         # Simulate the site's explicit submit limit once, then pass through to the mock controller.
@@ -245,25 +316,78 @@ exec "{saved}" "$@"''')
             submit.send(run, plan)
         sleep.assert_called_once_with(60)
         self.assertEqual(len(self.ids.read_text().splitlines()), 28)
+
+    def export_fixture(self):
+        for name in panel.MODES:
+            self.make_programs(name)
+        output = self.root / "dist" / settings.EXPERIMENT_NAME
+        with contextlib.redirect_stdout(io.StringIO()):
+            package_server.package(output)
+        return output
+
+    def test_server_directory_copy_and_refresh(self):
         stale = self.programs / "R12-11"
         stale.mkdir()
         (stale / "EncoderApp").touch()
-        output = self.root / "server.tar.gz"
+        output = self.export_fixture()
         with contextlib.redirect_stdout(io.StringIO()):
             package_server.package(output)
-        with tarfile.open(output) as archive:
-            files = archive.getnames()
-            self.assertEqual({Path(f).parent.name for f in files if f.endswith("/EncoderApp")}, set(panel.MODES))
-            self.assertFalse(any("/R12-11/" in f or f.endswith("/submit_R12-11.sh") for f in files))
-            self.assertTrue(all("Simulator" not in f and "/jobs/" not in f and not f.endswith(".yuv") for f in files))
-            self.assertEqual(archive.getmember("bugfix20/submit_all.sh").mode & 0o111, 0o111)
+        project = output / "zhy_HHI/HHI"
+        programs = project / "bin/test_bugfix20_LB_CE"
+        helpers = project / "scripts/bugfix20"
+        self.assertEqual({p.parent.name for p in programs.glob("*/EncoderApp")}, set(panel.MODES))
+        self.assertFalse((programs / "R12-11").exists())
+        self.assertFalse((helpers / "submit_R12-11.sh").exists())
+        self.assertEqual(list((output / "zhy/test_bugfix20_LB_CE").iterdir()), [])
+        self.assertTrue((project / "scripts/test_europe_5x").is_dir())
+        self.assertEqual(list(output.rglob("Simulator")), [project / "scripts/test_europe_5x/Simulator"]
+                         if (SAMPLE / "Simulator").is_file() else [])
+        for forbidden in ("jobs", "*.yuv", "*.bin", "*.tar.gz"):
+            self.assertFalse(list(output.rglob(forbidden)), forbidden)
+        self.assertEqual((project / "scripts/run_bugfix20_LB_CE.sh").stat().st_mode & 0o111, 0o111)
+        self.assertFalse(list(output.parent.glob("*.tar.gz")))
+
+        deployed = self.root / "deployed"
+        shutil.copytree(output, deployed)
+        subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=deployed, check=True)
+        proc = subprocess.run([str(deployed / "zhy_HHI/HHI/scripts/bugfix20/status.sh")],
+                              cwd=self.root, capture_output=True, text=True, check=True)
+        self.assertEqual(proc.stdout.count(": unprepared"), len(panel.MODES))
+        self.assertIn(str(deployed / "zhy/test_bugfix20_LB_CE"), proc.stdout)
+
         p = self.programs / "R9-3/manifest.json"
         mixed = panel.read_json(p)
         mixed["build_id"] = "other-machine"
         panel.write_json(p, mixed)
         with self.assertRaisesRegex(ValueError, "mixed build"):
-            panel.verify_programs(self.programs, "R9-3")
+            package_server.package(output)
+        p.unlink()
+        with self.assertRaisesRegex(ValueError, "missing methods: R9-3"):
+            package_server.package(output)
+        panel.verify_programs(programs, "R9-3")
 
+    @requires_site
+    def test_transferred_folder_preflight(self):
+        output = self.export_fixture()
+        site = self.root / "deployed"
+        shutil.copytree(output, site)
+        scripts = site / "zhy_HHI/HHI/scripts"
+        run_root = site / "zhy/test_bugfix20_LB_CE"
+        with (scripts / "bugfix20/settings.py").open("a") as f:
+            f.write(f"\nINPUTS = Path({str(self.root / 'yuv')!r})\n")
+        proc = subprocess.run([str(scripts / "bugfix20/check_all.sh")], cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(proc.stdout.count("prepared=28 accepted=0/28"), len(panel.MODES))
+        self.assertEqual(self.ids.stat().st_size, 0)
+        self.assertEqual(len(list(run_root.glob("*/AJ2017_2.csv"))), 20)
+        proc = subprocess.run([str(scripts / "run_bugfix20_LB_CE.sh")], cwd=self.root, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(len(self.ids.read_text().splitlines()), 560)
+        for name in panel.MODES:
+            plan = panel.read_json(run_root / name / "plan.json")
+            self.assertEqual(plan["identity"]["program_dir"], str(scripts.parent / "bin/test_bugfix20_LB_CE" / name))
+
+    @requires_site
     def test_collision_fk_grid_mutation_and_foreign_dir(self):
         name = "R3-1"
         self.make_programs(name)

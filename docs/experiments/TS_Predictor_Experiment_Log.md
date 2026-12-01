@@ -6,6 +6,12 @@
 仅数值查询见 [实验结果台账](TS_Predictor_Results_Ledger.md) 和 [逐序列/逐 QP 明细](results/README.md)：记录码率、PSNR 与 BD-rate，不含分析。
 本文件继续记录实验过程、来源核验、分析与决策；收到新结果时同步更新结果台账。
 
+## 2026-12-01 服务器端合并编译与提交入口
+
+为修复版的 20 组非专家 LB CE 复测设置本轮名称 `test_bugfix20_LB_CE`。总入口 `zhy_HHI/HHI/scripts/run_bugfix20_LB_CE.sh` 从同级 `test_europe_5x/` 读取站点模板，逐个补编并核验子实验，随后提交该方法的 28 个序列/QP 点。结果按 `zhy/test_bugfix20_LB_CE/<方法>/AJ2017_2.csv` 分开。以后每轮的目录名在实验设计中指定。[服务器入口及目录示例](../../scripts/bugfix20/README.md)
+
+本地已核验全部 20 套真实程序及交付目录的 146 个文件摘要。将目录复制到另一个位置后，从 `zhy/` 运行总入口，真实站点 Simulator 生成 560 个作业。模拟队列首次接收 560 个，第二次新增 0 个。另存的输出目录样例只执行预检，实际视频编码和真实 Slurm 提交均为 0。13 项回归测试通过。[运行与验证记录](TS_Predictor_Bugfix20_LB_CE.md#验证及下一阶段)
+
 ## 2026-12-01 复测清单改为非专家版
 
 补查修复前 CE/BCE 时，R13-1 的工作簿与两份同号 CSV 共 48 个实测点一致，旧台账的 8/12 子集 −0.056817% 由完整 12/12 的 −0.051269% 更新。R13-2 收到 16/20 个 B 点，只有 RitualDance 四点齐全，与七条 CE 合计的 8/12 子集为 −0.047465%。四个入选 R15 各有 28 个历史 LB CE 实测点。[20 组历史 CE/BCE](TS_Predictor_Bugfix20_LB_CE.md) · [完整性和来源](TS_Predictor_Results_Ledger.md)

@@ -2,6 +2,8 @@
 
 本目录用于沉淀项目正式批量测试脚本。`scripts_参考/` 仅作为历史参考目录；后续新增批量运行需求，默认复用 `batch_test.py` 的参数、任务清单和输出目录规范，不再把正式脚本放入 `scripts_参考/`。
 
+使用现有 PSS/Slurm 服务器时，总入口和 `test_europe_5x/` 放在 `zhy_HHI/HHI/scripts/`，各子实验的输出集中于同级的 `zhy/<本轮名称>/`。零参数入口逐方法完成编译、身份核验和提交。每轮在设计中确定名称。[项目约定](../AGENTS.md) · [20 组 LB CE 示例](bugfix20/README.md)
+
 ## 编码与风格
 
 - Python 脚本统一使用 Python 3，文件按 UTF-8 保存。
@@ -156,5 +158,5 @@ runs/batch_test/<run-id>/summary.csv
 
 - 新实验优先写 CSV 清单，然后调用 `batch_test.py`。
 - 如确需新增脚本，新脚本应只负责生成 manifest 或封装参数，不重新实现编码、解码、并行、日志和 summary 逻辑。
-- 所有批量输出继续放在 `runs/batch_test/` 下，避免散落在项目根目录。
+- `batch_test.py` 的本地输出放在 `runs/batch_test/`。站点 PSS 脚本使用服务器的 `zhy/<本轮名称>/<子实验>/`。
 - 长任务先使用 `--dry-run` 检查任务数量、输入路径和 cfg 顺序。
