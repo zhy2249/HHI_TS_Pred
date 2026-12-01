@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 
 import settings
-from panel import APPS, CFG_FILES, MODES, SOURCE, digest, read_json, verify_programs
+from panel import APPS, CFG_FILES, MODES, PANEL_REVISION, SOURCE, digest, read_json, verify_programs
 
 
 def package(output):
@@ -36,4 +36,4 @@ def package(output):
 
 
 if __name__ == "__main__":
-    package(settings.HERE / "dist" / f"bugfix20-{SOURCE[:8]}-server.tar.gz")
+    package(settings.HERE / "dist" / f"bugfix20-{PANEL_REVISION}-{SOURCE[:8]}-server.tar.gz")

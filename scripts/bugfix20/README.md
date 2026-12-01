@@ -1,6 +1,15 @@
-# 修复版 Current 的 20 组 LB CE 实验
+# 修复版 Current 的 20 组 LB CE 实验（非专家版）
 
 从源码仓库根目录进入 `scripts/bugfix20`。Linux 编译机需要 Git、Python 3.8+、CMake 3.17+、C/C++ 编译器、Make 和 tar。可用 ccache 时构建脚本会自动复用。选择和历史证据见[实验设计](https://github.com/zhy2249/HHI_TS_Pred/blob/codex/ts-predictor-bugfix-anchor/docs/experiments/TS_Predictor_Bugfix20_LB_CE.md)。
+
+当前清单标识为 **`nonexpert-v2`**。`status.sh` 首行显示该标识，构建、预检和提交入口会列出所选方法。
+
+| 批次 | 按提交顺序排列的方法 |
+|---|---|
+| 1 | R3-1、R6-2、R3-2、Fixed-NoPred、R13-1 |
+| 2 | Fixed-Directional、R2-2、R6-3、R6-5、R13-2 |
+| 3 | R7-1、R7-2、R8-12、R9-3、R14-9 |
+| 4 | R14-10、R15-2、R15-3、R15-17、R15-14 |
 
 ## 编译和搬运
 
@@ -11,7 +20,13 @@
 ./pack_server.sh
 ```
 
-产物是 `programs/<实验编号>/{EncoderApp,DecoderApp,parcat,manifest.json}`。可将 `dist/bugfix20-897eb689-server.tar.gz` 上传、解压在原服务器模板的上一级目录，也可以直接复制本脚本目录和 `programs/`。归档自带提交脚本与八份编码配置，服务器继续使用自己的 Simulator、调度模板和 YUV。四个 `build_group_1.sh` 至 `build_group_4.sh` 可以分批编译并同步已完成的方法目录、公共 `programs/build.json` 和 `programs/ctc/`。整包在 20 组都通过程序身份检查后生成。
+产物是 `programs/<实验编号>/{EncoderApp,DecoderApp,parcat,manifest.json}`。将 `dist/bugfix20-nonexpert-v2-897eb689-server.tar.gz` 上传到模板的上一级目录。归档按本版清单收录程序、提交脚本和八份编码配置。服务器使用站点的 Simulator、调度模板和 YUV。四个 `build_group_1.sh` 至 `build_group_4.sh` 可以分批编译并同步已完成的方法目录、公共 `programs/build.json` 和 `programs/ctc/`。整包在 20 组都通过程序身份检查后生成。
+
+首次部署用 `tar -xzf bugfix20-nonexpert-v2-897eb689-server.tar.gz`。若服务器已有上一版且已配置 `settings.py`，在同一父目录用以下命令更新脚本和程序并保留站点配置。相同路径、程序及输入指纹下，保留方法可沿用既有作业 ID。已交给 Slurm 的作业继续由原队列管理。
+
+```bash
+tar --exclude='bugfix20/settings.py' -xzf bugfix20-nonexpert-v2-897eb689-server.tar.gz
+```
 
 ## 服务器提交
 

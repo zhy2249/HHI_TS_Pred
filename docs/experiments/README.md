@@ -5,7 +5,7 @@
 
 ## 常用入口
 
-- [修复版 Current 的 20 组 LB CE 复测清单、选择依据与提交验收](TS_Predictor_Bugfix20_LB_CE.md) · [零参数构建、服务器提交及续跑](../../scripts/bugfix20/README.md)
+- [修复版 Current 的 20 组非专家 LB CE 复测清单、选择依据与提交验收](TS_Predictor_Bugfix20_LB_CE.md) · [零参数构建、服务器提交及续跑](../../scripts/bugfix20/README.md)
 - [修复版 Current 的后续实验分支、源码差异与短码流验收](TS_Predictor_Fixed_Anchor_20261201.md)
 - [实验结果台账（仅数据与 BD-rate）](TS_Predictor_Results_Ledger.md)
 - [逐序列 / 逐 QP 明细与可筛选 CSV](results/README.md)

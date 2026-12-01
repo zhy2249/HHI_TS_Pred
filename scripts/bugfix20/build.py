@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 
 import settings
-from panel import (APPS, CFG_FILES, MODES, SOURCE, clean_env, digest, lock, macro,
+from panel import (APPS, CFG_FILES, MODES, PANEL_REVISION, SOURCE, clean_env, digest, lock, macro,
                    probe, read_json, verify_programs, write_json)
 
 CONFIG = ("-DCMAKE_BUILD_TYPE=Release", "-DNX2_TOPLEVEL_OUTPUT_DIRS=ON")
@@ -30,6 +30,11 @@ def variant_header(original, name):
 
 
 def build(names):
+    names = tuple(names)
+    for name in names:
+        if name not in MODES:
+            raise ValueError(f"{name} is outside panel {PANEL_REVISION}")
+    print(f"bugfix20 {PANEL_REVISION} build: {', '.join(names)}", flush=True)
     if settings.BUILD_JOBS < 1:
         raise ValueError("BUILD_JOBS must be positive")
     env = clean_env()

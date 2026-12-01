@@ -10,7 +10,7 @@ import time
 from pathlib import Path
 
 import settings
-from panel import (ANCHOR, CFG_FILES, MODES, POINTS, SOURCE, clean_env, digest, lock,
+from panel import (ANCHOR, CFG_FILES, MODES, PANEL_REVISION, POINTS, SOURCE, clean_env, digest, lock,
                    read_json, result_points, verify_programs, write_json)
 from pss import SITE_FILES, inputs_for, native_path, native_prepare, render, validate_jobs
 
@@ -173,6 +173,7 @@ def status(run):
 
 def entry(action):
     if action == "status":
+        print(f"bugfix20 {PANEL_REVISION}", flush=True)
         for name in MODES:
             print(status(settings.RUNS / name))
         return
@@ -191,6 +192,7 @@ def entry(action):
         from build import build
         build(names)
         return
+    print(f"bugfix20 {PANEL_REVISION} {op}: {', '.join(names)}", flush=True)
     if op == "submit" and any(not shutil.which(x) for x in ("sbatch", "squeue")):
         raise ValueError("squeue/sbatch unavailable; check_all.sh can prepare the jobs without Slurm")
     failures = []

@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 
 SOURCE = "897eb689aedeec6248547b7dc710f56aad30d049"
+PANEL_REVISION = "nonexpert-v2"
 ANCHOR = "416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408"
 SEQUENCES = {"BasketballDrill": 250, "BQMall": 300, "PartyScene": 250, "RaceHorsesC": 150,
              "FourPeople": 300, "Johnny": 300, "KristenAndSara": 300}
@@ -20,24 +21,26 @@ APPS = ("EncoderApp", "DecoderApp", "parcat")
 BASE_CFG = "encoder_lowdelay_nx2High.cfg"
 CFG_FILES = (BASE_CFG,) + tuple(f"per-sequence/{seq}.cfg" for seq in SEQUENCES)
 
-# In submission order. Five entries per independently launchable group.
+# Non-expert panel v2, five entries per independently launchable group.
+# SOURCE and per-method job identities stay stable across panel revisions.
 MODES = {
     "R3-1": "r3_risk_guard", "R6-2": "r6_reject_nopred",
-    "R10-3": "r10_integer_then_fractional", "R12-1": "r12_ci_near1",
-    "R12-11": "r12_c_distance_softtrim",
-    "R9-9": "r9_expert_integer", "R11-2": "r11_query_context_tie",
-    "R12-3": "r12_current_near1", "R12-4": "r12_loo_unstable_cf",
-    "R15-16": "r15_x_eq_k3",
-    "Fixed-NoPred": "nopred", "R2-2": "r2_risk", "R7-1": "rate_raw",
-    "R13-1": "r13_keep_hit_uniform", "R13-2": "r13_keep_hit_spatial",
+    "R3-2": "r3_risk_guard_y", "Fixed-NoPred": "nopred", "R13-1": "r13_keep_hit_uniform",
+
+    "Fixed-Directional": "directional", "R2-2": "r2_risk", "R6-3": "r6_trim_cost",
+    "R6-5": "r6_sparse_max", "R13-2": "r13_keep_hit_spatial",
+
+    "R7-1": "rate_raw", "R7-2": "rate_guard", "R8-12": "r8_trim_sparse_max",
+    "R9-3": "r9_axis_sparse", "R14-9": "r14_fixed_threequarter",
+
     "R14-10": "r14_g2_pair2_equal", "R15-2": "r15_g_eq_k2", "R15-3": "r15_g_eq_k3",
-    "R15-14": "r15_d_eq_k3", "R15-17": "r15_g_sp_k3",
+    "R15-17": "r15_g_sp_k3", "R15-14": "r15_d_eq_k3",
 }
 
 
 def macro(name):
-    if name == "Fixed-NoPred":
-        return "JVET_BJUT_TS_FIXED_NOPRED", 1
+    if name.startswith("Fixed-"):
+        return "JVET_BJUT_TS_FIXED_" + MODES[name].upper(), 1
     family, mode = name.split("-")
     return f"JVET_BJUT_TS_{family}_MODE", int(mode)
 

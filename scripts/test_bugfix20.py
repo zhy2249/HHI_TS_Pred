@@ -37,6 +37,27 @@ class PanelTests(unittest.TestCase):
             self.assertIn(f"submit_{name}\n", p.read_text())
             self.assertEqual(subprocess.run([str(p), "unwanted"], capture_output=True).returncode, 2)
 
+    def test_nonexpert_selection_and_retired_launchers(self):
+        current = set(panel.MODES)
+        retired = {"R9-9", "R10-3", "R11-2", "R12-1", "R12-3", "R12-4", "R12-11", "R15-16"}
+        self.assertTrue(retired.isdisjoint(current))
+        self.assertFalse(any(n.startswith(("R10-", "R11-", "R12-")) for n in current))
+        self.assertNotIn("R9-10", current)
+        self.assertIn("R9-3", current)
+        wrappers = {p.stem[len("submit_"):] for p in BUNDLE.glob("submit_*.sh")}
+        self.assertEqual(wrappers, current | {"all", "group_1", "group_2", "group_3", "group_4"})
+        # Overlaying a package can leave an obsolete shell launcher on the server.
+        for name in retired:
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "unknown method/group"):
+                submit.entry("submit_" + name)
+            with self.assertRaisesRegex(ValueError, "outside panel"):
+                build.build([name])
+        with patch.object(build, "build") as dispatch:
+            for i in range(1, 5):
+                submit.entry(f"build_group_{i}")
+            self.assertEqual([call.args[0] for call in dispatch.call_args_list],
+                             [list(panel.MODES)[i:i+5] for i in range(0, 20, 5)])
+
     def test_compiled_macro_defaults_for_all_20(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
@@ -172,7 +193,7 @@ echo "TS predictor default: {mode}; selection: TypeDef.h default"''')
             self.assertFalse((run / "LBeu").exists())
 
     def test_partial_submission_and_unconfirmed_receipt(self):
-        name = "R15-16"
+        name = "R9-3"
         self.make_programs(name)
         self.runs.mkdir()
         run, plan = submit.prepare(name)
@@ -224,20 +245,24 @@ exec "{saved}" "$@"''')
             submit.send(run, plan)
         sleep.assert_called_once_with(60)
         self.assertEqual(len(self.ids.read_text().splitlines()), 28)
+        stale = self.programs / "R12-11"
+        stale.mkdir()
+        (stale / "EncoderApp").touch()
         output = self.root / "server.tar.gz"
         with contextlib.redirect_stdout(io.StringIO()):
             package_server.package(output)
         with tarfile.open(output) as archive:
             files = archive.getnames()
-            self.assertEqual(sum(f.endswith("/EncoderApp") for f in files), 20)
+            self.assertEqual({Path(f).parent.name for f in files if f.endswith("/EncoderApp")}, set(panel.MODES))
+            self.assertFalse(any("/R12-11/" in f or f.endswith("/submit_R12-11.sh") for f in files))
             self.assertTrue(all("Simulator" not in f and "/jobs/" not in f and not f.endswith(".yuv") for f in files))
             self.assertEqual(archive.getmember("bugfix20/submit_all.sh").mode & 0o111, 0o111)
-        p = self.programs / "R15-16/manifest.json"
+        p = self.programs / "R9-3/manifest.json"
         mixed = panel.read_json(p)
         mixed["build_id"] = "other-machine"
         panel.write_json(p, mixed)
         with self.assertRaisesRegex(ValueError, "mixed build"):
-            panel.verify_programs(self.programs, "R15-16")
+            panel.verify_programs(self.programs, "R9-3")
 
     def test_collision_fk_grid_mutation_and_foreign_dir(self):
         name = "R3-1"
