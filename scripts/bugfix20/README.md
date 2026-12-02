@@ -64,6 +64,33 @@ bash scripts/run_bugfix20_LB_CE.sh
 
 `plan.json` 保存输入、程序和配置指纹，`receipts.json` 保存作业 ID，`submit.log` 保存真实提交响应。再次运行总入口会补交缺少回执的点。未决回执按完整作业名在 `squeue` 核对，仍有歧义时可按 `plan.json` 中的作业名查 `sacct`。已接收但执行失败的点保留现场，排错后再处理。程序、输入或模板变更另开运行目录。原模板的清理脚本仅在方法的私有目录执行。
 
+## 汇总当前结果
+
+在已部署本轮实验脚本的服务器上，把单文件入口 `summarize_bugfix20_LB_CE.pyz` 和本轮使用的 `JVET-hhi.xlsm` 放在 `~/zhy_HHI/HHI/scripts/`。运行时只需 Python 3.8+ 和原有的 `bugfix20/panel.py`、`bugfix20/settings.py`。
+
+```bash
+python3 ~/zhy_HHI/HHI/scripts/summarize_bugfix20_LB_CE.pyz
+```
+
+编码进行中和补点后均可运行。脚本读取 `settings.RUNS/<实验编号>/AJ2017_2.csv`，按序列和 QP 将实测值写入模板副本的 `Test`。28 个有效 pass 点齐全时文件名如 `R3-1.xlsm`，尚缺点时为 `R3-1_未完成.xlsm`。补齐后自动移除同编号的未完成副本。没有 CSV 的实验也有标记为未完成的空表。副本保留 VBA、Reference、图表和公式，并设置为在 Excel 打开时重算。原有 Test 输入会先清空。失败点的状态、时间和内存保留，原始数据在总表可查。
+
+所有生成文件集中在 `~/zhy/test_bugfix20_LB_CE/reports/`。其中的 `汇总.xlsx` 单独包含整轮数据。
+
+| 工作表 | 内容 |
+|---|---|
+| 总览 | 每个实验的 pass、缺失、失败和无效点数，C/E/CE 的 6:1:1 BD-rate、CE 分量 BD-rate、总编码及解码时间比、工作簿名和来源 |
+| BD-rate | 逐序列及 C、E、CE 的四点曲线和逐 QP 分析。每条序列先对 Y/U/V 分别计算，再按 6:1:1 加权；CE 对七条序列等权。有效序列不足时留空并注明覆盖数 |
+| 逐点结果 | 20 组 × 28 点，每点的 Test、Reference、总码率、分量 PSNR、时间、峰值内存和状态 |
+| 口径 | 模板及参考指纹、统计范围、单位和时间比定义 |
+
+总表直接对服务器模板的 `Reference` 计算，并核对修复版 Current 的 28 个参考 RD 点。参考不同会标为“仅对模板 Reference”。失败或不完整的参考曲线不参与 BD-rate。重复测点或目录与现存计划的模式冲突会报告具体来源，此次采集在发布前停止。
+
+完整源码也可直接运行 `python3 scripts/summarize_bugfix20_LB_CE.py`。若只需更新已有服务器的单文件入口，在本地仓库运行下面的命令即可生成 `scripts/bugfix20/dist/summarize_bugfix20_LB_CE.pyz`。
+
+```bash
+python3 scripts/bugfix20/package_server.py --report-only
+```
+
 ## 可选的本地预检与目录交付
 
 - 已有程序，可从 `HHI/` 运行 `./scripts/bugfix20/check_all.sh`，用本地占位命令生成并核对 560 个作业。该入口真实 Slurm 提交数为 0。

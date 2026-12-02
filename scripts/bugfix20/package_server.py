@@ -1,6 +1,8 @@
 """Export the program tree and the named run directory for the HHI server."""
 import shutil
+import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 import settings
@@ -9,6 +11,31 @@ from pss import SITE_FILES, require_template, runtime_configs
 
 PROJECT = Path("zhy_HHI/HHI")
 ENTRY = "run_bugfix20_LB_CE.sh"
+REPORT = "summarize_bugfix20_LB_CE.pyz"
+
+
+def export_report(destination):
+    """A single additional server file; read the existing panel/settings beside it."""
+    modules = ("summarize_bugfix20_LB_CE", "pss_report_workbook", "xlsm_table_fill", "ts_results_ledger",
+               "ts_fixed_analyze", "ts_fixed_workbook_analysis", "ts_predictor_naming")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    scripts = settings.HERE.parent
+    with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
+        archive = Path(tmp) / REPORT
+        if not (scripts / (modules[0] + ".py")).exists() and (scripts / REPORT).is_file():
+            shutil.copyfile(scripts / REPORT, archive)
+            with zipfile.ZipFile(archive) as bundle:
+                required = {"__main__.py", *(m + ".py" for m in modules)}
+                if bundle.testzip() or not required.issubset(bundle.namelist()):
+                    raise ValueError(f"damaged report entry: {scripts / REPORT}")
+        else:
+            with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as out:
+                out.writestr("__main__.py", "import sys\nfrom pathlib import Path\n"
+                             "sys.path.insert(1, str(Path(sys.argv[0]).resolve().parent))\n"
+                             "from summarize_bugfix20_LB_CE import main\nmain()\n")
+                for module in modules:
+                    out.write(scripts / (module + ".py"), module + ".py")
+        archive.replace(destination)
 
 
 def checksums(directory):
@@ -45,6 +72,7 @@ def copy_release(stage):
         raise ValueError(f"build_all.sh must finish before export; missing methods: {', '.join(missing)}")
 
     copy_file(settings.HERE.parent / ENTRY, scripts / ENTRY)
+    export_report(scripts / REPORT)
     for name in helpers:
         copy_file(settings.HERE / name, scripts / "bugfix20" / name)
 
@@ -111,4 +139,11 @@ def package(output):
 
 
 if __name__ == "__main__":
-    package(settings.HERE / "dist" / settings.EXPERIMENT_NAME)
+    if sys.argv[1:] == ["--report-only"]:
+        target = settings.HERE / "dist" / REPORT
+        export_report(target)
+        print(target)
+    elif len(sys.argv) == 1:
+        package(settings.HERE / "dist" / settings.EXPERIMENT_NAME)
+    else:
+        sys.exit("usage: package_server.py [--report-only]")

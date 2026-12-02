@@ -14,7 +14,6 @@ import statistics as st
 import zipfile
 
 import xlsm_table_fill as xl
-from batch_test import _parse_encoder_summary
 
 SEQUENCES = {'BasketballDrill': ('C', 250), 'BQMall': ('C', 300),
              'PartyScene': ('C', 250), 'RaceHorsesC': ('C', 150),
@@ -157,6 +156,8 @@ def reference_points(path):
 
 
 def audit(root, template):
+    from batch_test import _parse_encoder_summary
+
     rows = []
     anchor_values = sheet_values(template, 'Reference')
     for mode in MODES:
