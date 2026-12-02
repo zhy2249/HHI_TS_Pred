@@ -1,0 +1,179 @@
+{
+  "methods": [
+    "R3-1",
+    "R6-2",
+    "R3-2",
+    "Fixed-NoPred",
+    "R13-1",
+    "Fixed-Directional",
+    "R2-2",
+    "R6-3",
+    "R6-5",
+    "R13-2",
+    "R7-1",
+    "R7-2",
+    "R8-12",
+    "R9-3",
+    "R14-9",
+    "R14-10",
+    "R15-2",
+    "R15-3",
+    "R15-17",
+    "R15-14"
+  ],
+  "sequences": [
+    "BasketballDrill",
+    "BQMall",
+    "PartyScene",
+    "RaceHorsesC",
+    "FourPeople",
+    "Johnny",
+    "KristenAndSara"
+  ],
+  "complete_methods": [
+    "R3-1",
+    "R6-2",
+    "R3-2",
+    "Fixed-NoPred",
+    "R13-1"
+  ],
+  "measured_truth": {
+    "R3-1": {
+      "C": -0.02620159973082209,
+      "E": 0.1425614333518247,
+      "CE": 0.046125414447455104,
+      "sequences": {
+        "BasketballDrill": -0.2371318005300131,
+        "BQMall": -0.11961643468252438,
+        "PartyScene": 0.08497496114797193,
+        "RaceHorsesC": 0.16696687514127717,
+        "FourPeople": -0.0807167807090141,
+        "Johnny": 0.2947399584389219,
+        "KristenAndSara": 0.21366112232556628
+      }
+    },
+    "R6-2": {
+      "C": -0.08411222498086457,
+      "E": -0.04628549797562099,
+      "CE": -0.06790077055004588,
+      "sequences": {
+        "BasketballDrill": -0.33565125797870565,
+        "BQMall": -0.05950672917558632,
+        "PartyScene": 0.07926763727921926,
+        "RaceHorsesC": -0.020558550048385568,
+        "FourPeople": -0.044025102096295204,
+        "Johnny": 0.12996752703774356,
+        "KristenAndSara": -0.22479891886831133
+      }
+    },
+    "R3-2": {
+      "C": -0.03001023053458237,
+      "E": 0.1425614333518247,
+      "CE": 0.04394905398816352,
+      "sequences": {
+        "BasketballDrill": -0.23635410635231613,
+        "BQMall": -0.06354335941166764,
+        "PartyScene": 0.07302662004914556,
+        "RaceHorsesC": 0.10682992357650875,
+        "FourPeople": -0.0807167807090141,
+        "Johnny": 0.2947399584389219,
+        "KristenAndSara": 0.21366112232556628
+      }
+    },
+    "Fixed-NoPred": {
+      "C": -0.12725243490434535,
+      "E": -0.0029568219258228425,
+      "CE": -0.07398288648497856,
+      "sequences": {
+        "BasketballDrill": -0.30877447863044827,
+        "BQMall": -0.1638061590365642,
+        "PartyScene": 0.04651688453480582,
+        "RaceHorsesC": -0.08294598648517475,
+        "FourPeople": 0.15305908800822887,
+        "Johnny": -0.007059344764608788,
+        "KristenAndSara": -0.1548702090210886
+      }
+    },
+    "R13-1": {
+      "C": -0.09925011430075315,
+      "E": 0.07247551885116775,
+      "CE": -0.025653414378501334,
+      "sequences": {
+        "BasketballDrill": -0.33633724253324804,
+        "BQMall": -0.11895129903509763,
+        "PartyScene": 8.540420659545328e-05,
+        "RaceHorsesC": 0.05820268015873757,
+        "FourPeople": 0.2683661982410655,
+        "Johnny": 0.20373270287909723,
+        "KristenAndSara": -0.2546723445666595
+      }
+    }
+  },
+  "pair_r6_3_r2_2": {
+    "shared_measured_equal_points": 17,
+    "borrowed_for_scenario_only_points": 4,
+    "borrowed_positions": [
+      [
+        "BasketballDrill",
+        22
+      ],
+      [
+        "BasketballDrill",
+        27
+      ],
+      [
+        "BQMall",
+        27
+      ],
+      [
+        "PartyScene",
+        32
+      ]
+    ],
+    "predictions": {
+      "old_effect": {
+        "C": -0.13695467374506518,
+        "E": -0.02388639256175081,
+        "CE": -0.08849683895221616,
+        "sequences": {
+          "BasketballDrill": -0.12955633586676732,
+          "BQMall": -0.08945576598735455,
+          "PartyScene": -0.27486308065184256,
+          "RaceHorsesC": -0.053943512474296275,
+          "FourPeople": 0.0805558192298453,
+          "Johnny": 0.10149929698259189,
+          "KristenAndSara": -0.2537142938976896
+        }
+      },
+      "new_peer_median": {
+        "C": -0.08983846760093886,
+        "E": -0.021639001226870264,
+        "CE": -0.06061012486919518,
+        "sequences": {
+          "BasketballDrill": -0.12955633586676732,
+          "BQMall": -0.11421880457993666,
+          "PartyScene": -0.06451528290402753,
+          "RaceHorsesC": -0.05106344705302391,
+          "FourPeople": 0.06724908319139225,
+          "Johnny": 0.13255297218008144,
+          "KristenAndSara": -0.2647190590520845
+        }
+      },
+      "old_plus_median_shift": {
+        "C": -0.06768872228529717,
+        "E": -0.012316383674163952,
+        "CE": -0.04395772002338293,
+        "sequences": {
+          "BasketballDrill": -0.12955633586676732,
+          "BQMall": -0.10136924492480383,
+          "PartyScene": 0.02977600470391019,
+          "RaceHorsesC": -0.06960531305352767,
+          "FourPeople": 0.0633623660010712,
+          "Johnny": 0.1462858285998131,
+          "KristenAndSara": -0.24659734562337615
+        }
+      }
+    }
+  },
+  "scope": "Scenario forecasts, not measurements or calibrated confidence intervals. Old rate ratio and PSNR deltas are transferred to repaired anchors; observed tuples remain exact. Five completed methods give limited non-independent leave-family-out error evidence. R3-1/2 held out together and collapsed to one family in every donor median."
+}

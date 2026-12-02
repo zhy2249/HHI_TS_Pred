@@ -1,0 +1,51 @@
+[
+  {
+    "path": "docs/experiments/results/bugfix20_lb_ce/rd_points.csv",
+    "blob_sha": "3b7b03b3db1c9543853d8f64fdc8f71148047a0b",
+    "source_commit": "1bdfd4701185ffdf4681702b61c5d42333448e53",
+    "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/1bdfd4701185ffdf4681702b61c5d42333448e53/docs/experiments/results/bugfix20_lb_ce/rd_points.csv",
+    "sha256": "c1a9de979113de37193f69ea8fd2c925c8070f0ff95fb15b9061e8d15eadb1bc"
+  },
+  {
+    "path": "docs/experiments/results/bugfix20_lb_ce/bdrate.csv",
+    "blob_sha": "cb3600b9c751b8ac7ba9dbd9b9d6abf27660e34a",
+    "source_commit": "1bdfd4701185ffdf4681702b61c5d42333448e53",
+    "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/1bdfd4701185ffdf4681702b61c5d42333448e53/docs/experiments/results/bugfix20_lb_ce/bdrate.csv",
+    "sha256": "828b3a3eddbf90aa91067fc0c0500835a79c5ce5e240f911230ed90bc8e0bfe0"
+  },
+  {
+    "path": "docs/experiments/results/bugfix20_lb_ce/direct_comparisons.csv",
+    "blob_sha": "bf5021eab7f793b2f4b78e938c77e7308baa2208",
+    "source_commit": "1bdfd4701185ffdf4681702b61c5d42333448e53",
+    "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/1bdfd4701185ffdf4681702b61c5d42333448e53/docs/experiments/results/bugfix20_lb_ce/direct_comparisons.csv",
+    "sha256": "95cf101ee08f3b5649ee00739b91b9b2c5017bb38ec4cada427a20550a85daf1"
+  },
+  {
+    "path": "docs/experiments/results/bugfix20_lb_ce/sources.json",
+    "blob_sha": "1669866502820ca99c0db151283de2cbb90b679e",
+    "source_commit": "1bdfd4701185ffdf4681702b61c5d42333448e53",
+    "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/1bdfd4701185ffdf4681702b61c5d42333448e53/docs/experiments/results/bugfix20_lb_ce/sources.json",
+    "sha256": "b79b4a61435d8deddf76556175847364d39995687fb1b042ef5ec9518ee4adb2"
+  },
+  {
+    "path": "docs/experiments/results/rd_points.csv",
+    "blob_sha": "9faca28d926a526071504ae6bd78d3a6d1afba04",
+    "source_commit": "1bdfd4701185ffdf4681702b61c5d42333448e53",
+    "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/1bdfd4701185ffdf4681702b61c5d42333448e53/docs/experiments/results/rd_points.csv",
+    "sha256": "27e16fe8c19c1450d6baa584cc9bc0b98240836294922155ad39bf75acfb91db"
+  },
+  {
+    "path": "docs/experiments/results/sequence_bdrate.csv",
+    "blob_sha": "a2ae5312fdd0fe00445d4503216f1d6c98b565ab",
+    "source_commit": "1bdfd4701185ffdf4681702b61c5d42333448e53",
+    "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/1bdfd4701185ffdf4681702b61c5d42333448e53/docs/experiments/results/sequence_bdrate.csv",
+    "sha256": "d801adcfa111cc2fab4266a20e8b1bbfbb042a85955f860b85313650798afd35"
+  },
+  {
+    "path": "docs/experiments/results/group_summary.csv",
+    "blob_sha": "53cd13aebb0805ce9d8321516be8581a7a9f0548",
+    "source_commit": "1bdfd4701185ffdf4681702b61c5d42333448e53",
+    "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/1bdfd4701185ffdf4681702b61c5d42333448e53/docs/experiments/results/group_summary.csv",
+    "sha256": "3190ad29069d3f6216fd702449d1d2574ff156935d7490f4dc317590a220c5c7"
+  }
+]

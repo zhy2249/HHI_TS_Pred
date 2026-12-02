@@ -1,0 +1,20 @@
+{
+  "head": "1bdfd4701185ffdf4681702b61c5d42333448e53",
+  "verified_complete_values": 140,
+  "max_abs_recompute_gap_pp": 1.48991929904696e-13,
+  "complete_methods": [
+    "R3-1",
+    "R6-2",
+    "R3-2",
+    "Fixed-NoPred",
+    "R13-1"
+  ],
+  "observed_points": 215,
+  "source_sha256": {
+    "docs/experiments/results/rd_points.csv": "27e16fe8c19c1450d6baa584cc9bc0b98240836294922155ad39bf75acfb91db",
+    "docs/experiments/results/sequence_bdrate.csv": "d801adcfa111cc2fab4266a20e8b1bbfbb042a85955f860b85313650798afd35",
+    "docs/experiments/results/group_summary.csv": "3190ad29069d3f6216fd702449d1d2574ff156935d7490f4dc317590a220c5c7",
+    "docs/experiments/results/bugfix20_lb_ce/rd_points.csv": "c1a9de979113de37193f69ea8fd2c925c8070f0ff95fb15b9061e8d15eadb1bc",
+    "docs/experiments/results/bugfix20_lb_ce/bdrate.csv": "828b3a3eddbf90aa91067fc0c0500835a79c5ce5e240f911230ed90bc8e0bfe0"
+  }
+}

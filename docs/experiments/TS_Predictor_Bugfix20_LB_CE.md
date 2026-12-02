@@ -1,5 +1,7 @@
 # 修复版 Current 的 20 组 LB CE 复测（非专家版）
 
+> 后续联合复核：当前对话采用完整 B ≤ −0.04%、完整 BCE ≤ −0.10% 双目标。本文原先按 BCE −0.05% 推导的扩 B 门槛属于首批收件分析口径；本次优先级与所需 B 强度见[联合分析](TS_Predictor_Two_Anchor_Robustness_20261202.md)。
+
 2026-12-01 按编码时间优先级调整为 `nonexpert-v2`。LB 半帧 Class CE，20 个测试方法各 28 个 RD 点，共 560 点。正式对照为独立修复版 Current。Fixed-NoPred 占一个测试名额。
 
 2026-12-02 已收到 215 个有效点，5 组完成 CE。完整方法与部分方法按各自覆盖登记。[首批分析](TS_Predictor_Bugfix20_Partial_20261202.md) · [修复版数值明细](results/bugfix20_lb_ce/README.md)
