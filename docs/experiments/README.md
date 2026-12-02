@@ -5,6 +5,7 @@
 
 ## 常用入口
 
+- [修复版 Current 的首批 LB CE 结果分析（2026-12-02）](TS_Predictor_Bugfix20_Partial_20261202.md) · [逐点、逐序列与逐 QP 数值](results/bugfix20_lb_ce/README.md)
 - [修复版 Current 的 20 组非专家 LB CE 复测清单、选择依据与提交验收](TS_Predictor_Bugfix20_LB_CE.md) · [离线编译与提交](../../scripts/bugfix20/README.md) · [服务器结果汇总](../../scripts/bugfix20/README.md#汇总当前结果)
 - [修复版 Current 的后续实验分支、源码差异与短码流验收](TS_Predictor_Fixed_Anchor_20261201.md)
 - [实验结果台账（仅数据与 BD-rate）](TS_Predictor_Results_Ledger.md)

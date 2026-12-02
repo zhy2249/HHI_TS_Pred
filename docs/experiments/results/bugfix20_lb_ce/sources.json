@@ -1,0 +1,256 @@
+{
+  "anchor_csv_sha256": "416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408",
+  "anchor_rd_sha256": "9bc040c36f515e5cd49761b53cb6dce2c3b001241a6d70874e7343bdfa4acbe6",
+  "local_workbooks_sha256": {
+    "汇总.xlsx": "01b4a5419bcfdb5f79da5f063c542e68c1c2e8113448e8900c35bad295f35d23",
+    "R3-1.xlsm": "625f6edd8dec74cf68343d89ca138a61e4a2ac006a3ec4df895070fbd89852e3",
+    "R6-2.xlsm": "b8a3f8ad6fa9411a1d8426c33f92601ea8bb6b7883a434be5702a21986e39ea1",
+    "R3-2.xlsm": "1073aa24d5b0bb9bef90506c0a299a154a8b3b630baed2c8cb6b087334fcb181",
+    "Fixed-NoPred.xlsm": "6d2982d0ec180c5d8bf77e375d4d9ac877ad069b8305dbf8986fc29a76bce88b",
+    "R13-1.xlsm": "a94c4fa0f38b08637006dd4d377e5f3cbe09536d0efe4851826576ad4b60789f",
+    "Fixed-Directional_未完成.xlsm": "0a066d95a6d6fba4a28d3cecd8cf6c9f967d79afbd48e8cce0bd164945f2823b",
+    "R2-2_未完成.xlsm": "fe96199dfc9e60c51a066b1337f6750a9a21fc94e47df7f0adfab857d49e0f2e",
+    "R6-3_未完成.xlsm": "f9f2950528ce275a87217af30c14812636391ecb78aef527ef4ba6887d708abe",
+    "R6-5_未完成.xlsm": "b0b9a7fdb3c54cc348faa13f4d09591a796635757e3f49b6edb3c725c50fc985",
+    "R13-2_未完成.xlsm": "5b92fc739af2ab8a8a77e6b26ae82e51de3c943dc7c8a4f371bd01b77c7f05fa",
+    "R7-1_未完成.xlsm": "c427c45824ad3571e0b51bdb8fbd401432acfbcc1590b3cea6e76e124992530c",
+    "R7-2_未完成.xlsm": "40c6bc753854f1ad880037dbb571a9d309df9068f894ad24696bf065d19edaa7",
+    "R8-12_未完成.xlsm": "40c6bc753854f1ad880037dbb571a9d309df9068f894ad24696bf065d19edaa7",
+    "R9-3_未完成.xlsm": "40c6bc753854f1ad880037dbb571a9d309df9068f894ad24696bf065d19edaa7",
+    "R14-9_未完成.xlsm": "40c6bc753854f1ad880037dbb571a9d309df9068f894ad24696bf065d19edaa7",
+    "R14-10_未完成.xlsm": "40c6bc753854f1ad880037dbb571a9d309df9068f894ad24696bf065d19edaa7",
+    "R15-2_未完成.xlsm": "40c6bc753854f1ad880037dbb571a9d309df9068f894ad24696bf065d19edaa7",
+    "R15-3_未完成.xlsm": "40c6bc753854f1ad880037dbb571a9d309df9068f894ad24696bf065d19edaa7",
+    "R15-17_未完成.xlsm": "40c6bc753854f1ad880037dbb571a9d309df9068f894ad24696bf065d19edaa7",
+    "R15-14_未完成.xlsm": "40c6bc753854f1ad880037dbb571a9d309df9068f894ad24696bf065d19edaa7"
+  },
+  "panel": [
+    {
+      "experiment": "R3-1",
+      "mode": "r3_risk_guard",
+      "workbook": "R3-1.xlsm",
+      "point_status": {
+        "pass": 28
+      },
+      "server_csv": "R3-1/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "72595ed99efe5a9aa9db8904fd32f68f6e77e3929e9384b33cf7e435809398fe"
+    },
+    {
+      "experiment": "R6-2",
+      "mode": "r6_reject_nopred",
+      "workbook": "R6-2.xlsm",
+      "point_status": {
+        "pass": 28
+      },
+      "server_csv": "R6-2/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "6f278059c26819ca37d9b7b42a2e8316d6abe8e54793fafab11203689596b687"
+    },
+    {
+      "experiment": "R3-2",
+      "mode": "r3_risk_guard_y",
+      "workbook": "R3-2.xlsm",
+      "point_status": {
+        "pass": 28
+      },
+      "server_csv": "R3-2/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "d87d9642face64f7c0f9a8d04e8ca65d5836c0552b0eb47223d371f0906838d9"
+    },
+    {
+      "experiment": "Fixed-NoPred",
+      "mode": "nopred",
+      "workbook": "Fixed-NoPred.xlsm",
+      "point_status": {
+        "pass": 28
+      },
+      "server_csv": "Fixed-NoPred/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "179f2d960831d655af4d57cfbaf417ab273c11c27b6163655df0a6751760fbc1"
+    },
+    {
+      "experiment": "R13-1",
+      "mode": "r13_keep_hit_uniform",
+      "workbook": "R13-1.xlsm",
+      "point_status": {
+        "pass": 28
+      },
+      "server_csv": "R13-1/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "cdd3ec9c243453dd6ec7c2f694c64b64c800587d3c6d6858bb92713e25e4f5d7"
+    },
+    {
+      "experiment": "Fixed-Directional",
+      "mode": "directional",
+      "workbook": "Fixed-Directional_未完成.xlsm",
+      "point_status": {
+        "缺失": 8,
+        "pass": 20
+      },
+      "server_csv": "Fixed-Directional/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "efb429745143c27b1a44d4a58898ebdc8721a2f11143515f7b10b89c01057636"
+    },
+    {
+      "experiment": "R2-2",
+      "mode": "r2_risk",
+      "workbook": "R2-2_未完成.xlsm",
+      "point_status": {
+        "pass": 21,
+        "缺失": 7
+      },
+      "server_csv": "R2-2/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "cbc392cd9e3ada75b7424f44ed1d472580b99041cd9b1d874b16038e0f138c29"
+    },
+    {
+      "experiment": "R6-3",
+      "mode": "r6_trim_cost",
+      "workbook": "R6-3_未完成.xlsm",
+      "point_status": {
+        "缺失": 11,
+        "pass": 17
+      },
+      "server_csv": "R6-3/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "7db6e01463751311732aa5cbb056a46b1e7f0d2a195c42e7070c9b92f7c73c90"
+    },
+    {
+      "experiment": "R6-5",
+      "mode": "r6_sparse_max",
+      "workbook": "R6-5_未完成.xlsm",
+      "point_status": {
+        "缺失": 16,
+        "pass": 12
+      },
+      "server_csv": "R6-5/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "9e6558d8b5cd146d75cd2254bb840c9620249132ce4cbf77d8e934a54d10108a"
+    },
+    {
+      "experiment": "R13-2",
+      "mode": "r13_keep_hit_spatial",
+      "workbook": "R13-2_未完成.xlsm",
+      "point_status": {
+        "缺失": 24,
+        "pass": 4
+      },
+      "server_csv": "R13-2/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "f8a3c7b45965691ea9a98252c8d9fa24b77e361d59fed056b5063a2d5ab6190f"
+    },
+    {
+      "experiment": "R7-1",
+      "mode": "rate_raw",
+      "workbook": "R7-1_未完成.xlsm",
+      "point_status": {
+        "缺失": 27,
+        "pass": 1
+      },
+      "server_csv": "R7-1/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "de2ade0e6d3546e6c75946d2fb3870d64f2ce8b03aab6f4de5b9e5288cf8061a"
+    },
+    {
+      "experiment": "R7-2",
+      "mode": "rate_guard",
+      "workbook": "R7-2_未完成.xlsm",
+      "point_status": {
+        "缺失": 28
+      },
+      "server_csv": "R7-2/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "6c1a9004632762f181eda1af8256ca5bb7107f734c996b3ef7a84030fb179da1"
+    },
+    {
+      "experiment": "R8-12",
+      "mode": "r8_trim_sparse_max",
+      "workbook": "R8-12_未完成.xlsm",
+      "point_status": {
+        "缺失": 28
+      },
+      "server_csv": "R8-12/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "6c1a9004632762f181eda1af8256ca5bb7107f734c996b3ef7a84030fb179da1"
+    },
+    {
+      "experiment": "R9-3",
+      "mode": "r9_axis_sparse",
+      "workbook": "R9-3_未完成.xlsm",
+      "point_status": {
+        "缺失": 28
+      },
+      "server_csv": "R9-3/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "6c1a9004632762f181eda1af8256ca5bb7107f734c996b3ef7a84030fb179da1"
+    },
+    {
+      "experiment": "R14-9",
+      "mode": "r14_fixed_threequarter",
+      "workbook": "R14-9_未完成.xlsm",
+      "point_status": {
+        "缺失": 28
+      },
+      "server_csv": "R14-9/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "6c1a9004632762f181eda1af8256ca5bb7107f734c996b3ef7a84030fb179da1"
+    },
+    {
+      "experiment": "R14-10",
+      "mode": "r14_g2_pair2_equal",
+      "workbook": "R14-10_未完成.xlsm",
+      "point_status": {
+        "缺失": 28
+      },
+      "server_csv": "R14-10/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "6c1a9004632762f181eda1af8256ca5bb7107f734c996b3ef7a84030fb179da1"
+    },
+    {
+      "experiment": "R15-2",
+      "mode": "r15_g_eq_k2",
+      "workbook": "R15-2_未完成.xlsm",
+      "point_status": {
+        "缺失": 28
+      },
+      "server_csv": "R15-2/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "6c1a9004632762f181eda1af8256ca5bb7107f734c996b3ef7a84030fb179da1"
+    },
+    {
+      "experiment": "R15-3",
+      "mode": "r15_g_eq_k3",
+      "workbook": "R15-3_未完成.xlsm",
+      "point_status": {
+        "缺失": 28
+      },
+      "server_csv": "R15-3/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "6c1a9004632762f181eda1af8256ca5bb7107f734c996b3ef7a84030fb179da1"
+    },
+    {
+      "experiment": "R15-17",
+      "mode": "r15_g_sp_k3",
+      "workbook": "R15-17_未完成.xlsm",
+      "point_status": {
+        "缺失": 28
+      },
+      "server_csv": "R15-17/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "6c1a9004632762f181eda1af8256ca5bb7107f734c996b3ef7a84030fb179da1"
+    },
+    {
+      "experiment": "R15-14",
+      "mode": "r15_d_eq_k3",
+      "workbook": "R15-14_未完成.xlsm",
+      "point_status": {
+        "缺失": 28
+      },
+      "server_csv": "R15-14/AJ2017_2.csv",
+      "server_identity_label": "目录及计划匹配",
+      "server_csv_sha256": "6c1a9004632762f181eda1af8256ca5bb7107f734c996b3ef7a84030fb179da1"
+    }
+  ],
+  "remote_binaries_frames_and_hashes_verified": false
+}

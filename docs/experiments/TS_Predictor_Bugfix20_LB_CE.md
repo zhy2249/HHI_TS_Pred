@@ -2,6 +2,8 @@
 
 2026-12-01 按编码时间优先级调整为 `nonexpert-v2`。LB 半帧 Class CE，20 个测试方法各 28 个 RD 点，共 560 点。正式对照为独立修复版 Current。Fixed-NoPred 占一个测试名额。
 
+2026-12-02 已收到 215 个有效点，5 组完成 CE。完整方法与部分方法按各自覆盖登记。[首批分析](TS_Predictor_Bugfix20_Partial_20261202.md) · [修复版数值明细](results/bugfix20_lb_ce/README.md)
+
 ## 从上一版移出的任务
 
 上一版的 20 项中有 **7 个专家选择方法**。R9-9 在当前点计算 A/B/C 动作，必要时用同 CG 已编码邻居重算各专家并累计验证损失。R10-3 加入 fractional 平局裁决，R11-2 按查询上下文裁决。R12-1、R12-3、R12-4、R12-11 延续同类多专家验证，R12-3 还可加入 Current 作为第四个动作。七项全部移出本轮编译、打包和提交清单。[R9 的专家分支](../../source/Lib/CommonLib/ContextModelling.cpp#L225) · [R10](../../source/Lib/CommonLib/TsR10Prediction.h) · [R11](../../source/Lib/CommonLib/TsR11Prediction.h) · [R12 的优化实现](../../source/Lib/CommonLib/TsR12Exact.h)

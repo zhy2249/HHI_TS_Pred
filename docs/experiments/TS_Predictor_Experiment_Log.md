@@ -6,6 +6,12 @@
 仅数值查询见 [实验结果台账](TS_Predictor_Results_Ledger.md) 和 [逐序列/逐 QP 明细](results/README.md)：记录码率、PSNR 与 BD-rate，不含分析。
 本文件继续记录实验过程、来源核验、分析与决策；收到新结果时同步更新结果台账。
 
+## 2026-12-02 修复版 Current 首批 LB CE 回传
+
+收到 20 份分表和总表。逐点核对 Test、总表与各分表 Reference，独立 Current CSV 的 28 个 RD 元组全部一致。215/560 点通过，5 组 CE 完整、6 组部分、9 组待数据。修复版的四点及逐 QP 分量 BD-rate 已单列，历史数据沿用原参考。[本轮数据登记](results/bugfix20_lb_ce/README.md)
+
+Fixed-NoPred、R6-2 的 CE 分别为 −0.07398%、−0.06790%。R6-2 的四个逐 QP 均值均改善，R3-1 的历史收益在 PartyScene 和 Johnny 反转，两条合计解释 CE 跨版本变化的 +0.1411 个百分点。R13-1 在 C 类改善、E 类退化。优先等待正在收集的 CE，扩 B 的首选是 Fixed-NoPred 和 R6-2。两者修复版 BCE 与同机复杂度待测。[按序列、QP 和分量分析](TS_Predictor_Bugfix20_Partial_20261202.md)
+
 ## 2026-12-02 汇总服务器实验工作簿
 
 按本轮 20 组 LB CE 目录采集 `AJ2017_2.csv`，每组输出 JVET 模板副本，同目录生成可独立阅读的 `汇总.xlsx`。通过的本地验证覆盖完整、缺失、失败、无效 RD、未完成组补齐、模板旧值及重复点保护。已在仅部署单文件入口、两个原有配置模块和模板的临时目录核验全部 20 组的输出。[使用说明](../../scripts/bugfix20/README.md#汇总当前结果)

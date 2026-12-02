@@ -1,14 +1,14 @@
 # TS predictor 实验结果台账
 
-最后更新于 2026-12-01。下列历史 LB 数值均以修复前 Current 为参考。
+最后更新于 2026-12-02。修复版 Current 的复测单独登记。历史 LB 数值各自保留修复前 Current 参考。
 
 本文件仅记录实验标识、测试范围、数值结果和数据状态，不记录算法分析或后续建议。
-已登记固定 predictor、条件/历史选择及 R2～R15 的 117 组方法。本次核对 R13 两组的 B，并登记入选复测的四个 R15 的历史 LB CE。
+历史库已登记固定 predictor、条件/历史选择及 R2～R15 的 117 组方法。修复版复测的首批数据见下表。
 逐点与逐序列查询见 [详细数据索引](results/README.md)：每组按配置、序列、QP 记录码率、Y/U/V PSNR，
 并列 Current 参考点，提供逐序列分量 BD-rate 和 6:1:1 加权 BD-rate。
 
-- [全部逐 QP 数据 CSV](results/rd_points.csv) 共 3,796 条，含 3,728 实测、16 历史 anchor 补点、52 缺失点。
-- [全部逐序列 BD-rate CSV](results/sequence_bdrate.csv) 共 949 条，904 条可计算（889 完整实测、15 含历史补点），另 44 条缺点、1 条参考点未通过。
+- [修复前逐 QP 数据 CSV](results/rd_points.csv) 共 3,796 条，含 3,728 实测、16 历史 anchor 补点、52 缺失点。
+- [修复前逐序列 BD-rate CSV](results/sequence_bdrate.csv) 共 949 条，904 条可计算（889 完整实测、15 含历史补点），另 44 条缺点、1 条参考点未通过。
 - [类别汇总 CSV](results/group_summary.csv) 与 [源表、单元格和文件指纹核验](results/sources.json)。
 - [QP 分析逐序列 CSV](results/qp_bdrate.csv) 与 [QP 分析类别汇总 CSV](results/qp_group_summary.csv) 覆盖 R3/R6/R13/R14 及已登记的四个 R15，汇总见[第18节](#qp-analysis)。
 - 按轮次浏览：[固定 predictor](results/fixed.md)、[条件选择](results/conditional.md)、[R2](results/r2.md)、[R3](results/r3.md)、[R4](results/r4.md)、[R5](results/r5.md)、[R6](results/r6.md)、[R7](results/r7.md)、[R8](results/r8.md)、[R9](results/r9.md)、[R10](results/r10.md)、[R11](results/r11.md)、[R12](results/r12.md)、[R13](results/r13.md)、[R14](results/r14.md)。
@@ -21,6 +21,20 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 复制指纹全部一致；原件保留。三对300帧文件及既有17帧前缀共1834帧/观察状态，on/off均通过，
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
+
+## 修复版 Current 的 LB CE 复测
+
+2026-12-02 收件。对照为 `anchor_bugfix_20261201`。全轮 20 组共 560 点，本次 215 个有效实测点、345 个空位、零补点。36/140 条序列曲线四个 QP 齐全。表中单位为 %，CE 的七条序列等权。[实测点、源表行号与指纹](results/bugfix20_lb_ce/README.md)
+
+| 实验 | 实测点 | CE Y | CE U | CE V | C 6:1:1 | E 6:1:1 | CE 6:1:1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Fixed-NoPred | 28 | −0.011037 | −0.032337 | −0.493306 | −0.127252 | −0.002957 | −0.073983 |
+| R6-2 | 28 | +0.011670 | −0.189910 | −0.423315 | −0.084112 | −0.046285 | −0.067901 |
+| R13-1 | 28 | −0.012545 | +0.006448 | −0.136404 | −0.099250 | +0.072476 | −0.025653 |
+| R3-2 | 28 | +0.008577 | +0.191674 | +0.108455 | −0.030010 | +0.142561 | +0.043949 |
+| R3-1 | 28 | +0.033655 | +0.108573 | +0.058501 | −0.026202 | +0.142561 | +0.046125 |
+
+部分组每组计划 28 点。Fixed-Directional、R2-2、R6-3、R6-5、R13-2、R7-1 分别收到 20、21、17、12、4、1 点。R7-2、R8-12、R9-3、R14-9、R14-10 和四个入选的 R15 各为 0 点。本轮 Class B 尚无实测。逐 QP 仅替换目标点，已计算 215 条逐序列 QP 结果，345 条留空。[四点与 QP 分量 BD-rate](results/bugfix20_lb_ce/bdrate.csv)
 
 ## 记录口径
 
