@@ -1,0 +1,13 @@
+order,run_id,experiment,scope,runtime,macro,macro_value,master_value,planned_rd_points,source_commit,status
+1,CE_R14-8,R14-8,CE,r14_fixed_quarter,JVET_BJUT_TS_R14_MODE,8,1,28,5d5e20a072e5cc8a58de1474d3b0b0d1e7cec442,planned
+2,CE_R14-3,R14-3,CE,r14_g2_none_half,JVET_BJUT_TS_R14_MODE,3,1,28,5d5e20a072e5cc8a58de1474d3b0b0d1e7cec442,planned
+3,CE_R14-12,R14-12,CE,r14_g2_pair2_half,JVET_BJUT_TS_R14_MODE,12,1,28,5d5e20a072e5cc8a58de1474d3b0b0d1e7cec442,planned
+4,CE_R14-13,R14-13,CE,r14_g4_pair2_half,JVET_BJUT_TS_R14_MODE,13,1,28,5d5e20a072e5cc8a58de1474d3b0b0d1e7cec442,planned
+5,CE_R14-11,R14-11,CE,r14_g4_pair2_equal,JVET_BJUT_TS_R14_MODE,11,1,28,5d5e20a072e5cc8a58de1474d3b0b0d1e7cec442,planned
+6,CE_R15-13,R15-13,CE,r15_d_eq_k2,JVET_BJUT_TS_R15_MODE,13,1,28,5d5e20a072e5cc8a58de1474d3b0b0d1e7cec442,planned
+7,CE_R15-7,R15-7,CE,r15_n_eq_k3,JVET_BJUT_TS_R15_MODE,7,1,28,5d5e20a072e5cc8a58de1474d3b0b0d1e7cec442,planned
+8,CE_R15-18,R15-18,CE,r15_n_sp_k3,JVET_BJUT_TS_R15_MODE,18,1,28,5d5e20a072e5cc8a58de1474d3b0b0d1e7cec442,planned
+9,CE_R14-5,R14-5,CE,r14_g2_none_zero,JVET_BJUT_TS_R14_MODE,5,1,28,5d5e20a072e5cc8a58de1474d3b0b0d1e7cec442,planned
+10,CE_R8-9,R8-9,CE,r8_trim_cost,JVET_BJUT_TS_R8_MODE,9,1,28,5d5e20a072e5cc8a58de1474d3b0b0d1e7cec442,planned
+B1,B_R13-2,R13-2,B,r13_keep_hit_spatial,JVET_BJUT_TS_R13_MODE,2,1,20,5d5e20a072e5cc8a58de1474d3b0b0d1e7cec442,planned
+B2,B_Fixed-NoPred,Fixed-NoPred,B,nopred,JVET_BJUT_TS_FIXED_NOPRED,1,1,20,5d5e20a072e5cc8a58de1474d3b0b0d1e7cec442,planned

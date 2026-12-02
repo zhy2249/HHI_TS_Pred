@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [下一批10组CE＋2组B：冻结名单、双目标与脚本交接（2026-12-02）](TS_Predictor_Next10CE_2B_20261202.md) · [方法清单](results/bugfix_next10ce_2b_20261202/catalog.csv)
+
 - [给脚本窗口的实验需求模板](Codec_Experiment_Script_Handoff.md) · [编译、批量提交、续跑、收表与回传规范](../../scripts/README_批量测试规范.md)
 - [修复版 Current 第二批 LB CE 分析（454 点、12 组完整，2026-12-02 18:38）](TS_Predictor_Bugfix20_Second_20261202.md) · [逐序列、逐 QP 及方法间直接比较](results/bugfix20_lb_ce_20261202_1838/README.md)
 - [修复前后联合分析：方法有效性、未完成预测与双目标测试顺序](TS_Predictor_Two_Anchor_Robustness_20261202.md) · [配对数据、预测情景与复现脚本](results/two_anchor_20261202/README.md)
