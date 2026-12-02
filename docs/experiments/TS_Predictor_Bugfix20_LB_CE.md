@@ -4,7 +4,7 @@
 
 2026-12-01 按编码时间优先级调整为 `nonexpert-v2`。LB 半帧 Class CE，20 个测试方法各 28 个 RD 点，共 560 点。正式对照为独立修复版 Current。Fixed-NoPred 占一个测试名额。
 
-2026-12-02 已收到 215 个有效点，5 组完成 CE。完整方法与部分方法按各自覆盖登记。[首批分析](TS_Predictor_Bugfix20_Partial_20261202.md) · [修复版数值明细](results/bugfix20_lb_ce/README.md)
+2026-12-02 18:38 已收到 454 个有效点，12 组完成 CE。上午首批为 215 点和 5 组完整 CE。[第二批分析](TS_Predictor_Bugfix20_Second_20261202.md) · [逐点及逐 QP 数值](results/bugfix20_lb_ce_20261202_1838/README.md) · [首批分析](TS_Predictor_Bugfix20_Partial_20261202.md)
 
 ## 从上一版移出的任务
 
