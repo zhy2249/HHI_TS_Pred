@@ -5,6 +5,7 @@
 
 ## 常用入口
 
+- [给脚本窗口的实验需求模板](Codec_Experiment_Script_Handoff.md) · [编译、批量提交、续跑、收表与回传规范](../../scripts/README_批量测试规范.md)
 - [修复前后联合分析：方法有效性、未完成预测与双目标测试顺序](TS_Predictor_Two_Anchor_Robustness_20261202.md) · [配对数据、预测情景与复现脚本](results/two_anchor_20261202/README.md)
 - [修复版 Current 的首批 LB CE 结果分析（2026-12-02）](TS_Predictor_Bugfix20_Partial_20261202.md) · [逐点、逐序列与逐 QP 数值](results/bugfix20_lb_ce/README.md)
 - [修复版 Current 的 20 组非专家 LB CE 复测清单、选择依据与提交验收](TS_Predictor_Bugfix20_LB_CE.md) · [离线编译与提交](../../scripts/bugfix20/README.md) · [服务器结果汇总](../../scripts/bugfix20/README.md#汇总当前结果)
