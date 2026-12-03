@@ -1,0 +1,187 @@
+{
+  "head": "b29a351f86569426299fc79048560d5cbddbeaa1",
+  "data_commit": "e893fb9a1f2e8d8900c991cf014ce5bb9aa202f1",
+  "scope": "Read-only inventory, source complexity review and future plan. No new RD data.",
+  "files": [
+    {
+      "path": "docs/experiments/Codec_Experiment_Script_Handoff.md",
+      "git_blob_sha1": "753f1298f3a728c3016f0dd3a6e69e4e8aa082f5",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/docs/experiments/Codec_Experiment_Script_Handoff.md"
+    },
+    {
+      "path": "docs/experiments/TS_Predictor_Experiment_Log.md",
+      "git_blob_sha1": "efd545802931ef63a7b40b651bdff9795af1663c",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/docs/experiments/TS_Predictor_Experiment_Log.md"
+    },
+    {
+      "path": "docs/experiments/TS_Predictor_R12_Exact_Optimization.md",
+      "git_blob_sha1": "1858b1cb6f5c2e9a62082d164ddc9ea5d3c9b963",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/docs/experiments/TS_Predictor_R12_Exact_Optimization.md"
+    },
+    {
+      "path": "docs/experiments/TS_Predictor_R14_LB_CE_Analysis_20261024.md",
+      "git_blob_sha1": "2f96c9226cdcfdaa0ebadc36697cca654ce40dfb",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/docs/experiments/TS_Predictor_R14_LB_CE_Analysis_20261024.md"
+    },
+    {
+      "path": "docs/experiments/TS_Predictor_R15_Codec_Implementation.md",
+      "git_blob_sha1": "83622ccc1c49dc1f1a551ef91147f7454c005840",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/docs/experiments/TS_Predictor_R15_Codec_Implementation.md"
+    },
+    {
+      "path": "docs/experiments/TS_Predictor_R15_Implementation.md",
+      "git_blob_sha1": "dba425dc9b1b103e1cfef626c979366c72046c6d",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/docs/experiments/TS_Predictor_R15_Implementation.md"
+    },
+    {
+      "path": "docs/experiments/TS_Predictor_R3_LB_CE_Results_20260920.md",
+      "git_blob_sha1": "0c9a8097410de441c9ce26147e256eae162cb4c7",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/docs/experiments/TS_Predictor_R3_LB_CE_Results_20260920.md"
+    },
+    {
+      "path": "docs/experiments/TS_Predictor_R8_First7_Results_20260926.md",
+      "git_blob_sha1": "789535fada7530f3ae9dbddbb61f69893524f47f",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/docs/experiments/TS_Predictor_R8_First7_Results_20260926.md"
+    },
+    {
+      "path": "docs/experiments/results/bugfix_20261203/overview.csv",
+      "git_blob_sha1": "df9aa1026c8fe29be16150fc9e0f2868e12ce82e",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/docs/experiments/results/bugfix_20261203/overview.csv"
+    },
+    {
+      "path": "docs/experiments/results/current_assessment_20261203/method_results.csv",
+      "git_blob_sha1": "ee59a5004c2edb6e7337554ccbd3977e68b7c7c0",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/docs/experiments/results/current_assessment_20261203/method_results.csv"
+    },
+    {
+      "path": "docs/experiments/results/group_summary.csv",
+      "git_blob_sha1": "53cd13aebb0805ce9d8321516be8581a7a9f0548",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/docs/experiments/results/group_summary.csv"
+    },
+    {
+      "path": "docs/experiments/results/sequence_bdrate.csv",
+      "git_blob_sha1": "a2ae5312fdd0fe00445d4503216f1d6c98b565ab",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/docs/experiments/results/sequence_bdrate.csv"
+    },
+    {
+      "path": "scripts/README_批量测试规范.md",
+      "git_blob_sha1": "7948b73ef5fc0dc88d8e647d2443afe7489d197c",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/scripts/README_批量测试规范.md"
+    },
+    {
+      "path": "scripts/ts_predictor_naming.py",
+      "git_blob_sha1": "cc71c36157985e2783dc607205a2d14344a2337b",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/scripts/ts_predictor_naming.py"
+    },
+    {
+      "path": "scripts/ts_results_ledger.py",
+      "git_blob_sha1": "0689b5dee5a14e613b15de286b48e9c6e0150bfb",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/scripts/ts_results_ledger.py"
+    },
+    {
+      "path": "source/Lib/CommonLib/ContextModelling.cpp",
+      "git_blob_sha1": "9a9ee336110b92384517cee1e769c7765d60e6ff",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/ContextModelling.cpp"
+    },
+    {
+      "path": "source/Lib/CommonLib/ContextModelling.h",
+      "git_blob_sha1": "3e6b04bc38a002f14950d8ce8770edd1c4e86586",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/ContextModelling.h"
+    },
+    {
+      "path": "source/Lib/CommonLib/QuantRDOQ.cpp",
+      "git_blob_sha1": "4b82ea7bac2be910a3f4f9055c4f802405e77c50",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/QuantRDOQ.cpp"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsFixedPrediction.h",
+      "git_blob_sha1": "19c915acc95890363673aa467f4135e452181e35",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/TsFixedPrediction.h"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsMultiMapping.h",
+      "git_blob_sha1": "fee61b648dd6f396f81de517c58780fdd40beab9",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/TsMultiMapping.h"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR10Prediction.h",
+      "git_blob_sha1": "d006a12557670f16e0b1afb920a13d90cfdca69d",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/TsR10Prediction.h"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR11Prediction.h",
+      "git_blob_sha1": "3f4887d697a0f096e35b8aba510662ce97726bb0",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/TsR11Prediction.h"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR12Exact.h",
+      "git_blob_sha1": "61155c61d3d3a7415cf27e9039ee4c6acd0a772e",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/TsR12Exact.h"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR12Prediction.h",
+      "git_blob_sha1": "dfc0e342a94865b04c33b2e227661dc8865b02a0",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/TsR12Prediction.h"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR13Prediction.h",
+      "git_blob_sha1": "7d84064b5a2105570395080ac645b3db7c80816e",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/TsR13Prediction.h"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR14Prediction.h",
+      "git_blob_sha1": "3d3c6fad3003c68fa171eeeebfa0d97f6e1c085f",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/TsR14Prediction.h"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR36Exact.h",
+      "git_blob_sha1": "3b0efb91d6b76c877624a1aec46963e9de76293c",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/TsR36Exact.h"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR4Prediction.h",
+      "git_blob_sha1": "ae9008bfd63680dbab695f9957d5a606aae4dc54",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/TsR4Prediction.h"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR5Prediction.h",
+      "git_blob_sha1": "89dde38e52917d2eaa197ba6759cdcc7b57d89fa",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/TsR5Prediction.h"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR8Prediction.h",
+      "git_blob_sha1": "520fad0f11443d3a0c2c667292538272e0e31ba8",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/TsR8Prediction.h"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR9Prediction.h",
+      "git_blob_sha1": "ca66852303eb30daa5874c818083905f6ede4576",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/TsR9Prediction.h"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsRateCost.h",
+      "git_blob_sha1": "32875d5a6ea4c57e4ee50c2d4cd30cada2efa28c",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/TsRateCost.h"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsRateReplay.h",
+      "git_blob_sha1": "8ebe5a11773935c3885f2440702dd559a271c06a",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/TsRateReplay.h"
+    },
+    {
+      "path": "source/Lib/CommonLib/TypeDef.h",
+      "git_blob_sha1": "daba67a2e9176092bb44143ea5b86d143c9494ee",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/CommonLib/TypeDef.h"
+    },
+    {
+      "path": "source/Lib/DecoderLib/CABACReader.cpp",
+      "git_blob_sha1": "7baf97be17bba2a6f75690bb23d54ceee236dd33",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/DecoderLib/CABACReader.cpp"
+    },
+    {
+      "path": "source/Lib/EncoderLib/CABACWriter.cpp",
+      "git_blob_sha1": "21a4105e5f1744e91776f8531ebb5a744fd05177",
+      "url": "https://github.com/zhy2249/HHI_TS_Pred/blob/b29a351f86569426299fc79048560d5cbddbeaa1/source/Lib/EncoderLib/CABACWriter.cpp"
+    }
+  ]
+}

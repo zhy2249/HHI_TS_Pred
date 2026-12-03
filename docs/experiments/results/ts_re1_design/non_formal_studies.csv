@@ -1,0 +1,9 @@
+study,status,count_in_its_own_unit,members,source,counting_boundary
+TS-001 fixed candidates,counterfactual_only,6,NoPred;Current;Left;Above;Min;Mean,docs/experiments/TS_Adaptive_Predictor_Experiment_Design.md,Six fixed-q conditional/path columns; includes Current and reused NoPred; not six new codec modes.
+TS-001 causal selectors,counterfactual_only,5,previous_winner;cumulative;recency;confidence;simple,docs/experiments/TS_Adaptive_Predictor_Experiment_Design.md,Five fixed-q replay selectors; not the five N1/N2/A1/A2/A3 closed-loop methods.
+TS-RULE-SUITE-v1,conditional_replay_only,61,61 frozen rules,docs/experiments/TS_Predictor_Rule_Lab_Results_20261026.md,"96 source streams shared between rules; fractional-bit replay, no new EncoderApp RD."
+R15 audit columns,overlap_with_public_codec_modes,21,CURRENT;STATIC_EQ;STATIC_SP;R15-1..18,docs/experiments/TS_Predictor_R15_Implementation.md,3 existing controls plus 18 already-counted codec modes; no additional 21 methods.
+G3=q32_conf2,unimplemented_old_design,1,q32_conf2,docs/experiments/TS_Conditional_Predictor_Experiment_Design.md,Explicitly unimplemented; not A3=q32_ewma.
+Post-R6 Y sparse,unimplemented_draft,3,Y-sparse-max;Y-sparse-n1;Y-sparse-n2,docs/experiments/TS_Predictor_Post_R6_Plan_20260924.md,"Design labels, not accepted current CLI modes; planned failure rules do not prove a past stop."
+R10-0 cache,equivalent_implementation_option,1,R9-9 plus R10_CACHE=1,docs/experiments/TS_Predictor_R10_Implementation.md,"Engineering cache switch, not a BD-rate algorithm group."
+Post-R6 parameter directions,historical_direction_stop,3,sum-mincost scan;identity-saving trim scan;more mean/median sparse choices,docs/experiments/TS_Predictor_Post_R6_Plan_20260924.md,Three direction labels overlap R6 mode decisions; do not add to stopped-method count.

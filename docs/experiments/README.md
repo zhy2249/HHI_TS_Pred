@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [TS-RE1：132方法盘点、历史停止决策与下一轮20 CE＋2 B](TS_Predictor_RE1_Inventory_and_Plan_20261203.md) · [冻结执行表与132方法状态](results/ts_re1_design/README.md)
+
 - [当前修复版：收益机制与复杂度联合判断（2026-12-03数据）](TS_Predictor_Current_Gains_Complexity_20261203.md) · [直接对照、同节点计时与缺点情景](results/current_assessment_20261203/README.md)
 
 - [原 20 组 LB CE 终版与新 10 组首次回传（2026-12-03）](TS_Predictor_Bugfix20_Next10_Results_20261203.md) · [逐点、逐 QP 及方法间配对](results/bugfix_20261203/README.md)

@@ -1,0 +1,17 @@
+family,implemented_modes,historical_native_complete,historical_imputed_complete,historical_partial,historical_none,repaired_complete,repaired_partial,repaired_none,historical_only,never_formal_rd
+fixed,3,3,0,0,0,2,0,1,1,0
+R1_conditional,5,2,2,1,0,0,0,5,5,0
+R2,4,4,0,0,0,1,0,3,3,0
+R3,4,4,0,0,0,2,0,2,2,0
+R4,6,6,0,0,0,0,0,6,6,0
+R5,2,2,0,0,0,0,0,2,2,0
+R6,7,7,0,0,0,3,0,4,4,0
+R7,2,2,0,0,0,2,0,0,0,0
+R8,24,22,2,0,0,1,1,22,22,0
+R9,13,13,0,0,0,1,0,12,12,0
+R10,7,5,1,0,1,0,0,7,6,1
+R11,8,8,0,0,0,0,0,8,8,0
+R12,12,12,0,0,0,0,0,12,12,0
+R13,2,2,0,0,0,2,0,0,0,0
+R14,15,14,0,1,0,7,1,7,7,0
+R15,18,4,0,0,14,7,0,11,0,11

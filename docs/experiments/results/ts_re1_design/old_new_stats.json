@@ -1,0 +1,27 @@
+{
+  "all": {
+    "n": 25,
+    "pearson": -0.19179330499802066,
+    "spearman": -0.22999999999999998,
+    "sign_flips": 5,
+    "old_gain_to_loss": 4,
+    "old_loss_to_gain": 1
+  },
+  "drop_R3_2": {
+    "n": 24,
+    "pearson": -0.1530390918202472,
+    "spearman": -0.16695652173913042,
+    "sign_flips": 4,
+    "old_gain_to_loss": 3,
+    "old_loss_to_gain": 1
+  },
+  "drop_R3_family": {
+    "n": 23,
+    "pearson": -0.03099467407563467,
+    "spearman": -0.07608695652173912,
+    "sign_flips": 3,
+    "old_gain_to_loss": 2,
+    "old_loss_to_gain": 1
+  },
+  "caution": "这些是历史选择过、机制相关的方法集合；不是随机抽样，不估计翻转概率或未来收益。跨版本差异不是纯随机噪声。"
+}
