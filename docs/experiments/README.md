@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [当前修复版：收益机制与复杂度联合判断（2026-12-03数据）](TS_Predictor_Current_Gains_Complexity_20261203.md) · [直接对照、同节点计时与缺点情景](results/current_assessment_20261203/README.md)
+
 - [原 20 组 LB CE 终版与新 10 组首次回传（2026-12-03）](TS_Predictor_Bugfix20_Next10_Results_20261203.md) · [逐点、逐 QP 及方法间配对](results/bugfix_20261203/README.md)
 - [下一批10组CE＋2组B：冻结名单、双目标与脚本交接（2026-12-02）](TS_Predictor_Next10CE_2B_20261202.md) · [方法清单](results/bugfix_next10ce_2b_20261202/catalog.csv)
 

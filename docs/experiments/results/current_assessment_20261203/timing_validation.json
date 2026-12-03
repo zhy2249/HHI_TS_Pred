@@ -1,0 +1,9 @@
+{
+  "source_head": "e893fb9a1f2e8d8900c991cf014ce5bb9aa202f1",
+  "next10_pass_points": 276,
+  "same_node_rule": "same sequence + QP + identical nonempty node_group; no anchor node is available",
+  "pairing_scope": "only within Next10; never infer a node for Bugfix20 or historical Current",
+  "timing_scope": "observational sums/medians; no controlled load or repeated independent encodes; decoder seconds kept separate",
+  "registered_pair_checks": 4,
+  "maximum_registered_pair_ratio_gap_pct": 1.4210854715202004e-14
+}

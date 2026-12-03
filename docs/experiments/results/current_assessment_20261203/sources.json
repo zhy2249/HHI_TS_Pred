@@ -1,0 +1,102 @@
+{
+  "source_commit": "e893fb9a1f2e8d8900c991cf014ce5bb9aa202f1",
+  "repository": "zhy2249/HHI_TS_Pred",
+  "branch": "codex/ts-predictor-bugfix-anchor",
+  "inputs": [
+    {
+      "path": "docs/experiments/results/bugfix_20261203/paired_methods.csv",
+      "git_blob_sha": "234de0a30c8757995325d865f1f64a4c367a1ce9"
+    },
+    {
+      "path": "docs/experiments/results/bugfix_20261203/bugfix20/rd_points.csv",
+      "git_blob_sha": "eda066ab06b41a9b78fd937aa088eef4fcbfce9d"
+    },
+    {
+      "path": "docs/experiments/results/bugfix_20261203/bugfix20/bdrate.csv",
+      "git_blob_sha": "ee11d8bca226615b47468d8811ffabfc9fc37228"
+    },
+    {
+      "path": "docs/experiments/results/bugfix_20261203/next10/rd_points.csv",
+      "git_blob_sha": "ada5d34fce7811d13f90ca267a0ad32c3184a58a"
+    },
+    {
+      "path": "docs/experiments/results/bugfix_20261203/next10/bdrate.csv",
+      "git_blob_sha": "90af4a0e559537c3db44fed5ca72e5dee5d6b63e"
+    },
+    {
+      "path": "docs/experiments/results/bugfix_20261203/overview.csv",
+      "git_blob_sha": "df9aa1026c8fe29be16150fc9e0f2868e12ce82e"
+    },
+    {
+      "path": "docs/experiments/results/rd_points.csv",
+      "git_blob_sha": "9faca28d926a526071504ae6bd78d3a6d1afba04"
+    }
+  ],
+  "code_evidence": [
+    {
+      "path": "source/Lib/CommonLib/ContextModelling.cpp",
+      "git_blob_sha": "9a9ee336110b92384517cee1e769c7765d60e6ff"
+    },
+    {
+      "path": "source/Lib/CommonLib/ContextModelling.h",
+      "git_blob_sha": "3e6b04bc38a002f14950d8ce8770edd1c4e86586"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsFixedPrediction.h",
+      "git_blob_sha": "19c915acc95890363673aa467f4135e452181e35"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsMultiMapping.h",
+      "git_blob_sha": "fee61b648dd6f396f81de517c58780fdd40beab9"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR13Prediction.h",
+      "git_blob_sha": "7d84064b5a2105570395080ac645b3db7c80816e"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR14Prediction.h",
+      "git_blob_sha": "3d3c6fad3003c68fa171eeeebfa0d97f6e1c085f"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR36Exact.h",
+      "git_blob_sha": "3b0efb91d6b76c877624a1aec46963e9de76293c"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR8Prediction.h",
+      "git_blob_sha": "520fad0f11443d3a0c2c667292538272e0e31ba8"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsRateCost.h",
+      "git_blob_sha": "32875d5a6ea4c57e4ee50c2d4cd30cada2efa28c"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsRateReplay.h",
+      "git_blob_sha": "8ebe5a11773935c3885f2440702dd559a271c06a"
+    },
+    {
+      "path": "source/Lib/DecoderLib/CABACReader.cpp",
+      "git_blob_sha": "7baf97be17bba2a6f75690bb23d54ceee236dd33"
+    },
+    {
+      "path": "source/Lib/DecoderLib/CABACReader.h",
+      "git_blob_sha": "9c6bebc5327af34795f001ea493c2c26d41d9878"
+    },
+    {
+      "path": "source/Lib/EncoderLib/CABACWriter.cpp",
+      "git_blob_sha": "21a4105e5f1744e91776f8531ebb5a744fd05177"
+    },
+    {
+      "path": "source/Lib/EncoderLib/CABACWriter.h",
+      "git_blob_sha": "accc9cbcf4a2b0d104229e960f879b4f4e74550e"
+    },
+    {
+      "path": "source/Lib/EncoderLib/EncSlice.cpp",
+      "git_blob_sha": "5b332aed9402d829b320a9bdf1c6eb78db6b46ec"
+    },
+    {
+      "path": "source/Lib/EncoderLib/EncSlice.h",
+      "git_blob_sha": "9aa2937e7333db51a27b8b42da37456d1dc47a9f"
+    }
+  ]
+}
+
