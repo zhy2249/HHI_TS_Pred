@@ -1,0 +1,58 @@
+{
+  "head": "c7ac9afb53053f97cea80a884ef19609c63b78b7",
+  "ce_planned_methods": 50,
+  "ce_measured_points": 1112,
+  "ce_complete_methods": 39,
+  "ce_partial_methods": 1,
+  "ce_no_complete_methods": 10,
+  "ce_complete_sequence_curves": 278,
+  "unchanged_previously_measured_duplicates": 52,
+  "re1_full_methods_compared": 9,
+  "max_re1_bd_difference_pp": 8.115730310009894e-14,
+  "direct_full_pairs_compared": 15,
+  "max_direct_pair_component_difference_pp": 6.468436897222318e-14,
+  "all_complete_ce_compared": 39,
+  "max_all_complete_ce_difference_pp": 8.115730310009894e-14,
+  "old_new": {
+    "paired_native_complete_methods": 35,
+    "spearman": -0.34257703081232493,
+    "kendall_tau": -0.253781512605042,
+    "historical_gain_now_loss": [
+      "R7-2",
+      "R14-8",
+      "R3-2",
+      "R3-1"
+    ],
+    "historical_loss_now_gain": [
+      "R14-12",
+      "R14-1"
+    ],
+    "same_sign": 29
+  },
+  "b_current_registered_points": 20,
+  "b_current_verified_latest": 18,
+  "b_current_registration_only": [
+    {
+      "sequence": "MarketPlace",
+      "qp": 22
+    },
+    {
+      "sequence": "BasketballDrive",
+      "qp": 22
+    }
+  ],
+  "b_current_newly_verified": [
+    {
+      "sequence": "BQTerrace",
+      "qp": 22
+    }
+  ],
+  "b_targets_measured": {
+    "Fixed-NoPred": 17,
+    "R13-2": 17
+  },
+  "max_b_estimate_reintegration_difference_pp": 2.1643797865067427e-13,
+  "max_b_three_point_reintegration_difference_pp": 1.4482859356235167e-13,
+  "direct_b_three_point_r13_minus_nopred_pct": -0.0025060263027656517,
+  "note": "No log time fields are exported or used to infer algorithm complexity. No estimator means are formal B/BCE acceptance results."
+}

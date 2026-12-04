@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "data_head": "c7ac9afb53053f97cea80a884ef19609c63b78b7",
+  "frozen_inputs_verified": 32,
+  "full_ce_methods": 39,
+  "new_ce": 10,
+  "new_b": 3,
+  "new_rd_points": 340,
+  "existing_ce_plan": 50,
+  "existing_outstanding": 336,
+  "no_duplicate_existing_scope_methods": true,
+  "remaining_screened": 18,
+  "macros_runtime_verified": 13,
+  "algorithm_changes": 0,
+  "new_rd_measurements": 0,
+  "encoding_jobs_launched": 0,
+  "imputation_added": 0,
+  "log_timing_used": false
+}
