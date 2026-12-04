@@ -5,6 +5,7 @@
 
 ## 常用入口
 
+- [修复版 LB Class B 首批结果与 QP22 补点分析（2026-12-04）](TS_Predictor_Bugfix_LB_B_20261204.md) · [逐序列、单 QP、补点及三点检查](results/bugfix_b_20261204/README.md)
 - [TS-RE1：132方法盘点、历史停止决策与下一轮20 CE＋2 B](TS_Predictor_RE1_Inventory_and_Plan_20261203.md) · [冻结执行表与132方法状态](results/ts_re1_design/README.md)
 
 - [当前修复版：收益机制与复杂度联合判断（2026-12-03数据）](TS_Predictor_Current_Gains_Complexity_20261203.md) · [直接对照、同节点计时与缺点情景](results/current_assessment_20261203/README.md)

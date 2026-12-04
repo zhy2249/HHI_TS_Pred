@@ -1,11 +1,15 @@
 # TS predictor 实验记录
 
-最后更新于 2026-12-03。这是本项目 TS predictor 研究的统一实验台账。
+最后更新于 2026-12-04。这是本项目 TS predictor 研究的统一实验台账。
 后续实验在本文件追加和更新，不另建互相冲突的总记录。
 
 仅数值查询见 [实验结果台账](TS_Predictor_Results_Ledger.md) 和 [逐序列/逐 QP 明细](results/README.md)：记录码率、PSNR 与 BD-rate，不含分析。
 本文件继续记录实验过程、来源核验、分析与决策；收到新结果时同步更新结果台账。
 
+
+## 2026-12-04 · 修复版 R13-2、Fixed-NoPred 的 LB B 首批结果
+
+两份 B 方法和独立 B_Current 各收到 17/20 个成功点。登记版修复 Current 的 17 个重叠 RD 元组与本轮完全匹配。按本次授权，用同表 MarketPlace、BasketballDrive、BQTerrace 的 QP22 补算各方法的四点曲线，逐 QP 分析继续保留这三个测试点空缺。R13-2 暂估 B/BCE 为 −0.003897%/−0.057332%，Fixed-NoPred 为 +0.001619%/−0.042482%。去掉所有 QP22 后，共同实测三点的 B 分别为 +0.01990%、+0.02430%。两组均主要受益于 BQTerrace，完整实测的 RitualDance、Cactus 均退化。后续取得各组剩余三个 QP22 后更新暂估。新轮 CE 已收齐 280/280 点，R8-9、R14-5 完整 CE 分别为 −0.100508%、−0.030908%。[分析报告](TS_Predictor_Bugfix_LB_B_20261204.md) · [逐点来源与复核](results/bugfix_b_20261204/README.md)
 
 ## TS-RE1：全量盘点与20 CE＋2 B再评估计划（20261203数据）
 

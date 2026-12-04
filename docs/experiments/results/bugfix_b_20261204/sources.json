@@ -1,0 +1,248 @@
+{
+  "design": "69fb4cda6281df3e21d9faa3a6c4a54bdd9c2df9",
+  "source": "5d5e20a072e5cc8a58de1474d3b0b0d1e7cec442",
+  "catalog_sha256": "3d5050a576b6c77eed43cf60333302155586bef856c6589ec66c2a0baf1b9f81",
+  "anchor_csv_sha256": "416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408",
+  "anchor_rd_sha256": "9bc040c36f515e5cd49761b53cb6dce2c3b001241a6d70874e7343bdfa4acbe6",
+  "source_tree_sha256": "5a50bf2ee738dec2e1b90a95384b4bed9e98558ad75eeb363f4986a51b4d1b48",
+  "local_files_sha256": {
+    "plans-and-sources.json": "372affc5c3d5a253c6b8815eb4ff785af4aff941ef2e3d09d6c160916a628f2b",
+    "汇总.xlsx": "4204d2fdad389e898f39a5db2e0ea2daaf2570ccbe978f287a22bb97cac5431e",
+    "CE_R14-8.xlsm": "a4c2b3f5c3b4d5a74823682263dd5b6a6679b3d5f075ca332b54ea48f740865b",
+    "CE_R14-3.xlsm": "78940d8de1b88caa2dea11f4ca44b435b4ec4ec58aa7b93296e081d205763b47",
+    "CE_R14-12.xlsm": "851e3ec304f815ec6bb9eda9d6c1c32eb313eda5e7818615825c883c3a1c00f2",
+    "CE_R14-13.xlsm": "39d2e587817dbb4f4dc6dc1cf36bfccf3a92f0395c3e04ce2be4de90136a74cb",
+    "CE_R14-11.xlsm": "9eb69289ae4b28ded9d69f2965b2f33bc6498580c771a83073d2dad99a43b745",
+    "CE_R15-13.xlsm": "2671975b8cb38ba5c96cec88b75bd658977f534586a3034a5b6ffa817bfea5f3",
+    "CE_R15-7.xlsm": "4c55b2f2b54c30670effc84e58e4bec4a702f6d32ea8ebf3fef129f6038e994c",
+    "CE_R15-18.xlsm": "908ab236235f0d42217385749ceabde5bc31fb8326a797c9bdbbcc6574fd3cfe",
+    "CE_R14-5.xlsm": "c1a0c3ee29d036c6ac67651913d1fe5721771d543c561fb377c5e4355ea44d63",
+    "CE_R8-9.xlsm": "4fdcbb38c50bf91eaa1807e53d73ec7baa90685eb4fa0a17b1b9626de93feaef",
+    "B_R13-2_未完成.xlsm": "c6360e8c9674b264fb4ef6d288ee5927c5fc03326752e80c653970340f8d56f8",
+    "B_Fixed-NoPred_未完成.xlsm": "13a4418cdf5ab334885f19d7d3eb533903ffa2c306cfd140ca355774dc24afe8"
+  },
+  "server_template_sha256": "3e5dda606666fe38dd37b5597e6ec9cf69a25d5d91e4ec11488fec786d1423f1",
+  "run_evidence": {
+    "B_Current": {
+      "mode": "current",
+      "macro": {
+        "JVET_BJUT_TS_FIXED_NOPRED": 0
+      },
+      "server_program_sha256": {
+        "DecoderApp": "45ac34e9ab2e6a85fa8c7948d8c78d5f91935dafdfe58ccc8110ec9df5e942f2",
+        "EncoderApp": "9a1edd122cde534446edb414463402a2d9d3fe13afa4c8c12f5d5d23face697d",
+        "parcat": "6ceb18f4e8bfc0055fb2913bf9812ebf7f73c74cdae50133dad385752b2d9e9c"
+      },
+      "server_csv_sha256": "20e6c3c149e601056bb1ec471a3c86ed13e38b5f84cf33a3d6e554bb85416200",
+      "accepted": 20,
+      "passed": 17,
+      "verified_frames_reported": 4750,
+      "hash_frame_checks_reported": 47500,
+      "distinct_nodes": 3
+    },
+    "CE_R14-8": {
+      "mode": "r14_fixed_quarter",
+      "macro": {
+        "JVET_BJUT_TS_R14_MODE": 8
+      },
+      "server_program_sha256": {
+        "DecoderApp": "8cba8528b1752b7917e8f92412289e09d9034223dfc8a963d3453b5b60b729fc",
+        "EncoderApp": "4e04af1c60e402517cd0df257cb1730befbe21b4c887c019bf3b7b4bfbf23f9a",
+        "parcat": "6ceb18f4e8bfc0055fb2913bf9812ebf7f73c74cdae50133dad385752b2d9e9c"
+      },
+      "server_csv_sha256": "12d415955b4d25d0d6c0a1a14729813644540c1e745cc6078e871b21ead1871b",
+      "accepted": 28,
+      "passed": 28,
+      "verified_frames_reported": 7400,
+      "hash_frame_checks_reported": 74000,
+      "distinct_nodes": 3
+    },
+    "CE_R14-3": {
+      "mode": "r14_g2_none_half",
+      "macro": {
+        "JVET_BJUT_TS_R14_MODE": 3
+      },
+      "server_program_sha256": {
+        "DecoderApp": "a88d339c4b71d5f9180510a50e0dcd25cd3bb3f5d74e2b49ddad1273f27ace23",
+        "EncoderApp": "e6815b6f4cb4cdbec5b49850d8dc619e0e31c295c5d8b3506819fd54f7ba20f8",
+        "parcat": "6ceb18f4e8bfc0055fb2913bf9812ebf7f73c74cdae50133dad385752b2d9e9c"
+      },
+      "server_csv_sha256": "287e0e0771659bfda845a62e25193b3f43108fd38af10b754d668bad19ebf161",
+      "accepted": 28,
+      "passed": 28,
+      "verified_frames_reported": 7400,
+      "hash_frame_checks_reported": 74000,
+      "distinct_nodes": 3
+    },
+    "CE_R14-12": {
+      "mode": "r14_g2_pair2_half",
+      "macro": {
+        "JVET_BJUT_TS_R14_MODE": 12
+      },
+      "server_program_sha256": {
+        "DecoderApp": "056c58345ff174d7e479623e66062d895f5e124b173bc1f5aab6dbf4e7590084",
+        "EncoderApp": "a080f255877a98a143d411be5d32dc2288a35ceb22a6948a01bd13d98412bf52",
+        "parcat": "6ceb18f4e8bfc0055fb2913bf9812ebf7f73c74cdae50133dad385752b2d9e9c"
+      },
+      "server_csv_sha256": "ea04a43f5eb3c056636ba409d38a3849aa12430b7118aab033b6dfd4351e4b75",
+      "accepted": 28,
+      "passed": 28,
+      "verified_frames_reported": 7400,
+      "hash_frame_checks_reported": 74000,
+      "distinct_nodes": 3
+    },
+    "CE_R14-13": {
+      "mode": "r14_g4_pair2_half",
+      "macro": {
+        "JVET_BJUT_TS_R14_MODE": 13
+      },
+      "server_program_sha256": {
+        "DecoderApp": "5f8a7f46175a37d7ba82f405dc5834b02b7a90adfa0dbc00888c72fca7da452d",
+        "EncoderApp": "ce3af4d6233980272055b220938ce613928d040fdf158cd30f6c2a90a1ce5cdb",
+        "parcat": "6ceb18f4e8bfc0055fb2913bf9812ebf7f73c74cdae50133dad385752b2d9e9c"
+      },
+      "server_csv_sha256": "65190775cdc8df47f94df2ae8fe67b6eaffdb8cef0f904d92ca07a7d6dd5545a",
+      "accepted": 28,
+      "passed": 28,
+      "verified_frames_reported": 7400,
+      "hash_frame_checks_reported": 74000,
+      "distinct_nodes": 3
+    },
+    "CE_R14-11": {
+      "mode": "r14_g4_pair2_equal",
+      "macro": {
+        "JVET_BJUT_TS_R14_MODE": 11
+      },
+      "server_program_sha256": {
+        "DecoderApp": "99c05485e911c407714f9974e2d6fb3eee5e8a161369b86dc4f15a240cb40b12",
+        "EncoderApp": "c64268ee0177fb516e6097121c2c227400925b1db8d0dc69c5a4c1810c438965",
+        "parcat": "6ceb18f4e8bfc0055fb2913bf9812ebf7f73c74cdae50133dad385752b2d9e9c"
+      },
+      "server_csv_sha256": "eee76945738cdf4826ac4bef9183d39266dfe0700a90536dd52a94515f1352a0",
+      "accepted": 28,
+      "passed": 28,
+      "verified_frames_reported": 7400,
+      "hash_frame_checks_reported": 74000,
+      "distinct_nodes": 3
+    },
+    "CE_R15-13": {
+      "mode": "r15_d_eq_k2",
+      "macro": {
+        "JVET_BJUT_TS_R15_MODE": 13
+      },
+      "server_program_sha256": {
+        "DecoderApp": "3877b6678d592979585cfbc899236740f15662d58e1797d44e85c4156f1f32a9",
+        "EncoderApp": "315f4e45789351e58ae9d6fd86355779aa1aee7dafd2bdaaed66a791a4295b7c",
+        "parcat": "6ceb18f4e8bfc0055fb2913bf9812ebf7f73c74cdae50133dad385752b2d9e9c"
+      },
+      "server_csv_sha256": "badf013797bd9fa8f9fdad36d9e919cdf1da70101e85aa0de9b87b7a1e4afd78",
+      "accepted": 28,
+      "passed": 28,
+      "verified_frames_reported": 7400,
+      "hash_frame_checks_reported": 74000,
+      "distinct_nodes": 3
+    },
+    "CE_R15-7": {
+      "mode": "r15_n_eq_k3",
+      "macro": {
+        "JVET_BJUT_TS_R15_MODE": 7
+      },
+      "server_program_sha256": {
+        "DecoderApp": "a564691dd78644a777b85d5e74171ad50e61c0bd87a2817ccdd4b68e7357283b",
+        "EncoderApp": "cc76e2e1d269a7f1f691dce77cc727ad1df7bccc13a43ae4c24c5675e8ef9ffd",
+        "parcat": "6ceb18f4e8bfc0055fb2913bf9812ebf7f73c74cdae50133dad385752b2d9e9c"
+      },
+      "server_csv_sha256": "af5d4bdde38c6df91aa24f0bd3b5ae6868946afd812a8b8899c1193e9d67c51c",
+      "accepted": 28,
+      "passed": 28,
+      "verified_frames_reported": 7400,
+      "hash_frame_checks_reported": 74000,
+      "distinct_nodes": 3
+    },
+    "CE_R15-18": {
+      "mode": "r15_n_sp_k3",
+      "macro": {
+        "JVET_BJUT_TS_R15_MODE": 18
+      },
+      "server_program_sha256": {
+        "DecoderApp": "d754d121245398fc141425d262fa95715b7f99a2d90fb3ce5e89251c45abb74d",
+        "EncoderApp": "02290ed3465b27c73c50a88fbfd7777355455f560a5139497822451fb93b2556",
+        "parcat": "6ceb18f4e8bfc0055fb2913bf9812ebf7f73c74cdae50133dad385752b2d9e9c"
+      },
+      "server_csv_sha256": "d73cd4c29b63cab118c138d7286ca1a27bbb09f6815f1a92f5cc0720de1759fa",
+      "accepted": 28,
+      "passed": 28,
+      "verified_frames_reported": 7400,
+      "hash_frame_checks_reported": 74000,
+      "distinct_nodes": 3
+    },
+    "CE_R14-5": {
+      "mode": "r14_g2_none_zero",
+      "macro": {
+        "JVET_BJUT_TS_R14_MODE": 5
+      },
+      "server_program_sha256": {
+        "DecoderApp": "9b7f4cd8ca7ef61fe69e1b01828557a31a27efcffd52b585b3c2cf337664f37b",
+        "EncoderApp": "87b35ed3b095ea334253b7565927d0ae4b7c0a92a91a5c3c42225aca3981db68",
+        "parcat": "6ceb18f4e8bfc0055fb2913bf9812ebf7f73c74cdae50133dad385752b2d9e9c"
+      },
+      "server_csv_sha256": "faf4c1ddd20086d599b4066bb21a4dbf09ba6da447271c36347247eaacfb7212",
+      "accepted": 28,
+      "passed": 28,
+      "verified_frames_reported": 7400,
+      "hash_frame_checks_reported": 74000,
+      "distinct_nodes": 3
+    },
+    "CE_R8-9": {
+      "mode": "r8_trim_cost",
+      "macro": {
+        "JVET_BJUT_TS_R8_MODE": 9
+      },
+      "server_program_sha256": {
+        "DecoderApp": "501f61a64ef8ac03d89fd44f4e7fc36370c54eab0b2c3cc048e6e9d41ca7a018",
+        "EncoderApp": "a1f554be92535efc78228457abc9c854a8c14a9b231cbf02275ee2d4ae5d6569",
+        "parcat": "6ceb18f4e8bfc0055fb2913bf9812ebf7f73c74cdae50133dad385752b2d9e9c"
+      },
+      "server_csv_sha256": "a4ef8a850f5c32892bf51608e87a6593e117f924ce4ca3afcadaf4fe14f176cd",
+      "accepted": 28,
+      "passed": 28,
+      "verified_frames_reported": 7400,
+      "hash_frame_checks_reported": 74000,
+      "distinct_nodes": 3
+    },
+    "B_R13-2": {
+      "mode": "r13_keep_hit_spatial",
+      "macro": {
+        "JVET_BJUT_TS_R13_MODE": 2
+      },
+      "server_program_sha256": {
+        "DecoderApp": "baba0dc24dded6135d1ac7bad164e2bbc950e70e72704ef6e83001fcfcff8a9f",
+        "EncoderApp": "cd79850d894fbab1278cb37e024de350ee745b7f6623eacfc92fbba719fa0692",
+        "parcat": "6ceb18f4e8bfc0055fb2913bf9812ebf7f73c74cdae50133dad385752b2d9e9c"
+      },
+      "server_csv_sha256": "4550604248f071df33d5fb74b5679c08e6d5acdd14843cec88ed7cd1f9ad1131",
+      "accepted": 20,
+      "passed": 17,
+      "verified_frames_reported": 4750,
+      "hash_frame_checks_reported": 47500,
+      "distinct_nodes": 3
+    },
+    "B_Fixed-NoPred": {
+      "mode": "nopred",
+      "macro": {
+        "JVET_BJUT_TS_FIXED_NOPRED": 1
+      },
+      "server_program_sha256": {
+        "DecoderApp": "b62c10ff37e0b6a81b6bef09656f607612d8c672ef56487ef209befbeeef8a63",
+        "EncoderApp": "1179a4a43ddfe967a5676f0f44601d3523eae517f588dcab77cc24f3f6227cda",
+        "parcat": "6ceb18f4e8bfc0055fb2913bf9812ebf7f73c74cdae50133dad385752b2d9e9c"
+      },
+      "server_csv_sha256": "f668dc827f1672f3465abef903505550b1716643f4a62f81acd23b0746ca7f6a",
+      "accepted": 20,
+      "passed": 17,
+      "verified_frames_reported": 4750,
+      "hash_frame_checks_reported": 47500,
+      "distinct_nodes": 3
+    }
+  }
+}
