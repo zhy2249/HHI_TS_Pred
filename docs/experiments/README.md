@@ -5,6 +5,7 @@
 
 ## 常用入口
 
+- [TS-RE1 首批十组 LB CE 结果与方法间比较（2026-12-04）](TS_Predictor_RE1_First_Results_20261204.md) · [逐点、逐序列、逐 QP 与回传校验](results/ts_re1_20261204/README.md)
 - [修复版 LB Class B 首批结果与 QP22 补点分析（2026-12-04）](TS_Predictor_Bugfix_LB_B_20261204.md) · [逐序列、单 QP、补点及三点检查](results/bugfix_b_20261204/README.md)
 - [TS-RE1：132方法盘点、历史停止决策与下一轮20 CE＋2 B](TS_Predictor_RE1_Inventory_and_Plan_20261203.md) · [冻结执行表与132方法状态](results/ts_re1_design/README.md)
 
