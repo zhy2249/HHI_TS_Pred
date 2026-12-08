@@ -77,9 +77,10 @@ def main : IO Unit := do
         | "1" => pure .median | "2" => pure .axial | "3" => pure .rank2
         | "4" => pure .syntaxOnly | "5" => pure .quantOnly
         | "6" => pure .lumaOnly | "7" => pure .chromaOnly
-        | "8" => pure .interOnly | "9" => pure .intraOnly | _ => fail "unknown profile"
+        | "8" => pure .interOnly | "9" => pure .intraOnly
+        | "10" => pure .ibcOnly | "11" => pure .nonIbcOnly | _ => fail "unknown profile"
       cu ← match kind with
-        | [] => if id == "8" || id == "9" then fail "missing CU kind" else pure .intra
+        | [] => if (← nat id) >= 8 then fail "missing CU kind" else pure .intra
         | ["0"] => pure .inter | ["1"] => pure .intra
         | ["2"] => pure .ibc | ["3"] => pure .palette | _ => fail "invalid CU kind"
       groupWidth := groupSize w h

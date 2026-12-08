@@ -21,6 +21,8 @@ STAGES = {
     'transfer-components': ('transfer_components', 'release_v4', 'r16_median_y,r16_median_uv', TRANSFER, 3),
     'dev-cu': ('dev/cu', 'release_v5', 'r16_median_inter,r16_median_intra', D_PREFIX, 3),
     'transfer-cu': ('transfer_cu', 'release_v5', 'r16_median_inter,r16_median_intra', TRANSFER, 3),
+    'dev-ibc': ('dev/ibc', 'release_v6', 'r16_median_ibc,r16_median_nonibc', D_PREFIX, 3),
+    'transfer-ibc': ('transfer_ibc', 'release_v6', 'r16_median_ibc,r16_median_nonibc', TRANSFER, 3),
     'bubbles-current': ('bubbles250/current','release_v1','current',['LBeu:D:BlowingBubbles'],None),
     'bubbles-median': ('bubbles250/r16','release_v1','r16_median',['LBeu:D:BlowingBubbles'],None),
     'race-current': ('lb150/current', 'release_v1', 'current', D_FULL, None),

@@ -33,6 +33,12 @@ PANELS = {
     'transfer_cu3': (3, ('BasketballDrill','KristenAndSara'), (
         ('current','transfer','release_v1'), ('r16_median','transfer','release_v1'),
         ('r16_median_inter','transfer_cu','release_v5'), ('r16_median_intra','transfer_cu','release_v5'))),
+    'dev_ibc3': (3, ('BasketballPass','BQSquare'), (
+        ('current','dev/current','anchor'), ('r16_median','dev/r16','release_v1'),
+        ('r16_median_ibc','dev/ibc','release_v6'), ('r16_median_nonibc','dev/ibc','release_v6'))),
+    'transfer_ibc3': (3, ('BasketballDrill','KristenAndSara'), (
+        ('current','transfer','release_v1'), ('r16_median','transfer','release_v1'),
+        ('r16_median_ibc','transfer_ibc','release_v6'), ('r16_median_nonibc','transfer_ibc','release_v6'))),
     'transfer_components3': (3, ('BasketballDrill','KristenAndSara'), (
         ('current','transfer','release_v1'),('r16_median','transfer','release_v1'),
         ('r16_median_y','transfer_components','release_v4'),('r16_median_uv','transfer_components','release_v4'))),
@@ -194,6 +200,9 @@ def main():
     if args.phase in ('dev_cu3','transfer_cu3'):
         comparisons += [('r16_median','r16_median_inter'),('r16_median','r16_median_intra'),
                         ('r16_median_inter','r16_median_intra')]
+    if args.phase in ('dev_ibc3','transfer_ibc3'):
+        comparisons += [('r16_median_ibc','r16_median'), ('r16_median_nonibc','r16_median'),
+                        ('r16_median_ibc','r16_median_nonibc')]
     if args.phase=='extra3':
         comparisons += [('r16_median','median_extra'), ('current_extra','median_extra')]
     for amode,tmode in comparisons:
@@ -222,6 +231,20 @@ def main():
     write_csv(out/'sequence_bdrate.csv',curves)
     write_csv(out/'qp_bdrate.csv',qps)
     write_csv(out/'group_summary.csv',groups)
+    if args.phase in ('dev_ibc3','transfer_ibc3'):
+        interactions = []
+        for seq in seqs:
+            for q in QPS:
+                base, ibc, rest, both = (points[m,seq,q] for m in
+                    ('current','r16_median_ibc','r16_median_nonibc','r16_median'))
+                complete = all(p['status']=='measured' for p in (base,ibc,rest,both))
+                row = dict(sequence=seq,qp=q,status='complete' if complete else 'unfinished')
+                if complete:
+                    for metric in ('stream_bytes','rate_kbps','psnr_y_db','psnr_u_db','psnr_v_db'):
+                        row['both_minus_ibc_minus_nonibc_plus_current_'+metric] = round(
+                            both[metric] - ibc[metric] - rest[metric] + base[metric], 8)
+                interactions.append(row)
+        write_csv(out/'factorial_qp.csv',interactions)
     if args.phase in FULL_SEQUENCES:
         if sha(args.archive)!=ARCHIVE_SHA:
             raise ValueError('unexpected repaired Current archive fingerprint')

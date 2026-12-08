@@ -10,7 +10,7 @@ from results import ROOT, pictures, sha, write_csv
 
 
 POLICIES = ('current', 'r16_median', 'r16_axial', 'r16_rank2')
-SOURCES = (*POLICIES, 'r16_median_inter', 'r16_median_intra')
+SOURCES = (*POLICIES, 'r16_median_inter', 'r16_median_intra', 'r16_median_ibc', 'r16_median_nonibc')
 CU_KINDS = ('inter', 'intra', 'ibc', 'palette')
 FIELDS = ('blocks', 'positions', 'nonzero', 'current_frac', 'median_frac', 'axial_frac',
           'rank2_frac', 'median_lower_blocks', 'median_higher_blocks', 'gain_frac', 'loss_frac')

@@ -72,6 +72,7 @@ def choose (r : Rule) (rank2 active : Bool) (h : Hood) : Action :=
 
 inductive Profile where
   | median | axial | rank2 | syntaxOnly | quantOnly | lumaOnly | chromaOnly | interOnly | intraOnly
+  | ibcOnly | nonIbcOnly
   deriving DecidableEq, Repr
 
 inductive CuKind where
@@ -84,7 +85,8 @@ def profileAction (profile : Profile) (quantTrial target : Bool) (h : Hood) (lum
     (cu : CuKind := .intra) : Action :=
   let roleEnabled := if quantTrial then profile != .syntaxOnly else profile != .quantOnly
   let componentEnabled := (profile != .lumaOnly || luma) && (profile != .chromaOnly || !luma)
-  let cuEnabled := (profile != .interOnly || cu == .inter) && (profile != .intraOnly || cu == .intra)
+  let cuEnabled := (profile != .interOnly || cu == .inter) && (profile != .intraOnly || cu == .intra) &&
+    (profile != .ibcOnly || cu == .ibc) && (profile != .nonIbcOnly || cu != .ibc)
   choose (if profile = .axial then .axial else .median) (profile == .rank2)
     (target && roleEnabled && componentEnabled && cuEnabled) h
 
@@ -110,6 +112,15 @@ theorem cu_roles (trial target luma : Bool) (h : Hood) (cu : CuKind) :
       (if cu = .inter then profileAction .median trial target h luma cu else ⟨max h.l h.u, false⟩) ∧
     profileAction .intraOnly trial target h luma cu =
       (if cu = .intra then profileAction .median trial target h luma cu else ⟨max h.l h.u, false⟩) := by
+  cases cu <;> cases trial <;> simp [profileAction, choose, effective]
+
+/-- The selected member has the full median action and the other has the
+    reference action, for either role. The two actions can have the same value. -/
+theorem ibc_partition (trial target luma : Bool) (h : Hood) (cu : CuKind) :
+    profileAction (if cu = .ibc then .ibcOnly else .nonIbcOnly) trial target h luma cu =
+      profileAction .median trial target h luma cu ∧
+    profileAction (if cu = .ibc then .nonIbcOnly else .ibcOnly) trial target h luma cu =
+      ⟨max h.l h.u, false⟩ := by
   cases cu <;> cases trial <;> simp [profileAction, choose, effective]
 
 theorem choose_bound (r : Rule) (rank2 active : Bool) (h : Hood) :
