@@ -128,4 +128,33 @@ theorem hindsight_le_history (gs : List Group) (seen : Bool) : oracle gs ≤ aft
     apply Nat.add_le_add _ (ih _)
     cases seen <;> simp only [Bool.false_eq_true,↓reduceIte] <;> omega
 
+
+/-- CF2/CF10 read UInt32 entries and add in int64 before subtracting prices.
+    The full tail cost includes the same 15-bit limit and 2^15 scale as RateTable. -/
+theorem price_bound (ten : Bool) (t : Table) (k a : Nat) (hk : k ≤ 8) (ha : a ≤ 32768)
+    (ht : tableWithin t 4294967295) : price ten t k 15 a ≤ 2^35 := by
+  cases ten with
+  | true => exact cf10_bound t k a hk ha ht
+  | false =>
+    have gt := ht t.gt1 (by simp)
+    have par := ht t.parity (by simp)
+    have rice := rice_bound ((a-2)/2) k
+    simp only [price,Bool.false_eq_true,↓reduceIte,cf2,bit]
+    repeat' split
+    all_goals omega
+
+/-- Applies separately to each counterfactual price in a sampled group. -/
+theorem aggregate_int64 (prices : List Nat) (n : prices.length ≤ 1024)
+    (bound : ∀ p ∈ prices, p ≤ 2^35) : prices.sum < 2^63 := by
+  have capped (xs : List Nat) (b : ∀ x ∈ xs, x ≤ 2^35) : xs.sum ≤ xs.length * 2^35 := by
+    induction xs with
+    | nil => simp
+    | cons x xs ih =>
+      have own := b x (by simp)
+      have rest := ih (fun a ha => b a (by simp [ha]))
+      simp only [List.sum_cons,List.length_cons,Nat.succ_mul]
+      omega
+  have h := capped prices bound
+  omega
+
 end TSPred.R8Minimax.GroupParents

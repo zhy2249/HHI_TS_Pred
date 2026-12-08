@@ -1,0 +1,6 @@
+{
+  "source": "dev_pps_r8_3",
+  "table_sha256": "85ec29a61b422aad48598c897ae79285cd8cb7001bfc7b63b4205af9e2083398",
+  "alternative": "R8-11",
+  "scope": "existing complete parents at a given operating point, before explicit signalling; PSNR rounded as reported"
+}

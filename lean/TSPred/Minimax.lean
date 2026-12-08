@@ -65,7 +65,7 @@ private theorem flag_le (a c : Nat) (pair : Nat × Nat) (b : Nat) (h : pair.1 �
   · exact bit_le _ _ _ h
   · omega
 
-private theorem rice_bound (v k : Nat) : riceLength v k 15 ≤ 32 + 2*v + k := by
+theorem rice_bound (v k : Nat) : riceLength v k 15 ≤ 32 + 2*v + k := by
   have q := Nat.div_le_self v (2^k)
   have l := Nat.log2_le_self (v / 2^k - 5 + 1)
   dsimp only [riceLength]

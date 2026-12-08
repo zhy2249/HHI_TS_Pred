@@ -134,7 +134,7 @@ def main():
     mod='TSPred.GroupParents'
     subprocess.run(['lake','build',mod],cwd=lean,env=env,check=True)
     subprocess.run(['lake','env','leanchecker',mod],cwd=lean,env=env,check=True)
-    names=['causal','previous_group','reset_and_tie','oracle_le','oracle_le_static','counterexample']
+    names=['causal','previous_group','reset_and_tie','oracle_le','oracle_le_static','counterexample','price_bound','aggregate_int64']
     with TemporaryDirectory() as temp:
         check=Path(temp)/'Axioms.lean'
         check.write_text('import '+mod+'\n'+''.join('#print axioms TSPred.R8Minimax.GroupParents.'+s+'\n' for s in names))

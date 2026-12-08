@@ -21,6 +21,7 @@ def main():
     p.add_argument('--raw', type=Path, required=True)
     p.add_argument('--out', type=Path, required=True)
     args=p.parse_args()
+    args.runs=args.runs.resolve()
     if args.out.exists():
         raise FileExistsError(args.out)
     with (args.results/'rd_points.csv').open() as f:

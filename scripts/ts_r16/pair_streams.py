@@ -31,6 +31,7 @@ def main():
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--runs', type=Path, default=ROOT/'runs/ts_amp')
     args = parser.parse_args()
+    args.runs = args.runs.resolve()
     with (args.results/'rd_points.csv').open() as file:
         rows = list(csv.DictReader(file))
     pairs = {}

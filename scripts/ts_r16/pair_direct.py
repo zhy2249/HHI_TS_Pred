@@ -15,6 +15,7 @@ def main():
     p.add_argument('--raw',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True)
     args=p.parse_args()
+    args.runs=args.runs.resolve()
     if args.out.exists(): raise FileExistsError(args.out)
     with (args.results/'rd_points.csv').open() as f:
         grid={(r['sequence'],int(r['qp']),r['mode']):r for r in csv.DictReader(f)}

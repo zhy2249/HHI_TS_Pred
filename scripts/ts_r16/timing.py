@@ -22,6 +22,7 @@ def main():
     parser.add_argument('--exact-on-anchor',action='store_true',
                         help='compare frozen v9 and exact v10 with the same pure-parent stream and public mode')
     args = parser.parse_args()
+    args.runs = args.runs.resolve()
     with (args.results/'rd_points.csv').open() as f:
         rows = list(csv.DictReader(f))
     if args.exact_on_anchor and (args.anchor not in ('r8_minimax','r8_reject_sparse_max') or args.current_decoder):
