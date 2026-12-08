@@ -47,6 +47,7 @@
 | [CF2 量化四臂开发实编](dev_cf2_3/sequence_bdrate.csv) · [逐 QP 原始数据](dev_cf2_3/rd_points.csv) · [同 QP 二因素差](dev_cf2_3/factorial_qp.csv) · [实际修正流](cf2_changed_dev/per_point.csv) · [跨版本解码](cf2_cross_dev.json) | 两种父映射分别打开和关闭相同的估价修正，两个序列各三帧 |
 | [CF2 双侧价格的全部命中](cf2_trial_prices/per_component.csv) · [两侧原生代价及 Lean](cf2_trial_prices/identity.json) | 两条开发片段、两种修正配置的 QP22 全部试算，另有 2,526 个真实分层样本逐位重算 |
 | [原实现与等价快算的完整 RaceHorses](pair_exact_race150/sequence_bdrate.csv) · [逐点](pair_exact_race150/rd_points.csv) · [双向读回](pair_exact_race150/equivalence.json) | 四条 150 帧码流与父程序字节相同，记录两种程序各自的 CPU 时间 |
+| [秩条件价格的开发覆盖](rank_cut_dev/per_sequence.csv) · [完整 RaceHorses](rank_cut_race150/per_sequence.csv) · [价格、选优及复核](rank_cut_race150/identity.json) | 仅在原估价 ≥8、仅用剩余长度仍无法保证 CF2 时统计新增位置，低秩可实际走 CF10 |
 | [早期五个模式验证](verification.json) · [七模式预算验证](verification_budget.json) · [含额外候选的最终验证](verification_full.json) | Lean 版本和使用的公理、编译开关矩阵、逐模式原生重放和组预算、真实量化候选、交叉解码与复编码指纹 |
 
 原始日志、码流和完成标记在本工作树 `runs/ts_amp/`。每个逐点表中的 `result` 为相对此目录的文件名前缀，指定 `.encode.log`、`.decode.log`、`.bin` 和 `.done.json` 即可定位。每个阶段的 `sources.json` 给出输入文件、两份配置和两个程序的内容指纹。逐点表另给码流、双端日志指纹、时间、峰值虚拟内存以及纳入计算的图像数。

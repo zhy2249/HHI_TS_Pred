@@ -28,7 +28,7 @@ private theorem first_split (pre : List Nat) (a : Nat) (tail : List Nat) (old : 
     rw [cost,ih]
     simp [first,Nat.add_assoc,Bool.or_assoc]
 
-private theorem first_seen (ms : List Nat) : ms.length ≤ first ms true := by
+theorem first_seen (ms : List Nat) : ms.length ≤ first ms true := by
   induction ms with
   | nil => simp [first]
   | cons a ms ih =>
@@ -54,7 +54,7 @@ private theorem first_nonzero (ms : List Nat) (sig : ms.all (· == 0) = false) :
       simp only [first,List.length_cons,Bool.false_or,show ((a+1) != 0) = true by simp]
       omega
 
-private theorem first_zeros (n : Nat) : first (List.replicate n 0) true = n := by
+theorem first_zeros (n : Nat) : first (List.replicate n 0) true = n := by
   induction n with
   | zero => rfl
   | succ n ih => simp [List.replicate_succ,first,passOneBins,ih,Nat.add_comm]

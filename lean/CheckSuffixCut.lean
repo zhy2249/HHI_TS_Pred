@@ -1,4 +1,4 @@
-import TSPred.SuffixCut
+import TSPred.RankCut
 open TSPred.R16 TSPred.R16.CertifiedCF2 TSPred.R16.QuantBudget TSPred.R16.SuffixCut
 
 structure Counts where
@@ -10,10 +10,17 @@ structure Counts where
   forced : Nat := 0
   forcedNonzero : Nat := 0
   forcedAboveOne : Nat := 0
+  extra : Nat := 0
+  extraZero : Nat := 0
+  extraOne : Nat := 0
+  extraBig : Nat := 0
+  extraActualTen : Nat := 0
 
 private def add (p : Bool) := if p then 1 else 0
 
-def main : IO Unit := do
+def main (args : List String) : IO Unit := do
+  if !args.isEmpty && args != ["--rank-price"] then throw (IO.userError "unknown scope")
+  let rankPrice := !args.isEmpty
   let input ← IO.getStdin
   let mut c : Counts := {}
   repeat
@@ -47,9 +54,22 @@ def main : IO Unit := do
           forced := c.forced + add forced
           forcedNonzero := c.forcedNonzero + add (forced && m != 0)
           forcedAboveOne := c.forcedAboveOne + add (forced && m > 1) }
+        if rankPrice then
+          let price := RankCut.priceTwo prefixBudget (n-i-1) nonzero
+          if (forced && !price) || (price && (cut == 0 || (m > 1 && cut != 2))) then
+            throw (IO.userError "incorrect rank-conditioned price certificate")
+          if price && !forced then
+            c := { c with
+              extra := c.extra + 1
+              extraZero := c.extraZero + add (m == 0)
+              extraOne := c.extraOne + add (m == 1)
+              extraBig := c.extraBig + add (m > 1)
+              extraActualTen := c.extraActualTen + add (cut == 10) }
       let inferred := !nonzero && i+1 == n
       prefixBudget := accept prefixBudget m inferred
       if estimated ≥ 4 then
         estimated := estimated - (debit m inferred + if estimated ≥ 8 then gt m else 0)
       nonzero := nonzero || m != 0
-  IO.println s!"PASS {c.groups} {c.positions} {c.estimatedTen} {c.actualTwo} {c.actualTwoAboveOne} {c.forced} {c.forcedNonzero} {c.forcedAboveOne}"
+  let totals := s!"PASS {c.groups} {c.positions} {c.estimatedTen} {c.actualTwo} {c.actualTwoAboveOne} {c.forced} {c.forcedNonzero} {c.forcedAboveOne}"
+  let extra := if rankPrice then s!" {c.extra} {c.extraZero} {c.extraOne} {c.extraBig} {c.extraActualTen}" else ""
+  IO.println (totals ++ extra)

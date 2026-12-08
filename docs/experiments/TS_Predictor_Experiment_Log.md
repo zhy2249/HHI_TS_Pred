@@ -29,6 +29,8 @@ RaceHorses 150 帧的门控与纯 R8-17 四 QP 全部验收。R16-14 直接对 R
 
 在同一实际量化上下文中给全部候选分别按旁路和 CF2 计价，四次 QP22 编码得到 809,345 次触发和 46,191 次不同的量化选择。2,526 条分层真实样本的双侧代价经 Lean 逐位复核。BasketballPass 上 R8-17 的 QP22 有 4,557 次试算选择不同，最终码流相同。独立完整 RaceHorses 中，v9 和等价双候选 v10 的四条全长码流分别相同，逐图 RD 相同，双向交叉读回 1,200 帧。[影子打分与冻结程序身份](results/r16_spatial/cf2_trial_prices/identity.json) · [全长等价对照](results/r16_spatial/pair_exact_race150/equivalence.json)
 
+对原估价 ≥8 的同一前缀，秩 0、1 在 CF2 和 CF10 价格相同。考虑这一等价后，R8-17 两开发片段与完整 RaceHorses 分别额外覆盖 6、74、22 个实发大秩。Lean 核对了每个候选可对应不同真实后缀时的既有有序选优。已登记直接针对第三遍旁路余值的因果置换与单次历史消融。[完整段率界](results/r16_spatial/rank_cut_race150/per_sequence.csv) · [筛选方案](TS_Predictor_R16_20261208.md)
+
 ## 2026-12-04 · TS-RE1 首批十组回传
 
 本地收件目录由 `experiments/reports_re1/` 更名为 `experiments/test_ts_re1_LB_CE_B/`，28 个原件 SHA256 一致。新 CE 实测 272/560 点，RE1-01～09 收齐，RE1-10 缺两条序列共八点。新增 B 方法均为 0/20。独立 B_Current 新收到 BQTerrace QP22，与先前登记参考相同。三种方法超过此前修复版 CE 首位，R8-11 为 −0.131856%（3/7 序列改善），R8-16 为 −0.120534%（7/7），R6-4 为 −0.119325%（6/7）。R8-16 相对 R8-15 直接改善 −0.07479%，R8-10 相对整数 R6-4 直接退化 +0.03110%。R9-13 的五条已测序列为 +0.091837%，完整 CE 待回传。若追加 B，先验证 R8-16 的跨类别稳定性，保留 R6-4 作整数和计时对照。[分析报告](TS_Predictor_RE1_First_Results_20261204.md) · [可复算数据](results/ts_re1_20261204/README.md)

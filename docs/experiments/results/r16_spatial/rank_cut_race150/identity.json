@@ -1,0 +1,20 @@
+{
+  "input_sha256": "82c0e7ea405706821c7f381344c2a6fe5a8f3b6c53ab8e2f80b3b892766ceebd",
+  "native_observer": {
+    "source": "59fba81c26f06f84294193aa50f2a86e281504af",
+    "unit": "source/Lib/DecoderLib/CABACReader.cpp",
+    "generated_sha256": "b5f353400e9210e51b30815b4f1728b599c2ede26320c09d011188455128ead0",
+    "decoder_sha256": "e84421e7c2a8cd274faff2b1d3968521422c600dec914180e1856766cc216912"
+  },
+  "scope": "extra coverage for ranks >=2 beyond the suffix-only cutoff, significant CG and old estimate >=8",
+  "proofs": [
+    "'TSPred.R16.RankCut.lower_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.RankCut.attained' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.RankCut.big_cut' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.RankCut.large_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.RankCut.same_rate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.RankCut.same_winner' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.RankCut.threshold_fits' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "changed_native_endpoint": "rejected"
+}

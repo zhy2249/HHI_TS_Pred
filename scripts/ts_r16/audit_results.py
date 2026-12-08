@@ -166,6 +166,8 @@ def main():
             original='cf2_state_'+tag
             check_derived('suffix_cut.py','suffix_cut_'+tag,['--source',temp/original/'identity.json',
                 '--raw',args.runs/original])
+            check_derived('suffix_cut.py','rank_cut_'+tag,['--rank-price','--source',temp/original/'identity.json',
+                '--raw',args.runs/original])
         check_derived('cf2_price.py','suffix_trial_prices',['report','--second-pass','--panel',temp/'incumbent3',
             '--probe',args.runs/'suffix_price_probe_2234','--raw',args.runs/'suffix_score_trials','--runs',args.runs])
         for tag,panel in (('dev','dev_cf2_3'),('held','held_cf2_9')):

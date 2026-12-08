@@ -1,0 +1,9 @@
+sequence,mode,qp,groups,positions,estimated_ten,actual_two,actual_two_above_one,certified_two,certified_nonzero,certified_above_one,additional,additional_zero,additional_one,additional_above_one,additional_native_ten
+RaceHorses,current,22,17385,277812,70716,967,74,88,13,5,613,490,98,25,388
+RaceHorses,current,27,4670,74696,10778,36,1,9,0,0,29,24,5,0,25
+RaceHorses,current,32,1356,21696,2512,0,0,0,0,0,0,0,0,0,0
+RaceHorses,current,37,454,7264,911,2,1,0,0,0,2,1,0,1,0
+RaceHorses,r8_minimax,22,15913,254404,73201,928,73,109,15,4,641,530,90,21,420
+RaceHorses,r8_minimax,27,4455,71280,11555,65,9,6,1,1,50,45,4,1,38
+RaceHorses,r8_minimax,32,1187,18992,2544,0,0,0,0,0,0,0,0,0,0
+RaceHorses,r8_minimax,37,337,5392,911,0,0,0,0,0,2,1,1,0,2

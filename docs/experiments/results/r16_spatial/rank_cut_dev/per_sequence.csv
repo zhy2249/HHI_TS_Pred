@@ -1,0 +1,5 @@
+sequence,mode,groups,positions,estimated_ten,actual_two,actual_two_above_one,certified_two,certified_nonzero,certified_above_one,additional,additional_zero,additional_one,additional_above_one,additional_native_ten
+BQSquare,current,3981,63696,20302,1782,269,204,100,49,495,339,94,62,168
+BQSquare,r8_minimax,4333,69328,21490,1743,309,321,122,57,435,286,75,74,177
+BasketballPass,current,512,8192,2847,158,24,31,10,3,33,21,7,5,9
+BasketballPass,r8_minimax,412,6592,2155,93,26,13,10,4,16,5,5,6,0

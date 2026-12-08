@@ -15,3 +15,4 @@ public import TSPred.QuantBudget
 public import TSPred.CertifiedCF2
 public import TSPred.CF2Price
 public import TSPred.SuffixCut
+public import TSPred.RankCut
