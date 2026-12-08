@@ -381,6 +381,21 @@
       "frames": 3,
       "purpose": "factorial dense raw/minimax x sparse axial max/min",
       "status_source": "*.done.json plus both application logs"
+    },
+    "independent-sparse": {
+      "directory": "independent_sparse",
+      "binary_source": "release_v8",
+      "modes": [
+        "r8_minimax",
+        "r16_minimax_sparse_min"
+      ],
+      "selectors": [
+        "LBeu:C:RaceHorsesC",
+        "LBeu:E:Johnny"
+      ],
+      "frames": 9,
+      "purpose": "independent nine-frame GOP, frozen before observing the sparse-combination development curves. Eight new streams per profile. Current curves shared with independent-pps.",
+      "status_source": "*.done.json plus both application logs"
     }
   },
   "measurement": {
@@ -475,6 +490,18 @@
       "runtime": "TS_R8_SPARSE_COSTS=1",
       "path": "runs/ts_amp/sparse_cost_binary/DecoderApp",
       "result": "sparse_cost.csv"
+    },
+    "combined_decisions": {
+      "commit": "6566c5bd4b6653bafaa0951c68c6eaff584181c8",
+      "flag": "-DTS_R16_FIXEDQ_REPLAY=1",
+      "program": "runs/ts_amp/sparse_min_observer/DecoderApp",
+      "sha256": "431f7ed259111d18f982d29533caea8d2288d413ee8f8b9c04f5e24bc8af5248"
+    },
+    "combined_rdoq": {
+      "commit": "749626a9d6f2381118cab103b8496b5773db5ed2",
+      "flag": "-DTS_R16_REPLAY_QUANT=1",
+      "program": "runs/ts_amp/sparse_quant_encoder/EncoderApp",
+      "sha256": "c4dc3ac675f237324fdb303710bef430a2f43959a6a1fdf1540782bf3e9e27f7"
     }
   },
   "recovery_20261208": {

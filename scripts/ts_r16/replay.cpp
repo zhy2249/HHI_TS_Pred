@@ -11,6 +11,7 @@ int main()
 {
   using namespace TsFixedPrediction;
   CHECK(!r16(mode()), "Select an R16 policy for replay");
+  CHECK(mode() == r16MinimaxSparseMin, "Use verify_minimax.py with the decoded CG entry cost tables for R16-13");
   initROM();
   XuPool pool;
   CodingStructure cs(pool);

@@ -75,8 +75,10 @@ def main():
         raise FileExistsError(args.out)
     args.raw.mkdir(parents=True,exist_ok=False)
     lean = ROOT/'lean'
-    subprocess.run(['lake','build','TSPred.Minimax'],cwd=lean,check=True)
-    subprocess.run(['lake','env','leanchecker','TSPred.Minimax'],cwd=lean,check=True)
+    hybrid = args.mode == 'r16_minimax_sparse_min'
+    module = 'TSPred.MinimaxDomain' if hybrid else 'TSPred.Minimax'
+    subprocess.run(['lake','build',module],cwd=lean,check=True)
+    subprocess.run(['lake','env','leanchecker',module],cwd=lean,check=True)
     checker = ['lake','env','lean','--run','CheckMinimax.lean']
     with (args.results/'rd_points.csv').open() as f:
         points = [r for r in csv.DictReader(f) if r['mode']==args.mode]
@@ -106,10 +108,10 @@ def main():
         proof = directory/'Axioms.lean'
         names = ['dense_feasible','scenario_min_le','selected_minimax','decoded_magnitude',
                  'erase_loss','cf10_bound','machine_score_bound']
-        hybrid = args.mode == 'r16_minimax_sparse_min'
         if hybrid:
             names.extend(['sparse_min_value','sparse_min_equiv_else','sparse_min_dense','sparse_min_minimax','sparse_min_roundtrip'])
-        proof.write_text('import TSPred.Minimax\n'+''.join(f'#print axioms TSPred.R8Minimax.{n}\n' for n in names))
+            names.extend(['selected_bound','sparse_min_bound','sparse_min_legal_symbol','sparse_min_signed_reconstruction'])
+        proof.write_text(f'import {module}\n'+''.join(f'#print axioms TSPred.R8Minimax.{n}\n' for n in names))
         axioms = subprocess.check_output(['lake','env','lean',proof],cwd=lean,text=True)
         basis = {s.strip() for g in re.findall(r'depends on axioms: \[(.*?)\]',axioms) for s in g.split(',')}
         if not basis <= {'propext','Classical.choice','Quot.sound'} or not all(n in axioms for n in names):
@@ -140,7 +142,7 @@ def main():
     if broken.returncode == 0 or 'native score or regret mismatch' not in broken.stderr+broken.stdout:
         raise ValueError('corrupted native regret did not fail as expected')
     report = dict(checked=result, axioms=axioms.splitlines(), streams=streams, native_rice_cases=len(rice_rows),
-                  kernel='leanchecker TSPred.Minimax passed', corrupted_regret='rejected',
+                  kernel=f'leanchecker {module} passed', corrupted_regret='rejected',
                   observer_sha256=sha(args.decoder), transcript_sha256=sha(transcript))
     if quant_identity:
         report['native_rdoq'] = quant_identity

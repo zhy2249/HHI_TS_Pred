@@ -18,6 +18,7 @@
 | [独立 IBC 互补对照](transfer_ibc3/sequence_bdrate.csv) · [二因素逐 QP 差](transfer_ibc3/factorial_qp.csv) · [实际 CABAC 重放](fixedq_transfer_ibc3/per_stream.csv) | BasketballDrill 和 KristenAndSara 16 条三帧码流，2,709 个 TS TU |
 | [v5](compat_v5.json) · [v6](compat_v6.json) · [v7 发布版与总开关兼容性](compat_v7.json) · [带外配置错配的对照](profile_compatibility.json) | 匹配配置的相同码流与重建，以及错配时两个方向的逐图 MD5 差异 |
 | [PPS 门控开发集](dev_pps3/sequence_bdrate.csv) · [逐点](dev_pps3/rd_points.csv) · [真实 PPS 与 CABAC 重放](fixedq_dev_pps3/per_stream.csv) · [33 个性质与原生差分](verification_pps.json) | 12 号门控使用已传输的初始 QP，报告已选 TU 的实际 PPS 值及按工作点配对的码流 |
+| [稀疏反事实代价](sparse_cost.csv) · [R16-13 四臂直接比较](sparse_minimax3/sequence_bdrate.csv) · [同 QP 二因素差](sparse_minimax3/factorial_qp.csv) | 稀疏轴向 min/max 与稠密总价/minimax；数据包含四种组合、共同 Current 和全部公开负结果 |
 | [正式 CE 输入清单](ce_preflight.csv) | 独立完成 7 条序列、28 个点的本地预检 |
 | [RaceHorses 150 帧四点](lb150/sequence_bdrate.csv) · [逐点](lb150/rd_points.csv) · [逐 QP](lb150/qp_bdrate.csv) · [参考核验](lb150/archive_check.csv) · [前缀](lb150/windows/curves.csv) · [原生重放](fixedq_lb150/per_stream.csv) | 独立完整 INI 长度，配对的八条码流，参考四点与修复归档一致 |
 | [早期五个模式验证](verification.json) · [七模式预算验证](verification_budget.json) · [含额外候选的最终验证](verification_full.json) | Lean 版本和使用的公理、编译开关矩阵、逐模式原生重放和组预算、真实量化候选、交叉解码与复编码指纹 |

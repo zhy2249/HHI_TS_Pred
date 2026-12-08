@@ -29,6 +29,8 @@ STAGES = {
     'dev-pps': ('dev/pps', 'release_v7', 'r16_median_pps32', D_PREFIX, 3),
     'independent-pps': ('independent_pps', 'release_v7', 'current,r16_median_pps32',
                         ['LBeu:C:RaceHorsesC', 'LBeu:E:Johnny'], 9),
+    'independent-sparse': ('independent_sparse','release_v8','r8_minimax,r16_minimax_sparse_min',
+                           ['LBeu:C:RaceHorsesC','LBeu:E:Johnny'],9),
     'bubbles-current': ('bubbles250/current','release_v1','current',['LBeu:D:BlowingBubbles'],None),
     'bubbles-median': ('bubbles250/r16','release_v1','r16_median',['LBeu:D:BlowingBubbles'],None),
     'race-current': ('lb150/current', 'release_v1', 'current', D_FULL, None),

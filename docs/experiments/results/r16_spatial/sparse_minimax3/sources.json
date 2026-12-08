@@ -1,0 +1,13 @@
+{
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v7/DecoderApp": "4bd65cf5d774dca58be46236d59278447eb974c84938bc0d9e6f9cea85d78c44",
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v7/EncoderApp": "52732f89e3848faa9f762f8f54a52e11623c8d0c00f0e8c9316c5ef221951888",
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v8/DecoderApp": "198342a4f0d739388996f5e4b15b2136cb82742c8e9f66b81fa6dc76a5ffd06c",
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v8/EncoderApp": "a26816c379fd189bcc5addc1c20e4f7a1211eabd096654ea89aca1cd6a37278f",
+  "/home/zhy/HHI/HHI_TS_amp_rd/scripts/HHI测试cfg/LBeu/cfg/encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+  "/home/zhy/HHI/HHI_TS_amp_rd/scripts/HHI测试cfg/LBeu/cfg/per-sequence/BQSquare.cfg": "793d237692ef480ffe8ee83b101a4ccd2ae39802d62e4975016821a5c39fe2ae",
+  "/home/zhy/HHI/HHI_TS_amp_rd/scripts/HHI测试cfg/LBeu/cfg/per-sequence/BasketballPass.cfg": "ed617993566583cecc7462e72f4bc2c3d3866bbbd8431e3b7da577ebe5d8c182",
+  "/home/zhy/HHI/HHI_TS_pred/build/anchor-sync-20261201/ts/bin/DecoderApp": "216783953ec5627206196df586cc4cd2e6bda02d85c0cbbb9bdedd9149ccddbe",
+  "/home/zhy/HHI/HHI_TS_pred/build/anchor-sync-20261201/ts/bin/EncoderApp": "792815fccc10c16da9635245342ad56f9551b5e215488b5d37642d59b834357b",
+  "/home/zhy/videos/classD/BQSquare_416x240_60.yuv": "ede0e25f083b4b779c589d7f3ed7a1e6fce7eed4b19569be9c171608ba621a81",
+  "/home/zhy/videos/classD/BasketballPass_416x240_50.yuv": "629671d615902dcca0632c3bbdbd7be6f1c339f80b30834dc325904e0da628ba"
+}

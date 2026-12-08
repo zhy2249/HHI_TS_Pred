@@ -4,7 +4,7 @@
 
 ## 运行检查点
 
-2026-12-08 18:35。RaceHorses 150 帧的 R16-1 四点加权为 +0.084120%，本地参考四点与归档完全一致。BlowingBubbles 250 帧、IBC 对照和 R16-12 两条独立九帧曲线在各自目录运行。十二种模式已通过 Lean 检查及原生差分。系统中断时保留了十二个未完成点的部分日志和码流，各自从 POC 0 重新编码。18:24 收到的 RE1 完整 CE 结果已通过独立验收，新最低均值为 R8-17 的 −0.132448%。[运行身份](results/r16_spatial/catalog.json) · [新参考竞争方案](results/r16_spatial/re1_received_ce/ce_overview.csv)
+2026-12-08 19:11。RaceHorses 150 帧的 R16-1 四点加权为 +0.084120%，本地参考四点与归档完全一致。BlowingBubbles 250 帧的六条码流已完成，QP22 两条仍在编码。四种 CU 门控的两组短样本全部完成。R16-12 的 PPS 门控和 R16-13 的组合预测均已在独立 C/E 素材上启动九帧验证。系统中断时保留了十二个未完成点的部分日志和码流，各自从 POC 0 重新编码。新到的 RE1/RE2 在固定提交 `83fd167` 上重做全部验收，在 60 个完整 CE 方法中，相对统一 Current 的最低均值仍为 R8-17 的 −0.132448%。[运行身份](results/r16_spatial/catalog.json) · [R8-17 七条正式序列](results/r16_spatial/re1_received_ce/leader_sequences.csv)
 
 ## 参考身份与实际编码路径
 
@@ -144,6 +144,20 @@ RaceHorses 150 帧的四个本地 Current 码率和 Y/U/V PSNR 元组均与修�
 下一个独立编码构建 `TS_R16_LEVEL_AUDIT=1, TS_R16_LEVEL_APPLY=1` 把严格胜者的幅度、浮点总代价、显著性代价和常规 bin 消耗交给原编码循环，继续走 CG 清零、TU 选择和后续参考图像。该开关仅改编码器，使用相应基础预测模式的 DecoderApp。以 Current 基础预测和 R16-1 分别建立新增候选的编解码对照。可执行 Lean 规格 `extraCandidates` 检查真实候选顺序、提前返回、动态范围及移位界；`chooseTrial` 直接用从原生分数复制的 binary64 位模式检查严格比较和所选状态。证明包含原列表、保持唯一性、额外系数合法以及发生替换必有严格改善。
 
 这次应用实验在 Current 映射下实评分 3,462,911 次、严格胜出 330 次；中值映射下分别为 1,460,391 和 76 次。每种映射的八条最终码流与各自对照逐字节相同，两个序列的 Y/U/V 及 6:1:1 差均为 0.000000%。因此淘汰该额外搜索。实际比特流不能从树搜索中的局部获胜次数或累加 J 差推导。第一组 Current 探针因将内部 0 误作 Current 而缺失激活标识，已隔离在 `runs/ts_amp/invalid_level_control_1515/`。改为按运行名激活并通过双模式预检后重测；表中只计修复后的指纹。3,072 条有序候选和 1,239 次 binary64 胜者连同显著性代价与 bin 数均通过 Lean 检查，人工破坏胜者 bin 数时检查按预期失败。[应用对照](results/r16_spatial/extra3/sequence_bdrate.csv) · [逐点相同码流与局部胜者](results/r16_spatial/verification_full.json)
+
+
+## 稀疏轴向幅度与稠密 minimax 的实际交互
+
+两个非零直接邻居且另三个前驱为零时，R8-17 提升较大幅度，R16-13 将较小幅度规范化后提升到 1。其他位置仍使用已冻结的 R8-17 规则。双方沿用原来的有符号重建、受限 Rice 和常规／旁路选择。量化器在每个系数组冻结自己的估计入口，真正写入与解码在该组实际 CABAC 入口各自冻结；同端多个位置共享同一张表。跨 TU 无新状态，每个实验使用预先匹配的配置，码流中新增 0 位模式信令。[预测与实际表选择](../../source/Lib/CommonLib/ContextModelling.h) · [稀疏、稠密及可逆性质](../../lean/TSPred/Minimax.lean)
+
+| 改动与直接参考 | BasketballPass 三帧 6:1:1 | BQSquare 三帧 6:1:1 |
+|---|---:|---:|
+| R8-3 对 R8-1，稠密总价相同时把 max 换成 min | +0.41608% | −0.07414% |
+| R8-17 对 R8-1，稀疏 max 相同时改稠密 minimax | +0.41921% | −0.54281% |
+| R16-13 对 R8-3，稀疏 min 相同时改稠密 minimax | −0.17631% | −0.37713% |
+| R16-13 对 R8-17，稠密 minimax 相同时把 max 换成 min | −0.17795% | +0.10174% |
+
+改变稠密决策以后，换用稀疏 min 在两条素材的闭环作用都翻转。R16-13 对 Current 的 6:1:1 分别为 +0.04912% 和 −0.33659%，八条码流均与各自的 R8-17 控制流不同。BQSquare 对 R8-17 的 Y 为 +0.43442%，尽管 U 为 −1.64398%，其 6:1:1 仍退化。独立九帧验证选用事先指定的 RaceHorsesC 和 Johnny，各从 POC0 编一帧 I 和一个完整 GOP，两种被比较的方法均用 v8，Current 复用同素材的 v7 验证流。[四臂逐序列、分量和时间](results/r16_spatial/sparse_minimax3/sequence_bdrate.csv) · [八组同 QP 交互](results/r16_spatial/sparse_minimax3/factorial_qp.csv)
 
 ## 复现与恢复
 
