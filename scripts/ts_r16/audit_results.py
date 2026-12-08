@@ -157,6 +157,7 @@ def main():
             '--probe',args.runs/'quant_budget_probe_2152','--runs',args.runs])
         for name,panel,modes in (('cf2_state_dev','incumbent3',('current','r8_minimax')),
                                   ('cf2_changed_dev','dev_cf2_3',('current_cf2','r8_minimax_cf2')),
+                                  ('suffix_changed_dev','dev_suffix_cf2_3',('current_suffix_cf2','r8_minimax_suffix_cf2')),
                                   ('cf2_state_race150','pps_r8_race150',('current','r8_minimax'))):
             check_derived('cf2_verify.py',name,['verify','--panel',temp/panel,'--modes',*modes,
                 '--probe',args.runs/'cf2_reader_2206','--raw',args.runs/name,'--runs',args.runs])
@@ -170,6 +171,10 @@ def main():
                 '--raw',args.runs/original])
         check_derived('cf2_price.py','suffix_trial_prices',['report','--second-pass','--panel',temp/'incumbent3',
             '--probe',args.runs/'suffix_price_probe_2234','--raw',args.runs/'suffix_score_trials','--runs',args.runs])
+        for tag,states in (('dev','cf2_state_dev'),('race150','cf2_state_race150'),('changed','suffix_changed_dev')):
+            prices=['--prices',temp/'suffix_trial_prices'] if tag=='dev' else []
+            check_derived('suffix_native.py','suffix_native_'+tag,['report','--source',temp/states/'identity.json',
+                '--raw',args.runs/states,'--probe',args.runs/'suffix_native_v12',*prices])
         check_derived('cf2_owner.py','cf2_owner_dev',['report','--panel',temp/'dev_cf2_3','--runs',args.runs,
             '--probe',args.runs/'cf2_owner_probe','--raw',args.runs/'cf2_owner_cases'])
         for tag,panel in (('dev','incumbent3'),('independent','independent_sparse9'),('race150','pps_r8_race150')):
@@ -184,6 +189,12 @@ def main():
             run('cf2_release.py','--panel',temp/panel,'--raw',args.runs/('cf2_cross_'+tag),
                 '--runs',args.runs,'--out',temp/name)
             compare(args.results/name,temp/name)
+        check_derived('cf2_onset.py','suffix_onset_dev',['--suffix','--panel',temp/'dev_suffix_cf2_3',
+            '--race',temp/'pps_r8_race150','--runs',args.runs])
+        name='suffix_cross_dev.json'
+        run('cf2_release.py','--suffix','--panel',temp/'dev_suffix_cf2_3','--raw',args.runs/'suffix_cross_dev',
+            '--runs',args.runs,'--out',temp/name)
+        compare(args.results/name,temp/name)
 
     timing = {}
     for panel,directories in (('lb150',('timing','timing_original_current')),

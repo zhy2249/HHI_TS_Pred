@@ -11,15 +11,15 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from quant_budget_streams import build as build_reader
-from results import ROOT, pictures, sha, write_csv
+from results import EXTRA_RUNTIME, ROOT, pictures, sha, write_csv
 
 HEADER = ROOT/'source/Lib/CommonLib/TsR16QuantBudget.h'
 HEADER_COMMIT = '77e6d7a67e5af1ba58268627fb0f56ad44e25a9d'
 ORIGINAL_READER = 'e84421e7c2a8cd274faff2b1d3968521422c600dec914180e1856766cc216912'
 
 
-def frozen_header():
-    return subprocess.check_output(['git','show',f'{HEADER_COMMIT}:{HEADER.relative_to(ROOT)}'],cwd=ROOT)
+def frozen_header(commit=HEADER_COMMIT):
+    return subprocess.check_output(['git','show',f'{commit}:{HEADER.relative_to(ROOT)}'],cwd=ROOT)
 
 
 def frozen_build(args):
@@ -146,7 +146,7 @@ def verify(args):
     by_point, details, totals = [],[],defaultdict(Counter)
     for row in points:
         seq,mode,qp,n=row['sequence'],row['mode'],int(row['qp']),int(row['frames'])
-        runtime=mode.removesuffix('_cf2')
+        runtime=EXTRA_RUNTIME.get(mode,mode)
         stem=args.runs/row['result']
         stream=stem.with_suffix('.bin')
         if sha(stream)!=row['stream_sha'] or sha(stem.with_suffix('.encode.log'))!=row['encode_log_sha']:

@@ -1,0 +1,55 @@
+{
+  "probe": {
+    "source": "77e6d7a67e5af1ba58268627fb0f56ad44e25a9d",
+    "unit": "source/Lib/CommonLib/QuantRDOQ.cpp",
+    "header_sha256": "f678afe328c92bb7f497d936c9071024dd952991f5f86450eb89f2f7616515b0",
+    "generated_sha256": "3a99b7e84836c2dc2d3be2312f448ea5a635ca1172795aeb888482a0669d3e72",
+    "encoder_sha256": "0e3f63a27a15a9e550775a52d68809151cf33f9bf352361ce951301382dffeae",
+    "scope": "shadow CF2 versus committed original CF10",
+    "budget_header_sha256": "cd8c5d77def381bcae482e71a63f53a6cb3748e77fa6a33fb06e741ccd93ca6f"
+  },
+  "paired_release": [
+    {
+      "sequence": "BasketballPass",
+      "mode": "current",
+      "reference": "dev/current/current/LBeu_BasketballPass/LBeu_BasketballPass_QP22",
+      "stream_sha256": "742049030da6cee7f0730dc09219f499a8dcba8d65f8760ff5a112e59c28426f",
+      "log_sha256": "f7c0011dad85723f50099d0ee7d05d14af34c739dc134d840fd8449beb3fc5cf",
+      "matched_native_pocs": 3
+    },
+    {
+      "sequence": "BasketballPass",
+      "mode": "r8_minimax",
+      "reference": "dev/incumbent/r8_17_minimax/LBeu_BasketballPass/LBeu_BasketballPass_QP22",
+      "stream_sha256": "f01b79ef3924dd46b1a73ac67546ad2aed901c7119be860e11c782a156da0968",
+      "log_sha256": "1c2260832ca55a443fef0d25405dd766c9a86f5824945d8cd1377741b730f6df",
+      "matched_native_pocs": 3
+    },
+    {
+      "sequence": "BQSquare",
+      "mode": "current",
+      "reference": "dev/current/current/LBeu_BQSquare/LBeu_BQSquare_QP22",
+      "stream_sha256": "759c6c220059fc4e3ada9cd8425170d48f34017ab458ccd8110fb5a3e79b736c",
+      "log_sha256": "24d8eea44005b58b9dd681364e12ae457dc1bed2567ef31e67b4266d43f67cc6",
+      "matched_native_pocs": 3
+    },
+    {
+      "sequence": "BQSquare",
+      "mode": "r8_minimax",
+      "reference": "dev/incumbent/r8_17_minimax/LBeu_BQSquare/LBeu_BQSquare_QP22",
+      "stream_sha256": "06cb695752abf56795dd74c5a428dffc11fd01187296eefd4b99ca0c8b31b8d4",
+      "log_sha256": "a1cf5c3bcbef23d1872e1adc833aade2e4d3b5b8a3fb32bb25e854bd7cac158d",
+      "matched_native_pocs": 3
+    }
+  ],
+  "checked": "PASS scores=2067 different=798",
+  "check_fields": "candidate order, scaled source and zero distortion, selected level, binary64 cost and significance, bins for both price calls",
+  "corrupt_price": "rejected",
+  "proofs": [
+    "'TSPred.R16.CF2Price.lowest_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.CF2Price.winner_is_offered' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.CF2Price.stable_tie' depends on axioms: [propext]",
+    "'TSPred.R16.CF2Price.small_rank_price' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.CF2Price.full_bins' depends on axioms: [propext]"
+  ]
+}

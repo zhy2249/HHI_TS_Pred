@@ -47,6 +47,7 @@
 | [CF2 量化四臂开发实编](dev_cf2_3/sequence_bdrate.csv) · [逐 QP 原始数据](dev_cf2_3/rd_points.csv) · [同 QP 二因素差](dev_cf2_3/factorial_qp.csv) · [实际修正流](cf2_changed_dev/per_point.csv) · [跨版本解码](cf2_cross_dev.json) | 两种父映射分别打开和关闭相同的估价修正，两个序列各三帧 |
 | [CF2 双侧价格的全部命中](cf2_trial_prices/per_component.csv) · [两侧原生代价及 Lean](cf2_trial_prices/identity.json) | 两条开发片段、两种修正配置的 QP22 全部试算，另有 2,526 个真实分层样本逐位重算 |
 | [帧间独立分量的成对试算](cf2_owner_dev/per_component.csv) · [原生价格与回放](cf2_owner_dev/identity.json) · [四臂逐图首个差异](cf2_onset_dev/first_difference.csv) | BasketballPass QP27、BQSquare QP37 合计 49,822 次合格帧间试算，比较后提交原 R8-17；四臂完整开发点另按 POC 对齐 |
+| [早期 CF10/CF2 的原生双侧选优](suffix_trial_prices/per_component.csv) · [开发的生产前缀与扣费差分](suffix_native_dev/identity.json) · [完整 RaceHorses 的生产前缀](suffix_native_race150/identity.json) | 四条 QP22 开发观察轨迹，分别为两种父预测的两条素材；真实开发和全长组状态逐位核验 |
 | [原实现与等价快算的完整 RaceHorses](pair_exact_race150/sequence_bdrate.csv) · [逐点](pair_exact_race150/rd_points.csv) · [双向读回](pair_exact_race150/equivalence.json) | 四条 150 帧码流与父程序字节相同，记录两种程序各自的 CPU 时间 |
 | [秩条件价格的开发覆盖](rank_cut_dev/per_sequence.csv) · [完整 RaceHorses](rank_cut_race150/per_sequence.csv) · [价格、选优及复核](rank_cut_race150/identity.json) | 仅在原估价 ≥8、仅用剩余长度仍无法保证 CF2 时统计新增位置，低秩可实际走 CF10 |
 | [Rice 商置换开发](rice_tail_dev/per_sequence.csv) · [独立九帧](rice_tail_independent/per_sequence.csv) · [完整 RaceHorses](rice_tail_race150/per_sequence.csv) | 原生解码 EP 事件、编码器的精确分数比特和 Lean 的双向余值及状态核验 |

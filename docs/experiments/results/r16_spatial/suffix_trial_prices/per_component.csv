@@ -1,0 +1,13 @@
+sequence,mode,qp,component,sites,changed,became_zero,became_nonzero,changed_nonzero
+BasketballPass,current,22,Y,129308,2469,754,0,1715
+BasketballPass,current,22,U,9088,108,22,0,86
+BasketballPass,current,22,V,12541,253,86,0,167
+BasketballPass,r8_minimax,22,Y,135295,1902,303,0,1599
+BasketballPass,r8_minimax,22,U,8989,94,24,0,70
+BasketballPass,r8_minimax,22,V,12038,174,44,0,130
+BQSquare,current,22,Y,351280,8117,2558,0,5559
+BQSquare,current,22,U,4024,59,21,0,38
+BQSquare,current,22,V,4868,57,25,0,32
+BQSquare,r8_minimax,22,Y,344286,5813,845,0,4968
+BQSquare,r8_minimax,22,U,3374,37,16,0,21
+BQSquare,r8_minimax,22,V,4848,39,8,0,31

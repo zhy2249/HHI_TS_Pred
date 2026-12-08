@@ -41,6 +41,7 @@ def main():
     p.add_argument('--race',type=Path,default=ROOT/'docs/experiments/results/r16_spatial/pps_r8_race150')
     p.add_argument('--runs',type=Path,default=ROOT/'runs/ts_amp')
     p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--suffix',action='store_true')
     args=p.parse_args()
     if args.out.exists(): raise FileExistsError(args.out)
     points=read(args.panel)
@@ -52,7 +53,7 @@ def main():
         for qp in QPS:
             for parent in ('current','r8_minimax'):
                 r=grid[seq,qp,parent]
-                b=grid[seq,qp,parent+'_cf2']
+                b=grid[seq,qp,parent+('_suffix_cf2' if args.suffix else '_cf2')]
                 left,right=decoded(r,args.runs),decoded(b,args.runs)
                 if (r['input_sha'],r['cfg_sha'],r['frames'])!=(b['input_sha'],b['cfg_sha'],b['frames']):
                     raise ValueError('unmatched intervention')
