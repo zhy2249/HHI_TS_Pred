@@ -15,7 +15,7 @@ AXIOMS = (
     'median_l1', 'greatest_supported', 'upper_bound', 'choose_bound', 'rank2_slots',
     'unmap_map', 'map_unmap', 'inverse_forward', 'forward_inverse', 'legal_symbol', 'zero_iff',
     'join_split', 'synchronized_step', 'scan_roundtrip', 'signed_reconstruction',
-    'syntax_only_roles', 'quant_only_roles', 'component_roles', 'quant_candidates_nodup', 'quant_candidates_legal', 'pass_one_fits', 'pass_one_budget', 'pass_two_budget', 'group_budget',
+    'syntax_only_roles', 'quant_only_roles', 'component_roles', 'quant_candidates_nodup', 'quant_candidates_legal', 'pass_one_fits', 'pass_one_budget', 'pass_two_budget', 'group_budget', 'extra_preserves', 'extra_nodup', 'extra_new_legal', 'change_requires_strict',
 )
 
 
@@ -136,6 +136,39 @@ def quantizer_replay(runs):
     return results
 
 
+def extended_replay(runs):
+    result, transcript = [], []
+    rejected = False
+    for mode, original in [('current','current'),('r16_median','r16')]:
+        for seq in ('BasketballPass','BQSquare'):
+            for qp in (22,27,32,37):
+                sub = Path(directory_name(mode))/f'LBeu_{seq}'/f'LBeu_{seq}_QP{qp}'
+                trial = runs/'dev/level_apply'/sub
+                base = runs/'dev'/original/sub
+                log = trial.with_suffix('.encode.log').read_text()
+                require(f'TS R16 extra-level=apply-v1; syntax={mode}; mode-bits=0' in log, 'inactive candidate update')
+                records = [row for row in log.splitlines() if row.startswith(('R16P ', 'R16J '))]
+                transcript.extend(records)
+                lists = sum(row.startswith('R16P ') for row in records)
+                decisions = len(records)-lists
+                require(lists > 0 and decisions > 0, 'no real list/score records')
+                if not rejected:
+                    bad = next(row.split() for row in records if row.startswith('R16J '))
+                    bad[-1] = str(int(bad[-1])+1)
+                    answer = run(['lake','env','lean','--run','CheckR16.lean'],cwd=LEAN,
+                                 data=' '.join(bad)+'\n',expected=False)
+                    require('binary64 winner/state mismatch' in answer,'accepted wrong budget in winning record')
+                    rejected = True
+                parts = [row.split() for row in log.splitlines() if row.startswith('R16_LEVEL_AUDIT ')]
+                require({row[1] for row in parts}=={'0','1','2'}, 'missing component counters')
+                result.append(dict(mode=mode,sequence=seq,qp=qp,candidate_records=lists,score_records=decisions,
+                    scored=sum(int(row[7]) for row in parts),strict_wins=sum(int(row[8]) for row in parts),
+                    local_bit_equivalents=sum(float(row[10]) for row in parts),
+                    identical_stream=sha(trial.with_suffix('.bin'))==sha(base.with_suffix('.bin'))))
+    check = run(['lake','env','lean','--run','CheckR16.lean'],cwd=LEAN,data='\n'.join(transcript)+'\n').strip()
+    return dict(checker=check,negative_control='altered committed bin count rejected',points=result)
+
+
 def cross_decode(runs, anchor):
     checks = {}
     for encoded, decoded, decoder in [
@@ -176,6 +209,7 @@ def main():
     ap.add_argument('--corpus',type=Path,default=ROOT.parent/'HHI_TS_pred/runs/ts_rule_lab_20261026/corpus')
     ap.add_argument('--anchor-bins',type=Path,default=ROOT.parent/'HHI_TS_pred/build/anchor-sync-20261201/ts/bin')
     ap.add_argument('--out',type=Path,required=True)
+    ap.add_argument('--extra',action='store_true',help='also check the completed candidate-application panel')
     args = ap.parse_args()
     run(['lake','build'], cwd=LEAN)
     run(['lake','env','lean','CheckR16.lean'],cwd=LEAN)
@@ -192,6 +226,8 @@ def main():
                       native=native_replay(args.runs,args.corpus,tmp), fixture_sha256=sha(args.runs/'vectors_v4.txt'),
                       quantizer=quantizer_replay(args.runs), cross_decode=cross_decode(args.runs,args.anchor_bins),
                       negative_replay='altered native predictor and altered group budget independently rejected')
+    if args.extra:
+        report['extra_candidates'] = extended_replay(args.runs)
     with args.out.open('x') as out:
         json.dump(report,out,indent=2,ensure_ascii=False)
         out.write('\n')

@@ -27,9 +27,16 @@ PANELS = {
         ('r16_median_y','dev/components','release_v4'), ('r16_median_uv','dev/components','release_v4'))),
     'transfer3': (3, ('BasketballDrill','KristenAndSara'), (
         ('current','transfer','release_v1'), ('r16_median','transfer','release_v1'))),
+    'transfer_components3': (3, ('BasketballDrill','KristenAndSara'), (
+        ('current','transfer','release_v1'),('r16_median','transfer','release_v1'),
+        ('r16_median_y','transfer_components','release_v4'),('r16_median_uv','transfer_components','release_v4'))),
+    'extra3': (3, ('BasketballPass','BQSquare'), (
+        ('current','dev/current','anchor'), ('r16_median','dev/r16','release_v1'),
+        ('current_extra','dev/level_apply','level_apply_binary'),('median_extra','dev/level_apply','level_apply_binary'))),
     'lb150': (150, ('RaceHorses',), (
         ('current','lb150/current','release_v1'), ('r16_median','lb150/r16','release_v1')))
 }
+EXTRA_RUNTIME = {'current_extra':'current', 'median_extra':'r16_median'}
 ARCHIVE_SHA = '416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408'
 
 @lru_cache(None)
@@ -79,7 +86,8 @@ def batch_fingerprint(mode, src, cfgs, qp, frames, encoder, decoder, bindir):
     return hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()
 
 def collect(root, phase, frames, seq, mode, folder, build, qp, anchor_bins, binaries, files):
-    sub = Path(folder)/directory_name(mode)/f'LBeu_{seq}'
+    runtime = EXTRA_RUNTIME.get(mode, mode)
+    sub = Path(folder)/directory_name(runtime)/f'LBeu_{seq}'
     stem = root/sub/f'LBeu_{seq}_QP{qp}'
     marker = stem.with_suffix('.done.json')
     row = dict(phase=phase,mode=mode,sequence=seq,qp=qp,frames=frames,result=str(sub/stem.name))
@@ -88,7 +96,7 @@ def collect(root, phase, frames, seq, mode, folder, build, qp, anchor_bins, bina
     mark = json.loads(marker.read_text())
     result = mark['result']
     expected = dict(status='ok', encode_status='ok', decode_status='ok', returncode=0,
-                    encode_returncode=0, decode_returncode=0, sequence=seq, fixed_predictor=mode,
+                    encode_returncode=0, decode_returncode=0, sequence=seq, fixed_predictor=runtime,
                     qp=qp, frames=frames, encoded_frames=frames, error_info='pass')
     if any(result.get(k) != v for k, v in expected.items()):
         raise ValueError(f'invalid completion marker {marker}')
@@ -102,10 +110,12 @@ def collect(root, phase, frames, seq, mode, folder, build, qp, anchor_bins, bina
     enc, dec = [stem.with_suffix(f'.{kind}.log') for kind in ('encode','decode')]
     et, dt = enc.read_text(), dec.read_text()
     for text in (et,dt):
-        if f'EXPERIMENT: TS_FIXED_PREDICTOR={mode}; syntax=experimental-v1' not in text or 'RETURNCODE: 0' not in text:
+        if f'EXPERIMENT: TS_FIXED_PREDICTOR={runtime}; syntax=experimental-v1' not in text or 'RETURNCODE: 0' not in text:
             raise ValueError(f'mode or exit status {stem}')
-        if mode in R16_MODE_NUMBERS and f'TS R16 revision=spatial-support-v1; public={R16_MODE_NUMBERS[mode]};' not in text:
+        if runtime in R16_MODE_NUMBERS and f'TS R16 revision=spatial-support-v1; public={R16_MODE_NUMBERS[runtime]};' not in text:
             raise ValueError(f'R16 revision {stem}')
+    if mode in EXTRA_RUNTIME and f'TS R16 extra-level=apply-v1; syntax={runtime}; mode-bits=0' not in et:
+        raise ValueError(f'wrong extended candidate binary {enc}')
     if pictures(et,frames,False) != pictures(dt,frames,True):
         raise ValueError(f'signed reconstruction hashes differ {stem}')
     rd = _parse_encoder_summary(et)
@@ -116,7 +126,7 @@ def collect(root, phase, frames, seq, mode, folder, build, qp, anchor_bins, bina
     decoder_command = shlex.split(dt.splitlines()[1])
     if decoder_command[1:] != ['-b',str(stream),'-dph','1','-o','']:
         raise ValueError(f'unexpected decoder command {dec}')
-    fingerprint = batch_fingerprint(mode, src, cfgs, qp, frames, command[0], decoder_command[0], bindir)
+    fingerprint = batch_fingerprint(runtime, src, cfgs, qp, frames, command[0], decoder_command[0], bindir)
     if fingerprint != mark['fingerprint']:
         raise ValueError(f'frozen binary/configuration identity mismatch {marker}')
     for path in [src,*cfgs,bindir/'EncoderApp',bindir/'DecoderApp']:
@@ -170,6 +180,10 @@ def main():
         comparisons += [('r16_median',m) for m in ('r16_axial','r16_rank2','r16_median_syntax','r16_median_quant','r8_complete_sparse_max','r16_median_y','r16_median_uv')]
         comparisons += [('r16_median_syntax','r16_median_quant'),
                         ('r16_median_syntax','r16_median'), ('r16_median_quant','r16_median')]
+    if args.phase=='transfer_components3':
+        comparisons += [('r16_median','r16_median_y'),('r16_median','r16_median_uv')]
+    if args.phase=='extra3':
+        comparisons += [('r16_median','median_extra'), ('current_extra','median_extra')]
     for amode,tmode in comparisons:
         summary=[]
         for seq in seqs:

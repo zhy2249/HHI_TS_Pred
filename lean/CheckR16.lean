@@ -17,6 +17,27 @@ private def quant (args : List String) : IO Unit := do
       quantCandidates src scale bits range act != levels then
     fail s!"candidate mismatch {args} vs {quantCandidates src scale bits range act}"
 
+def probeList (args : List String) : IO Unit := do
+  let pred :: range :: bits :: budget :: last :: size :: values := args | fail "short extra-candidate record"
+  let n ← nat size
+  let base ← (values.take n).mapM nat
+  let m :: tail := values.drop n | fail "missing extended list"
+  let actual ← tail.mapM nat
+  let expected := extraCandidates base (← nat pred) (← nat range) (← nat bits) (← nat budget) (last == "1") true
+  if base.length != n || n == 0 || actual.length != (← nat m) || actual != expected then
+    fail s!"extra candidate mismatch {args}"
+
+def getTrial (fields : List String) : IO Trial := do
+  let [level,cost,sig,bins] := fields | fail "incomplete trial score"
+  return ⟨← nat level, (← nat cost).toUInt64, (← nat sig).toUInt64, ← nat bins⟩
+
+def checkTrial (args : List String) : IO Unit := do
+  if args.length != 12 then fail "invalid trial width"
+  let old ← getTrial (args.take 4)
+  let extra ← getTrial ((args.drop 4).take 4)
+  let actual ← getTrial (args.drop 8)
+  if chooseTrial old extra != actual then fail s!"binary64 winner/state mismatch {args}"
+
 def main : IO Unit := do
   let input ← IO.getStdin
   let mut w := 0
@@ -37,6 +58,8 @@ def main : IO Unit := do
   let mut hasSyntax := false
   let mut regular : Array Nat := #[]
   let mut cuts : Array Int := #[]
+  let mut extras := 0
+  let mut trials := 0
   let mut candidates := 0
   let mut protectedSites := 0
   repeat
@@ -99,6 +122,12 @@ def main : IO Unit := do
       remaining := b
       group := group + 1
       groupCount := groupCount + 1
+    | "R16P" :: args =>
+      probeList args
+      extras := extras + 1
+    | "R16J" :: args =>
+      checkTrial args
+      trials := trials + 1
     | "R16Q2" :: args =>
       quant args
       candidates := candidates + 1
@@ -106,5 +135,5 @@ def main : IO Unit := do
       quant ([src,scale,bits,range,pred,"0"] ++ rest)
       candidates := candidates + 1
     | _ => fail s!"unrecognized record {fields.take 8}"
-  if done != w*h || !cuts.isEmpty || positions + candidates == 0 then fail "incomplete transcript"
-  IO.println s!"PASS blocks={blocks} positions={positions} protected={protectedSites} groups={groupCount} quant_lists={candidates}"
+  if done != w*h || !cuts.isEmpty || positions + candidates + extras + trials == 0 then fail "incomplete transcript"
+  IO.println s!"PASS blocks={blocks} positions={positions} protected={protectedSites} groups={groupCount} extra_lists={extras} decisions={trials} quant_lists={candidates}"

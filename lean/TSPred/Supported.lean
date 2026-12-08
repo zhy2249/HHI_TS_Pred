@@ -342,4 +342,51 @@ theorem quant_candidates_legal (src qScale qBits range : Nat) (act : Action) (hr
   · exact Nat.max_le.mpr ⟨hb, Nat.le_trans (Nat.sub_le ..) (Nat.min_le_left ..)⟩
   · apply Nat.min_le_left
 
+/-- Encoder-only extension. The shift bound protects the native signed distortion
+    expression. For a non-last rounded zero its scorer returns immediately. -/
+def extraCandidates (base : List Nat) (p range qBits budget : Nat) (last target : Bool) : List Nat :=
+  if target ∧ budget ≥ 4 ∧ p > 1 ∧ p ∉ base ∧ (base.headD 0 ≠ 0 ∨ last) ∧
+      p ≤ 2^range-1 ∧ p ≤ (2^31-1)/2^qBits then base ++ [p] else base
+
+theorem extra_preserves (base : List Nat) (p range bits budget : Nat) (last target : Bool) :
+    ∀ a ∈ base, a ∈ extraCandidates base p range bits budget last target := by
+  intro a ha
+  unfold extraCandidates
+  split <;> simp_all
+
+theorem extra_nodup (base : List Nat) (p range bits budget : Nat) (last target : Bool) (h : base.Nodup) :
+    (extraCandidates base p range bits budget last target).Nodup := by
+  have append_one (xs : List Nat) (hx : xs.Nodup) (hp : p ∉ xs) : (xs ++ [p]).Nodup := by
+    induction xs with
+    | nil => simp
+    | cons a xs ih => simp_all [List.nodup_cons, List.mem_append, eq_comm]
+  unfold extraCandidates
+  split
+  · apply append_one _ h
+    grind
+  · exact h
+
+theorem extra_new_legal (base : List Nat) (p range bits budget a : Nat) (last target : Bool)
+    (h : a ∈ extraCandidates base p range bits budget last target) (newLevel : a ∉ base) :
+    a = p ∧ a ≤ 2^range-1 ∧ a ≤ (2^31-1)/2^bits := by
+  unfold extraCandidates at h
+  split at h <;> simp_all
+
+/-- Binary64 values are copied by bit pattern. Keep the rate-state and winner of
+    the selected native trial together. cost is the actual floating-point D+λR. -/
+structure Trial where
+  level : Nat
+  costBits : UInt64
+  sigBits : UInt64
+  bins : Nat
+  deriving DecidableEq, Repr
+
+def chooseTrial (old extra : Trial) : Trial :=
+  if Float.ofBits extra.costBits < Float.ofBits old.costBits then extra else old
+
+theorem change_requires_strict (old extra : Trial) (changed : chooseTrial old extra ≠ old) :
+    Float.ofBits extra.costBits < Float.ofBits old.costBits ∧ chooseTrial old extra = extra := by
+  unfold chooseTrial at *
+  split at changed <;> simp_all
+
 end TSPred.R16

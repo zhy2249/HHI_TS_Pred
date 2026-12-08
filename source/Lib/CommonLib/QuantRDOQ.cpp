@@ -59,6 +59,10 @@
 #include <limits>
 #include <memory.h>
 
+#if defined(TS_R16_LEVEL_APPLY) && (!JVET_BJUT_TS_FIXED_PREDICTOR || !defined(TS_R16_LEVEL_AUDIT))
+#error The experimental TS candidate update requires the fixed-predictor master and the checked native scorer
+#endif
+
 #if JVET_BJUT_TS_FIXED_PREDICTOR && defined(TS_R16_LEVEL_AUDIT)
 namespace
 {
@@ -71,6 +75,47 @@ struct R16LevelAudit
     double localSavingInBits = 0.0;
   };
   Counts component[3];
+#if defined(TS_R16_LEVEL_APPLY)
+  unsigned emitted[3] = {}, decisions[2] = {};
+  struct Score
+  {
+    uint32_t level;
+    double cost, sigCost;
+    int bins;
+  };
+  static uint64_t bits(double value)
+  {
+    static_assert(sizeof(double) == sizeof(uint64_t), "Expected IEEE binary64 scoring");
+    uint64_t result;
+    std::memcpy(&result, &value, sizeof(result));
+    return result;
+  }
+  void decision(const Score &before, const Score &alternate, const Score &after)
+  {
+    const int population = alternate.cost < before.cost;
+    if (decisions[population] >= 64) { return; }
+    ++decisions[population];
+    std::printf("R16J");
+    for (const auto value : {before, alternate, after})
+    {
+      std::printf(" %u %llu %llu %d", value.level, (unsigned long long)bits(value.cost),
+                  (unsigned long long)bits(value.sigCost), value.bins);
+    }
+    std::printf("\n");
+  }
+  R16LevelAudit() { std::printf("TS R16 extra-level=apply-v1; syntax=%s; mode-bits=0\n", TsFixedPrediction::name()); }
+  void record(int population, const uint32_t *before, int count, const uint32_t *after, int afterCount, uint32_t p,
+              int range, int bits, int budget, bool last)
+  {
+    if (emitted[population] >= 64) { return; }
+    ++emitted[population];
+    std::printf("R16P %u %d %d %d %d %d", p, range, bits, budget, int(last), count);
+    for (int i = 0; i < count; ++i) { std::printf(" %u", before[i]); }
+    std::printf(" %d", afterCount);
+    for (int i = 0; i < afterCount; ++i) { std::printf(" %u", after[i]); }
+    std::printf("\n");
+  }
+#endif
   ~R16LevelAudit()
   {
     for (int c = 0; c < 3; ++c)
@@ -1496,22 +1541,35 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
                                     action.predictor,action.protect,multiAction);
 
 #if JVET_BJUT_TS_FIXED_PREDICTOR && defined(TS_R16_LEVEL_AUDIT)
-      // Keep the real winner, budget and coefficient untouched. Evaluate the one additional
-      // promoted amplitude using the native candidate scorer, including its early-zero rule.
-      if (TsFixedPrediction::mode() == 133 && cctx.remRegBins >= 4 && action.predictor >= 0)
+      // Evaluate the promoted level against the identical native scoring state. An audit-only
+      // build observes the counterfactual; the apply build commits its winner to the normal path.
+      static const bool levelAuditProfile = !std::strcmp(TsFixedPrediction::name(), "r16_median") ||
+                                            !std::strcmp(TsFixedPrediction::name(), "current");
+      if (levelAuditProfile && cctx.remRegBins >= 4
+          && tu.mtsIdx[compID] == MtsType::SKIP && !tu.cs->slice->m_tsResidualCodingDisabledFlag
+          && m_bdpcm == BdpcmMode::NONE)
       {
         static thread_local R16LevelAudit audit;
         auto &n = audit.component[int(compID)];
         ++n.sites;
-        const auto p = uint32_t(action.predictor);
+        const auto p = uint32_t(action.predictor >= 0 ? action.predictor : std::max(std::abs(rightPixel),std::abs(belowPixel)));
         if (p > 1) { ++n.aboveOne; }
         if (p > 1 && std::find(coeffLevels, coeffLevels + m_testedLevels, p) == coeffLevels + m_testedLevels)
         {
           ++n.outside;
-          if (coeffLevels[0] == 0 && !lastCoeff) { ++n.earlyZero; }
+          if (coeffLevels[0] == 0 && !lastCoeff)
+          {
+            ++n.earlyZero;
+#if defined(TS_R16_LEVEL_APPLY)
+            audit.record(1,coeffLevels,m_testedLevels,coeffLevels,m_testedLevels,p,maxLog2TrDynamicRange,qBits,cctx.remRegBins,lastCoeff);
+#endif
+          }
           else if (p > uint32_t(entropyCodingMaximum) || p > uint32_t(std::numeric_limits<Intermediate_Int>::max() >> qBits))
           {
             ++n.rangeLimit;
+#if defined(TS_R16_LEVEL_APPLY)
+            audit.record(1,coeffLevels,m_testedLevels,coeffLevels,m_testedLevels,p,maxLog2TrDynamicRange,qBits,cctx.remRegBins,lastCoeff);
+#endif
           }
           else
           {
@@ -1521,6 +1579,9 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
             const int originalCount = m_testedLevels;
             std::copy_n(coeffLevels, originalCount, trialLevels);
             trialLevels[originalCount] = p;
+#if defined(TS_R16_LEVEL_APPLY)
+            audit.record(2,coeffLevels,originalCount,trialLevels,originalCount+1,p,maxLog2TrDynamicRange,qBits,cctx.remRegBins,lastCoeff);
+#endif
             m_testedLevels = originalCount + 1;
             const auto alternative = xGetCodedLevelTSPred(alternativeCost, costCoeff0[scanPos], alternativeSig, levelDouble,
                 qBits, errorScale, trialLevels, trialErrors, &fracBitsSig, fracBitsPar, cctx, fracBits, fracBitsSign,
@@ -1530,15 +1591,34 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
             CHECK(alternativeCost > costCoeff[scanPos] || (alternative != cLevel && alternative != p),
                   "Extended TS candidate list changed the original scores");
             ++n.scored;
+#if defined(TS_R16_LEVEL_APPLY)
+            const R16LevelAudit::Score before{cLevel,costCoeff[scanPos],costSig[scanPos],numUsedCtxBins};
+#endif
             if (alternativeCost < costCoeff[scanPos])
             {
               CHECK(alternative != p, "Expected an improvement from the additional candidate");
               ++n.wins;
               n.downWins += p < roundAbsLevel;
               n.localSavingInBits += (costCoeff[scanPos]-alternativeCost)/(m_dLambda*double(1 << SCALE_BITS));
+#if defined(TS_R16_LEVEL_APPLY)
+              costCoeff[scanPos] = alternativeCost;
+              costSig[scanPos] = alternativeSig;
+              numUsedCtxBins = trialBins;
+              cLevel = alternative;
+#endif
             }
+#if defined(TS_R16_LEVEL_APPLY)
+            audit.decision(before, {alternative,alternativeCost,alternativeSig,trialBins},
+                           {cLevel,costCoeff[scanPos],costSig[scanPos],numUsedCtxBins});
+#endif
           }
         }
+#if defined(TS_R16_LEVEL_APPLY)
+        else
+        {
+          audit.record(0,coeffLevels,m_testedLevels,coeffLevels,m_testedLevels,p,maxLog2TrDynamicRange,qBits,cctx.remRegBins,lastCoeff);
+        }
+#endif
       }
 #endif
 

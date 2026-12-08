@@ -16,7 +16,9 @@ STAGES = {
     'dev-r8': ('dev/r8control', 'release_v2', 'r8_complete_sparse_max', D_PREFIX, 3),
     'dev-roles': ('dev/controls', 'release_v3', 'r16_median_syntax,r16_median_quant', D_PREFIX, 3),
     'dev-components': ('dev/components', 'release_v4', 'r16_median_y,r16_median_uv', D_PREFIX, 3),
+    'dev-extra-level': ('dev/level_apply', 'level_apply_binary', 'current,r16_median', D_PREFIX, 3),
     'transfer': ('transfer', 'release_v1', 'current,r16_median', TRANSFER, 3),
+    'transfer-components': ('transfer_components', 'release_v4', 'r16_median_y,r16_median_uv', TRANSFER, 3),
     'race-current': ('lb150/current', 'release_v1', 'current', D_FULL, None),
     'race-median': ('lb150/r16', 'release_v1', 'r16_median', D_FULL, None),
 }
