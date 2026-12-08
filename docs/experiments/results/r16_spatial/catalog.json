@@ -334,6 +334,19 @@
       "frames": 9,
       "purpose": "independent native four-QP curves, I picture and a full low-delay GOP",
       "status_source": "*.done.json plus both application logs"
+    },
+    "dev-incumbent": {
+      "directory": "dev/incumbent",
+      "binary_source": "release_v7",
+      "modes": [
+        "r8_minimax"
+      ],
+      "selectors": [
+        "LBeu:D:BasketballPass,BQSquare"
+      ],
+      "frames": 3,
+      "purpose": "development: paired native control for the newly audited CE leader",
+      "status_source": "*.done.json plus both application logs"
     }
   },
   "measurement": {
@@ -411,6 +424,16 @@
         "-DTS_R16_FIXEDQ_REPLAY=1",
         "TS_R16_FIXEDQ=1"
       ]
+    },
+    "incumbent_native_replay": {
+      "commit": "ef64ff47c7042d39b4176d746c0aa8a243de2d2e",
+      "decoder_sha256": "f68fd6bb34896ad5a5a0a710683ee4b64e4276b838da8e926bfb45227c8e488a",
+      "path": "runs/ts_amp/incumbent_observer/DecoderApp",
+      "flags": [
+        "-DTS_R16_FIXEDQ_REPLAY=1",
+        "TS_R8_MINIMAX_DUMP=1"
+      ],
+      "evidence": "minimax_verification.json"
     }
   },
   "recovery_20261208": {
@@ -445,7 +468,22 @@
     "frames": 7400,
     "hash_checks": 74000,
     "source_identity": "re1_received_ce/identity.json",
-    "arrival": "2026-12-08 18:24 Asia/Shanghai"
+    "arrival": "2026-12-08 18:24 Asia/Shanghai",
+    "wider_ce_recheck": {
+      "scope": "60 complete methods, repaired archive and both December intakes, 1680 method QPs",
+      "source_directory": "/home/zhy/HHI/HHI_TS_pred/docs/experiments/results/re1_re2_20261208",
+      "external_rank_sha256": "08071ae17d8325dc5097888ee4237841af6249ebca2e75cf19af379a3b21e340",
+      "external_verification_source_sha256": "94f8a403af61dcb9e4b2ff3389273a3f59c104f405b1a928eaaefc68f134888d",
+      "external_recalculation_source_sha256": "e4c130ba7d855bbc8edae7493a50c0294acb4071326333ab053267b748a12fa6",
+      "shared_20_rank_agreement": true,
+      "sources_sha256": "b54efdffce1d6153ec6a9d1c4dc18f81e5dc8af036427d8bbc2ba5bab0448aaf",
+      "re2_snapshot": "runs/ts_amp/re2_received_1851",
+      "next10_snapshot": "runs/ts_amp/next10_received_1851",
+      "older_receipts_verified": 336,
+      "verify_log": "runs/ts_amp/check_external_sources.log",
+      "recalculation_log": "runs/ts_amp/check_external_ranking.log",
+      "no_complete_class_b_for_r8_17": true
+    }
   },
   "pps_operating_points": {
     "source_commit": "15c643c9fad3bf35fc432e2a9f2d3b56eae1a817",

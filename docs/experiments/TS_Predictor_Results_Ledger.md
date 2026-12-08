@@ -67,6 +67,8 @@ TS-RDOQ 额外候选应用试验有 16 个新增三帧点。八个 Current 基�
 | R16-10 IBC | −0.068802 | +0.019024 | −0.048172 | +0.100753 |
 | R16-11 非 IBC | −0.053977 | −0.088607 | −0.103643 | +0.458150 |
 
+另增 8 条 R8-17、8 条 R16-12 三帧码流，各按四 QP 和两条开发序列统计。R8-17 的 Y/U/V/6:1:1 均值为 −0.146993%/−0.125159%/+0.197530%/−0.101199%。R16-12 的加权逐序列值为 −0.024198% 和 −0.315783%，均值 −0.169991%。[R8-17 逐序列、分量和时间](results/r16_spatial/incumbent3/sequence_bdrate.csv) · [R16-12 逐序列、分量和时间](results/r16_spatial/dev_pps3/sequence_bdrate.csv)
+
 R16-1 完整 INI 长度的 D 类序列使用相同冻结程序运行 Current 与 M，四个 QP 均实测。时间为本机应用 CPU 秒之比，100% 为等时。[RaceHorses 逐点](results/r16_spatial/lb150/rd_points.csv) · [逐 QP](results/r16_spatial/lb150/qp_bdrate.csv) · [参考核验](results/r16_spatial/lb150/archive_check.csv)
 
 | 序列 | 帧数 | Y | U | V | 6:1:1 | 编码时间比 | 当次解码时间比 |
