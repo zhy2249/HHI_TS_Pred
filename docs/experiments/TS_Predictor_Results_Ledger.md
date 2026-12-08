@@ -77,6 +77,8 @@ R16-1 完整 INI 长度的 D 类序列使用相同冻结程序运行 Current 与
 
 R16-13 短帧开发矩阵为同两条 D 序列、每条四个 QP。相对修复 Current，Y +0.016971%、U −1.238684%、V −0.013014%、6:1:1 −0.143734%；相对 R8-17 直接重算，6:1:1 为 −0.038105%。八条新 13 号码流均实编并通过解码图像核对。[四臂逐序列及时间](results/r16_spatial/sparse_minimax3/sequence_bdrate.csv) · [单 QP](results/r16_spatial/sparse_minimax3/qp_bdrate.csv)
 
+R16-13 在独立 RaceHorsesC、Johnny 九帧的相对 Current 两序列 Y/U/V/6:1:1 为 +0.073313%/+0.072718%/−2.182579%/−0.208748%。使用 R8-17 直接配对的加权分别为 +0.042253%、0.000000%，平均 +0.021126%；三种模式共 24 条实测码流，均有完整帧数、逐图解码核验及程序身份。[逐序列及复杂度](results/r16_spatial/independent_sparse9/sequence_bdrate.csv) · [各 QP 的实际点](results/r16_spatial/independent_sparse9/rd_points.csv) · [逐图及流比较](results/r16_spatial/independent_sparse9/paired_picture_identity.csv)
+
 R16-14 设计集使用七条 CE 的已编码父流。主组合相对 Current 的 Y/U/V/6:1:1 为 −0.100164%/−0.280698%/−0.459062%/−0.167593%，C −0.213209%，E −0.106772%，28 个父码流点齐全。互补组合加权为 −0.096656%。站点原始完整方法排名、父程序来源、单 QP 和计时均可追溯。[60 组闭环原始方法](results/r16_spatial/re1_received_ce/complete_ce_60.csv) · [父码流 28 点](results/r16_spatial/re1_halves/selected_points.csv) · [单 QP](results/r16_spatial/re1_halves/qp_bdrate.csv) · [各组分量及直接比较](results/r16_spatial/re1_halves/groups.csv)
 
 R16-12 在独立 RaceHorsesC、Johnny 九帧四点的两序列 Y/U/V/6:1:1 为 +0.074957%/+0.185308%/−0.834835%/−0.024973%。逐序列加权为 −0.008271%、−0.041675%，每点双端重建通过。R8-11/17 的等价求值已通过内核检查和两个父方法的原生差分，快慢两种程序单独登记计时。[来源及逐点](results/r16_spatial/independent_pps9/rd_points.csv) · [逐分量](results/r16_spatial/independent_pps9/sequence_bdrate.csv) · [等价实现验证](results/r16_spatial/binary_verification.json)

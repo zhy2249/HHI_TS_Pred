@@ -4,7 +4,7 @@
 
 ## 运行检查点
 
-2026-12-08 20:25。统一修复版 Current 下，60 个完整站点 C/E 方法的最低加权均值为 R8-17 的 −0.132448%。R16-14 的两个父方法在已见七条 C/E 上按 PPS 工作点重组为 −0.167593%。该候选的开发实编已完成八点，独立 D 类 RaceHorses 150 帧的评价仍在执行。R16-12 的保留集 RaceHorsesC、Johnny 九帧四点均已完成，分别为 −0.008271% 和 −0.041675%。R16-1 在完整 RaceHorses 上为 +0.084120%；BlowingBubbles 250 帧已有六个成功点，两个 QP22 已从头重编。19:21 的 WSL 中断另存十个未完成任务。两父预测器的等价快速路径已在 1,773 个实流状态上通过差分。[站点核验](results/r16_spatial/re1_received_ce/leader_sequences.csv) · [九帧逐序列](results/r16_spatial/independent_pps9/sequence_bdrate.csv) · [两父方法的等价证明和差分](results/r16_spatial/binary_verification.json)
+2026-12-08 21:08。统一修复版 Current 下，60 个完整站点 C/E 方法的最低加权均值为 R8-17 的 −0.132448%。R16-14 的两个父方法在已见七条 C/E 上按 PPS 工作点重组为 −0.167593%。该候选的开发实编已完成八点，独立 D 类 RaceHorses 150 帧的评价仍在执行。R16-12 的保留集 RaceHorsesC、Johnny 九帧四点均已完成，分别为 −0.008271% 和 −0.041675%。R16-1 在完整 RaceHorses 上为 +0.084120%；BlowingBubbles 250 帧已有六个成功点，两个 QP22 已从头重编。R16-13 在独立九帧上直接相对 R8-17 为 +0.021126%，稀疏规则保留站点版本。19:21 的 WSL 中断另存十个未完成任务。两父预测器的等价快速路径已在 1,773 个实流状态上通过差分。[站点核验](results/r16_spatial/re1_received_ce/leader_sequences.csv) · [九帧逐序列](results/r16_spatial/independent_pps9/sequence_bdrate.csv) · [两父方法的等价证明和差分](results/r16_spatial/binary_verification.json)
 
 ## 参考身份与实际编码路径
 
@@ -161,6 +161,8 @@ RaceHorses 150 帧的四个本地 Current 码率和 Y/U/V PSNR 元组均与修�
 | R16-13 对 R8-17，稠密 minimax 相同时把 max 换成 min | −0.17795% | +0.10174% |
 
 改变稠密决策以后，换用稀疏 min 在两条素材的闭环作用都翻转。R16-13 对 Current 的 6:1:1 分别为 +0.04912% 和 −0.33659%，八条码流均与各自的 R8-17 控制流不同。BQSquare 对 R8-17 的 Y 为 +0.43442%，尽管 U 为 −1.64398%，其 6:1:1 仍退化。独立九帧验证选用事先指定的 RaceHorsesC 和 Johnny，各从 POC0 编一帧 I 和一个完整 GOP，两种被比较的方法均用 v8，Current 复用同素材的 v7 验证流。[四臂逐序列、分量和时间](results/r16_spatial/sparse_minimax3/sequence_bdrate.csv) · [八组同 QP 交互](results/r16_spatial/sparse_minimax3/factorial_qp.csv)
+
+独立九帧的 R16-13 相对 R8-17 在 RaceHorsesC 和 Johnny 分别为 +0.042253% 和 0%，两条平均 Y/U/V/6:1:1 为 +0.001760%/+0.032487%/+0.125964%/+0.021126%。Johnny 四点的逐图比特、十六进制 PSNR 和重建三分量均相同；QP27 的两个 26,485 字节码流有字节差异，其余三点字节相同。RaceHorsesC 仅 QP37 字节相同。两条九帧均值的编码／解码 CPU 时间比为父方法的 95.75%／100.69%，属于当次测量。对 13 号八条独立码流，Lean 按原生输入重算了 1,431 个位置、1,237 组分数与遗憾值，覆盖 27 个稀疏分支改变选择的位置，故意破坏一个遗憾值会被拒绝。开发集的微小平均收益未迁移，保留 R8-17 的稀疏规则。[九帧分量及时间](results/r16_spatial/independent_sparse9/sequence_bdrate.csv) · [逐点流和图像一致性](results/r16_spatial/independent_sparse9/paired_picture_identity.csv) · [原生轨迹与内核检查](results/r16_spatial/independent_sparse_verification.json)
 
 
 ## R8-17 与 R8-11 的预定工作点对照

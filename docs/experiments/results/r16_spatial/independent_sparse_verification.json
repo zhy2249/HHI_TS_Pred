@@ -1,0 +1,92 @@
+{
+  "checked": "PASS records=1431 dense=624 sparse=807 candidate_scores_and_regrets=1237 rice_cases=1115 sparse_min_changes=27",
+  "axioms": [
+    "'TSPred.R8Minimax.dense_feasible' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.scenario_min_le' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.selected_minimax' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.decoded_magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.erase_loss' depends on axioms: [propext]",
+    "'TSPred.R8Minimax.cf10_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.machine_score_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.sparse_min_value' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.sparse_min_equiv_else' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.sparse_min_dense' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.sparse_min_minimax' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.sparse_min_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.selected_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.sparse_min_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.sparse_min_legal_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.sparse_min_signed_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "streams": [
+    {
+      "sequence": "RaceHorsesC",
+      "qp": 22,
+      "matched_pictures": 9,
+      "records": 425,
+      "stream_sha256": "928acad2ad40c3a340e8a83fe26ada49eae53ab3e4f430fd451303988161c2e7",
+      "observer_log_sha256": "275de6ccdbc324476f6a3d6ee9dac4a39bc7400281d64dd18d29dfb77d17b471"
+    },
+    {
+      "sequence": "RaceHorsesC",
+      "qp": 27,
+      "matched_pictures": 9,
+      "records": 316,
+      "stream_sha256": "8dec7d7f38ee22ab33a0b9d88be04e2fae583eff4789ac7cbf06367f875dccbb",
+      "observer_log_sha256": "6b4d0a7002cde8b6e869d3f1ba50c9212b64de1b2c8367240e7f7495b3afda7d"
+    },
+    {
+      "sequence": "RaceHorsesC",
+      "qp": 32,
+      "matched_pictures": 9,
+      "records": 204,
+      "stream_sha256": "4af08595df0033d58f45377289da74dd07e540e726cb95ce965e7f7235597815",
+      "observer_log_sha256": "9b0765d12fa285db458f78708a903033253ba00ae30a8194e4975f73c949747b"
+    },
+    {
+      "sequence": "RaceHorsesC",
+      "qp": 37,
+      "matched_pictures": 9,
+      "records": 153,
+      "stream_sha256": "eff3fc0584125dc31f89cbd39320185d0d64514ccaba5e6c91e71605da627833",
+      "observer_log_sha256": "095b13c4d0e60b6c83598ddf98d6473e1c4d3ae56529a7c0491a6b2fbe8d7e60"
+    },
+    {
+      "sequence": "Johnny",
+      "qp": 22,
+      "matched_pictures": 9,
+      "records": 135,
+      "stream_sha256": "6e220a26b9700bc02dcb8aa12316ff4c843db12f1f62b896dcbee2942f5a62f4",
+      "observer_log_sha256": "5bd8efd7a9ed3009b8aaba686b2524f5a297b0e1a2260af4380ca9d3ce0379ff"
+    },
+    {
+      "sequence": "Johnny",
+      "qp": 27,
+      "matched_pictures": 9,
+      "records": 110,
+      "stream_sha256": "95ae3822fd50a0e5edb18bc9dcef1ae175c3c86d69c907a366f81f9d0c25a12b",
+      "observer_log_sha256": "d9e7cfa396d4d19f0aa355a67e62f0cf3778d97d8ed3e3f525f96e1b6e7e13f5"
+    },
+    {
+      "sequence": "Johnny",
+      "qp": 32,
+      "matched_pictures": 9,
+      "records": 47,
+      "stream_sha256": "dd34d55bcf0f9d78cdb90cfcf42824b4e090f598cf2e1c08267fc24ee6c3606e",
+      "observer_log_sha256": "f50f2eb903965416926508dd3689a09b85c2e05f42b9b200edc01b3281f0bedc"
+    },
+    {
+      "sequence": "Johnny",
+      "qp": 37,
+      "matched_pictures": 9,
+      "records": 41,
+      "stream_sha256": "b4552e829332c310bcaae0375c7de8d4e5cd01eb6193a3ce10c3bd91b0544d12",
+      "observer_log_sha256": "529e0e4bdb2e960219ab0da4697e9180f497082c2ed16cdacd130b4bbb924d38"
+    }
+  ],
+  "native_rice_cases": 1115,
+  "kernel": "leanchecker TSPred.MinimaxDomain passed",
+  "corrupted_regret": "rejected",
+  "observer_sha256": "431f7ed259111d18f982d29533caea8d2288d413ee8f8b9c04f5e24bc8af5248",
+  "transcript_sha256": "f606cde0a05985372b93b787aa9de6438fc9d08dbea5c49f66224c886bbf1e7a"
+}

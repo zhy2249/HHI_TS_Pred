@@ -8,6 +8,7 @@
 | [60 个方法的双端计时](ce_complexity/groups.csv) · [420 条逐序列复杂度与分量曲线](ce_complexity/sequences.csv) | 时间由同一组正式工作点的原始秒数求比，每个参考点的 RD 与时间均与修复归档相等 |
 | [60 个完整方法](re1_received_ce/complete_ce_60.csv) · [两种父方法的工作点组合](re1_halves/groups.csv) · [逐序列](re1_halves/sequences.csv) · [逐 QP](re1_halves/qp_bdrate.csv) · [逐点父程序计时](re1_halves/parent_times.csv) | 1,680 个站点实测点的固定版本排名；两种预定组合来自父程序的完整已编码曲线 |
 | [R16-12 独立九帧曲线](independent_pps9/sequence_bdrate.csv) · [原生遍界与 PPS](fixedq_independent_pps9/per_stream.csv) · [两种局部选择的真实符号代价](parent_costs_independent/per_sequence.csv) | RaceHorsesC、Johnny 各 QP22/27/32/37 |
+| [R16-13 独立九帧](independent_sparse9/sequence_bdrate.csv) · [逐点逐图一致性](independent_sparse9/paired_picture_identity.csv) · [真实系数与 Lean](independent_sparse_verification.json) | RaceHorsesC 与 Johnny 各四点，两父规则逐图比特、重建及码流身份；1,431 个独立观测状态 |
 | [16 种四点父分配](parent_masks/uniform.csv) · [留一与事后下界](parent_masks/groups.csv) · [D 开发点迁移](mask_dev3/sequences.csv) | 56 个已编码父点，分别报告设计集、按序列留一和跨素材验证 |
 | [同一工作点的双父支配筛选](dominance_ce/groups.csv) · [逐点率与三分量质量差](dominance_ce/points.csv) · [开发点检查](dominance_dev3/groups.csv) | 允许整段重编两个父方法、先按零信令开销估计，列出双编码的时间 |
 | [相邻 CG 策略的机会](group_parents_dev/per_sequence.csv) · [保留历史的可达界](group_memory_dev/per_sequence.csv) · [九帧条件界](group_memory_independent/per_sequence.csv) | 原生逐 CG 顺序、全部变秩位置的真实 Q15 CF2/CF10 差分、Lean 因果模型和回放 |

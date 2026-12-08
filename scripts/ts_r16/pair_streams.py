@@ -7,21 +7,9 @@ import os
 from pathlib import Path
 import subprocess
 
-from results import QPS, ROOT, pictures, sha
-from check_bugfix_anchor import RD
+from results import QPS, ROOT, picture_rd, pictures, sha
 
 PROFILE = 'r16_pps_minimax_reject'
-
-
-def picture_rd(path):
-    rows = []
-    for line in path.read_text().splitlines():
-        if line.startswith('POC'):
-            match = RD.search(line)
-            if match is None:
-                raise ValueError(f'missing bits or hex PSNR in {path}')
-            rows.append(match.groups())
-    return rows
 
 
 def main():

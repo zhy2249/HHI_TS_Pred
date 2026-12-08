@@ -1,0 +1,9 @@
+sequence,qp,original_stream_bytes,sparse_stream_bytes,identical_stream,identical_reconstructed_pictures,identical_picture_bit_counts,identical_picture_hex_psnr,same_reported_rd
+Johnny,22,58070,58070,True,9,9,9,True
+Johnny,27,26485,26485,False,9,9,9,True
+Johnny,32,14252,14252,True,9,9,9,True
+Johnny,37,8553,8553,True,9,9,9,True
+RaceHorsesC,22,227606,227027,False,0,0,0,False
+RaceHorsesC,27,96938,96941,False,0,0,0,False
+RaceHorsesC,32,49400,49398,False,0,0,0,False
+RaceHorsesC,37,25218,25218,True,9,9,9,True

@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'scripts'))
 from batch_test import _observation_identity, _parse_encoder_summary
-from check_bugfix_anchor import FRAME, MD5
+from check_bugfix_anchor import FRAME, MD5, RD
 from ts_predictor_naming import directory_name, R16_MODE_NUMBERS, R16_REVISION
 from ts_results_ledger import BD, QPS, qp_result, sequence_result
 
@@ -201,6 +201,40 @@ def write_csv(path, rows):
         writer.writeheader()
         writer.writerows(rows)
 
+def picture_rd(path):
+    rows = []
+    for line in path.read_text().splitlines():
+        if not line.startswith('POC'):
+            continue
+        frame, rd = FRAME.search(line), RD.search(line)
+        if not frame or not rd or int(frame[1]) != len(rows):
+            raise ValueError(f'missing or unordered low-delay picture RD in {path}')
+        rows.append(rd.groups())
+    return rows
+
+
+def paired_picture_identity(runs, points, sequences, frames, methods):
+    rows = []
+    for seq in sorted(sequences):
+        for qp in QPS:
+            original, sparse = [points[method, seq, qp] for method in methods]
+            stems = [runs / point['result'] for point in (original, sparse)]
+            logs = [stem.with_suffix('.encode.log') for stem in stems]
+            hashes = [pictures(log.read_text(), frames, False) for log in logs]
+            left, right = [picture_rd(log) for log in logs]
+            if len(left) != frames or len(right) != frames:
+                raise ValueError(f'incomplete picture RD for {seq} QP{qp}')
+            rows.append(dict(
+                sequence=seq, qp=qp,
+                original_stream_bytes=original['stream_bytes'], sparse_stream_bytes=sparse['stream_bytes'],
+                identical_stream=stems[0].with_suffix('.bin').read_bytes() == stems[1].with_suffix('.bin').read_bytes(),
+                identical_reconstructed_pictures=sum(hashes[0][i] == hashes[1][i] for i in range(frames)),
+                identical_picture_bit_counts=sum(a[0] == b[0] for a,b in zip(left, right)),
+                identical_picture_hex_psnr=sum(a[1:] == b[1:] for a,b in zip(left, right)),
+                same_reported_rd=all(original[k] == sparse[k] for k in ('rate_kbps','psnr_y_db','psnr_u_db','psnr_v_db'))))
+    return rows
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('phase', choices=PANELS)
@@ -274,6 +308,9 @@ def main():
     write_csv(out/'sequence_bdrate.csv',curves)
     write_csv(out/'qp_bdrate.csv',qps)
     write_csv(out/'group_summary.csv',groups)
+    if args.phase=='independent_sparse9' and not missing:
+        identity=paired_picture_identity(args.runs,points,seqs,frames,('r8_minimax','r16_minimax_sparse_min'))
+        write_csv(out/'paired_picture_identity.csv',identity)
     if args.phase in ('dev_ibc3','transfer_ibc3','sparse_minimax3'):
         interactions = []
         modes = ('current','r16_median_ibc','r16_median_nonibc','r16_median')
