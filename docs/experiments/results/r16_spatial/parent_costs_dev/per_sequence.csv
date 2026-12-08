@@ -1,0 +1,7 @@
+sequence,policy,eligible,different_symbols,cheaper,costlier,delta_q15,delta_estimated_bits
+BQSquare,positive,91,0,0,0,0,0.0
+BQSquare,veto_nonzero,97,61,33,28,16024,0.489013671875
+BQSquare,all_parent11,5465,138,55,83,1568472,47.865966796875
+BasketballPass,positive,2,0,0,0,0,0.0
+BasketballPass,veto_nonzero,5,1,1,0,-12862,-0.39251708984375
+BasketballPass,all_parent11,567,11,4,7,116542,3.55657958984375

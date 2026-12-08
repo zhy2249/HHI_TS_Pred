@@ -15,6 +15,8 @@
 
 三帧 C/E 迁移的全分量中值均值为 +0.073220%，仅 Y 为 +0.069717%，仅 U/V 为 +0.008212%。追加真实 TS-RDOQ 候选产生 406 次严格局部获胜，16 条应用后的码流与各自对照逐字节相同。RaceHorses 的第一条正式长度四点曲线为 +0.084120%；该序列的 7,193 个最终 TS TU 说明在中值自己选出的系数上有条件的熵估价节省仍可伴随整段 BD-Rate 退化。新增普通帧间、帧内、IBC、非 IBC 四个作用域对照，逐 CU 核验并保留直接四点比较。[量化应用实测](results/r16_spatial/extra3/rd_points.csv) · [完整长度四点](results/r16_spatial/lb150/sequence_bdrate.csv) · [作用域规格和已检查性质](results/r16_spatial/verification_ibc.json)
 
+R16-13 将 R8-17 稠密决策与 R8-3 稀疏 min 合并。在两条开发素材直接比较 R8-17，分别为 −0.177947% 和 +0.101738%；稀疏 max/min 与稠密总价/minimax 之间存在交互。实流覆盖了 1,816 个解码状态和 384 个真实 TS-RDOQ 候选试算，128 个量化位置确实选用了不同预测。R16-14 则在已有 PPS 初始 QP32 处分开使用 R8-17/R8-11，七条已见 CE 父曲线组合相对 R8-17 为 −0.035213%，去掉 KristenAndSara 后为 +0.012070%。为检验集中于一条素材的收益，另行实编冻结的 D 类完整长度对照。两次 WSL 中断时封存各次未完成的文件，按有限阶段重编。[研究记录](TS_Predictor_R16_20261208.md) · [父曲线逐序列](results/r16_spatial/re1_halves/sequences.csv) · [真实量化回放](results/r16_spatial/minimax_sparse_verification.json)
+
 ## 2026-12-04 · TS-RE1 首批十组回传
 
 本地收件目录由 `experiments/reports_re1/` 更名为 `experiments/test_ts_re1_LB_CE_B/`，28 个原件 SHA256 一致。新 CE 实测 272/560 点，RE1-01～09 收齐，RE1-10 缺两条序列共八点。新增 B 方法均为 0/20。独立 B_Current 新收到 BQTerrace QP22，与先前登记参考相同。三种方法超过此前修复版 CE 首位，R8-11 为 −0.131856%（3/7 序列改善），R8-16 为 −0.120534%（7/7），R6-4 为 −0.119325%（6/7）。R8-16 相对 R8-15 直接改善 −0.07479%，R8-10 相对整数 R6-4 直接退化 +0.03110%。R9-13 的五条已测序列为 +0.091837%，完整 CE 待回传。若追加 B，先验证 R8-16 的跨类别稳定性，保留 R6-4 作整数和计时对照。[分析报告](TS_Predictor_RE1_First_Results_20261204.md) · [可复算数据](results/ts_re1_20261204/README.md)

@@ -39,6 +39,48 @@ def reject (cost : Nat → Nat) (h : R16.Hood) :=
     if raw != current && rejectMargin cost xs current raw ≤ 0 then 0 else raw
 
 def ppsParent (delta : Int) : Nat := if 6 ≤ delta then 11 else 17
+
+/-- EncLib's initial PPS field; offset is the offset of the chosen RPR PPS,
+    or zero for the regular PPS. bdOffset is the SPS luma QP bit-depth offset. -/
+def storedPpsDelta (qp : Int) (gop : Nat) (offset bdOffset : Int) : Int :=
+  min 37 (max (-26+bdOffset) (qp - (if gop = 16 then 24 else 26) + offset))
+
+/-- xWriteVlc writes floor(log2(payload)) zero bits then the binary payload.
+    The zero-length suffix case (payload one) is the dedicated zero at xReadSvlc. -/
+def svlcPayload (value : Int) : Nat :=
+  if value ≤ 0 then 2*value.natAbs+1 else 2*value.natAbs
+
+def readSvlcPayload (value : Nat) : Int :=
+  if value % 2 = 1 then -(value/2 : Nat) else (value/2 : Nat)
+
+theorem signed_pps_payload_roundtrip (value : Int) : readSvlcPayload (svlcPayload value) = value := by
+  by_cases nonpos : value ≤ 0
+  · have magnitude := Int.ofNat_natAbs_of_nonpos nonpos
+    simp only [svlcPayload,nonpos,↓reduceIte,readSvlcPayload]
+    split <;> omega
+  · have magnitude := Int.natAbs_of_nonneg (Int.le_of_lt (Int.not_le.mp nonpos))
+    simp only [svlcPayload,nonpos,↓reduceIte,readSvlcPayload]
+    split <;> omega
+
+theorem stored_pps_limits (qp : Int) (gop : Nat) (offset bdOffset : Int) (bd : bdOffset ≤ 63) :
+    -26+bdOffset ≤ storedPpsDelta qp gop offset bdOffset ∧ storedPpsDelta qp gop offset bdOffset ≤ 37 := by
+  unfold storedPpsDelta
+  omega
+
+theorem signaled_pps_parent (qp : Int) (gop : Nat) (offset bdOffset : Int) :
+    ppsParent (readSvlcPayload (svlcPayload (storedPpsDelta qp gop offset bdOffset))) =
+      ppsParent (storedPpsDelta qp gop offset bdOffset) := by rw [signed_pps_payload_roundtrip]
+
+theorem regular_gop8_parent (q : Int) :
+    ppsParent (storedPpsDelta q 8 0 12) = if q ≥ 32 then 11 else 17 := by
+  simp only [ppsParent,storedPpsDelta,show ¬(8:Nat)=16 by decide,↓reduceIte]
+  split <;> split <;> omega
+
+theorem regular_gop16_parent (q : Int) :
+    ppsParent (storedPpsDelta q 16 0 12) = if q ≥ 30 then 11 else 17 := by
+  simp only [ppsParent,storedPpsDelta,↓reduceIte]
+  split <;> split <;> omega
+
 def ppsSelect (delta : Int) (cost : Nat → Nat) (h : R16.Hood) :=
   if ppsParent delta = 11 then reject cost h else select cost h
 

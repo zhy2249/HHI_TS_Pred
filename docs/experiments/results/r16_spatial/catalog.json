@@ -571,6 +571,18 @@
       "flags": [
         "JVET_BJUT_TS_FIXED_PREDICTOR=0"
       ]
+    },
+    "parent_cost_binary": {
+      "commit": "88e553aa9f745c56d364525bcb2cadae478dcdd4",
+      "binaries": {
+        "DecoderApp": "292dea41ce52f6932ced3ff95c4799f1e28b55e5f0fcf5be8d9ad308219c48f8"
+      },
+      "flags": [
+        "TS_R16_FIXEDQ_REPLAY=1",
+        "TS_R16_REPLAY_QUANT=1"
+      ],
+      "runtime": "TS_R16_PARENT_COSTS=1, r8_minimax",
+      "purpose": "all native regular nonzeros, true cutoff, price R8-11 vs 17 in predeclared disjoint states"
     }
   },
   "recovery_20261208": {
@@ -625,6 +637,12 @@
       "verified_clean_git_archive": true,
       "immutable_audit_log": "runs/ts_amp/re1_re2_immutable_source_check.log",
       "immutable_audit_log_sha256": "89b4f56ba4404f3f301ab91e1cd69f1034d720013aa6bc2e384081df5e4e3b8e"
+    },
+    "verified_formal_ranking": {
+      "source_commit": "83fd167c52f2ff2bce6eabee311e4d104cc95b97",
+      "path": "docs/experiments/results/re1_re2_20261208/ce_ranking.csv",
+      "snapshot": "docs/experiments/results/r16_spatial/re1_received_ce/complete_ce_60.csv",
+      "sha256": "08071ae17d8325dc5097888ee4237841af6249ebca2e75cf19af379a3b21e340"
     }
   },
   "pps_operating_points": {

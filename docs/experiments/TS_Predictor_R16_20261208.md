@@ -173,6 +173,8 @@ RE1 完整 CE 上，R8-11 的单 QP32 替换约为 −0.1076%，而 R8-17 为 �
 
 在读取这项诊断的数据前，固定两种选择条件，分别检验 R8-11 的收益主要来自稳定匹配还是拒绝不可靠匹配。共同起点为 R8-17，仅在稠密位置改变其预测。第一种条件在 raw 相对 Current 的逐位置删一余量严格为正时采纳 raw。第二种条件在余量非正、raw 既非 Current 又非零、R8-11 确实拒绝 raw 时采纳零。两种条件只依赖编解码两端已有的信息。用 R8-17 实流的最终系数、真实遍界和组入口 Q15 表给秩变化计价，并保留两种父预测产生同一实际符号的位置。先汇总 BasketballPass、BQSquare 的三帧开发样本，再检查预定的 RaceHorsesC、Johnny 九帧。在两条开发素材均降低冻结系数代价且能迁移时，才进入相应的闭环候选；出现相反方向或有效符号极少时留存分量及遍界明细。此处可检验局部机制，正式收益仍以重新编码为准。
 
+开发八条实流共 6,032 个常规非零位置，其中稀疏 4,874 个。正余量条件在 93 个位置成立，只改变一个预测，实际符号变化为零。该例出现在 BQSquare QP32 的 Y 分量，五邻居下 Current 为 7、raw 为 0、minimax 为 5，余量为 50,746 个 Q15 单位。实际幅度为 6，两种预测都映射为 6。第二种条件在两条序列分别引起 −0.393 与 +0.489 估计比特。开发两条素材没有同时节省，因此此轮不新增这两种局部门控的公开编号。独立码流上仍按同一规则观察，用于界定这个负结果的适用范围。[原生逐序列](results/r16_spatial/parent_costs_dev/per_sequence.csv) · [逐 QP](results/r16_spatial/parent_costs_dev/per_qp.csv) · [分量与遍界](results/r16_spatial/parent_costs_dev/strata.csv)
+
 ## 复现与恢复
 
 独立源码提交和每次实际使用的程序散列均登记在冻结目录。用于编码的 v1、v2、v3、v4、v5、v6 分别是 `15a8ec2`、`138ce24`、`70e5497`、`f58443c`、`3160c5b`、`f61f21a`。二进制冻结在本工作树 `runs/ts_amp/release_v1` 至 `release_v6`。另一台机器可以从相应提交重新构建，然后按同一码流与逐图 MD5 核对。普通发布版的量化和解码观察开关均关闭。[冻结目录与 SHA256](results/r16_spatial/catalog.json)
@@ -249,10 +251,21 @@ python3 scripts/ts_r16/screen.py "$corpus" runs/ts_amp/rank2_repeat.csv --rank2 
   --evidence runs/ts_amp/corpus_counts_repeat.csv
 ```
 
+新三版的实编源码分别为 `15c643c`（R16-12）、`6566c5b`（R16-13）、`59fba81`（R16-14）。三帧新门控及两个父方法的配对阶段为 `dev-pps-r8`；完整 D 的执行阶段为 `race-incumbent`、`race-pps-r8`，两者和已核验 Current 汇入 `pps_r8_race150`。将这三份实编目录与稀疏及 PPS 九帧目录保持分开。二次中断分别对应 `runs/ts_amp/interrupted_before_1657` 和 `runs/ts_amp/interrupted_before_1921`，完整测点以已通过的编码、解码、散列和成功标记为准。以下入口在工作树根目录运行，状态栏的 POC 是已写入日志的行数。
+
+```bash
+python3 scripts/ts_r16/checkpoint.py
+python3 scripts/ts_r16/run_stage.py dev-pps-r8 --dry-run --output runs/ts_amp
+python3 scripts/ts_r16/run_stage.py race-pps-r8 --output runs/ts_amp --jobs 2
+python3 scripts/ts_r16/results.py pps_r8_race150 --out runs/ts_amp/recheck_race_gate
+```
+
+本机这次恢复使用 `runs/ts_amp/after1921.py` 调度三项有限阶段，`watch_panels.py`、`finalize_r16.py`、`remaining_parent_costs.py` 负责已登记数据的核验。编码进程已停止而有新中断文件时，可用 `checkpoint.py --snapshot runs/ts_amp/interrupted_新时间` 另存部分数据，再按原公开程序从头恢复同一阶段。已完成的相同身份点由原批处理脚本复用。若已有一个对应编解码批次在运行，可用前述只读状态入口查看。[阶段和程序身份](results/r16_spatial/catalog.json) · [完整测点的重建与表格审计](../../scripts/ts_r16/audit_results.py)
+
 ## 给脚本窗口的交接单
 
 1. 轮次目录 `ts_r16_spatial`。复现 R16-1 使用 `codex/ts-amplitude-rd@15a8ec203caa6d0758acb1e451c3e61e530003db`，方法表和源码映射见本报告。构建及结果保存在该轮的独立子目录。
-2. 候选 `R16-1 → r16_median → JVET_BJUT_TS_FIXED_PREDICTOR=1, JVET_BJUT_TS_R16_MODE=1`。编解码日志都应有 `TS R16 revision=spatial-support-v1; public=1; runtime=r16_median; master=1; mode-bits=0`。正式构建关闭量化列表、额外候选观察与应用、解码重放等私有诊断开关。R8-16 是已有机制对照。
+2. 新候选 `R16-14 → r16_pps_minimax_reject → JVET_BJUT_TS_R16_MODE=14`，实编源码 `59fba81`。R8-17（`r8_minimax`，R8 宏 17）与 R8-11（`r8_reject_sparse_max`，R8 宏 11）是独立机制对照。此前候选 `R16-1 → r16_median → JVET_BJUT_TS_FIXED_PREDICTOR=1, JVET_BJUT_TS_R16_MODE=1`。编解码日志都应有 `TS R16 revision=spatial-support-v1; public=1; runtime=r16_median; master=1; mode-bits=0`。正式构建关闭量化列表、额外候选观察与应用、解码重放等私有诊断开关。R8-16 是已有机制对照。
 3. 正式参考为修复版 `anchor_bugfix_20261201` 的只读 CSV 和配套工作簿，SHA256 见身份快照。测试使用 LBeu2，若另有必要补测参考，按项目约定走 LBeu1。所有输入、帧数、源码和实际工具配置须能与对应参考配对。
 4. 站点主矩阵为 LB C 四序列与 E 三序列，QP22/27/32/37，单方法 28 点。BasketballDrill/PartyScene 各 250 帧、BQMall 300 帧、RaceHorsesC 150 帧，FourPeople/Johnny/KristenAndSara 各 300 帧。两条本地 D 类完整曲线和三帧前缀分别独立登记。[逐点核对过的 28 项预检](results/r16_spatial/ce_preflight.csv)
 5. 使用站点模板、EncoderApp、DecoderApp 的独立副本及编译摘要；保存双端实际模式、QP、帧数、总码率、Y/U/V PSNR、峰值内存、编码和解码 CPU 秒、逐 POC MD5。按相同节点、并发和顺序记录计时。程序放在 `zhy_HHI/HHI/bin/ts_r16_spatial/`，码流、日志和回执放在同级 `zhy/ts_r16_spatial/` 下的对应子实验。

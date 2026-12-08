@@ -14,7 +14,8 @@ MODE = 'r16_pps_minimax_reject'
 MODULE = 'TSPred.PpsRegret'
 NAMES = ('raw_min', 'raw_feasible', 'pps_low', 'pps_high', 'positive_survives_deletion', 'positive_iff_survives',
          'reject_sparse', 'reject_bound', 'pps_legal_symbol', 'margin_int64', 'cf10_margin_int64',
-         'pps_signed_reconstruction', 'selected_minimax', 'machine_score_bound')
+         'pps_signed_reconstruction', 'selected_minimax', 'machine_score_bound','signed_pps_payload_roundtrip',
+         'stored_pps_limits','signaled_pps_parent','regular_gop8_parent','regular_gop16_parent')
 
 
 def decode(exe, stream, mode, path, expected, observe=False):

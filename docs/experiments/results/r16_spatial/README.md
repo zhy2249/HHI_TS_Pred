@@ -5,6 +5,9 @@
 | 数据 | 可核查内容 |
 |---|---|
 | [18:24 新到 RE1 完整 CE](re1_received_ce/ce_overview.csv) · [R8-17 七序列](re1_received_ce/leader_sequences.csv) · [原件和执行指纹](re1_received_ce/identity.json) | 重新验收的独立站点批次，20 组 560 点。相对同一修复版 Current 的当前最低均值 |
+| [60 个完整方法](re1_received_ce/complete_ce_60.csv) · [两种父方法的工作点组合](re1_halves/groups.csv) · [逐序列](re1_halves/sequences.csv) · [逐 QP](re1_halves/qp_bdrate.csv) · [逐点父程序计时](re1_halves/parent_times.csv) | 1,680 个站点实测点的固定版本排名；两种预定组合来自父程序的完整已编码曲线 |
+| [R16-13 稠密与稀疏、真实 TS-RDOQ 差分](minimax_sparse_verification.json) · [v8 发布兼容性](compat_v8.json) · [v9 模式开关矩阵](switches_v9.json) · [v9 共用语法验证](verification_v9.json) | 本地构建、开关和模型核验；按配置提供源程序与码流指纹 |
+| [非零位置分支比较](parent_costs_dev/per_sequence.csv) · [按分量及实际遍界](parent_costs_dev/strata.csv) | 控制流为实编 R8-17，冻结最终量化值和组入口代价，对照稠密分支中 R8-11 与 R8-17 的不同作用 |
 | [R8-17 同条件开发编码](incumbent3/sequence_bdrate.csv) · [逐点](incumbent3/rd_points.csv) · [真实状态和 Lean 分数](minimax_verification.json) | 两条开发序列三帧，每条四个新 R8-17 点。局部最小最大遗憾、幅度还原与 1,115 个 Rice 边界的独立核验 |
 | [设计集描述](corpus_evidence.csv) · [第一轮](screen.csv) · [第二轮](rank2_screen.csv) | 旧 R13-1 已核验系数的设计与留出数据、幅度分布、单位 bin 代理、正负结果、来源 SHA256 |
 | [逐点](prefix3/rd_points.csv) · [逐序列](prefix3/sequence_bdrate.csv) · [逐 QP](prefix3/qp_bdrate.csv) · [均值与直接比较](prefix3/group_summary.csv) | BasketballPass、BQSquare 的三帧开发前缀，Current、七个 R16 方法、历史 R8-16 同条件复测，共 72 个点 |

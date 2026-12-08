@@ -75,6 +75,10 @@ R16-1 完整 INI 长度的 D 类序列使用相同冻结程序运行 Current 与
 |---|---:|---:|---:|---:|---:|---:|---:|
 | RaceHorses | 150 | +0.061217 | +0.464521 | −0.158864 | +0.084120 | 99.7217% | 98.2790% |
 
+R16-13 短帧开发矩阵为同两条 D 序列、每条四个 QP。相对修复 Current，Y +0.016971%、U −1.238684%、V −0.013014%、6:1:1 −0.143734%；相对 R8-17 直接重算，6:1:1 为 −0.038105%。八条新 13 号码流均实编并通过解码图像核对。[四臂逐序列及时间](results/r16_spatial/sparse_minimax3/sequence_bdrate.csv) · [单 QP](results/r16_spatial/sparse_minimax3/qp_bdrate.csv)
+
+R16-14 设计集使用七条 CE 的已编码父流。主组合相对 Current 的 Y/U/V/6:1:1 为 −0.100164%/−0.280698%/−0.459062%/−0.167593%，C −0.213209%，E −0.106772%，28 个父码流点齐全。互补组合加权为 −0.096656%。站点原始完整方法排名、父程序来源、单 QP 和计时均可追溯。[60 组闭环原始方法](results/r16_spatial/re1_received_ce/complete_ce_60.csv) · [父码流 28 点](results/r16_spatial/re1_halves/selected_points.csv) · [单 QP](results/r16_spatial/re1_halves/qp_bdrate.csv) · [各组分量及直接比较](results/r16_spatial/re1_halves/groups.csv)
+
 ## 2026-12-04 · TS-RE1 首批 LB CE
 
 20 组 CE 中 9 组完整、1 组部分、10 组未回点。以下为修复版 Current 上的实测，0 补点。RE1-B1/B2 的 B 测试各 0/20，独立复用的 B_Current 为 18/20。CE 对 C 四条和 E 三条共七条序列等权。[逐点码率、PSNR 和 Current](results/ts_re1_20261204/rd_points.csv) · [逐序列、分量、QP 及单元格来源说明](results/ts_re1_20261204/README.md)
