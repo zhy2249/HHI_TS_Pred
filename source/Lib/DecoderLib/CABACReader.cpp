@@ -4476,6 +4476,9 @@ void CABACReader::residual_codingTS(TransformUnit &tu, CompID compID)
   for (int subSetId = 0; subSetId <= (cctx.maxNumCoeff() - 1) >> cctx.log2CGSize(); subSetId++)
   {
     cctx.initSubblock(subSetId);
+#if JVET_BJUT_TS_FIXED_PREDICTOR && defined(TS_R16_FIXEDQ_REPLAY)
+    TsAudit::observeR8ParentGroup(cctx);
+#endif
     int goRiceParam = 1;
     if (tu.cu->slice->m_sps->m_spsRangeExtension.m_tsrcRicePresentFlag && tu.mtsIdx[compID] == MtsType::SKIP)
     {

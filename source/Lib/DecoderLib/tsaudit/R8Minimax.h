@@ -5,6 +5,20 @@
 
 namespace TsAudit
 {
+// Optional chronological CG census for the fixed-q parent replay, including
+// empty groups that produce no regular nonzero observations.
+inline void observeR8ParentGroup(const CoeffCodingContext &cctx)
+{
+  static const bool enabled = TsFixedPrediction::r8PublicMode(TsFixedPrediction::mode()) == 17 &&
+                              std::getenv("TS_R16_PARENT_GROUPS") &&
+                              std::string(std::getenv("TS_R16_PARENT_GROUPS")) == "1";
+  if (enabled)
+  {
+    std::cout << "@R16CGPARENT " << cctx.subSetId() << ' '
+              << (((cctx.maxNumCoeff() - 1) >> cctx.log2CGSize()) + 1) << ' ' << int(cctx.compID()) << '\n';
+  }
+}
+
 inline bool ppsR8Audit()
 {
   static const bool on = TsFixedPrediction::mode() == TsFixedPrediction::r16PpsMinimaxReject &&
