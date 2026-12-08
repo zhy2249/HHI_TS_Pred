@@ -75,6 +75,13 @@
         "EncoderApp": "52732f89e3848faa9f762f8f54a52e11623c8d0c00f0e8c9316c5ef221951888",
         "TsR16Replay": "5286e52abc03e55abd9bfeab0c0ed3d98d54b22cf33c16c24b685ff0166b76bc"
       }
+    },
+    "release_v8": {
+      "commit": "6566c5bd4b6653bafaa0951c68c6eaff584181c8",
+      "binaries": {
+        "EncoderApp": "a26816c379fd189bcc5addc1c20e4f7a1211eabd096654ea89aca1cd6a37278f",
+        "DecoderApp": "198342a4f0d739388996f5e4b15b2136cb82742c8e9f66b81fa6dc76a5ffd06c"
+      }
     }
   },
   "stages": {
@@ -347,6 +354,33 @@
       "frames": 3,
       "purpose": "development: paired native control for the newly audited CE leader",
       "status_source": "*.done.json plus both application logs"
+    },
+    "dev-sparse-controls": {
+      "directory": "dev/sparse_controls",
+      "binary_source": "release_v7",
+      "modes": [
+        "r8_raw_sparse_max",
+        "r8_raw_sparse_min"
+      ],
+      "selectors": [
+        "LBeu:D:BasketballPass,BQSquare"
+      ],
+      "frames": 3,
+      "purpose": "factorial dense raw/minimax x sparse axial max/min",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "dev-sparse-minimax": {
+      "directory": "dev/sparse_minimax",
+      "binary_source": "release_v8",
+      "modes": [
+        "r16_minimax_sparse_min"
+      ],
+      "selectors": [
+        "LBeu:D:BasketballPass,BQSquare"
+      ],
+      "frames": 3,
+      "purpose": "factorial dense raw/minimax x sparse axial max/min",
+      "status_source": "*.done.json plus both application logs"
     }
   },
   "measurement": {
@@ -434,6 +468,13 @@
         "TS_R8_MINIMAX_DUMP=1"
       ],
       "evidence": "minimax_verification.json"
+    },
+    "sparse_axial_cost": {
+      "commit": "6fb94d764b6aeb8bcd24b4dbf6878b9a77177e8f",
+      "decoder_sha256": "f3b14c47d32ed2f2c33281a629bca5976b618b766eef8b9ff9187d669db2d541",
+      "runtime": "TS_R8_SPARSE_COSTS=1",
+      "path": "runs/ts_amp/sparse_cost_binary/DecoderApp",
+      "result": "sparse_cost.csv"
     }
   },
   "recovery_20261208": {

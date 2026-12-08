@@ -1487,6 +1487,29 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
       // Private single-thread differential build. Each population has a bounded sample.
       if (TsFixedPrediction::r16(TsFixedPrediction::mode()) && !tu.cs->slice->m_tsResidualCodingDisabledFlag)
       {
+        if (TsFixedPrediction::mode() == TsFixedPrediction::r16MinimaxSparseMin && action.predictor >= 0)
+        {
+          int h[5];
+          cctx.r13SupportTS(scanPos, dstCoeff, h);
+          const int support = int(h[0] != 0) + int(h[1] != 0) + int(h[2] != 0) + int(h[3] != 0) + int(h[4] != 0);
+          const bool changed = support == 2 && h[0] && h[1] && h[0] != h[1];
+          const int stratum = changed ? 0 : support < 3 ? 1 : 2;
+          static thread_local unsigned sampled[3]{};
+          if (sampled[stratum] < 128)
+          {
+            ++sampled[stratum];
+            const int rice = 1 + (sps.m_spsRangeExtension.m_tsrcRicePresentFlag ? tu.cu->slice->m_tsrcIndex : 0);
+            const auto &table = cctx.tsRateTable(int(h[0] != 0) + int(h[1] != 0));
+            std::printf("@R16MINQ %d %d", rice, maxLog2TrDynamicRange);
+            for (const int v : h) { std::printf(" %d", v); }
+            for (const auto *pair : {&table.gt1, &table.parity, &table.gt[0], &table.gt[1], &table.gt[2], &table.gt[3]})
+              std::printf(" %u %u", pair->intBits[0], pair->intBits[1]);
+            std::printf(" %d %d %d %d %u %d %d", std::abs(srcCoeff[blkPos]), quantisationCoefficient, qBits,
+                        action.predictor, upAbsLevel, predPixel, m_testedLevels);
+            for (int i = 0; i < m_testedLevels; ++i) { std::printf(" %u", coeffLevels[i]); }
+            std::printf("\n");
+          }
+        }
         static thread_local unsigned emitted[3] = {};
         const int population = roundAbsLevel == 0 ? 0 : m_testedLevels == 3 ? 2 : 1;
         if (emitted[population] < 256)

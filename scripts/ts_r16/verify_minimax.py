@@ -38,12 +38,36 @@ int main() {
     return subprocess.check_output([binary],input=text,text=True).splitlines()
 
 
+def encoder_quant(args, points):
+    row, = (r for r in points if r['sequence']=='BasketballPass' and r['qp']=='27')
+    stem = args.runs/row['result']
+    spec = json.loads(stem.with_suffix('.done.json').read_text())
+    cmd = list(spec['command'])
+    cmd[0] = str(args.quant_encoder.resolve())
+    stream = (args.raw/'quant.bin').resolve()
+    cmd[cmd.index('-b')+1] = str(stream)
+    path = args.raw/'quant.log'
+    with path.open('x') as log:
+        subprocess.run(cmd, cwd=ROOT/'scripts/HHI测试cfg/LBeu', stdout=log,stderr=subprocess.STDOUT,
+                       env={**os.environ,'TS_FIXED_PREDICTOR':args.mode},check=True)
+    text = path.read_text()
+    if (sha(stream)!=row['stream_sha'] or f'TS_FIXED_PREDICTOR={args.mode};' not in text or
+            pictures(text,3,False)!=pictures(stem.with_suffix('.encode.log').read_text(),3,False)):
+        raise ValueError('RDOQ observation changed codec output')
+    rows = ['quant '+s.removeprefix('@R16MINQ ') for s in text.splitlines() if s.startswith('@R16MINQ ')]
+    if len(rows)!=3*128:
+        raise ValueError(f'incomplete RDOQ stratum coverage: {len(rows)}')
+    return rows, dict(sequence=row['sequence'],qp=row['qp'],verified_frames=3,stream_sha256=sha(stream),
+                      encoder_sha256=sha(args.quant_encoder),log_sha256=sha(path),command=cmd)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--results',type=Path,required=True)
     p.add_argument('--mode', choices=('r8_minimax','r16_minimax_sparse_min'), default='r8_minimax')
     p.add_argument('--runs',type=Path,default=ROOT/'runs/ts_amp')
     p.add_argument('--decoder',type=Path,required=True)
+    p.add_argument('--quant-encoder',type=Path,help='private TS_R16_REPLAY_QUANT build for the sparse-min profile')
     p.add_argument('--raw',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True)
     args = p.parse_args()
@@ -91,13 +115,23 @@ def main():
         if not basis <= {'propext','Classical.choice','Quot.sound'} or not all(n in axioms for n in names):
             raise ValueError('unverified proof dependencies')
         rice_rows = native_rice(directory)
+    quant_rows, quant_identity = (encoder_quant(args, points) if args.quant_encoder else ([],None))
     transcript = args.raw/'transcript.txt'
     prefix = 'hybrid ' if hybrid else ''
-    transcript.write_text('\n'.join([prefix+r for r in rows]+rice_rows)+'\n')
+    transcript.write_text('\n'.join([prefix+r for r in rows]+rice_rows+quant_rows)+'\n')
     with transcript.open() as f:
         result = subprocess.check_output(checker,cwd=lean,stdin=f,text=True).strip()
     if hybrid and 'sparse_min_changes=' not in result:
         raise ValueError('no native differing sparse prediction tested')
+    if quant_rows:
+        if 'quant=384 changed_quant=128' not in result:
+            raise ValueError(f'incomplete quant differential {result}')
+        wrong = quant_rows[0].split()
+        wrong[-1] = str(int(wrong[-1])+1)
+        failure = subprocess.run(checker,cwd=lean,input=' '.join(wrong)+'\n',text=True,capture_output=True)
+        if failure.returncode == 0 or 'native quant predictor, mapping or ordered candidates differ' not in failure.stderr+failure.stdout:
+            raise ValueError('a corrupted quantization candidate was accepted')
+        quant_identity['corrupted_candidate'] = 'rejected'
     # Change one actual dense candidate's regret while keeping its coefficients,
     # CABAC entries, predictor, reconstruction and every other score unchanged.
     line = next(r.split() for r in rows if int(r.split()[22]) > 1)
@@ -108,6 +142,8 @@ def main():
     report = dict(checked=result, axioms=axioms.splitlines(), streams=streams, native_rice_cases=len(rice_rows),
                   kernel='leanchecker TSPred.Minimax passed', corrupted_regret='rejected',
                   observer_sha256=sha(args.decoder), transcript_sha256=sha(transcript))
+    if quant_identity:
+        report['native_rdoq'] = quant_identity
     with args.out.open('x') as f:
         json.dump(report,f,indent=2)
         f.write('\n')
