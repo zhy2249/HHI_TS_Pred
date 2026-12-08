@@ -351,6 +351,12 @@ taskset -c 3 python3 scripts/ts_r16/rebuild_pair.py \
   --raw runs/ts_amp/repeat_pair_build --out runs/ts_amp/repeat_pair_build_identity.json
 ```
 
+## TS-RDOQ 跨组预算的筛选条件
+
+这一项只考察普通 TS、BDPCM 关闭、已完成一个非末尾系数组后的状态传递。现行 R8-17 经 `xGetICRateTS` 在每个位置扣除试算的常规 bin，同时在保留或清零 CG 后用 `replayRateCG` 另算该试算的双遍语法预算。两种预算在后续 CG 仍容许常规语法时若有差异，直接把回放余量交给下一 CG 可能改变幅度映射在 RDOQ 的估价。对照固定为原 R8-17；如实际引入搜索改动，还需以 Current 的同项修正做独立对照。
+
+先限定已定量化值和相同 CG 入口，按原始 `<4`、`4..7`、`≥8` 分支、最后显著性推断及整组清零，对照双遍的组出口。两值都小于 4 时，后续冻结预算均走旁路。先证明可再次进入常规路径的差异条件，并在已有真实幅度和原生组边界上检查。再在 BasketballPass、BQSquare 的原 R8-17 量化试算中核对实际两份计数，区分所有试算与真正发进码流的 TU。只有两个开发序列都有触发且产生实际不同的量化结果才增加公开编码分支；出现结构性严格上界且真实试算缺乏触发时，保留观察和反例。解码、语法定义和映射候选在这一筛选期间沿用原方法。[量化试算](../../source/Lib/CommonLib/QuantRDOQ.cpp) · [完成 CG 的语法回放](../../source/Lib/CommonLib/TsRateReplay.h)
+
 ## 给脚本窗口的交接单
 
 1. 轮次目录 `ts_r16_spatial`。复现 R16-1 使用 `codex/ts-amplitude-rd@15a8ec203caa6d0758acb1e451c3e61e530003db`，方法表和源码映射见本报告。构建及结果保存在该轮的独立子目录。
