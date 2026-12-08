@@ -1,0 +1,34 @@
+{
+  "tested_checkout": "a900b58adf72dd7438fcf974d50fe717f2b48381",
+  "source_tree": "f177f842dc3afa122e8fa34ef43b64a903392641",
+  "frozen_optimized_release": "58177089c80d3f94da29e68fb3c09a18ea6dba82",
+  "unittest_modules": [
+    "test_ts_r8_design",
+    "test_ts_r8_all_formula",
+    "test_ts_r8_codec_formula",
+    "test_ts_fixed_defaults",
+    "test_ts_fixed_batch",
+    "test_ts_r13_batch",
+    "test_ts_r14_batch",
+    "test_ts_r15_batch",
+    "test_ts_results_ledger"
+  ],
+  "unittest_cwd": "scripts",
+  "passed": 115,
+  "log_sha256": "65487103f2355d47818391d9a6af5bfdb264e1bf9fc58571fd5e10970698439d",
+  "cmake": "cmake version 3.22.1",
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "kernel_checked": "TSPred.GroupParents",
+  "additional_price_bounds": [
+    "'TSPred.R8Minimax.GroupParents.price_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.GroupParents.aggregate_int64' depends on axioms: [propext, Quot.sound]"
+  ],
+  "guest_cpu": {
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "model": "12th Gen Intel(R) Core(TM) i7-12700KF",
+    "visible_logical_cpus": 12,
+    "selected_cpu": 0,
+    "thread_siblings": "0-1"
+  }
+}

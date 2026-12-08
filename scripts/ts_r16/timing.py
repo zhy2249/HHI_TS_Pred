@@ -4,11 +4,20 @@ import csv
 import json
 import os
 from pathlib import Path
+import platform
 import re
 import statistics
 import subprocess
 
 from results import EXTRA_RUNTIME, PANELS, WHOLE_PANELS, ROOT, pictures, seconds, sha, write_csv
+
+
+def guest_cpu(cpu):
+    cpuinfo=Path('/proc/cpuinfo').read_text().splitlines()
+    model=next(line.split(':',1)[1].strip() for line in cpuinfo if line.startswith('model name'))
+    topology=Path(f'/sys/devices/system/cpu/cpu{cpu}/topology/thread_siblings_list')
+    return dict(kernel=platform.release(),model=model,visible_logical_cpus=os.cpu_count(),
+                selected_cpu=cpu,thread_siblings=topology.read_text().strip() if topology.is_file() else None)
 
 
 def main():
@@ -99,7 +108,7 @@ def main():
     write_csv(args.out/'per_qp.csv',comparisons)
     (args.out/'summary.json').write_text(json.dumps(dict(cpu=cpu,anchor=base,test=test,result='sum of per-QP medians',ratio_pct=ratio,
         rounds_per_mode_qp=4,matched_pictures=len(timings)*frames,decoder_sha256={m:sha(p) for m,p in decoders.items()},
-        load_average_before=load,load_average_after=os.getloadavg()),indent=2)+'\n')
+        guest_cpu=guest_cpu(cpu),load_average_before=load,load_average_after=os.getloadavg()),indent=2)+'\n')
     print(f'{ratio:.4f}%')
 
 if __name__ == '__main__':

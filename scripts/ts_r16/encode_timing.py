@@ -8,6 +8,7 @@ import statistics
 import subprocess
 
 from results import ROOT, pictures, seconds, sha, write_csv
+from timing import guest_cpu
 
 PROFILE = 'r16_pps_minimax_reject'
 CASES = (('BasketballPass',27,('original','exact','exact','original')),
@@ -65,7 +66,7 @@ def main():
     write_csv(args.out/'trials.csv',trials)
     write_csv(args.out/'per_point.csv',rows)
     (args.out/'summary.json').write_text(json.dumps(dict(frames_per_trial=3,matched_pictures=3*len(trials),
-        cpu=cpu,ratio_pct=100*sum(r['exact_seconds'] for r in rows)/sum(r['original_seconds'] for r in rows),
+        cpu=cpu,guest_cpu=guest_cpu(cpu),ratio_pct=100*sum(r['exact_seconds'] for r in rows)/sum(r['original_seconds'] for r in rows),
         statistic='sum of point medians, two native encodes per binary and point'),indent=2)+'\n')
 
 if __name__=='__main__':
