@@ -1,0 +1,9 @@
+sequence,qp,frames,transmitted_tus,groups,nonterminal,numeric_difference,live_difference,new_live
+BasketballPass,22,3,53,145,92,0,0,0
+BasketballPass,27,3,34,157,123,0,0,0
+BasketballPass,32,3,13,58,45,0,0,0
+BasketballPass,37,3,8,52,44,0,0,0
+BQSquare,22,3,416,1824,1408,8,0,0
+BQSquare,27,3,247,1206,959,4,0,0
+BQSquare,32,3,193,866,673,1,0,0
+BQSquare,37,3,143,437,294,0,0,0

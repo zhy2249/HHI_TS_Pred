@@ -1,0 +1,76 @@
+{
+  "scope": "transmitted q; simulated RDOQ debit; measured native decoder debit",
+  "build": {
+    "source": "59fba81c26f06f84294193aa50f2a86e281504af",
+    "unit": "source/Lib/DecoderLib/CABACReader.cpp",
+    "generated_sha256": "d4568cd4ead8ed3e589c8d785979c51828fc54653c104b95ff0e35743a1fead7",
+    "decoder_sha256": "6f89e15e4aa007525842d12eece7cd29a0d8c98a3af400343d2ce607a1de11b0"
+  },
+  "panel_sha256": "6177ae3f65850fb19541206bdcd99d5e002aa04529aad273c484a017ef82d93b",
+  "points": [
+    {
+      "sequence": "BasketballPass",
+      "qp": "22",
+      "frames": 3,
+      "stream_sha256": "f01b79ef3924dd46b1a73ac67546ad2aed901c7119be860e11c782a156da0968",
+      "log_sha256": "e9a1829715063c9b9deac8157366bcb32d10903e4b2258f15ba80995d29d26bc",
+      "lean": "PASS quantizer groups=145"
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": "27",
+      "frames": 3,
+      "stream_sha256": "1d7facd027c189005630a3e9344c398b294f135c192cf34bc01397681eb4354b",
+      "log_sha256": "0ce2464c5bc219f9baf4843154dd5ad3321af6c2a70f297ec9226a3ebac0973d",
+      "lean": "PASS quantizer groups=157"
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": "32",
+      "frames": 3,
+      "stream_sha256": "bb3f2d2a002006d6dff8d63ff5330557a37e6b88d62568766e79d88feb5e5c4e",
+      "log_sha256": "51bf7032b1ca791f78985b18295c92c168e39daf1922125cd4f63e6eeb23fec6",
+      "lean": "PASS quantizer groups=58"
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": "37",
+      "frames": 3,
+      "stream_sha256": "ef69d64de58a1967254f7ac44e58353607237b6c0016c906c3167f66edffd2c1",
+      "log_sha256": "1e5c2981813055b0d90c6fa8b8ab8bbef6986b682d0522e4885153ba5d52fc87",
+      "lean": "PASS quantizer groups=52"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": "22",
+      "frames": 3,
+      "stream_sha256": "06cb695752abf56795dd74c5a428dffc11fd01187296eefd4b99ca0c8b31b8d4",
+      "log_sha256": "318b3f4e3de80fccf80d974ef0cbaad21c0375b1ad0e48921f3e6558fdd8ecd8",
+      "lean": "PASS quantizer groups=1824"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": "27",
+      "frames": 3,
+      "stream_sha256": "1ed581e5d7db745f39b06ed9891e3dfea4676765bcebc31d9b2110387641864d",
+      "log_sha256": "b448f59a44d6a77b4abfe4f148a774313bad1b4e1167dc7cdd062486a07d617a",
+      "lean": "PASS quantizer groups=1206"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": "32",
+      "frames": 3,
+      "stream_sha256": "eab8adff81845fac27bbdc030f2ba18dccfbb773c5f2a3714f95ac3091bf482c",
+      "log_sha256": "df494a496dcc492a9cdf5bab63bac84ec0ef677aabe08262eeba10cd6c27f1ad",
+      "lean": "PASS quantizer groups=866"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": "37",
+      "frames": 3,
+      "stream_sha256": "32c604e085176767e9deb6f306120b2d286e8708adce89d34a311160e07c6ec3",
+      "log_sha256": "e5706b701d49a44bad8da058a19e2ff12716cc6e85fe6d6a51640c029fe1250e",
+      "lean": "PASS quantizer groups=437"
+    }
+  ]
+}

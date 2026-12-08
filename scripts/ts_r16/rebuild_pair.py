@@ -5,10 +5,9 @@ import json
 import os
 from pathlib import Path
 import re
-import shlex
-import shutil
 import subprocess
 
+from compile_unit import compiler_for, relink
 from results import ROOT, picture_rd, pictures, sha
 
 
@@ -18,11 +17,7 @@ UNIT = Path('source/Lib/DecoderLib/CABACReader.cpp')
 
 
 def reproduce(build, raw, production):
-    decoder = build/'source/Lib/DecoderLib'
-    flags = (decoder/'CMakeFiles/DecoderLib.dir/flags.make').read_text()
-    compiler = ['/usr/bin/c++','-iquote',str((ROOT/UNIT).parent)]
-    for key in ('CXX_DEFINES', 'CXX_INCLUDES', 'CXX_FLAGS'):
-        compiler.extend(shlex.split(re.search(rf'^{key} = (.*)$', flags, re.M)[1]))
+    decoder, compiler = compiler_for(build, ROOT/UNIT)
     original = subprocess.check_output(['git','show',f'{VERSION}:{UNIT}'], cwd=ROOT)
     source = raw/UNIT.name
     source.write_bytes(f'#line 1 "{ROOT/UNIT}"\n'.encode() + original)
@@ -37,18 +32,10 @@ def reproduce(build, raw, production):
             or exception_line.sub(r'\1LINE',preprocessed[0]) != exception_line.sub(r'\1LINE',preprocessed[1])):
         raise ValueError('preprocessing differs outside the diagnostic line numbers or no difference found')
 
-    obj = raw/'CABACReader.cpp.o'
-    subprocess.run([*compiler,'-o',obj,'-c',source], cwd=decoder, check=True)
-    archive = raw/'libDecoderLib.a'
-    shutil.copyfile(build/'lib/libDecoderLib.a',archive)
-    subprocess.run(['ar','rcs',archive,obj], check=True)
+    targets = ('EncoderApp','DecoderApp')
+    relink(build,raw,ROOT/UNIT,source,targets)
     binaries = {}
-    for target in ('EncoderApp','DecoderApp'):
-        appdir = build/'source/App'/target
-        args = shlex.split((appdir/f'CMakeFiles/{target}.dir/link.txt').read_text())
-        args[args.index('-o')+1] = str(raw/target)
-        args[args.index('../../../lib/libDecoderLib.a')] = str(archive)
-        subprocess.run(args, cwd=appdir, check=True)
+    for target in targets:
         frozen, rebuilt, current = (sha(d/target) for d in (production,raw,build/'bin'))
         if rebuilt != frozen:
             raise ValueError(f'relinked {target} differs from the frozen production program')
