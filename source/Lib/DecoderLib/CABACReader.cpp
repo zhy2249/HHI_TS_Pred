@@ -37,6 +37,9 @@
 
 #include "CABACReader.h"
 #include "tsaudit/Manager.h"
+#if JVET_BJUT_TS_FIXED_PREDICTOR && defined(TS_R16_FIXEDQ_REPLAY)
+#include "tsaudit/R8Minimax.h"
+#endif
 
 #include "CommonLib/AlfParameters.h"
 #include "CommonLib/AlfParametersEcm.h"
@@ -4693,7 +4696,13 @@ void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *c
         else
 #endif
         { const auto action=cctx.magnitudeActionTS(scanPos,coeff); prediction=action.predictor; protect=action.protect; }
+#if JVET_BJUT_TS_FIXED_PREDICTOR && defined(TS_R16_FIXEDQ_REPLAY)
+        const int coded = int(tcoeff);
+#endif
         tcoeff = cctx.decDeriveModCoeff(rightPixel, belowPixel, tcoeff, prediction, protect);
+#if JVET_BJUT_TS_FIXED_PREDICTOR && defined(TS_R16_FIXEDQ_REPLAY)
+        TsAudit::observeR8Minimax(cctx, scanPos, coeff, riceParam, coded, int(tcoeff), prediction);
+#endif
       }
     }
   }

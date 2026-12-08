@@ -1,0 +1,9 @@
+sequence,qp,status,both_minus_ibc_minus_nonibc_plus_current_stream_bytes,both_minus_ibc_minus_nonibc_plus_current_rate_kbps,both_minus_ibc_minus_nonibc_plus_current_psnr_y_db,both_minus_ibc_minus_nonibc_plus_current_psnr_u_db,both_minus_ibc_minus_nonibc_plus_current_psnr_v_db
+BasketballDrill,22,complete,91,12.2666,0.0031,0.0618,0.0217
+BasketballDrill,27,complete,-63,-8.3999,-0.0017,-0.0509,-0.0218
+BasketballDrill,32,complete,180,24.0001,0.0298,0.0838,0.1499
+BasketballDrill,37,complete,-1,-0.1334,0.0,0.0,0.0
+KristenAndSara,22,complete,88,14.08,-0.0059,-0.1135,-0.0055
+KristenAndSara,27,complete,-18,-2.88,-0.0113,0.0199,0.0808
+KristenAndSara,32,complete,106,16.96,0.0291,0.2497,-0.1397
+KristenAndSara,37,complete,-106,-17.12,-0.0238,0.0406,0.0023

@@ -16,6 +16,8 @@
 
 ## 候选与选择依据
 
+收到 R8-17 的完整 CE 后，另以相同冻结 v7 构建运行其两个开发序列、八个三帧点作机制对照。该模式按已有的 `TsR8Prediction.h` 和 CG 入口冻结的 Q15 分数选择幅度。独立 Lean 规格 `TSPred.R8Minimax` 模拟同一 CF10 代价、受限 Rice 长度、稀疏分支、候选集和同分次序。稠密分支固定 P0，再比较保留全部非零邻居与分别删除一个原始位置后的最大超额代价，位置重复仍计数。已证明预测在 P0 中、在这些情形的最大超额代价最小、逐位置删除等价于原生总分减该位置、15 位动态范围和 UInt32 入口开销下的总分可放入 int64。该目标刻画 R8-17 的局部规则；写码、重建及正式 CE 使用实际编解码器。[R8-17 实现](../../source/Lib/CommonLib/TsR8Prediction.h) · [Lean 规格与证明](../../lean/TSPred/Minimax.lean) · [真实解码入口回放](../../scripts/ts_r16/verify_minimax.py)
+
 `L,U,D,LL,UU` 分别取左、上、左上、左二、上二位置的已重建系数绝对值。边界缺邻居取零。Current 的预测为 `H=max(L,U)`。若采用普通提升，零仍为零，等于预测的非零幅度映到 1，更小的正幅度加一，更大的幅度保持原值。逆映射把 1 还原为预测，对相应区间的其余值减一。预测为 0 或 1 时映射为恒等。
 
 | 公开编号 | 运行名 | 进入 TS-RDOQ 的预测 | 语法估计、写入、解码使用的预测 |
@@ -115,6 +117,8 @@ RaceHorses 150 帧的四个本地 Current 码率和 Y/U/V PSNR 元组均与修�
 8 号在独立 BasketballDrill、KristenAndSara 三帧上分别为 −0.0034%、+0.0086%。9 号为 −0.0989%、+0.4530%，其中 KristenAndSara 的 U 达到 +3.1989%。普通帧间门控在这两条上接近零，帧内门控放大了已知色度退化。[迁移闭环](results/r16_spatial/transfer_cu3/sequence_bdrate.csv) · [迁移原生重放](results/r16_spatial/fixedq_transfer_cu3/per_stream.csv)
 
 开发集上仅 IBC 为 −0.0688%、+0.0190%，仅非 IBC 为 −0.0540%、−0.0886%。在已经启用非 IBC 的编码器上再启用 IBC，直接比较分别为 −0.3096%、−0.1905%，与从 Current 单独启用 IBC 的结果不同。四 QP 的码流字节二因素差在 BasketballPass 为 +162、−12、0、0，在 BQSquare 为 +109、−86、+35、0。[开发四种配置](results/r16_spatial/dev_ibc3/sequence_bdrate.csv) · [固定 QP 交互](results/r16_spatial/dev_ibc3/factorial_qp.csv)
+
+在独立 BasketballDrill、KristenAndSara 上，仅 IBC 的加权结果为 −0.0482%、+0.1008%，仅非 IBC 为 −0.1036%、+0.4582%，相应两序列均值为 +0.0263%、+0.1773%。KristenAndSara 在非 IBC 已启用时再启用 IBC，直接比较为 −0.1294%；从 Current 单独启用 IBC 为 +0.1008%。两套真实码流合计核验 2,709 个选定 TS TU。CU 类型能改变作用位置，未能把短验证中的两序列平均变为节码。[直接比较和各分量](results/r16_spatial/transfer_ibc3/sequence_bdrate.csv) · [逐 QP 交互](results/r16_spatial/transfer_ibc3/factorial_qp.csv) · [真实状态](results/r16_spatial/fixedq_transfer_ibc3/per_stream.csv)
 
 根据完整 RaceHorses 的 TS 块数随 QP 从 2,885 个降至 34 个，增加一项无需新增编码的工作点筛选。在 BlowingBubbles 完整曲线到齐前固定两种互补策略，仅在 QP22/27 用 M 或仅在 QP32/37 用 M，其余点用 Current。每个 QP 的码流独立编解码，因此可按工作点选取实际测量值并重新积分。各点的码流散列单列。这个实验只考察整条码流预先选择带外模式的情况，逐图或逐 CU 随 QP 切换需要独立编解码。四条三帧素材和 RaceHorses 的全模式结果此前已可见，BlowingBubbles 保留作完整长度复核。[四点重新积分](../../scripts/ts_r16/operating_points.py)
 

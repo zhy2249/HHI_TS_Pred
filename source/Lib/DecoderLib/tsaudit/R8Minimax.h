@@ -1,0 +1,37 @@
+// Observe the existing R8-17 decision on regular nonzero decoded TS positions.
+#pragma once
+#include "CommonLib/ContextModelling.h"
+#include <iostream>
+
+namespace TsAudit
+{
+inline void observeR8Minimax(const CoeffCodingContext &cctx, int scan, const TCoeff *coeff,
+                             int rice, int code, int decoded, int prediction)
+{
+  static const bool enabled = std::getenv("TS_R8_MINIMAX_DUMP") &&
+                              std::string(std::getenv("TS_R8_MINIMAX_DUMP")) == "1" &&
+                              TsFixedPrediction::r8PublicMode(TsFixedPrediction::mode()) == 17;
+  if (!enabled) { return; }
+  int h[5];
+  cctx.r13SupportTS(scan, coeff, h);
+  const auto decision = cctx.r8PredictionTS(17, scan, coeff);
+  CHECK(decision.predictor != prediction, "Observed minimax decision differs from decoder");
+  const int group = decision.n < 3 ? 0 : decision.count == 1 ? 1 : decision.predictor == decision.rawWinner ? 2 : 3;
+  static thread_local unsigned emitted[4]{};
+  if (emitted[group] >= 128) { return; }
+  ++emitted[group];
+  const auto &table = cctx.tsRateTable(int(h[0] > 0) + int(h[1] > 0));
+  std::cout << "@R8MIN " << rice << ' ' << cctx.maxLog2TrDRange();
+  for (int v : h) { std::cout << ' ' << v; }
+  for (const auto *pair : { &table.gt1, &table.parity, &table.gt[0], &table.gt[1], &table.gt[2], &table.gt[3] })
+  {
+    std::cout << ' ' << pair->intBits[0] << ' ' << pair->intBits[1];
+  }
+  std::cout << ' ' << code << ' ' << decoded << ' ' << prediction << ' ' << decision.count;
+  for (int k = 0; k < decision.count; ++k)
+  {
+    std::cout << ' ' << decision.candidates[k] << ' ' << decision.scores[k] << ' ' << decision.regrets[k];
+  }
+  std::cout << '\n';
+}
+}
