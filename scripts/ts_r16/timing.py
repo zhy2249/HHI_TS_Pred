@@ -19,13 +19,20 @@ def main():
     parser.add_argument('--current-decoder',type=Path,help='use the independently audited repaired Current executable')
     parser.add_argument('--anchor',default='current')
     parser.add_argument('--test',default='r16_median')
+    parser.add_argument('--exact-on-anchor',action='store_true',
+                        help='compare frozen v9 and exact v10 with the same pure-parent stream and public mode')
     args = parser.parse_args()
     with (args.results/'rd_points.csv').open() as f:
         rows = list(csv.DictReader(f))
-    modes = (args.anchor,args.test)
+    if args.exact_on_anchor and (args.anchor not in ('r8_minimax','r8_reject_sparse_max') or args.current_decoder):
+        parser.error('exact-on-anchor requires a measured pure R8 parent')
+    modes = (args.anchor,args.anchor+'_exact' if args.exact_on_anchor else args.test)
     if modes[0]==modes[1] or (args.current_decoder and modes[0]!='current'):
         parser.error('select distinct profiles; the reference executable requires a Current anchor')
     points = {(r['mode'],int(r['qp'])):r for r in rows if r['mode'] in modes}
+    if args.exact_on_anchor:
+        for (m,q),r in list(points.items()):
+            if m==modes[0]: points[modes[1],q]=r
     qps = (22,27,32,37)
     if not rows or rows[0]['phase'] not in WHOLE_PANELS:
         raise ValueError('requires a complete full-length panel')
@@ -36,7 +43,17 @@ def main():
         raise ValueError('requires all eight validated points of the same sequence')
     cpu = min(os.sched_getaffinity(0))
     frozen = {m: args.runs/b/'DecoderApp' for m,_,b in PANELS[phase][2] if m in modes}
+    if args.exact_on_anchor:
+        frozen[modes[1]]=frozen[modes[0]]
     decoders = frozen.copy()
+    runtimes = {m:EXTRA_RUNTIME.get(m,m) for m in modes}
+    if args.exact_on_anchor:
+        sources = json.loads((ROOT/'docs/experiments/results/r16_spatial/catalog.json').read_text())['source_releases']
+        for m,version in zip(modes,('release_v9','release_pair_v10')):
+            decoders[m]=args.runs/version/'DecoderApp'
+            if sha(decoders[m])!=sources[version]['binaries']['DecoderApp']:
+                raise ValueError('exact pair decoder identity')
+            runtimes[m]=args.anchor
     if args.current_decoder:
         snapshot = ROOT/'docs/experiments/results/r16_spatial/baseline.json'
         if sha(args.current_decoder) != json.loads(snapshot.read_text())['baseline_decoder_sha256']:
@@ -57,12 +74,14 @@ def main():
     load = os.getloadavg()
     for qp in qps:
         for i,mode in enumerate((base,test,test,base,test,base,base,test)):
-            runtime = EXTRA_RUNTIME.get(mode, mode)
+            runtime = runtimes[mode]
             output = subprocess.check_output(
                 ['taskset','-c',str(cpu),decoders[mode],'-b',streams[mode,qp],'-dph','1','-o',''],
                 env={**os.environ,'TS_FIXED_PREDICTOR':runtime},text=True)
             if pictures(output,frames,True)!=expected[mode,qp] or f'TS_FIXED_PREDICTOR={runtime};' not in output:
                 raise ValueError(f'decoded pictures or runtime mode {mode} QP{qp}')
+            if args.exact_on_anchor and mode==test and 'TS R8 pair-exact=1;' not in output:
+                raise ValueError('exact implementation banner')
             cpu_s = seconds(output)
             elapsed = re.search(r'([0-9.]+) sec\. \[elapsed\]',output)
             timings.append(dict(qp=qp,order=i+1,mode=mode,decoder_cpu_s=cpu_s,

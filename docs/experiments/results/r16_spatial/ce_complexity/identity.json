@@ -1,0 +1,20 @@
+{
+  "source_commit": "83fd167c52f2ff2bce6eabee311e4d104cc95b97",
+  "source_files": {
+    "docs/experiments/results/re1_re2_20261208/sources.json": "b54efdffce1d6153ec6a9d1c4dc18f81e5dc8af036427d8bbc2ba5bab0448aaf",
+    "docs/experiments/results/bugfix_20261203/bugfix20/rd_points.csv": "098e0cf8ddd769c0590d8cbb65a071f890b4a8aa4aff5f77c88c675e59e1ec99"
+  },
+  "re2_export_sha256": "3b9ca412a544f2f452a8b0992ae9dc553214b3b5320e4185b12670d670e3c9be",
+  "reference_sha256": "416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408",
+  "previous_ranking_sha256": "08071ae17d8325dc5097888ee4237841af6249ebca2e75cf19af379a3b21e340",
+  "paired_points": 1680,
+  "checked_reference_fields": [
+    "rate_kbps",
+    "psnr_y_db",
+    "psnr_u_db",
+    "psnr_v_db",
+    "enc_seconds",
+    "dec_seconds"
+  ],
+  "timing": "sum of original station seconds per method divided by the sum of the same reference points"
+}

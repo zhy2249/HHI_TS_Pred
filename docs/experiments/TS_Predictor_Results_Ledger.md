@@ -83,6 +83,8 @@ R16-12 在独立 RaceHorsesC、Johnny 九帧四点的两序列 Y/U/V/6:1:1 为 +
 
 R16-14 在 BasketballPass/BQSquare 三帧的实编 Y/U/V/6:1:1 均值为 −0.153523%/+0.991411%/+1.173737%/+0.155501%，两序列加权分别为 +0.163142%/+0.147860%。从已验收的两父码流枚举 16 个统一四点分配，其七条 C/E 全集最低加权 −0.183696%，逐序列留一所得分配的均值 −0.159030%；该项登记为父方法选择分析。[本机实编](results/r16_spatial/dev_pps_r8_3/sequence_bdrate.csv) · [四点分配与各分量](results/r16_spatial/parent_masks/groups.csv)
 
+完整站点 60 种方法的 1,680 个工作点已核对同一参考的四个 RD 字段及双端时间，并重算 420 条序列曲线。R8-17/R8-11/R8-16 三者的 6:1:1 为 −0.132448%/−0.131856%/−0.120534%，编码相对 Current 为 116.9890%/112.5261%/113.0774%，解码为 109.7653%/109.6368%/108.0673%。[完整方法与各分量](results/r16_spatial/ce_complexity/groups.csv) · [逐序列、分量与原始 CPU 秒](results/r16_spatial/ce_complexity/sequences.csv)
+
 ## 2026-12-04 · TS-RE1 首批 LB CE
 
 20 组 CE 中 9 组完整、1 组部分、10 组未回点。以下为修复版 Current 上的实测，0 补点。RE1-B1/B2 的 B 测试各 0/20，独立复用的 B_Current 为 18/20。CE 对 C 四条和 E 三条共七条序列等权。[逐点码率、PSNR 和 Current](results/ts_re1_20261204/rd_points.csv) · [逐序列、分量、QP 及单元格来源说明](results/ts_re1_20261204/README.md)

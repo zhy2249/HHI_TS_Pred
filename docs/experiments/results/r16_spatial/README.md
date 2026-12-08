@@ -5,6 +5,7 @@
 | 数据 | 可核查内容 |
 |---|---|
 | [18:24 新到 RE1 完整 CE](re1_received_ce/ce_overview.csv) · [R8-17 七序列](re1_received_ce/leader_sequences.csv) · [原件和执行指纹](re1_received_ce/identity.json) | 重新验收的独立站点批次，20 组 560 点。相对同一修复版 Current 的当前最低均值 |
+| [60 个方法的双端计时](ce_complexity/groups.csv) · [420 条逐序列复杂度与分量曲线](ce_complexity/sequences.csv) | 时间由同一组正式工作点的原始秒数求比，每个参考点的 RD 与时间均与修复归档相等 |
 | [60 个完整方法](re1_received_ce/complete_ce_60.csv) · [两种父方法的工作点组合](re1_halves/groups.csv) · [逐序列](re1_halves/sequences.csv) · [逐 QP](re1_halves/qp_bdrate.csv) · [逐点父程序计时](re1_halves/parent_times.csv) | 1,680 个站点实测点的固定版本排名；两种预定组合来自父程序的完整已编码曲线 |
 | [R16-12 独立九帧曲线](independent_pps9/sequence_bdrate.csv) · [原生遍界与 PPS](fixedq_independent_pps9/per_stream.csv) · [两种局部选择的真实符号代价](parent_costs_independent/per_sequence.csv) | RaceHorsesC、Johnny 各 QP22/27/32/37 |
 | [16 种四点父分配](parent_masks/uniform.csv) · [留一与事后下界](parent_masks/groups.csv) · [D 开发点迁移](mask_dev3/sequences.csv) | 56 个已编码父点，分别报告设计集、按序列留一和跨素材验证 |
