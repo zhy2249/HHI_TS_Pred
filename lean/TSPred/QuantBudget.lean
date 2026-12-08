@@ -27,7 +27,7 @@ def estimate : List Nat → Nat → Bool → Nat
 def estimateGroup (ms : List Nat) (b : Nat) :=
   if ms.all (· == 0) then b else estimate ms b false
 
-private theorem pass_one_live (ms : List Nat) (b : Nat) (seen : Bool) :
+theorem pass_one_live (ms : List Nat) (b : Nat) (seen : Bool) :
     (passOne ms b seen).2 - 3 = b - (first ms seen + 3) := by
   induction ms generalizing b seen with
   | nil => simp [passOne, first]

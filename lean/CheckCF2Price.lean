@@ -22,20 +22,26 @@ def main : IO Unit := do
     let s : CF2Price.Site := ⟨src,scale,bits,range,p,rice,limited == 1,last == 1,signPrice,
       (s0,s1),(g0,g1),(p0,p1),lb.toUInt64,eb.toUInt64⟩
     let q := levels s
-    if n == 0 || rest.length != n+8 || bits < 1 || bits ≥ 31 || range < 1 || range > 15 ||
+    if n == 0 || (rest.length != n+8 && rest.length != n+16) || bits < 1 || bits ≥ 31 || range < 1 || range > 15 ||
        rice > range || limited > 1 || last > 1 || q.any (fun a => a*2^bits ≥ 2^31) then
       throw (IO.userError "outside native integer domain")
     if q != rest.take n || scaled s != vScaled || (distortion s 0).toBits.toNat != d0 then
       throw (IO.userError s!"integer candidate or distortion at {seen}")
-    let first ← trialOf ((rest.drop n).take 4)
-    let old ← trialOf (rest.drop (n+4))
-    for (cf2,native) in [(true,first),(false,old)] do
-      let (init,others) := options s cf2
+    let encoded := rest.drop n
+    let (full,nativeTrials) : Option GreaterFour × List Nat :=
+      if encoded.length == 16 then
+        (some ⟨(encoded[0]!,encoded[1]!),(encoded[2]!,encoded[3]!),
+               (encoded[4]!,encoded[5]!),(encoded[6]!,encoded[7]!)⟩,encoded.drop 8)
+      else (none,encoded)
+    let first ← trialOf (nativeTrials.take 4)
+    let old ← trialOf (nativeTrials.drop 4)
+    for (regular,table,native) in [(true,none,first),(full.isSome,full,old)] do
+      let (init,others) := options s regular table
       -- Validate the encoded order against the native Float comparison for all
       -- actual alternatives. Reject NaN, infinities and negative price encodings.
       if (init :: others).any (fun t => t.costBits.toNat ≥ 0x7ff0000000000000) ||
-         others.foldl chooseTrial init != winner s cf2 || winner s cf2 != native then
-        throw (IO.userError s!"native score differs at {seen}, CF2={cf2}: {repr (winner s cf2)} vs {repr native}")
+         others.foldl chooseTrial init != winner s regular table || winner s regular table != native then
+        throw (IO.userError s!"native score differs at {seen}, regular={regular}: {repr (winner s regular table)} vs {repr native}")
     if first.level != old.level then differences := differences + 1
     seen := seen+1
   IO.println s!"PASS scores={seen} different={differences}"

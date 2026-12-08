@@ -161,6 +161,10 @@ def main():
                 '--probe',args.runs/'cf2_reader_2206','--raw',args.runs/name,'--runs',args.runs])
         check_derived('cf2_price.py','cf2_trial_prices',['report','--panel',temp/'dev_cf2_3',
             '--probe',args.runs/'cf2_score_observer_2224','--raw',args.runs/'cf2_score_trials','--runs',args.runs])
+        check_derived('suffix_cut.py','suffix_cut_dev',['--source',temp/'cf2_state_dev/identity.json',
+            '--raw',args.runs/'cf2_state_dev'])
+        check_derived('cf2_price.py','suffix_trial_prices',['report','--second-pass','--panel',temp/'incumbent3',
+            '--probe',args.runs/'suffix_price_probe_2234','--raw',args.runs/'suffix_score_trials','--runs',args.runs])
         name='cf2_cross_dev.json'
         run('cf2_release.py','--panel',temp/'dev_cf2_3','--raw',args.runs/'cf2_cross_dev',
             '--runs',args.runs,'--out',temp/name)

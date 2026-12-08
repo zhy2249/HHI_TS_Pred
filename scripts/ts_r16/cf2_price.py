@@ -48,6 +48,51 @@ SHADOW = r'''
 '''
 
 
+def full_pass_observer(source, raw):
+    """Price the certified site with CF2, then commit the original CF10 result and budget."""
+    rel=Path('source/Lib/CommonLib/TsR16QuantBudget.h')
+    header=subprocess.check_output(['git','show',f'{VERSION}:{rel}'],cwd=ROOT,text=True)
+    insertion='  bool correctBypass(int estimated) const'
+    early="""  bool forcedTwo(int positions, bool seen) const
+  {
+    return firstPassActive() && m_firstLeft < m_greaterBins + 4 + positions + int(!seen);
+  }
+
+"""
+    if header.count(insertion)!=1:
+        raise ValueError('missing prefix-state definition')
+    local=raw/'SuffixQuantBudget.h'
+    local.write_text(header.replace(insertion,early+insertion))
+    patches=[
+        ('#include "TsR16QuantBudget.h"',f'#include "{local}"'),
+        ('syntaxBudget.correctBypass(estimatedBudget)',
+         'estimatedBudget >= 8 && syntaxBudget.forcedTwo(sbSizeM1-scanPosInSB+1,noCoeffCoded!=0)'),
+        ('numUsedCtxBins = 0; // The original sequential estimator had already entered bypass.',
+         'numUsedCtxBins = oldBins; // Commit the original full-pass evaluation.')]
+    for original,new in patches:
+        if source.count(original)!=1:
+            raise ValueError(f'missing shadow site: {original}')
+        source=source.replace(original,new)
+    added="""          for (unsigned offset=1; offset<=4; ++offset)
+          {
+            const auto &g = fracBits.getFracBitsArray(cctx.greaterXCtxIdAbsTS(offset));
+            std::printf(" %d %d",g.intBits[0],g.intBits[1]);
+          }
+"""
+    anchor='          std::printf(" %u %llu %llu %d %u'
+    if SHADOW.count(anchor)!=1:
+        raise ValueError('collection field order changed')
+    shadow=SHADOW.replace('oldBins || estimatedBudget >= 4','estimatedBudget < 8').replace(anchor,added+anchor)
+    # Results of the first trial are only sampled. Restore all original outputs for the parent trajectory.
+    shadow=shadow.replace('bypass','original')+"""
+        cLevel = original;
+        costCoeff[scanPos] = oldCost;
+        costSig[scanPos] = oldSig;
+        std::copy_n(oldErrors+1,m_testedLevels,coeffLevelError+1);
+"""
+    return source,shadow,sha(local)
+
+
 def build(args):
     raw=args.raw.resolve()
     raw.mkdir(parents=True,exist_ok=False)
@@ -58,17 +103,22 @@ def build(args):
     if source.count(inc)!=1 or source.count(mark)!=1:
         raise ValueError('native call sites changed')
     header=Path(__file__).with_name('cf2_price_probe.h').resolve()
+    shadow=SHADOW
+    extra={}
+    if args.second_pass:
+        source,shadow,budget_sha=full_pass_observer(source,raw)
+        extra=dict(scope='shadow CF2 versus committed original CF10',budget_header_sha256=budget_sha)
     generated=raw/UNIT.name
-    generated.write_text(f'#line 1 "{unit}"\n'+source.replace(inc,f'#include "{header}"\n'+inc).replace(mark,SHADOW+'\n'+mark))
+    generated.write_text(f'#line 1 "{unit}"\n'+source.replace(inc,f'#include "{header}"\n'+inc).replace(mark,shadow+'\n'+mark))
     relink(args.build.resolve(),raw,unit,generated,['EncoderApp'])
     (raw/'build.json').write_text(json.dumps(dict(source=VERSION,unit=str(UNIT),header_sha256=sha(header),
-        generated_sha256=sha(generated),encoder_sha256=sha(raw/'EncoderApp')),indent=2)+'\n')
+        generated_sha256=sha(generated),encoder_sha256=sha(raw/'EncoderApp'),**extra),indent=2)+'\n')
 
 
-def points(panel):
+def points(panel, second_pass):
     with (panel/'rd_points.csv').open() as f:
         rows={(r['sequence'],r['mode'].removesuffix('_cf2')):r for r in csv.DictReader(f)
-              if r['mode'].endswith('_cf2') and r['qp']=='22'}
+              if r['mode'] in (MODES if second_pass else tuple(m+'_cf2' for m in MODES)) and r['qp']=='22'}
     if set(rows)!=set(CASES) or any(r['status']!='measured' or int(r['md5_pocs'])!=3 for r in rows.values()):
         raise ValueError('requires both release arms and both QP22 sequences')
     return rows
@@ -86,7 +136,7 @@ def verify(row, runs, stream, log):
 
 def run(args):
     s,m=args.seq,args.profile
-    row=points(args.panel)[s,m]
+    row=points(args.panel,args.second_pass)[s,m]
     original=(args.runs/row['result']).resolve()
     cmd=json.loads(original.with_suffix('.done.json').read_text())['command']
     args.raw.mkdir(parents=True,exist_ok=True)
@@ -108,7 +158,9 @@ def report(args):
     identity=json.loads((args.probe/'build.json').read_text())
     if sha(args.probe/'EncoderApp')!=identity['encoder_sha256']:
         raise ValueError('quantizer probe has changed')
-    points_by_case=points(args.panel)
+    if ('budget_header_sha256' in identity)!=args.second_pass:
+        raise ValueError('wrong shadow price experiment')
+    points_by_case=points(args.panel,args.second_pass)
     totals, sample, traces, identities = [], [], [], []
     changed=0
     for seq,mode in CASES:
@@ -125,7 +177,7 @@ def report(args):
                 sums[comp].update(dict(zip(COLUMNS,values)))
             elif line.startswith('@CF2PRICE '):
                 fields=list(map(int,line.split()[1:]))
-                if len(fields)<30 or len(fields)!=29+fields[20] or fields[0] not in range(3):
+                if len(fields)<30 or len(fields)!=29+fields[20]+8*args.second_pass or fields[0] not in range(3):
                     raise ValueError('malformed native score sample')
                 traces.append(' '.join(map(str,fields[1:])))
                 changed+=fields[-8]!=fields[-4]
@@ -177,6 +229,7 @@ def main():
     p.add_argument('--runs',type=Path,default=ROOT/'runs/ts_amp')
     p.add_argument('--panel',type=Path,default=ROOT/'docs/experiments/results/r16_spatial/dev_cf2_3')
     p.add_argument('--out',type=Path)
+    p.add_argument('--second-pass',action='store_true',help='compare CF2 and CF10 while committing the parent CF10 selection')
     p.add_argument('--seq',choices=('BasketballPass','BQSquare'))
     p.add_argument('--profile',choices=MODES)
     args=p.parse_args()

@@ -123,11 +123,11 @@ theorem next_group (ms : List Nat) (b : Nat) :
 
 theorem rollback (b : Nat) (p : Prefix) : finish b p false = b := rfl
 
-private def prefixCharge : List Nat → Nat
+def prefixCharge : List Nat → Nat
   | [] => 0
   | a :: rest => debit a false + prefixCharge rest
 
-private theorem active_prefix (ms : List Nat) (p : Prefix) (active : 4 ≤ (prefixState p ms).firstLeft) :
+theorem active_prefix (ms : List Nat) (p : Prefix) (active : 4 ≤ (prefixState p ms).firstLeft) :
     p.firstLeft = (prefixState p ms).firstLeft + prefixCharge ms ∧
     (prefixState p ms).greater = p.greater + second ms := by
   induction ms generalizing p with
@@ -142,7 +142,7 @@ private theorem active_prefix (ms : List Nat) (p : Prefix) (active : 4 ≤ (pref
       simp only [prefixCharge,second]
       constructor <;> omega
 
-private theorem first_prefix (pre : List Nat) (a : Nat) (tail : List Nat) (b : Nat) (seen : Bool)
+theorem first_prefix (pre : List Nat) (a : Nat) (tail : List Nat) (b : Nat) (seen : Bool)
     (live : prefixCharge pre + 4 ≤ b) :
     pre.length < (passOne (pre ++ a :: tail) b seen).1 ∧
     (passOne (pre ++ a :: tail) b seen).2 ≤ b - prefixCharge pre := by
@@ -162,7 +162,7 @@ private theorem first_prefix (pre : List Nat) (a : Nat) (tail : List Nat) (b : N
     simp only [List.cons_append,List.length_cons,passOne,enough,↓reduceIte,cost,prefixCharge]
     omega
 
-private theorem second_prefix (pre : List Nat) (a : Nat) (tail : List Nat) (b : Nat) :
+theorem second_prefix (pre : List Nat) (a : Nat) (tail : List Nat) (b : Nat) :
     pre.length < (passTwo (pre ++ a :: tail) b).1 ↔ second pre + 4 ≤ b := by
   induction pre generalizing b with
   | nil =>

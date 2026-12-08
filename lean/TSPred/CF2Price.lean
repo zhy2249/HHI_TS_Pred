@@ -32,15 +32,29 @@ def riceBits (s : Site) (v : Nat) :=
     let q := v/2^s.rice
     if q < 5 then q+1+s.rice else 6+s.rice+2*Nat.log2 (q-5+1)
 
-/-- xGetICRateTS returns both the fractional rate and number of regular bins. -/
-def rate (s : Site) (cf2 : Bool) (a : Nat) : Nat × Nat :=
-  if cf2 then
+/-- Four Q15 greater-than contexts for the existing two-pass branch. -/
+structure GreaterFour where
+  gt2 : Nat × Nat
+  gt4 : Nat × Nat
+  gt6 : Nat × Nat
+  gt8 : Nat × Nat
+
+/-- xGetICRateTS returns both the fractional rate and number of regular bins.
+    A regular call with all four greater contexts is the original CF10 estimate. -/
+def rate (s : Site) (regular : Bool) (a : Nat) (full : Option GreaterFour := none) : Nat × Nat :=
+  if regular then
     let m := encodeLevel s.predictor a
     if m = 0 then (0,0)
     else if m = 1 then (s.signPrice+s.gt1.1,2)
-    else (s.signPrice+s.gt1.2+bit s.parity ((m-2)%2==1)+32768*riceBits s ((m-2)/2),3)
-  else
-    (32768*((if a=0 then 0 else 1)+riceBits s a),0)
+    else
+      let common := s.signPrice+s.gt1.2+bit s.parity ((m-2)%2==1)
+      match full with
+      | none => (common+32768*riceBits s ((m-2)/2),3)
+      | some t =>
+        let gt := gtFlag m 2 t.gt2 + gtFlag m 4 t.gt4 + gtFlag m 6 t.gt6 + gtFlag m 8 t.gt8
+        let rem := if m ≥ 10 then 32768*riceBits s ((m-10)/2) else 0
+        (common+gt+rem,3+min 4 (m/2))
+  else (32768*((if a=0 then 0 else 1)+riceBits s a),0)
 
 /-- The signed 32-bit subtraction precedes conversion to binary64. Its square
     has the same representation for either sign of the integer difference. Check the
@@ -58,8 +72,8 @@ def initial (s : Site) (cf2 : Bool) (round : Nat) : Trial :=
     ⟨0,(distortion s 0 + z).toBits,z.toBits,bins⟩
   else ⟨0,0x7fefffffffffffff,0,bins⟩
 
-def trial (s : Site) (cf2 : Bool) (a : Nat) : Trial :=
-  let (r,bins) := rate s cf2 a
+def trial (s : Site) (cf2 : Bool) (a : Nat) (full : Option GreaterFour := none) : Trial :=
+  let (r,bins) := rate s cf2 a full
   let z := if s.last then (0 : Float) else price s (if cf2 then s.sig.2 else 32768)
   let cost := distortion s a + price s r
   ⟨a,(if cf2 then cost + z else cost).toBits,z.toBits,
@@ -70,13 +84,13 @@ def trial (s : Site) (cf2 : Bool) (a : Nat) : Trial :=
 def keepBest (earlier later : Trial) : Trial :=
   if later.costBits.toNat < earlier.costBits.toNat then later else earlier
 
-def options (s : Site) (cf2 : Bool) : Trial × List Trial :=
+def options (s : Site) (cf2 : Bool) (full : Option GreaterFour := none) : Trial × List Trial :=
   let qs := levels s
   let round := qs.headD 0
-  (initial s cf2 round, if !s.last && round == 0 then [] else qs.map (trial s cf2))
+  (initial s cf2 round, if !s.last && round == 0 then [] else qs.map (fun a => trial s cf2 a full))
 
-def winner (s : Site) (cf2 : Bool) : Trial :=
-  let (first,rest) := options s cf2
+def winner (s : Site) (cf2 : Bool) (full : Option GreaterFour := none) : Trial :=
+  let (first,rest) := options s cf2 full
   rest.foldl keepBest first
 
 private theorem step_le (x y : Trial) :
@@ -102,9 +116,9 @@ private theorem fold_le_member (x y : Trial) (xs : List Trial) (h : y ∈ xs) :
       exact Nat.le_trans (fold_le (keepBest x y) zs) (step_le x y).2
     · exact ih (keepBest x z) h
 
-theorem lowest_price (s : Site) (cf2 : Bool) (t : Trial)
-    (h : t ∈ (options s cf2).1 :: (options s cf2).2) :
-    (winner s cf2).costBits.toNat ≤ t.costBits.toNat := by
+theorem lowest_price (s : Site) (cf2 : Bool) (full : Option GreaterFour) (t : Trial)
+    (h : t ∈ (options s cf2 full).1 :: (options s cf2 full).2) :
+    (winner s cf2 full).costBits.toNat ≤ t.costBits.toNat := by
   rcases List.mem_cons.mp h with h | h
   · subst t; exact fold_le _ _
   · exact fold_le_member _ _ _ h
@@ -125,8 +139,8 @@ private theorem fold_from_list (x : Trial) (xs : List Trial) :
       · exact List.mem_cons.mpr (Or.inr (List.mem_cons.mpr (Or.inl (h.trans ey))))
     · exact List.mem_cons.mpr (Or.inr (List.mem_cons.mpr (Or.inr h)))
 
-theorem winner_is_offered (s : Site) (cf2 : Bool) :
-    winner s cf2 ∈ (options s cf2).1 :: (options s cf2).2 := fold_from_list _ _
+theorem winner_is_offered (s : Site) (cf2 : Bool) (full : Option GreaterFour) :
+    winner s cf2 full ∈ (options s cf2 full).1 :: (options s cf2 full).2 := fold_from_list _ _
 
 theorem stable_tie (x y : Trial) (h : x.costBits = y.costBits) : keepBest x y = x := by
   simp [keepBest,h]

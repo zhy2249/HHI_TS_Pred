@@ -38,6 +38,7 @@
 | [冻结程序复编](pair_rebuild.json) · [复算入口](../../../../scripts/ts_r16/rebuild_pair.py) | 从原生产提交还原有变更的翻译单元，重链程序与冻结的编解码器逐字节一致。私有探针更新后的分支另做两个 PPS 分支的实编和交叉解码 |
 | [同号与无条件提升](sparse_sign_dev/per_sequence.csv) · [逐点逐分量](sparse_sign_dev/strata.csv) · [原生符号、价格及定理](sparse_sign_dev/identity.json) | 独立核对常规路径当前系数和唯一直接邻居的符号，覆盖两个开发序列 |
 | [TS-RDOQ 非末组计数](quant_budget_dev/per_sequence.csv) · [量化器逐点](quant_budget_dev/per_point.csv) · [归档身份与定理](quant_budget_dev/identity.json) | 两个开发序列 QP22/37 的原生量化试算，4,397,484 个非末组出口 |
+| [利用剩余位置的组内 cutoff](suffix_cut_dev/per_sequence.csv) · [分 QP](suffix_cut_dev/per_point.csv) · [原生边界与定理](suffix_cut_dev/identity.json) | 旧估价 ≥8 的父码流位置；给出对任意显著后缀都必为 CF2 的充要判定和原生覆盖 |
 | [组内 cutoff 2 核验](cf2_state_dev/per_sequence.csv) · [逐点与非零触发](cf2_state_dev/per_point.csv) · [真实 reader 与 Lean](cf2_state_dev/identity.json) | 两种父语法的四 QP、两条开发素材，9,238 组和 147,808 个语法位置 |
 | [早期五个模式验证](verification.json) · [七模式预算验证](verification_budget.json) · [含额外候选的最终验证](verification_full.json) | Lean 版本和使用的公理、编译开关矩阵、逐模式原生重放和组预算、真实量化候选、交叉解码与复编码指纹 |
 

@@ -775,6 +775,15 @@
         "generated_sha256": "9e2bb5adb735495e5ec1756006286599ba279ae8da0c7f2a0564e9d998f78463",
         "encoder_sha256": "ae2338462c2a761995f2a73892a2bc518a6fb433f66efbccfacebc294b87c399",
         "scope": "QP22, BasketballPass and BQSquare, three pictures, both CF2 release profiles; shadow price of bypass on the identical native candidate state"
+      },
+      "suffix_trial_prices": {
+        "source": "77e6d7a67e5af1ba58268627fb0f56ad44e25a9d",
+        "unit": "source/Lib/CommonLib/QuantRDOQ.cpp",
+        "header_sha256": "f678afe328c92bb7f497d936c9071024dd952991f5f86450eb89f2f7616515b0",
+        "generated_sha256": "3a99b7e84836c2dc2d3be2312f448ea5a635ca1172795aeb888482a0669d3e72",
+        "encoder_sha256": "0e3f63a27a15a9e550775a52d68809151cf33f9bf352361ce951301382dffeae",
+        "scope": "shadow CF2 versus committed original CF10",
+        "budget_header_sha256": "cd8c5d77def381bcae482e71a63f53a6cb3748e77fa6a33fb06e741ccd93ca6f"
       }
     }
   },
