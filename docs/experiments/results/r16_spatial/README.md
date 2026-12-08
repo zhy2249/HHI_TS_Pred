@@ -32,6 +32,9 @@
 | [稀疏反事实代价](sparse_cost.csv) · [R16-13 四臂直接比较](sparse_minimax3/sequence_bdrate.csv) · [同 QP 二因素差](sparse_minimax3/factorial_qp.csv) | 稀疏轴向 min/max 与稠密总价/minimax；数据包含四种组合、共同 Current 和全部公开负结果 |
 | [正式 CE 输入清单](ce_preflight.csv) | 独立完成 7 条序列、28 个点的本地预检 |
 | [RaceHorses 150 帧四点](lb150/sequence_bdrate.csv) · [逐点](lb150/rd_points.csv) · [逐 QP](lb150/qp_bdrate.csv) · [参考核验](lb150/archive_check.csv) · [前缀](lb150/windows/curves.csv) · [原生重放](fixedq_lb150/per_stream.csv) | 独立完整 INI 长度，配对的八条码流，参考四点与修复归档一致 |
+| [完整两序列原生编码](formal_summary.csv) · [BlowingBubbles 250 帧](bubbles250/sequence_bdrate.csv) · [各工作点的前缀](bubbles250/windows/curves.csv) · [实测结果图](median_bdrate.png) | 两条独立 D 序列，共 3,200 个图像，八个 Current 元组均与修复归档相等 |
+| [四点的高低 PPS 组合](working_point_halves.csv) · [实际跨配置读回](pps_equivalence.csv) · [GOP16 非零偏移与 VLC](gop16_pps.json) | 区分原生门控重编、被选完整父流和不同 GOP 配置 |
+| [同号与无条件提升](sparse_sign_dev/per_sequence.csv) · [逐点逐分量](sparse_sign_dev/strata.csv) · [原生符号、价格及定理](sparse_sign_dev/identity.json) | 独立核对常规路径当前系数和唯一直接邻居的符号，覆盖两个开发序列 |
 | [早期五个模式验证](verification.json) · [七模式预算验证](verification_budget.json) · [含额外候选的最终验证](verification_full.json) | Lean 版本和使用的公理、编译开关矩阵、逐模式原生重放和组预算、真实量化候选、交叉解码与复编码指纹 |
 
 原始日志、码流和完成标记在本工作树 `runs/ts_amp/`。每个逐点表中的 `result` 为相对此目录的文件名前缀，指定 `.encode.log`、`.decode.log`、`.bin` 和 `.done.json` 即可定位。每个阶段的 `sources.json` 给出输入文件、两份配置和两个程序的内容指纹。逐点表另给码流、双端日志指纹、时间、峰值虚拟内存以及纳入计算的图像数。

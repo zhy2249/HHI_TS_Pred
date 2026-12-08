@@ -74,6 +74,10 @@ R16-1 完整 INI 长度的 D 类序列使用相同冻结程序运行 Current 与
 | 序列 | 帧数 | Y | U | V | 6:1:1 | 编码时间比 | 当次解码时间比 |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | RaceHorses | 150 | +0.061217 | +0.464521 | −0.158864 | +0.084120 | 99.7217% | 98.2790% |
+| BlowingBubbles | 250 | −0.056794 | −0.582058 | +1.357383 | +0.054320 | 100.4688% | 105.2486% |
+| 两条完整序列等权 | 150、250 | +0.002211 | −0.058769 | +0.599260 | +0.069220 | 100.1571% | 102.3886% |
+
+BlowingBubbles 的八个码流共核验 2,000 个图像，Current 四个码率及 PSNR 元组与修复归档逐值相等。R16-12 从两套父程序的完整实编点按已传输 PPS 选取的曲线，RaceHorses 与 BlowingBubbles 加权为 −0.031212% 和 −0.111487%，每个被选码流均经 R16-12 完整解码。[双序列完整值](results/r16_spatial/formal_summary.csv) · [原生编码点](results/r16_spatial/bubbles250/rd_points.csv) · [单 QP](results/r16_spatial/bubbles250/qp_bdrate.csv) · [各工作点及来源](results/r16_spatial/working_point_halves.csv)
 
 R16-13 短帧开发矩阵为同两条 D 序列、每条四个 QP。相对修复 Current，Y +0.016971%、U −1.238684%、V −0.013014%、6:1:1 −0.143734%；相对 R8-17 直接重算，6:1:1 为 −0.038105%。八条新 13 号码流均实编并通过解码图像核对。[四臂逐序列及时间](results/r16_spatial/sparse_minimax3/sequence_bdrate.csv) · [单 QP](results/r16_spatial/sparse_minimax3/qp_bdrate.csv)
 

@@ -1,0 +1,52 @@
+{
+  "native_states": {
+    "minimax_17": 1773,
+    "pps_17": 1035,
+    "pps_11": 736,
+    "rdoq_17": 384,
+    "rdoq_11": 384
+  },
+  "synthetic_states": 230400,
+  "cpp_report": [
+    "recorded sparse=2233 units=660 pair=662 fallback=757 tied_risks=41 vetoes=31",
+    "synthetic sparse=23850 units=3600 pair=79200 fallback=123750 tied_risks=17442 vetoes=6003"
+  ],
+  "lean_replay": "PASS states=5362 pair=1112 quant=768",
+  "kernel": "TSPred.BinaryParents",
+  "proof_dependencies": [
+    "'TSPred.R8Minimax.Binary.deleted_gap' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.identity_risk' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.level_risk' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.cached_delta' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.sum_deltas' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.raw_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.minimax_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.reject_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.scan_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.binary_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.unit_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.fast_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.cache_machine_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.scan_support' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.fast_legal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.fast_signed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "inputs": {
+    "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/minimax_actual/transcript.txt": {
+      "transcript_sha256": "8cbc231685075f619a974a2bd19dbd222c3cbed050af32d6d61ac76c4058fb83",
+      "report_sha256": "ab291f1441e8e0ca134e11e8a960fbd3157a76455c04628ae7cee6ec972afa4a"
+    },
+    "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/pps_r8_dev_verification/transcript.txt": {
+      "transcript_sha256": "6a55e83767b19d7e002da142de2b52721dd0e9f1fb2e83501ae5faa37d924ffe",
+      "report_sha256": "e24df2592c1890f592335a1c0025f285ffeae65407b99f83942c7fdeb03c4263"
+    }
+  },
+  "input_sha256": "b7c38dc3e25b239d868589de750a1c8308a8bdc5555e436b19acd2d0015b0979",
+  "transcript_sha256": "7a722a48048b66bebf54224f58607b43523bc00d14c28433f7a3332502944e83",
+  "probe_source_sha256": "392afb1da636facbb822bddb761db45cfa8d1db4c4fe9ad34fcf691a2e90921c",
+  "probe_sha256": "045593981fcafd87c1641d0004965118a16d9b3772e83d9315b3ad1360af40a0",
+  "invalid_mode_and_magnitudes_rejected": 3,
+  "corrupted_native_predictor_rejected": true,
+  "corrupted_lean_risk_rejected": true,
+  "corrupted_quant_rejected": true
+}

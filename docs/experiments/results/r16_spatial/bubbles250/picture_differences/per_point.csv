@@ -1,0 +1,5 @@
+sequence,qp,anchor,test,pictures,first_changed_poc,last_changed_poc,same_reconstruction_pocs,same_bits,same_slice_qp,anchor_bits,test_bits,delta_bits,same_y_recon_pocs,same_u_recon_pocs,same_v_recon_pocs,mean_delta_psnr_y_db,mean_delta_psnr_u_db,mean_delta_psnr_v_db
+BlowingBubbles,22,current,r16_median,250,0,249,0,2,250,6320912,6316824,-4088,0,0,0,0.0006292545098083906,0.005673351211368385,-0.015967758981565196
+BlowingBubbles,27,current,r16_median,250,0,249,0,5,250,2503352,2502248,-1104,0,0,0,-0.0012436118697097243,-0.009533277164170016,-0.07812874433859372
+BlowingBubbles,32,current,r16_median,250,0,249,0,5,250,1135456,1138800,3344,0,0,0,0.0158432299315256,0.08006100828992291,-0.00033753383171230666
+BlowingBubbles,37,current,r16_median,250,0,249,0,7,250,527120,529384,2264,0,0,0,0.014800560311187951,-0.037770232361659564,0.01799203351386228

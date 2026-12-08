@@ -4,7 +4,7 @@
 
 ## 运行检查点
 
-2026-12-08 21:08。统一修复版 Current 下，60 个完整站点 C/E 方法的最低加权均值为 R8-17 的 −0.132448%。R16-14 的两个父方法在已见七条 C/E 上按 PPS 工作点重组为 −0.167593%。该候选的开发实编已完成八点，独立 D 类 RaceHorses 150 帧的评价仍在执行。R16-12 的保留集 RaceHorsesC、Johnny 九帧四点均已完成，分别为 −0.008271% 和 −0.041675%。R16-1 在完整 RaceHorses 上为 +0.084120%；BlowingBubbles 250 帧已有六个成功点，两个 QP22 已从头重编。R16-13 在独立九帧上直接相对 R8-17 为 +0.021126%，稀疏规则保留站点版本。19:21 的 WSL 中断另存十个未完成任务。两父预测器的等价快速路径已在 1,773 个实流状态上通过差分。[站点核验](results/r16_spatial/re1_received_ce/leader_sequences.csv) · [九帧逐序列](results/r16_spatial/independent_pps9/sequence_bdrate.csv) · [两父方法的等价证明和差分](results/r16_spatial/binary_verification.json)
+2026-12-08 21:21。统一修复版 Current 下，60 个完整站点 C/E 方法的最低加权均值为 R8-17 的 −0.132448%。R16-1 在完整 RaceHorses 和 BlowingBubbles 上为 +0.084120% 和 +0.054320%。R16-12 按两个父方法的真实工作点组成的两条完整曲线分别为 −0.031212% 和 −0.111487%，八条所选流均经 R16-12 原生解码核验。已冻结的三项进一步实编是 R16-12 独立重编完整 BlowingBubbles，及 RaceHorsesC、Johnny 各自完整长度的两个高 QP。R16-13 在九帧保留集直接相对 R8-17 为 +0.021126%。R16-14 在已见七条 C/E 上按两个父方法重组为 −0.167593%，其独立完整 D 类评价正在执行。19:21 中断前的十个未完成任务已单独封存。[60 个站点方法](results/r16_spatial/ce_complexity/groups.csv) · [完整双序列](results/r16_spatial/formal_summary.csv) · [R16-12 工作点与交叉解码](results/r16_spatial/pps_equivalence.csv)
 
 ## 参考身份与实际编码路径
 
@@ -98,6 +98,10 @@ RaceHorses 150 帧的四个本地 Current 码率和 Y/U/V PSNR 元组均与修�
 从相同八条完整码流按 POC 的真实比特数和二进制双精度 PSNR 重建各前缀，150 帧终点与编码器汇总一致。加权值在 3、16、32、64、96、150 帧依次为 −0.2320%、+0.1265%、−0.1863%、−0.0496%、+0.1451%、+0.0841%。同一序列完整固定系数重放覆盖 7,193 个最终 TS TU；四 QP 合计，中值对 Current 源的估计为 +274.36 比特，对中值自己选出的 q 和入口为 −2,141.63 比特。这个反差与完整编码的正 BD-Rate 可以同时成立。[前缀及终点](results/r16_spatial/lb150/windows/curves.csv) · [逐码流的原生重放](results/r16_spatial/fixedq_lb150/per_stream.csv)
 
 对这八个完整程序日志按低延时 GOP8 位置及十六进制 PSNR 再分解。四个 QP 上两种模式都从 POC0 出现重建差异，150 个 POC 的三个分量散列均与另一方法不同；同一物理画面在两方法中的 slice QP 均相等。QP22 总计仅少 48 比特，同时 Y/U/V 均改善；QP27 多 5,432 比特，平均 U 少 0.03796 dB。各 QP 的整段比特与三个平均 PSNR 可由原始 POC 精确复得，单个 POC 对跨 QP 的 BD-Rate 不作相加归因。[逐点重建差异与比特](results/r16_spatial/lb150/picture_differences/per_point.csv) · [GOP8 位置分解](results/r16_spatial/lb150/picture_differences/by_gop_position.csv)
+
+BlowingBubbles 250 帧的四个本地 Current 元组均与修复归档完全一致。八个点共核验 2,000 个图像。R16-1 的 Y/U/V/6:1:1 为 −0.056794%/−0.582058%/+1.357383%/+0.054320%。其中 QP27 虽比 Current 少 1,104 比特，单点替换的 V 项却为 +1.255483%，加权 +0.171069%。同一批码流前三帧的加权是 −0.132926%，完整 250 帧为正。两条完整 D 序列等权平均 Y/U/V/6:1:1 为 +0.002211%/−0.058769%/+0.599260%/+0.069220%。四 QP 双序列 CPU 秒数求和，编码时间是 Current 的 100.16%，首遍解码为 102.39%。在 BlowingBubbles 的 15,500 个 Current TU 上，换用中值在固定 q 和实际入口下多 295.97 个估计比特；在中值流自己选择的 16,359 个 TU 上反而少 10,454.23 个。独立完整编码和单 QP 结果支持淘汰全 QP 中值。[原始四点](results/r16_spatial/bubbles250/rd_points.csv) · [完整长度分量和复杂度](results/r16_spatial/formal_summary.csv) · [各 QP 的图片差异](results/r16_spatial/bubbles250/picture_differences/per_point.csv) · [固定 q 的诊断](results/r16_spatial/fixedq_oracle_full.csv)
+
+R16-12 在 BlowingBubbles 只对 QP32/37 使用中值的组合曲线为 −0.111487%，低两个 QP 使用中值的互补组合为 +0.165334%。RaceHorses 对应为 −0.031212% 和 +0.115183%。R16-12 解码器逐图正确读取全部八条被选择的完整父码流，共 1,600 个图像。两个九帧保留序列的实际门控编码也得到负加权值。这足以推进两个不同目的的实验。第一项用冻结 v7 实际编码 BlowingBubbles 全部四点，逐字节核验父码流关系并测量真实门控复杂度。第二项在已定的 RaceHorsesC 150 帧、Johnny 300 帧上实际编码两个高 QP，分别在 QP37 增加一次本机完整 Current 对照以核对归档；低 QP 用已传输 PPS 下直接执行的修复 Current 作为父点进行组合分析，原始测量表只登记实编项目。各项在六个物理核内分批执行。[工作点派生曲线](results/r16_spatial/working_point_halves.csv) · [实际配置、码流及重建](results/r16_spatial/pps_equivalence.csv)
 
 ## 已选系数、实际 CABAC 入口与 CU 对照
 
@@ -210,6 +214,8 @@ R16-14 在两条新实编的 D 类三帧开发曲线上均退化，BasketballPas
 ### 仅有一个直接邻居时的符号条件
 
 稀疏 min/max 适用位置少，组内历史也受首次分歧限制。另一项假设是在五邻域仅有一个非零前驱，且该位置为左或上、幅度大于 1 时，当前系数与它同号可能提高幅度相同的概率。R8-17 在这些位置使用恒等秩。测试规则仅在两者同号时把该幅度提升至 1；另外记录忽略符号、总是提升的控制组，以及异号位置的费用。常规非零的符号在第一遍已经传输。检查第三遍尚未整体写回符号时的取值与原生解码器完成本组后的有符号值是否一致。先用 BasketballPass、BQSquare 的 R8-17 真实 q、真实遍界与冻结分数筛选，四个 QP 等额收全，每条序列汇总估计比特；两条都省才推进保留素材及编码改动。任何一条损失则记录各 QP、命中与代价作为停止这一具体方法的依据。该规则不增加码流信令的前提是双方配置匹配、可获得当前非零系数的实际符号。
+
+已在八条实编 R8-17 开发流上核对了 383 个适用系数，其中 326 个与直接邻居同号。早期符号视图与整组写回后的值逐个一致。四 QP 合计，同号才提升在 BasketballPass、BQSquare 上比恒等秩多 6.917 和 168.883 个估计比特；无条件提升分别多 7.849 和 202.956 个。这项符号筛选降低了错误提升的代价，却没有在两条开发序列上超过 R8-17，停止该具体规则的实编。Lean 已证明带已传输符号的正反映射、合法秩及异号恒等，独立重算每个真实 CF2/CF10 费用，并检查篡改符号或价格会失败。[分量、方向和同异号分层](results/r16_spatial/sparse_sign_dev/strata.csv) · [各 QP 的固定系数费用](results/r16_spatial/sparse_sign_dev/per_point.csv) · [原生符号与内核验证](results/r16_spatial/sparse_sign_dev/identity.json)
 
 ### R8 两个候选时的等价计算
 

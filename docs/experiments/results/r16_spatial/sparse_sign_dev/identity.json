@@ -1,0 +1,83 @@
+{
+  "scope": "solitary direct magnitude, actual frozen CF2/CF10",
+  "checked": "PASS same_sign=326 opposite_sign=57",
+  "proofs": [
+    "'TSPred.R8Minimax.SparseSign.baseline' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.SparseSign.sign_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.SparseSign.legal_rank' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.SparseSign.opposite_identity' depends on axioms: [propext, Quot.sound]"
+  ],
+  "source_commit": "f052506",
+  "decoder_sha256": "6d9c54953a9ea3910cfeb73f741d9c16d4aa58fab6a4d3a469ccaec57095e59f",
+  "transcript_sha256": "b1195487435fb3e74c1193413ccf90e6eb07555eb29f68a5e4cfe3d66d6c31d3",
+  "rejected_corruption": [
+    "early sign",
+    "selected native price"
+  ],
+  "captures": [
+    {
+      "sequence": "BasketballPass",
+      "qp": 22,
+      "frames": 3,
+      "cases": 16,
+      "stream_sha256": "f01b79ef3924dd46b1a73ac67546ad2aed901c7119be860e11c782a156da0968",
+      "log_sha256": "bb91a6a04a2419bcde33b91f0666a117d48edb26e734e9d260ed5f67ebaedf4a"
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 27,
+      "frames": 3,
+      "cases": 11,
+      "stream_sha256": "1d7facd027c189005630a3e9344c398b294f135c192cf34bc01397681eb4354b",
+      "log_sha256": "1cc8f65280144d7350b8dc4f546f8846d73a742598f5756adcb297f56844c32b"
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 32,
+      "frames": 3,
+      "cases": 2,
+      "stream_sha256": "bb3f2d2a002006d6dff8d63ff5330557a37e6b88d62568766e79d88feb5e5c4e",
+      "log_sha256": "1454102c90c86e4eb2127a471c971c09078799e5bf62f680def18b6a8d289138"
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 37,
+      "frames": 3,
+      "cases": 4,
+      "stream_sha256": "ef69d64de58a1967254f7ac44e58353607237b6c0016c906c3167f66edffd2c1",
+      "log_sha256": "d1be7a3650e6f97fc7c82970446af8aace379a2ea5ddd8593adb5630ad799ebf"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 22,
+      "frames": 3,
+      "cases": 122,
+      "stream_sha256": "06cb695752abf56795dd74c5a428dffc11fd01187296eefd4b99ca0c8b31b8d4",
+      "log_sha256": "9d259460047041486a62c927d57144f8af4c2873f14ea5d9459cf8194a9e6476"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 27,
+      "frames": 3,
+      "cases": 73,
+      "stream_sha256": "1ed581e5d7db745f39b06ed9891e3dfea4676765bcebc31d9b2110387641864d",
+      "log_sha256": "ad3cff41e627a931900f61492651a002ba6e68f1e18378d8538279f5ae8b1cd3"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 32,
+      "frames": 3,
+      "cases": 88,
+      "stream_sha256": "eab8adff81845fac27bbdc030f2ba18dccfbb773c5f2a3714f95ac3091bf482c",
+      "log_sha256": "eb81d1d4ec12fa4a9997b759409dcd306b718b0c68f777e01991122037feb85a"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 37,
+      "frames": 3,
+      "cases": 67,
+      "stream_sha256": "32c604e085176767e9deb6f306120b2d286e8708adce89d34a311160e07c6ec3",
+      "log_sha256": "eee1424e56afa13a96bc5dab049bdbfd132308834ed98231cf3310a1ab814fef"
+    }
+  ]
+}

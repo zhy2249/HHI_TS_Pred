@@ -10,3 +10,4 @@ public import TSPred.PpsRegret
 public import TSPred.BinaryParents
 public import TSPred.GroupParents
 public import TSPred.WithinGroup
+public import TSPred.SparseSign
