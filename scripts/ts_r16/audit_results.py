@@ -159,6 +159,8 @@ def main():
                                   ('cf2_changed_dev','dev_cf2_3',('current_cf2','r8_minimax_cf2'))):
             check_derived('cf2_verify.py',name,['verify','--panel',temp/panel,'--modes',*modes,
                 '--probe',args.runs/'cf2_reader_2206','--raw',args.runs/name,'--runs',args.runs])
+        check_derived('cf2_price.py','cf2_trial_prices',['report','--panel',temp/'dev_cf2_3',
+            '--probe',args.runs/'cf2_score_observer_2224','--raw',args.runs/'cf2_score_trials','--runs',args.runs])
         name='cf2_cross_dev.json'
         run('cf2_release.py','--panel',temp/'dev_cf2_3','--raw',args.runs/'cf2_cross_dev',
             '--runs',args.runs,'--out',temp/name)

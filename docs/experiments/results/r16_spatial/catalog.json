@@ -767,6 +767,14 @@
         "unit": "source/Lib/DecoderLib/CABACReader.cpp",
         "generated_sha256": "b5f353400e9210e51b30815b4f1728b599c2ede26320c09d011188455128ead0",
         "decoder_sha256": "e84421e7c2a8cd274faff2b1d3968521422c600dec914180e1856766cc216912"
+      },
+      "paired_trial_prices": {
+        "source": "77e6d7a67e5af1ba58268627fb0f56ad44e25a9d",
+        "unit": "source/Lib/CommonLib/QuantRDOQ.cpp",
+        "header_sha256": "f678afe328c92bb7f497d936c9071024dd952991f5f86450eb89f2f7616515b0",
+        "generated_sha256": "9e2bb5adb735495e5ec1756006286599ba279ae8da0c7f2a0564e9d998f78463",
+        "encoder_sha256": "ae2338462c2a761995f2a73892a2bc518a6fb433f66efbccfacebc294b87c399",
+        "scope": "QP22, BasketballPass and BQSquare, three pictures, both CF2 release profiles; shadow price of bypass on the identical native candidate state"
       }
     }
   },
