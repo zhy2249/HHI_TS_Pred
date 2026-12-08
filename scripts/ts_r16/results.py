@@ -33,9 +33,12 @@ PANELS = {
     'extra3': (3, ('BasketballPass','BQSquare'), (
         ('current','dev/current','anchor'), ('r16_median','dev/r16','release_v1'),
         ('current_extra','dev/level_apply','level_apply_binary'),('median_extra','dev/level_apply','level_apply_binary'))),
+    'bubbles250': (250, ('BlowingBubbles',), (
+        ('current','bubbles250/current','release_v1'), ('r16_median','bubbles250/r16','release_v1'))),
     'lb150': (150, ('RaceHorses',), (
         ('current','lb150/current','release_v1'), ('r16_median','lb150/r16','release_v1')))
 }
+FULL_SEQUENCES = {'lb150':('RaceHorses',150),'bubbles250':('BlowingBubbles',250)}
 EXTRA_RUNTIME = {'current_extra':'current', 'median_extra':'r16_median'}
 ARCHIVE_SHA = '416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408'
 
@@ -210,7 +213,7 @@ def main():
     write_csv(out/'sequence_bdrate.csv',curves)
     write_csv(out/'qp_bdrate.csv',qps)
     write_csv(out/'group_summary.csv',groups)
-    if args.phase=='lb150':
+    if args.phase in FULL_SEQUENCES:
         if sha(args.archive)!=ARCHIVE_SHA:
             raise ValueError('unexpected repaired Current archive fingerprint')
         files[str(args.archive)]=ARCHIVE_SHA

@@ -54,6 +54,7 @@ def main : IO Unit := do
   let mut group := 0
   let mut groupCount := 0
   let mut groupWidth := 0
+  let mut previous := 0
   let mut remaining := 0
   let mut hasSyntax := false
   let mut regular : Array Nat := #[]
@@ -91,6 +92,11 @@ def main : IO Unit := do
     | ["C", key, signed, predicted, protect, cut, mapped, restored, quantPred, quantProtect] =>
       let k ← nat key
       if k ≥ w*h || seen[k]! then fail "invalid native scan"
+      let (gw, gh) := groupAxes w h
+      if gw*gh != groupWidth then fail "native group axis size mismatch"
+      if done > 0 && !(decide (scanBefore gw gh (previous%w) (previous/w) (k%w) (k/w))) then
+        fail s!"native diagonal order mismatch {w}x{h} {previous} then {k}"
+      previous := k
       let q ← sint signed
       let signedCut ← sint cut
       let cutoff := signedCut.toNat

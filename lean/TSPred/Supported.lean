@@ -176,6 +176,41 @@ def groupSize (w h : Nat) : Nat :=
   if min w h = 1 then min 16 (max w h)
   else if min w h = 2 ∧ max w h ≤ 4 then 4 else 16
 
+/-- Shape entries of the native power-of-two ROM for the measured 2..32 domain. -/
+def groupAxes (w h : Nat) : Nat × Nat :=
+  if w = 1 then (1,min h 16) else if h = 1 then (min w 16,1)
+  else if w = 2 then (2,if h ≤ 4 then 2 else 8)
+  else if h = 2 then (if w ≤ 4 then 2 else 8,2) else (4,4)
+
+/-- Native diagonal order: group diagonal, group x, within-group diagonal, local x. -/
+abbrev scanBefore (gw gh x y X Y : Nat) : Prop :=
+  x/gw+y/gh < X/gw+Y/gh ∨
+    (x/gw+y/gh = X/gw+Y/gh ∧ (x/gw < X/gw ∨
+      (x/gw = X/gw ∧ (x%gw+y%gh < X%gw+Y%gh ∨
+        (x%gw+y%gh = X%gw+Y%gh ∧ x%gw < X%gw)))))
+
+theorem spatial_precedes (gw gh x y X Y : Nat) (hx : x ≤ X) (hy : y ≤ Y) (strict : x < X ∨ y < Y) :
+    scanBefore gw gh x y X Y := by
+  have qx : x/gw ≤ X/gw := Nat.div_le_div_right hx
+  have qy : y/gh ≤ Y/gh := Nat.div_le_div_right hy
+  unfold scanBefore
+  by_cases ex : x/gw = X/gw
+  · by_cases ey : y/gh = Y/gh
+    · have ax := Nat.mod_add_div x gw
+      have bx := Nat.mod_add_div X gw
+      have ay := Nat.mod_add_div y gh
+      have by' := Nat.mod_add_div Y gh
+      rw [ex] at ax
+      rw [ey] at ay
+      omega
+    · omega
+  · omega
+
+/-- Applies to offsets (1,0), (0,1), (1,1), (2,0), (0,2), including cross-group reads. -/
+theorem offset_precedes (gw gh x y dx dy : Nat) (hx : dx ≤ x) (hy : dy ≤ y) (prior : 0 < dx+dy) :
+    scanBefore gw gh (x-dx) (y-dy) x y := by
+  apply spatial_precedes <;> omega
+
 def initialBudget (w h : Nat) := (w * h * 7) / 4
 
 def passOneBins (m : Nat) (last seen : Bool) :=

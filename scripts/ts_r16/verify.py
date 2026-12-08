@@ -15,7 +15,7 @@ AXIOMS = (
     'median_l1', 'greatest_supported', 'upper_bound', 'choose_bound', 'rank2_slots',
     'unmap_map', 'map_unmap', 'inverse_forward', 'forward_inverse', 'legal_symbol', 'zero_iff',
     'join_split', 'synchronized_step', 'scan_roundtrip', 'signed_reconstruction',
-    'syntax_only_roles', 'quant_only_roles', 'component_roles', 'quant_candidates_nodup', 'quant_candidates_legal', 'pass_one_fits', 'pass_one_budget', 'pass_two_budget', 'group_budget', 'extra_preserves', 'extra_nodup', 'extra_new_legal', 'change_requires_strict',
+    'syntax_only_roles', 'quant_only_roles', 'component_roles', 'quant_candidates_nodup', 'quant_candidates_legal', 'pass_one_fits', 'pass_one_budget', 'pass_two_budget', 'group_budget', 'extra_preserves', 'extra_nodup', 'extra_new_legal', 'change_requires_strict', 'spatial_precedes', 'offset_precedes',
 )
 
 

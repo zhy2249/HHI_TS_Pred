@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import zipfile
 
-from results import ROOT, sha
+from results import FULL_SEQUENCES, ROOT, sha
 from pss_report_workbook import COLS, Template, data_rows, xl
 
 TEMPLATE_SHA = 'eff9e252d97349cecbeab7df07b698ed9c5cd8a4d2bd53191c0bf93b0d6e2521'
@@ -46,8 +46,12 @@ def main():
     rows = list(csv.DictReader((args.results/'rd_points.csv').open()))
     if len(archive)!=4 or any(r['status']!='exact' for r in archive):
         raise ValueError('requires four exact archived reference points')
-    if len(rows)!=8 or any(r['frames']!='150' or r['phase']!='lb150' or r['status']!='measured' for r in rows):
-        raise ValueError('requires the complete provisioned RaceHorses D panel')
+    if len(rows)!=8 or rows[0]['phase'] not in FULL_SEQUENCES:
+        raise ValueError('requires one provisioned full-length sequence and both four-QP curves')
+    phase = rows[0]['phase']
+    sequence, frames = FULL_SEQUENCES[phase]
+    if any(r['frames']!=str(frames) or r['sequence']!=sequence or r['phase']!=phase or r['status']!='measured' for r in rows):
+        raise ValueError('incomplete formal panel')
     if sha(args.template) != TEMPLATE_SHA:
         raise ValueError('unexpected reference workbook')
     keys = {key(r) for r in rows}
@@ -67,7 +71,7 @@ def main():
             expected[name] = (*measurements,'pass',timestamp)
         if set(expected)!=keys or len(keys)!=4:
             raise ValueError(f'bad keys for {mode}')
-        path = args.out/f'{mode}_RaceHorses_D_LB.xlsm'
+        path = args.out/f'{mode}_{sequence}_D_LB.xlsm'
         template.write(path,expected)
         verify(path,args.template,expected)
         print(f'{sha(path)}  {path}')

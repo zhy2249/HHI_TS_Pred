@@ -19,6 +19,8 @@ STAGES = {
     'dev-extra-level': ('dev/level_apply', 'level_apply_binary', 'current,r16_median', D_PREFIX, 3),
     'transfer': ('transfer', 'release_v1', 'current,r16_median', TRANSFER, 3),
     'transfer-components': ('transfer_components', 'release_v4', 'r16_median_y,r16_median_uv', TRANSFER, 3),
+    'bubbles-current': ('bubbles250/current','release_v1','current',['LBeu:D:BlowingBubbles'],None),
+    'bubbles-median': ('bubbles250/r16','release_v1','r16_median',['LBeu:D:BlowingBubbles'],None),
     'race-current': ('lb150/current', 'release_v1', 'current', D_FULL, None),
     'race-median': ('lb150/r16', 'release_v1', 'r16_median', D_FULL, None),
 }

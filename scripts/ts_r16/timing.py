@@ -1,4 +1,4 @@
-"""Interleaved repeated CPU-time measurements of the two complete RaceHorses decodes."""
+"""Interleaved repeated CPU-time measurements of the two full-length sequence decodes."""
 import argparse
 import csv
 import json
@@ -8,7 +8,7 @@ import re
 import statistics
 import subprocess
 
-from results import ROOT, pictures, seconds, sha, write_csv
+from results import FULL_SEQUENCES, ROOT, pictures, seconds, sha, write_csv
 
 
 def main():
@@ -16,40 +16,51 @@ def main():
     parser.add_argument('--results',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--runs',type=Path,default=ROOT/'runs/ts_amp')
+    parser.add_argument('--current-decoder',type=Path,help='use the independently audited repaired Current executable')
     args = parser.parse_args()
     with (args.results/'rd_points.csv').open() as f:
         rows = list(csv.DictReader(f))
     points = {(r['mode'],int(r['qp'])):r for r in rows}
     modes = ('current','r16_median')
     qps = (22,27,32,37)
+    if not rows or rows[0]['phase'] not in FULL_SEQUENCES:
+        raise ValueError('requires a complete full-length panel')
+    phase = rows[0]['phase']
+    seq, frames = FULL_SEQUENCES[phase]
     if set(points) != {(m,q) for m in modes for q in qps} or any(
-            r['phase']!='lb150' or r['frames']!='150' or r['status']!='measured' for r in rows):
-        raise ValueError('requires the eight validated full RaceHorses points')
+            r['phase']!=phase or r['sequence']!=seq or r['frames']!=str(frames) or r['status']!='measured' for r in rows):
+        raise ValueError('requires all eight validated points of the same sequence')
     cpu = min(os.sched_getaffinity(0))
-    decoder = args.runs/'release_v1/DecoderApp'
-    digest = sha(decoder)
+    frozen = args.runs/'release_v1/DecoderApp'
+    decoders = {'current':args.current_decoder or frozen, 'r16_median':frozen}
+    if args.current_decoder:
+        snapshot = ROOT/'docs/experiments/results/r16_spatial/baseline.json'
+        if sha(args.current_decoder) != json.loads(snapshot.read_text())['baseline_decoder_sha256']:
+            raise ValueError('baseline decoder does not match the independent audited TS build')
+    digest = sha(frozen)
     expected, streams = {}, {}
     for k,row in points.items():
         stem = args.runs/row['result']
         streams[k] = stem.with_suffix('.bin')
         if sha(streams[k]) != row['stream_sha'] or row['decoder_sha'] != digest:
             raise ValueError('decoder or bitstream provenance')
-        expected[k] = pictures(stem.with_suffix('.encode.log').read_text(),150,False)
+        expected[k] = pictures(stem.with_suffix('.encode.log').read_text(),frames,False)
     args.out.mkdir(parents=True,exist_ok=False)
     timings, comparisons = [], []
     base, test = modes
     # Two ABBA blocks, opposite starting order. Both streams have four trials per QP.
+    load = os.getloadavg()
     for qp in qps:
         for i,mode in enumerate((base,test,test,base,test,base,base,test)):
             output = subprocess.check_output(
-                ['taskset','-c',str(cpu),decoder,'-b',streams[mode,qp],'-dph','1','-o',''],
+                ['taskset','-c',str(cpu),decoders[mode],'-b',streams[mode,qp],'-dph','1','-o',''],
                 env={**os.environ,'TS_FIXED_PREDICTOR':mode},text=True)
-            if pictures(output,150,True)!=expected[mode,qp] or f'TS_FIXED_PREDICTOR={mode};' not in output:
+            if pictures(output,frames,True)!=expected[mode,qp] or f'TS_FIXED_PREDICTOR={mode};' not in output:
                 raise ValueError(f'decoded pictures or runtime mode {mode} QP{qp}')
             cpu_s = seconds(output)
             elapsed = re.search(r'([0-9.]+) sec\. \[elapsed\]',output)
             timings.append(dict(qp=qp,order=i+1,mode=mode,decoder_cpu_s=cpu_s,
-                                decoder_elapsed_s=float(elapsed[1]) if elapsed else '',matched_pocs=150))
+                                decoder_elapsed_s=float(elapsed[1]) if elapsed else '',matched_pocs=frames))
     for qp in qps:
         times = {mode:[r['decoder_cpu_s'] for r in timings if r['qp']==qp and r['mode']==mode] for mode in modes}
         b,t = (statistics.median(times[m]) for m in modes)
@@ -60,7 +71,8 @@ def main():
     write_csv(args.out/'trials.csv',timings)
     write_csv(args.out/'per_qp.csv',comparisons)
     (args.out/'summary.json').write_text(json.dumps(dict(cpu=cpu,result='sum of per-QP medians',ratio_pct=ratio,
-        rounds_per_mode_qp=4,matched_pictures=len(timings)*150,decoder_sha256=digest),indent=2)+'\n')
+        rounds_per_mode_qp=4,matched_pictures=len(timings)*frames,decoder_sha256={m:sha(p) for m,p in decoders.items()},
+        load_average_before=load,load_average_after=os.getloadavg()),indent=2)+'\n')
     print(f'{ratio:.4f}%')
 
 if __name__ == '__main__':
