@@ -59,6 +59,33 @@
 #include <limits>
 #include <memory.h>
 
+#if JVET_BJUT_TS_FIXED_PREDICTOR && defined(TS_R16_LEVEL_AUDIT)
+namespace
+{
+struct R16LevelAudit
+{
+  struct Counts
+  {
+    uint64_t sites = 0, aboveOne = 0, outside = 0, earlyZero = 0, rangeLimit = 0;
+    uint64_t scored = 0, wins = 0, downWins = 0;
+    double localSavingInBits = 0.0;
+  };
+  Counts component[3];
+  ~R16LevelAudit()
+  {
+    for (int c = 0; c < 3; ++c)
+    {
+      const auto &n = component[c];
+      std::printf("R16_LEVEL_AUDIT %d %llu %llu %llu %llu %llu %llu %llu %llu %.9f\n", c,
+                  (unsigned long long)n.sites, (unsigned long long)n.aboveOne, (unsigned long long)n.outside,
+                  (unsigned long long)n.earlyZero, (unsigned long long)n.rangeLimit, (unsigned long long)n.scored,
+                  (unsigned long long)n.wins, (unsigned long long)n.downWins, n.localSavingInBits);
+    }
+  }
+};
+}
+#endif
+
 struct coeffGroupRDStats
 {
   int    iNNZbeforePos0;
@@ -1467,6 +1494,53 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
                                     fracBitsSign, fracBitsGr1, sign, rightPixel, belowPixel, goRiceParam, lastCoeff,
                                     extendedPrecision, maxLog2TrDynamicRange, numUsedCtxBins,
                                     action.predictor,action.protect,multiAction);
+
+#if JVET_BJUT_TS_FIXED_PREDICTOR && defined(TS_R16_LEVEL_AUDIT)
+      // Keep the real winner, budget and coefficient untouched. Evaluate the one additional
+      // promoted amplitude using the native candidate scorer, including its early-zero rule.
+      if (TsFixedPrediction::mode() == 133 && cctx.remRegBins >= 4 && action.predictor >= 0)
+      {
+        static thread_local R16LevelAudit audit;
+        auto &n = audit.component[int(compID)];
+        ++n.sites;
+        const auto p = uint32_t(action.predictor);
+        if (p > 1) { ++n.aboveOne; }
+        if (p > 1 && std::find(coeffLevels, coeffLevels + m_testedLevels, p) == coeffLevels + m_testedLevels)
+        {
+          ++n.outside;
+          if (coeffLevels[0] == 0 && !lastCoeff) { ++n.earlyZero; }
+          else if (p > uint32_t(entropyCodingMaximum) || p > uint32_t(std::numeric_limits<Intermediate_Int>::max() >> qBits))
+          {
+            ++n.rangeLimit;
+          }
+          else
+          {
+            uint32_t trialLevels[4];
+            double trialErrors[5] = {}, alternativeCost, alternativeSig;
+            int trialBins = 0;
+            const int originalCount = m_testedLevels;
+            std::copy_n(coeffLevels, originalCount, trialLevels);
+            trialLevels[originalCount] = p;
+            m_testedLevels = originalCount + 1;
+            const auto alternative = xGetCodedLevelTSPred(alternativeCost, costCoeff0[scanPos], alternativeSig, levelDouble,
+                qBits, errorScale, trialLevels, trialErrors, &fracBitsSig, fracBitsPar, cctx, fracBits, fracBitsSign,
+                fracBitsGr1, sign, rightPixel, belowPixel, goRiceParam, lastCoeff, extendedPrecision, maxLog2TrDynamicRange,
+                trialBins, action.predictor, action.protect, nullptr);
+            m_testedLevels = originalCount;
+            CHECK(alternativeCost > costCoeff[scanPos] || (alternative != cLevel && alternative != p),
+                  "Extended TS candidate list changed the original scores");
+            ++n.scored;
+            if (alternativeCost < costCoeff[scanPos])
+            {
+              CHECK(alternative != p, "Expected an improvement from the additional candidate");
+              ++n.wins;
+              n.downWins += p < roundAbsLevel;
+              n.localSavingInBits += (costCoeff[scanPos]-alternativeCost)/(m_dLambda*double(1 << SCALE_BITS));
+            }
+          }
+        }
+      }
+#endif
 
 #if JVET_BJUT_TS_FIXED_PREDICTOR
       if(diagnoseR13)
