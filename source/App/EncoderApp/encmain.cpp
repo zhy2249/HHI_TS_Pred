@@ -121,6 +121,9 @@ int main(int argc, char *argv[])
 #if JVET_BJUT_TS_R16_RDOQ_CF2
   std::printf("TS R16 RDOQ-CF2=1; profiles=current,r8_minimax; mode-bits=0\n");
 #endif
+#if JVET_BJUT_TS_R16_RDOQ_SUFFIX_CF2
+  std::printf("TS R16 RDOQ-SUFFIX-CF2=1; profiles=current,r8_minimax; mode-bits=0\n");
+#endif
   // print information
   fprintf(stdout, "\n");
   fprintf(stdout, "NextSoftware2: Encoder Version %s ", NX2_VERSION);
