@@ -122,6 +122,8 @@ RaceHorses 150 帧的四个本地 Current 码率和 Y/U/V PSNR 元组均与修�
 
 低 QP 策略在 BasketballDrill、KristenAndSara、完整 RaceHorses 上为 +0.0725%、+0.0884%、+0.1152%。互补的高 QP 策略分别为 −0.2492%、+0.2332%、−0.0312%。把高 QP 策略登记为 R16-12。在编码器和解码器中均比较当前 PPS 字段与 6，在所测低延时 GOP8 配置下，默认 PPS 初始 QP 等于命令行工作点。新验证预先选定 C 类 RaceHorsesC 和 E 类 Johnny，各编 I 图像和一个完整 GOP，共九帧，Current 与 R16-12 各自独立编码全部四个 QP。两条此前均未用于 R16 的闭环开发。开发集的另八条实编码流用于与选取的原始 QP 码流逐字节核对。依据两条新序列和仍在编码的完整 BlowingBubbles 检验高 QP 的方向性，可重复的跨素材收益才有理由扩大正式批次。PPS 切换、RPR 或其它 GOP 配置按实际 PPS 字段执行，本文的 QP 码流选取只适用于已核验的一致工作点。
 
+12 号源码冻结在 `15c643c9fad3bf35fc432e2a9f2d3b56eae1a817`。`pps32_roles` 对任意整数 PPS 差值和两种角色证明门控，已检查 33 个性质的依赖和 Lean 内核。原生 CABAC 检查固定 CU QP、几何、已量化值，在 PPS 字段 −14、5、6、37 各运行 327 个 TU、42,732 个位置和 2,209 组预算。后两档使 Y/U/V 常规映射实际改变 509/375/396 次，前两档均为零。[PPS 字段的写入](../../source/Lib/EncoderLib/VLCWriter.cpp) · [读取](../../source/Lib/DecoderLib/VLCReader.cpp) · [12 模式原生与 Lean 检查](results/r16_spatial/verification_pps.json)
+
 ## 量化候选的额外实验
 
 在真正的 `xRateDistOptQuantTS` 中，候选通常为舍入幅度、低一级及满足门控的上探幅度。若预测幅度 p>1 仍在列表外，语法会把 p 放到很靠前的秩。为判断遗漏的候选是否值得搜索，观测构建 `44a63cbb93fd8fbd55a1efe68f0a1d88a2f7439d` 复制当前有序列表，追加 p，再调用同一个 `xGetCodedLevelTSPred`。原候选次序、同一时刻的分数上下文、λ、失真缩放、Rice、符号、末位置规则都相同。保护原生整数左移与熵编码幅度上界，只检查常规预算仍至少为 4 的位置。
@@ -185,6 +187,8 @@ python3 scripts/ts_r16/results.py transfer_components3 --out runs/ts_amp/compone
 ```
 
 普通帧间、帧内门控的入口为 `dev-cu` 与 `transfer-cu`，对应的结果阶段为 `dev_cu3`、`transfer_cu3`。IBC 对照的入口为 `dev-ibc` 与 `transfer-ibc`，结果阶段为 `dev_ibc3`、`transfer_ibc3`。固定系数重放须从 `0eb9111` 以 `-DCMAKE_CXX_FLAGS=-DTS_R16_FIXEDQ_REPLAY=1` 编译 DecoderApp；对 8/9、10/11 号的原生码流分别采用 `39cad74`、`f61f21a`。对已登记的完整阶段可执行下列命令。
+
+PPS 工作点验证从 `15c643c` 编译，运行阶段为 `dev-pps`、`independent-pps`，结果阶段为 `dev_pps3`、`independent_pps9`。两项编码和完整长度 D 码流跨配置解码的对照程序为 [pps_equivalence.py](../../scripts/ts_r16/pps_equivalence.py)。
 
 ```bash
 python3 scripts/ts_r16/fixedq.py --results docs/experiments/results/r16_spatial/prefix3 \

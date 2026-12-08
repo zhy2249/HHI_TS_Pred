@@ -67,6 +67,14 @@
         "EncoderApp": "949ac586435b4fc58c14b60542597350b774997defc9f055413181b02a7392ac",
         "TsR16Replay": "64e84f4e0ed2ad6d6589e15422c102da6b96ef841a9c4cf79366b8b1a03b8b89"
       }
+    },
+    "release_v7": {
+      "commit": "15c643c9fad3bf35fc432e2a9f2d3b56eae1a817",
+      "binaries": {
+        "DecoderApp": "4bd65cf5d774dca58be46236d59278447eb974c84938bc0d9e6f9cea85d78c44",
+        "EncoderApp": "52732f89e3848faa9f762f8f54a52e11623c8d0c00f0e8c9316c5ef221951888",
+        "TsR16Replay": "5286e52abc03e55abd9bfeab0c0ed3d98d54b22cf33c16c24b685ff0166b76bc"
+      }
     }
   },
   "stages": {
@@ -298,6 +306,34 @@
       ],
       "frames": 3,
       "purpose": "IBC versus complementary non-IBC use of median, four direct 2x2 comparisons"
+    },
+    "dev-pps": {
+      "directory": "dev/pps",
+      "binary_source": "release_v7",
+      "modes": [
+        "r16_median_pps32"
+      ],
+      "selectors": [
+        "LBeu:D:BasketballPass,BQSquare"
+      ],
+      "frames": 3,
+      "purpose": "PPS gating source-stream equivalence",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "independent-pps": {
+      "directory": "independent_pps",
+      "binary_source": "release_v7",
+      "modes": [
+        "current",
+        "r16_median_pps32"
+      ],
+      "selectors": [
+        "LBeu:C:RaceHorsesC",
+        "LBeu:E:Johnny"
+      ],
+      "frames": 9,
+      "purpose": "independent native four-QP curves, I picture and a full low-delay GOP",
+      "status_source": "*.done.json plus both application logs"
     }
   },
   "measurement": {
@@ -408,5 +444,16 @@
     "passed": 28,
     "frames": 7400,
     "hash_checks": 74000
+  },
+  "pps_operating_points": {
+    "source_commit": "15c643c9fad3bf35fc432e2a9f2d3b56eae1a817",
+    "policy": "r16_median_pps32",
+    "public_macro": 12,
+    "signaled_field": "pps_init_qp_minus26",
+    "enable_if": ">= 6",
+    "control": "current",
+    "screening_policies": "median QP22/27 only, or QP32/37 only, all other points Current",
+    "decision_inputs": "all-mode outcome already visible for first five sequences, second full D outcome not yet visible at definition",
+    "native_validation": "two independent 9-frame C/E sequences and byte-equivalence on two development sequences"
   }
 }

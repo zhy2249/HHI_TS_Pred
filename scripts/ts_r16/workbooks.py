@@ -25,6 +25,8 @@ def verify(path, template, expected):
         strings = xl._load_shared_strings(book)
         sheet = xl._read_xml(book, xl._get_sheet_xml_by_name(book,'Test'))
         rows, _ = data_rows(sheet,strings)
+        if not expected.keys() <= rows.keys():
+            raise ValueError(f'Test lacks registered data rows: {sorted(expected.keys() - rows.keys())}')
         for name, row in rows.items():
             values = [xl._get_cell_value(cell,strings) if cell is not None else None
                       for col in COLS[1:] for cell in [row.find(f"{{{xl._NS['ss']}}}c[@r='{col}{row.get('r')}']")]]
