@@ -39,6 +39,7 @@
 #include "tsaudit/Manager.h"
 #if JVET_BJUT_TS_FIXED_PREDICTOR && defined(TS_R16_FIXEDQ_REPLAY)
 #include "tsaudit/R8Minimax.h"
+#include "tsaudit/R16SparseSign.h"
 #endif
 
 #include "CommonLib/AlfParameters.h"
@@ -4708,6 +4709,11 @@ void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *c
         tcoeff = cctx.decDeriveModCoeff(rightPixel, belowPixel, tcoeff, prediction, protect);
 #if JVET_BJUT_TS_FIXED_PREDICTOR && defined(TS_R16_FIXEDQ_REPLAY)
         TsAudit::observeR8Minimax(cctx, scanPos, coeff, riceParam, cutoffVal, coded, int(tcoeff), prediction);
+        if (TsAudit::sparseSignAudit())
+        {
+          const TsFixedPrediction::R4SignView signs{coeff, sigBlkPos, numNonZero, signPattern};
+          TsAudit::observeSparseSignEarly(cctx, scanPos, coeff, signs, prediction, coded);
+        }
 #endif
       }
     }
@@ -4723,6 +4729,10 @@ void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *c
     signPattern >>= 1;
     checkCoeffInRange(cctx, coeff[sigBlkPos[k]]);
   }
+#if JVET_BJUT_TS_FIXED_PREDICTOR && defined(TS_R16_FIXEDQ_REPLAY)
+  if (TsAudit::sparseSignAudit())
+    { TsAudit::observeSparseSignFinal(cctx, coeff, lastScanPosPass1, lastScanPosPass2, riceParam); }
+#endif
 #if JVET_BJUT_TS_FIXED_PREDICTOR
   cctx.finishTsR14SyntaxCG(lastScanPosPass1,lastScanPosPass2);
 #endif
