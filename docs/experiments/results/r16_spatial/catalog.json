@@ -89,6 +89,17 @@
         "EncoderApp": "0c60e0ecbe0df59e499becfd09c17bd189e03ac61a9f1363a369e7c382013019",
         "DecoderApp": "6b2c5908ac29dae137bda2aaafd9194b9fb93fd910e56b139f8935283a38a423"
       }
+    },
+    "release_pair_v10": {
+      "commit": "58177089c80d3f94da29e68fb3c09a18ea6dba82",
+      "flags": [
+        "-DJVET_BJUT_TS_R8_PAIR_EXACT_OPT=1"
+      ],
+      "binaries": {
+        "DecoderApp": "62f0536e214f1dc2e242cfd2afd98c925304f1a9fa1a904c0c40576c44388b2e",
+        "EncoderApp": "5599c2710c485017414bbf8162ca8e144b351bb58476a1b56ad4d6704d22a751",
+        "TsFixedPredictorTest": "f7dd49300550e80e51ca0b013a69dd5a136d7abb9beda033f8f453896e44aa3b"
+      }
     }
   },
   "stages": {
@@ -442,6 +453,32 @@
       ],
       "frames": 3,
       "purpose": "Development closed-loop and both parents at every QP to verify byte-equivalence",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "dev-pair14": {
+      "directory": "dev/pps_r8_exact",
+      "binary_source": "release_pair_v10",
+      "modes": [
+        "r16_pps_minimax_reject"
+      ],
+      "selectors": [
+        "LBeu:D:BasketballPass,BQSquare"
+      ],
+      "frames": 3,
+      "purpose": "paired original/exact coded bytes and complexity",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "race-pair14": {
+      "directory": "pps_r8_race/exact",
+      "binary_source": "release_pair_v10",
+      "modes": [
+        "r16_pps_minimax_reject"
+      ],
+      "selectors": [
+        "LBeu:D:RaceHorses"
+      ],
+      "frames": null,
+      "purpose": "paired original/exact coded bytes and complexity",
       "status_source": "*.done.json plus both application logs"
     }
   },

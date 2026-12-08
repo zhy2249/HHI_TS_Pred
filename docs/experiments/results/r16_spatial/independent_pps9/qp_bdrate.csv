@@ -1,0 +1,9 @@
+phase,sequence,anchor,test,qp,target_status,target_record_status,bd_y_pct,bd_u_pct,bd_v_pct,bd_611_pct,calculation_error,max_vba_gap_pp,y_overlap_low_db,y_overlap_high_db,u_overlap_low_db,u_overlap_high_db,v_overlap_low_db,v_overlap_high_db,status
+independent_pps9,RaceHorsesC,current,r16_median_pps32,22,measured,pass,0.0,0.0,0.0,0.0,,0.0,30.0686,39.9966,35.5538,41.3039,36.7041,42.5636,calculated
+independent_pps9,RaceHorsesC,current,r16_median_pps32,27,measured,pass,0.0,0.0,0.0,0.0,,0.0,30.0686,39.9966,35.5538,41.3039,36.7041,42.5636,calculated
+independent_pps9,RaceHorsesC,current,r16_median_pps32,32,measured,pass,0.07127715826245537,0.24128287192877795,-0.8816428049223616,-0.02658712292735642,,7.271960811294775e-14,30.0686,39.9966,35.5538,41.3039,36.7041,42.5636,calculated
+independent_pps9,RaceHorsesC,current,r16_median_pps32,37,measured,pass,-0.03169062102434013,0.1070874829105051,0.24048105284155205,0.019678101200752047,,3.424344141578217e-13,30.0709,39.9966,35.5538,41.3039,36.7041,42.5636,calculated
+independent_pps9,Johnny,current,r16_median_pps32,22,measured,pass,0.0,0.0,0.0,0.0,,0.0,38.2554,43.302,44.4099,48.9411,44.8849,49.5985,calculated
+independent_pps9,Johnny,current,r16_median_pps32,27,measured,pass,0.0,0.0,0.0,0.0,,0.0,38.2554,43.302,44.4099,48.9411,44.8849,49.5985,calculated
+independent_pps9,Johnny,current,r16_median_pps32,32,measured,pass,0.04452061535006058,-0.35158924587081114,-1.4590734059100607,-0.19294236996006356,,6.661338147750939e-14,38.2554,43.302,44.4099,48.9411,44.8849,49.5985,calculated
+independent_pps9,Johnny,current,r16_median_pps32,37,measured,pass,0.06619570136095847,0.37709500344095953,0.46117353213473644,0.15443034296768082,,8.465450562766819e-14,38.2617,43.302,44.4099,48.9411,44.8849,49.5985,calculated

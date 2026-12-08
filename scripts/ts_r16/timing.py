@@ -8,7 +8,7 @@ import re
 import statistics
 import subprocess
 
-from results import PANELS, WHOLE_PANELS, ROOT, pictures, seconds, sha, write_csv
+from results import EXTRA_RUNTIME, PANELS, WHOLE_PANELS, ROOT, pictures, seconds, sha, write_csv
 
 
 def main():
@@ -57,10 +57,11 @@ def main():
     load = os.getloadavg()
     for qp in qps:
         for i,mode in enumerate((base,test,test,base,test,base,base,test)):
+            runtime = EXTRA_RUNTIME.get(mode, mode)
             output = subprocess.check_output(
                 ['taskset','-c',str(cpu),decoders[mode],'-b',streams[mode,qp],'-dph','1','-o',''],
-                env={**os.environ,'TS_FIXED_PREDICTOR':mode},text=True)
-            if pictures(output,frames,True)!=expected[mode,qp] or f'TS_FIXED_PREDICTOR={mode};' not in output:
+                env={**os.environ,'TS_FIXED_PREDICTOR':runtime},text=True)
+            if pictures(output,frames,True)!=expected[mode,qp] or f'TS_FIXED_PREDICTOR={runtime};' not in output:
                 raise ValueError(f'decoded pictures or runtime mode {mode} QP{qp}')
             cpu_s = seconds(output)
             elapsed = re.search(r'([0-9.]+) sec\. \[elapsed\]',output)

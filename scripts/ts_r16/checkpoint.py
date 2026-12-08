@@ -28,7 +28,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--runs',type=Path,default=ROOT/'runs/ts_amp')
     parser.add_argument('--panels',nargs='+',choices=PANELS,default=[
-        'bubbles250','independent_pps9','independent_sparse9','dev_pps_r8_3','pps_r8_race150'])
+        'bubbles250','independent_pps9','independent_sparse9','dev_pps_r8_3','pps_r8_race150','pair_exact3','pair_exact_race150'])
     parser.add_argument('--snapshot',type=Path,help='copy existing partial files to a fresh directory after writers have stopped')
     args=parser.parse_args()
     partial=set()

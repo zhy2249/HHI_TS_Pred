@@ -57,6 +57,12 @@ PANELS = {
     'dev_pps_r8_3': (3, ('BasketballPass','BQSquare'), (
         ('current','dev/current','anchor'), ('r8_minimax','dev/incumbent','release_v7'),
         ('r8_reject_sparse_max','dev/pps_r8','release_v9'), ('r16_pps_minimax_reject','dev/pps_r8','release_v9'))),
+    'pair_exact3': (3, ('BasketballPass','BQSquare'), (
+        ('current','dev/current','anchor'), ('r16_pps_minimax_reject','dev/pps_r8','release_v9'),
+        ('r16_pps_minimax_reject_exact','dev/pps_r8_exact','release_pair_v10'))),
+    'pair_exact_race150': (150, ('RaceHorses',), (
+        ('current','lb150/current','release_v1'), ('r16_pps_minimax_reject','pps_r8_race/candidate','release_v9'),
+        ('r16_pps_minimax_reject_exact','pps_r8_race/exact','release_pair_v10'))),
     'independent_pps9': (9, ('RaceHorsesC','Johnny'), (
         ('current','independent_pps','release_v7'), ('r16_median_pps32','independent_pps','release_v7'))),
     'extra3': (3, ('BasketballPass','BQSquare'), (
@@ -71,8 +77,9 @@ PANELS = {
         ('r16_pps_minimax_reject','pps_r8_race/candidate','release_v9')))
 }
 FULL_SEQUENCES = {'lb150':('RaceHorses',150),'bubbles250':('BlowingBubbles',250)}
-WHOLE_PANELS = {**FULL_SEQUENCES, 'pps_r8_race150':('RaceHorses',150)}
-EXTRA_RUNTIME = {'current_extra':'current', 'median_extra':'r16_median'}
+WHOLE_PANELS = {**FULL_SEQUENCES, 'pps_r8_race150':('RaceHorses',150), 'pair_exact_race150':('RaceHorses',150)}
+EXTRA_RUNTIME = {'current_extra':'current', 'median_extra':'r16_median',
+                 'r16_pps_minimax_reject_exact':'r16_pps_minimax_reject'}
 ARCHIVE_SHA = '416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408'
 
 @lru_cache(None)
@@ -150,7 +157,9 @@ def collect(root, phase, frames, seq, mode, folder, build, qp, anchor_bins, bina
             raise ValueError(f'mode or exit status {stem}')
         if runtime in R16_MODE_NUMBERS and f'TS R16 revision=spatial-support-v1; public={R16_MODE_NUMBERS[runtime]};' not in text:
             raise ValueError(f'R16 revision {stem}')
-    if mode in EXTRA_RUNTIME and f'TS R16 extra-level=apply-v1; syntax={runtime}; mode-bits=0' not in et:
+    if mode=='r16_pps_minimax_reject_exact' and any('TS R8 pair-exact=1; parents=11,17;' not in t for t in (et,dt)):
+        raise ValueError(f'missing compiled exact R8 evaluation {stem}')
+    if mode in ('current_extra','median_extra') and f'TS R16 extra-level=apply-v1; syntax={runtime}; mode-bits=0' not in et:
         raise ValueError(f'wrong extended candidate binary {enc}')
     if pictures(et,frames,False) != pictures(dt,frames,True):
         raise ValueError(f'signed reconstruction hashes differ {stem}')
@@ -227,6 +236,8 @@ def main():
         comparisons.append(('r8_minimax','r16_minimax_sparse_min'))
     if args.phase=='pps_r8_race150':
         comparisons.append(('r8_minimax','r16_pps_minimax_reject'))
+    if args.phase in ('pair_exact3', 'pair_exact_race150'):
+        comparisons.append(('r16_pps_minimax_reject', 'r16_pps_minimax_reject_exact'))
     if args.phase=='dev_pps_r8_3':
         comparisons += [('r8_minimax','r16_pps_minimax_reject'),('r8_reject_sparse_max','r16_pps_minimax_reject')]
     if args.phase in ('dev_cu3','transfer_cu3'):

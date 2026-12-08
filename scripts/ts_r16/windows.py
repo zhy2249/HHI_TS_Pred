@@ -56,8 +56,8 @@ def main():
             points[mode,qp,n] = dict(mode=mode,qp=qp,frames=n,status='measured',
                 input_sha=row['input_sha'],cfg_sha=row['cfg_sha'],**dict(zip(metrics,values)))
     curves = []
-    pairs = [('current','r16_median')] if phase!='pps_r8_race150' else [
-        ('current','r8_minimax'), ('current','r16_pps_minimax_reject'), ('r8_minimax','r16_pps_minimax_reject')]
+    with (args.results/'sequence_bdrate.csv').open() as f:
+        pairs = [(row['anchor'], row['test']) for row in csv.DictReader(f)]
     for n in lengths:
         for base,test in pairs:
             paired = [matched(points[base,qp,n],points[test,qp,n]) for qp in QPS]

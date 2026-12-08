@@ -1,0 +1,44 @@
+{
+  "native_states": {
+    "minimax_17": 1773
+  },
+  "synthetic_states": 230400,
+  "cpp_report": [
+    "recorded sparse=853 units=191 pair=321 fallback=408 tied_risks=21 vetoes=16",
+    "synthetic sparse=23850 units=3600 pair=79200 fallback=123750 tied_risks=17442 vetoes=6003"
+  ],
+  "lean_replay": "PASS states=2073 pair=321 quant=0",
+  "kernel": "TSPred.BinaryParents",
+  "proof_dependencies": [
+    "'TSPred.R8Minimax.Binary.deleted_gap' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.identity_risk' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.level_risk' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.cached_delta' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.sum_deltas' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.raw_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.minimax_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.reject_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.scan_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.binary_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.unit_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.fast_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.cache_machine_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.scan_support' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.fast_legal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.Binary.fast_signed' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "inputs": {
+    "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/minimax_actual/transcript.txt": {
+      "transcript_sha256": "8cbc231685075f619a974a2bd19dbd222c3cbed050af32d6d61ac76c4058fb83",
+      "report_sha256": "ab291f1441e8e0ca134e11e8a960fbd3157a76455c04628ae7cee6ec972afa4a"
+    }
+  },
+  "input_sha256": "ca6a3e153cf7fc96d38603bcb23eefcb8bd20f0a9e61c769b94482954128a1e0",
+  "transcript_sha256": "8b1f952e297fda26b99b07c8bea0d7f9d3e31c109e5f9ffbd5bc5a0283f1f65e",
+  "probe_source_sha256": "782b359afb7d9723232269b9d9072a6bc91bd1302f4d8bae3c34b8d98c3ce230",
+  "probe_sha256": "b5298f46b8400206a65870e32272a4af8eb8ad33f0f9de148f6b32fa3f57a4ac",
+  "invalid_mode_and_magnitudes_rejected": 3,
+  "corrupted_native_predictor_rejected": true,
+  "corrupted_lean_risk_rejected": true,
+  "corrupted_quant_rejected": null
+}

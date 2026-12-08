@@ -79,6 +79,8 @@ R16-13 短帧开发矩阵为同两条 D 序列、每条四个 QP。相对修复 
 
 R16-14 设计集使用七条 CE 的已编码父流。主组合相对 Current 的 Y/U/V/6:1:1 为 −0.100164%/−0.280698%/−0.459062%/−0.167593%，C −0.213209%，E −0.106772%，28 个父码流点齐全。互补组合加权为 −0.096656%。站点原始完整方法排名、父程序来源、单 QP 和计时均可追溯。[60 组闭环原始方法](results/r16_spatial/re1_received_ce/complete_ce_60.csv) · [父码流 28 点](results/r16_spatial/re1_halves/selected_points.csv) · [单 QP](results/r16_spatial/re1_halves/qp_bdrate.csv) · [各组分量及直接比较](results/r16_spatial/re1_halves/groups.csv)
 
+R16-12 在独立 RaceHorsesC、Johnny 九帧四点的两序列 Y/U/V/6:1:1 为 +0.074957%/+0.185308%/−0.834835%/−0.024973%。逐序列加权为 −0.008271%、−0.041675%，每点双端重建通过。R8-11/17 的等价求值已通过内核检查和两个父方法的原生差分，快慢两种程序单独登记计时。[来源及逐点](results/r16_spatial/independent_pps9/rd_points.csv) · [逐分量](results/r16_spatial/independent_pps9/sequence_bdrate.csv) · [等价实现验证](results/r16_spatial/binary_verification.json)
+
 ## 2026-12-04 · TS-RE1 首批 LB CE
 
 20 组 CE 中 9 组完整、1 组部分、10 组未回点。以下为修复版 Current 上的实测，0 补点。RE1-B1/B2 的 B 测试各 0/20，独立复用的 B_Current 为 18/20。CE 对 C 四条和 E 三条共七条序列等权。[逐点码率、PSNR 和 Current](results/ts_re1_20261204/rd_points.csv) · [逐序列、分量、QP 及单元格来源说明](results/ts_re1_20261204/README.md)

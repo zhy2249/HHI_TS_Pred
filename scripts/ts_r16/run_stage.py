@@ -18,6 +18,8 @@ STAGES = {
     'dev-sparse-controls': ('dev/sparse_controls', 'release_v7', 'r8_raw_sparse_max,r8_raw_sparse_min', D_PREFIX, 3),
     'dev-sparse-minimax': ('dev/sparse_minimax', 'release_v8', 'r16_minimax_sparse_min', D_PREFIX, 3),
     'dev-pps-r8': ('dev/pps_r8','release_v9','r16_pps_minimax_reject,r8_reject_sparse_max',D_PREFIX,3),
+    'dev-pair14': ('dev/pps_r8_exact', 'release_pair_v10', 'r16_pps_minimax_reject', D_PREFIX, 3),
+    'race-pair14': ('pps_r8_race/exact', 'release_pair_v10', 'r16_pps_minimax_reject', D_FULL, None),
     'dev-roles': ('dev/controls', 'release_v3', 'r16_median_syntax,r16_median_quant', D_PREFIX, 3),
     'dev-components': ('dev/components', 'release_v4', 'r16_median_y,r16_median_uv', D_PREFIX, 3),
     'dev-extra-level': ('dev/level_apply', 'level_apply_binary', 'current,r16_median', D_PREFIX, 3),

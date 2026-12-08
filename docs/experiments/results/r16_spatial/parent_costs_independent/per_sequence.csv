@@ -1,0 +1,7 @@
+sequence,policy,eligible,different_symbols,cheaper,costlier,delta_q15,delta_estimated_bits
+Johnny,positive,5,0,0,0,0,0.0
+Johnny,veto_nonzero,3,1,0,1,28220,0.8612060546875
+Johnny,all_parent11,333,5,1,4,-12102,-0.36932373046875
+RaceHorsesC,positive,58,0,0,0,0,0.0
+RaceHorsesC,veto_nonzero,34,18,11,7,-51239,-1.563690185546875
+RaceHorsesC,all_parent11,4222,49,14,35,1355661,41.371490478515625
