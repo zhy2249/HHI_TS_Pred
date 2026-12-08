@@ -1,0 +1,57 @@
+{
+  "source_commit": "58177089c80d3f94da29e68fb3c09a18ea6dba82",
+  "native_test": "PASS: predictor examples/ranges; 64 native scan shapes, 1267924 causal neighbour checks",
+  "switch_cases": [
+    {
+      "compiled": null,
+      "runtime": "r8_reject_sparse_max",
+      "actual_banner": "TS R8 pair-exact=0; parents=11,17; candidates=identical"
+    },
+    {
+      "compiled": null,
+      "runtime": "r8_minimax",
+      "actual_banner": "TS R8 pair-exact=0; parents=11,17; candidates=identical"
+    },
+    {
+      "compiled": null,
+      "runtime": "r16_pps_minimax_reject",
+      "actual_banner": "TS R8 pair-exact=0; parents=11,17; candidates=identical"
+    },
+    {
+      "compiled": 0,
+      "runtime": "r8_reject_sparse_max",
+      "actual_banner": "TS R8 pair-exact=0; parents=11,17; candidates=identical"
+    },
+    {
+      "compiled": 0,
+      "runtime": "r8_minimax",
+      "actual_banner": "TS R8 pair-exact=0; parents=11,17; candidates=identical"
+    },
+    {
+      "compiled": 0,
+      "runtime": "r16_pps_minimax_reject",
+      "actual_banner": "TS R8 pair-exact=0; parents=11,17; candidates=identical"
+    },
+    {
+      "compiled": 1,
+      "runtime": "r8_reject_sparse_max",
+      "actual_banner": "TS R8 pair-exact=1; parents=11,17; candidates=identical"
+    },
+    {
+      "compiled": 1,
+      "runtime": "r8_minimax",
+      "actual_banner": "TS R8 pair-exact=1; parents=11,17; candidates=identical"
+    },
+    {
+      "compiled": 1,
+      "runtime": "r16_pps_minimax_reject",
+      "actual_banner": "TS R8 pair-exact=1; parents=11,17; candidates=identical"
+    }
+  ],
+  "invalid_value_rejected": true,
+  "release_sha256": {
+    "DecoderApp": "62f0536e214f1dc2e242cfd2afd98c925304f1a9fa1a904c0c40576c44388b2e",
+    "EncoderApp": "5599c2710c485017414bbf8162ca8e144b351bb58476a1b56ad4d6704d22a751",
+    "TsFixedPredictorTest": "f7dd49300550e80e51ca0b013a69dd5a136d7abb9beda033f8f453896e44aa3b"
+  }
+}

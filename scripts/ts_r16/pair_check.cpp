@@ -131,7 +131,11 @@ int main()
                 pair->intBits[bin] = prices[pattern];
               }
             }
-            test(s, synthetic, layout % 257 == 0 && k % 4 == 0, 0,0,0,0);
+            // Include sparse/direct, all-unit, binary with/without 1, and mixed
+            // dense shapes in the independent Lean sample at Rice 0, 4 and 8.
+            constexpr std::array<int,14> replay{0,1,5,21,42,85,170,341,342,426,682,684,757,1023};
+            const bool exportCase = k % 4 == 0 && std::binary_search(replay.begin(), replay.end(), layout);
+            test(s, synthetic, exportCase, 0,0,0,0);
           }
     report("synthetic", synthetic);
     State outside{};
