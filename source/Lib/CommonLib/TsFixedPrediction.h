@@ -21,13 +21,14 @@ constexpr int r16IbcOnly    = 142;
 constexpr int r16NonIbcOnly = 143;
 constexpr int r16Pps32      = 144;
 constexpr int r16MinimaxSparseMin = 145;
-constexpr int r16PublicCount = r16MinimaxSparseMin - 132;
+constexpr int r16PpsMinimaxReject = 146;
+constexpr int r16PublicCount = r16PpsMinimaxReject - 132;
 inline const char *r16Name(int number)
 {
   static constexpr const char *names[] = {"r16_median", "r16_axial", "r16_rank2", "r16_median_syntax", "r16_median_quant",
                                           "r16_median_y", "r16_median_uv", "r16_median_inter", "r16_median_intra",
                                           "r16_median_ibc", "r16_median_nonibc", "r16_median_pps32",
-                                          "r16_minimax_sparse_min"};
+                                          "r16_minimax_sparse_min", "r16_pps_minimax_reject"};
   return number >= 1 && number <= r16PublicCount ? names[number-1] : nullptr;
 }
 inline int r16Policy(const char *name)
@@ -36,7 +37,7 @@ inline int r16Policy(const char *name)
     if (!std::strcmp(name, r16Name(i))) { return 132+i; }
   return 0;
 }
-inline bool r16(int policy) { return policy >= 133 && policy <= r16MinimaxSparseMin; }
+inline bool r16(int policy) { return policy >= 133 && policy <= r16PpsMinimaxReject; }
 
 inline const char *r15Name(int m)
 {
@@ -660,7 +661,7 @@ inline bool r4(int mode) { return mode >= 17 && mode <= 22; }
 inline bool r5(int mode) { return mode == 23 || mode == 24; }
 inline bool r6(int mode) { return mode >= 25 && mode <= 31; }
 inline bool rateMode(int mode) { return mode == 32 || mode == 33; }
-inline bool needsTsRateContext(int mode) { return mode == r16MinimaxSparseMin || r12(mode) || r11(mode) || r10(mode) || r9(mode) || rateMode(mode) || (r8(mode) && r8PublicMode(mode) != 23); }
+inline bool needsTsRateContext(int mode) { return mode == r16MinimaxSparseMin || mode == r16PpsMinimaxReject || r12(mode) || r11(mode) || r10(mode) || r9(mode) || rateMode(mode) || (r8(mode) && r8PublicMode(mode) != 23); }
 inline bool componentEnabled(int mode, bool luma) { return luma || (mode != 14 && mode != 16); }
 inline bool equivalentPredictors(int a, int b) { return a == b || (a <= 1 && b <= 1); }
 inline bool adaptive(int mode) { return (mode >= 6 && mode <= 8) || mode == 11 || mode == 12 || r3Adaptive(mode); }

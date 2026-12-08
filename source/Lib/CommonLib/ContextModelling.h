@@ -617,6 +617,8 @@ public:
                                       : policy == TsFixedPrediction::r16QuantOnly)) { return {-1, 0}; }
     if (policy == TsFixedPrediction::r16MinimaxSparseMin)
       return {r8PredictionTS(17, scanPos, coeff, true).predictor, 0};
+    if (policy == TsFixedPrediction::r16PpsMinimaxReject)
+      return {r8PredictionTS(m_tsR16UseReject ? 11 : 17, scanPos, coeff).predictor, 0};
     const auto &point = m_scan[scanPos];
     const TCoeff *here = coeff + point.idx;
     const int stride = int(m_width);
@@ -980,6 +982,7 @@ private:
   int m_tsR13EntryBins = -1; // Same-CG observation snapshot only; never used to select p.
   TsFixedPrediction::R14Config m_tsR14Config{};
   bool m_tsR16Active = false;
+  bool m_tsR16UseReject = false;
   bool m_tsR14Active=false;
   int m_tsR15Mode=0;
   int m_tsR14State=0,m_tsR14EntryState=0;

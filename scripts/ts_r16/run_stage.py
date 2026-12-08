@@ -35,6 +35,8 @@ STAGES = {
     'bubbles-median': ('bubbles250/r16','release_v1','r16_median',['LBeu:D:BlowingBubbles'],None),
     'race-current': ('lb150/current', 'release_v1', 'current', D_FULL, None),
     'race-median': ('lb150/r16', 'release_v1', 'r16_median', D_FULL, None),
+    'race-incumbent': ('pps_r8_race/incumbent','release_v8','r8_minimax',D_FULL,None),
+    'race-pps-r8': ('pps_r8_race/candidate','release_v9','r16_pps_minimax_reject',D_FULL,None),
 }
 
 

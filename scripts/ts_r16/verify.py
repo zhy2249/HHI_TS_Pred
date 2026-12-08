@@ -54,7 +54,7 @@ def compile_switches(tmp):
         require('master is OFF' in run([probe], mode=name, expected=False), 'master gate')
     for flags, diagnostic in [
         (['-DJVET_BJUT_TS_R16_MODE=-1'], 'Invalid TS R16 mode'),
-        (['-DJVET_BJUT_TS_R16_MODE=14'], 'Invalid TS R16 mode'),
+        (['-DJVET_BJUT_TS_R16_MODE=15'], 'Invalid TS R16 mode'),
         (['-DJVET_BJUT_TS_R16_MODE=1', '-DJVET_BJUT_TS_FIXED_PREDICTOR=0'], 'exclusive compiled default'),
         (['-DJVET_BJUT_TS_R16_MODE=1', '-DJVET_BJUT_TS_R8_MODE=16'], 'exclusive compiled default'),
     ]:
@@ -102,6 +102,9 @@ def native_replay(runs, corpus, tmp):
             # The native frozen-CABAC trace includes its loss table, candidate
             # scores and sparse decisions. Those fields do not occur in CheckR16.
             report[mode] = {'separate_checker': 'verify_minimax.py --mode r16_minimax_sparse_min'}
+            continue
+        if mode == 'r16_pps_minimax_reject':
+            report[mode] = {'separate_checker':'verify_pps_r8.py'}
             continue
         if mode == 'r16_median_pps32':
             checks = {}

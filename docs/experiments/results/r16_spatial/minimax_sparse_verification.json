@@ -1,0 +1,116 @@
+{
+  "checked": "PASS records=1816 dense=902 sparse=914 candidate_scores_and_regrets=2020 rice_cases=1115 sparse_min_changes=70 quant=384 changed_quant=128",
+  "axioms": [
+    "'TSPred.R8Minimax.dense_feasible' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.scenario_min_le' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.selected_minimax' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.decoded_magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R8Minimax.erase_loss' depends on axioms: [propext]",
+    "'TSPred.R8Minimax.cf10_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.machine_score_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.sparse_min_value' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.sparse_min_equiv_else' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.sparse_min_dense' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.sparse_min_minimax' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.sparse_min_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "streams": [
+    {
+      "sequence": "BasketballPass",
+      "qp": 22,
+      "matched_pictures": 3,
+      "records": 188,
+      "stream_sha256": "507aea8f5455a0ef5cdb59e40cebfe572a877eb52ae06cd35815586a8db52352",
+      "observer_log_sha256": "53c2745021d2232fb892b426ebbec31ae3449cb418b4c627560e525d61fe9268"
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 27,
+      "matched_pictures": 3,
+      "records": 167,
+      "stream_sha256": "fc1560f008db0231df8e507a74a11a279289be651467e4df204dca0bb9c32db0",
+      "observer_log_sha256": "a81171365847f73c90e31f38a34e0e3058b3d78ab21a65e33225b5bc469119c2"
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 32,
+      "matched_pictures": 3,
+      "records": 69,
+      "stream_sha256": "20ef14bb7deeb5b260e9f2bc501d9859fa24a99180c343b4752feb1dbdd3bd8b",
+      "observer_log_sha256": "373b20912161181e4044409d36aada7a26065c8aaf128ab555c81b6290cb2cf5"
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 37,
+      "matched_pictures": 3,
+      "records": 33,
+      "stream_sha256": "b368fa8d3503a4d089ec9d44390d4df8f520cc51e7452a694c6d012222932dc1",
+      "observer_log_sha256": "1060585f04071845dfce77c7c32da85e1d2b78843a4b4a610b5892902c97ae52"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 22,
+      "matched_pictures": 3,
+      "records": 454,
+      "stream_sha256": "1c9c7480c976b00806ccb831f10f57f9c9b3c7f00897a6ac47e1e8e5f47bc538",
+      "observer_log_sha256": "47c847a58dee2b92a1a5cb028bf947686e9d07ab8f6d8504282c7b8aeeb65b86"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 27,
+      "matched_pictures": 3,
+      "records": 327,
+      "stream_sha256": "271b0e6bd0ea7e2e96faf7f6b3f926f9fd871fc65e4323ccaa44af9815bb47f1",
+      "observer_log_sha256": "0165c9d8aa34986b25f5c64cd1c229471d44c131ce9cc7bdf5f36dfd4bdcdb49"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 32,
+      "matched_pictures": 3,
+      "records": 313,
+      "stream_sha256": "775b2af7f537e2ce15a6300abf51e47fbc7e063e47727202311f37a812fef4ac",
+      "observer_log_sha256": "60cd9f8ce3ff785d13916748162a856c8581f7abefc4319f2d3b9d246b229ee1"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 37,
+      "matched_pictures": 3,
+      "records": 265,
+      "stream_sha256": "5e47f1b0dc01eeea0b82fe5e5768d7d9eb3ea4bc12ab34fe3590461092a8976f",
+      "observer_log_sha256": "43513539ef013576c23aebb1a6df3b1c49cf72fe9b6d41c5c7ae180d7becdc0a"
+    }
+  ],
+  "native_rice_cases": 1115,
+  "kernel": "leanchecker TSPred.Minimax passed",
+  "corrupted_regret": "rejected",
+  "observer_sha256": "431f7ed259111d18f982d29533caea8d2288d413ee8f8b9c04f5e24bc8af5248",
+  "transcript_sha256": "32b1bd0ae6f7a90994896d8486512ee9c7177ff607f558e050c8cdb6e1a35711",
+  "native_rdoq": {
+    "sequence": "BasketballPass",
+    "qp": "27",
+    "verified_frames": 3,
+    "stream_sha256": "fc1560f008db0231df8e507a74a11a279289be651467e4df204dca0bb9c32db0",
+    "encoder_sha256": "c4dc3ac675f237324fdb303710bef430a2f43959a6a1fdf1540782bf3e9e27f7",
+    "log_sha256": "fd249c88dbb091e4f29e77fa66e8f667bb74b71237173df32b9cdf0bf2d96557",
+    "command": [
+      "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/sparse_quant_encoder/EncoderApp",
+      "-c",
+      "/home/zhy/HHI/HHI_TS_amp_rd/scripts/HHI\u6d4b\u8bd5cfg/LBeu/cfg/encoder_lowdelay_nx2High.cfg",
+      "-c",
+      "/home/zhy/HHI/HHI_TS_amp_rd/scripts/HHI\u6d4b\u8bd5cfg/LBeu/cfg/per-sequence/BasketballPass.cfg",
+      "-i",
+      "/home/zhy/videos/classD/BasketballPass_416x240_50.yuv",
+      "-q",
+      "27",
+      "-b",
+      "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/sparse_min_actual/quant.bin",
+      "-f",
+      "3",
+      "--PrintHexPSNR=1",
+      "--SEIDecodedPictureHash=1",
+      "-o",
+      ""
+    ],
+    "corrupted_candidate": "rejected"
+  }
+}
