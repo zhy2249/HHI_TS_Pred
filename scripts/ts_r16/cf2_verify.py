@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -13,6 +14,23 @@ from quant_budget_streams import build as build_reader
 from results import ROOT, pictures, sha, write_csv
 
 HEADER = ROOT/'source/Lib/CommonLib/TsR16QuantBudget.h'
+HEADER_COMMIT = '77e6d7a67e5af1ba58268627fb0f56ad44e25a9d'
+ORIGINAL_READER = 'e84421e7c2a8cd274faff2b1d3968521422c600dec914180e1856766cc216912'
+
+
+def frozen_header():
+    return subprocess.check_output(['git','show',f'{HEADER_COMMIT}:{HEADER.relative_to(ROOT)}'],cwd=ROOT)
+
+
+def frozen_build(args):
+    contents=frozen_header()
+    def snapshot(source):
+        local=args.raw/'CommonLib'/HEADER.name
+        local.parent.mkdir()
+        local.write_bytes(contents)
+        return inject(source)
+    build_reader(args,snapshot)
+
 
 
 def inject(s):
@@ -99,6 +117,14 @@ def verify(args):
     dec=args.probe/'DecoderApp'
     if sha(dec)!=ident['decoder_sha256']:
         raise ValueError('incorrect CF2 observer')
+    original=frozen_header()
+    local=args.probe/'CommonLib'/HEADER.name
+    if local.exists():
+        if local.read_bytes()!=original:
+            raise ValueError('probe did not use the frozen production helper')
+    elif ident['decoder_sha256']!=ORIGINAL_READER:
+        raise ValueError('missing frozen dependency for this observer')
+
     lean=ROOT/'lean'
     env={**os.environ,'PATH':str(Path.home()/'.elan/bin')+os.pathsep+os.environ['PATH']}
     module='TSPred.CertifiedCF2'
@@ -151,7 +177,7 @@ def verify(args):
     args.out.mkdir(parents=True)
     write_csv(args.out/'per_point.csv',by_point)
     write_csv(args.out/'per_sequence.csv',[dict(sequence=s,mode=m,**c) for (s,m),c in sorted(totals.items())])
-    (args.out/'identity.json').write_text(json.dumps(dict(observer=ident,helper_sha256=sha(HEADER),proofs=axioms.splitlines(),
+    (args.out/'identity.json').write_text(json.dumps(dict(observer=ident,helper_sha256=hashlib.sha256(original).hexdigest(),proofs=axioms.splitlines(),
         scope='transmitted q, actual reader pass ends, production prefix helper, regular and bypass branches',corrupt_mask='rejected',
         points=details),indent=2)+'\n')
 
@@ -172,7 +198,7 @@ def main():
     args=p.parse_args()
     args.raw=args.raw.resolve()
     if args.part=='build':
-        return build_reader(args,inject)
+        return frozen_build(args)
     args.probe=args.probe.resolve()
     verify(args)
 

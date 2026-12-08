@@ -43,6 +43,7 @@
 | [TS-RDOQ 非末组计数](quant_budget_dev/per_sequence.csv) · [量化器逐点](quant_budget_dev/per_point.csv) · [归档身份与定理](quant_budget_dev/identity.json) | 两个开发序列 QP22/37 的原生量化试算，4,397,484 个非末组出口 |
 | [利用剩余位置的组内 cutoff](suffix_cut_dev/per_sequence.csv) · [分 QP](suffix_cut_dev/per_point.csv) · [原生边界与定理](suffix_cut_dev/identity.json) | 旧估价 ≥8 的父码流位置；给出对任意显著后缀都必为 CF2 的充要判定和原生覆盖 |
 | [组内 cutoff 2 核验](cf2_state_dev/per_sequence.csv) · [逐点与非零触发](cf2_state_dev/per_point.csv) · [真实 reader 与 Lean](cf2_state_dev/identity.json) | 两种父语法的四 QP、两条开发素材，9,238 组和 147,808 个语法位置 |
+| [整段旁路判据](cf2_state_race150/per_point.csv) · [整段 CF10 判据](suffix_cut_race150/per_point.csv) | 独立 RaceHorses 150 帧四 QP 的两种原父流，逐组对应真实 reader，覆盖 731,536 个位置 |
 | [早期五个模式验证](verification.json) · [七模式预算验证](verification_budget.json) · [含额外候选的最终验证](verification_full.json) | Lean 版本和使用的公理、编译开关矩阵、逐模式原生重放和组预算、真实量化候选、交叉解码与复编码指纹 |
 
 原始日志、码流和完成标记在本工作树 `runs/ts_amp/`。每个逐点表中的 `result` 为相对此目录的文件名前缀，指定 `.encode.log`、`.decode.log`、`.bin` 和 `.done.json` 即可定位。每个阶段的 `sources.json` 给出输入文件、两份配置和两个程序的内容指纹。逐点表另给码流、双端日志指纹、时间、峰值虚拟内存以及纳入计算的图像数。

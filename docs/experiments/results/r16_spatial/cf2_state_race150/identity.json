@@ -1,0 +1,90 @@
+{
+  "observer": {
+    "source": "59fba81c26f06f84294193aa50f2a86e281504af",
+    "unit": "source/Lib/DecoderLib/CABACReader.cpp",
+    "generated_sha256": "b5f353400e9210e51b30815b4f1728b599c2ede26320c09d011188455128ead0",
+    "decoder_sha256": "e84421e7c2a8cd274faff2b1d3968521422c600dec914180e1856766cc216912"
+  },
+  "helper_sha256": "a4877ee832a3f5ce3255d3ca9df45743e773f388237fb82f92bc9e8ef30fa271",
+  "proofs": [
+    "'TSPred.R16.CertifiedCF2.certified_cut' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.CertifiedCF2.next_group' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.CertifiedCF2.rollback' does not depend on any axioms"
+  ],
+  "scope": "transmitted q, actual reader pass ends, production prefix helper, regular and bypass branches",
+  "corrupt_mask": "rejected",
+  "points": [
+    {
+      "sequence": "RaceHorses",
+      "mode": "current",
+      "qp": 22,
+      "frames": 150,
+      "stream_sha256": "8b120919faa476893e724a0970185d22dd6db6876d24a5ec9f95ee9bb394ee2b",
+      "log_sha256": "9a5a48443366d708b1977af23f302576bc10ef36af4dc92ff7e5ac37d7d205cf",
+      "checked": "PASS groups=17385 certified=58"
+    },
+    {
+      "sequence": "RaceHorses",
+      "mode": "current",
+      "qp": 27,
+      "frames": 150,
+      "stream_sha256": "9b8e7fde68a02134ad6e950ede7bce573c09ed7d83d80bb3f318eff4fd7bb511",
+      "log_sha256": "b7e22cae2abbb8fca7086577bdc8b3bebacff6ba2583ebd95ae0a0e70cda8b6f",
+      "checked": "PASS groups=4670 certified=0"
+    },
+    {
+      "sequence": "RaceHorses",
+      "mode": "current",
+      "qp": 32,
+      "frames": 150,
+      "stream_sha256": "99998996d2862705c065ebf6dcda7399c7029d466bf9868fb881c89d6839421a",
+      "log_sha256": "536d41c06d3391cd93ce812fb683d798f12a8f2d8e8e3ece1693ebd91ba68b3b",
+      "checked": "PASS groups=1356 certified=0"
+    },
+    {
+      "sequence": "RaceHorses",
+      "mode": "current",
+      "qp": 37,
+      "frames": 150,
+      "stream_sha256": "9739c874a48c413143954f37ce36c0b081fb0caf697cd2507753a70bf50b5f37",
+      "log_sha256": "0bbe974ac937d06940f279810dfed48c0405e9c76286e330526422ef7f4c0daa",
+      "checked": "PASS groups=454 certified=1"
+    },
+    {
+      "sequence": "RaceHorses",
+      "mode": "r8_minimax",
+      "qp": 22,
+      "frames": 150,
+      "stream_sha256": "8bc29983cc0da7bca44df7df3687974ce28b2b90bfec5806f011c20ab971c526",
+      "log_sha256": "ef5fec7e642e59695862d0310de19b8e50c996524e4993e75b482b19e2af24cb",
+      "checked": "PASS groups=15913 certified=57"
+    },
+    {
+      "sequence": "RaceHorses",
+      "mode": "r8_minimax",
+      "qp": 27,
+      "frames": 150,
+      "stream_sha256": "c51c183bf7cd46edf06e8e46d73822dc325d60de9f4bbce162aa8de60901f50c",
+      "log_sha256": "d9b3908c28b2eb47123c3b6d7722abf7a6eeb8a1623efb850625193957f06a1f",
+      "checked": "PASS groups=4455 certified=7"
+    },
+    {
+      "sequence": "RaceHorses",
+      "mode": "r8_minimax",
+      "qp": 32,
+      "frames": 150,
+      "stream_sha256": "775f48a49f2d0564e000f7c71058ec985442a936ce22d989e4fb968e4e33ac8e",
+      "log_sha256": "7f9c45d144901aa1dae4945eb15c36a009f2d31769b802a884b00a3c211b38c2",
+      "checked": "PASS groups=1187 certified=0"
+    },
+    {
+      "sequence": "RaceHorses",
+      "mode": "r8_minimax",
+      "qp": 37,
+      "frames": 150,
+      "stream_sha256": "fbf6820126377ab09ba9950dd2771371370b356ffee89d71e80a83e198596833",
+      "log_sha256": "1704e1fb92b437ab406691f1d36bc9876644608dbdc130e72edb32bffce7fd07",
+      "checked": "PASS groups=337 certified=0"
+    }
+  ]
+}

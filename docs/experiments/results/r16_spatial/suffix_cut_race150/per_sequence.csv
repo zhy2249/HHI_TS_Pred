@@ -1,0 +1,3 @@
+sequence,mode,groups,positions,estimated_ten,actual_two,actual_two_above_one,certified_two,certified_nonzero,certified_above_one
+RaceHorses,current,23865,381468,84917,1005,76,97,13,5
+RaceHorses,r8_minimax,21892,350068,88211,993,82,115,16,5

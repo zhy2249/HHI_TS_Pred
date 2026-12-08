@@ -9,6 +9,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+from cf2_verify import frozen_header
 from compile_unit import relink
 from results import ROOT, picture_rd, pictures, sha, write_csv
 
@@ -108,6 +109,8 @@ def build(args):
     if args.second_pass:
         source,shadow,budget_sha=full_pass_observer(source,raw)
         extra=dict(scope='shadow CF2 versus committed original CF10',budget_header_sha256=budget_sha)
+    if not args.second_pass:
+        (raw/'TsR16QuantBudget.h').write_bytes(frozen_header())
     generated=raw/UNIT.name
     generated.write_text(f'#line 1 "{unit}"\n'+source.replace(inc,f'#include "{header}"\n'+inc).replace(mark,shadow+'\n'+mark))
     relink(args.build.resolve(),raw,unit,generated,['EncoderApp'])

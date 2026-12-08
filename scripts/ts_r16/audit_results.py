@@ -156,13 +156,16 @@ def main():
         check_derived('quant_budget.py','quant_budget_dev',['report','--raw',args.runs/'quant_budget_dev',
             '--probe',args.runs/'quant_budget_probe_2152','--runs',args.runs])
         for name,panel,modes in (('cf2_state_dev','incumbent3',('current','r8_minimax')),
-                                  ('cf2_changed_dev','dev_cf2_3',('current_cf2','r8_minimax_cf2'))):
+                                  ('cf2_changed_dev','dev_cf2_3',('current_cf2','r8_minimax_cf2')),
+                                  ('cf2_state_race150','pps_r8_race150',('current','r8_minimax'))):
             check_derived('cf2_verify.py',name,['verify','--panel',temp/panel,'--modes',*modes,
                 '--probe',args.runs/'cf2_reader_2206','--raw',args.runs/name,'--runs',args.runs])
         check_derived('cf2_price.py','cf2_trial_prices',['report','--panel',temp/'dev_cf2_3',
             '--probe',args.runs/'cf2_score_observer_2224','--raw',args.runs/'cf2_score_trials','--runs',args.runs])
-        check_derived('suffix_cut.py','suffix_cut_dev',['--source',temp/'cf2_state_dev/identity.json',
-            '--raw',args.runs/'cf2_state_dev'])
+        for tag in ('dev','race150'):
+            original='cf2_state_'+tag
+            check_derived('suffix_cut.py','suffix_cut_'+tag,['--source',temp/original/'identity.json',
+                '--raw',args.runs/original])
         check_derived('cf2_price.py','suffix_trial_prices',['report','--second-pass','--panel',temp/'incumbent3',
             '--probe',args.runs/'suffix_price_probe_2234','--raw',args.runs/'suffix_score_trials','--runs',args.runs])
         name='cf2_cross_dev.json'

@@ -1,6 +1,7 @@
 """Check both cross-decoder directions, compiler switches and integer bounds for the encoder-only CF2 variant."""
 import argparse
 import csv
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -8,6 +9,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
+from cf2_verify import frozen_header
 from pps12_full import decode_checked
 from results import ROOT, sha
 
@@ -47,15 +49,19 @@ def main():
         checked.append(dict(mode=m,sequence=seq,qp=int(qp),pocs=n,stream_sha256=row['stream_sha'],
                             cross_decoder_sha256=identities[version],log_sha256=sha(log)))
     flags=[]
-    for flag,master,valid in ((None,1,True),(0,0,True),(0,1,True),(1,1,True),(1,0,False),(2,1,False)):
-        cmd=['c++','-std=c++17','-x','c++','-fsyntax-only','-I',ROOT/'source/Lib/CommonLib',
-             f'-DJVET_BJUT_TS_FIXED_PREDICTOR={master}']
-        if flag is not None:
-            cmd.append(f'-DJVET_BJUT_TS_R16_RDOQ_CF2={flag}')
-        r=subprocess.run(cmd+['-'],input='#include "TsR16QuantBudget.h"\n',capture_output=True,text=True)
-        if (r.returncode==0)!=valid or (not valid and 'R16' not in r.stderr):
-            raise ValueError('unexpected compiler switch behavior')
-        flags.append(dict(cf2=flag,master=master,accepted=valid))
+    header=frozen_header()
+    with TemporaryDirectory() as tmp:
+        include=Path(tmp)
+        (include/'TsR16QuantBudget.h').write_bytes(header)
+        for flag,master,valid in ((None,1,True),(0,0,True),(0,1,True),(1,1,True),(1,0,False),(2,1,False)):
+            cmd=['c++','-std=c++17','-x','c++','-fsyntax-only','-I',include,
+                 f'-DJVET_BJUT_TS_FIXED_PREDICTOR={master}']
+            if flag is not None:
+                cmd.append(f'-DJVET_BJUT_TS_R16_RDOQ_CF2={flag}')
+            r=subprocess.run(cmd+['-'],input='#include "TsR16QuantBudget.h"\n',capture_output=True,text=True)
+            if (r.returncode==0)!=valid or (not valid and 'R16' not in r.stderr):
+                raise ValueError('unexpected compiler switch behavior')
+            flags.append(dict(cf2=flag,master=master,accepted=valid))
     lean=ROOT/'lean'
     env={**os.environ,'PATH':str(Path.home()/'.elan/bin')+os.pathsep+os.environ['PATH']}
     subprocess.run(['lake','build','TSPred.CertifiedCF2'],cwd=lean,env=env,check=True)
@@ -70,7 +76,7 @@ def main():
             raise ValueError('unexpected axiom dependency')
     with args.out.open('x') as f:
         json.dump(dict(cross_decoded_pocs=sum(r['pocs'] for r in checked),decoder_sha256=identities,
-            header_sha256=sha(ROOT/'source/Lib/CommonLib/TsR16QuantBudget.h'),switches=flags,
+            header_sha256=hashlib.sha256(header).hexdigest(),switches=flags,
             proofs=proofs.splitlines(),streams=checked),f,indent=2)
         f.write('\n')
 
