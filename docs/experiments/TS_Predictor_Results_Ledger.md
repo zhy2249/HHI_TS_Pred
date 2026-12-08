@@ -87,6 +87,8 @@ R16-14 设计集使用七条 CE 的已编码父流。主组合相对 Current 的
 
 R16-12 在独立 RaceHorsesC、Johnny 九帧四点的两序列 Y/U/V/6:1:1 为 +0.074957%/+0.185308%/−0.834835%/−0.024973%。逐序列加权为 −0.008271%、−0.041675%，每点双端重建通过。R8-11/17 的等价求值已通过内核检查和两个父方法的原生差分，快慢两种程序单独登记计时。[来源及逐点](results/r16_spatial/independent_pps9/rd_points.csv) · [逐分量](results/r16_spatial/independent_pps9/sequence_bdrate.csv) · [等价实现验证](results/r16_spatial/binary_verification.json)
 
+R16-12 相对 R8-17 直接配对的两条九帧加权为 +0.093996% 和 +0.316157%，各有四个实际门控工作点。[逐序列分量](results/r16_spatial/pps12_vs_parents_short/sequences.csv) · [逐 QP](results/r16_spatial/pps12_vs_parents_short/qp.csv)
+
 R16-14 在 BasketballPass/BQSquare 三帧的实编 Y/U/V/6:1:1 均值为 −0.153523%/+0.991411%/+1.173737%/+0.155501%，两序列加权分别为 +0.163142%/+0.147860%。从已验收的两父码流枚举 16 个统一四点分配，其七条 C/E 全集最低加权 −0.183696%，逐序列留一所得分配的均值 −0.159030%；该项登记为父方法选择分析。[本机实编](results/r16_spatial/dev_pps_r8_3/sequence_bdrate.csv) · [四点分配与各分量](results/r16_spatial/parent_masks/groups.csv)
 
 完整站点 60 种方法的 1,680 个工作点已核对同一参考的四个 RD 字段及双端时间，并重算 420 条序列曲线。R8-17/R8-11/R8-16 三者的 6:1:1 为 −0.132448%/−0.131856%/−0.120534%，编码相对 Current 为 116.9890%/112.5261%/113.0774%，解码为 109.7653%/109.6368%/108.0673%。[完整方法与各分量](results/r16_spatial/ce_complexity/groups.csv) · [逐序列、分量与原始 CPU 秒](results/r16_spatial/ce_complexity/sequences.csv)

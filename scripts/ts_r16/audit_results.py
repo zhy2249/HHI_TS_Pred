@@ -130,6 +130,8 @@ def main():
             capture='group_parents_'+scope
             check_derived('group_memory.py','group_memory_'+scope,['--source',args.results/capture/'identity.json',
                 '--transcript',args.runs/capture/'replay.txt'])
+        for length in ('short','full'):
+            check_derived('pps12_compare.py','pps12_vs_parents_'+length,[length,'--results',args.results,'--runs',args.runs])
         native_gate='pps12_bubbles250/equivalence.json'
         run('pps12_full.py','bubbles','--results',temp,'--runs',args.runs,'--out',temp/native_gate)
         compare(args.results/native_gate,temp/native_gate)
