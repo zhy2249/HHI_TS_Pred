@@ -122,7 +122,8 @@ struct Sink
   }
 };
 struct Replay { Native bins; Models exit; uint64_t visits=0; };
-inline Replay replay(const Snapshot &s,const std::vector<int> &p)
+template<class Action>
+inline Replay replay(const Snapshot &s,const std::vector<Action> &p)
 {
   CHECK(p.size()!=s.q.size(),"Predictor sequence length mismatch");
   Geometry g=s.g; Sink sink(s.entry); int budget=s.budget;

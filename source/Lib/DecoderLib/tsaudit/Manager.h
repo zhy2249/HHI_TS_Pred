@@ -8,6 +8,9 @@
 #if JVET_BJUT_TS_FIXED_PREDICTOR
 #include "Replay.h"
 #include "Corpus.h"
+#if defined(TS_R16_FIXEDQ_REPLAY) && TS_R16_FIXEDQ_REPLAY
+#include "R16FixedQ.h"
+#endif
 #if JVET_BJUT_TS_R15_ANALYSIS
 #include "MultiMapping.h"
 #endif
@@ -346,6 +349,9 @@ inline std::unique_ptr<Manager> &storage() { static std::unique_ptr<Manager> val
 inline Manager &manager() { auto &value=storage(); if(!value) { value=std::make_unique<Manager>(); } return *value; }
 inline Native *begin(const TransformUnit &tu,CompID c,const Ctx &ctx)
 {
+#if defined(TS_R16_FIXEDQ_REPLAY) && TS_R16_FIXEDQ_REPLAY
+  if (R16FixedQ::enabled()) { return R16FixedQ::collector().begin(tu,c,ctx); }
+#endif
 #if JVET_BJUT_TS_R15_ANALYSIS
   if(TsMultiAudit::enabled()) { return TsMultiAudit::collector().begin(tu,c,ctx); }
 #endif
@@ -353,6 +359,9 @@ inline Native *begin(const TransformUnit &tu,CompID c,const Ctx &ctx)
 }
 inline void end(const TransformUnit &tu,CompID c,const Ctx &ctx)
 {
+#if defined(TS_R16_FIXEDQ_REPLAY) && TS_R16_FIXEDQ_REPLAY
+  if (R16FixedQ::enabled()) { R16FixedQ::collector().end(tu,c,ctx); return; }
+#endif
 #if JVET_BJUT_TS_R15_ANALYSIS
   if(TsMultiAudit::enabled()) { TsMultiAudit::collector().end(tu,c,ctx);return; }
 #endif
@@ -360,6 +369,9 @@ inline void end(const TransformUnit &tu,CompID c,const Ctx &ctx)
 }
 inline void finish(bool success)
 {
+#if defined(TS_R16_FIXEDQ_REPLAY) && TS_R16_FIXEDQ_REPLAY
+  if (R16FixedQ::enabled()) { R16FixedQ::collector().finish(success); return; }
+#endif
 #if JVET_BJUT_TS_R15_ANALYSIS
   if(TsMultiAudit::enabled()) { TsMultiAudit::collector().finish(success);return; }
 #endif
