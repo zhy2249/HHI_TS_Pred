@@ -467,6 +467,12 @@ R16-14 按冻结的 v9 程序已完成 RaceHorses 的独立 150 帧四 QP。相�
 
 单改常规路径在完整 RaceHorses 节省 56 位，BQSquare 多 1 位；单改纯旁路五条都多用位。两种等步距方案均未达到预定开发门槛。全长 RaceHorses 的 R8-17 四个 QP 合计只有 255 个实际余值，其中 QP32 和 QP37 均无此类语法。在该冻结 q 下，全部原余值也只占 613 个 EP bin。保留这些码字和完整面积数据，结束对同一余值总体的参数搜索。[开发逐点逐分支](results/r16_spatial/rice_codes_dev/per_point.csv) · [独立九帧](results/r16_spatial/rice_codes_independent/per_sequence.csv) · [完整段](results/r16_spatial/rice_codes_race150/per_sequence.csv) · [原生打包、码字位样和证明](results/r16_spatial/rice_codes_race150/identity.json)
 
+### 在同一帧间分量上比较两份实际量化结果
+
+晚期 CF2 修正可以改变数千次局部幅度选择，但在 BasketballPass QP22 未改变最终三帧。需要检查损失来自量化器本身，还是来自纠正后的幅度与原分量级模式决策的交互。冻结 BasketballPass QP27 和 BQSquare QP37 各三帧。这两个已查看的开发点分别来自四臂实编中 R8-17 直接改善和退化的工作点。诊断只覆盖普通帧间预测的独立分量 TS 调用（InterSearch，owner 4），包括亮度和色度。联合色度、BDPCM、无残差和 TSRC 禁用分支沿用父程序。
+
+以未纠正 R8-17 为始终提交的父程序。对该分量的原始量化路径，若有晚期判据命中，则从同一 TU、系数/符号、像素和 CABAC 入口重新运行修正路径。两条路径分别使用原来的逆变换、滤波条件、实测失真、CABAC 估价和零残差竞争。记录相同/不同 q、两臂的 CBF、分数比特、SSE、原生代价及进入 TS 前的最优代价。重新执行父路径并核对 q、CBF、代价和输出。要求两条观察码流、逐图比特和重建均与冻结原父程序相同。在每条素材上均出现不同 q、两臂均有效且新代价同时小于原 TS 及进入 TS 前的最优代价，才考虑将双候选选择单独放入公开编码对照。观察覆盖编码搜索中的全部合格试算；超过当前分量的其它选择仍能淘汰这些 TU。
+
 ## 给脚本窗口的交接单
 
 1. 轮次目录 `ts_r16_spatial`。复现 R16-1 使用 `codex/ts-amplitude-rd@15a8ec203caa6d0758acb1e451c3e61e530003db`，方法表和源码映射见本报告。构建及结果保存在该轮的独立子目录。
