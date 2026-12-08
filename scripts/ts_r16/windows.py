@@ -57,14 +57,14 @@ def main():
     for n in lengths:
         paired = [matched(points['current',qp,n],points['r16_median',qp,n]) for qp in QPS]
         result = sequence_result(paired)
-        if result['status']!='complete':
-            raise ValueError(f'invalid prefix curve {n}: {result}')
+        if n==frames and result['status']!='complete':
+            raise ValueError(f'invalid full endpoint {n}: {result}')
         curves.append(dict(frames=n,scope='logged prefix of the same full stream' if n!=frames else 'full INI endpoint',
                            **result))
     args.out.mkdir(parents=True,exist_ok=False)
     write_csv(args.out/'points.csv',list(points.values()))
     write_csv(args.out/'curves.csv',curves)
-    print([(r['frames'],round(r['bd_611_pct'],6)) for r in curves])
+    print([(r['frames'],round(r['bd_611_pct'],6) if r['status']=='complete' else r['status']) for r in curves])
 
 if __name__ == '__main__':
     main()

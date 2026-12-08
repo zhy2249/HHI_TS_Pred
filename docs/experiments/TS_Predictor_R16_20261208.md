@@ -4,12 +4,12 @@
 
 ## 运行检查点
 
-2026-12-08 15:42，短帧筛选、两端与分量消融、额外量化候选实测和 Lean 差分已落盘。RaceHorses 150 帧的 QP22/27 两个参考元组已与正式归档逐值一致；QP32/37 正在运行。BlowingBubbles 250 帧的八个独立任务已在本机展开。两条正式长度验证分别由 `race-current/race-median` 与 `bubbles-current/bubbles-median` 恢复。尚未收齐的曲线不列总 BD-Rate。历史正式 CE 的已核验首位仍为 R8-11，其 7 序列均值为 −0.131856%。[历史登记](TS_Predictor_RE1_First_Results_20261204.md)
+2026-12-08 17:02，短帧筛选、角色与分量消融、额外量化候选实测、真实 CABAC 入口重放及 Lean 差分已落盘。恢复环境时发现编码进程退出，保留十二个未完成点的截断日志与码流，在原目录按完整标记重新调度；已完成的四个 RaceHorses 点与十二个分量对照点均通过续跑身份检查。RaceHorses、BlowingBubbles 的完整长度为 150、250 帧。按真实 CU 模式拆分的两项新门控已冻结。历史正式 CE 的已核验首位仍为 R8-11，其 7 序列均值为 −0.131856%。[恢复身份](results/r16_spatial/catalog.json) · [历史登记](TS_Predictor_RE1_First_Results_20261204.md)
 
 ## 参考身份与实际编码路径
 
 - 上级项目 `/home/zhy/HHI/HHI_TS_pred` 的起点为 `c7ac9afb53053f97cea80a884ef19609c63b78b7`，分支 `codex/ts-predictor-bugfix-anchor`。最近一次改变源码的提交为 `2605209416fd54ea510f2e5545be5a90ce2109da`。核验了源码、配置、批处理脚本、独立参考构建，并记录父工作树当时的未提交内容。原 `lean/` 是尚无提交的嵌套 Git 项目，本工作树使用其中已登记指纹的六个规格和构建文件作起点。[身份快照](results/r16_spatial/baseline.json) · [修复审计](TS_Predictor_Fixed_Anchor_20261201.md)
-- 独立参考 `HHI_baseline_fixed_2@57cff82d05657681e6ea644447fcb8a72bef791d`。正式表为 `anchor_bugfix_20261201`，CSV SHA256 为 `416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408`。同一份 BasketballPass LB 五帧 QP27 码流与独立参考逐字节相同，SHA256 为 `65ae9c64e7eb1e0a92fbfdc86f2bb99ca6823f948a4cd66b41fcfd52fdcec35a`。独立参考与实验 Current 两个方向交叉解码的逐图三分量 MD5 均相符。
+- 独立参考 `HHI_baseline_fixed_2@57cff82d05657681e6ea644447fcb8a72bef791d`。正式表为 `anchor_bugfix_20261201`，CSV SHA256 为 `416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408`。同一份 BasketballPass LB 五帧 QP27 码流与独立参考逐字节相同，SHA256 为 `65ae9c64e7eb1e0a92fbfdc86f2bb99ca6823f948a4cd66b41fcfd52fdcec35a`。独立参考与实验 Current 两个方向交叉解码的逐图三分量 MD5 均相符。最终源码另以总开关 0 全量编译，BasketballPass QP37 三帧与修复参考逐字节相同。[总关实测](results/r16_spatial/master_off.json)
 - LBeu 使用 `encoder_lowdelay_nx2High.cfg` 和每序列配置。8-bit 4:2:0 输入，10-bit 内部精度，RDQ、RDQTS、TransformSkip、ChromaTransformSkip 和 DQ 开启，最大 TS 边长 32，BDPCM 配置为 0。每个码流保存 decoded-picture-hash SEI。常规 Release 使用 GCC 11.4.0，关闭链接时优化，保留当前 R36/R12 的精确加速设置。
 - `DepQuant::quant` 在非普通残差语法上转交 `QuantRDOQ::quant`。启用 TS 专用语法和 RDQTS、BDPCM 为 NONE 时，执行 `xRateDistOptQuantTS`。候选阶段使用已经落定的前驱量化值。TU 码率估计与真正编码复用 `CABACWriter::residual_coding_subblockTS` 的幅度接口，解码端 `CABACReader::residual_coding_subblockTS` 在第三遍恢复幅度。R16 使用这三处已有分派，普通变换仍执行原有量化。[DepQuant](../../source/Lib/CommonLib/DepQuant.cpp) · [TS-RDOQ](../../source/Lib/CommonLib/QuantRDOQ.cpp) · [Writer](../../source/Lib/EncoderLib/CABACWriter.cpp) · [Reader](../../source/Lib/DecoderLib/CABACReader.cpp)
 
@@ -27,8 +27,10 @@
 | 5 | r16_median_quant | M | H |
 | 6 | r16_median_y | Y 用 M，U/V 用 H | 与量化相同 |
 | 7 | r16_median_uv | Y 用 H，U/V 用 M | 与量化相同 |
+| 8 | r16_median_inter | 仅 `MODE_INTER` 的 CU 用 M | 同一 CU 门控；IBC、帧内和调色板走 H |
+| 9 | r16_median_intra | 仅 `MODE_INTRA` 的 CU 用 M | 同一 CU 门控；IBC、帧间和调色板走 H |
 
-实现用 `clamp(D,min(L,U),max(L,U))` 求 M。R16-3 的逆操作保留 0、1，把 2 还原成 H，3 至 H 各减一。纯旁路编码原幅度。BDPCM、普通变换和关闭 TS 残差语法沿用对应路径。作用域由 TU 与分量在两端确定，只有测试程序的固定配置需要带外匹配，码流内新增模式位为 0。单独启用量化侧的 5 号可用原始 Current 解码器解码，4 号可用完整中值解码器解码，均作了独立实测。[C++ 决策与映射](../../source/Lib/CommonLib/ContextModelling.h) · [TU 作用域](../../source/Lib/CommonLib/ContextModelling.cpp) · [编译开关](../../source/Lib/CommonLib/TypeDef.h)
+实现用 `clamp(D,min(L,U),max(L,U))` 求 M。R16-3 的逆操作保留 0、1，把 2 还原成 H，3 至 H 各减一。纯旁路编码原幅度。BDPCM、普通变换和关闭 TS 残差语法沿用对应路径。作用域由 TU 与分量在两端确定，只有测试程序的固定配置需要带外匹配，码流内新增模式位为 0。接收方必须预先获知实验模式，跨配置的外部协商开销不在本批码流统计内。单独启用量化侧的 5 号可用原始 Current 解码器解码，4 号可用完整中值解码器解码，均作了独立实测。[C++ 决策与映射](../../source/Lib/CommonLib/ContextModelling.h) · [TU 作用域](../../source/Lib/CommonLib/ContextModelling.cpp) · [编译开关](../../source/Lib/CommonLib/TypeDef.h)
 
 1. 设计集用 BQMall、FourPeople 的旧 R13-1 已核验最终系数，QP22、32。计数筛选限定宽和高均至少为 4。常规第一遍编码中，左、上邻居幅度均为零的 25,141 个非零位置有 23,145 个幅度为 1。即使同组前一非零幅度大于 1，也只有 75/1,200 个位置等于它。Current 全旁路位置共有 1,081 个。因而先检验空间支持，搁置孤立点复用上一幅度和只改旁路两条假设。[按序列计数](results/r16_spatial/corpus_evidence.csv)
 2. 固定 q 时分别重算组内两遍常规预算、旁路余数及符号，统计单位 bin 数。在留出的 PartyScene QP22 上，M、A 相对 Current 分别少 5,431、4,753 个 bin。设计集 BQMall QP32 上 M 反而多 43 个。此代理使用相同的最终 q，省略公共组标志成本和算术编码概率。闭环结果另用实际码流计算。[第一轮全表](results/r16_spatial/screen.csv)
@@ -70,6 +72,25 @@ R16-1 在该选择集的两条加权曲线上均改善，但 BQSquare 的 Y 退�
 独立的 C/E 类别短验证在选择 R16-1 后执行。BasketballDrill 的 6:1:1 为 −0.1790%，其中 Y +0.0354%、U −0.2190%、V −1.4254%。KristenAndSara 为 +0.3255%，其中 Y −0.0010%、U +1.8513%、V +0.7583%。两序列等权为 +0.0732%。后者四个单 QP 替换均为正值，最大是 QP32 的 +0.1556%。本轮开发集的色度优势未能通过这两条素材的独立短帧平均检验。[逐序列](results/r16_spatial/transfer3/sequence_bdrate.csv) · [逐 QP](results/r16_spatial/transfer3/qp_bdrate.csv)
 
 第二条完整长度独立序列为 Class D BlowingBubbles，按 INI 编 250 帧。冻结选择时尚未见 RaceHorses 四点终值。选择依据是同一组 RaceHorses 码流的前三帧、前十六帧和前三十二帧曾出现加权符号翻转。两条独立完整序列使用相同 v1 编解码程序配对测试；分别将 Current 四个元组与修复归档核对。完整四条 Class D 还包括作为开发素材的 BasketballPass、BQSquare。
+
+## 已选系数、实际 CABAC 入口与 CU 对照
+
+观测解码器从每个真正入选的 TS TU 复制 CABAC 入口概率、完整有符号系数和扫描几何。Current、M、A、第二秩各自重走全部系数组、三遍语法和概率更新。每条码流的原生策略必须逐 bin 对上上下文 ID、值与分数，逐组对上遍界与常规预算，最后对上全部概率状态；该码流还须与原编码日志逐图三分量 MD5 相同。计量单位为 1/32768 估计比特，替换分支的末态只存于副本。因而此测量条件是当下流的已选系数与 TU 入口，不能累加成跨 TU 重新编码结果。[解码接入](../../source/Lib/DecoderLib/tsaudit/R16FixedQ.h) · [复算入口](../../scripts/ts_r16/fixedq.py)
+
+两条三帧开发序列的四种源模式、四个 QP 共 32 条码流，逐 TU 验证 4,317 次；两条 C/E 短验证的两种源模式共 16 条码流，验证 2,632 次。下表是 M 减 Current 的固定系数估计比特，按四 QP 相加。早期两类计数曾把 IBC 并入非帧内。下表已按实际信令区分普通帧间、帧内、IBC 与调色板，48 条流的调色板 TS 数均为零。[开发分量明细](results/r16_spatial/fixedq_prefix/components.csv) · [迁移分量明细](results/r16_spatial/fixedq_transfer/components.csv)
+
+| 序列 | 源映射 | 普通帧间 CU | 帧内 CU | IBC |
+|---|---|---:|---:|---:|
+| BasketballPass | Current | +1.29 | +52.95 | −4.20 |
+| BasketballPass | M | −20.39 | −16.59 | −4.91 |
+| BQSquare | Current | +3.73 | +266.41 | −12.99 |
+| BQSquare | M | −123.11 | −371.26 | −37.17 |
+| BasketballDrill | Current | −0.45 | +94.86 | −3.62 |
+| BasketballDrill | M | +1.17 | −372.32 | −8.60 |
+| KristenAndSara | Current | +2.38 | +53.94 | +38.92 |
+| KristenAndSara | M | −15.55 | +14.72 | −36.08 |
+
+基于两种源编码器得到相反的帧内估价，新增 8、9 号对照。编码与解码共享已经确定的 CU 预测类型，不引入新信令。四个 QP 在同一开发与迁移取样上分别比较 Current、全分量 M、仅普通帧间 M、仅帧内 M。两种对照均在启动前冻结；IBC 与调色板均沿用 Current。门控是否值得扩展以重新编解码和分量 BD-Rate 决定。
 
 ## 量化候选的额外实验
 

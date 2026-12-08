@@ -98,7 +98,7 @@ def main():
     evidence_rows = []
     rules = (*RULES, 'rank2') if args.rank2 else RULES
     with args.output.open('x', newline='') as out:
-        writer = csv.writer(out)
+        writer = csv.writer(out,lineterminator='\n')
         writer.writerow(['split','sequence','qp','rule','tus','excluded_small','raw_bins','changed_regular',
                          'pure_bypass','nonzero_in_sig_cg','zero_in_sig_cg','delta_bins','source_sha256'])
         for split, names in [('design', ['BQMall', 'FourPeople']), ('holdout', ['PartyScene','Johnny'])]:

@@ -228,6 +228,33 @@
       "frames": "INI",
       "purpose": "second independent complete sequence, frozen before RaceHorses completion",
       "jobs": 3
+    },
+    "dev-cu": {
+      "directory": "dev/cu",
+      "binary_source": "release_v5",
+      "modes": [
+        "r16_median_inter",
+        "r16_median_intra"
+      ],
+      "selectors": [
+        "LBeu:D:BasketballPass,BQSquare"
+      ],
+      "frames": 3,
+      "purpose": "CU prediction type isolation after exact-entry counterfactual replay"
+    },
+    "transfer-cu": {
+      "directory": "transfer_cu",
+      "binary_source": "release_v5",
+      "modes": [
+        "r16_median_inter",
+        "r16_median_intra"
+      ],
+      "selectors": [
+        "LBeu:C:BasketballDrill",
+        "LBeu:E:KristenAndSara"
+      ],
+      "frames": 3,
+      "purpose": "CU prediction type isolation after exact-entry counterfactual replay"
     }
   },
   "measurement": {
@@ -279,6 +306,26 @@
       "encoder_sha256": "3bbaa95557e833bd0f6c5d613d0a2489811e619d3999c093f78ee175ff54bab5",
       "flag": "-DTS_R16_LEVEL_AUDIT=1",
       "role": "observe, retain original winner"
+    },
+    "fixedq_native": {
+      "commit": "0eb9111",
+      "path": "runs/ts_amp/fixedq_v2/DecoderApp",
+      "sha256": "493b438b9721ba14f74707f7524c06d97473294bd9891d8af5e7b303d835b7d6",
+      "compile_flag": "-DTS_R16_FIXEDQ_REPLAY=1",
+      "runtime": "TS_R16_FIXEDQ=1",
+      "target": "native selected TS TUs, all prediction modes individually, four alternatives from each real CABAC entry"
     }
+  },
+  "recovery_20261208": {
+    "partial_manifest": "runs/ts_amp/interrupted_before_1657/manifest.json",
+    "sha256": "b14253aa57609bf1c76502e474efa5b635676eaa8d16343a7abaa3a2a3c1947e",
+    "preserved_unfinished_jobs": 12,
+    "reused_complete": {
+      "lb150": 4,
+      "transfer_components": 12,
+      "bubbles250": 0
+    },
+    "resumed_units": "ts-r16-local-{race-current,race-median,bubbles-current,bubbles-median,transfer-components,collect}",
+    "policy": "never append a restarted picture to a partial stream; reuse matching complete job markers, reencode incomplete streams from POC 0"
   }
 }

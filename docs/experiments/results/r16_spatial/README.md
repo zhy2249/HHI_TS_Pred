@@ -8,6 +8,7 @@
 | [逐点](prefix3/rd_points.csv) · [逐序列](prefix3/sequence_bdrate.csv) · [逐 QP](prefix3/qp_bdrate.csv) · [均值与直接比较](prefix3/group_summary.csv) | BasketballPass、BQSquare 的三帧开发前缀，Current、七个 R16 方法、历史 R8-16 同条件复测，共 72 个点 |
 | [独立逐点](transfer3/rd_points.csv) · [逐序列](transfer3/sequence_bdrate.csv) · [逐 QP](transfer3/qp_bdrate.csv) | BasketballDrill、KristenAndSara 三帧，独立检查已冻结的中值规则，共 16 个点 |
 | [额外幅度同状态评分](level_audit.csv) · [应用实验](extra3/sequence_bdrate.csv) · [逐点](extra3/rd_points.csv) | 两种基础映射、四 QP。实际应用多一个 TS-RDOQ 候选后与各自基础映射逐条比较 |
+| [开发集原生 CABAC 重放](fixedq_prefix/per_stream.csv) · [开发分量与 CU 类型](fixedq_prefix/components.csv) · [迁移集原生重放](fixedq_transfer/per_stream.csv) · [迁移分量与 CU 类型](fixedq_transfer/components.csv) | 实际选定 q 与 TU 入口上下文下的四种映射开销，逐 bin 对照原生，码流和日志指纹可追溯。单位为估计比特或 1/32768 比特 |
 | [正式 CE 输入清单](ce_preflight.csv) | 独立完成 7 条序列、28 个点的本地预检 |
 | [早期五个模式验证](verification.json) · [七模式预算验证](verification_budget.json) · [含额外候选的最终验证](verification_full.json) | Lean 版本和使用的公理、编译开关矩阵、逐模式原生重放和组预算、真实量化候选、交叉解码与复编码指纹 |
 
