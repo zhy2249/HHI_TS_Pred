@@ -310,3 +310,8 @@ add_executable(TsR15NativeTest EXCLUDE_FROM_ALL scripts/ts_r15_native_test.cpp)
 target_link_libraries(TsR15NativeTest EncoderLib DecoderLib)
 target_include_directories(TsR15NativeTest PRIVATE "${CMAKE_SOURCE_DIR}/source/Lib")
 set_target_properties(TsR15NativeTest PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+
+add_executable(TsR16Replay EXCLUDE_FROM_ALL scripts/ts_r16/replay.cpp)
+target_include_directories(TsR16Replay PRIVATE source/Lib)
+target_link_libraries(TsR16Replay EncoderLib DecoderLib)
+set_target_properties(TsR16Replay PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")

@@ -1,0 +1,207 @@
+module
+public import TSPred.Remap
+
+@[expose] public section
+namespace TSPred.R16
+
+inductive Rule where | median | axial deriving DecidableEq, Repr
+
+/-- Magnitudes of left, above, upper left, two left and two above. Missing slots read zero. -/
+structure Hood where
+  l : Nat
+  u : Nat
+  d : Nat
+  ll : Nat
+  uu : Nat
+  deriving Repr
+
+def hoodAt (get : Nat → Nat) (w x y : Nat) : Hood :=
+  let i := y*w + x
+  ⟨if x > 0 then get (i-1) else 0, if y > 0 then get (i-w) else 0,
+   if x > 0 ∧ y > 0 then get (i-w-1) else 0,
+   if x ≥ 2 then get (i-2) else 0, if y ≥ 2 then get (i-2*w) else 0⟩
+
+def predict (r : Rule) (h : Hood) : Nat :=
+  let p := min (max h.l h.u) (max (min h.l h.u) h.d)
+  match r with
+  | .median => p
+  | .axial => max p (max (min h.l h.ll) (min h.u h.uu))
+
+/-- A proposed amplitude floor must have this spatial evidence. -/
+def supported (r : Rule) (h : Hood) (k : Nat) : Prop :=
+  (k ≤ h.l ∧ k ≤ h.u) ∨ ((k ≤ h.l ∨ k ≤ h.u) ∧ k ≤ h.d) ∨
+  (r = .axial ∧ ((k ≤ h.l ∧ k ≤ h.ll) ∨ (k ≤ h.u ∧ k ≤ h.uu)))
+
+theorem support_iff (r : Rule) (h : Hood) (k : Nat) :
+    k ≤ predict r h ↔ supported r h k := by
+  have max_iff (a b : Nat) : k ≤ max a b ↔ k ≤ a ∨ k ≤ b := by omega
+  have min_iff (a b : Nat) : k ≤ min a b ↔ k ≤ a ∧ k ≤ b := by omega
+  cases r <;> simp [predict, supported, max_iff, min_iff] <;> grind
+
+theorem greatest_supported (r : Rule) (h : Hood) :
+    supported r h (predict r h) ∧ ∀ k, supported r h k → k ≤ predict r h :=
+  ⟨(support_iff ..).mp (Nat.le_refl _), fun _ => (support_iff ..).mpr⟩
+
+theorem upper_bound (r : Rule) (h : Hood) : predict r h ≤ max h.l h.u := by
+  cases r <;> simp [predict] <;> omega
+
+/-- The caller resolves the same TU eligibility flag in the three codec paths.
+    An inactive TU uses Current. Path cutoffs are 10, 2 or 0. -/
+def effective (r : Rule) (active : Bool) (h : Hood) : Nat :=
+  if active then predict r h else max h.l h.u
+
+structure Action where
+  p : Nat
+  protectOne : Bool
+  deriving Repr
+
+def choose (r : Rule) (rank2 active : Bool) (h : Hood) : Action :=
+  let p := effective r active h
+  let upper := max h.l h.u
+  if active && rank2 && p ≤ 1 && upper > 2 then ⟨upper, true⟩ else ⟨p, false⟩
+
+theorem choose_bound (r : Rule) (rank2 active : Bool) (h : Hood) :
+    (choose r rank2 active h).p ≤ max h.l h.u := by
+  have hp : effective r active h ≤ max h.l h.u := by
+    cases active <;> simp [effective, upper_bound]
+  dsimp only [choose]
+  split <;> simp_all
+
+def mapRank (act : Action) (a : Nat) : Nat :=
+  if !act.protectOne then encodeLevel act.p a
+  else if act.p ≤ 2 ∨ a ≤ 1 then a
+  else if a = act.p then 2
+  else if a < act.p then a+1 else a
+
+def unmapRank (act : Action) (m : Nat) : Nat :=
+  if !act.protectOne then decodeLevel act.p m
+  else if act.p ≤ 2 ∨ m ≤ 1 then m
+  else if m = 2 then act.p
+  else if m ≤ act.p then m-1 else m
+
+theorem unmap_map (act : Action) (a : Nat) : unmapRank act (mapRank act a) = a := by
+  rcases act with ⟨p,b⟩
+  cases b <;> simp [unmapRank, mapRank, decode_encode] <;> grind
+
+theorem map_unmap (act : Action) (m : Nat) : mapRank act (unmapRank act m) = m := by
+  rcases act with ⟨p,b⟩
+  cases b <;> simp [unmapRank, mapRank, encode_decode] <;> grind
+
+def forward (act : Action) (a cutoff : Nat) (bdpcm : Bool) : Nat :=
+  if cutoff = 0 ∨ bdpcm = true then a else mapRank act a
+
+def inverse (act : Action) (m cutoff : Nat) (bdpcm : Bool) : Nat :=
+  if cutoff = 0 ∨ bdpcm = true then m else unmapRank act m
+
+theorem inverse_forward (act : Action) (a c : Nat) (b : Bool) :
+    inverse act (forward act a c b) c b = a := by
+  by_cases h : c = 0 ∨ b = true <;> simp [inverse, forward, h, unmap_map]
+
+theorem forward_inverse (act : Action) (m c : Nat) (b : Bool) :
+    forward act (inverse act m c b) c b = m := by
+  by_cases h : c = 0 ∨ b = true <;> simp [inverse, forward, h, map_unmap]
+
+theorem legal_symbol (act : Action) (a limit c : Nat) (b : Bool) (hp : act.p ≤ limit) (ha : a ≤ limit) :
+    forward act a c b ≤ limit := by
+  rcases act with ⟨p,b'⟩
+  cases b' <;> simp [forward,mapRank,encodeLevel] at * <;> grind
+
+theorem zero_iff (act : Action) (a c : Nat) (b : Bool) : forward act a c b = 0 ↔ a = 0 := by
+  rcases act with ⟨p,b'⟩
+  cases b' <;> simp [forward,mapRank,encodeLevel] <;> grind
+
+/-- Amount accumulated by Reader passes 1 and 2, and optional Rice payload in pass 3.
+    Pure bypass codes the magnitude itself. Regular paths retain parity in the prefix. -/
+def splitMagnitude (m cutoff : Nat) : Nat × Option Nat :=
+  if cutoff = 0 then (0, some m)
+  else if m < cutoff then (m, none)
+  else (cutoff + (m-cutoff)%2, some ((m-cutoff)/2))
+
+def joinMagnitude (parts : Nat × Option Nat) (cutoff : Nat) : Nat :=
+  parts.1 + (if cutoff = 0 then 1 else 2) * parts.2.getD 0
+
+theorem join_split (m c : Nat) : joinMagnitude (splitMagnitude m c) c = m := by
+  by_cases h : c = 0
+  · simp [splitMagnitude, joinMagnitude, h]
+  · by_cases h' : m < c
+    · simp [splitMagnitude, joinMagnitude, h, h']
+    · simp [splitMagnitude, joinMagnitude, h, h']
+      omega
+
+structure Site where
+  x : Nat
+  y : Nat
+  cutoff : Nat
+
+abbrev State := Nat → Nat
+
+def put (s : State) (idx a : Nat) : State := fun k => if k = idx then a else s k
+
+def stepAction (r : Rule) (rank2 active : Bool) (w : Nat) (s : State) (t : Site) : Action :=
+  choose r rank2 active (hoodAt s w t.x t.y)
+
+def emit (r : Rule) (rank2 active bdpcm : Bool) (w : Nat) (s : State) (t : Site) (a : Nat) :=
+  (splitMagnitude (forward (stepAction r rank2 active w s t) a t.cutoff bdpcm) t.cutoff,
+   put s (t.y*w+t.x) a)
+
+def receive (r : Rule) (rank2 active bdpcm : Bool) (w : Nat) (s : State) (t : Site)
+    (parts : Nat × Option Nat) :=
+  let a := inverse (stepAction r rank2 active w s t) (joinMagnitude parts t.cutoff) t.cutoff bdpcm
+  (a, put s (t.y*w+t.x) a)
+
+theorem synchronized_step (r : Rule) (rank2 active bdpcm : Bool) (w : Nat) (s : State) (t : Site) (a : Nat) :
+    receive r rank2 active bdpcm w s t (emit r rank2 active bdpcm w s t a).1 =
+    (a, (emit r rank2 active bdpcm w s t a).2) := by
+  simp [receive, emit, join_split, inverse_forward]
+
+abbrev Parts := Nat × Option Nat
+
+def writeScan (r : Rule) (rank2 active bd : Bool) (w : Nat) (s : State) :
+    List (Site × Nat) → List (Site × Parts)
+  | [] => []
+  | (t,a)::rest =>
+    let (bits, next) := emit r rank2 active bd w s t a
+    (t,bits)::writeScan r rank2 active bd w next rest
+
+def readScan (r : Rule) (rank2 active bd : Bool) (w : Nat) (s : State) :
+    List (Site × Parts) → List (Site × Nat)
+  | [] => []
+  | (t,bits)::rest =>
+    let (a, next) := receive r rank2 active bd w s t bits
+    (t,a)::readScan r rank2 active bd w next rest
+
+theorem scan_roundtrip (r : Rule) (rank2 active bd : Bool) (w : Nat) (s : State)
+    (items : List (Site × Nat)) :
+    readScan r rank2 active bd w s (writeScan r rank2 active bd w s items) = items := by
+  induction items generalizing s with
+  | nil => rfl
+  | cons item rest ih =>
+    rcases item with ⟨t,a⟩
+    simp [writeScan, readScan, emit, receive, join_split, inverse_forward, ih]
+
+/-- The input sign is the regular sign flag or the bypass sign bit. -/
+def withSign (negative : Bool) (a : Nat) : Int :=
+  if negative then -(a : Int) else (a : Int)
+
+theorem signed_reconstruction (act : Action) (q : Int) (cutoff : Nat) (b : Bool) :
+    withSign (decide (q < 0))
+      (inverse act (joinMagnitude (splitMagnitude (forward act q.natAbs cutoff b) cutoff) cutoff) cutoff b) = q := by
+  rw [join_split, inverse_forward]
+  cases q <;> simp [withSign] <;> omega
+
+/-- Native RDOQ integer candidate construction on a target TU. qBits ≥ 1, src is the
+    unsigned magnitude, qScale is g_quantScales, the native Intermediate_Int is signed 32-bit.
+    The subsequent floating D+lambda*R comparison and CG clearing are performed by the codec. -/
+def quantCandidates (src qScale qBits range : Nat) (act : Action) : List Nat :=
+  let half := 2^(qBits-1)
+  let step := 2^qBits
+  let maxQ := 2^range-1
+  let v := min (src*qScale) (2^31-1-half)
+  let round := min maxQ ((v+half)/step)
+  let low := max 1 (round-1)
+  let up := min maxQ (min maxQ (v/step) + 1)
+  let allowUp := if act.protectOne then decide (up = act.p ∧ act.p > 2) else decide (encodeLevel act.p up = 1)
+  [round] ++ (if low ≠ round then [low] else []) ++
+    (if up ≠ round ∧ up ≠ low ∧ allowUp then [up] else [])
+
+end TSPred.R16

@@ -591,6 +591,8 @@ public:
   TsFixedPrediction::MagnitudeAction magnitudeActionTS(int scanPos, const TCoeff *coeff) const
   {
 #if JVET_BJUT_TS_FIXED_PREDICTOR
+    if (TsFixedPrediction::r16(TsFixedPrediction::mode()))
+      return r16ActionTS(TsFixedPrediction::mode(), scanPos, coeff);
 #if JVET_BJUT_TS_R36_EXACT_OPT
     const int localMode=TsFixedPrediction::mode();
     if(TsFixedPrediction::r3Local(localMode) || TsFixedPrediction::r6(localMode))
@@ -609,6 +611,25 @@ public:
   }
 
 #if JVET_BJUT_TS_FIXED_PREDICTOR
+  TsFixedPrediction::MagnitudeAction r16ActionTS(int policy, int scanPos, const TCoeff *coeff) const
+  {
+    if (!m_tsR16Active) { return {-1, 0}; }
+    const auto &point = m_scan[scanPos];
+    const TCoeff *here = coeff + point.idx;
+    const int stride = int(m_width);
+    const int left = point.x ? std::abs(here[-1]) : 0;
+    const int up = point.y ? std::abs(here[-stride]) : 0;
+    if (left == up) { return {left, 0}; }
+    const int diagonal = point.x && point.y ? std::abs(here[-stride - 1]) : 0;
+    const int upper = std::max(left, up);
+    const int median = std::clamp(diagonal, std::min(left, up), upper);
+    // If the robust prediction maps 1 to itself, try the less reliable maximum in slot 2.
+    if (policy == 135 && median <= 1 && upper > 2) { return {upper, 1}; }
+    if (policy != 134 || median == upper) { return {median, 0}; }
+    const int left2 = point.x >= 2 ? std::abs(here[-2]) : 0;
+    const int up2 = point.y >= 2 ? std::abs(here[-2 * stride]) : 0;
+    return {std::max({ median, std::min(left, left2), std::min(up, up2) }), 0};
+  }
   // Physical L/U/D/LL/UU slots, not a compacted nonzero list. The native grouped
   // TS scan makes every in-bounds slot causal; no current/future level is read.
   unsigned r13SupportTS(int scanPos,const TCoeff *coeff,int (&h)[5]) const
@@ -772,24 +793,7 @@ public:
     if (!TsFixedPrediction::componentEnabled(mode, m_compID == COMP_Y)) { return -1; }
     if (mode == 0) { return 0; }
     if (mode == 1) { return -1; } // Native path, also used by macro-OFF builds.
-    if (TsFixedPrediction::r16(mode))
-    {
-      if (!m_tsR16Active) { return -1; }
-      const auto &point = m_scan[scanPos];
-      const TCoeff *here = coeff + point.idx;
-      const int stride = int(m_width);
-      const int left = point.x ? std::abs(here[-1]) : 0;
-      const int up = point.y ? std::abs(here[-stride]) : 0;
-      if (left == up) { return left; }
-      const int diagonal = point.x && point.y ? std::abs(here[-stride - 1]) : 0;
-      const int upper = std::max(left, up);
-      const int median = std::clamp(diagonal, std::min(left, up), upper);
-      if (mode == 133 || median == upper) { return median; }
-      // A straight run can corroborate an amplitude even when the diagonal is zero.
-      const int left2 = point.x >= 2 ? std::abs(here[-2]) : 0;
-      const int up2 = point.y >= 2 ? std::abs(here[-2 * stride]) : 0;
-      return std::max({ median, std::min(left, left2), std::min(up, up2) });
-    }
+    if (TsFixedPrediction::r16(mode)) { return r16ActionTS(mode, scanPos, coeff).predictor; }
     if (TsFixedPrediction::r15(mode))
     {
       CHECK(tsR15Active(),"R15 requires the full multi-target action, not a single predictor");

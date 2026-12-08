@@ -11,15 +11,16 @@ namespace TsFixedPrediction
 {
 inline const char *r16Name(int number)
 {
-  return number == 1 ? "r16_median" : number == 2 ? "r16_axial" : nullptr;
+  return number == 1 ? "r16_median" : number == 2 ? "r16_axial" : number == 3 ? "r16_rank2" : nullptr;
 }
 inline int r16Policy(const char *name)
 {
   if (!std::strcmp(name, "r16_median")) { return 133; }
   if (!std::strcmp(name, "r16_axial")) { return 134; }
+  if (!std::strcmp(name, "r16_rank2")) { return 135; }
   return 0;
 }
-inline bool r16(int policy) { return policy == 133 || policy == 134; }
+inline bool r16(int policy) { return policy >= 133 && policy <= 135; }
 
 inline const char *r15Name(int m)
 {

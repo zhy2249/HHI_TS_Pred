@@ -96,7 +96,7 @@ def r14_protocol(mode: str) -> dict:
     }
 
 
-R16_MODE_NUMBERS = {'r16_median': 1, 'r16_axial': 2}
+R16_MODE_NUMBERS = {'r16_median': 1, 'r16_axial': 2, 'r16_rank2': 3}
 R16_REVISION = 'spatial-support-v1'
 
 R15_REVISION = 'R15-CODEC-v1'

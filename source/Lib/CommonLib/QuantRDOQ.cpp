@@ -1407,6 +1407,23 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
           allowUp,cctx.deriveModCoeff(rightPixel,belowPixel,upAbsLevel,false)==1,m_testedLevels);
 #endif
 
+#if defined(TS_R16_REPLAY_QUANT)
+      // Private single-thread differential build. Each population has a bounded sample.
+      if (TsFixedPrediction::r16(TsFixedPrediction::mode()) && !tu.cs->slice->m_tsResidualCodingDisabledFlag)
+      {
+        static thread_local unsigned emitted[3] = {};
+        const int population = roundAbsLevel == 0 ? 0 : m_testedLevels == 3 ? 2 : 1;
+        if (emitted[population] < 256)
+        {
+          ++emitted[population];
+          std::printf("R16Q2 %d %d %d %d %d %d %d", std::abs(srcCoeff[blkPos]), quantisationCoefficient,
+                      qBits, maxLog2TrDynamicRange, action.predictor, action.protect, m_testedLevels);
+          for (int i = 0; i < m_testedLevels; ++i) { std::printf(" %u", coeffLevels[i]); }
+          std::printf("\n");
+        }
+      }
+#endif
+
       double dErr        = double(levelDouble);
       coeffLevelError[0] = dErr * dErr * errorScale;
 
