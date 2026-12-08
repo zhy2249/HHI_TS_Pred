@@ -19,6 +19,8 @@ R16-13 将 R8-17 稠密决策与 R8-3 稀疏 min 合并。在两条开发素材�
 
 R16-1 中值在两个完整独立 D 类序列上分别为 +0.084120% 和 +0.054320%，两条均退化。高 QP 才启用中值的 R16-12 首次通过这两条完整父码流的选取和跨配置读回，也在两条九帧保留序列上有轻微改善。因此增加一次独立完整 BlowingBubbles 门控重编，及两条 C/E 序列完整长度的高 QP。R16-13 的独立九帧对 R8-17 为 +0.021126%，保留原稀疏 max。组内秩反馈和同号邻居的固定系数筛选也已归档。[整段实编](results/r16_spatial/formal_summary.csv) · [父码流和门控](results/r16_spatial/working_point_halves.csv) · [独立稀疏四点](results/r16_spatial/independent_sparse9/sequence_bdrate.csv)
 
+R16-14 实编完整 RaceHorses 150 帧四 QP 对修复版 Current 为 +0.079727%，单点替换只有 QP27 退化。并行补编同配置 R8-17 和字节等价的发布版。原生量化器 4,397,484 个非末组出口中，两份预算仍可影响后续语法的计数差异为 0。按冻结条件淘汰跨组余量替换。已有前缀足以保证 cutoff 2 的组内位置则在 16 条父码流上触发 500 次，与 reader 的两遍边界全部吻合。保留双父四臂 TS-RDOQ 编码对照和默认关闭的生产宏。[分量、复杂度与复现条件](TS_Predictor_R16_20261208.md) · [跨组试算](results/r16_spatial/quant_budget_dev/per_sequence.csv) · [组内原生回放](results/r16_spatial/cf2_state_dev/per_sequence.csv)
+
 ## 2026-12-04 · TS-RE1 首批十组回传
 
 本地收件目录由 `experiments/reports_re1/` 更名为 `experiments/test_ts_re1_LB_CE_B/`，28 个原件 SHA256 一致。新 CE 实测 272/560 点，RE1-01～09 收齐，RE1-10 缺两条序列共八点。新增 B 方法均为 0/20。独立 B_Current 新收到 BQTerrace QP22，与先前登记参考相同。三种方法超过此前修复版 CE 首位，R8-11 为 −0.131856%（3/7 序列改善），R8-16 为 −0.120534%（7/7），R6-4 为 −0.119325%（6/7）。R8-16 相对 R8-15 直接改善 −0.07479%，R8-10 相对整数 R6-4 直接退化 +0.03110%。R9-13 的五条已测序列为 +0.091837%，完整 CE 待回传。若追加 B，先验证 R8-16 的跨类别稳定性，保留 R6-4 作整数和计时对照。[分析报告](TS_Predictor_RE1_First_Results_20261204.md) · [可复算数据](results/ts_re1_20261204/README.md)

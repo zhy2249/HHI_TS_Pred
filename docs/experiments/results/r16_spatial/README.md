@@ -37,6 +37,8 @@
 | [四点的高低 PPS 组合](working_point_halves.csv) · [实际跨配置读回](pps_equivalence.csv) · [GOP16 非零偏移与 VLC](gop16_pps.json) | 区分原生门控重编、被选完整父流和不同 GOP 配置 |
 | [冻结程序复编](pair_rebuild.json) · [复算入口](../../../../scripts/ts_r16/rebuild_pair.py) | 从原生产提交还原有变更的翻译单元，重链程序与冻结的编解码器逐字节一致。私有探针更新后的分支另做两个 PPS 分支的实编和交叉解码 |
 | [同号与无条件提升](sparse_sign_dev/per_sequence.csv) · [逐点逐分量](sparse_sign_dev/strata.csv) · [原生符号、价格及定理](sparse_sign_dev/identity.json) | 独立核对常规路径当前系数和唯一直接邻居的符号，覆盖两个开发序列 |
+| [TS-RDOQ 非末组计数](quant_budget_dev/per_sequence.csv) · [量化器逐点](quant_budget_dev/per_point.csv) · [归档身份与定理](quant_budget_dev/identity.json) | 两个开发序列 QP22/37 的原生量化试算，4,397,484 个非末组出口 |
+| [组内 cutoff 2 核验](cf2_state_dev/per_sequence.csv) · [逐点与非零触发](cf2_state_dev/per_point.csv) · [真实 reader 与 Lean](cf2_state_dev/identity.json) | 两种父语法的四 QP、两条开发素材，9,238 组和 147,808 个语法位置 |
 | [早期五个模式验证](verification.json) · [七模式预算验证](verification_budget.json) · [含额外候选的最终验证](verification_full.json) | Lean 版本和使用的公理、编译开关矩阵、逐模式原生重放和组预算、真实量化候选、交叉解码与复编码指纹 |
 
 原始日志、码流和完成标记在本工作树 `runs/ts_amp/`。每个逐点表中的 `result` 为相对此目录的文件名前缀，指定 `.encode.log`、`.decode.log`、`.bin` 和 `.done.json` 即可定位。每个阶段的 `sources.json` 给出输入文件、两份配置和两个程序的内容指纹。逐点表另给码流、双端日志指纹、时间、峰值虚拟内存以及纳入计算的图像数。

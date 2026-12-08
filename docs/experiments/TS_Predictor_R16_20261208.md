@@ -344,7 +344,7 @@ python3 scripts/ts_r16/run_stage.py johnny-control37 --jobs 1
 python3 scripts/ts_r16/pps12_full.py ce --out runs/ts_amp/recheck_full_ce_pps12
 ```
 
-冻结的等价实现可在本机用同一工具链重建。取 `58177089` 的 `CABACReader.cpp` 重新生成目标文件，再与未改变的发布版对象链接，得到的 EncoderApp 和 DecoderApp 均与实际测点使用的程序逐字节相同。后续两项私有观察改动使该翻译单元 29 处错误诊断的源码行号改变。在相同发布宏下，规范化这 29 个行号后，两个版本的整份预处理文本相同。分支当前版本在 BasketballPass QP27、BQSquare QP32 各实编三帧，与冻结版的字节、每帧比特、十六进制 PSNR、MD5 和双向交叉读回均相符。原始记录保存在 `runs/ts_amp/frozen_repro_2141/`。下面命令使用新的输出目录。[复编指纹和六份日志](results/r16_spatial/pair_rebuild.json)
+冻结的等价实现可在本机用同一工具链重建。取 `58177089` 的 `CABACReader.cpp` 重新生成目标文件，再与未改变的发布版对象链接，得到的 EncoderApp 和 DecoderApp 均与实际测点使用的程序逐字节相同。后续两项私有观察改动使该翻译单元 29 处错误诊断的源码行号改变。在相同发布宏下，规范化这 29 个行号后，两个版本的整份预处理文本相同。这一复验覆盖从 `f052506` 到 `8f8a70d` 的私有观察更新。复验版本在 BasketballPass QP27、BQSquare QP32 各实编三帧，与冻结版的字节、每帧比特、十六进制 PSNR、MD5 和双向交叉读回均相符。原始记录保存在 `runs/ts_amp/frozen_repro_2141/`。下面命令使用新的输出目录。[复编指纹和六份日志](results/r16_spatial/pair_rebuild.json)
 
 ```bash
 taskset -c 3 python3 scripts/ts_r16/rebuild_pair.py \
@@ -362,6 +362,28 @@ taskset -c 3 python3 scripts/ts_r16/rebuild_pair.py \
 已读回 R8-17 开发码流的 4,745 个 CG，以及九帧两个 C/E 序列的 6,407 个 CG。开发片段 3,638 个非末组边界中只有 BQSquare 的 13 个在预算数值上不同，全部已低于 4。独立两序列的 5,523 个同类边界均相同。对相同入口和最终秩，Lean 已证明，离开 CG 后仍可进入常规语法的预算分歧，当且仅当该组前 n 项均为 0、末项秩至少为 2、入口恰为 n+7。此时逐点估计余 4，原生双遍余量小于 4。该定理覆盖原实现的推断显著性和两个预算阈值。[组边界规格](../../lean/TSPred/QuantBudget.lean) · [开发数据](results/r16_spatial/quant_budget_chosen_dev/per_sequence.csv) · [独立数据](results/r16_spatial/quant_budget_chosen_independent/per_sequence.csv)
 
 同一批真实组内的估计路径存在另一类偏差。BasketballPass、BQSquare 真正仍在第一遍、但现有顺序估价已走完全旁路的非零位置分别有 11、135 个，Johnny 和 RaceHorsesC 分别有 1、15 个。基于该证据，冻结一项仅修改编码端的试验。当原估价余量已小于 4、真实第一遍在本位置前仍至少余 4、该余量又小于“此前位置的第二遍 gt 开销 + 4”时，本位置对任意当前和后续幅度在显著 CG 中都必为 cutoff 2。试验只对这些位置采用原生 CF2 打分。候选幅度列表和原近似计数的后续扣减规则沿用现有实现；同步维护由已选幅度确定的第一遍、gt 和 CG 清零状态。全零 CG 仍保留原始组决策。用 Current、Current 加修正、R8-17、R8-17 加修正四臂检验，所有方法使用同一解码语法与原生估计器。先完成两条开发序列的四 QP 三帧比较。如果联合方案不能在开发集平均超过独立 R8-17，先查分量、量化决策和两因素交互；进入长期评测须有额外独立证据。已查看的四条短码流属于路径诊断数据。新的留出内容固定为 PartyScene、FourPeople 的前九帧，依筛选结果决定是否实编。独立完整 RaceHorses 的原始预算采集使用已预定的完整码流。
+
+### 原生量化器、Lean 规格与开发编码
+
+R8-17 的原生试算重编覆盖两条开发素材的 QP22/37。4,397,484 个非末组出口中有 118,238 个数值不同，可影响下组语法分支的出口为 0。四条重编码流及逐图比特和重建与原程序相同。Lean 重放了 1,421 组真实试算源码状态，并拒绝一条故意改坏的余量。按照先前登记的条件，结束跨组余量替换试验。[各序列计数](results/r16_spatial/quant_budget_dev/per_sequence.csv) · [源程序、定理和重编身份](results/r16_spatial/quant_budget_dev/identity.json)
+
+组内修正从 `77e6d7a` 编译。生产开关为 `JVET_BJUT_TS_R16_RDOQ_CF2=1`，只影响 Current 和 R8-17 的普通 TS-RDOQ。控制条件只读该量化试算中已经选好的前缀。满足条件时，调用项目原有的第一遍估价器，各有序候选保留原失真、sign、上下文、Rice 和同价取舍。选定 q 后更新真实第一遍余量和 gt 数；整组舍弃时回到组入口。实际提交的零系数扣显著性，先不做幅度映射。编解码双方沿用相应父方法的语法，新增码流信令开销为 0。启用程序的编码与解码 SHA256 分别为 `8d1ae8338922afadfb8a30cfec205bca500893e21eb69c84e5d3550a7e7ffed9`、`24be13e3f7876cdb76ca619ab8ad4e792cf9a0599acfefc24f74a0950d117b87`。[生产预算更新](../../source/Lib/CommonLib/TsR16QuantBudget.h) · [阶段与程序身份](results/r16_spatial/catalog.json)
+
+Lean 的 `certified_cut` 对每个使最终 CG 显著的合法后缀证明这里的真实 cutoff 必为 2；`next_group` 和 `rollback` 分别处理保留和舍弃的组。该定理的目标为语法路径判定。局部代价使用现有分数比特估计，整 TU 仍允许在后续决策中被舍弃。用原生 reader 的两个实际遍终点和编码端同一个前缀类，核过两种父方法的 16 条码流。9,238 个 CG、147,808 个位置中共 500 个满足新条件，500 个位置均读为 cutoff 2，其中 282 个非零。翻转记录中的触发位后，Lean 差分检查失败。开发四臂实编另行登记。[已检查的 Lean 定理](../../lean/TSPred/CertifiedCF2.lean) · [真实分支回放](results/r16_spatial/cf2_state_dev/per_sequence.csv) · [16 条码流与原生观察程序指纹](results/r16_spatial/cf2_state_dev/identity.json)
+
+组内修正的构建示例使用仓内既有 Release 配置。外置产物和原始码流各占用独立目录。默认关闭的构建使用完全相同参数并省略该新增宏；四臂分别使用 Current、Current+修正、R8-17、R8-17+修正。
+
+```bash
+cmake -S . -B build/ts_amp_cf2_v11 -DCMAKE_BUILD_TYPE=Release \
+  -DNX2_TOPLEVEL_OUTPUT_DIRS=OFF -DNX2_ENABLE_LINK_TIME_OPT=OFF \
+  -DCMAKE_CXX_FLAGS=-DJVET_BJUT_TS_R16_RDOQ_CF2=1
+cmake --build build/ts_amp_cf2_v11 --target EncoderApp DecoderApp -j2
+(cd lean && lake build TSPred.CertifiedCF2 && lake env leanchecker TSPred.CertifiedCF2)
+python3 scripts/ts_r16/run_stage.py dev-cf2 --dry-run
+python3 scripts/ts_r16/checkpoint.py --panels dev_cf2_3 pps_r8_race150 pair_exact_race150 --pps12-ce
+```
+
+R16-14 按冻结的 v9 程序已完成 RaceHorses 的独立 150 帧四 QP。相对通过修复归档核验的 Current，Y +0.039680%、U −0.404940%、V +0.804679%、6:1:1 +0.079727%。将各 QP 分别替换入参考曲线，依次为 −0.019438%、+0.190133%、−0.029454%、−0.063876%。本机工作点 CPU 秒总和的编码和解码比值分别为 86.95%、87.68%，两组运行的主机负载不同。22:12 的逐点快照位于 `runs/ts_amp/race_gate_completed_2212/`。另按同一原生配置独立编码全部 R8-17 控制点，然后直接积分比较。
 
 ## 给脚本窗口的交接单
 

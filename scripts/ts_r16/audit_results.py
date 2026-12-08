@@ -149,6 +149,21 @@ def main():
             check_derived('within_group.py','within_group_'+scope,['--source',args.results/capture/'identity.json',
                 '--raw',args.runs/capture])
 
+        for tag,panel in (('dev','incumbent3'),('independent','independent_sparse9'),('race150','pps_r8_race150')):
+            name='quant_budget_chosen_'+tag
+            check_derived('quant_budget_streams.py',name,['replay','--panel',temp/panel,
+                '--probe',args.runs/'quant_budget_dec_2154','--raw',args.runs/name,'--runs',args.runs])
+        check_derived('quant_budget.py','quant_budget_dev',['report','--raw',args.runs/'quant_budget_dev',
+            '--probe',args.runs/'quant_budget_probe_2152','--runs',args.runs])
+        for name,panel,modes in (('cf2_state_dev','incumbent3',('current','r8_minimax')),
+                                  ('cf2_changed_dev','dev_cf2_3',('current_cf2','r8_minimax_cf2'))):
+            check_derived('cf2_verify.py',name,['verify','--panel',temp/panel,'--modes',*modes,
+                '--probe',args.runs/'cf2_reader_2206','--raw',args.runs/name,'--runs',args.runs])
+        name='cf2_cross_dev.json'
+        run('cf2_release.py','--panel',temp/'dev_cf2_3','--raw',args.runs/'cf2_cross_dev',
+            '--runs',args.runs,'--out',temp/name)
+        compare(args.results/name,temp/name)
+
     timing = {}
     for panel,directories in (('lb150',('timing','timing_original_current')),
             ('bubbles250',('timing','timing_original_current')),

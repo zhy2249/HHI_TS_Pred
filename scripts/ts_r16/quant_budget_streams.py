@@ -14,7 +14,7 @@ from results import ROOT, pictures, sha, write_csv
 UNIT=Path('source/Lib/DecoderLib/CABACReader.cpp')
 
 
-def build(args):
+def build(args, transform=None):
     args.raw.mkdir(parents=True,exist_ok=False)
     text=subprocess.check_output(['git','show',f'{VERSION}:{UNIT}'],cwd=ROOT,text=True)
     entry='void CABACReader::residual_codingTS('
@@ -38,7 +38,8 @@ def build(args):
       std::printf("\\n");
     }"""
     file=args.raw/UNIT.name
-    file.write_text(f'#line 1 "{ROOT/UNIT}"\n'+before+'#include "CommonLib/TsRateReplay.h"\n'+entry+body.replace(mark,probe))
+    generated=f'#line 1 "{ROOT/UNIT}"\n'+before+'#include "CommonLib/TsRateReplay.h"\n'+entry+body.replace(mark,probe)
+    file.write_text(transform(generated) if transform else generated)
     relink(args.build.resolve(),args.raw,ROOT/UNIT,file,['DecoderApp'])
     (args.raw/'build.json').write_text(json.dumps(dict(source=VERSION,unit=str(UNIT),generated_sha256=sha(file),
         decoder_sha256=sha(args.raw/'DecoderApp')),indent=2)+'\n')

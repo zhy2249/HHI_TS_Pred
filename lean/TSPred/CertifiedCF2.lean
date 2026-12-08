@@ -35,6 +35,47 @@ private theorem debit_native (m : Nat) (last seen : Bool) :
     debit m (last && !seen) = passOneBins m last seen := by
   cases last <;> cases seen <;> simp [debit,passOneBins]
 
+/-- A native debit is representable before the C++ signed subtraction. -/
+theorem debit_bound (m : Nat) (inferred : Bool) : debit m inferred ≤ 4 := by
+  cases inferred <;> simp only [debit,Bool.false_eq_true,↓reduceIte] <;>
+    split <;> (try split) <;> omega
+
+theorem accepted_integer (p : Prefix) (a : Nat) (inferred : Bool) (active : 4 ≤ p.firstLeft) :
+    ((accept p a inferred).firstLeft : Int) = (p.firstLeft : Int) - (debit a inferred : Int) := by
+  have fits := debit_bound a inferred
+  simp only [accept,show ¬p.firstLeft < 4 by omega,↓reduceIte]
+  omega
+
+theorem group_bounds (ms : List Nat) (p : Prefix) (seen : Bool) :
+    (groupState p seen ms).firstLeft ≤ p.firstLeft ∧
+    (groupState p seen ms).greater ≤ p.greater + 4*ms.length := by
+  induction ms generalizing p seen with
+  | nil => simp [groupState]
+  | cons a ms ih =>
+    let next := accept p a (ms.isEmpty && !seen)
+    have left : next.firstLeft ≤ p.firstLeft ∧ next.greater ≤ p.greater + 4 := by
+      simp only [next,accept]
+      split <;> simp [gt]
+      exact Nat.min_le_left ..
+    have rest := ih next (seen || a != 0)
+    change (groupState next _ ms).firstLeft ≤ _ ∧ (groupState next _ ms).greater ≤ _
+    simp only [List.length_cons]
+    omega
+
+/-- The tested TS support is at most 32×32. Even charging a whole such TU
+    as one group leaves both the sum and the C++ comparison within int32. -/
+theorem machine_bounds (ms : List Nat) (b : Nat) (seen : Bool)
+    (size : ms.length ≤ 1024) (entry : b ≤ initialBudget 32 32) :
+    let q := groupState ⟨b,0⟩ seen ms
+    q.firstLeft ≤ 1792 ∧ q.greater + 4 < 2^31 ∧
+    -(2^31 : Int) ≤ (q.firstLeft : Int) - (q.greater : Int) ∧
+    (q.firstLeft : Int) - (q.greater : Int) < 2^31 := by
+  have h := group_bounds ms ⟨b,0⟩ seen
+  change b ≤ 1792 at entry
+  simp only [Nat.zero_add] at h
+  dsimp
+  omega
+
 private theorem group_state (ms : List Nat) (p : Prefix) (seen : Bool) :
     (groupState p seen ms).firstLeft = (passOne ms p.firstLeft seen).2 ∧
     (4 ≤ (groupState p seen ms).firstLeft → (groupState p seen ms).greater = p.greater + second ms) := by

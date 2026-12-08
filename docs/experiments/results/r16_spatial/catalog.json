@@ -100,6 +100,22 @@
         "EncoderApp": "5599c2710c485017414bbf8162ca8e144b351bb58476a1b56ad4d6704d22a751",
         "TsFixedPredictorTest": "f7dd49300550e80e51ca0b013a69dd5a136d7abb9beda033f8f453896e44aa3b"
       }
+    },
+    "release_cf2_v11": {
+      "commit": "77e6d7a67e5af1ba58268627fb0f56ad44e25a9d",
+      "flags": [
+        "-DJVET_BJUT_TS_R16_RDOQ_CF2=1"
+      ],
+      "binaries": {
+        "DecoderApp": "24be13e3f7876cdb76ca619ab8ad4e792cf9a0599acfefc24f74a0950d117b87",
+        "EncoderApp": "8d1ae8338922afadfb8a30cfec205bca500893e21eb69c84e5d3550a7e7ffed9",
+        "TsFixedPredictorTest": "f7dd49300550e80e51ca0b013a69dd5a136d7abb9beda033f8f453896e44aa3b"
+      },
+      "runtime_profiles": [
+        "current",
+        "r8_minimax"
+      ],
+      "syntax": "unchanged per parent, no additional mode bits"
     }
   },
   "stages": {
@@ -565,6 +581,26 @@
       ],
       "purpose": "fresh full-length PPS-median validation with one archived-control cross-check per C/E sequence",
       "status_source": "*.done.json plus both application logs"
+    },
+    "dev-cf2": {
+      "directory": "dev/cf2",
+      "binary_source": "release_cf2_v11",
+      "modes": [
+        "current",
+        "r8_minimax"
+      ],
+      "selectors": [
+        "LBeu:D:BasketballPass,BQSquare"
+      ],
+      "frames": 3,
+      "qps": [
+        22,
+        27,
+        32,
+        37
+      ],
+      "purpose": "native four-arm group-interior CF2 scoring ablation with archived paired parents",
+      "status_source": "*.done.json and matching per-picture encoder/decoder MD5"
     }
   },
   "measurement": {
@@ -711,6 +747,27 @@
       "decoder": "runs/ts_amp/sparse_sign_binary/DecoderApp",
       "sha256": "6d9c54953a9ea3910cfeb73f741d9c16d4aa58fab6a4d3a469ccaec57095e59f",
       "scope": "read-only R8-17 sign/rank observation"
+    },
+    "cf2": {
+      "encoder_trial": {
+        "version": "59fba81c26f06f84294193aa50f2a86e281504af",
+        "unit": "source/Lib/CommonLib/QuantRDOQ.cpp",
+        "header_sha256": "7f9677b561e1a6fb96378e19d1068993d592e31a7088e0d902a42a55227066be",
+        "generated_sha256": "daa8540df82e4fcfef329bc4a9c7d6a2303dbfdbe16cf0db3ca5a823bfaf76d4",
+        "binary_sha256": "2aad6d237451286f1f2d766f73e92d94867db86d0808aa55c45ae8bb16a27d31"
+      },
+      "transmitted_group_budget": {
+        "source": "59fba81c26f06f84294193aa50f2a86e281504af",
+        "unit": "source/Lib/DecoderLib/CABACReader.cpp",
+        "generated_sha256": "d4568cd4ead8ed3e589c8d785979c51828fc54653c104b95ff0e35743a1fead7",
+        "decoder_sha256": "6f89e15e4aa007525842d12eece7cd29a0d8c98a3af400343d2ce607a1de11b0"
+      },
+      "production_helper_in_reader": {
+        "source": "59fba81c26f06f84294193aa50f2a86e281504af",
+        "unit": "source/Lib/DecoderLib/CABACReader.cpp",
+        "generated_sha256": "b5f353400e9210e51b30815b4f1728b599c2ede26320c09d011188455128ead0",
+        "decoder_sha256": "e84421e7c2a8cd274faff2b1d3968521422c600dec914180e1856766cc216912"
+      }
     }
   },
   "recovery_20261208": {

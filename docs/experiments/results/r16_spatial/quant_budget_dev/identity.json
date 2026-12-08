@@ -1,0 +1,52 @@
+{
+  "scope": "R8-17 encoder trial CGs, non-final exits and following first coefficient",
+  "build": {
+    "version": "59fba81c26f06f84294193aa50f2a86e281504af",
+    "unit": "source/Lib/CommonLib/QuantRDOQ.cpp",
+    "header_sha256": "7f9677b561e1a6fb96378e19d1068993d592e31a7088e0d902a42a55227066be",
+    "generated_sha256": "daa8540df82e4fcfef329bc4a9c7d6a2303dbfdbe16cf0db3ca5a823bfaf76d4",
+    "binary_sha256": "2aad6d237451286f1f2d766f73e92d94867db86d0808aa55c45ae8bb16a27d31"
+  },
+  "points": [
+    {
+      "sequence": "BasketballPass",
+      "qp": 22,
+      "stream_sha256": "f01b79ef3924dd46b1a73ac67546ad2aed901c7119be860e11c782a156da0968",
+      "native_log_sha256": "23e40892692a81c2139bb567ccd53e076f5fa7beaca0e241018fbed2d98ac96d",
+      "reference": "dev/incumbent/r8_17_minimax/LBeu_BasketballPass/LBeu_BasketballPass_QP22",
+      "matched_encoded_pictures": 3
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 37,
+      "stream_sha256": "ef69d64de58a1967254f7ac44e58353607237b6c0016c906c3167f66edffd2c1",
+      "native_log_sha256": "5e46d8b036756634b834f9a6ae55b013a2ff59dcc1c4fdde0adf70e5e4e939af",
+      "reference": "dev/incumbent/r8_17_minimax/LBeu_BasketballPass/LBeu_BasketballPass_QP37",
+      "matched_encoded_pictures": 3
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 22,
+      "stream_sha256": "06cb695752abf56795dd74c5a428dffc11fd01187296eefd4b99ca0c8b31b8d4",
+      "native_log_sha256": "c4975d323e9f2ca1d7a190efeb10a93e5a05824ad530307d2f10e7e158d5d44e",
+      "reference": "dev/incumbent/r8_17_minimax/LBeu_BQSquare/LBeu_BQSquare_QP22",
+      "matched_encoded_pictures": 3
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 37,
+      "stream_sha256": "32c604e085176767e9deb6f306120b2d286e8708adce89d34a311160e07c6ec3",
+      "native_log_sha256": "bef44c3159f8e22d28ab02000cd28593646deaca8579b7c335d08b1807743e4a",
+      "reference": "dev/incumbent/r8_17_minimax/LBeu_BQSquare/LBeu_BQSquare_QP37",
+      "matched_encoded_pictures": 3
+    }
+  ],
+  "checked": "PASS quantizer groups=1421",
+  "altered_balance": "rejected",
+  "proofs": [
+    "'TSPred.R16.QuantBudget.native_live' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.QuantBudget.live_shape' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.QuantBudget.shape_exits' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.QuantBudget.live_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
