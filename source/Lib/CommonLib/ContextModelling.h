@@ -611,9 +611,10 @@ public:
   }
 
 #if JVET_BJUT_TS_FIXED_PREDICTOR
-  TsFixedPrediction::MagnitudeAction r16ActionTS(int policy, int scanPos, const TCoeff *coeff) const
+  TsFixedPrediction::MagnitudeAction r16ActionTS(int policy, int scanPos, const TCoeff *coeff, bool quantTrial = false) const
   {
-    if (!m_tsR16Active) { return {-1, 0}; }
+    if (!m_tsR16Active || (quantTrial ? policy == TsFixedPrediction::r16SyntaxOnly
+                                      : policy == TsFixedPrediction::r16QuantOnly)) { return {-1, 0}; }
     const auto &point = m_scan[scanPos];
     const TCoeff *here = coeff + point.idx;
     const int stride = int(m_width);

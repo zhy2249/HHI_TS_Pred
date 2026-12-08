@@ -1,0 +1,218 @@
+"""Audit the frozen local R16 panels. Read only the explicitly catalogued jobs."""
+import argparse
+import csv
+import hashlib
+import json
+import re
+import shlex
+import statistics
+import sys
+from functools import lru_cache
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT/'scripts'))
+from batch_test import _observation_identity, _parse_encoder_summary
+from check_bugfix_anchor import FRAME, MD5
+from ts_predictor_naming import directory_name, R16_MODE_NUMBERS, R16_REVISION
+from ts_results_ledger import BD, QPS, qp_result, sequence_result
+
+# (method, run subdirectory, preserved binary directory relative to the run root)
+PANELS = {
+    'prefix3': (3, ('BasketballPass','BQSquare'), (
+        ('current','dev/current','anchor'), ('r16_median','dev/r16','release_v1'),
+        ('r16_axial','dev/r16','release_v1'), ('r16_rank2','dev/rank2','release_v2'),
+        ('r8_complete_sparse_max','dev/r8control','release_v2'),
+        ('r16_median_syntax','dev/controls','release_v3'), ('r16_median_quant','dev/controls','release_v3'))),
+    'transfer3': (3, ('BasketballDrill','KristenAndSara'), (
+        ('current','transfer','release_v1'), ('r16_median','transfer','release_v1'))),
+    'lb150': (150, ('RaceHorses',), (
+        ('current','lb150/current','release_v1'), ('r16_median','lb150/r16','release_v1')))
+}
+ARCHIVE_SHA = '416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408'
+
+@lru_cache(None)
+def sha(path):
+    with path.open('rb') as f:
+        h = hashlib.sha256()
+        for b in iter(lambda: f.read(1<<20), b''):
+            h.update(b)
+    return h.hexdigest()
+
+def pictures(text, n, decoder):
+    found = {}
+    for line in text.splitlines():
+        if not line.startswith('POC'):
+            continue
+        frame, digest = FRAME.search(line), MD5.search(line)
+        if not frame or not digest or decoder != bool(digest[2]):
+            raise ValueError(f'invalid picture {line}')
+        poc = int(frame[1])
+        if poc in found:
+            raise ValueError(f'duplicate POC {poc}')
+        found[poc] = (frame[2], digest[1])
+    if set(found) != set(range(n)):
+        raise ValueError(f'incomplete POCs {sorted(found)}')
+    return found
+
+def seconds(text):
+    return float(re.search(r'Total Time:\s*([0-9.]+) sec\.', text)[1])
+
+def batch_fingerprint(mode, src, cfgs, qp, frames, encoder, decoder, bindir):
+    # Frozen executable copies preserve the original size and nanosecond timestamp,
+    # including the v1 jobs that ran from the build tree before the freeze.
+    def identity(original, preserved):
+        stat = preserved.stat()
+        return [str(original), stat.st_size, stat.st_mtime_ns]
+
+    spec = dict(encoder=identity(encoder, bindir/'EncoderApp'), decoder=identity(decoder, bindir/'DecoderApp'),
+                input=identity(src, src), cfgs=[(str(c), c.read_text()) for c in cfgs],
+                qp=qp, frames=frames, extra=['--PrintHexPSNR=1', '--SEIDecodedPictureHash=1'],
+                rate_shadow='0', rate_rdoq_shadow='0', observation_env=_observation_identity(mode),
+                decode=True, decoder_args=['-dph','1'], fixed_predictor=mode, no_recon=True)
+    if mode in R16_MODE_NUMBERS:
+        spec.update(r16_revision=R16_REVISION, encoder_sha256=sha(bindir/'EncoderApp'),
+                    decoder_sha256=sha(bindir/'DecoderApp'))
+    if mode.startswith('r8_'):
+        spec.update(r8_stats='0', r8_trace='0')
+    return hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()
+
+def collect(root, phase, frames, seq, mode, folder, build, qp, anchor_bins, files):
+    sub = Path(folder)/directory_name(mode)/f'LBeu_{seq}'
+    stem = root/sub/f'LBeu_{seq}_QP{qp}'
+    marker = stem.with_suffix('.done.json')
+    row = dict(phase=phase,mode=mode,sequence=seq,qp=qp,frames=frames,result=str(sub/stem.name))
+    if not marker.exists():
+        return dict(row,status='unfinished')
+    mark = json.loads(marker.read_text())
+    result = mark['result']
+    expected = dict(status='ok', encode_status='ok', decode_status='ok', returncode=0,
+                    encode_returncode=0, decode_returncode=0, sequence=seq, fixed_predictor=mode,
+                    qp=qp, frames=frames, encoded_frames=frames, error_info='pass')
+    if any(result.get(k) != v for k, v in expected.items()):
+        raise ValueError(f'invalid completion marker {marker}')
+    command = mark['command']
+    if command[command.index('-q')+1] != str(qp) or command[command.index('-f')+1] != str(frames):
+        raise ValueError(f'wrong parameters {marker}')
+    src = Path(command[command.index('-i')+1])
+    cfgs = [Path(command[i+1]) for i,v in enumerate(command) if v == '-c']
+    if cfgs[-1].stem != seq or Path(command[command.index('-b')+1]) != stem.with_suffix('.bin'):
+        raise ValueError(f'wrong sequence/output {marker}')
+    enc, dec = [stem.with_suffix(f'.{kind}.log') for kind in ('encode','decode')]
+    et, dt = enc.read_text(), dec.read_text()
+    for text in (et,dt):
+        if f'EXPERIMENT: TS_FIXED_PREDICTOR={mode}; syntax=experimental-v1' not in text or 'RETURNCODE: 0' not in text:
+            raise ValueError(f'mode or exit status {stem}')
+        if mode in R16_MODE_NUMBERS and f'TS R16 revision=spatial-support-v1; public={R16_MODE_NUMBERS[mode]};' not in text:
+            raise ValueError(f'R16 revision {stem}')
+    if pictures(et,frames,False) != pictures(dt,frames,True):
+        raise ValueError(f'signed reconstruction hashes differ {stem}')
+    rd = _parse_encoder_summary(et)
+    stream = stem.with_suffix('.bin')
+    if rd.get('encoded_frames') != frames or stream.stat().st_size != mark['bitstream_bytes']:
+        raise ValueError(f'frame/byte count mismatch {stem}')
+    bindir = anchor_bins if build == 'anchor' else root/build
+    decoder_command = shlex.split(dt.splitlines()[1])
+    if decoder_command[1:] != ['-b',str(stream),'-dph','1','-o','']:
+        raise ValueError(f'unexpected decoder command {dec}')
+    fingerprint = batch_fingerprint(mode, src, cfgs, qp, frames, command[0], decoder_command[0], bindir)
+    if fingerprint != mark['fingerprint']:
+        raise ValueError(f'frozen binary/configuration identity mismatch {marker}')
+    for path in [src,*cfgs,bindir/'EncoderApp',bindir/'DecoderApp']:
+        files[str(path)] = sha(path)
+    return dict(row,status='measured', rate_kbps=rd['kbps'],psnr_y_db=rd['ypsnr'],psnr_u_db=rd['upsnr'],
+                psnr_v_db=rd['vpsnr'],enc_cpu_s=seconds(et),dec_cpu_s=seconds(dt),enc_elapsed_s=rd['reported_seconds'],
+                input_sha=sha(src),cfg_sha=' '.join(sha(x) for x in cfgs),encoder_sha=sha(bindir/'EncoderApp'),
+                decoder_sha=sha(bindir/'DecoderApp'),stream_bytes=stream.stat().st_size,stream_sha=sha(stream),
+                encode_log_sha=sha(enc),decode_log_sha=sha(dec),resume_fingerprint=mark['fingerprint'],md5_pocs=frames,
+                enc_vm_peak_kb=result['enc_vmpeak_kb'],dec_vm_peak_kb=result['dec_vmpeak_kb'])
+
+def matched(anchor,test):
+    row = dict(qp=test['qp'],status=test['status'] if test['status']=='measured' else 'missing',
+               anchor_record_status='pass' if anchor['status']=='measured' else 'missing',
+               test_record_status='pass' if test['status']=='measured' else 'missing')
+    for label,p in [('anchor',anchor),('test',test)]:
+        for metric in ('rate_kbps','psnr_y_db','psnr_u_db','psnr_v_db'):
+            row[f'{label}_{metric}'] = p.get(metric)
+    if anchor['status'] == test['status'] == 'measured' and any(anchor[k] != test[k] for k in ('input_sha','cfg_sha','frames')):
+        raise ValueError('mismatched input or configuration')
+    return row
+
+def write_csv(path, rows):
+    fields = list(dict.fromkeys(k for row in rows for k in row))
+    with path.open('w', newline='') as f:
+        writer = csv.DictWriter(f, fields, lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('phase', choices=PANELS)
+    ap.add_argument('--runs',type=Path,default=ROOT/'runs/ts_amp')
+    ap.add_argument('--anchor-bins',type=Path,default=ROOT.parent/'HHI_TS_pred/build/anchor-sync-20261201/ts/bin')
+    ap.add_argument('--archive',type=Path,default=ROOT.parent/'HHI_baseline_fixed_2/experiments/anchors/anchor_bugfix_20261201/anchor_bugfix_20261201.csv')
+    ap.add_argument('--out',type=Path,required=True,help='new or separate derived results directory')
+    ap.add_argument('--partial', action='store_true', help='permit visibly incomplete interim output')
+    args=ap.parse_args()
+    frames,seqs,methods=PANELS[args.phase]
+    files, points, curves, qps, groups = {}, {}, [], [], []
+    for mode, folder, build in methods:
+        for seq in seqs:
+            for qp in QPS:
+                points[mode,seq,qp]=collect(args.runs.resolve(),args.phase,frames,seq,mode,folder,build,qp,args.anchor_bins.resolve(),files)
+    missing = [key for key, point in points.items() if point['status'] != 'measured']
+    if missing and not args.partial:
+        raise SystemExit(f'waiting for {len(missing)} points, first {missing[0]}')
+    comparisons=[('current',mode) for mode,_,_ in methods if mode!='current']
+    if args.phase=='prefix3':
+        comparisons += [('r16_median',m) for m in ('r16_axial','r16_rank2','r16_median_syntax','r16_median_quant','r8_complete_sparse_max')]
+        comparisons += [('r16_median_syntax','r16_median_quant'),
+                        ('r16_median_syntax','r16_median'), ('r16_median_quant','r16_median')]
+    for amode,tmode in comparisons:
+        summary=[]
+        for seq in seqs:
+            head=dict(phase=args.phase,sequence=seq,anchor=amode,test=tmode)
+            pair=[(points[amode,seq,q],points[tmode,seq,q]) for q in QPS]
+            rows=[matched(a,t) for a,t in pair]
+            curve=sequence_result(rows)
+            if curve['status']=='complete':
+                for name in ('enc_cpu_s','dec_cpu_s','enc_elapsed_s'):
+                    curve[f'{name}_ratio_pct']=100*sum(t[name] for a,t in pair)/sum(a[name] for a,t in pair)
+            curves.append(dict(head,**curve))
+            summary.append(curve)
+            qps.extend(dict(head,**qp_result(rows, qp)) for qp in QPS)
+        valid=[c for c in summary if c['status']=='complete']
+        g=dict(phase=args.phase,anchor=amode,test=tmode,sequences=len(seqs),complete=len(valid))
+        if len(valid)==len(seqs):
+            g.update({k:statistics.mean(c[k] for c in valid) for k in BD})
+            for key in ('enc_cpu_s','dec_cpu_s','enc_elapsed_s'):
+                g[f'{key}_ratio_pct']=100*sum(points[tmode,s,q][key] for s in seqs for q in QPS)/sum(points[amode,s,q][key] for s in seqs for q in QPS)
+        groups.append(g)
+    out=args.out
+    out.mkdir(parents=True,exist_ok=False)
+    write_csv(out/'rd_points.csv',list(points.values()))
+    write_csv(out/'sequence_bdrate.csv',curves)
+    write_csv(out/'qp_bdrate.csv',qps)
+    write_csv(out/'group_summary.csv',groups)
+    if args.phase=='lb150':
+        if sha(args.archive)!=ARCHIVE_SHA:
+            raise ValueError('unexpected repaired Current archive fingerprint')
+        files[str(args.archive)]=ARCHIVE_SHA
+        entries={r[0].strip():r[1:5] for r in csv.reader(args.archive.open(encoding='utf-8-sig')) if r and len(r)>9 and r[9].strip()=='pass'}
+        verified=[]
+        for seq in seqs:
+            for q in QPS:
+                p=points['current',seq,q]
+                archive=list(map(float,entries[f'{seq}.Q{q}.*.lb']))
+                k=('rate_kbps','psnr_y_db','psnr_u_db','psnr_v_db')
+                verified.append(dict(sequence=seq,qp=q,archive=','.join(map(str,archive)),
+                    local=','.join(str(p[x]) for x in k) if p['status']=='measured' else '',
+                    status=('exact' if archive==[p[x] for x in k] else 'different') if p['status']=='measured' else 'unfinished'))
+        write_csv(out/'archive_check.csv',verified)
+        if any(row['status'] == 'different' for row in verified):
+            raise ValueError(f'local Current differs from the repaired archive; inspect {out}/archive_check.csv')
+    (out/'sources.json').write_text(json.dumps(files,indent=2,ensure_ascii=False,sort_keys=True)+'\n')
+    for g in groups: print(g['anchor'],g['test'],g['complete'],g.get('bd_611_pct'))
+
+if __name__=='__main__':
+    main()

@@ -22,7 +22,7 @@ def main : IO Unit := do
   let mut w := 0
   let mut h := 0
   let mut done := 0
-  let mut mode := 0
+  let mut profile := Profile.median
   let mut active := false
   let mut bdpcm := false
   let mut coeffs : Array Nat := #[]
@@ -40,21 +40,26 @@ def main : IO Unit := do
       if done != w*h then fail "incomplete previous TU"
       w ← nat width
       h ← nat height
-      mode ← nat id
-      if w == 0 || h == 0 || mode < 1 || mode > 3 then fail "invalid geometry or rule"
+      profile ← match id with
+        | "1" => pure .median | "2" => pure .axial | "3" => pure .rank2
+        | "4" => pure .syntaxOnly | "5" => pure .quantOnly | _ => fail "unknown profile"
+      if w == 0 || h == 0 then fail "invalid geometry"
       bdpcm := bd != "0"
       active := ts == "1" && off == "0" && !bdpcm
       coeffs := Array.replicate (w*h) 0
       seen := Array.replicate (w*h) false
       done := 0
       blocks := blocks + 1
-    | ["C", key, signed, predicted, protect, cut, mapped, restored] =>
+    | ["C", key, signed, predicted, protect, cut, mapped, restored, quantPred, quantProtect] =>
       let k ← nat key
       if k ≥ w*h || seen[k]! then fail "invalid native scan"
       let q ← sint signed
       let cutoff := (← sint cut).toNat
       let hood := hoodAt (fun i => coeffs[i]!) w (k%w) (k/w)
-      let act := choose (if mode == 2 then .axial else .median) (mode == 3) active hood
+      let act := profileAction profile false active hood
+      let trial := profileAction profile true active hood
+      if trial.p != (← nat quantPred) || trial.protectOne != (quantProtect == "1") then
+        fail s!"trial mismatch at block {blocks}, row {fields}"
       let m := forward act q.natAbs cutoff bdpcm
       let a := inverse act (joinMagnitude (splitMagnitude m cutoff) cutoff) cutoff bdpcm
       if act.p != (← nat predicted) || act.protectOne != (protect == "1") ||

@@ -45,6 +45,16 @@ theorem greatest_supported (r : Rule) (h : Hood) :
 theorem upper_bound (r : Rule) (h : Hood) : predict r h ≤ max h.l h.u := by
   cases r <;> simp [predict] <;> omega
 
+def absDiff (a b : Nat) := (a-b) + (b-a)
+def localL1 (h : Hood) (p : Nat) := absDiff p h.l + absDiff p h.u + absDiff p h.d
+
+/-- The median minimizes the actual three-sample L1 loss. Moving its output incurs
+    at least the distance moved. This objective has no CABAC or source-distortion term. -/
+theorem median_l1 (h : Hood) (p : Nat) :
+    localL1 h (predict .median h) + absDiff p (predict .median h) ≤ localL1 h p := by
+  dsimp only [localL1, absDiff, predict]
+  omega
+
 /-- The caller resolves the same TU eligibility flag in the three codec paths.
     An inactive TU uses Current. Path cutoffs are 10, 2 or 0. -/
 def effective (r : Rule) (active : Bool) (h : Hood) : Nat :=
@@ -59,6 +69,26 @@ def choose (r : Rule) (rank2 active : Bool) (h : Hood) : Action :=
   let p := effective r active h
   let upper := max h.l h.u
   if active && rank2 && p ≤ 1 && upper > 2 then ⟨upper, true⟩ else ⟨p, false⟩
+
+inductive Profile where
+  | median | axial | rank2 | syntaxOnly | quantOnly
+  deriving DecidableEq, Repr
+
+/-- Target TU flag is transform skip, TS residual syntax enabled, BDPCM off.
+    The two ablations independently select the quantizer or syntax role. -/
+def profileAction (profile : Profile) (quantTrial target : Bool) (h : Hood) : Action :=
+  let roleEnabled := if quantTrial then profile != .syntaxOnly else profile != .quantOnly
+  choose (if profile = .axial then .axial else .median) (profile == .rank2) (target && roleEnabled) h
+
+theorem syntax_only_roles (h : Hood) (target : Bool) :
+    profileAction .syntaxOnly true target h = ⟨max h.l h.u, false⟩ ∧
+    profileAction .syntaxOnly false target h = profileAction .median false target h := by
+  simp [profileAction, choose, effective]
+
+theorem quant_only_roles (h : Hood) (target : Bool) :
+    profileAction .quantOnly false target h = ⟨max h.l h.u, false⟩ ∧
+    profileAction .quantOnly true target h = profileAction .median true target h := by
+  simp [profileAction, choose, effective]
 
 theorem choose_bound (r : Rule) (rank2 active : Bool) (h : Hood) :
     (choose r rank2 active h).p ≤ max h.l h.u := by
@@ -78,6 +108,10 @@ def unmapRank (act : Action) (m : Nat) : Nat :=
   else if act.p ≤ 2 ∨ m ≤ 1 then m
   else if m = 2 then act.p
   else if m ≤ act.p then m-1 else m
+
+theorem rank2_slots (p : Nat) (hp : 2 < p) :
+    mapRank ⟨p,true⟩ 1 = 1 ∧ mapRank ⟨p,true⟩ p = 2 := by
+  simp [mapRank]; omega
 
 theorem unmap_map (act : Action) (a : Nat) : unmapRank act (mapRank act a) = a := by
   rcases act with ⟨p,b⟩

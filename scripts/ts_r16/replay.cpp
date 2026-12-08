@@ -112,11 +112,14 @@ int main()
       int l, u;
       enc.neighTS(l, u, s, q.data());
       const int p = action.predictor < 0 ? std::max(std::abs(l),std::abs(u)) : action.predictor;
+      const auto trial = enc.r16ActionTS(mode(), s, q.data(), true);
+      const int qpPred = trial.predictor < 0 ? std::max(std::abs(l),std::abs(u)) : trial.predictor;
       const bool identity = bd || cutoff[s] <= 0;
       const int m = enc.deriveModCoeff(l,u,std::abs(q[pos]),identity,action.predictor,action.protect);
       const int a = identity ? m : dec.decDeriveModCoeff(l,u,m,partial.predictor,partial.protect);
       CHECK(a != std::abs(q[pos]), "Native inverse mismatch");
-      std::cout << "C " << pos << ' ' << q[pos] << ' ' << p << ' ' << action.protect << ' ' << cutoff[s] << ' ' << m << ' ' << a << '\n';
+      std::cout << "C " << pos << ' ' << q[pos] << ' ' << p << ' ' << action.protect << ' ' << cutoff[s] << ' ' << m << ' ' << a
+                << ' ' << qpPred << ' ' << trial.protect << '\n';
       prefix[pos] = a;
     }
     ++blocks;

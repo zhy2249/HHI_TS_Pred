@@ -1,0 +1,156 @@
+"""Verify native R16 syntax, Lean replay, real quantizer traces and the control decoders."""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+from results import ROOT, R16_MODE_NUMBERS, directory_name, pictures, sha
+
+LEAN = ROOT / 'lean'
+TOOLS = ROOT / 'scripts' / 'ts_r16'
+AXIOMS = (
+    'median_l1', 'greatest_supported', 'upper_bound', 'choose_bound', 'rank2_slots',
+    'unmap_map', 'map_unmap', 'inverse_forward', 'forward_inverse', 'legal_symbol', 'zero_iff',
+    'join_split', 'synchronized_step', 'scan_roundtrip', 'signed_reconstruction',
+    'syntax_only_roles', 'quant_only_roles',
+)
+
+
+def run(args, *, cwd=ROOT, mode=None, data=None, expected=True):
+    env = os.environ.copy()
+    env.pop('TS_FIXED_PREDICTOR', None)
+    if mode is not None:
+        env['TS_FIXED_PREDICTOR'] = mode
+    proc = subprocess.run(args, cwd=cwd, env=env, input=data, text=True, capture_output=True)
+    output = proc.stdout + proc.stderr
+    if (proc.returncode == 0) != expected:
+        raise RuntimeError(f"unexpected exit {proc.returncode} from {args}\n{output[-1400:]}")
+    return output
+
+
+def require(value, reason):
+    if not value:
+        raise ValueError(reason)
+
+
+def compile_switches(tmp):
+    probe = tmp / 'mode_probe'
+    cmd = ['c++', '-std=c++17', '-Wall', '-Wextra', '-Werror', '-Isource/Lib/CommonLib',
+           'scripts/ts_fixed_mode_probe.cpp', '-o', probe]
+    public = {'current': 0, **R16_MODE_NUMBERS}
+    for name, number in public.items():
+        run([*cmd, f'-DJVET_BJUT_TS_R16_MODE={number}'])
+        out = run([probe])
+        require(f'ACTUAL_MODE={name}\n' in out, f'compiled default {name}')
+        require('ACTUAL_MODE=current\n' in run([probe], mode='current'), 'Current override')
+        if number:
+            require(f'public={number}; runtime={name}; master=1; mode-bits=0' in out, 'banner')
+    run([*cmd, '-DJVET_BJUT_TS_FIXED_PREDICTOR=0'])
+    require('ACTUAL_MODE=current' in run([probe]), 'master-disabled default')
+    for name in R16_MODE_NUMBERS:
+        require('master is OFF' in run([probe], mode=name, expected=False), 'master gate')
+    for flags, diagnostic in [
+        (['-DJVET_BJUT_TS_R16_MODE=-1'], 'Invalid TS R16 mode'),
+        (['-DJVET_BJUT_TS_R16_MODE=6'], 'Invalid TS R16 mode'),
+        (['-DJVET_BJUT_TS_R16_MODE=1', '-DJVET_BJUT_TS_FIXED_PREDICTOR=0'], 'exclusive compiled default'),
+        (['-DJVET_BJUT_TS_R16_MODE=1', '-DJVET_BJUT_TS_R8_MODE=16'], 'exclusive compiled default'),
+    ]:
+        require(diagnostic in run([*cmd,*flags], expected=False), 'wrong compile-time rejection')
+    return dict(public_defaults=public, current_overrides=6, master_off_runtime_rejections=5,
+                invalid_or_conflicting_builds_rejected=4)
+
+
+def native_replay(runs, corpus, tmp):
+    vectors = run(['python3', TOOLS/'vectors.py', corpus])
+    require(vectors == (runs/'vectors.txt').read_text(), 'archived signed-q fixtures changed')
+    checker = ['lake', 'env', 'lean', '--run', 'CheckR16.lean']
+    report = {}
+    for mode in R16_MODE_NUMBERS:
+        native = run([runs/'release_v3/TsR16Replay'], mode=mode, data=vectors)
+        path = tmp / (mode + '.native')
+        path.write_text(native)
+        result = run(checker, cwd=LEAN, data=native).strip()
+        require(result.startswith('PASS blocks=253 positions=33892'), f'incomplete {mode} replay')
+        report[mode] = dict(result=result, transcript_sha256=sha(path))
+        if mode == 'r16_median':
+            lines = native.splitlines()
+            fields = lines[1].split()
+            fields[3] = str(int(fields[3])+1)
+            lines[1] = ' '.join(fields)
+            require('native mismatch' in run(checker, cwd=LEAN, data='\n'.join(lines)+'\n', expected=False),
+                    'checker accepted corrupted native predictor')
+    return report
+
+
+def quantizer_replay(runs):
+    results = {}
+    for mode, probe, release in [('r16_median','quant_probe','r16'), ('r16_axial','quant_probe','r16'),
+                                 ('r16_rank2','quant_probe_rank2','rank2')]:
+        sub = Path(directory_name(mode))/'LBeu_BasketballPass/LBeu_BasketballPass_QP37'
+        trace = runs/probe/sub
+        regular = runs/'dev'/release/sub
+        lines = [line for line in trace.with_suffix('.encode.log').read_text().splitlines()
+                 if line.startswith(('R16Q ', 'R16Q2 '))]
+        result = run(['lake','env','lean','--run','CheckR16.lean'], cwd=LEAN, data='\n'.join(lines)+'\n').strip()
+        require(len(lines)==768 and result.endswith('quant_lists=768'), f'trial coverage {mode}')
+        traced_sha = sha(trace.with_suffix('.bin'))
+        require(traced_sha == sha(regular.with_suffix('.bin')), 'quantizer observation changed bitstream')
+        protected = sum(line.startswith('R16Q2 ') and line.split()[6]=='1' for line in lines)
+        results[mode] = dict(result=result,protected_candidate_lists=protected,stream_sha256=traced_sha,
+                             trace_log_sha256=sha(trace.with_suffix('.encode.log')))
+    return results
+
+
+def cross_decode(runs, anchor):
+    checks = {}
+    for encoded, decoded, decoder in [
+        ('r16_median_syntax','r16_median',runs/'release_v1/DecoderApp'),
+        ('r16_median_quant','current',anchor/'DecoderApp'),
+    ]:
+        digests = []
+        for seq in ('BasketballPass','BQSquare'):
+            for qp in (22,27,32,37):
+                stem = runs/'dev/controls'/directory_name(encoded)/f'LBeu_{seq}'/f'LBeu_{seq}_QP{qp}'
+                stream = stem.with_suffix('.bin')
+                output = run([decoder, '-b', stream, '-dph', '1', '-o', ''], mode=decoded)
+                require(f'EXPERIMENT: TS_FIXED_PREDICTOR={decoded};' in output, 'cross decoder mode')
+                require(pictures(output,3,True)==pictures(stem.with_suffix('.encode.log').read_text(),3,False),
+                        f'cross decoder output {stream}')
+                digests.append(sha(stream))
+        checks[encoded] = dict(decoder_method=decoded, decoder_sha256=sha(decoder), streams=digests, matched_pictures=24)
+    expected = pictures((runs/'current_off/LB.enc.log').read_text(),5,False)
+    for name in ('r16_to_ref','ref_to_r16'):
+        require(pictures((runs/f'current_off/{name}.log').read_text(),5,True)==expected, 'Current cross-decode')
+    checks['current_off'] = dict(stream_sha256=sha(runs/'current_off/LB.bin'), matched_pictures_each_direction=5)
+    return checks
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--runs',type=Path,default=ROOT/'runs/ts_amp')
+    ap.add_argument('--corpus',type=Path,default=ROOT.parent/'HHI_TS_pred/runs/ts_rule_lab_20261026/corpus')
+    ap.add_argument('--anchor-bins',type=Path,default=ROOT.parent/'HHI_TS_pred/build/anchor-sync-20261201/ts/bin')
+    ap.add_argument('--out',type=Path,required=True)
+    args = ap.parse_args()
+    run(['lake','build'], cwd=LEAN)
+    run(['lake','env','lean','CheckR16.lean'],cwd=LEAN)
+    with tempfile.TemporaryDirectory() as directory:
+        tmp = Path(directory)
+        proof = tmp/'Axioms.lean'
+        proof.write_text('import TSPred.Supported\n' + ''.join(f'#print axioms TSPred.R16.{n}\n' for n in AXIOMS))
+        axioms = run(['lake','env','lean',proof],cwd=LEAN)
+        require('sorryAx' not in axioms and all(n in axioms for n in AXIOMS), 'incomplete proof audit')
+        report = dict(lean_version=run(['lake','env','lean','--version'],cwd=LEAN).strip(),
+                      axioms=axioms.splitlines(), switches=compile_switches(tmp),
+                      native=native_replay(args.runs,args.corpus,tmp), fixture_sha256=sha(args.runs/'vectors.txt'),
+                      quantizer=quantizer_replay(args.runs), cross_decode=cross_decode(args.runs,args.anchor_bins),
+                      negative_replay='altered native predictor rejected')
+    with args.out.open('x') as out:
+        json.dump(report,out,indent=2,ensure_ascii=False)
+        out.write('\n')
+    print(f'PASS {args.out}')
+
+if __name__ == '__main__':
+    main()

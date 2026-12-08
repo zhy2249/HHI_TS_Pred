@@ -1376,6 +1376,10 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
         r14Decision=cctx.prepareTsR14(scanPos,dstCoeff);
         action={r14Decision.predictor,0};
       }
+      else if (TsFixedPrediction::r16(TsFixedPrediction::mode()))
+      {
+        action = cctx.r16ActionTS(TsFixedPrediction::mode(), scanPos, dstCoeff, true);
+      }
       else { action=cctx.magnitudeActionTS(scanPos,dstCoeff); }
 #else
       const auto action=cctx.magnitudeActionTS(scanPos,dstCoeff);
@@ -1417,7 +1421,9 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
         {
           ++emitted[population];
           std::printf("R16Q2 %d %d %d %d %d %d %d", std::abs(srcCoeff[blkPos]), quantisationCoefficient,
-                      qBits, maxLog2TrDynamicRange, action.predictor, action.protect, m_testedLevels);
+                      qBits, maxLog2TrDynamicRange,
+                      action.predictor < 0 ? std::max(std::abs(rightPixel), std::abs(belowPixel)) : action.predictor,
+                      action.protect, m_testedLevels);
           for (int i = 0; i < m_testedLevels; ++i) { std::printf(" %u", coeffLevels[i]); }
           std::printf("\n");
         }

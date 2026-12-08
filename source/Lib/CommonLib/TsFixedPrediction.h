@@ -9,18 +9,20 @@
 
 namespace TsFixedPrediction
 {
+constexpr int r16SyntaxOnly = 136;
+constexpr int r16QuantOnly  = 137;
 inline const char *r16Name(int number)
 {
-  return number == 1 ? "r16_median" : number == 2 ? "r16_axial" : number == 3 ? "r16_rank2" : nullptr;
+  static constexpr const char *names[] = {"r16_median", "r16_axial", "r16_rank2", "r16_median_syntax", "r16_median_quant"};
+  return number >= 1 && number <= 5 ? names[number-1] : nullptr;
 }
 inline int r16Policy(const char *name)
 {
-  if (!std::strcmp(name, "r16_median")) { return 133; }
-  if (!std::strcmp(name, "r16_axial")) { return 134; }
-  if (!std::strcmp(name, "r16_rank2")) { return 135; }
+  for (int i = 1; i <= 5; ++i)
+    if (!std::strcmp(name, r16Name(i))) { return 132+i; }
   return 0;
 }
-inline bool r16(int policy) { return policy >= 133 && policy <= 135; }
+inline bool r16(int policy) { return policy >= 133 && policy <= r16QuantOnly; }
 
 inline const char *r15Name(int m)
 {
@@ -525,8 +527,12 @@ inline void announce()
   std::printf("TS predictor default: %s; selection: %s\n", defaultName(),
               std::getenv("TS_FIXED_PREDICTOR") ? "environment override" : "TypeDef.h default");
   if (r16(mode()))
+  {
     std::printf("TS R16 revision=spatial-support-v1; public=%d; runtime=%s; master=%d; mode-bits=0\n",
                 mode() - 132, name(), JVET_BJUT_TS_FIXED_PREDICTOR);
+    std::printf("TS R16 roles syntax=%s; RDOQ=%s\n",
+                mode() == r16QuantOnly ? "current" : name(), mode() == r16SyntaxOnly ? "current" : name());
+  }
   if (mode() >= 4 && mode() <= 8)
     std::printf("TS conditional revision=1; CU-QP<=32; confidence=2:1; decay=2; TU-local; integer-proxy\n");
   if (mode() >= 9 && mode() <= 12)
