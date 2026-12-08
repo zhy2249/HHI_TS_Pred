@@ -130,6 +130,10 @@ def main():
             capture='group_parents_'+scope
             check_derived('group_memory.py','group_memory_'+scope,['--source',args.results/capture/'identity.json',
                 '--transcript',args.runs/capture/'replay.txt'])
+        for scope in ('dev','race150'):
+            capture='group_parents_'+scope
+            check_derived('within_group.py','within_group_'+scope,['--source',args.results/capture/'identity.json',
+                '--raw',args.runs/capture])
 
     timing = {}
     for panel,directories in (('lb150',('timing','timing_original_current')),

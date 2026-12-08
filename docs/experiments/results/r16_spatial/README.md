@@ -12,6 +12,7 @@
 | [16 种四点父分配](parent_masks/uniform.csv) · [留一与事后下界](parent_masks/groups.csv) · [D 开发点迁移](mask_dev3/sequences.csv) | 56 个已编码父点，分别报告设计集、按序列留一和跨素材验证 |
 | [同一工作点的双父支配筛选](dominance_ce/groups.csv) · [逐点率与三分量质量差](dominance_ce/points.csv) · [开发点检查](dominance_dev3/groups.csv) | 允许整段重编两个父方法、先按零信令开销估计，列出双编码的时间 |
 | [相邻 CG 策略的机会](group_parents_dev/per_sequence.csv) · [保留历史的可达界](group_memory_dev/per_sequence.csv) · [九帧条件界](group_memory_independent/per_sequence.csv) | 原生逐 CG 顺序、全部变秩位置的真实 Q15 CF2/CF10 差分、Lean 因果模型和回放 |
+| [组内已解码系数的秩反馈](within_group_dev/per_sequence.csv) · [可执行状态检查](within_group_dev/identity.json) | 从本组第一次观测分歧之后才可选择，实际固定系数费用及条件下界 |
 | [精确二候选求值](binary_verification.json) | 16 项 Lean 性质、1,773 个真实状态和 230,400 个合成状态；C++ 两父决策、原生价格查询数和边界条件 |
 | [R16-13 稠密与稀疏、真实 TS-RDOQ 差分](minimax_sparse_verification.json) · [v8 发布兼容性](compat_v8.json) · [v9 模式开关矩阵](switches_v9.json) · [v9 共用语法验证](verification_v9.json) | 本地构建、开关和模型核验；按配置提供源程序与码流指纹 |
 | [非零位置分支比较](parent_costs_dev/per_sequence.csv) · [按分量及实际遍界](parent_costs_dev/strata.csv) | 控制流为实编 R8-17，冻结最终量化值和组入口代价，对照稠密分支中 R8-11 与 R8-17 的不同作用 |

@@ -1,0 +1,9 @@
+sequence,qp,groups,regular_nonzeros,different_ranks,groups_with_disagreement,groups_with_multiple,later_different_ranks,switched_different_ranks,rank_minus_17_q15,bound_minus_17_q15,oracle_minus_17_q15
+BasketballPass,22,145,264,4,4,0,0,0,0,0,0
+BasketballPass,27,157,174,4,4,0,0,0,0,0,-94269
+BasketballPass,32,58,83,3,3,0,0,0,0,0,-82959
+BasketballPass,37,52,46,0,0,0,0,0,0,0,0
+BQSquare,22,1824,2461,48,39,8,9,4,41943,-77915,-692107
+BQSquare,27,1206,1258,29,25,3,4,3,-167897,-254946,-596980
+BQSquare,32,866,995,34,27,5,7,3,121180,-30158,-612988
+BQSquare,37,437,751,27,19,7,8,1,-9734,-197742,-436960

@@ -9,3 +9,4 @@ public import TSPred.MinimaxDomain
 public import TSPred.PpsRegret
 public import TSPred.BinaryParents
 public import TSPred.GroupParents
+public import TSPred.WithinGroup

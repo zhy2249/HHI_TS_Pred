@@ -1,0 +1,13 @@
+{
+  "scope": "fixed q and native cutoff, state reset per CG",
+  "source_sha256": "4adb529b7c5763d7aeabe7a5ee9cbfd9e78577633b46cb0d0eed71321f77625c",
+  "checked": "PASS groups=4745 regular_nonzeros=6032",
+  "proofs": [
+    "'TSPred.R8Minimax.WithinGroup.bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.WithinGroup.rank_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.WithinGroup.causal' depends on axioms: [propext]",
+    "'TSPred.R8Minimax.WithinGroup.equal_prices' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.WithinGroup.chosen_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "altered_first_choice": "rejected"
+}
