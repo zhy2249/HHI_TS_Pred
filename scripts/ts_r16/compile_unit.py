@@ -1,4 +1,4 @@
-"""Compile one study translation unit and relink a private copy of an existing CMake release."""
+"""Relink selected study translation units into a private copy of an existing CMake release."""
 from pathlib import Path
 import re
 import shlex
@@ -17,19 +17,26 @@ def compiler_for(build, unit):
 
 
 def relink(build, raw, original, generated, targets):
-    cwd, compiler = compiler_for(build, original)
-    obj = raw/(original.name+'.o')
-    subprocess.run([*compiler,'-o',obj,'-c',generated],cwd=cwd,check=True)
-    name = 'lib'+original.parent.name+'.a'
-    archive = raw/name
-    shutil.copyfile(build/'lib'/name,archive)
-    subprocess.run(['ar','rcs',archive,obj],check=True)
+    relink_units(build,raw,[(original,generated)],targets)
+
+
+def relink_units(build, raw, units, targets):
+    replacements = {}
+    for original,generated in units:
+        cwd, compiler = compiler_for(build, original)
+        obj = raw/(original.name+'.o')
+        subprocess.run([*compiler,'-o',obj,'-c',generated],cwd=cwd,check=True)
+        name = 'lib'+original.parent.name+'.a'
+        arg = '../../../lib/'+name
+        if arg not in replacements:
+            replacements[arg] = raw/name
+            shutil.copyfile(build/'lib'/name,replacements[arg])
+        subprocess.run(['ar','rcs',replacements[arg],obj],check=True)
     for target in targets:
         app = build/'source/App'/target
         cmd = shlex.split((app/f'CMakeFiles/{target}.dir/link.txt').read_text())
         cmd[cmd.index('-o')+1] = str(raw/target)
-        arg = '../../../lib/'+name
-        if arg not in cmd:
-            raise ValueError(f'{target} does not link {name}')
-        cmd = [str(archive) if v == arg else v for v in cmd]
+        if not replacements.keys() <= set(cmd):
+            raise ValueError(f'{target} does not link every modified library')
+        cmd = [str(replacements.get(v,v)) for v in cmd]
         subprocess.run(cmd,cwd=app,check=True)

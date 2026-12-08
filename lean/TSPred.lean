@@ -18,3 +18,4 @@ public import TSPred.SuffixCut
 public import TSPred.RankCut
 public import TSPred.RiceTail
 public import TSPred.RiceCode
+public import TSPred.InterOwner

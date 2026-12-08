@@ -473,12 +473,16 @@ R16-14 按冻结的 v9 程序已完成 RaceHorses 的独立 150 帧四 QP。相�
 
 以未纠正 R8-17 为始终提交的父程序。对该分量的原始量化路径，若有晚期判据命中，则从同一 TU、系数/符号、像素和 CABAC 入口重新运行修正路径。两条路径分别使用原来的逆变换、滤波条件、实测失真、CABAC 估价和零残差竞争。记录相同/不同 q、两臂的 CBF、分数比特、SSE、原生代价及进入 TS 前的最优代价。重新执行父路径并核对 q、CBF、代价和输出。要求两条观察码流、逐图比特和重建均与冻结原父程序相同。在每条素材上均出现不同 q、两臂均有效且新代价同时小于原 TS 及进入 TS 前的最优代价，才考虑将双候选选择单独放入公开编码对照。观察覆盖编码搜索中的全部合格试算；超过当前分量的其它选择仍能淘汰这些 TU。
 
+BasketballPass QP27 的 44,496 次合格帧间分量试算中，143 次在父路径命中认证，8 次产生不同 q，均为亮度。8 次的分量代价都下降，但在这 8 次调用中原先已测的其它变换均更好。BQSquare QP37 的 5,326 次合格试算没有一次命中认证。两条实编更新过的临时状态都完整回放，最终 6 幅图像和两条码流与父程序相同。全部 143 次核对父 q、CBF、绝对值和、分数比特、失真、代价及认证次数；另对前 33 次分量分层试算核对五个像素区与公开 CABAC 状态指纹。Lean 重算 25 个分层样本的两侧 binary64 代价和严格比较。两臂在这些实际样本中均有效。规格另保留非首变换全零时的 MAX_DOUBLE 哨兵。内核证明在这两个已提供的原生代价中择优以及对既有最优值的改善条件。按登记门槛结束这个帧间双候选。[原生全数计数](results/r16_spatial/cf2_owner_dev/per_component.csv) · [双端身份和证明检查](results/r16_spatial/cf2_owner_dev/identity.json) · [可执行目标](../../lean/TSPred/InterOwner.lean)
+
+把四臂开发原始 POC 逐对对齐后，R8-17 的八个工作点中有四条流改变，这四条的码率/PSNR 或重建散列首次分歧都在首张 I 图像。Current 的四条改变流中，三条首次分歧在首张 I，BasketballPass QP22 在 POC 1。开发 R8-17 各点第一张 I 的比特占比，BasketballPass 为 83.5%～92.1%，BQSquare 为 87.5%～97.8%。同一组已完成的 RaceHorses R8-17 码流，取前三张时 I 占 71.49%～85.12%，取前九张时占 37.22%～53.86%，取全长 150 张时占 3.34%～7.49%。这些占比使用项目逐图编码比特，并逐点重算整段码率。后续图片还可能使用不同的重建参考；仅凭后续码率变化无法归因到帧间量化。留出四臂沿用同一逐图核验。[开发首个差异与比特](results/r16_spatial/cf2_onset_dev/first_difference.csv) · [相同完整码流的首帧占比](results/r16_spatial/cf2_onset_dev/race150_I_share.csv)
+
 ## 给脚本窗口的交接单
 
-1. 轮次目录 `ts_r16_spatial`。复现 R16-1 使用 `codex/ts-amplitude-rd@15a8ec203caa6d0758acb1e451c3e61e530003db`，方法表和源码映射见本报告。构建及结果保存在该轮的独立子目录。
-2. 新候选 `R16-14 → r16_pps_minimax_reject → JVET_BJUT_TS_R16_MODE=14`，实编源码 `59fba81`。R8-17（`r8_minimax`，R8 宏 17）与 R8-11（`r8_reject_sparse_max`，R8 宏 11）是独立机制对照。此前候选 `R16-1 → r16_median → JVET_BJUT_TS_FIXED_PREDICTOR=1, JVET_BJUT_TS_R16_MODE=1`。编解码日志都应有 `TS R16 revision=spatial-support-v1; public=1; runtime=r16_median; master=1; mode-bits=0`。正式构建关闭量化列表、额外候选观察与应用、解码重放等私有诊断开关。R8-16 是已有机制对照。
-3. 正式参考为修复版 `anchor_bugfix_20261201` 的只读 CSV 和配套工作簿，SHA256 见身份快照。测试使用 LBeu2，若另有必要补测参考，按项目约定走 LBeu1。所有输入、帧数、源码和实际工具配置须能与对应参考配对。
-4. 站点主矩阵为 LB C 四序列与 E 三序列，QP22/27/32/37，单方法 28 点。BasketballDrill/PartyScene 各 250 帧、BQMall 300 帧、RaceHorsesC 150 帧，FourPeople/Johnny/KristenAndSara 各 300 帧。两条本地 D 类完整曲线和三帧前缀分别独立登记。[逐点核对过的 28 项预检](results/r16_spatial/ce_preflight.csv)
-5. 使用站点模板、EncoderApp、DecoderApp 的独立副本及编译摘要；保存双端实际模式、QP、帧数、总码率、Y/U/V PSNR、峰值内存、编码和解码 CPU 秒、逐 POC MD5。按相同节点、并发和顺序记录计时。程序放在 `zhy_HHI/HHI/bin/ts_r16_spatial/`，码流、日志和回执放在同级 `zhy/ts_r16_spatial/` 下的对应子实验。
-6. 每组完成后刷新只属于该方法的工作簿副本，回传 `reports/`、原始 CSV、manifest、日志索引及回执。恢复时先核验程序指纹与有效完成标记。单 QP 替换和完整曲线分别汇总。
-7. 28 个站点任务目前完成本地参数及文件预检。本轮实际执行范围、通过项和仍需额外计算的范围见本报告实测部分。站点提交需有可用的原生 PSS/Slurm 环境；本机保留独立本地编解码入口。
+1. 轮次 `ts_r16_spatial`，隔离分支 `codex/ts-amplitude-rd`。正式参照方法 R8-17 源码为 `b29a351f86569426299fc79048560d5cbddbeaa1`。R16-1、R16-12、R16-14、双候选等价计算、晚期 CF2 分别使用 `15a8ec2`、`15c643c`、`59fba81`、`5817708`、`77e6d7a`。每个版本的完整提交、程序 SHA256、构建和阶段名见[冻结目录](results/r16_spatial/catalog.json)。
+2. `JVET_BJUT_TS_FIXED_PREDICTOR=1`。R8-17 用 `JVET_BJUT_TS_R8_MODE=17` 和 `r8_minimax`。R16 模式 1、12、14 分别为 `r16_median`、`r16_median_pps32`、`r16_pps_minimax_reject`，两端核对实际运行名与公开模式编号。双候选对照单独开 `JVET_BJUT_TS_R8_PAIR_EXACT_OPT=1`，两端检查 `TS R8 pair-exact=1`。量化对照在 Current 和 R8-17 各自单独开、关 `JVET_BJUT_TS_R16_RDOQ_CF2`，编码端开时须有 `TS R16 RDOQ-CF2=1; profiles=current,r8_minimax; mode-bits=0`。私有观察程序只用于指定复核。
+3. 修复 Current 为 `57cff82d05657681e6ea644447fcb8a72bef791d`。正式参考表 `anchor_bugfix_20261201.csv` 的 SHA256 为 `416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408`。候选走 LBeu2，需要重测同配置 Current 时走 LBeu1。另以真实 R8-17 曲线直接积分。每条独立计算 Y、U、V，再按 6:1:1 加权。
+4. 正式 LB C/E 为 BasketballDrill、PartyScene 250 帧，BQMall、FourPeople、Johnny、KristenAndSara 300 帧，RaceHorsesC 150 帧。QP 22/27/32/37，每方法 28 点。本机另列 RaceHorses 150 帧、BlowingBubbles 250 帧。R16-12 在 BlowingBubbles 新测全部四点，RaceHorsesC 和 Johnny 各新测两个高 QP 与一个 Current QP37 对照。两条低 QP 各自复用归档父流测值。量化四臂分别用 BasketballPass/BQSquare 三帧开发和 PartyScene/FourPeople 九帧留出，每组 32 点。两点影子检查使用此前登记的开发 QP。[完整矩阵预检](results/r16_spatial/ce_preflight.csv) · [独立启动入口](../../scripts/ts_r16/run_stage.py)
+5. 程序使用每版本独立的 EncoderApp、DecoderApp。发布版关闭诊断，记录两端启动行、完整命令、QP、帧数、总码率、Y/U/V PSNR、CPU/墙钟秒、峰值内存及逐 POC MD5。本机六个持续编码槽按物理核分配，复杂度另做固定核交错比较。站点程序放 `zhy_HHI/HHI/bin/ts_r16_spatial/<子实验>/`，运行数据放 `zhy/ts_r16_spatial/<子实验>/`。
+6. 每组完成后写独立工作簿副本，回传 reports、逐点 CSV、manifest、程序/码流指纹、日志索引和回执。混合曲线逐点标明来源，工作簿中只在本轮实测的格写新值。解码交叉验证、原生差分、完整重新编码及单 QP 替换各有独立明细。[结果索引](results/r16_spatial/README.md) · [工作簿生成入口](../../scripts/ts_r16/workbooks.py)
+7. 正式保留方法使用已收的 28 点原生回执。上述新增本地点按冻结矩阵实编和解码，已完成的测量以经过指纹核验的记录续跑。CE 整批新方法的 28 项仅完成站点预检。本机无原生 PSS/Slurm 入口，站点投递状态与本机实际结果分别登记。验收依次核对双端模式、每个 POC、逐序列完整四点、分量及复杂度。运行和恢复命令见本报告“复现与恢复”。

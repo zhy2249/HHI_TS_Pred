@@ -10,6 +10,9 @@ D_FULL = ['LBeu:D:RaceHorses']
 TRANSFER = ['LBeu:C:BasketballDrill', 'LBeu:E:KristenAndSara']
 # Each entry is a finite work unit. Jobs within it share a process pool.
 STAGES = {
+    # Two parent-preserving observer encodes reuse exact commands from their
+    # receipts. Their per-sequence QPs differ, so they use the native probe.
+    'probe-cf2-owner': None,
     'dev-current': ('dev/current', 'anchor', 'current', D_PREFIX, 3),
     'dev-spatial': ('dev/r16', 'release_v1', 'r16_median,r16_axial', D_PREFIX, 3),
     'dev-rank2': ('dev/rank2', 'release_v2', 'r16_rank2', D_PREFIX, 3),
@@ -68,6 +71,18 @@ def main():
     args = p.parse_args()
     if args.jobs < 1:
         p.error('--jobs must be positive')
+    if args.stage=='probe-cf2-owner':
+        from cf2_owner import CASES, sources
+        rows=sources()
+        if args.dry_run:
+            for seq,qp in CASES:
+                print(seq,qp,rows[seq,qp]['frames'],rows[seq,qp]['stream_sha'])
+        else:
+            subprocess.run([sys.executable,ROOT/'scripts/ts_r16/cf2_owner.py','capture',
+                            '--probe',args.binaries.resolve()/'cf2_owner_probe',
+                            '--runs',args.binaries.resolve(),'--raw',args.output.resolve()/'cf2_owner_cases'],
+                           cwd=ROOT,check=True)
+        return
     sub, version, modes, selectors, frames = STAGES[args.stage]
     out = args.output.resolve()/sub
     bins = args.anchor if version == 'anchor' else args.binaries/version

@@ -19,7 +19,7 @@ class Picture:
     psnr: tuple
     hashes: tuple
 
-def parse(row,runs):
+def parse(row,runs,fps=None):
     stem=runs/row['result']
     enc=stem.with_suffix('.encode.log')
     if row['status']!='measured' or sha(enc)!=row['encode_log_sha']: raise ValueError('changed original source')
@@ -34,7 +34,8 @@ def parse(row,runs):
             tuple(undouble(rd[i]) for i in (2,3,4)),tuple(h[1].split(','))))
     n=int(row['frames'])
     if len(frames)!=n or n!=int(row['md5_pocs']): raise ValueError('missing original MD5')
-    fps={'RaceHorses':30,'BlowingBubbles':50}[row['sequence']]
+    if fps is None:
+        fps={'RaceHorses':30,'BlowingBubbles':50}[row['sequence']]
     endpoint=[round(sum(p.bits for p in frames)*fps/(1000*n),4),
               *[round(sum(p.psnr[c] for p in frames)/n,4) for c in range(3)]]
     if endpoint!=[float(row[k]) for k in ('rate_kbps','psnr_y_db','psnr_u_db','psnr_v_db')]:

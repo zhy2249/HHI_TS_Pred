@@ -1,0 +1,4 @@
+sequence,qp,component,q_changed,invalid_parent,invalid_corrected,cbf_parent,cbf_corrected,cost_direction,strict_new_best,owners
+BasketballPass,27,0,0,0,0,1,1,0,0,134
+BasketballPass,27,0,1,0,0,1,1,-1,0,8
+BasketballPass,27,2,0,0,0,1,1,0,0,1

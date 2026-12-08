@@ -957,5 +957,32 @@
     },
     "archive": "runs/ts_amp/rice_codes_2337",
     "scope": "fixed original R8-17 remainder events, five native CABAC word roundtrips and component/actual cutoff accounting"
+  },
+  "inter_cf2_owner_probe": {
+    "source": "77e6d7a67e5af1ba58268627fb0f56ad44e25a9d",
+    "modified_units": {
+      "source/Lib/CommonLib/QuantRDOQ.cpp": "ee9b540cd39946395ca62da9b2d9a2f15e30ab09b40a7d30ddafc8002ef7273f",
+      "source/Lib/EncoderLib/InterSearch.cpp": "d471ac43e8cddc00f452c46b8546356d1ec405d72742591c37419603f1d3f5d7"
+    },
+    "headers": {
+      "cf2_owner_phase.h": "aa24339017084c0af12ef97ce23437af4d20fec696d5a2d186091027799211ab",
+      "cf2_owner_probe.h": "9ef55a54e50dd9822a958354a29ca9cddd327cda11e8fca12dbbd0cf9a1484fe",
+      "TsR16QuantBudget.h": "a4877ee832a3f5ce3255d3ca9df45743e773f388237fb82f92bc9e8ef30fa271"
+    },
+    "linked_archives": {
+      "libCommonLib.a": "17711cd61abb0463f3fd6f451af23a6f07133e7f763580b1dea4807b415a25ec",
+      "libEncoderLib.a": "09d6d967809d0be35bac23a5b4212f62e9410a73156b84f2253470a70259d6d6"
+    },
+    "encoder_sha256": "36dd7c9b4f45974707277e323cd689a1b5daee1a85373a6fbb8194cfbb4238fa",
+    "archive": "runs/ts_amp/cf2_owner_probe",
+    "registration": "b7edc66",
+    "stage": "probe-cf2-owner",
+    "cases": {
+      "BasketballPass": 27,
+      "BQSquare": 37
+    },
+    "frames": 3,
+    "parent": "r8_minimax",
+    "scope": "same-owner late-CF2 shadow; always restore and commit the original inter-component result"
   }
 }

@@ -1,0 +1,52 @@
+{
+  "probe": {
+    "source": "77e6d7a67e5af1ba58268627fb0f56ad44e25a9d",
+    "modified_units": {
+      "source/Lib/CommonLib/QuantRDOQ.cpp": "ee9b540cd39946395ca62da9b2d9a2f15e30ab09b40a7d30ddafc8002ef7273f",
+      "source/Lib/EncoderLib/InterSearch.cpp": "d471ac43e8cddc00f452c46b8546356d1ec405d72742591c37419603f1d3f5d7"
+    },
+    "headers": {
+      "cf2_owner_phase.h": "aa24339017084c0af12ef97ce23437af4d20fec696d5a2d186091027799211ab",
+      "cf2_owner_probe.h": "9ef55a54e50dd9822a958354a29ca9cddd327cda11e8fca12dbbd0cf9a1484fe",
+      "TsR16QuantBudget.h": "a4877ee832a3f5ce3255d3ca9df45743e773f388237fb82f92bc9e8ef30fa271"
+    },
+    "linked_archives": {
+      "libCommonLib.a": "17711cd61abb0463f3fd6f451af23a6f07133e7f763580b1dea4807b415a25ec",
+      "libEncoderLib.a": "09d6d967809d0be35bac23a5b4212f62e9410a73156b84f2253470a70259d6d6"
+    },
+    "encoder_sha256": "36dd7c9b4f45974707277e323cd689a1b5daee1a85373a6fbb8194cfbb4238fa"
+  },
+  "sources": [
+    {
+      "sequence": "BasketballPass",
+      "qp": 27,
+      "frames": 3,
+      "stream_sha256": "1d7facd027c189005630a3e9344c398b294f135c192cf34bc01397681eb4354b",
+      "parent_encoder": "52732f89e3848faa9f762f8f54a52e11623c8d0c00f0e8c9316c5ef221951888",
+      "native_decoder": "4bd65cf5d774dca58be46236d59278447eb974c84938bc0d9e6f9cea85d78c44",
+      "encode_log_sha256": "70046f0ee5efdc46a908e2e686eb3f99e959d6f3303c0100d63ab83da08abf78",
+      "decode_log_sha256": "1672f840034389cb042069856aad119edae73fbb2340c3e1cc5bf15d2062c698"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 37,
+      "frames": 3,
+      "stream_sha256": "32c604e085176767e9deb6f306120b2d286e8708adce89d34a311160e07c6ec3",
+      "parent_encoder": "52732f89e3848faa9f762f8f54a52e11623c8d0c00f0e8c9316c5ef221951888",
+      "native_decoder": "4bd65cf5d774dca58be46236d59278447eb974c84938bc0d9e6f9cea85d78c44",
+      "encode_log_sha256": "710ef8b8810a35cf7281c27ab756cfda77d5b3a497525251a24f12a362f87f22",
+      "decode_log_sha256": "ef24b0f75ef66513fbff83ebc473143fa5bde30116bed869fa007d0384ef89ec"
+    }
+  ],
+  "scope": "R8-17 separate inter TS, late CF2 shadow, always commit parent",
+  "lean_pairs": 25,
+  "readback_pictures": 6,
+  "negative_control": "rejected",
+  "proofs": [
+    "'TSPred.R16.InterOwner.offered' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.InterOwner.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.InterOwner.earlier_on_tie' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.InterOwner.improves_previous_search' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "both_materials_have_valid_new_best": false
+}
