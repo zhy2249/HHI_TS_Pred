@@ -1,0 +1,156 @@
+{
+  "probe": {
+    "source_sha256": "5c5942ec9abc0d22b1dd9b1ab6a2820b2fb5996bc7a58672656a2b36c3993ed8",
+    "binary_sha256": "57c9621019b126643b9e50e22ba3501b2548c3517a0f57e5548f5adca0ffb535",
+    "libraries": {
+      "libEncoderLib.a": "3e9e1098b7cf096c85aa08f95768d534bcbbc1317c8e77a6913ae891edf09337",
+      "libDecoderLib.a": "0425f2140ca63e047341a9e9a90cb311832452a9b0f7866085628f500da89ce8",
+      "libCommonLib.a": "704ecc2238109efd7d802a66a85063f02da195403443eff35cb1c8b11df6873d"
+    }
+  },
+  "source_sha256": "06aa6b8775002c8bfe849a7d721134f435838d22b3bc49c4d3e0a9a1ac8483b7",
+  "scope": "actual frozen parent EP events in all QPs, packaged remainders only, alternate codewords checked bit for bit",
+  "corrupt_word": "rejected",
+  "proofs": [
+    "'TSPred.R16.RiceCode.roundtrip' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.RiceCode.length_matches' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.RiceCode.suffix_fits' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.RiceCode.update_difference' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.RiceCode.minimum_on_prefix' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.RiceCode.same_step' depends on axioms: [propext]"
+  ],
+  "boundary": {
+    "groups": 32,
+    "events": 2190,
+    "checked": "PASS words=10950 groups=32",
+    "packed_bytes": {
+      "parent": 4442,
+      "lower": 4834,
+      "adaptive": 4470,
+      "bypass_up": 4412,
+      "regular_down": 4491
+    }
+  },
+  "points": [
+    {
+      "sequence": "RaceHorsesC",
+      "qp": 22,
+      "native_log_sha256": "5e9fe166a5506a7586a6010cb577c0c4f6b782a739f9750da289694bd0d0471c",
+      "groups": 2807,
+      "events": 92,
+      "checked": "PASS words=460 groups=2807",
+      "packed_bytes": {
+        "parent": 33,
+        "lower": 33,
+        "adaptive": 32,
+        "bypass_up": 37,
+        "regular_down": 33
+      }
+    },
+    {
+      "sequence": "RaceHorsesC",
+      "qp": 27,
+      "native_log_sha256": "736fb007813313fabf443ee37473f744f39838a21602a187151d35ef0d3fe406",
+      "groups": 1509,
+      "events": 30,
+      "checked": "PASS words=150 groups=1509",
+      "packed_bytes": {
+        "parent": 11,
+        "lower": 10,
+        "adaptive": 9,
+        "bypass_up": 12,
+        "regular_down": 10
+      }
+    },
+    {
+      "sequence": "RaceHorsesC",
+      "qp": 32,
+      "native_log_sha256": "0e874b726bfc3667efb743c914ddb66f45c3734f848ef758fbb7ed216d5904e9",
+      "groups": 646,
+      "events": 0,
+      "checked": "PASS words=0 groups=646",
+      "packed_bytes": {
+        "parent": 2,
+        "lower": 2,
+        "adaptive": 2,
+        "bypass_up": 2,
+        "regular_down": 2
+      }
+    },
+    {
+      "sequence": "RaceHorsesC",
+      "qp": 37,
+      "native_log_sha256": "85cf604effb8a55bff196be432eaf20a22c746b1d8835af1b281941456f82d8a",
+      "groups": 398,
+      "events": 0,
+      "checked": "PASS words=0 groups=398",
+      "packed_bytes": {
+        "parent": 2,
+        "lower": 2,
+        "adaptive": 2,
+        "bypass_up": 2,
+        "regular_down": 2
+      }
+    },
+    {
+      "sequence": "Johnny",
+      "qp": 22,
+      "native_log_sha256": "c9b00efb6eb14ecc48b60cd748fede48c9e3d0b15830b46782278d6e5769db98",
+      "groups": 668,
+      "events": 8,
+      "checked": "PASS words=40 groups=668",
+      "packed_bytes": {
+        "parent": 5,
+        "lower": 5,
+        "adaptive": 5,
+        "bypass_up": 5,
+        "regular_down": 5
+      }
+    },
+    {
+      "sequence": "Johnny",
+      "qp": 27,
+      "native_log_sha256": "933b00474d180575012bb65ab6572275a2809de2ff091887ddcf29d120148c6b",
+      "groups": 139,
+      "events": 7,
+      "checked": "PASS words=35 groups=139",
+      "packed_bytes": {
+        "parent": 4,
+        "lower": 3,
+        "adaptive": 4,
+        "bypass_up": 4,
+        "regular_down": 4
+      }
+    },
+    {
+      "sequence": "Johnny",
+      "qp": 32,
+      "native_log_sha256": "1b34b00828c4e94f9bddc5b0166f59c4dd48af75e0e0f9d83bad34b79b616e55",
+      "groups": 136,
+      "events": 0,
+      "checked": "PASS words=0 groups=136",
+      "packed_bytes": {
+        "parent": 2,
+        "lower": 2,
+        "adaptive": 2,
+        "bypass_up": 2,
+        "regular_down": 2
+      }
+    },
+    {
+      "sequence": "Johnny",
+      "qp": 37,
+      "native_log_sha256": "db2a70b55af3d09d5895229d141462b1304e06741f9d20aceee474c0a4f65daf",
+      "groups": 104,
+      "events": 0,
+      "checked": "PASS words=0 groups=104",
+      "packed_bytes": {
+        "parent": 2,
+        "lower": 2,
+        "adaptive": 2,
+        "bypass_up": 2,
+        "regular_down": 2
+      }
+    }
+  ]
+}

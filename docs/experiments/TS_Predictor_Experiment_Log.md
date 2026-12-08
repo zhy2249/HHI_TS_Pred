@@ -33,6 +33,8 @@ RaceHorses 150 帧的门控与纯 R8-17 四 QP 全部验收。R16-14 直接对 R
 
 第三遍余值商的两次重复置换在两个开发片段分别多 0、4 个 EP bin，单次历史多 8、106 个。留出及整段变化最多 3 个 bin。结束该置换，改检验在两种实际 Rice 码长之间选择的因果规则与固定参数对照。已封存字节统计探针的失败试验，采用真正的 EP 事件回调与原生估价器逐项互核。[整段分类型计数](results/r16_spatial/rice_tail_race150/per_sequence.csv) · [预先登记的码长比较](TS_Predictor_R16_20261208.md)
 
+直接改变 TS 第三遍 Rice 码的四种规则均未通过两个开发片段的固定 q 门槛。只在常规余值降低参数的规则在 BasketballPass、BQSquare 分别少 11、多 1 个 EP bin，完整 RaceHorses 少 56 个。五种策略已做原生 CABAC 打包、解包和 Lean 逐位核对。完整 RaceHorses 四点只有 255 个余值，限制了这个部位在原系数上的收益空间。[完整分项](results/r16_spatial/rice_codes_race150/per_sequence.csv) · [开发及边界码字](results/r16_spatial/rice_codes_dev/identity.json)
+
 ## 2026-12-04 · TS-RE1 首批十组回传
 
 本地收件目录由 `experiments/reports_re1/` 更名为 `experiments/test_ts_re1_LB_CE_B/`，28 个原件 SHA256 一致。新 CE 实测 272/560 点，RE1-01～09 收齐，RE1-10 缺两条序列共八点。新增 B 方法均为 0/20。独立 B_Current 新收到 BQTerrace QP22，与先前登记参考相同。三种方法超过此前修复版 CE 首位，R8-11 为 −0.131856%（3/7 序列改善），R8-16 为 −0.120534%（7/7），R6-4 为 −0.119325%（6/7）。R8-16 相对 R8-15 直接改善 −0.07479%，R8-10 相对整数 R6-4 直接退化 +0.03110%。R9-13 的五条已测序列为 +0.091837%，完整 CE 待回传。若追加 B，先验证 R8-16 的跨类别稳定性，保留 R6-4 作整数和计时对照。[分析报告](TS_Predictor_RE1_First_Results_20261204.md) · [可复算数据](results/ts_re1_20261204/README.md)

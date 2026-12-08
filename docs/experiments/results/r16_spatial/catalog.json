@@ -946,5 +946,16 @@
     "common_lib_sha256": "704ecc2238109efd7d802a66a85063f02da195403443eff35cb1c8b11df6873d",
     "archive": "runs/ts_amp/rice_tail_probe_2329",
     "scope": "native third-pass remainder events, cutoff 0/2/10, fixed R8-17 parent"
+  },
+  "rice_code_screen": {
+    "source_sha256": "5c5942ec9abc0d22b1dd9b1ab6a2820b2fb5996bc7a58672656a2b36c3993ed8",
+    "binary_sha256": "57c9621019b126643b9e50e22ba3501b2548c3517a0f57e5548f5adca0ffb535",
+    "libraries": {
+      "libEncoderLib.a": "3e9e1098b7cf096c85aa08f95768d534bcbbc1317c8e77a6913ae891edf09337",
+      "libDecoderLib.a": "0425f2140ca63e047341a9e9a90cb311832452a9b0f7866085628f500da89ce8",
+      "libCommonLib.a": "704ecc2238109efd7d802a66a85063f02da195403443eff35cb1c8b11df6873d"
+    },
+    "archive": "runs/ts_amp/rice_codes_2337",
+    "scope": "fixed original R8-17 remainder events, five native CABAC word roundtrips and component/actual cutoff accounting"
   }
 }
