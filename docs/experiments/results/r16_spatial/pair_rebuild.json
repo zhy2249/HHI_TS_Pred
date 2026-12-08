@@ -1,0 +1,63 @@
+{
+  "production_commit": "58177089c80d3f94da29e68fb3c09a18ea6dba82",
+  "tip_tree": "baf3d8e0c4ae95de0acc20abd11ff4d7a68cda06",
+  "translation_unit": "source/Lib/DecoderLib/CABACReader.cpp",
+  "diagnostic_lines": 29,
+  "changed_line_numbers": 29,
+  "binaries": {
+    "EncoderApp": {
+      "frozen": "5599c2710c485017414bbf8162ca8e144b351bb58476a1b56ad4d6704d22a751",
+      "reconstructed": "5599c2710c485017414bbf8162ca8e144b351bb58476a1b56ad4d6704d22a751",
+      "observer_tip": "003b1d57c1a10f7f3bd4c0ec2b58e26e8be9de9acf7822c9bd9660919b1fd295"
+    },
+    "DecoderApp": {
+      "frozen": "62f0536e214f1dc2e242cfd2afd98c925304f1a9fa1a904c0c40576c44388b2e",
+      "reconstructed": "62f0536e214f1dc2e242cfd2afd98c925304f1a9fa1a904c0c40576c44388b2e",
+      "observer_tip": "a712ddbfad4823310b717a025c57d3975a62ba9b9bee504705a54f1a29d05a0a"
+    }
+  },
+  "points": [
+    {
+      "sequence": "BasketballPass",
+      "qp": 27,
+      "frames": 3,
+      "stream_sha256": "1d7facd027c189005630a3e9344c398b294f135c192cf34bc01397681eb4354b",
+      "cross_decodes": 2,
+      "logs": [
+        {
+          "file": "BasketballPass_Q27.encode.log",
+          "sha256": "e1c4ca67b6a95eab6d04f01a708245b62189e6d2956a0c14ca92b24c2aa74db7"
+        },
+        {
+          "file": "BasketballPass_Q27.frozen.decode.log",
+          "sha256": "2a7aacef41c1ebcbdfb14199091ad20a33f39bc0281d95bed031274ffeb48300"
+        },
+        {
+          "file": "BasketballPass_Q27.tip.decode.log",
+          "sha256": "c6f23d98358e81cfb71b034dd38fae5a7f7d5d0853ee61aaf2a905f56b71eb20"
+        }
+      ]
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 32,
+      "frames": 3,
+      "stream_sha256": "251b67e801163428ad82e0e388845eb69227087af22ccf9fbb45b25a977f0fae",
+      "cross_decodes": 2,
+      "logs": [
+        {
+          "file": "BQSquare_Q32.encode.log",
+          "sha256": "4edf59e72eb6120e8fc3f1f6b1923b7113aaa6430b24cdfde480b68b5a13b627"
+        },
+        {
+          "file": "BQSquare_Q32.frozen.decode.log",
+          "sha256": "7db4ae54bcda48654b4781ea9b0fa21f765f292a73bbf41cf8ded8740bafc557"
+        },
+        {
+          "file": "BQSquare_Q32.tip.decode.log",
+          "sha256": "cac1aaa1587d0e9cfebd1908d420de32a517ea4c32326e4b21625ab5771d238a"
+        }
+      ]
+    }
+  ]
+}

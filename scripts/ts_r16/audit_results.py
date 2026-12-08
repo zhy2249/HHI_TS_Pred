@@ -11,7 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from results import WHOLE_PANELS, PANELS, ROOT, sha
-from workbooks import METRICS, TEMPLATE_SHA, key, measured_cells, verify
+from workbooks import TEMPLATE_SHA, measured_cells, verify
 
 
 def read_csv(path):
@@ -88,12 +88,7 @@ def main():
                     compare(panel/'picture_differences'/path.name,path)
                 sequence, _ = WHOLE_PANELS[phase]
                 for mode,_,_ in PANELS[phase][2]:
-                    expected = {}
-                    for row in points:
-                        if row['mode'] == mode:
-                            marker = (args.runs/row['result']).with_suffix('.done.json')
-                            timestamp = json.loads(marker.read_text())['result']['time']
-                            expected[key(row)] = (*[float(row[c]) for c in METRICS], 'pass', timestamp)
+                    expected = measured_cells((r for r in points if r['mode'] == mode), args.runs)
                     book = args.runs/'formal_workbooks'/phase/f'{mode}_{sequence}_D_LB.xlsm'
                     verify(book, args.template, expected)
                     books[str(book.relative_to(args.runs))] = sha(book)
@@ -160,8 +155,8 @@ def main():
             ('pps_r8_race150',('timing_vs_current','timing_vs_r8_minimax','timing_exact_parent')),
             ('pair_exact_race150',('timing',)), ('pps12_bubbles250',('timing_vs_current',))):
         for directory in directories:
-            key=panel+'/'+directory
-            timing[key]=audit_decoder_timing(args.results/key,WHOLE_PANELS[panel][1])
+            timing_path = panel+'/'+directory
+            timing[timing_path] = audit_decoder_timing(args.results/timing_path, WHOLE_PANELS[panel][1])
 
     frames = Counter(int(r['frames']) for r in unique.values())
     report = dict(distinct_measurements=len(unique), measurements_by_frames=dict(sorted(frames.items())),

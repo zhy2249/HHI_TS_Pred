@@ -344,6 +344,13 @@ python3 scripts/ts_r16/run_stage.py johnny-control37 --jobs 1
 python3 scripts/ts_r16/pps12_full.py ce --out runs/ts_amp/recheck_full_ce_pps12
 ```
 
+冻结的等价实现可在本机用同一工具链重建。取 `58177089` 的 `CABACReader.cpp` 重新生成目标文件，再与未改变的发布版对象链接，得到的 EncoderApp 和 DecoderApp 均与实际测点使用的程序逐字节相同。后续两项私有观察改动使该翻译单元 29 处错误诊断的源码行号改变。在相同发布宏下，规范化这 29 个行号后，两个版本的整份预处理文本相同。分支当前版本在 BasketballPass QP27、BQSquare QP32 各实编三帧，与冻结版的字节、每帧比特、十六进制 PSNR、MD5 和双向交叉读回均相符。原始记录保存在 `runs/ts_amp/frozen_repro_2141/`。下面命令使用新的输出目录。[复编指纹和六份日志](results/r16_spatial/pair_rebuild.json)
+
+```bash
+taskset -c 3 python3 scripts/ts_r16/rebuild_pair.py \
+  --raw runs/ts_amp/repeat_pair_build --out runs/ts_amp/repeat_pair_build_identity.json
+```
+
 ## 给脚本窗口的交接单
 
 1. 轮次目录 `ts_r16_spatial`。复现 R16-1 使用 `codex/ts-amplitude-rd@15a8ec203caa6d0758acb1e451c3e61e530003db`，方法表和源码映射见本报告。构建及结果保存在该轮的独立子目录。
