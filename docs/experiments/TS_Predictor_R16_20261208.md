@@ -97,6 +97,8 @@ RaceHorses 150 帧的四个本地 Current 码率和 Y/U/V PSNR 元组均与修�
 
 从相同八条完整码流按 POC 的真实比特数和二进制双精度 PSNR 重建各前缀，150 帧终点与编码器汇总一致。加权值在 3、16、32、64、96、150 帧依次为 −0.2320%、+0.1265%、−0.1863%、−0.0496%、+0.1451%、+0.0841%。同一序列完整固定系数重放覆盖 7,193 个最终 TS TU；四 QP 合计，中值对 Current 源的估计为 +274.36 比特，对中值自己选出的 q 和入口为 −2,141.63 比特。这个反差与完整编码的正 BD-Rate 可以同时成立。[前缀及终点](results/r16_spatial/lb150/windows/curves.csv) · [逐码流的原生重放](results/r16_spatial/fixedq_lb150/per_stream.csv)
 
+对这八个完整程序日志按低延时 GOP8 位置及十六进制 PSNR 再分解。四个 QP 上两种模式都从 POC0 出现重建差异，150 个 POC 的三个分量散列均与另一方法不同；同一物理画面在两方法中的 slice QP 均相等。QP22 总计仅少 48 比特，同时 Y/U/V 均改善；QP27 多 5,432 比特，平均 U 少 0.03796 dB。各 QP 的整段比特与三个平均 PSNR 可由原始 POC 精确复得，单个 POC 对跨 QP 的 BD-Rate 不作相加归因。[逐点重建差异与比特](results/r16_spatial/lb150/picture_differences/per_point.csv) · [GOP8 位置分解](results/r16_spatial/lb150/picture_differences/by_gop_position.csv)
+
 ## 已选系数、实际 CABAC 入口与 CU 对照
 
 观测解码器从每个真正入选的 TS TU 复制 CABAC 入口概率、完整有符号系数和扫描几何。Current、M、A、第二秩各自重走全部系数组、三遍语法和概率更新。每条码流的原生策略必须逐 bin 对上上下文 ID、值与分数，逐组对上遍界与常规预算，最后对上全部概率状态；该码流还须与原编码日志逐图三分量 MD5 相同。计量单位为 1/32768 估计比特，替换分支的末态只存于副本。因而此测量条件是当下流的已选系数与 TU 入口，不能累加成跨 TU 重新编码结果。[解码接入](../../source/Lib/DecoderLib/tsaudit/R16FixedQ.h) · [复算入口](../../scripts/ts_r16/fixedq.py)
@@ -293,6 +295,21 @@ python3 scripts/ts_r16/results.py pps_r8_race150 --out runs/ts_amp/recheck_race_
 ```
 
 本机这次恢复使用 `runs/ts_amp/after1921.py` 调度三项有限阶段，`watch_panels.py`、`finalize_r16.py`、`remaining_parent_costs.py` 负责已登记数据的核验。编码进程已停止而有新中断文件时，可用 `checkpoint.py --snapshot runs/ts_amp/interrupted_新时间` 另存部分数据，再按原公开程序从头恢复同一阶段。已完成的相同身份点由原批处理脚本复用。若已有一个对应编解码批次在运行，可用前述只读状态入口查看。[阶段和程序身份](results/r16_spatial/catalog.json) · [完整测点的重建与表格审计](../../scripts/ts_r16/audit_results.py)
+
+R16-14 与等价实现使用独立的 `release_v9`、`release_pair_v10`，主分支源码基线与程序 SHA256 在冻结目录。按所需阶段使用相同输入、不同的输出根。以下示例可复算短样本和固定 QP 分解。正式长度对应 `race-incumbent`、`race-pps-r8`、`race-pair14`。
+
+```bash
+python3 scripts/ts_r16/run_stage.py dev-pps-r8 --jobs 2 --dry-run
+python3 scripts/ts_r16/run_stage.py dev-pair14 --jobs 2 --dry-run
+python3 scripts/ts_r16/checkpoint.py
+python3 scripts/ts_r16/verify_pairs.py --raw runs/ts_amp/replica_pair_probe --out runs/ts_amp/replica_pair_check.json
+python3 scripts/ts_r16/parent_masks.py --reports runs/ts_amp/re1_received_1824 --out runs/ts_amp/replica_masks
+python3 scripts/ts_r16/ce_complexity.py --next10 runs/ts_amp/next10_received_1851 \
+  --re1 runs/ts_amp/re1_received_1824 --re2 runs/ts_amp/re2_received_1851/rd-points.csv \
+  --out runs/ts_amp/replica_complexity
+```
+
+本机这批的 `after_pair.py` 在三组既定占用释放后最多取得两个物理核，并核验两条开发序列、再编码完整 RaceHorses；`final_group_tests.py` 在已核验实流上重放分组机会。完成全部有限编码和观察后，`finalize_r16.py` 才进入单核运行的交错计时及最终复算。上述三个本机调度器保存在 `runs/ts_amp/`。检查路径、参数、有限阶段和各表的普适入口可见 [阶段执行脚本](../../scripts/ts_r16/run_stage.py) · [结果复算与计时审计](../../scripts/ts_r16/audit_results.py)。
 
 ## 给脚本窗口的交接单
 

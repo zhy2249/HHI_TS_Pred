@@ -3,6 +3,8 @@ import argparse
 from collections import Counter
 import csv
 import json
+import math
+import statistics
 from pathlib import Path
 import subprocess
 import sys
@@ -15,6 +17,31 @@ from workbooks import METRICS, TEMPLATE_SHA, key, verify
 def read_csv(path):
     with path.open() as f:
         return list(csv.DictReader(f))
+
+
+def audit_decoder_timing(directory, frames):
+    trials = read_csv(directory/'trials.csv')
+    summary = json.loads((directory/'summary.json').read_text())
+    stored = {int(r['qp']):r for r in read_csv(directory/'per_qp.csv')}
+    base,test = summary['anchor'],summary['test']
+    order = (base,test,test,base,test,base,base,test)
+    if len(trials)!=32 or summary['matched_pictures']!=len(trials)*frames:
+        raise ValueError(f'wrong timing sample size {directory}')
+    sums = [0.0,0.0]
+    for q in (22,27,32,37):
+        rows = [r for r in trials if int(r['qp'])==q]
+        if [(r['mode'],int(r['order']),int(r['matched_pocs'])) for r in rows]!=[(m,i+1,frames) for i,m in enumerate(order)]:
+            raise ValueError(f'unbalanced decoder timing {directory}')
+        for i,mode in enumerate((base,test)):
+            median = statistics.median(float(r['decoder_cpu_s']) for r in rows if r['mode']==mode)
+            key = 'anchor_median_s' if i==0 else 'test_median_s'
+            if median!=float(stored[q][key]):
+                raise ValueError(f'wrong per-QP timing {directory}')
+            sums[i]+=median
+    if not math.isclose(100*sums[1]/sums[0],summary['ratio_pct'],abs_tol=1e-10):
+        raise ValueError(f'decoder timing ratio {directory}')
+    return dict(trials=len(trials),matched_pictures=summary['matched_pictures'],
+                ratio_pct=summary['ratio_pct'],trials_sha256=sha(directory/'trials.csv'))
 
 
 def main():
@@ -56,6 +83,9 @@ def main():
                 run('windows.py', '--results', copy, '--runs', args.runs, '--out', copy/'windows')
                 for path in (copy/'windows').iterdir():
                     compare(panel/'windows'/path.name, path)
+                run('picture_differences.py','--panel',copy,'--runs',args.runs,'--out',copy/'picture_differences')
+                for path in (copy/'picture_differences').iterdir():
+                    compare(panel/'picture_differences'/path.name,path)
                 sequence, _ = WHOLE_PANELS[phase]
                 for mode,_,_ in PANELS[phase][2]:
                     expected = {}
@@ -81,11 +111,40 @@ def main():
             '--runs',args.runs,'--out',temp/second)
         compare(args.results/second,temp/second)
 
+        def check_derived(script, name, extra):
+            dest=temp/name
+            run(script,*extra,'--out',dest)
+            for file in dest.iterdir():
+                compare(args.results/name/file.name,file)
+
+        re1=args.runs/'re1_received_1824'
+        check_derived('ce_complexity.py','ce_complexity',['--next10',args.runs/'next10_received_1851',
+            '--re1',re1,'--re2',args.runs/'re2_received_1851/rd-points.csv'])
+        check_derived('parent_masks.py','parent_masks',['--reports',re1,'--registered',args.results/'re1_halves'])
+        check_derived('parent_dominance.py','dominance_ce',['--reports',re1])
+        for scope,panel in (('dev3','dev_pps_r8_3'),('race150','pps_r8_race150')):
+            check_derived('parent_dominance.py','dominance_'+scope,['--panel',temp/panel,'--runs',args.runs])
+            proof=['--parent-check',args.results/'pps_r8_full_verification.json'] if scope=='race150' else []
+            check_derived('mask_transfer.py','mask_'+scope,['--panel',temp/panel,'--training',temp/'parent_masks','--runs',args.runs,*proof])
+        for scope in ('dev','independent','race150'):
+            capture='group_parents_'+scope
+            check_derived('group_memory.py','group_memory_'+scope,['--source',args.results/capture/'identity.json',
+                '--transcript',args.runs/capture/'replay.txt'])
+
+    timing = {}
+    for panel,directories in (('lb150',('timing','timing_original_current')),
+            ('bubbles250',('timing','timing_original_current')),
+            ('pps_r8_race150',('timing_vs_current','timing_vs_r8_minimax','timing_exact_parent')),
+            ('pair_exact_race150',('timing',))):
+        for directory in directories:
+            key=panel+'/'+directory
+            timing[key]=audit_decoder_timing(args.results/key,WHOLE_PANELS[panel][1])
+
     frames = Counter(int(r['frames']) for r in unique.values())
     report = dict(distinct_measurements=len(unique), measurements_by_frames=dict(sorted(frames.items())),
                   matched_original_pictures=sum(n*f for f,n in frames.items()),
                   paired_encoder_cpu_hours=sum(float(r['enc_cpu_s']) for r in unique.values())/3600,
-                  matched_tables=files, checked_template_sha256=TEMPLATE_SHA, checked_workbooks=books)
+                  matched_tables=files, interleaved_decoder_timings=timing, checked_template_sha256=TEMPLATE_SHA, checked_workbooks=books)
     with args.out.open('x') as f:
         json.dump(report, f, indent=2)
         f.write('\n')

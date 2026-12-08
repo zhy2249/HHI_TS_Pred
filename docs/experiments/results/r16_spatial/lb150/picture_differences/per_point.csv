@@ -1,0 +1,5 @@
+sequence,qp,anchor,test,pictures,first_changed_poc,last_changed_poc,same_reconstruction_pocs,same_bits,same_slice_qp,anchor_bits,test_bits,delta_bits,same_y_recon_pocs,same_u_recon_pocs,same_v_recon_pocs,mean_delta_psnr_y_db,mean_delta_psnr_u_db,mean_delta_psnr_v_db
+RaceHorses,22,current,r16_median,150,0,149,0,0,150,4729824,4729776,-48,0,0,0,0.005715631728677977,0.012666535990686801,0.00987536246593867
+RaceHorses,27,current,r16_median,150,0,149,0,1,150,2035392,2040824,5432,0,0,0,0.004882257303347899,-0.03795915774426438,0.020801917057902936
+RaceHorses,32,current,r16_median,150,0,149,0,2,150,920376,921864,1488,0,0,0,0.00389909718324643,0.034435993239174394,-0.03657135093661215
+RaceHorses,37,current,r16_median,150,0,149,0,5,150,439752,437536,-2216,0,0,0,-0.008921121819277384,-0.018002177498142563,0.08016387561803678
