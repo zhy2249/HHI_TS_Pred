@@ -1,0 +1,5 @@
+sequence,mode,groups,positions,certified,certified_nonzero,certified_rank_above_one
+BQSquare,current_cf2,3807,60912,209,133,97
+BQSquare,r8_minimax_cf2,4024,64384,225,127,88
+BasketballPass,current_cf2,528,8448,19,9,6
+BasketballPass,r8_minimax_cf2,399,6384,23,11,7

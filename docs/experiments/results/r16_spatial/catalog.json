@@ -601,6 +601,48 @@
       ],
       "purpose": "native four-arm group-interior CF2 scoring ablation with archived paired parents",
       "status_source": "*.done.json and matching per-picture encoder/decoder MD5"
+    },
+    "held-cf2-parents": {
+      "directory": "held_cf2/parents",
+      "binary_source": "release_v7",
+      "modes": [
+        "current",
+        "r8_minimax"
+      ],
+      "selectors": [
+        "LBeu:C:PartyScene",
+        "LBeu:E:FourPeople"
+      ],
+      "frames": 9,
+      "qps": [
+        22,
+        27,
+        32,
+        37
+      ],
+      "purpose": "prespecified independent four-arm CF2 validation after the development contrast passed",
+      "status_source": "new native measurements, immutable binaries, both application logs and per-picture hashes"
+    },
+    "held-cf2-new": {
+      "directory": "held_cf2/new",
+      "binary_source": "release_cf2_v11",
+      "modes": [
+        "current",
+        "r8_minimax"
+      ],
+      "selectors": [
+        "LBeu:C:PartyScene",
+        "LBeu:E:FourPeople"
+      ],
+      "frames": 9,
+      "qps": [
+        22,
+        27,
+        32,
+        37
+      ],
+      "purpose": "prespecified independent four-arm CF2 validation after the development contrast passed",
+      "status_source": "new native measurements, immutable binaries, both application logs and per-picture hashes"
     }
   },
   "measurement": {

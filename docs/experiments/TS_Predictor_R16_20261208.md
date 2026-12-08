@@ -6,7 +6,7 @@
 
 2026-12-08 22:52。R8-17 在 60 个已验收完整站点 C/E 方法中均值最低，6:1:1 为 −0.132448%，编码、解码时间分别为修复版 Current 的 116.99%、109.77%。独立 D 类全长实编的 R16-1 在 RaceHorses 和 BlowingBubbles 为 +0.084120%、+0.054320%。R16-12 从真实父工作点取出的两条全长曲线为 −0.031212%、−0.111487%，八条所选流经门控解码器核验；正在独立重编 BlowingBubbles 四点和 RaceHorsesC、Johnny 的高 QP。R16-13 在独立九帧样本上对 R8-17 为 +0.021126%。R16-14 在完整 RaceHorses 实编对 Current 为 +0.079727%，对独立实编 R8-17 为 +0.011986%；按已见站点父曲线组成的七条 C/E 为 −0.167593%。[正式站点比较](results/r16_spatial/ce_complexity/groups.csv) · [整段 D 类实编](results/r16_spatial/formal_summary.csv) · [门控和父流交叉读回](results/r16_spatial/pps_equivalence.csv)
 
-TS-RDOQ 的新阶段按真实两遍边界修正局部估价。原估价过早进入完全旁路的修正已实现，正在开发四臂上实编。对另一种原估价仍为 CF10 的情况，Lean 已给出基于剩余位置数和已知前缀的充要判定。两种方法在 16 条原父流上分别核对了 500 和 569 个确定为 CF2 的位置。两类私有影子试验各重编四条三帧流，在同一实际候选序列上比较保留的量化幅度及原生 double 代价。[跨组试算](results/r16_spatial/quant_budget_dev/per_sequence.csv) · [原估价为旁路](results/r16_spatial/cf2_state_dev/per_sequence.csv) · [原估价为 CF10](results/r16_spatial/suffix_cut_dev/per_sequence.csv)
+TS-RDOQ 的新阶段按真实两遍边界修正局部估价。原估价过早进入完全旁路的修正已完成开发四臂实编。在 Current 上使两序列平均退化 +0.105102%，与 R8-17 配合时直接对 R8-17 改善 −0.085052%，已启动下一阶段的独立素材安排。对另一种原估价仍为 CF10 的情况，Lean 已给出基于剩余位置数和已知前缀的充要判定。两种方法在 16 条原父流上分别核对了 500 和 569 个确定为 CF2 的位置。两类私有影子试验各重编四条三帧流，在同一实际候选序列上比较保留的量化幅度及原生 double 代价。[跨组试算](results/r16_spatial/quant_budget_dev/per_sequence.csv) · [原估价为旁路](results/r16_spatial/cf2_state_dev/per_sequence.csv) · [原估价为 CF10](results/r16_spatial/suffix_cut_dev/per_sequence.csv)
 
 ## 参考身份与实际编码路径
 
@@ -394,6 +394,21 @@ R16-14 按冻结的 v9 程序已完成 RaceHorses 的独立 150 帧四 QP。相�
 固定两条开发序列 QP22 的 Current+修正和 R8-17+修正：每次触发时保存实际生产打分，在同一输入和有序候选上调用原完全旁路打分器，冻结其它上下文并丢弃影子结果。按分量统计触发、变零、变非零和两种非零幅度之间的改变。从每条码流的各分量、各类选优分层最多取 40 例，将原始幅度、量化步长、整数截断边界、分数比特、两项 double 系数和原生返回值逐项交给 Lean。每个观察程序产生的码流和三帧重建必须与对应冻结程序完全相同。记录单次估价选择及其后续闭环结果，能够区分量化器是否真正使用了纠正的价格和该变化是否传至最终码流。
 
 `CF2Price` 对两个真实分支实现有限或普通 Rice 长度、Q15 价格、零的提前返回、有序候选和 binary64 乘加次序。显著性开销按原程序保留在返回值中。非负有限 IEEE binary64 的位表示按无符号整数排序，Lean 证明给定的候选及初始项中返回值价最低、同价保留先出现者。机器范围和原生浮点比较在每个实际样本单独检查。其结论仅限单次固定上下文的原生近似目标；TS-RDOQ 之后仍执行整组、整 TU 和模式选择。[打分规格](../../lean/TSPred/CF2Price.lean) · [实际状态验证程序](../../lean/CheckCF2Price.lean) · [原生量化调用及采样入口](../../scripts/ts_r16/cf2_price.py)
+
+### 两种映射与组内估价的四臂开发实编
+
+同一对开发序列各取三帧、四 QP，16 个新增修正点与 16 个原生父点构成完整四臂。Current 单用纠正后，BasketballPass 和 BQSquare 分别为 +0.011253%、+0.198950%。R8-17 加纠正直接对原 R8-17，分别为 −0.337252%、+0.167148%，两序列等权 −0.085052%。直接对修复 Current，新组合两序列为 −0.109412%、−0.276730%，等权 −0.193071%。以下为逐分量重新积分后等权，同时保留该批原始 CPU 秒的总和比值；原程序的实编时主机负载不同。
+
+| 对照与试验 | Y | U | V | 6:1:1 | 编码 CPU | 解码 CPU |
+|---|---:|---:|---:|---:|---:|---:|
+| Current 对 Current+修正 | +0.06306% | −0.24258% | +0.70506% | +0.10510% | 108.58% | 112.64% |
+| Current 对 R8-17 | −0.14699% | −0.12516% | +0.19753% | −0.10120% | 155.84% | 145.94% |
+| Current 对 R8-17+修正 | +0.01292% | −0.99440% | −0.62771% | −0.19307% | 116.68% | 109.14% |
+| R8-17 对 R8-17+修正 | +0.16125% | −0.86337% | −0.78456% | −0.08505% | 74.87% | 74.79% |
+
+32 条流用另一版本的相同语法解码，96 帧 MD5 全部相同。新程序的已提交 TU 中，两种映射合计 8,758 个 CG、140,128 个位置，476 次认证全部与真实 CF2 遍界一致。六组编译开关组合符合预期，整数界定理已通过内核复检。[原始点](results/r16_spatial/dev_cf2_3/rd_points.csv) · [逐序列](results/r16_spatial/dev_cf2_3/sequence_bdrate.csv) · [四臂同 QP 交互](results/r16_spatial/dev_cf2_3/factorial_qp.csv) · [真实新流遍界](results/r16_spatial/cf2_changed_dev/per_sequence.csv) · [交叉解码及开关](results/r16_spatial/cf2_cross_dev.json)
+
+开发直接比较满足预定的平均改善条件，同时出现 BQSquare 的 Y 退化，故进入事先登记的 PartyScene 与 FourPeople。每条各九帧、四 QP，两个原父程序配置和两个对应修正均独立实编，共 32 点。复用源码和数据维持相同配置，用原父流和新流双向核验。这个阶段检验跨素材保持情况；进入更长阶段需要留出集呈现可复现的直接收益。恢复入口为 `run_stage.py held-cf2-parents`、`run_stage.py held-cf2-new` 和 `results.py held_cf2_9`。本机用已列名、限时的空闲核调度，宏、内容、QP 和回执独立存放。[有限阶段与指纹](results/r16_spatial/catalog.json) · [本机空闲核调度](../../scripts/ts_r16/spare_stages.py)
 
 ### 完整 RaceHorses 对照与误差随帧数的变化
 

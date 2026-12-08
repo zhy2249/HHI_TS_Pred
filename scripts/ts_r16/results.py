@@ -65,6 +65,9 @@ PANELS = {
         ('r16_pps_minimax_reject_exact','pps_r8_race/exact','release_pair_v10'))),
     'independent_pps9': (9, ('RaceHorsesC','Johnny'), (
         ('current','independent_pps','release_v7'), ('r16_median_pps32','independent_pps','release_v7'))),
+    'held_cf2_9': (9, ('PartyScene','FourPeople'), (
+        ('current','held_cf2/parents','release_v7'), ('r8_minimax','held_cf2/parents','release_v7'),
+        ('current_cf2','held_cf2/new','release_cf2_v11'), ('r8_minimax_cf2','held_cf2/new','release_cf2_v11'))),
     'dev_cf2_3': (3, ('BasketballPass','BQSquare'), (
         ('current','dev/current','anchor'), ('r8_minimax','dev/incumbent','release_v7'),
         ('current_cf2','dev/cf2','release_cf2_v11'), ('r8_minimax_cf2','dev/cf2','release_cf2_v11'))),
@@ -291,7 +294,7 @@ def main():
     if args.phase in ('dev_ibc3','transfer_ibc3'):
         comparisons += [('r16_median_ibc','r16_median'), ('r16_median_nonibc','r16_median'),
                         ('r16_median_ibc','r16_median_nonibc')]
-    if args.phase=='dev_cf2_3':
+    if args.phase in ('dev_cf2_3','held_cf2_9'):
         comparisons += [('r8_minimax','r8_minimax_cf2'),('current_cf2','r8_minimax_cf2'),
                         ('r8_minimax','current_cf2')]
     if args.phase=='extra3':
@@ -325,14 +328,14 @@ def main():
     if args.phase=='independent_sparse9' and not missing:
         identity=paired_picture_identity(args.runs,points,seqs,frames,('r8_minimax','r16_minimax_sparse_min'))
         write_csv(out/'paired_picture_identity.csv',identity)
-    if args.phase in ('dev_ibc3','transfer_ibc3','sparse_minimax3','dev_cf2_3'):
+    if args.phase in ('dev_ibc3','transfer_ibc3','sparse_minimax3','dev_cf2_3','held_cf2_9'):
         interactions = []
         modes = ('current','r16_median_ibc','r16_median_nonibc','r16_median')
         difference = 'both_minus_ibc_minus_nonibc_plus_current_'
         if args.phase=='sparse_minimax3':
             modes = ('r8_raw_sparse_max','r8_raw_sparse_min','r8_minimax','r16_minimax_sparse_min')
             difference = 'combined_minus_sparse_min_minus_minimax_plus_raw_max_'
-        if args.phase=='dev_cf2_3':
+        if args.phase in ('dev_cf2_3','held_cf2_9'):
             modes = ('current','current_cf2','r8_minimax','r8_minimax_cf2')
             difference = 'combined_minus_cf2_minus_minimax_plus_current_'
         for seq in seqs:
