@@ -49,13 +49,14 @@ def scores(run, method, scope, points, basis):
     return rows
 
 
-def panel(points):
-    prior = history()
+def panel(points, catalog=CATALOG, prior=None):
+    if prior is None:
+        prior = history()
     by_run = defaultdict(list)
     for row in points:
         by_run[row["run_id"]].append(row)
     rates, overview = [], []
-    for spec in read_csv(CATALOG):
+    for spec in read_csv(catalog):
         run, name, scope = spec["row_id"], spec["experiment"], spec["scope"]
         records = by_run[run]
         result = scores(run,name,scope,records,"new")
