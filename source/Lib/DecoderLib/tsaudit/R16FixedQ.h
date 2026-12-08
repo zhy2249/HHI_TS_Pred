@@ -3,6 +3,7 @@
 #pragma once
 #include "Replay.h"
 #include <iostream>
+#include <map>
 #include <memory>
 
 namespace R16FixedQ
@@ -34,6 +35,7 @@ class Collector
 {
   std::unique_ptr<TsAudit::Snapshot> m_block;
   std::array<std::array<Totals, NUMBER_OF_PREDICTION_MODES>, 3> m_totals{};
+  std::map<int, uint64_t> m_ppsInitialQps;
   uint64_t m_visited = 0, m_bdpcm = 0, m_checked = 0;
   size_t m_native = 0;
 
@@ -88,7 +90,12 @@ public:
     if (m_native == 5) { nativeAction = kind == MODE_INTRA ? 1 : 0; }
     if (m_native == 6) { nativeAction = kind == MODE_IBC ? 1 : 0; }
     if (m_native == 7) { nativeAction = kind != MODE_IBC ? 1 : 0; }
-    if (m_native == 8) { nativeAction = 26 + tu.cu->slice->m_pps->m_picInitQPMinus26 >= 32 ? 1 : 0; }
+    if (m_native == 8)
+    {
+      const int initialQp = 26 + tu.cu->slice->m_pps->m_picInitQPMinus26;
+      ++m_ppsInitialQps[initialQp];
+      nativeAction = initialQp >= 32 ? 1 : 0;
+    }
     auto &total = m_totals[comp][kind];
     std::array<uint64_t, 4> rates{};
     for (size_t i = 0; i < actions.size(); ++i)
@@ -119,6 +126,7 @@ public:
         for (auto rate : t.fractionalBits) { std::cout << ' ' << rate; }
         std::cout << ' ' << t.medianLower << ' ' << t.medianHigher << ' ' << t.gain << ' ' << t.loss << '\n';
       }
+    for (const auto &[qp, count] : m_ppsInitialQps) { std::cout << "@R16PPS " << qp << ' ' << count << '\n'; }
     std::cout << "@R16FIXEDQ_END " << sources[m_native] << ' ' << m_visited << ' ' << m_bdpcm << ' ' << m_checked << '\n';
   }
 };

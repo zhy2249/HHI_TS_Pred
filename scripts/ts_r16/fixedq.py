@@ -72,12 +72,20 @@ def main():
             raise ValueError('replayed decoder changed pictures or mode')
         cells, visited, bdpcm = parse_replay(output, mode)
         keys = dict(phase=p['phase'], sequence=sequence, qp=qp, frames=frames, source_mode=mode)
+        pps = {}
+        if mode == 'r16_median_pps32':
+            observations = [tuple(map(int, line.split()[1:])) for line in output.splitlines()
+                            if line.startswith('@R16PPS ')]
+            expected = [(qp, visited - bdpcm)] if visited > bdpcm else []
+            if observations != expected:
+                raise ValueError(f'actual PPS initial QPs differ from the frozen LBeu working point: {observations}')
+            pps = dict(observed_pps_initial_qp=qp if observations else '', checked_pps_tus=visited-bdpcm)
         for (c, kind), cell in cells.items():
             detail.append(dict(**keys, component=('Y','U','V')[c], cu_kind=CU_KINDS[kind], **cell))
         total = {k:sum(c[k] for c in cells.values()) for k in FIELDS}
         sums = {m + '_minus_current_bits':(total[m+'_frac'] - total['current_frac'])/32768
                 for m in ('median','axial','rank2')}
-        summary.append(dict(**keys, visited_ts=visited, skipped_bdpcm=bdpcm, **total, **sums,
+        summary.append(dict(**keys, visited_ts=visited, skipped_bdpcm=bdpcm, **total, **sums, **pps,
                             stream_sha256=p['stream_sha'], observer_log_sha256=sha(log)))
     if not summary:
         raise ValueError('no registered streams for the observer')
