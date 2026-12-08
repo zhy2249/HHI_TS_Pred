@@ -1,0 +1,429 @@
+{
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "axioms": [
+    "'TSPred.R16.median_l1' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.greatest_supported' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.upper_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.choose_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.rank2_slots' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.unmap_map' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.map_unmap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.inverse_forward' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.forward_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.legal_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.join_split' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.synchronized_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.scan_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.signed_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.syntax_only_roles' depends on axioms: [propext]",
+    "'TSPred.R16.quant_only_roles' depends on axioms: [propext]",
+    "'TSPred.R16.component_roles' depends on axioms: [propext]",
+    "'TSPred.R16.cu_roles' depends on axioms: [propext]",
+    "'TSPred.R16.ibc_partition' depends on axioms: [propext]",
+    "'TSPred.R16.quant_candidates_nodup' depends on axioms: [propext]",
+    "'TSPred.R16.quant_candidates_legal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.pass_one_fits' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.pass_one_budget' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.pass_two_budget' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.group_budget' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.extra_preserves' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.extra_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.extra_new_legal' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.change_requires_strict' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.spatial_precedes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.offset_precedes' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "switches": {
+    "public_defaults": {
+      "current": 0,
+      "r16_median": 1,
+      "r16_axial": 2,
+      "r16_rank2": 3,
+      "r16_median_syntax": 4,
+      "r16_median_quant": 5,
+      "r16_median_y": 6,
+      "r16_median_uv": 7,
+      "r16_median_inter": 8,
+      "r16_median_intra": 9,
+      "r16_median_ibc": 10,
+      "r16_median_nonibc": 11
+    },
+    "current_overrides": 12,
+    "master_off_runtime_rejections": 11,
+    "invalid_or_conflicting_builds_rejected": 4
+  },
+  "native": {
+    "r16_median": {
+      "result": "PASS blocks=303 positions=41580 protected=0 groups=2137 extra_lists=0 decisions=0 quant_lists=0",
+      "transcript_sha256": "e4370511dbc6a2c3a99994f012e9992c856fbb59c9411864ff56dff67b3ac946",
+      "regular_symbol_changes": {
+        "Y": 445,
+        "U": 311,
+        "V": 332
+      }
+    },
+    "r16_axial": {
+      "result": "PASS blocks=303 positions=41580 protected=0 groups=2137 extra_lists=0 decisions=0 quant_lists=0",
+      "transcript_sha256": "e4d4e8b767c239083df520a5fa46d3165123527569bf7e21d107516c3f9bbc64",
+      "regular_symbol_changes": {
+        "Y": 313,
+        "U": 209,
+        "V": 218
+      }
+    },
+    "r16_rank2": {
+      "result": "PASS blocks=303 positions=41580 protected=2453 groups=2137 extra_lists=0 decisions=0 quant_lists=0",
+      "transcript_sha256": "f56130cf0f579a70c7ed879ad3a9c8b147f9596b3617b5a2749b1f8b9a1f0b0d",
+      "regular_symbol_changes": {
+        "Y": 290,
+        "U": 195,
+        "V": 229
+      }
+    },
+    "r16_median_syntax": {
+      "result": "PASS blocks=303 positions=41580 protected=0 groups=2137 extra_lists=0 decisions=0 quant_lists=0",
+      "transcript_sha256": "82a713a92d829e74b8385c5fdb84fe40440383077d9cf81e1d9fb808851eedb1",
+      "regular_symbol_changes": {
+        "Y": 445,
+        "U": 311,
+        "V": 332
+      }
+    },
+    "r16_median_quant": {
+      "result": "PASS blocks=303 positions=41580 protected=0 groups=2137 extra_lists=0 decisions=0 quant_lists=0",
+      "transcript_sha256": "582a5651a151258240a82912ba3cc82fc042f175383fa26d37d706b22d76b3d1",
+      "regular_symbol_changes": {
+        "Y": 0,
+        "U": 0,
+        "V": 0
+      }
+    },
+    "r16_median_y": {
+      "result": "PASS blocks=303 positions=41580 protected=0 groups=2137 extra_lists=0 decisions=0 quant_lists=0",
+      "transcript_sha256": "8ec8f61691072ab8f33e4c1b066cc4ac3f103ba3fabf861215a9e0376eb90183",
+      "regular_symbol_changes": {
+        "Y": 445,
+        "U": 0,
+        "V": 0
+      }
+    },
+    "r16_median_uv": {
+      "result": "PASS blocks=303 positions=41580 protected=0 groups=2137 extra_lists=0 decisions=0 quant_lists=0",
+      "transcript_sha256": "5e5f23dd496af7a093a58c8f7dfa78f0c426ff0266022063a225511e351a3c60",
+      "regular_symbol_changes": {
+        "Y": 0,
+        "U": 311,
+        "V": 332
+      }
+    },
+    "r16_median_inter": {
+      "result": "PASS blocks=327 positions=42732 protected=0 groups=2209 extra_lists=0 decisions=0 quant_lists=0",
+      "transcript_sha256": "1832e89249ffd2bb8fd3358da69ef0f558461714d8149faf2e93c7494df234ed",
+      "regular_symbol_changes": {
+        "Y": 32,
+        "U": 16,
+        "V": 16
+      },
+      "changes_by_cu": {
+        "inter": 64,
+        "intra": 0,
+        "ibc": 0,
+        "palette": 0
+      }
+    },
+    "r16_median_intra": {
+      "result": "PASS blocks=327 positions=42732 protected=0 groups=2209 extra_lists=0 decisions=0 quant_lists=0",
+      "transcript_sha256": "1c9c0110fde19898102afd652f7cb70d09eb947e8e190780fe772caa401327b2",
+      "regular_symbol_changes": {
+        "Y": 445,
+        "U": 327,
+        "V": 348
+      },
+      "changes_by_cu": {
+        "inter": 0,
+        "intra": 1120,
+        "ibc": 0,
+        "palette": 0
+      }
+    },
+    "r16_median_ibc": {
+      "result": "PASS blocks=327 positions=42732 protected=0 groups=2209 extra_lists=0 decisions=0 quant_lists=0",
+      "transcript_sha256": "93e84761a59dd71858d400fab50be00b01b5cf7b4957b074264fffa1ae3d5243",
+      "regular_symbol_changes": {
+        "Y": 16,
+        "U": 16,
+        "V": 16
+      },
+      "changes_by_cu": {
+        "inter": 0,
+        "intra": 0,
+        "ibc": 48,
+        "palette": 0
+      }
+    },
+    "r16_median_nonibc": {
+      "result": "PASS blocks=327 positions=42732 protected=0 groups=2209 extra_lists=0 decisions=0 quant_lists=0",
+      "transcript_sha256": "8eafafa9d6e624846c44babc06b71b7d6ff6bd3a9ca8b0dedc11ae28bd2927bf",
+      "regular_symbol_changes": {
+        "Y": 493,
+        "U": 359,
+        "V": 380
+      },
+      "changes_by_cu": {
+        "inter": 64,
+        "intra": 1120,
+        "ibc": 0,
+        "palette": 48
+      }
+    }
+  },
+  "fixture_sha256": "ef05fc9f3d30ce6368a8e4abcde3645165c74aeb09d91e8e5aa0502cc098b8a2",
+  "quantizer": {
+    "r16_median": {
+      "result": "PASS blocks=0 positions=0 protected=0 groups=0 extra_lists=0 decisions=0 quant_lists=768",
+      "protected_candidate_lists": 0,
+      "stream_sha256": "ddb1a4290a97ea92dd038659b92b582ba6dc789ea8470fce94e69bdefd8a8f08",
+      "trace_log_sha256": "b442f6262ce2d60486fec6fb0cc968d5ab7975f8daab6c22d811379b40734d16"
+    },
+    "r16_axial": {
+      "result": "PASS blocks=0 positions=0 protected=0 groups=0 extra_lists=0 decisions=0 quant_lists=768",
+      "protected_candidate_lists": 0,
+      "stream_sha256": "82f577073ce9520aa7af35769a96232482fd7932f40ca0cd79a418201a1c0b10",
+      "trace_log_sha256": "8c9f4da58c0333a75afa5bb88a2cb4e348f0c9c182b2b01d99db7966fa42e53f"
+    },
+    "r16_rank2": {
+      "result": "PASS blocks=0 positions=0 protected=0 groups=0 extra_lists=0 decisions=0 quant_lists=768",
+      "protected_candidate_lists": 208,
+      "stream_sha256": "19a10b4762f4a53666b05d93c2796c763d094ca08bcaac12f50f617a55a08a7a",
+      "trace_log_sha256": "229e6e9d87da5363d30c635cae7462811731706c3b441263b8442ac25ac39915"
+    }
+  },
+  "cross_decode": {
+    "r16_median_syntax": {
+      "decoder_method": "r16_median",
+      "decoder_sha256": "04403d28ae5b478931e9e3ae4fc35337b570b26bf27b071090135f0be8bfb573",
+      "streams": [
+        "d781f25aae0544ed681c1c78414863ec5c5c325b2af85036b8edc2eee5949a62",
+        "ce304599adb0729cc981881373b70fd6f867a52a981d79824676b735ea8befac",
+        "4beaffa7dae721e0ff48fa712db296fbb5388cba9225b7901eb441f1e62c9d16",
+        "ddb1a4290a97ea92dd038659b92b582ba6dc789ea8470fce94e69bdefd8a8f08",
+        "7389367e31340a28646bc871aeb1c084c79aa189f8aba9b00f2d103630aded39",
+        "149fe00a20f1a288acecb64971de74552ea0eb443b1d0127e488e6743ff47e53",
+        "8e42b325bbe2d62157a250b902efb06388d2bdc31048197eb164a849a530feb7",
+        "cc4213dabdea3aed63ae94c40be79453606d2c6c1093c1ff5947c9758258749d"
+      ],
+      "matched_pictures": 24
+    },
+    "r16_median_quant": {
+      "decoder_method": "current",
+      "decoder_sha256": "216783953ec5627206196df586cc4cd2e6bda02d85c0cbbb9bdedd9149ccddbe",
+      "streams": [
+        "abf67451f8d7a0156ca66e6813f1837e60dc02336cc42086cdf27823713bd4c4",
+        "060be80aa4bca202fce9aae5fe749db8f3b735e7a196b9ac95719d5ed6b467ab",
+        "ddfa34d053ce45770385b6e9c2660a0237a19af462114563ac6cf1d083a9ef6e",
+        "fc51164f3279b6f096bf7735419b74fc20660fccc1c29bcfc75ef517a76e32a7",
+        "18b335c7da205cf975341d97e7864a1ca7e01e023ecd82942d2ea47f358047f6",
+        "abb7f4eb26a41e2dd5c249ff7d6d4c27ee2346d251621cbe9aa3603ccf9e1fc2",
+        "1658885af7d003b16f7804e23161397c8174e6faad43d698de0f84144a5444a0",
+        "c4eb6a72adc68bc86ba383c3153a5624c9edfd9cacef76bdd98518c185e12e86"
+      ],
+      "matched_pictures": 24
+    },
+    "v4_current": {
+      "stream_sha256": "fc51164f3279b6f096bf7735419b74fc20660fccc1c29bcfc75ef517a76e32a7",
+      "matched_pictures": 3
+    },
+    "v4_r16_median": {
+      "stream_sha256": "ddb1a4290a97ea92dd038659b92b582ba6dc789ea8470fce94e69bdefd8a8f08",
+      "matched_pictures": 3
+    },
+    "current_off": {
+      "stream_sha256": "65ae9c64e7eb1e0a92fbfdc86f2bb99ca6823f948a4cd66b41fcfd52fdcec35a",
+      "matched_pictures_each_direction": 5
+    }
+  },
+  "negative_replay": "altered native predictor and altered group budget independently rejected",
+  "extra_candidates": {
+    "checker": "PASS blocks=0 positions=0 protected=0 groups=0 extra_lists=3072 decisions=1239 quant_lists=0",
+    "negative_control": "altered committed bin count rejected",
+    "points": [
+      {
+        "mode": "current",
+        "sequence": "BasketballPass",
+        "qp": 22,
+        "candidate_records": 192,
+        "score_records": 68,
+        "scored": 402954,
+        "strict_wins": 4,
+        "local_bit_equivalents": 3.93135382,
+        "identical_stream": true
+      },
+      {
+        "mode": "current",
+        "sequence": "BasketballPass",
+        "qp": 27,
+        "candidate_records": 192,
+        "score_records": 66,
+        "scored": 250211,
+        "strict_wins": 2,
+        "local_bit_equivalents": 0.908380395,
+        "identical_stream": true
+      },
+      {
+        "mode": "current",
+        "sequence": "BasketballPass",
+        "qp": 32,
+        "candidate_records": 192,
+        "score_records": 68,
+        "scored": 115524,
+        "strict_wins": 4,
+        "local_bit_equivalents": 3.116218065,
+        "identical_stream": true
+      },
+      {
+        "mode": "current",
+        "sequence": "BasketballPass",
+        "qp": 37,
+        "candidate_records": 192,
+        "score_records": 64,
+        "scored": 32933,
+        "strict_wins": 0,
+        "local_bit_equivalents": 0.0,
+        "identical_stream": true
+      },
+      {
+        "mode": "current",
+        "sequence": "BQSquare",
+        "qp": 22,
+        "candidate_records": 192,
+        "score_records": 128,
+        "scored": 983926,
+        "strict_wins": 79,
+        "local_bit_equivalents": 84.482887097,
+        "identical_stream": true
+      },
+      {
+        "mode": "current",
+        "sequence": "BQSquare",
+        "qp": 27,
+        "candidate_records": 192,
+        "score_records": 128,
+        "scored": 745730,
+        "strict_wins": 239,
+        "local_bit_equivalents": 208.535202628,
+        "identical_stream": true
+      },
+      {
+        "mode": "current",
+        "sequence": "BQSquare",
+        "qp": 32,
+        "candidate_records": 192,
+        "score_records": 66,
+        "scored": 619889,
+        "strict_wins": 2,
+        "local_bit_equivalents": 1.354256031,
+        "identical_stream": true
+      },
+      {
+        "mode": "current",
+        "sequence": "BQSquare",
+        "qp": 37,
+        "candidate_records": 192,
+        "score_records": 64,
+        "scored": 311744,
+        "strict_wins": 0,
+        "local_bit_equivalents": 0.0,
+        "identical_stream": true
+      },
+      {
+        "mode": "r16_median",
+        "sequence": "BasketballPass",
+        "qp": 22,
+        "candidate_records": 192,
+        "score_records": 65,
+        "scored": 166896,
+        "strict_wins": 1,
+        "local_bit_equivalents": 0.079261643,
+        "identical_stream": true
+      },
+      {
+        "mode": "r16_median",
+        "sequence": "BasketballPass",
+        "qp": 27,
+        "candidate_records": 192,
+        "score_records": 64,
+        "scored": 105106,
+        "strict_wins": 0,
+        "local_bit_equivalents": 0.0,
+        "identical_stream": true
+      },
+      {
+        "mode": "r16_median",
+        "sequence": "BasketballPass",
+        "qp": 32,
+        "candidate_records": 192,
+        "score_records": 64,
+        "scored": 51746,
+        "strict_wins": 0,
+        "local_bit_equivalents": 0.0,
+        "identical_stream": true
+      },
+      {
+        "mode": "r16_median",
+        "sequence": "BasketballPass",
+        "qp": 37,
+        "candidate_records": 192,
+        "score_records": 64,
+        "scored": 12213,
+        "strict_wins": 0,
+        "local_bit_equivalents": 0.0,
+        "identical_stream": true
+      },
+      {
+        "mode": "r16_median",
+        "sequence": "BQSquare",
+        "qp": 22,
+        "candidate_records": 192,
+        "score_records": 74,
+        "scored": 412891,
+        "strict_wins": 10,
+        "local_bit_equivalents": 6.553687736,
+        "identical_stream": true
+      },
+      {
+        "mode": "r16_median",
+        "sequence": "BQSquare",
+        "qp": 27,
+        "candidate_records": 192,
+        "score_records": 128,
+        "scored": 325099,
+        "strict_wins": 65,
+        "local_bit_equivalents": 55.448795925,
+        "identical_stream": true
+      },
+      {
+        "mode": "r16_median",
+        "sequence": "BQSquare",
+        "qp": 32,
+        "candidate_records": 192,
+        "score_records": 64,
+        "scored": 279597,
+        "strict_wins": 0,
+        "local_bit_equivalents": 0.0,
+        "identical_stream": true
+      },
+      {
+        "mode": "r16_median",
+        "sequence": "BQSquare",
+        "qp": 37,
+        "candidate_records": 192,
+        "score_records": 64,
+        "scored": 106843,
+        "strict_wins": 0,
+        "local_bit_equivalents": 0.0,
+        "identical_stream": true
+      }
+    ]
+  }
+}

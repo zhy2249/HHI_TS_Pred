@@ -35,6 +35,8 @@
 
 实现用 `clamp(D,min(L,U),max(L,U))` 求 M。R16-3 的逆操作保留 0、1，把 2 还原成 H，3 至 H 各减一。纯旁路编码原幅度。BDPCM、普通变换和关闭 TS 残差语法沿用对应路径。作用域由 TU 与分量在两端确定，只有测试程序的固定配置需要带外匹配，码流内新增模式位为 0。接收方必须预先获知实验模式，跨配置的外部协商开销不在本批码流统计内。单独启用量化侧的 5 号可用原始 Current 解码器解码，4 号可用完整中值解码器解码，均作了独立实测。[C++ 决策与映射](../../source/Lib/CommonLib/ContextModelling.h) · [TU 作用域](../../source/Lib/CommonLib/ContextModelling.cpp) · [编译开关](../../source/Lib/CommonLib/TypeDef.h)
 
+在 BQSquare 三帧 QP22 上，刻意把 Current 码流交给 M 配置、把 M 码流交给 Current 配置，两次解码均报告逐图 MD5 不匹配并返回 1。正常匹配两端的配对解码均通过。此项实测界定了零码流模式位所依赖的带外配置条件。[正反两向错配的程序与码流指纹](results/r16_spatial/profile_compatibility.json)
+
 1. 设计集用 BQMall、FourPeople 的旧 R13-1 已核验最终系数，QP22、32。计数筛选限定宽和高均至少为 4。常规第一遍编码中，左、上邻居幅度均为零的 25,141 个非零位置有 23,145 个幅度为 1。即使同组前一非零幅度大于 1，也只有 75/1,200 个位置等于它。Current 全旁路位置共有 1,081 个。因而先检验空间支持，搁置孤立点复用上一幅度和只改旁路两条假设。[按序列计数](results/r16_spatial/corpus_evidence.csv)
 2. 固定 q 时分别重算组内两遍常规预算、旁路余数及符号，统计单位 bin 数。在留出的 PartyScene QP22 上，M、A 相对 Current 分别少 5,431、4,753 个 bin。设计集 BQMall QP32 上 M 反而多 43 个。此代理使用相同的最终 q，省略公共组标志成本和算术编码概率。闭环结果另用实际码流计算。[第一轮全表](results/r16_spatial/screen.csv)
 3. R16-3 检验弱支持的大幅度是否值得占用第二个秩。八个固定 q 点中，六个比 M 的 bin 数更少，两个持平。三帧四 QP 编码中它相对 M 的两序列平均 6:1:1 却为 +0.0772%。保留这项反例，筛选规则以实际编码结果为准。[第二轮全表](results/r16_spatial/rank2_screen.csv) · [方法直接比较](results/r16_spatial/prefix3/group_summary.csv)
@@ -101,6 +103,8 @@ R16-1 在该选择集的两条加权曲线上均改善，但 BQSquare 的 Y 退�
 
 8、9 号开发集闭环均值分别为 −0.0324%、−0.0156%。BasketballPass 上两者为 −0.0876%、+0.0199%，BQSquare 为 +0.0228%、−0.0512%。两者均留下了 IBC 这一类。这促成一个完整的二因素对照，即 Current、仅 IBC 用 M、仅非 IBC 用 M、全部用 M。真实 CU 的 `predMode` 在两端均已知；10、11 号没有调节参数。对每个开关分别比较“另一开关关”和“另一开关开”时的直接四点 BD-Rate；另在各固定 QP 算 `全部−仅IBC−仅非IBC+Current` 的码流字节数、码率、分量 PSNR，检查对搜索和重建的交互。四点 BD-Rate 的百分数不作可加性假设。[8、9 号开发数据](results/r16_spatial/dev_cu3/sequence_bdrate.csv)
 
+10、11 号冻结在 `f61f21a907b23d5128389de950f35099a467f1a8`。`ibc_partition` 证明每个 CU 类型在两种互补配置上分别选出完整 M 或 Current 的动作，两种动作允许在数值上相同。新模式分别检查 327 个 TU、42,732 个位置和 2,209 个组预算。仅 IBC 模式有 48 个常规映射差异，均在 IBC；互补配置的 IBC 差异为零。32 个性质均通过允许公理审计。8、9 号另外在 16 条真实开发码流的 2,118 个最终 TS TU 上逐个验证了完整 CABAC 事件与末态。[11 模式验证](results/r16_spatial/verification_ibc.json) · [真实门控码流](results/r16_spatial/fixedq_dev_cu3/per_stream.csv)
+
 另一条假设是每个目标 TU 用一个旁路标志选择 Current 或 M。对已经选好的 TU，分别从真实入口计算两个分数，取较小者，再加一个等概率旁路 bin。这个事后选择器在两种既定映射中给出了该 TU 的最低估计代价。相对于 Current，在 BasketballPass、BQSquare、BasketballDrill、KristenAndSara 的 Current 源码流上，即使允许逐 TU 取较小者，四 QP 合计仍分别多花 96.6、679.9、757.3、229.9 比特。对 M 源流，相对于其原有 M 映射也都要多花比特。由此搁置“对每个 TU 固定付一位”的显式标志。只对部分块信令、按上下文编码标志及让新状态传播至下一 TU，成本模型各不相同。[带开销的逐序列和 CU 上界](results/r16_spatial/fixedq_oracle_prefix.csv)
 
 ## 量化候选的额外实验
@@ -115,7 +119,7 @@ R16-1 在该选择集的两条加权曲线上均改善，但 BQSquare 的 Y 退�
 
 ## 复现与恢复
 
-独立源码提交和每次实际使用的程序散列均登记在冻结目录。用于编码的 v1、v2、v3、v4、v5 分别是 `15a8ec2`、`138ce24`、`70e5497`、`f58443c`、`3160c5b`。二进制冻结在本工作树 `runs/ts_amp/release_v1` 至 `release_v5`。另一台机器可以从相应提交重新构建，然后按同一码流与逐图 MD5 核对。普通发布版的量化和解码观察开关均关闭。[冻结目录与 SHA256](results/r16_spatial/catalog.json)
+独立源码提交和每次实际使用的程序散列均登记在冻结目录。用于编码的 v1、v2、v3、v4、v5、v6 分别是 `15a8ec2`、`138ce24`、`70e5497`、`f58443c`、`3160c5b`、`f61f21a`。二进制冻结在本工作树 `runs/ts_amp/release_v1` 至 `release_v6`。另一台机器可以从相应提交重新构建，然后按同一码流与逐图 MD5 核对。普通发布版的量化和解码观察开关均关闭。[冻结目录与 SHA256](results/r16_spatial/catalog.json)
 
 在所选提交的源码根目录构建 Release，并从规格目录检查 Lean。
 
@@ -165,7 +169,7 @@ python3 scripts/ts_r16/results.py extra3 --out runs/ts_amp/extra_recomputed
 python3 scripts/ts_r16/results.py transfer_components3 --out runs/ts_amp/components_recomputed
 ```
 
-CU 门控两组的入口为 `dev-cu` 与 `transfer-cu`，对应的结果阶段为 `dev_cu3`、`transfer_cu3`。固定系数重放须从 `0eb9111` 以 `-DCMAKE_CXX_FLAGS=-DTS_R16_FIXEDQ_REPLAY=1` 编译 DecoderApp。对已登记的完整阶段可执行下列命令。
+普通帧间、帧内门控的入口为 `dev-cu` 与 `transfer-cu`，对应的结果阶段为 `dev_cu3`、`transfer_cu3`。IBC 对照的入口为 `dev-ibc` 与 `transfer-ibc`，结果阶段为 `dev_ibc3`、`transfer_ibc3`。固定系数重放须从 `0eb9111` 以 `-DCMAKE_CXX_FLAGS=-DTS_R16_FIXEDQ_REPLAY=1` 编译 DecoderApp；对 8/9、10/11 号的原生码流分别采用 `39cad74`、`f61f21a`。对已登记的完整阶段可执行下列命令。
 
 ```bash
 python3 scripts/ts_r16/fixedq.py --results docs/experiments/results/r16_spatial/prefix3 \

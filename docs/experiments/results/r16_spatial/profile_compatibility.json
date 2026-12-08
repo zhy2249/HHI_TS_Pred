@@ -1,0 +1,32 @@
+[
+  {
+    "stream_profile": "current",
+    "decoder_profile": "r16_median",
+    "sequence": "BQSquare",
+    "frames": 3,
+    "qp": 22,
+    "return_code": 1,
+    "matching_complete_reconstruction": false,
+    "pictures_reporting_md5": 3,
+    "contains_mismatch": true,
+    "stream_sha256": "759c6c220059fc4e3ada9cd8425170d48f34017ab458ccd8110fb5a3e79b736c",
+    "decoder_sha256": "04403d28ae5b478931e9e3ae4fc35337b570b26bf27b071090135f0be8bfb573",
+    "log_sha256": "10ee9896a281353e7cd644dd7104f95f2c7a005a11c60e865c3b8bd7409cda23",
+    "log": "runs/ts_amp/profile_mismatch/current_decoded_as_r16_median.log"
+  },
+  {
+    "stream_profile": "r16_median",
+    "decoder_profile": "current",
+    "sequence": "BQSquare",
+    "frames": 3,
+    "qp": 22,
+    "return_code": 1,
+    "matching_complete_reconstruction": false,
+    "pictures_reporting_md5": 3,
+    "contains_mismatch": true,
+    "stream_sha256": "a10b447bdcf53f22220926bc5f6bbcad3d5f5c27a8116e77a8c60bdecf87f867",
+    "decoder_sha256": "04403d28ae5b478931e9e3ae4fc35337b570b26bf27b071090135f0be8bfb573",
+    "log_sha256": "5b9a4b3e18e91bd0fe8a900531e0f8087700055ca4efa721eb71fec1f44b5eba",
+    "log": "runs/ts_amp/profile_mismatch/r16_median_decoded_as_current.log"
+  }
+]

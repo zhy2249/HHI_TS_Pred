@@ -59,6 +59,14 @@
         "EncoderApp": "1754c5acb873951df77d9fda5152fccfa81f0954cdd6b2418ba5c4363373bd8b",
         "TsR16Replay": "f522cdc9a7e8d49113560f38c7b351b82af5ebb5cfe0afbbc961e1f1522d22c0"
       }
+    },
+    "release_v6": {
+      "commit": "f61f21a907b23d5128389de950f35099a467f1a8",
+      "binaries": {
+        "DecoderApp": "fc34131c8020d2dca55376958a53e288cdf40187e302b8f279ca71b672eddbfd",
+        "EncoderApp": "949ac586435b4fc58c14b60542597350b774997defc9f055413181b02a7392ac",
+        "TsR16Replay": "64e84f4e0ed2ad6d6589e15422c102da6b96ef841a9c4cf79366b8b1a03b8b89"
+      }
     }
   },
   "stages": {
@@ -263,6 +271,33 @@
       ],
       "frames": 3,
       "purpose": "CU prediction type isolation after exact-entry counterfactual replay"
+    },
+    "dev-ibc": {
+      "directory": "dev/ibc",
+      "binary_source": "release_v6",
+      "modes": [
+        "r16_median_ibc",
+        "r16_median_nonibc"
+      ],
+      "selectors": [
+        "LBeu:D:BasketballPass,BQSquare"
+      ],
+      "frames": 3,
+      "purpose": "IBC versus complementary non-IBC use of median, four direct 2x2 comparisons"
+    },
+    "transfer-ibc": {
+      "directory": "transfer_ibc",
+      "binary_source": "release_v6",
+      "modes": [
+        "r16_median_ibc",
+        "r16_median_nonibc"
+      ],
+      "selectors": [
+        "LBeu:C:BasketballDrill",
+        "LBeu:E:KristenAndSara"
+      ],
+      "frames": 3,
+      "purpose": "IBC versus complementary non-IBC use of median, four direct 2x2 comparisons"
     }
   },
   "measurement": {
@@ -322,6 +357,15 @@
       "compile_flag": "-DTS_R16_FIXEDQ_REPLAY=1",
       "runtime": "TS_R16_FIXEDQ=1",
       "target": "native selected TS TUs, all prediction modes individually, four alternatives from each real CABAC entry"
+    },
+    "gated_native_replay": {
+      "commit": "39cad7493b3861f10700ae6f19378d614c609174",
+      "decoder_sha256": "0c7f261ac44a7365da54ac70fcdbfc92b543f6c6273e7c88dbf03e1bc3a30c3a",
+      "path": "runs/ts_amp/fixedq_cu_binary/DecoderApp",
+      "flags": [
+        "-DTS_R16_FIXEDQ_REPLAY=1",
+        "TS_R16_FIXEDQ=1"
+      ]
     }
   },
   "recovery_20261208": {
