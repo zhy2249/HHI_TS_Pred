@@ -51,6 +51,14 @@
         "DecoderApp": "9458ffd885c26c4d869b36fb77119f12f054591353f3ca7dd421b1fc76ca46aa",
         "TsR16Replay": "cdd8cb681fc7913fa64cdc73f8c25f6de7aae8c1d5a605fe477a384651a59b5d"
       }
+    },
+    "release_v5": {
+      "commit": "3160c5b38a309d1820c13cfc82d52f1ad4478561",
+      "binaries": {
+        "DecoderApp": "74333a2e36cd4c2d90f8d4b530062901a85a81e411b26a90ebf8b73c8277d4d7",
+        "EncoderApp": "1754c5acb873951df77d9fda5152fccfa81f0954cdd6b2418ba5c4363373bd8b",
+        "TsR16Replay": "f522cdc9a7e8d49113560f38c7b351b82af5ebb5cfe0afbbc961e1f1522d22c0"
+      }
     }
   },
   "stages": {
@@ -308,7 +316,7 @@
       "role": "observe, retain original winner"
     },
     "fixedq_native": {
-      "commit": "0eb9111",
+      "commit": "0eb91110055dcaa7c365c8ddd19b0d7508897e0c",
       "path": "runs/ts_amp/fixedq_v2/DecoderApp",
       "sha256": "493b438b9721ba14f74707f7524c06d97473294bd9891d8af5e7b303d835b7d6",
       "compile_flag": "-DTS_R16_FIXEDQ_REPLAY=1",

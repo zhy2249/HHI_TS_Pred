@@ -47,6 +47,15 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 
 TS-RDOQ 额外候选应用试验有 16 个新增三帧点。八个 Current 基础和八个中值基础码流分别与各自的既有对照逐字节相同；两条序列的四个 BD-Rate 项均为 0.000000%。[逐序列](results/r16_spatial/extra3/sequence_bdrate.csv) · [程序、输入、原始 RD 与码流指纹](results/r16_spatial/extra3/rd_points.csv)
 
+独立短样本的分量消融另含 16 个新增实测点，Current 与全分量 M 沿用上列已核验三帧点。[逐点](results/r16_spatial/transfer_components3/rd_points.csv) · [逐分量](results/r16_spatial/transfer_components3/sequence_bdrate.csv) · [逐 QP](results/r16_spatial/transfer_components3/qp_bdrate.csv)
+
+| 模式、序列 | Y | U | V | 6:1:1 |
+|---|---:|---:|---:|---:|
+| R16-6 BasketballDrill | −0.061687 | +0.512904 | −1.491487 | −0.168588 |
+| R16-6 KristenAndSara | +0.051431 | +1.906226 | +0.249362 | +0.308021 |
+| R16-7 BasketballDrill | +0.002501 | +0.175589 | −0.120110 | +0.008810 |
+| R16-7 KristenAndSara | −0.144103 | +0.295698 | +0.629824 | +0.007613 |
+
 ## 2026-12-04 · TS-RE1 首批 LB CE
 
 20 组 CE 中 9 组完整、1 组部分、10 组未回点。以下为修复版 Current 上的实测，0 补点。RE1-B1/B2 的 B 测试各 0/20，独立复用的 B_Current 为 18/20。CE 对 C 四条和 E 三条共七条序列等权。[逐点码率、PSNR 和 Current](results/ts_re1_20261204/rd_points.csv) · [逐序列、分量、QP 及单元格来源说明](results/ts_re1_20261204/README.md)

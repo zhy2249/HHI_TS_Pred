@@ -71,6 +71,8 @@ R16-1 在该选择集的两条加权曲线上均改善，但 BQSquare 的 Y 退�
 
 独立的 C/E 类别短验证在选择 R16-1 后执行。BasketballDrill 的 6:1:1 为 −0.1790%，其中 Y +0.0354%、U −0.2190%、V −1.4254%。KristenAndSara 为 +0.3255%，其中 Y −0.0010%、U +1.8513%、V +0.7583%。两序列等权为 +0.0732%。后者四个单 QP 替换均为正值，最大是 QP32 的 +0.1556%。本轮开发集的色度优势未能通过这两条素材的独立短帧平均检验。[逐序列](results/r16_spatial/transfer3/sequence_bdrate.csv) · [逐 QP](results/r16_spatial/transfer3/qp_bdrate.csv)
 
+在两条 C/E 短样本上补做分量消融，共新增 16 个点。仅 Y 启用时两条加权分别为 −0.1686%、+0.3080%，而仅 U/V 启用时为 +0.0088%、+0.0076%。对 KristenAndSara，单独使能 Y 已使 U 退化 1.9062%，单独使能色度则使 Y 改善 0.1441%。这排除了“关闭色度侧改动即可消除 KristenAndSara 退化”的解释。[原始测点](results/r16_spatial/transfer_components3/rd_points.csv) · [逐分量与时间](results/r16_spatial/transfer_components3/sequence_bdrate.csv)
+
 第二条完整长度独立序列为 Class D BlowingBubbles，按 INI 编 250 帧。冻结选择时尚未见 RaceHorses 四点终值。选择依据是同一组 RaceHorses 码流的前三帧、前十六帧和前三十二帧曾出现加权符号翻转。两条独立完整序列使用相同 v1 编解码程序配对测试；分别将 Current 四个元组与修复归档核对。完整四条 Class D 还包括作为开发素材的 BasketballPass、BQSquare。
 
 ## 已选系数、实际 CABAC 入口与 CU 对照
@@ -91,6 +93,10 @@ R16-1 在该选择集的两条加权曲线上均改善，但 BQSquare 的 Y 退�
 | KristenAndSara | M | −15.55 | +14.72 | −36.08 |
 
 基于两种源编码器得到相反的帧内估价，新增 8、9 号对照。编码与解码共享已经确定的 CU 预测类型，不引入新信令。四个 QP 在同一开发与迁移取样上分别比较 Current、全分量 M、仅普通帧间 M、仅帧内 M。两种对照均在启动前冻结；IBC 与调色板均沿用 Current。门控是否值得扩展以重新编解码和分量 BD-Rate 决定。
+
+新增 Lean 性质 `cu_roles` 对帧间、帧内、IBC、调色板逐类给出预测动作，覆盖量化与语法两种角色。原生两种新模式各检查 327 个 TU、42,732 个位置、2,209 个组预算；实际发生映射差异的常规位置分别为 64、1,120，全部位于对应 CU 类型。31 个定理的公理审计和 `leanchecker TSPred.Supported` 均通过。调色板合成输入用于验证作用域，真实调色板 CU 不携带这里的 TS 残差。[验证结果](results/r16_spatial/verification_cu.json)
+
+另一条假设是每个目标 TU 用一个旁路标志选择 Current 或 M。对已经选好的 TU，分别从真实入口计算两个分数，取较小者，再加一个等概率旁路 bin。这个事后选择器在两种既定映射中给出了该 TU 的最低估计代价。相对于 Current，在 BasketballPass、BQSquare、BasketballDrill、KristenAndSara 的 Current 源码流上，即使允许逐 TU 取较小者，四 QP 合计仍分别多花 96.6、679.9、757.3、229.9 比特。对 M 源流，相对于其原有 M 映射也都要多花比特。由此搁置“对每个 TU 固定付一位”的显式标志。只对部分块信令、按上下文编码标志及让新状态传播至下一 TU，成本模型各不相同。[带开销的逐序列和 CU 上界](results/r16_spatial/fixedq_oracle_prefix.csv)
 
 ## 量化候选的额外实验
 
