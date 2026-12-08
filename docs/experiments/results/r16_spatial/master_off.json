@@ -1,0 +1,17 @@
+{
+  "macro": {
+    "JVET_BJUT_TS_FIXED_PREDICTOR": 0,
+    "JVET_BJUT_TS_R16_MODE": 0
+  },
+  "producer": "efd1b221a925acb54758d9c2780addba01aa496b",
+  "sequence": "BasketballPass",
+  "frames": 3,
+  "qp": 37,
+  "stream_sha256": "fc51164f3279b6f096bf7735419b74fc20660fccc1c29bcfc75ef517a76e32a7",
+  "matched_pictures": 3,
+  "encoder_sha256": "42eb440094d0dc7511ce1d168325098fe750f1a376774bf11d8ad7c4956b5d25",
+  "decoder_sha256": "4871546237da258b620f1dd6d60f069ddeccc113a5742477750cd32290ae621d",
+  "encode_log_sha256": "55f442a7aac97f4743c5d1fc5968f39b1086e2abac9b16f2fb0a3d78bb22e6cf",
+  "decode_log_sha256": "8d09824d36f88500e0d390a8d8c821b6340721fcd060ef660405e08461f58ffd",
+  "reference_stream": "runs/ts_amp/dev/current/current/LBeu_BasketballPass/LBeu_BasketballPass_QP37.bin"
+}

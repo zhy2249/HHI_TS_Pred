@@ -1,0 +1,284 @@
+{
+  "source_releases": {
+    "release_v1": {
+      "commit": "15a8ec203caa6d0758acb1e451c3e61e530003db",
+      "binaries": {
+        "EncoderApp": "13b0f2dd0676c026dffd99d0bf09dccc1bc1cc9407174f23b960cd1a5694c888",
+        "DecoderApp": "04403d28ae5b478931e9e3ae4fc35337b570b26bf27b071090135f0be8bfb573"
+      }
+    },
+    "release_v2": {
+      "commit": "138ce24cbc21fcec44c5cc63dc3397abab920793",
+      "binaries": {
+        "DecoderApp": "9dd0fcb5a1d4754f3cfb62cce611ef15644dd5a1bcaeee836ab8f55228a549f7",
+        "EncoderApp": "815103b2fd77e22a84ce01fb9841e4bdaa2a680a556c2988ae986144d8add122",
+        "TsR16Replay": "b94dac6af3ab3fb16ef77bc7ca70605fd47d0a0b60ad89bddd3b924cfb537ca2"
+      }
+    },
+    "release_v3": {
+      "commit": "70e54972444dad2387f3171610bbc4a97c9e874a",
+      "binaries": {
+        "DecoderApp": "76ba769260fb11645315301eb5c4f72724abd91bf5334b87a9b16df4b276038a",
+        "EncoderApp": "6afc7ff24a2274911fbf2667f4d9d9ac6de8d34b69f4ec4148c8d5dee4da7dc8",
+        "TsR16Replay": "bf343565eb1c143167b4808f339915bd1e74449b7a4b7c64766f3a630284dd01"
+      }
+    },
+    "release_v4": {
+      "commit": "f58443c163db95fd0ac379337aaf5cff6ff719dc",
+      "binaries": {
+        "DecoderApp": "e87eea323f3ee84579facb491edaf3b6e80e2f4f607ecd962294e6f0d60c8c62",
+        "EncoderApp": "a2ba51756e3f9769b219b64fe8f50cfc4eeee60c26f494c960600bcb3778c2da",
+        "TsR16Replay": "ef67251c4a0bd9a28344212bed9bbba349bd354e71f16365592cd3e532909a54"
+      }
+    },
+    "level_apply_binary": {
+      "commit": "efd1b221a925acb54758d9c2780addba01aa496b",
+      "flags": [
+        "-DTS_R16_LEVEL_AUDIT=1",
+        "-DTS_R16_LEVEL_APPLY=1"
+      ],
+      "binaries": {
+        "EncoderApp": "ea5054d29322865d0b6cf0e8e7dde3c5d96a52c6b7a507ec5959a6228c710b4c",
+        "DecoderApp": "e87eea323f3ee84579facb491edaf3b6e80e2f4f607ecd962294e6f0d60c8c62"
+      },
+      "decoder_origin": "release_v4, binary is an exact copy"
+    },
+    "release_final": {
+      "commit": "efd1b221a925acb54758d9c2780addba01aa496b",
+      "flags": [],
+      "binaries": {
+        "EncoderApp": "fa37ae8a6083145fa1d7c5b47ccceeec7eb239520ec7d9cf29fb79d99b73445a",
+        "DecoderApp": "9458ffd885c26c4d869b36fb77119f12f054591353f3ca7dd421b1fc76ca46aa",
+        "TsR16Replay": "cdd8cb681fc7913fa64cdc73f8c25f6de7aae8c1d5a605fe477a384651a59b5d"
+      }
+    }
+  },
+  "stages": {
+    "dev-current": {
+      "directory": "dev/current",
+      "binary_source": "anchor",
+      "modes": [
+        "current"
+      ],
+      "selectors": [
+        "LBeu:D:BasketballPass,BQSquare"
+      ],
+      "frames": 3,
+      "purpose": "prefix screening/control",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "dev-spatial": {
+      "directory": "dev/r16",
+      "binary_source": "release_v1",
+      "modes": [
+        "r16_median",
+        "r16_axial"
+      ],
+      "selectors": [
+        "LBeu:D:BasketballPass,BQSquare"
+      ],
+      "frames": 3,
+      "purpose": "prefix screening/control",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "dev-rank2": {
+      "directory": "dev/rank2",
+      "binary_source": "release_v2",
+      "modes": [
+        "r16_rank2"
+      ],
+      "selectors": [
+        "LBeu:D:BasketballPass,BQSquare"
+      ],
+      "frames": 3,
+      "purpose": "prefix screening/control",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "dev-r8": {
+      "directory": "dev/r8control",
+      "binary_source": "release_v2",
+      "modes": [
+        "r8_complete_sparse_max"
+      ],
+      "selectors": [
+        "LBeu:D:BasketballPass,BQSquare"
+      ],
+      "frames": 3,
+      "purpose": "prefix screening/control",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "dev-roles": {
+      "directory": "dev/controls",
+      "binary_source": "release_v3",
+      "modes": [
+        "r16_median_syntax",
+        "r16_median_quant"
+      ],
+      "selectors": [
+        "LBeu:D:BasketballPass,BQSquare"
+      ],
+      "frames": 3,
+      "purpose": "prefix screening/control",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "dev-components": {
+      "directory": "dev/components",
+      "binary_source": "release_v4",
+      "modes": [
+        "r16_median_y",
+        "r16_median_uv"
+      ],
+      "selectors": [
+        "LBeu:D:BasketballPass,BQSquare"
+      ],
+      "frames": 3,
+      "purpose": "prefix screening/control",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "transfer": {
+      "directory": "transfer",
+      "binary_source": "release_v1",
+      "modes": [
+        "current",
+        "r16_median"
+      ],
+      "selectors": [
+        "LBeu:C:BasketballDrill",
+        "LBeu:E:KristenAndSara"
+      ],
+      "frames": 3,
+      "purpose": "independent prefix transfer",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "race-current": {
+      "directory": "lb150/current",
+      "binary_source": "release_v1",
+      "modes": [
+        "current"
+      ],
+      "selectors": [
+        "LBeu:D:RaceHorses"
+      ],
+      "frames": "INI",
+      "purpose": "independent full prescribed sequence",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "race-median": {
+      "directory": "lb150/r16",
+      "binary_source": "release_v1",
+      "modes": [
+        "r16_median"
+      ],
+      "selectors": [
+        "LBeu:D:RaceHorses"
+      ],
+      "frames": "INI",
+      "purpose": "independent full prescribed sequence",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "dev-extra-level": {
+      "directory": "dev/level_apply",
+      "binary_source": "level_apply_binary",
+      "modes": [
+        "current",
+        "r16_median"
+      ],
+      "selectors": [
+        "LBeu:D:BasketballPass,BQSquare"
+      ],
+      "frames": 3,
+      "purpose": "applied trial, both Current and median syntax controls"
+    },
+    "transfer-components": {
+      "directory": "transfer_components",
+      "binary_source": "release_v4",
+      "modes": [
+        "r16_median_y",
+        "r16_median_uv"
+      ],
+      "selectors": [
+        "LBeu:C:BasketballDrill",
+        "LBeu:E:KristenAndSara"
+      ],
+      "frames": 3,
+      "purpose": "cross-component attribution follow-up on prior independent prefix set"
+    },
+    "bubbles-current": {
+      "directory": "bubbles250/current",
+      "binary_source": "release_v1",
+      "modes": [
+        "current"
+      ],
+      "selectors": [
+        "LBeu:D:BlowingBubbles"
+      ],
+      "frames": "INI",
+      "purpose": "second independent complete sequence, frozen before RaceHorses completion",
+      "jobs": 3
+    },
+    "bubbles-median": {
+      "directory": "bubbles250/r16",
+      "binary_source": "release_v1",
+      "modes": [
+        "r16_median"
+      ],
+      "selectors": [
+        "LBeu:D:BlowingBubbles"
+      ],
+      "frames": "INI",
+      "purpose": "second independent complete sequence, frozen before RaceHorses completion",
+      "jobs": 3
+    }
+  },
+  "measurement": {
+    "qps": [
+      22,
+      27,
+      32,
+      37
+    ],
+    "reconstruction_hash": "SEI MD5 per POC and component",
+    "weights": [
+      6,
+      1,
+      1
+    ],
+    "aggregator": "per component, PCHIP, common interval, equal sequence weights",
+    "encoding": "LBeu, lowdelay nx2High and per-sequence configuration",
+    "cpu_ratio": "sum tested CPU seconds / sum local matched Current CPU seconds, times 100"
+  },
+  "build": {
+    "build_type": "Release",
+    "link_time_optimization": false,
+    "toplevel_output_dirs": false,
+    "CXX": "GNU 11.4.0",
+    "CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+    "default_mode": 0,
+    "master": 1,
+    "R36_EXACT_OPT": 1,
+    "R12_EXACT_OPT": 1,
+    "observation_in_measurement": false,
+    "trace_build_flag": "-DTS_R16_REPLAY_QUANT=1",
+    "lean": "4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  },
+  "resources": {
+    "local_logical_cpus": 12,
+    "local_physical_cores": 6,
+    "server_layout": "zhy_HHI/HHI and zhy are siblings",
+    "server_schedule_in_this_workspace": "no sbatch/squeue or site paths",
+    "historical_repaired_CE_Current_28_points_cpu_hours": 95.377
+  },
+  "evidence_builds": {
+    "group_budget_replay": {
+      "commit": "1647125dbeaca0285fe8cc3a95650ac6c65420bb",
+      "sha256": "f5965f7564b054e78b59629c51217e246f13a904f152601021a0328fc48512be"
+    },
+    "extra_level_shadow": {
+      "commit": "44a63cbb93fd8fbd55a1efe68f0a1d88a2f7439d",
+      "encoder_sha256": "3bbaa95557e833bd0f6c5d613d0a2489811e619d3999c093f78ee175ff54bab5",
+      "flag": "-DTS_R16_LEVEL_AUDIT=1",
+      "role": "observe, retain original winner"
+    }
+  }
+}

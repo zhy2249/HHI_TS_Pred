@@ -1,0 +1,16 @@
+# R16 本地结果与恢复入口
+
+[研究报告](../../TS_Predictor_R16_20261208.md)记录假设、控制变量、实现、结论和脚本交接。[冻结目录](catalog.json)列出有限批次、源码提交、实际编解码程序指纹与测试用途。[参考身份](baseline.json)保留父工作树和独立修复参考的快照。
+
+| 数据 | 可核查内容 |
+|---|---|
+| [设计集描述](corpus_evidence.csv) · [第一轮](screen.csv) · [第二轮](rank2_screen.csv) | 旧 R13-1 已核验系数的设计与留出数据、幅度分布、单位 bin 代理、正负结果、来源 SHA256 |
+| [逐点](prefix3/rd_points.csv) · [逐序列](prefix3/sequence_bdrate.csv) · [逐 QP](prefix3/qp_bdrate.csv) · [均值与直接比较](prefix3/group_summary.csv) | BasketballPass、BQSquare 的三帧开发前缀，Current、七个 R16 方法、历史 R8-16 同条件复测，共 72 个点 |
+| [独立逐点](transfer3/rd_points.csv) · [逐序列](transfer3/sequence_bdrate.csv) · [逐 QP](transfer3/qp_bdrate.csv) | BasketballDrill、KristenAndSara 三帧，独立检查已冻结的中值规则，共 16 个点 |
+| [额外幅度同状态评分](level_audit.csv) · [应用实验](extra3/sequence_bdrate.csv) · [逐点](extra3/rd_points.csv) | 两种基础映射、四 QP。实际应用多一个 TS-RDOQ 候选后与各自基础映射逐条比较 |
+| [正式 CE 输入清单](ce_preflight.csv) | 独立完成 7 条序列、28 个点的本地预检 |
+| [早期五个模式验证](verification.json) · [七模式预算验证](verification_budget.json) · [含额外候选的最终验证](verification_full.json) | Lean 版本和使用的公理、编译开关矩阵、逐模式原生重放和组预算、真实量化候选、交叉解码与复编码指纹 |
+
+原始日志、码流和完成标记在本工作树 `runs/ts_amp/`。每个逐点表中的 `result` 为相对此目录的文件名前缀，指定 `.encode.log`、`.decode.log`、`.bin` 和 `.done.json` 即可定位。每个阶段的 `sources.json` 给出输入文件、两份配置和两个程序的内容指纹。逐点表另给码流、双端日志指纹、时间、峰值虚拟内存以及纳入计算的图像数。
+
+同一方法与 Current 的全曲线比较按 `anchor=current` 筛选。其他 `anchor` 行是重新计算的直接配对结果。表中比率为百分数，100 为等时；BD-Rate 为百分数，负数为改善。所有逐 QP 替换值保留自己的公共质量区间。每个汇总文件都可用 [results.py](../../../../scripts/ts_r16/results.py) 在新目录复算。

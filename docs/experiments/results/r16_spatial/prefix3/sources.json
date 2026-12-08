@@ -1,0 +1,17 @@
+{
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v1/DecoderApp": "04403d28ae5b478931e9e3ae4fc35337b570b26bf27b071090135f0be8bfb573",
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v1/EncoderApp": "13b0f2dd0676c026dffd99d0bf09dccc1bc1cc9407174f23b960cd1a5694c888",
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v2/DecoderApp": "9dd0fcb5a1d4754f3cfb62cce611ef15644dd5a1bcaeee836ab8f55228a549f7",
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v2/EncoderApp": "815103b2fd77e22a84ce01fb9841e4bdaa2a680a556c2988ae986144d8add122",
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v3/DecoderApp": "76ba769260fb11645315301eb5c4f72724abd91bf5334b87a9b16df4b276038a",
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v3/EncoderApp": "6afc7ff24a2274911fbf2667f4d9d9ac6de8d34b69f4ec4148c8d5dee4da7dc8",
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v4/DecoderApp": "e87eea323f3ee84579facb491edaf3b6e80e2f4f607ecd962294e6f0d60c8c62",
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v4/EncoderApp": "a2ba51756e3f9769b219b64fe8f50cfc4eeee60c26f494c960600bcb3778c2da",
+  "/home/zhy/HHI/HHI_TS_amp_rd/scripts/HHI测试cfg/LBeu/cfg/encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+  "/home/zhy/HHI/HHI_TS_amp_rd/scripts/HHI测试cfg/LBeu/cfg/per-sequence/BQSquare.cfg": "793d237692ef480ffe8ee83b101a4ccd2ae39802d62e4975016821a5c39fe2ae",
+  "/home/zhy/HHI/HHI_TS_amp_rd/scripts/HHI测试cfg/LBeu/cfg/per-sequence/BasketballPass.cfg": "ed617993566583cecc7462e72f4bc2c3d3866bbbd8431e3b7da577ebe5d8c182",
+  "/home/zhy/HHI/HHI_TS_pred/build/anchor-sync-20261201/ts/bin/DecoderApp": "216783953ec5627206196df586cc4cd2e6bda02d85c0cbbb9bdedd9149ccddbe",
+  "/home/zhy/HHI/HHI_TS_pred/build/anchor-sync-20261201/ts/bin/EncoderApp": "792815fccc10c16da9635245342ad56f9551b5e215488b5d37642d59b834357b",
+  "/home/zhy/videos/classD/BQSquare_416x240_60.yuv": "ede0e25f083b4b779c589d7f3ed7a1e6fce7eed4b19569be9c171608ba621a81",
+  "/home/zhy/videos/classD/BasketballPass_416x240_50.yuv": "629671d615902dcca0632c3bbdbd7be6f1c339f80b30834dc325904e0da628ba"
+}

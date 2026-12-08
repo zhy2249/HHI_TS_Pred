@@ -1,0 +1,9 @@
+split,sequence,qp,excluded_small,regular_isolated_nonzero,isolated_ones,isolated_with_previous_above_one,isolated_matches_previous_above_one,current_pure_bypass,Y_tu,U_tu,V_tu
+design,BQMall,22,11,23528,21760,1132,67,1066,9732,36,17
+design,BQMall,32,0,1191,1014,54,7,15,656,0,1
+design,FourPeople,22,1,383,337,12,1,0,277,5,1
+design,FourPeople,32,0,39,34,2,0,0,28,0,0
+holdout,PartyScene,22,955,125515,118548,5004,337,7453,43912,1150,365
+holdout,PartyScene,32,11,14770,13710,500,59,129,5888,26,2
+holdout,Johnny,22,9,522,446,10,2,1,345,12,9
+holdout,Johnny,32,0,26,22,3,2,0,17,0,0

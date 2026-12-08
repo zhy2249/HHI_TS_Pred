@@ -1,0 +1,9 @@
+{
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v1/DecoderApp": "04403d28ae5b478931e9e3ae4fc35337b570b26bf27b071090135f0be8bfb573",
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v1/EncoderApp": "13b0f2dd0676c026dffd99d0bf09dccc1bc1cc9407174f23b960cd1a5694c888",
+  "/home/zhy/HHI/HHI_TS_amp_rd/scripts/HHI测试cfg/LBeu/cfg/encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+  "/home/zhy/HHI/HHI_TS_amp_rd/scripts/HHI测试cfg/LBeu/cfg/per-sequence/BasketballDrill.cfg": "f5692f4421014fc918c66649be6c2d51b0c3b0aba50b7e3597554396a354c3c9",
+  "/home/zhy/HHI/HHI_TS_amp_rd/scripts/HHI测试cfg/LBeu/cfg/per-sequence/KristenAndSara.cfg": "5f8b17491a1faeace25910fb0acc53a38cf4081e59aa126a69a56d4108928e4d",
+  "/home/zhy/videos/classC/BasketballDrill_832x480_50.yuv": "4fe5d4974c442a3da5387c4083b9bec08302413d0774e01c419b4f3850f64803",
+  "/home/zhy/videos/classE/KristenAndSara_1280x720_60.yuv": "9ed8e1f36bf12e50912cc584e8dea241ce184ee739ed9045b2818973f18a9249"
+}

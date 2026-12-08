@@ -1,0 +1,141 @@
+# R16 · TS 幅度的空间支持、秩映射和闭环验证
+
+2026-12-08。研究分支为 `codex/ts-amplitude-rd`，位于独立工作树 `/home/zhy/HHI/HHI_TS_amp_rd`。所有方法使用相同的修复版 Current 作为比较起点。R16-1 的正式实验冻结在 `15a8ec203caa6d0758acb1e451c3e61e530003db`。[数值和原始文件索引](results/r16_spatial/README.md)
+
+## 运行检查点
+
+2026-12-08 15:42，短帧筛选、两端与分量消融、额外量化候选实测和 Lean 差分已落盘。RaceHorses 150 帧的 QP22/27 两个参考元组已与正式归档逐值一致；QP32/37 正在运行。BlowingBubbles 250 帧的八个独立任务已在本机展开。两条正式长度验证分别由 `race-current/race-median` 与 `bubbles-current/bubbles-median` 恢复。尚未收齐的曲线不列总 BD-Rate。历史正式 CE 的已核验首位仍为 R8-11，其 7 序列均值为 −0.131856%。[历史登记](TS_Predictor_RE1_First_Results_20261204.md)
+
+## 参考身份与实际编码路径
+
+- 上级项目 `/home/zhy/HHI/HHI_TS_pred` 的起点为 `c7ac9afb53053f97cea80a884ef19609c63b78b7`，分支 `codex/ts-predictor-bugfix-anchor`。最近一次改变源码的提交为 `2605209416fd54ea510f2e5545be5a90ce2109da`。核验了源码、配置、批处理脚本、独立参考构建，并记录父工作树当时的未提交内容。原 `lean/` 是尚无提交的嵌套 Git 项目，本工作树使用其中已登记指纹的六个规格和构建文件作起点。[身份快照](results/r16_spatial/baseline.json) · [修复审计](TS_Predictor_Fixed_Anchor_20261201.md)
+- 独立参考 `HHI_baseline_fixed_2@57cff82d05657681e6ea644447fcb8a72bef791d`。正式表为 `anchor_bugfix_20261201`，CSV SHA256 为 `416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408`。同一份 BasketballPass LB 五帧 QP27 码流与独立参考逐字节相同，SHA256 为 `65ae9c64e7eb1e0a92fbfdc86f2bb99ca6823f948a4cd66b41fcfd52fdcec35a`。独立参考与实验 Current 两个方向交叉解码的逐图三分量 MD5 均相符。
+- LBeu 使用 `encoder_lowdelay_nx2High.cfg` 和每序列配置。8-bit 4:2:0 输入，10-bit 内部精度，RDQ、RDQTS、TransformSkip、ChromaTransformSkip 和 DQ 开启，最大 TS 边长 32，BDPCM 配置为 0。每个码流保存 decoded-picture-hash SEI。常规 Release 使用 GCC 11.4.0，关闭链接时优化，保留当前 R36/R12 的精确加速设置。
+- `DepQuant::quant` 在非普通残差语法上转交 `QuantRDOQ::quant`。启用 TS 专用语法和 RDQTS、BDPCM 为 NONE 时，执行 `xRateDistOptQuantTS`。候选阶段使用已经落定的前驱量化值。TU 码率估计与真正编码复用 `CABACWriter::residual_coding_subblockTS` 的幅度接口，解码端 `CABACReader::residual_coding_subblockTS` 在第三遍恢复幅度。R16 使用这三处已有分派，普通变换仍执行原有量化。[DepQuant](../../source/Lib/CommonLib/DepQuant.cpp) · [TS-RDOQ](../../source/Lib/CommonLib/QuantRDOQ.cpp) · [Writer](../../source/Lib/EncoderLib/CABACWriter.cpp) · [Reader](../../source/Lib/DecoderLib/CABACReader.cpp)
+
+## 候选与选择依据
+
+`L,U,D,LL,UU` 分别取左、上、左上、左二、上二位置的已重建系数绝对值。边界缺邻居取零。Current 的预测为 `H=max(L,U)`。若采用普通提升，零仍为零，等于预测的非零幅度映到 1，更小的正幅度加一，更大的幅度保持原值。逆映射把 1 还原为预测，对相应区间的其余值减一。预测为 0 或 1 时映射为恒等。
+
+| 公开编号 | 运行名 | 进入 TS-RDOQ 的预测 | 语法估计、写入、解码使用的预测 |
+|---|---|---|---|
+| 0 | current | H | H |
+| 1 | r16_median | M | M，M 为 L/U/D 三者中值 |
+| 2 | r16_axial | A | A 为 M、min(L,LL)、min(U,UU) 中的最大值 |
+| 3 | r16_rank2 | 与右栏配套 | 平时用 M。当 M≤1 且 H>2 时保留幅度 1，把 H 提升至 2，2 至 H−1 各加一 |
+| 4 | r16_median_syntax | H | M |
+| 5 | r16_median_quant | M | H |
+| 6 | r16_median_y | Y 用 M，U/V 用 H | 与量化相同 |
+| 7 | r16_median_uv | Y 用 H，U/V 用 M | 与量化相同 |
+
+实现用 `clamp(D,min(L,U),max(L,U))` 求 M。R16-3 的逆操作保留 0、1，把 2 还原成 H，3 至 H 各减一。纯旁路编码原幅度。BDPCM、普通变换和关闭 TS 残差语法沿用对应路径。作用域由 TU 与分量在两端确定，只有测试程序的固定配置需要带外匹配，码流内新增模式位为 0。单独启用量化侧的 5 号可用原始 Current 解码器解码，4 号可用完整中值解码器解码，均作了独立实测。[C++ 决策与映射](../../source/Lib/CommonLib/ContextModelling.h) · [TU 作用域](../../source/Lib/CommonLib/ContextModelling.cpp) · [编译开关](../../source/Lib/CommonLib/TypeDef.h)
+
+1. 设计集用 BQMall、FourPeople 的旧 R13-1 已核验最终系数，QP22、32。计数筛选限定宽和高均至少为 4。常规第一遍编码中，左、上邻居幅度均为零的 25,141 个非零位置有 23,145 个幅度为 1。即使同组前一非零幅度大于 1，也只有 75/1,200 个位置等于它。Current 全旁路位置共有 1,081 个。因而先检验空间支持，搁置孤立点复用上一幅度和只改旁路两条假设。[按序列计数](results/r16_spatial/corpus_evidence.csv)
+2. 固定 q 时分别重算组内两遍常规预算、旁路余数及符号，统计单位 bin 数。在留出的 PartyScene QP22 上，M、A 相对 Current 分别少 5,431、4,753 个 bin。设计集 BQMall QP32 上 M 反而多 43 个。此代理使用相同的最终 q，省略公共组标志成本和算术编码概率。闭环结果另用实际码流计算。[第一轮全表](results/r16_spatial/screen.csv)
+3. R16-3 检验弱支持的大幅度是否值得占用第二个秩。八个固定 q 点中，六个比 M 的 bin 数更少，两个持平。三帧四 QP 编码中它相对 M 的两序列平均 6:1:1 却为 +0.0772%。保留这项反例，筛选规则以实际编码结果为准。[第二轮全表](results/r16_spatial/rank2_screen.csv) · [方法直接比较](results/r16_spatial/prefix3/group_summary.csv)
+4. R16-4/5 拆分量化候选估价与语法作用。R16-6/7 根据短样本的 U 结果追查跨分量影响。BQSquare 仅 Y 启用时，U 仍改善 2.4815%。BasketballPass 仅 U/V 启用时 6:1:1 改善 0.4223%，在 BQSquare 则退化 0.0107%。此实验能定位启用位置。究竟是哪一个 CU 决策、色度预测或时域参考传播造成某一分量变化，逐点 RD 表无法单独确定。[逐序列实测](results/r16_spatial/prefix3/sequence_bdrate.csv)
+
+## Lean 与原生实现的对应
+
+| Lean 对象或性质 | 对应实现、适用条件与核验 |
+|---|---|
+| `hoodAt, predict, profileAction` | 光栅地址由原生分组扫描给出，使用实际宽度和坐标。读取绝对值，缺边取零。门控包含 TS、TSRC、BDPCM、角色和分量。检查所有被读地址均在当前扫描位置以前，给尚未解码的位置填入哨兵后再次对比。 |
+| `greatest_supported, median_l1` | M 是 L/U/D 至少两者支持的最大幅度下界；A 允许沿一条轴连续两点支持。对任意整数非负预测 p，M 的三邻居 L1 损失加 `abs(p−M)` 仍不超过 p 的损失。局部目标是三个绝对误差之和，定义于同一组真实预测输入。 |
+| `mapRank, unmapRank, legal_symbol, zero_iff` | 与 `deriveModCoeff/decDeriveModCoeff` 的整数秩提升逐项对应。证明正反两个复合均为恒等、零保持、合法幅度上界。带符号重建覆盖负最小值。 |
+| `initialBudget, groupSize, passOne, passTwo, groupPlan` | 初始常规 bin 预算为 `w*h*7/4` 整除，从原生组大小表对应宽、高。显著性、最后位置推断、符号、gt1、奇偶和四个大于标志逐项扣预算。由完整映射幅度独立求每个位置的 10、2、0 或整组跳过标记，以及传给下组的剩余预算。证明每步扣减能容纳，组预算单调。 |
+| `splitMagnitude, joinMagnitude, signed_reconstruction, scan_roundtrip` | 对应第三遍余数的整数除二、奇偶和旁路直接值，证明扫描状态中的重建幅度一致。符号取自真实语法。CABAC 的概率更新、上下文选择、Rice 算术码字和终止通过原生 Writer/Reader 对编码器实际写出的字节检查。 |
+| `quantCandidates, quant_candidates_legal, quant_candidates_nodup` | 对应 `int64_t(abs(src))*qScale`、到 `INT32_MAX-half` 的限制、加半舍入、熵编码最大值、round/low/up 顺序和上探门控。证明正动态范围下候选合法且互异。与真实 TS-RDOQ 在打分前输出的有序列表逐项比较。浮点 D+λR、候选胜者、CG 清零、整帧失真和全局编码决策由原编码器执行。 |
+
+规格针对本项目的 32 位 Intermediate_Int 正常配置，驱动数据为 10-bit 内部、变换动态范围 15。已证明空间前驱在原生分组对角线顺序中严格靠前，包括跨组读取；逐项将 Lean 的排序与原生 ROM 表对照。原生几何覆盖宽和高各取 2、4、8、16、32 的全部组合，幅度含 −32768、32767 对应的合法系数。原生重放在 TU 开头重置 CABAC 上下文，整帧中的历史上下文与时域传播另由真实序列编码检验。[Lean 规格](../../lean/TSPred/Supported.lean) · [独立差分检查](../../lean/CheckR16.lean) · [原生重放](../../scripts/ts_r16/replay.cpp) · [已检查性质与逐模式结果](results/r16_spatial/verification_budget.json)
+
+## 可复算的闭环结果
+
+同一序列用 QP22、27、32、37，在每个分量各自的公共 PSNR 区间内对对数码率做 PCHIP 积分，再算 (6×Y+U+V)/8。类别或子集按序列等权平均。逐 QP 列只替换指定的一个点，另三点沿用参考曲线。每个点检查配置、输入和可执行文件指纹、完整 POC 集合及三分量 MD5；完整性异常将终止正式制表。时间是同机应用报告的 CPU 秒之和相对对应 Current 的比值。[结果程序](../../scripts/ts_r16/results.py)
+
+三帧选择集为 BasketballPass 与 BQSquare。每种方法有两条真实编解码曲线。下表是前缀平均 BD-Rate 与当次 CPU 时间比，单位均为百分比。各轮同时运行的任务数有差别，短帧耗时还包含进程启动。
+
+| 方法 | Y | U | V | 6:1:1 | 编码时间/Current | 解码时间/Current |
+|---|---:|---:|---:|---:|---:|---:|
+| R16-1 中值 | −0.0349 | −1.9051 | −0.4895 | −0.3255 | 100.50 | 107.45 |
+| R16-2 两步轴向支持 | +0.0585 | −1.4192 | +1.1522 | +0.0105 | 104.93 | 109.59 |
+| R16-3 保留 1 | −0.2694 | +0.1590 | −0.5744 | −0.2540 | 121.41 | 120.32 |
+| R16-4 仅语法 | −0.0098 | −0.9744 | +0.0163 | −0.1271 | 108.08 | 112.64 |
+| R16-5 仅量化 | +0.0828 | −0.4874 | +0.1565 | +0.0207 | 118.62 | 121.67 |
+| R16-6 仅 Y | −0.1151 | −1.3937 | −0.1180 | −0.2753 | 125.43 | 133.41 |
+| R16-7 仅 U/V | −0.0409 | −0.8708 | −0.5299 | −0.2058 | 130.06 | 129.57 |
+| 历史对照 R8-16 当次复测 | −0.0841 | +0.7252 | +0.2939 | +0.0643 | 130.22 | 115.46 |
+
+R16-1 在该选择集的两条加权曲线上均改善，但 BQSquare 的 Y 退化 0.2025%。R16-1 相对仅语法和仅量化的直接配对平均分别为 −0.2032% 和 −0.3438%。固定 q、分量使能和角色消融都保留在结果库中，选择依据限于此次取样。[所有逐序列正负结果](results/r16_spatial/prefix3/sequence_bdrate.csv) · [逐 QP 替换分析](results/r16_spatial/prefix3/qp_bdrate.csv)
+
+独立的 C/E 类别短验证在选择 R16-1 后执行。BasketballDrill 的 6:1:1 为 −0.1790%，其中 Y +0.0354%、U −0.2190%、V −1.4254%。KristenAndSara 为 +0.3255%，其中 Y −0.0010%、U +1.8513%、V +0.7583%。两序列等权为 +0.0732%。后者四个单 QP 替换均为正值，最大是 QP32 的 +0.1556%。本轮开发集的色度优势未能通过这两条素材的独立短帧平均检验。[逐序列](results/r16_spatial/transfer3/sequence_bdrate.csv) · [逐 QP](results/r16_spatial/transfer3/qp_bdrate.csv)
+
+第二条完整长度独立序列为 Class D BlowingBubbles，按 INI 编 250 帧。冻结选择时尚未见 RaceHorses 四点终值。选择依据是同一组 RaceHorses 码流的前三帧、前十六帧和前三十二帧曾出现加权符号翻转。两条独立完整序列使用相同 v1 编解码程序配对测试；分别将 Current 四个元组与修复归档核对。完整四条 Class D 还包括作为开发素材的 BasketballPass、BQSquare。
+
+## 量化候选的额外实验
+
+在真正的 `xRateDistOptQuantTS` 中，候选通常为舍入幅度、低一级及满足门控的上探幅度。若预测幅度 p>1 仍在列表外，语法会把 p 放到很靠前的秩。为判断遗漏的候选是否值得搜索，观测构建 `44a63cbb93fd8fbd55a1efe68f0a1d88a2f7439d` 复制当前有序列表，追加 p，再调用同一个 `xGetCodedLevelTSPred`。原候选次序、同一时刻的分数上下文、λ、失真缩放、Rice、符号、末位置规则都相同。保护原生整数左移与熵编码幅度上界，只检查常规预算仍至少为 4 的位置。
+
+在 BasketballPass、BQSquare 的三帧 QP22/32 中，四个观测码流与对应发布版逐字节相同。89,561,591 次常规 TS-RDOQ 调用中，预测大于 1 的有 2,128,868 次，列表外 1,262,214 次。351,089 次会从真实评分器的零幅度分支提前返回。剩余 911,125 次实际比较出现 11 次严格改进，均为 QP22 的 Y，均在舍入幅度上方。各次局部 J 差除以当次每比特的 λ 后合计 6.63295。计数包含编码器尝试后丢弃的 TU 和 CU 分支。[逐序列、QP、分量及码流指纹](results/r16_spatial/level_audit.csv)
+
+下一个独立编码构建 `TS_R16_LEVEL_AUDIT=1, TS_R16_LEVEL_APPLY=1` 把严格胜者的幅度、浮点总代价、显著性代价和常规 bin 消耗交给原编码循环，继续走 CG 清零、TU 选择和后续参考图像。该开关仅改编码器，使用相应基础预测模式的 DecoderApp。以 Current 基础预测和 R16-1 分别建立新增候选的编解码对照。可执行 Lean 规格 `extraCandidates` 检查真实候选顺序、提前返回、动态范围及移位界；`chooseTrial` 直接用从原生分数复制的 binary64 位模式检查严格比较和所选状态。证明包含原列表、保持唯一性、额外系数合法以及发生替换必有严格改善。
+
+这次应用实验在 Current 映射下实评分 3,462,911 次、严格胜出 330 次；中值映射下分别为 1,460,391 和 76 次。每种映射的八条最终码流与各自对照逐字节相同，两个序列的 Y/U/V 及 6:1:1 差均为 0.000000%。因此淘汰该额外搜索。实际比特流不能从树搜索中的局部获胜次数或累加 J 差推导。第一组 Current 探针因将内部 0 误作 Current 而缺失激活标识，已隔离在 `runs/ts_amp/invalid_level_control_1515/`。改为按运行名激活并通过双模式预检后重测；表中只计修复后的指纹。3,072 条有序候选和 1,239 次 binary64 胜者连同显著性代价与 bin 数均通过 Lean 检查，人工破坏胜者 bin 数时检查按预期失败。[应用对照](results/r16_spatial/extra3/sequence_bdrate.csv) · [逐点相同码流与局部胜者](results/r16_spatial/verification_full.json)
+
+## 复现与恢复
+
+独立源码提交和每次实际使用的程序散列均登记在冻结目录。用于编码的 v1、v2、v3、v4 分别是 `15a8ec2`、`138ce24`、`70e5497`、`f58443c`。二进制冻结在本工作树 `runs/ts_amp/release_v1` 至 `release_v4`。另一台机器可以从相应提交重新构建，然后按同一码流与逐图 MD5 核对。普通发布版的量化观测开关均关闭。[冻结目录与 SHA256](results/r16_spatial/catalog.json)
+
+在所选提交的源码根目录构建 Release，并从规格目录检查 Lean。
+
+```bash
+cmake -S . -B build/ts_amp -DCMAKE_BUILD_TYPE=Release \
+  -DNX2_ENABLE_LINK_TIME_OPT=OFF -DNX2_TOPLEVEL_OUTPUT_DIRS=OFF -DNX2_BUILD_TS_TESTS=ON
+cmake --build build/ts_amp --target EncoderApp DecoderApp TsR16Replay TsFixedPredictorTest -j4
+build/ts_amp/bin/TsFixedPredictorTest
+(cd lean && lake build && lake env lean CheckR16.lean && lake env leanchecker TSPred.Supported)
+```
+
+短帧、迁移和正式长度分别有独立的原始目录。下列命令从工作树根目录执行。运行脚本默认写新根 `runs/ts_amp/reproduction`，沿用项目完成标记续跑。正式曲线使用 INI 的帧数。去掉 `--dry-run` 才进入实际编解码。计算脚本要求派生目录尚不存在，以便保留各次输出。
+
+```bash
+python3 scripts/ts_r16/run_stage.py race-median --dry-run
+python3 scripts/ts_r16/run_stage.py race-current --jobs 2
+python3 scripts/ts_r16/run_stage.py race-median --jobs 2
+python3 scripts/ts_r16/results.py lb150 --runs runs/ts_amp/reproduction \
+  --binaries runs/ts_amp --out runs/ts_amp/reproduction/derived_lb150
+python3 scripts/ts_r16/workbooks.py --runs runs/ts_amp/reproduction \
+  --results runs/ts_amp/reproduction/derived_lb150 --out runs/ts_amp/reproduction/workbooks
+```
+
+对开发集依次运行 `dev-current`、`dev-spatial`、`dev-rank2`、`dev-r8`、`dev-roles`、`dev-components`；迁移集运行 `transfer`。原始单项命令、编码配置顺序和输入路径可在各任务的 `.done.json` 以及双端日志头查到。各批缺点和失败点由原批处理入口重新核验完成标记；对正在编码的原目录等待现有进程退出再恢复。原始 v1 开发试验从当时的 build 路径运行，复测使用冻结副本并另取输出目录。
+
+对现有结果独立运行形式化与差分检查。
+
+```bash
+python3 scripts/ts_r16/verify.py --extra --out runs/ts_amp/verified_again.json
+python3 scripts/ts_r16/results.py prefix3 --out runs/ts_amp/prefix_recomputed
+python3 scripts/ts_r16/results.py transfer3 --out runs/ts_amp/transfer_recomputed
+python3 scripts/ts_r16/results.py extra3 --out runs/ts_amp/extra_recomputed
+```
+
+原生重放输入可由下列命令重建。四条旧码流各取 QP22 最先出现的 32 个已核验 TS 块，再加入有确定种子的形状、分量、BDPCM、关闭 TSRC 等用例。普通 CABAC 使用原生 writer 产生的字节和真实 reader 回读，有 50 个普通变换或 TSRC 关闭块只检查路由。额外量化候选归档使用 `-DTS_R16_LEVEL_AUDIT=1`，实际应用实验再加 `-DTS_R16_LEVEL_APPLY=1`；两者均使用独立输出目录。早期量化列表采集使用 `-DTS_R16_REPLAY_QUANT=1`。
+
+```bash
+corpus=../HHI_TS_pred/runs/ts_rule_lab_20261026/corpus
+python3 scripts/ts_r16/vectors.py "$corpus" --components > runs/ts_amp/vectors_repeat.txt
+TS_FIXED_PREDICTOR=r16_median runs/ts_amp/replay_budget/TsR16Replay \
+  < runs/ts_amp/vectors_repeat.txt > runs/ts_amp/median_repeat.native
+(cd lean && lake env lean --run CheckR16.lean < ../runs/ts_amp/median_repeat.native)
+python3 scripts/ts_r16/screen.py "$corpus" runs/ts_amp/rank2_repeat.csv --rank2 \
+  --evidence runs/ts_amp/corpus_counts_repeat.csv
+```
+
+## 给脚本窗口的交接单
+
+1. 轮次目录 `ts_r16_spatial`。复现 R16-1 使用 `codex/ts-amplitude-rd@15a8ec203caa6d0758acb1e451c3e61e530003db`，方法表和源码映射见本报告。构建及结果保存在该轮的独立子目录。
+2. 候选 `R16-1 → r16_median → JVET_BJUT_TS_FIXED_PREDICTOR=1, JVET_BJUT_TS_R16_MODE=1`。编解码日志都应有 `TS R16 revision=spatial-support-v1; public=1; runtime=r16_median; master=1; mode-bits=0`。正式构建关闭三个私有诊断宏。R8-16 是已有机制对照。
+3. 正式参考为修复版 `anchor_bugfix_20261201` 的只读 CSV 和配套工作簿，SHA256 见身份快照。测试使用 LBeu2，若另有必要补测参考，按项目约定走 LBeu1。所有输入、帧数、源码和实际工具配置须能与对应参考配对。
+4. 站点主矩阵为 LB C 四序列与 E 三序列，QP22/27/32/37，单方法 28 点。BasketballDrill/PartyScene 各 250 帧、BQMall 300 帧、RaceHorsesC 150 帧，FourPeople/Johnny/KristenAndSara 各 300 帧。两条本地 D 类完整曲线和三帧前缀分别独立登记。[逐点核对过的 28 项预检](results/r16_spatial/ce_preflight.csv)
+5. 使用站点模板、EncoderApp、DecoderApp 的独立副本及编译摘要；保存双端实际模式、QP、帧数、总码率、Y/U/V PSNR、峰值内存、编码和解码 CPU 秒、逐 POC MD5。按相同节点、并发和顺序记录计时。程序放在 `zhy_HHI/HHI/bin/ts_r16_spatial/`，码流、日志和回执放在同级 `zhy/ts_r16_spatial/` 下的对应子实验。
+6. 每组完成后刷新只属于该方法的工作簿副本，回传 `reports/`、原始 CSV、manifest、日志索引及回执。恢复时先核验程序指纹与有效完成标记。单 QP 替换和完整曲线分别汇总。
+7. 28 个站点任务目前完成本地参数及文件预检。本轮实际执行范围、通过项和仍需额外计算的范围见本报告实测部分。站点提交需有可用的原生 PSS/Slurm 环境；本机保留独立本地编解码入口。
