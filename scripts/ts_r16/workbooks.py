@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import zipfile
 
-from results import FULL_SEQUENCES, ROOT, sha
+from results import PANELS, WHOLE_PANELS, ROOT, sha
 from pss_report_workbook import COLS, Template, data_rows, xl
 
 TEMPLATE_SHA = 'eff9e252d97349cecbeab7df07b698ed9c5cd8a4d2bd53191c0bf93b0d6e2521'
@@ -48,10 +48,13 @@ def main():
     rows = list(csv.DictReader((args.results/'rd_points.csv').open()))
     if len(archive)!=4 or any(r['status']!='exact' for r in archive):
         raise ValueError('requires four exact archived reference points')
-    if len(rows)!=8 or rows[0]['phase'] not in FULL_SEQUENCES:
-        raise ValueError('requires one provisioned full-length sequence and both four-QP curves')
+    if not rows or rows[0]['phase'] not in WHOLE_PANELS:
+        raise ValueError('requires a provisioned full-length sequence')
     phase = rows[0]['phase']
-    sequence, frames = FULL_SEQUENCES[phase]
+    sequence, frames = WHOLE_PANELS[phase]
+    modes = [m for m,_,_ in PANELS[phase][2]]
+    if len(rows)!=len(modes)*4:
+        raise ValueError('requires four QPs for each native profile')
     if any(r['frames']!=str(frames) or r['sequence']!=sequence or r['phase']!=phase or r['status']!='measured' for r in rows):
         raise ValueError('incomplete formal panel')
     if sha(args.template) != TEMPLATE_SHA:
@@ -59,7 +62,7 @@ def main():
     keys = {key(r) for r in rows}
     template = Template(args.template,keys)
     args.out.mkdir(parents=True,exist_ok=False)
-    for mode in ('current','r16_median'):
+    for mode in modes:
         expected = {}
         for row in rows:
             if row['mode'] != mode:

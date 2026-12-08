@@ -54,6 +54,9 @@ PANELS = {
     'independent_sparse9': (9, ('RaceHorsesC','Johnny'), (
         ('current','independent_pps','release_v7'), ('r8_minimax','independent_sparse','release_v8'),
         ('r16_minimax_sparse_min','independent_sparse','release_v8'))),
+    'dev_pps_r8_3': (3, ('BasketballPass','BQSquare'), (
+        ('current','dev/current','anchor'), ('r8_minimax','dev/incumbent','release_v7'),
+        ('r8_reject_sparse_max','dev/pps_r8','release_v9'), ('r16_pps_minimax_reject','dev/pps_r8','release_v9'))),
     'independent_pps9': (9, ('RaceHorsesC','Johnny'), (
         ('current','independent_pps','release_v7'), ('r16_median_pps32','independent_pps','release_v7'))),
     'extra3': (3, ('BasketballPass','BQSquare'), (
@@ -62,9 +65,13 @@ PANELS = {
     'bubbles250': (250, ('BlowingBubbles',), (
         ('current','bubbles250/current','release_v1'), ('r16_median','bubbles250/r16','release_v1'))),
     'lb150': (150, ('RaceHorses',), (
-        ('current','lb150/current','release_v1'), ('r16_median','lb150/r16','release_v1')))
+        ('current','lb150/current','release_v1'), ('r16_median','lb150/r16','release_v1'))),
+    'pps_r8_race150': (150, ('RaceHorses',), (
+        ('current','lb150/current','release_v1'), ('r8_minimax','pps_r8_race/incumbent','release_v8'),
+        ('r16_pps_minimax_reject','pps_r8_race/candidate','release_v9')))
 }
 FULL_SEQUENCES = {'lb150':('RaceHorses',150),'bubbles250':('BlowingBubbles',250)}
+WHOLE_PANELS = {**FULL_SEQUENCES, 'pps_r8_race150':('RaceHorses',150)}
 EXTRA_RUNTIME = {'current_extra':'current', 'median_extra':'r16_median'}
 ARCHIVE_SHA = '416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408'
 
@@ -218,6 +225,10 @@ def main():
                         ('r8_raw_sparse_min','r16_minimax_sparse_min'), ('r8_minimax','r16_minimax_sparse_min')]
     if args.phase=='independent_sparse9':
         comparisons.append(('r8_minimax','r16_minimax_sparse_min'))
+    if args.phase=='pps_r8_race150':
+        comparisons.append(('r8_minimax','r16_pps_minimax_reject'))
+    if args.phase=='dev_pps_r8_3':
+        comparisons += [('r8_minimax','r16_pps_minimax_reject'),('r8_reject_sparse_max','r16_pps_minimax_reject')]
     if args.phase in ('dev_cu3','transfer_cu3'):
         comparisons += [('r16_median','r16_median_inter'),('r16_median','r16_median_intra'),
                         ('r16_median_inter','r16_median_intra')]
@@ -269,7 +280,7 @@ def main():
                         row[difference+metric] = round(both[metric] - first[metric] - second[metric] + base[metric], 8)
                 interactions.append(row)
         write_csv(out/'factorial_qp.csv',interactions)
-    if args.phase in FULL_SEQUENCES:
+    if args.phase in WHOLE_PANELS:
         if sha(args.archive)!=ARCHIVE_SHA:
             raise ValueError('unexpected repaired Current archive fingerprint')
         files[str(args.archive)]=ARCHIVE_SHA

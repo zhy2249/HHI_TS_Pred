@@ -12,7 +12,7 @@ private theorem canonical_le (p : Nat) : canonical p ≤ p := by
   unfold canonical
   split <;> omega
 
-private theorem candidate_le (xs : List Nat) (limit p : Nat) (bound : ∀ x ∈ xs, x ≤ limit)
+theorem candidate_le (xs : List Nat) (limit p : Nat) (bound : ∀ x ∈ xs, x ≤ limit)
     (member : p ∈ candidates xs) : p ≤ limit := by
   have hp : p ∈ 0 :: xs.map canonical := by simpa [candidates,List.mem_eraseDups] using member
   rcases List.mem_cons.mp hp with h | h

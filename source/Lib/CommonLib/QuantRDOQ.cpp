@@ -1487,7 +1487,8 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
       // Private single-thread differential build. Each population has a bounded sample.
       if (TsFixedPrediction::r16(TsFixedPrediction::mode()) && !tu.cs->slice->m_tsResidualCodingDisabledFlag)
       {
-        if (TsFixedPrediction::mode() == TsFixedPrediction::r16MinimaxSparseMin && action.predictor >= 0)
+        const bool ppsR8 = TsFixedPrediction::mode() == TsFixedPrediction::r16PpsMinimaxReject;
+        if ((ppsR8 || TsFixedPrediction::mode() == TsFixedPrediction::r16MinimaxSparseMin) && action.predictor >= 0)
         {
           int h[5];
           cctx.r13SupportTS(scanPos, dstCoeff, h);
@@ -1500,7 +1501,13 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
             ++sampled[stratum];
             const int rice = 1 + (sps.m_spsRangeExtension.m_tsrcRicePresentFlag ? tu.cu->slice->m_tsrcIndex : 0);
             const auto &table = cctx.tsRateTable(int(h[0] != 0) + int(h[1] != 0));
-            std::printf("@R16MINQ %d %d", rice, maxLog2TrDynamicRange);
+            if (ppsR8)
+            {
+              const int delta = tu.cu->slice->m_pps->m_picInitQPMinus26;
+              std::printf("@R16PPSQ %d %d ", delta, delta >= 6 ? 11 : 17);
+            }
+            else { std::printf("@R16MINQ "); }
+            std::printf("%d %d", rice, maxLog2TrDynamicRange);
             for (const int v : h) { std::printf(" %d", v); }
             for (const auto *pair : {&table.gt1, &table.parity, &table.gt[0], &table.gt[1], &table.gt[2], &table.gt[3]})
               std::printf(" %u %u", pair->intBits[0], pair->intBits[1]);

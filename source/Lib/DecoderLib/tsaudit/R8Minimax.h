@@ -5,6 +5,26 @@
 
 namespace TsAudit
 {
+inline bool ppsR8Audit()
+{
+  static const bool on = TsFixedPrediction::mode() == TsFixedPrediction::r16PpsMinimaxReject &&
+                         std::getenv("TS_R16_PPS_R8_DUMP") && std::string(std::getenv("TS_R16_PPS_R8_DUMP"))=="1";
+  return on;
+}
+
+inline int &observedR8PpsDelta()
+{
+  static thread_local int delta = 0;
+  return delta;
+}
+
+inline void observeR8PpsTu(int delta)
+{
+  if (!ppsR8Audit()) { return; }
+  observedR8PpsDelta() = delta;
+  std::cout << "@R16PPSTU " << delta << '\n';
+}
+
 inline void observeR8Minimax(const CoeffCodingContext &cctx, int scan, const TCoeff *coeff,
                              int rice, int cutoff, int code, int decoded, int prediction)
 {
@@ -15,7 +35,8 @@ inline void observeR8Minimax(const CoeffCodingContext &cctx, int scan, const TCo
   static const bool enabled = std::getenv("TS_R8_MINIMAX_DUMP") &&
                               std::string(std::getenv("TS_R8_MINIMAX_DUMP")) == "1" &&
                               (hybrid || TsFixedPrediction::r8PublicMode(TsFixedPrediction::mode()) == 17);
-  if (!enabled && !sparseCosts) { return; }
+  const bool pps = ppsR8Audit();
+  if (!enabled && !sparseCosts && !pps) { return; }
   int h[5];
   cctx.r13SupportTS(scan, coeff, h);
   if (sparseCosts && h[0] && h[1] && h[0] != h[1] && !h[2] && !h[3] && !h[4])
@@ -29,8 +50,9 @@ inline void observeR8Minimax(const CoeffCodingContext &cctx, int scan, const TCo
               << code << ' ' << alt << ' ' << t.cost(code, rice, range, cutoff) << ' '
               << t.cost(alt, rice, range, cutoff) << '\n';
   }
-  if (!enabled) { return; }
-  const auto decision = cctx.r8PredictionTS(17, scan, coeff, hybrid);
+  if (!enabled && !pps) { return; }
+  const int parent = pps && observedR8PpsDelta() >= 6 ? 11 : 17;
+  const auto decision = cctx.r8PredictionTS(parent, scan, coeff, hybrid);
   CHECK(decision.predictor != prediction, "Observed minimax decision differs from decoder");
   const bool differsFromMax = hybrid && h[0] && h[1] && h[0] != h[1] && !h[2] && !h[3] && !h[4];
   const int group = differsFromMax ? 4 : decision.n < 3 ? 0 : decision.count == 1 ? 1 : decision.predictor == decision.rawWinner ? 2 : 3;
@@ -38,7 +60,12 @@ inline void observeR8Minimax(const CoeffCodingContext &cctx, int scan, const TCo
   if (emitted[group] >= 128) { return; }
   ++emitted[group];
   const auto &table = cctx.tsRateTable(int(h[0] > 0) + int(h[1] > 0));
-  std::cout << "@R8MIN " << rice << ' ' << cctx.maxLog2TrDRange();
+  if (pps)
+    std::cout << "@R16PPSCASE " << observedR8PpsDelta() << ' ' << parent << ' ' << decision.rawWinner << ' '
+              << decision.gain << ' ' << decision.margin << ' ';
+  else
+    std::cout << "@R8MIN ";
+  std::cout << rice << ' ' << cctx.maxLog2TrDRange();
   for (int v : h) { std::cout << ' ' << v; }
   for (const auto *pair : { &table.gt1, &table.parity, &table.gt[0], &table.gt[1], &table.gt[2], &table.gt[3] })
   {

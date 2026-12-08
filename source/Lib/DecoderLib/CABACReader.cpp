@@ -4460,6 +4460,9 @@ void CABACReader::residual_coding_subblock(CoeffCodingContext &cctx, TCoeff *coe
 
 void CABACReader::residual_codingTS(TransformUnit &tu, CompID compID)
 {
+#if JVET_BJUT_TS_FIXED_PREDICTOR && defined(TS_R16_FIXEDQ_REPLAY)
+  TsAudit::observeR8PpsTu(tu.cu->slice->m_pps->m_picInitQPMinus26);
+#endif
   m_binDecoder.tsAudit=TsAudit::begin(tu,compID,getCtx());
   DTRACE(g_trace_ctx, D_SYNTAX, "residual_codingTS() etype=%d pos=(%d,%d) size=%dx%d\n", tu.blocks[compID].compID,
          tu.blocks[compID].x, tu.blocks[compID].y, tu.blocks[compID].width, tu.blocks[compID].height);

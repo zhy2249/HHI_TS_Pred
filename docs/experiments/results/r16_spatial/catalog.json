@@ -82,6 +82,13 @@
         "EncoderApp": "a26816c379fd189bcc5addc1c20e4f7a1211eabd096654ea89aca1cd6a37278f",
         "DecoderApp": "198342a4f0d739388996f5e4b15b2136cb82742c8e9f66b81fa6dc76a5ffd06c"
       }
+    },
+    "release_v9": {
+      "commit": "59fba81c26f06f84294193aa50f2a86e281504af",
+      "binaries": {
+        "EncoderApp": "0c60e0ecbe0df59e499becfd09c17bd189e03ac61a9f1363a369e7c382013019",
+        "DecoderApp": "6b2c5908ac29dae137bda2aaafd9194b9fb93fd910e56b139f8935283a38a423"
+      }
     }
   },
   "stages": {
@@ -396,6 +403,46 @@
       "frames": 9,
       "purpose": "independent nine-frame GOP, frozen before observing the sparse-combination development curves. Eight new streams per profile. Current curves shared with independent-pps.",
       "status_source": "*.done.json plus both application logs"
+    },
+    "race-incumbent": {
+      "directory": "pps_r8_race/incumbent",
+      "binary_source": "release_v8",
+      "modes": [
+        "r8_minimax"
+      ],
+      "selectors": [
+        "LBeu:D:RaceHorses"
+      ],
+      "frames": "INI",
+      "purpose": "Independent full Class D R8-17 reference for fixed PPS rule",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "race-pps-r8": {
+      "directory": "pps_r8_race/candidate",
+      "binary_source": "release_v9",
+      "modes": [
+        "r16_pps_minimax_reject"
+      ],
+      "selectors": [
+        "LBeu:D:RaceHorses"
+      ],
+      "frames": "INI",
+      "purpose": "Independent full Class D native R16-14 verification, defined before first point",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "dev-pps-r8": {
+      "directory": "dev/pps_r8",
+      "binary_source": "release_v9",
+      "modes": [
+        "r16_pps_minimax_reject",
+        "r8_reject_sparse_max"
+      ],
+      "selectors": [
+        "LBeu:D:BasketballPass,BQSquare"
+      ],
+      "frames": 3,
+      "purpose": "Development closed-loop and both parents at every QP to verify byte-equivalence",
+      "status_source": "*.done.json plus both application logs"
     }
   },
   "measurement": {
@@ -594,5 +641,14 @@
     "passed": 28,
     "frames": 7400,
     "hash_checks": 74000
+  },
+  "recovery_20261208_1921": {
+    "partial_manifest": "runs/ts_amp/interrupted_before_1921/manifest.json",
+    "sha256": "f59c50c9f29ae1f25f0548e857d7adc24f41c314fbccdc5197e0c3881f3b3b52",
+    "preserved_unfinished_jobs": 10,
+    "preserved_files": 20,
+    "logged_partial_pictures": 511,
+    "policy": "restart from zero, compare logged prefix bits, binary64 PSNR and three hashes after a matched full completion",
+    "resource_limit": "one codec worker per physical core, at most six; small diagnostic and compiler work on nice priority"
   }
 }

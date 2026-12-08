@@ -8,7 +8,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from results import FULL_SEQUENCES, PANELS, ROOT, sha
+from results import WHOLE_PANELS, PANELS, ROOT, sha
 from workbooks import METRICS, TEMPLATE_SHA, key, verify
 
 
@@ -52,12 +52,12 @@ def main():
                 identity = {k: v for k, v in row.items() if k != 'phase'}
                 if unique.setdefault(row['result'], identity) != identity:
                     raise ValueError(f'conflicting reuse of raw measurement {row["result"]}')
-            if phase in FULL_SEQUENCES:
+            if phase in WHOLE_PANELS:
                 run('windows.py', '--results', copy, '--runs', args.runs, '--out', copy/'windows')
                 for path in (copy/'windows').iterdir():
                     compare(panel/'windows'/path.name, path)
-                sequence, _ = FULL_SEQUENCES[phase]
-                for mode in ('current', 'r16_median'):
+                sequence, _ = WHOLE_PANELS[phase]
+                for mode,_,_ in PANELS[phase][2]:
                     expected = {}
                     for row in points:
                         if row['mode'] == mode:
@@ -76,6 +76,10 @@ def main():
         run('recovery_check.py', '--interrupted', args.runs/'interrupted_before_1657',
             '--runs', args.runs, '--out', temp/recovered)
         compare(args.results/recovered, temp/recovered)
+        second = 'restarted_prefixes_1921.csv'
+        run('recovery_check.py','--interrupted',args.runs/'interrupted_before_1921',
+            '--runs',args.runs,'--out',temp/second)
+        compare(args.results/second,temp/second)
 
     frames = Counter(int(r['frames']) for r in unique.values())
     report = dict(distinct_measurements=len(unique), measurements_by_frames=dict(sorted(frames.items())),

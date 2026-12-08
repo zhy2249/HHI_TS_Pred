@@ -149,7 +149,7 @@ private theorem fold_le_start (r s : Nat → Nat) (c a : Nat) (ps : List Nat) :
   | nil => simp
   | cons b bs ih => exact Nat.le_trans (ih _) (step_left r s c a b)
 
-private theorem fold_le_member (r s : Nat → Nat) (c a p : Nat) (ps : List Nat) (hp : p ∈ ps) :
+theorem fold_le_member (r s : Nat → Nat) (c a p : Nat) (ps : List Nat) (hp : p ∈ ps) :
     r (ps.foldl (better r s c) a) ≤ r p := by
   induction ps generalizing a with
   | nil => simp at hp
@@ -159,7 +159,7 @@ private theorem fold_le_member (r s : Nat → Nat) (c a p : Nat) (ps : List Nat)
       exact Nat.le_trans (fold_le_start r s c _ bs) (step_right r s c a b)
     · exact ih _ h
 
-private theorem fold_member (r s : Nat → Nat) (c a : Nat) (ps : List Nat) :
+theorem fold_member (r s : Nat → Nat) (c a : Nat) (ps : List Nat) :
     ps.foldl (better r s c) a ∈ a :: ps := by
   induction ps generalizing a with
   | nil => simp

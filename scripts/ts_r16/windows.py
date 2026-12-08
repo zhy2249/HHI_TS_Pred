@@ -4,7 +4,7 @@ import csv
 from pathlib import Path
 import struct
 
-from results import FULL_SEQUENCES, ROOT, QPS, matched, sequence_result, sha, write_csv
+from results import PANELS, WHOLE_PANELS, ROOT, QPS, matched, sequence_result, sha, write_csv
 from check_bugfix_anchor import FRAME, RD
 
 
@@ -21,10 +21,12 @@ def main():
     points = {}
     with (args.results/'rd_points.csv').open() as f:
         rows = list(csv.DictReader(f))
-    if len(rows)!=8 or rows[0]['phase'] not in FULL_SEQUENCES:
-        raise ValueError('requires two complete formal four-QP curves')
+    if not rows or rows[0]['phase'] not in WHOLE_PANELS:
+        raise ValueError('requires complete full-length four-QP curves')
     phase = rows[0]['phase']
-    seq, frames = FULL_SEQUENCES[phase]
+    seq, frames = WHOLE_PANELS[phase]
+    if len(rows)!=4*len(PANELS[phase][2]):
+        raise ValueError('missing full-length curves')
     fps = {'RaceHorses':30,'BlowingBubbles':50}[seq]
     lengths = [n for n in (1,3,8,16,32,64,96,150,200,250) if n <= frames]
     if any(r['sequence']!=seq or r['phase']!=phase or r['status']!='measured' or int(r['frames'])!=frames for r in rows):
@@ -54,13 +56,18 @@ def main():
             points[mode,qp,n] = dict(mode=mode,qp=qp,frames=n,status='measured',
                 input_sha=row['input_sha'],cfg_sha=row['cfg_sha'],**dict(zip(metrics,values)))
     curves = []
+    pairs = [('current','r16_median')] if phase!='pps_r8_race150' else [
+        ('current','r8_minimax'), ('current','r16_pps_minimax_reject'), ('r8_minimax','r16_pps_minimax_reject')]
     for n in lengths:
-        paired = [matched(points['current',qp,n],points['r16_median',qp,n]) for qp in QPS]
-        result = sequence_result(paired)
-        if n==frames and result['status']!='complete':
-            raise ValueError(f'invalid full endpoint {n}: {result}')
-        curves.append(dict(frames=n,scope='logged prefix of the same full stream' if n!=frames else 'full INI endpoint',
-                           **result))
+        for base,test in pairs:
+            paired = [matched(points[base,qp,n],points[test,qp,n]) for qp in QPS]
+            result = sequence_result(paired)
+            if n==frames and result['status']!='complete':
+                raise ValueError(f'invalid full endpoint {n}: {result}')
+            if len(pairs)>1:
+                result = dict(anchor=base,test=test,**result)
+            curves.append(dict(frames=n,scope='logged prefix of the same full stream' if n!=frames else 'full INI endpoint',
+                               **result))
     args.out.mkdir(parents=True,exist_ok=False)
     write_csv(args.out/'points.csv',list(points.values()))
     write_csv(args.out/'curves.csv',curves)

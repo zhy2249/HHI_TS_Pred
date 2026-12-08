@@ -6,3 +6,4 @@ public import TSPred.Cost
 public import TSPred.Supported
 public import TSPred.Minimax
 public import TSPred.MinimaxDomain
+public import TSPred.PpsRegret
