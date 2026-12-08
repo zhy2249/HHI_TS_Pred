@@ -14,6 +14,7 @@
 | [相邻 CG 策略的机会](group_parents_dev/per_sequence.csv) · [保留历史的可达界](group_memory_dev/per_sequence.csv) · [九帧条件界](group_memory_independent/per_sequence.csv) | 原生逐 CG 顺序、全部变秩位置的真实 Q15 CF2/CF10 差分、Lean 因果模型和回放 |
 | [组内已解码系数的秩反馈](within_group_dev/per_sequence.csv) · [可执行状态检查](within_group_dev/identity.json) | 从本组第一次观测分歧之后才可选择，实际固定系数费用及条件下界 |
 | [精确二候选求值](binary_verification.json) | 16 项 Lean 性质、1,773 个真实状态和 230,400 个合成状态；C++ 两父决策、原生价格查询数和边界条件 |
+| [R16-14 两边 PPS 与 TS-RDOQ](pps_r8_dev_verification.json) · [v9/v10 原生实流与量化试算](binary_pps_dev.json) · [两个方向的交叉解码](pair_exact3/equivalence.json) | 768 次实际有序量化候选差分，八个三帧快慢程序点保持流字节和重建 |
 | [R16-13 稠密与稀疏、真实 TS-RDOQ 差分](minimax_sparse_verification.json) · [v8 发布兼容性](compat_v8.json) · [v9 模式开关矩阵](switches_v9.json) · [v9 共用语法验证](verification_v9.json) | 本地构建、开关和模型核验；按配置提供源程序与码流指纹 |
 | [非零位置分支比较](parent_costs_dev/per_sequence.csv) · [按分量及实际遍界](parent_costs_dev/strata.csv) | 控制流为实编 R8-17，冻结最终量化值和组入口代价，对照稠密分支中 R8-11 与 R8-17 的不同作用 |
 | [R8-17 同条件开发编码](incumbent3/sequence_bdrate.csv) · [逐点](incumbent3/rd_points.csv) · [真实状态和 Lean 分数](minimax_verification.json) | 两条开发序列三帧，每条四个新 R8-17 点。局部最小最大遗憾、幅度还原与 1,115 个 Rice 边界的独立核验 |

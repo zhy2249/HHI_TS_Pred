@@ -480,6 +480,91 @@
       "frames": null,
       "purpose": "paired original/exact coded bytes and complexity",
       "status_source": "*.done.json plus both application logs"
+    },
+    "bubbles-pps12": {
+      "directory": "pps12_full/bubbles",
+      "binary_source": "release_v7",
+      "modes": [
+        "r16_median_pps32"
+      ],
+      "selectors": [
+        "LBeu:D:BlowingBubbles"
+      ],
+      "frames": null,
+      "qps": [
+        22,
+        27,
+        32,
+        37
+      ],
+      "purpose": "fresh full-length PPS-median validation with one archived-control cross-check per C/E sequence",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "racec-pps12-high": {
+      "directory": "pps12_full/racec_high",
+      "binary_source": "release_v7",
+      "modes": [
+        "r16_median_pps32"
+      ],
+      "selectors": [
+        "LBeu:C:RaceHorsesC"
+      ],
+      "frames": null,
+      "qps": [
+        32,
+        37
+      ],
+      "purpose": "fresh full-length PPS-median validation with one archived-control cross-check per C/E sequence",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "johnny-pps12-high": {
+      "directory": "pps12_full/johnny_high",
+      "binary_source": "release_v7",
+      "modes": [
+        "r16_median_pps32"
+      ],
+      "selectors": [
+        "LBeu:E:Johnny"
+      ],
+      "frames": null,
+      "qps": [
+        32,
+        37
+      ],
+      "purpose": "fresh full-length PPS-median validation with one archived-control cross-check per C/E sequence",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "racec-control37": {
+      "directory": "pps12_full/racec_control",
+      "binary_source": "release_v7",
+      "modes": [
+        "current"
+      ],
+      "selectors": [
+        "LBeu:C:RaceHorsesC"
+      ],
+      "frames": null,
+      "qps": [
+        37
+      ],
+      "purpose": "fresh full-length PPS-median validation with one archived-control cross-check per C/E sequence",
+      "status_source": "*.done.json plus both application logs"
+    },
+    "johnny-control37": {
+      "directory": "pps12_full/johnny_control",
+      "binary_source": "release_v7",
+      "modes": [
+        "current"
+      ],
+      "selectors": [
+        "LBeu:E:Johnny"
+      ],
+      "frames": null,
+      "qps": [
+        37
+      ],
+      "purpose": "fresh full-length PPS-median validation with one archived-control cross-check per C/E sequence",
+      "status_source": "*.done.json plus both application logs"
     }
   },
   "measurement": {
@@ -620,6 +705,12 @@
       ],
       "runtime": "TS_R16_PARENT_COSTS=1, r8_minimax",
       "purpose": "all native regular nonzeros, true cutoff, price R8-11 vs 17 in predeclared disjoint states"
+    },
+    "solitary_sign": {
+      "commit": "f052506",
+      "decoder": "runs/ts_amp/sparse_sign_binary/DecoderApp",
+      "sha256": "6d9c54953a9ea3910cfeb73f741d9c16d4aa58fab6a4d3a469ccaec57095e59f",
+      "scope": "read-only R8-17 sign/rank observation"
     }
   },
   "recovery_20261208": {

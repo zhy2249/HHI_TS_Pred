@@ -28,27 +28,34 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--runs',type=Path,default=ROOT/'runs/ts_amp')
     parser.add_argument('--panels',nargs='+',choices=PANELS,default=[
-        'bubbles250','independent_pps9','independent_sparse9','dev_pps_r8_3','pps_r8_race150','pair_exact3','pair_exact_race150'])
+        'bubbles250','pps12_bubbles250','independent_pps9','independent_sparse9','dev_pps_r8_3','pps_r8_race150','pair_exact3','pair_exact_race150'])
+    parser.add_argument('--pps12-ce',action='store_true',help='include both complete-length high-QP C/E subsets')
     parser.add_argument('--snapshot',type=Path,help='copy existing partial files to a fresh directory after writers have stopped')
     args=parser.parse_args()
     partial=set()
+    tasks=[]
     for name in args.panels:
         frames,sequences,methods=PANELS[name]
-        for mode,folder,_ in methods:
-            counts=Counter()
-            progress=[]
-            for sequence in sequences:
-                directory=args.runs/folder/directory_name(EXTRA_RUNTIME.get(mode,mode))/('LBeu_'+sequence)
-                for qp in QPS:
-                    stem=directory/f'LBeu_{sequence}_QP{qp}'
-                    status=state(stem,frames)
-                    counts[status]+=1
-                    if status in ('partial','invalid_marker'):
-                        log=stem.with_suffix('.encode.log')
-                        pocs=sum(line.startswith(b'POC') for line in log.read_bytes().splitlines()) if log.is_file() else 0
-                        progress.append(f'{sequence}/Q{qp}={pocs}/{frames}')
-                        partial.add(stem)
-            print(name,mode,dict(counts),' '.join(progress))
+        tasks.extend((name,mode,folder,sequences,frames,QPS) for mode,folder,_ in methods)
+    if args.pps12_ce or 'pps12_bubbles250' in args.panels:
+        for seq,short,n in (('RaceHorsesC','racec',150),('Johnny','johnny',300)):
+            tasks.extend([('pps12_ce_high','r16_median_pps32',f'pps12_full/{short}_high',(seq,),n,(32,37)),
+                          ('pps12_ce_high','current',f'pps12_full/{short}_control',(seq,),n,(37,))])
+    for name,mode,folder,sequences,frames,qps in tasks:
+        counts=Counter()
+        progress=[]
+        for sequence in sequences:
+            directory=args.runs/folder/directory_name(EXTRA_RUNTIME.get(mode,mode))/('LBeu_'+sequence)
+            for qp in qps:
+                stem=directory/f'LBeu_{sequence}_QP{qp}'
+                status=state(stem,frames)
+                counts[status]+=1
+                if status in ('partial','invalid_marker'):
+                    log=stem.with_suffix('.encode.log')
+                    pocs=sum(line.startswith(b'POC') for line in log.read_bytes().splitlines()) if log.is_file() else 0
+                    progress.append(f'{sequence}/Q{qp}={pocs}/{frames}')
+                    partial.add(stem)
+        print(name,mode,','.join(sequences),dict(counts),' '.join(progress))
     if not args.snapshot:
         return
     dest=args.snapshot.resolve()

@@ -70,6 +70,9 @@ PANELS = {
         ('current_extra','dev/level_apply','level_apply_binary'),('median_extra','dev/level_apply','level_apply_binary'))),
     'bubbles250': (250, ('BlowingBubbles',), (
         ('current','bubbles250/current','release_v1'), ('r16_median','bubbles250/r16','release_v1'))),
+    'pps12_bubbles250': (250, ('BlowingBubbles',), (
+        ('current','bubbles250/current','release_v1'), ('r16_median','bubbles250/r16','release_v1'),
+        ('r16_median_pps32','pps12_full/bubbles','release_v7'))),
     'lb150': (150, ('RaceHorses',), (
         ('current','lb150/current','release_v1'), ('r16_median','lb150/r16','release_v1'))),
     'pps_r8_race150': (150, ('RaceHorses',), (
@@ -77,7 +80,7 @@ PANELS = {
         ('r16_pps_minimax_reject','pps_r8_race/candidate','release_v9')))
 }
 FULL_SEQUENCES = {'lb150':('RaceHorses',150),'bubbles250':('BlowingBubbles',250)}
-WHOLE_PANELS = {**FULL_SEQUENCES, 'pps_r8_race150':('RaceHorses',150), 'pair_exact_race150':('RaceHorses',150)}
+WHOLE_PANELS = {**FULL_SEQUENCES, 'pps12_bubbles250':('BlowingBubbles',250), 'pps_r8_race150':('RaceHorses',150), 'pair_exact_race150':('RaceHorses',150)}
 EXTRA_RUNTIME = {'current_extra':'current', 'median_extra':'r16_median',
                  'r16_pps_minimax_reject_exact':'r16_pps_minimax_reject'}
 ARCHIVE_SHA = '416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408'
@@ -268,6 +271,8 @@ def main():
                         ('r8_raw_sparse_min','r16_minimax_sparse_min'), ('r8_minimax','r16_minimax_sparse_min')]
     if args.phase=='independent_sparse9':
         comparisons.append(('r8_minimax','r16_minimax_sparse_min'))
+    if args.phase=='pps12_bubbles250':
+        comparisons.append(('r16_median','r16_median_pps32'))
     if args.phase=='pps_r8_race150':
         comparisons.append(('r8_minimax','r16_pps_minimax_reject'))
     if args.phase in ('pair_exact3', 'pair_exact_race150'):

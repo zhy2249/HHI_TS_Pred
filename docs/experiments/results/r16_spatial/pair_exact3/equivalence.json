@@ -1,0 +1,159 @@
+{
+  "points": 8,
+  "matched_encoder_pictures": 24,
+  "cross_decoded_pictures": 48,
+  "pairs": [
+    {
+      "sequence": "BQSquare",
+      "qp": 22,
+      "frames": 3,
+      "stream_sha256": "06cb695752abf56795dd74c5a428dffc11fd01187296eefd4b99ca0c8b31b8d4",
+      "bits_hexpsnr_sha256": "f16707a8830f8b9f4b8bb90bacbfd31c4e80845a01f449aaf3201616cd8af3dd",
+      "cross_decodes": [
+        {
+          "decoder_sha256": "6b2c5908ac29dae137bda2aaafd9194b9fb93fd910e56b139f8935283a38a423",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/dev/pps_r8_exact/r16_14_pps_minimax_reject/LBeu_BQSquare/LBeu_BQSquare_QP22.bin",
+          "log_sha256": "92d8215263b1eb9326448bac6fcf9ee4a76b82f980b6711228580dcd9f3228c6"
+        },
+        {
+          "decoder_sha256": "62f0536e214f1dc2e242cfd2afd98c925304f1a9fa1a904c0c40576c44388b2e",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/dev/pps_r8/r16_14_pps_minimax_reject/LBeu_BQSquare/LBeu_BQSquare_QP22.bin",
+          "log_sha256": "633672596f66b29879dc1a5e8561756bae969e0beaea0a0f15da2ad38e0b6ed2"
+        }
+      ]
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 27,
+      "frames": 3,
+      "stream_sha256": "1ed581e5d7db745f39b06ed9891e3dfea4676765bcebc31d9b2110387641864d",
+      "bits_hexpsnr_sha256": "ee887cb8828c4c38c6454792e7d9a6a7f9ea99a0c2b33a39f1b8d0f01617819a",
+      "cross_decodes": [
+        {
+          "decoder_sha256": "6b2c5908ac29dae137bda2aaafd9194b9fb93fd910e56b139f8935283a38a423",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/dev/pps_r8_exact/r16_14_pps_minimax_reject/LBeu_BQSquare/LBeu_BQSquare_QP27.bin",
+          "log_sha256": "ac14cf6237ba12e7b84b84355701b66be329fe90dcf35bca0865ad9988a70886"
+        },
+        {
+          "decoder_sha256": "62f0536e214f1dc2e242cfd2afd98c925304f1a9fa1a904c0c40576c44388b2e",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/dev/pps_r8/r16_14_pps_minimax_reject/LBeu_BQSquare/LBeu_BQSquare_QP27.bin",
+          "log_sha256": "e1b0b89a32f32bb658a169558611d50a5bbbe8f243eefea61912e47bbc958b57"
+        }
+      ]
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 32,
+      "frames": 3,
+      "stream_sha256": "251b67e801163428ad82e0e388845eb69227087af22ccf9fbb45b25a977f0fae",
+      "bits_hexpsnr_sha256": "4e22a62feb9426918912eefcdb845d49523459c33b5b1aeed5e70fccf3765379",
+      "cross_decodes": [
+        {
+          "decoder_sha256": "6b2c5908ac29dae137bda2aaafd9194b9fb93fd910e56b139f8935283a38a423",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/dev/pps_r8_exact/r16_14_pps_minimax_reject/LBeu_BQSquare/LBeu_BQSquare_QP32.bin",
+          "log_sha256": "f82112bdc3604ec77fa26b67f7e84fe49c81fa4245ff2275a4294249f684dace"
+        },
+        {
+          "decoder_sha256": "62f0536e214f1dc2e242cfd2afd98c925304f1a9fa1a904c0c40576c44388b2e",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/dev/pps_r8/r16_14_pps_minimax_reject/LBeu_BQSquare/LBeu_BQSquare_QP32.bin",
+          "log_sha256": "433d545c688ae03527ad9b47578722c6894f3f32f840f113b1e764f484eb0854"
+        }
+      ]
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 37,
+      "frames": 3,
+      "stream_sha256": "cef7837d61217c571f00fedd83a3496f904986f7cc598526a6d27bfad9ffdceb",
+      "bits_hexpsnr_sha256": "077c6be81d78bf75e8c89ca85b9fce9c6b628ea774a0ec6c8073bf94c5784c4e",
+      "cross_decodes": [
+        {
+          "decoder_sha256": "6b2c5908ac29dae137bda2aaafd9194b9fb93fd910e56b139f8935283a38a423",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/dev/pps_r8_exact/r16_14_pps_minimax_reject/LBeu_BQSquare/LBeu_BQSquare_QP37.bin",
+          "log_sha256": "d90d0d6d377b6cfb6fc8ed7bc9f3982c3baf27012754266811706c6cd2613053"
+        },
+        {
+          "decoder_sha256": "62f0536e214f1dc2e242cfd2afd98c925304f1a9fa1a904c0c40576c44388b2e",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/dev/pps_r8/r16_14_pps_minimax_reject/LBeu_BQSquare/LBeu_BQSquare_QP37.bin",
+          "log_sha256": "3a218a48fc0c53f33cf1c892f6e3aa8b8bf5f73f6846ad13b9b4162c5151dffa"
+        }
+      ]
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 22,
+      "frames": 3,
+      "stream_sha256": "f01b79ef3924dd46b1a73ac67546ad2aed901c7119be860e11c782a156da0968",
+      "bits_hexpsnr_sha256": "a9da5f382caf49300efdd78a31803fa86100aed5cf8e940dd473e01d53a2704b",
+      "cross_decodes": [
+        {
+          "decoder_sha256": "6b2c5908ac29dae137bda2aaafd9194b9fb93fd910e56b139f8935283a38a423",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/dev/pps_r8_exact/r16_14_pps_minimax_reject/LBeu_BasketballPass/LBeu_BasketballPass_QP22.bin",
+          "log_sha256": "7cb9c60797befa3624b2d04bea1cb508bf3694ce3fd27c76774f9db7a4fd8b58"
+        },
+        {
+          "decoder_sha256": "62f0536e214f1dc2e242cfd2afd98c925304f1a9fa1a904c0c40576c44388b2e",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/dev/pps_r8/r16_14_pps_minimax_reject/LBeu_BasketballPass/LBeu_BasketballPass_QP22.bin",
+          "log_sha256": "9deeb28e26951b9c1c1209121e41ca1730181d40bae8f0832fcf61b80bb45091"
+        }
+      ]
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 27,
+      "frames": 3,
+      "stream_sha256": "1d7facd027c189005630a3e9344c398b294f135c192cf34bc01397681eb4354b",
+      "bits_hexpsnr_sha256": "b53241c6dedeb7cac3c56e6a0a57f8385f180c171617ce93de78917c607a3127",
+      "cross_decodes": [
+        {
+          "decoder_sha256": "6b2c5908ac29dae137bda2aaafd9194b9fb93fd910e56b139f8935283a38a423",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/dev/pps_r8_exact/r16_14_pps_minimax_reject/LBeu_BasketballPass/LBeu_BasketballPass_QP27.bin",
+          "log_sha256": "19d7ecba709e6c3ee8cab79d666ed86ef0ca89f58762316be0ba0ab63c1cdff0"
+        },
+        {
+          "decoder_sha256": "62f0536e214f1dc2e242cfd2afd98c925304f1a9fa1a904c0c40576c44388b2e",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/dev/pps_r8/r16_14_pps_minimax_reject/LBeu_BasketballPass/LBeu_BasketballPass_QP27.bin",
+          "log_sha256": "8b4c721b0bc945a98b33b61454a1f62a5a39bb57602be4f389e6fd967e1bb084"
+        }
+      ]
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 32,
+      "frames": 3,
+      "stream_sha256": "b995d9a6531aed92c8645446efd73f5c4e78b1b86e56911e1311d7050998cd34",
+      "bits_hexpsnr_sha256": "e42a0984fd4f58bd6ed8ae306531a4211e12b13b5e136d04c138cbe71352b4cd",
+      "cross_decodes": [
+        {
+          "decoder_sha256": "6b2c5908ac29dae137bda2aaafd9194b9fb93fd910e56b139f8935283a38a423",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/dev/pps_r8_exact/r16_14_pps_minimax_reject/LBeu_BasketballPass/LBeu_BasketballPass_QP32.bin",
+          "log_sha256": "9f3b0c48469c4036d57549eb74806b0f1276e01b31e41456f8f57183a1667ea8"
+        },
+        {
+          "decoder_sha256": "62f0536e214f1dc2e242cfd2afd98c925304f1a9fa1a904c0c40576c44388b2e",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/dev/pps_r8/r16_14_pps_minimax_reject/LBeu_BasketballPass/LBeu_BasketballPass_QP32.bin",
+          "log_sha256": "c577958e637ef39268c562f165b78a9dc6463ee125e68e23bcbf81ebf181819b"
+        }
+      ]
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 37,
+      "frames": 3,
+      "stream_sha256": "ef69d64de58a1967254f7ac44e58353607237b6c0016c906c3167f66edffd2c1",
+      "bits_hexpsnr_sha256": "d2e591df871572c65a28e576181f3360035499d809ae92b14257150203383a65",
+      "cross_decodes": [
+        {
+          "decoder_sha256": "6b2c5908ac29dae137bda2aaafd9194b9fb93fd910e56b139f8935283a38a423",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/dev/pps_r8_exact/r16_14_pps_minimax_reject/LBeu_BasketballPass/LBeu_BasketballPass_QP37.bin",
+          "log_sha256": "857536e24e4a4e76e6b99569c9e0141564b7f695dc9dff229ece3206b6d5c587"
+        },
+        {
+          "decoder_sha256": "62f0536e214f1dc2e242cfd2afd98c925304f1a9fa1a904c0c40576c44388b2e",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/dev/pps_r8/r16_14_pps_minimax_reject/LBeu_BasketballPass/LBeu_BasketballPass_QP37.bin",
+          "log_sha256": "4d4e9e7d491fbb8684675f95e6ff08f73415cc7126eef4732251ac3a5805133d"
+        }
+      ]
+    }
+  ]
+}

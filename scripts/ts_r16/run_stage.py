@@ -38,9 +38,17 @@ STAGES = {
     'bubbles-median': ('bubbles250/r16','release_v1','r16_median',['LBeu:D:BlowingBubbles'],None),
     'race-current': ('lb150/current', 'release_v1', 'current', D_FULL, None),
     'race-median': ('lb150/r16', 'release_v1', 'r16_median', D_FULL, None),
+    'bubbles-pps12': ('pps12_full/bubbles','release_v7','r16_median_pps32',['LBeu:D:BlowingBubbles'],None),
+    'racec-pps12-high': ('pps12_full/racec_high','release_v7','r16_median_pps32',['LBeu:C:RaceHorsesC'],None),
+    'johnny-pps12-high': ('pps12_full/johnny_high','release_v7','r16_median_pps32',['LBeu:E:Johnny'],None),
+    'racec-control37': ('pps12_full/racec_control','release_v7','current',['LBeu:C:RaceHorsesC'],None),
+    'johnny-control37': ('pps12_full/johnny_control','release_v7','current',['LBeu:E:Johnny'],None),
     'race-incumbent': ('pps_r8_race/incumbent','release_v8','r8_minimax',D_FULL,None),
     'race-pps-r8': ('pps_r8_race/candidate','release_v9','r16_pps_minimax_reject',D_FULL,None),
 }
+
+STAGE_QPS = {'racec-pps12-high':'32,37', 'johnny-pps12-high':'32,37',
+             'racec-control37':'37', 'johnny-control37':'37'}
 
 
 def main():
@@ -63,7 +71,7 @@ def main():
     cmd = [sys.executable,ROOT/'scripts/batch_test.py','--encoder',(bins/'EncoderApp').resolve(),
            '--decoder',(bins/'DecoderApp').resolve(),'--input-dir',args.input_dir,'--out-dir',out,
            '--fixed-predictors',modes,'--no-recon','--decode-md5','--no-xlsm-report','--jobs',str(args.jobs),
-           '--qps','22,27,32,37']
+           '--qps',STAGE_QPS.get(args.stage,'22,27,32,37')]
     for selector in selectors:
         cmd.extend(['--run',selector])
     if frames is not None:

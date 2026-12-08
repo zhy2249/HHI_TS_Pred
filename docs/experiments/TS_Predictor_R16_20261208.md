@@ -227,6 +227,8 @@ C++ 的 `r8PairPredictor` 扫描五个因果幅度并按直接左/上确定 Curr
 
 R16-12 九帧两序列等权的 Y/U/V 为 +0.074957%、+0.185308%、−0.834835%，加权 −0.024973%。两序列的亮度均退化，V 的改善使加权值为负。对同两条素材的 R8-17 已选系数，按实际遍界计价的严格正余量分支共 63 个位置，改变实际符号数为 0；拒绝非零 raw 分支，在 RaceHorsesC 上少 1.564 个估计比特，Johnny 上多 0.861 个。开发与保留数据都出现异号，当前条件继续留作反例记录。[九帧四点](results/r16_spatial/independent_pps9/rd_points.csv) · [固定系数逐序列](results/r16_spatial/parent_costs_independent/per_sequence.csv)
 
+在公开 R16-14 开发流的真实 PPS 上，独立重算 1,035 个低端、736 个高端解码状态，另核对 384 个低端和 384 个高端原生 TS-RDOQ 有序候选。将原样本、PPS 和量化样本一起交给等价求值规格，再次核对两父的决策。冻结 v9 和 v10 各编码的八个三帧点，实际流字节、逐图比特、十六进制 Y/U/V PSNR 和重建均相同；两个方向各解码 24 个图像。GOP16 另编六个双帧点，名义 QP29 的 PPS 差值为 5，实际使用 R8-17，名义 QP30 的差值为 6，实际使用 R8-11。两端都与各自选中的父码流逐字节相符，另一个父流在两个点上均不同。原生 VLC 的 64 个有符号字段值与八种比特对齐共 512 项均通过。[GOP16 的程序、命令与散列](results/r16_spatial/gop16_pps.json) · [双端真实 PPS 和量化候选](results/r16_spatial/pps_r8_dev_verification.json) · [两父等价求值回放](results/r16_spatial/binary_pps_dev.json) · [八个实编点交叉解码](results/r16_spatial/pair_exact3/equivalence.json)
+
 ## 复现与恢复
 
 独立源码提交和每次实际使用的程序散列均登记在冻结目录。用于编码的 v1、v2、v3、v4、v5、v6 分别是 `15a8ec2`、`138ce24`、`70e5497`、`f58443c`、`3160c5b`、`f61f21a`。二进制冻结在本工作树 `runs/ts_amp/release_v1` 至 `release_v6`。另一台机器可以从相应提交重新构建，然后按同一码流与逐图 MD5 核对。普通发布版的量化和解码观察开关均关闭。[冻结目录与 SHA256](results/r16_spatial/catalog.json)
@@ -328,6 +330,17 @@ python3 scripts/ts_r16/ce_complexity.py --next10 runs/ts_amp/next10_received_185
 ```
 
 本机这批的 `after_pair.py` 在三组既定占用释放后最多取得两个物理核，并核验两条开发序列、再编码完整 RaceHorses；`final_group_tests.py` 在已核验实流上重放分组机会。完成全部有限编码和观察后，`finalize_r16.py` 才进入单核运行的交错计时及最终复算。上述三个本机调度器保存在 `runs/ts_amp/`。检查路径、参数、有限阶段和各表的普适入口可见 [阶段执行脚本](../../scripts/ts_r16/run_stage.py) · [结果复算与计时审计](../../scripts/ts_r16/audit_results.py)。
+
+R16-12 的这次独立全长复编使用原冻结 v7。两个 C/E 高 QP 子集各有一次同机 Current QP37，须与站点修复归档逐值相符。复算以已验收 RE1 的完整 R8-17 为第二个直接对照，单列完整曲线中本机门控程序编码的点数与复用的已测父点，低点在新方法原始工作簿中留空。复现这部分使用以下阶段。已测输入的编码、解码、构建身份和 SHA256 由制表入口重新查验。本机的有限调度器为 `runs/ts_amp/pps12_after_release.py`，继续既定阶段时可读取 `pps12_full_workflow.log` 查看已释放的资源。[实验目录和工作点](results/r16_spatial/catalog.json)
+
+```bash
+python3 scripts/ts_r16/run_stage.py bubbles-pps12 --jobs 2
+python3 scripts/ts_r16/run_stage.py racec-pps12-high --jobs 2
+python3 scripts/ts_r16/run_stage.py racec-control37 --jobs 1
+python3 scripts/ts_r16/run_stage.py johnny-pps12-high --jobs 2
+python3 scripts/ts_r16/run_stage.py johnny-control37 --jobs 1
+python3 scripts/ts_r16/pps12_full.py ce --out runs/ts_amp/recheck_full_ce_pps12
+```
 
 ## 给脚本窗口的交接单
 

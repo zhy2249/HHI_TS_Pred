@@ -11,7 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from results import WHOLE_PANELS, PANELS, ROOT, sha
-from workbooks import METRICS, TEMPLATE_SHA, key, verify
+from workbooks import METRICS, TEMPLATE_SHA, key, measured_cells, verify
 
 
 def read_csv(path):
@@ -130,6 +130,21 @@ def main():
             capture='group_parents_'+scope
             check_derived('group_memory.py','group_memory_'+scope,['--source',args.results/capture/'identity.json',
                 '--transcript',args.runs/capture/'replay.txt'])
+        native_gate='pps12_bubbles250/equivalence.json'
+        run('pps12_full.py','bubbles','--results',temp,'--runs',args.runs,'--out',temp/native_gate)
+        compare(args.results/native_gate,temp/native_gate)
+        check_derived('pps12_full.py','pps12_ce_high',['ce','--results',args.results,'--runs',args.runs,
+            '--reports',re1,'--raw',args.runs/'pps12_ce_cross'])
+        for row in read_csv(temp/'pps12_ce_high/native_rd_points.csv'):
+            if row['result'] in unique or int(row['frames'])!=int(row['md5_pocs']):
+                raise ValueError('invalid fresh high-QP measurement')
+            unique[row['result']]={k:v for k,v in row.items() if k!='phase'}
+        high_rows=read_csv(temp/'pps12_ce_high/native_rd_points.csv')
+        for mode in ('current','r16_median_pps32'):
+            expected=measured_cells([r for r in high_rows if r['mode']==mode],args.runs)
+            book=args.runs/'formal_workbooks/pps12_ce_high'/f'{mode}_CE_high_LB.xlsm'
+            verify(book,args.template,expected)
+            books[str(book.relative_to(args.runs))]=sha(book)
         for scope in ('dev','race150'):
             capture='group_parents_'+scope
             check_derived('within_group.py','within_group_'+scope,['--source',args.results/capture/'identity.json',
@@ -139,7 +154,7 @@ def main():
     for panel,directories in (('lb150',('timing','timing_original_current')),
             ('bubbles250',('timing','timing_original_current')),
             ('pps_r8_race150',('timing_vs_current','timing_vs_r8_minimax','timing_exact_parent')),
-            ('pair_exact_race150',('timing',))):
+            ('pair_exact_race150',('timing',)), ('pps12_bubbles250',('timing_vs_current',))):
         for directory in directories:
             key=panel+'/'+directory
             timing[key]=audit_decoder_timing(args.results/key,WHOLE_PANELS[panel][1])

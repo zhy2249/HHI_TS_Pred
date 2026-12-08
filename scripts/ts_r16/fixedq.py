@@ -42,6 +42,15 @@ def parse_replay(log, mode):
     return cells, visited, bdpcm
 
 
+def actual_pps(text, qp, active_tus):
+    observations = [tuple(map(int, line.split()[1:])) for line in text.splitlines()
+                    if line.startswith('@R16PPS ')]
+    expected = [(qp, active_tus)] if active_tus else []
+    if observations != expected:
+        raise ValueError(f'actual PPS initial QPs differ from the frozen LBeu working point: {observations}')
+    return dict(observed_pps_initial_qp=qp if observations else '', checked_pps_tus=active_tus)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--results', type=Path, required=True)
@@ -74,12 +83,7 @@ def main():
         keys = dict(phase=p['phase'], sequence=sequence, qp=qp, frames=frames, source_mode=mode)
         pps = {}
         if mode == 'r16_median_pps32':
-            observations = [tuple(map(int, line.split()[1:])) for line in output.splitlines()
-                            if line.startswith('@R16PPS ')]
-            expected = [(qp, visited - bdpcm)] if visited > bdpcm else []
-            if observations != expected:
-                raise ValueError(f'actual PPS initial QPs differ from the frozen LBeu working point: {observations}')
-            pps = dict(observed_pps_initial_qp=qp if observations else '', checked_pps_tus=visited-bdpcm)
+            pps = actual_pps(output, qp, visited-bdpcm)
         for (c, kind), cell in cells.items():
             detail.append(dict(**keys, component=('Y','U','V')[c], cu_kind=CU_KINDS[kind], **cell))
         total = {k:sum(c[k] for c in cells.values()) for k in FIELDS}
