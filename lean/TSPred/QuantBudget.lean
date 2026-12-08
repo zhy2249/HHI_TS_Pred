@@ -37,7 +37,7 @@ private theorem pass_one_live (ms : List Nat) (b : Nat) (seen : Bool) :
     · simp; omega
     · simp only [ih]; omega
 
-private theorem pass_two_live (ms : List Nat) (b : Nat) :
+theorem pass_two_live (ms : List Nat) (b : Nat) :
     (passTwo ms b).2 - 3 = b - (second ms + 3) := by
   induction ms generalizing b with
   | nil => simp [passTwo, second]

@@ -36,6 +36,7 @@
 */
 
 #include "QuantRDOQ.h"
+#include "TsR16QuantBudget.h"
 #if JVET_BJUT_TS_FIXED_PREDICTOR
 #include "TsR15CodecStats.h"
 #endif
@@ -1386,10 +1387,19 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
 
   int maxCtxBins  = (cctx.maxNumCoeff() * 7) >> 2;
   cctx.remRegBins = maxCtxBins;
+#if JVET_BJUT_TS_R16_RDOQ_CF2
+  const int profile = TsFixedPrediction::mode();
+  const bool useCf2 = (profile == 1 || TsFixedPrediction::r8PublicMode(profile) == 17) &&
+                      isTransformSkip && m_bdpcm == BdpcmMode::NONE && !tu.cu->slice->m_tsResidualCodingDisabledFlag;
+  TsFixedPrediction::R16QuantBudget syntaxBudget(maxCtxBins);
+#endif
 
   for (int sbId = 0; sbId < sbNum; sbId++)
   {
     cctx.initSubblock(sbId);
+#if JVET_BJUT_TS_R16_RDOQ_CF2
+    if (useCf2) { syntaxBudget.beginGroup(); }
+#endif
 
 #if JVET_BJUT_TS_FIXED_PREDICTOR
     if(diagnoseR13) { r13ProbeRows->clear(); }
@@ -1564,11 +1574,23 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
         lastCoeff = true;
       }
       int numUsedCtxBins = 0;
+#if JVET_BJUT_TS_R16_RDOQ_CF2
+      const int estimatedBudget = cctx.remRegBins;
+      const bool priceFirstPass = useCf2 && syntaxBudget.correctBypass(estimatedBudget);
+      if (priceFirstPass) { cctx.remRegBins = 4; } // Existing CF2 scorer uses the range 4..7.
+#endif
       cLevel = xGetCodedLevelTSPred(costCoeff[scanPos], costCoeff0[scanPos], costSig[scanPos], levelDouble, qBits,
                                     errorScale, coeffLevels, coeffLevelError, &fracBitsSig, fracBitsPar, cctx, fracBits,
                                     fracBitsSign, fracBitsGr1, sign, rightPixel, belowPixel, goRiceParam, lastCoeff,
                                     extendedPrecision, maxLog2TrDynamicRange, numUsedCtxBins,
                                     action.predictor,action.protect,multiAction);
+#if JVET_BJUT_TS_R16_RDOQ_CF2
+      if (priceFirstPass)
+      {
+        cctx.remRegBins = estimatedBudget;
+        numUsedCtxBins = 0; // The original sequential estimator had already entered bypass.
+      }
+#endif
 
 #if JVET_BJUT_TS_FIXED_PREDICTOR && defined(TS_R16_LEVEL_AUDIT)
       // Evaluate the promoted level against the identical native scoring state. An audit-only
@@ -1777,6 +1799,14 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
            uint64_t(cctx.remRegBins>=4 && cLevel && remap(cLevel,old.predictor)==1)});
       }
 #endif
+#if JVET_BJUT_TS_R16_RDOQ_CF2
+      if (useCf2 && syntaxBudget.firstPassActive())
+      {
+        const int rank = cLevel ? cctx.deriveModCoeff(rightPixel, belowPixel, cLevel, false, action.predictor,
+                                                       action.protect) : 0;
+        syntaxBudget.accept(rank, lastCoeff);
+      }
+#endif
       cctx.remRegBins -= numUsedCtxBins;
       rdStats.iNumSbbCtxBins += numUsedCtxBins;
 
@@ -1867,6 +1897,9 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
         1 + (sps.m_spsRangeExtension.m_tsrcRicePresentFlag ? tu.cu->slice->m_tsrcIndex : 0),sink);
     }
     cctx.finishTsPredictorCG(dstCoeff);
+#if JVET_BJUT_TS_R16_RDOQ_CF2
+    if (useCf2) { syntaxBudget.finishGroup(cctx.isSigGroup()); }
+#endif
 #endif
   }
 

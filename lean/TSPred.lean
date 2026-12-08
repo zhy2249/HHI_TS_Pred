@@ -12,3 +12,4 @@ public import TSPred.GroupParents
 public import TSPred.WithinGroup
 public import TSPred.SparseSign
 public import TSPred.QuantBudget
+public import TSPred.CertifiedCF2

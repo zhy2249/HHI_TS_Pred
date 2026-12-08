@@ -65,6 +65,9 @@ PANELS = {
         ('r16_pps_minimax_reject_exact','pps_r8_race/exact','release_pair_v10'))),
     'independent_pps9': (9, ('RaceHorsesC','Johnny'), (
         ('current','independent_pps','release_v7'), ('r16_median_pps32','independent_pps','release_v7'))),
+    'dev_cf2_3': (3, ('BasketballPass','BQSquare'), (
+        ('current','dev/current','anchor'), ('r8_minimax','dev/incumbent','release_v7'),
+        ('current_cf2','dev/cf2','release_cf2_v11'), ('r8_minimax_cf2','dev/cf2','release_cf2_v11'))),
     'extra3': (3, ('BasketballPass','BQSquare'), (
         ('current','dev/current','anchor'), ('r16_median','dev/r16','release_v1'),
         ('current_extra','dev/level_apply','level_apply_binary'),('median_extra','dev/level_apply','level_apply_binary'))),
@@ -81,7 +84,7 @@ PANELS = {
 }
 FULL_SEQUENCES = {'lb150':('RaceHorses',150),'bubbles250':('BlowingBubbles',250)}
 WHOLE_PANELS = {**FULL_SEQUENCES, 'pps12_bubbles250':('BlowingBubbles',250), 'pps_r8_race150':('RaceHorses',150), 'pair_exact_race150':('RaceHorses',150)}
-EXTRA_RUNTIME = {'current_extra':'current', 'median_extra':'r16_median',
+EXTRA_RUNTIME = {'current_cf2':'current', 'r8_minimax_cf2':'r8_minimax', 'current_extra':'current', 'median_extra':'r16_median',
                  'r16_pps_minimax_reject_exact':'r16_pps_minimax_reject'}
 ARCHIVE_SHA = '416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408'
 
@@ -162,6 +165,9 @@ def collect(root, phase, frames, seq, mode, folder, build, qp, anchor_bins, bina
             raise ValueError(f'R16 revision {stem}')
     if mode=='r16_pps_minimax_reject_exact' and any('TS R8 pair-exact=1; parents=11,17;' not in t for t in (et,dt)):
         raise ValueError(f'missing compiled exact R8 evaluation {stem}')
+    cf2_banner = 'TS R16 RDOQ-CF2=1; profiles=current,r8_minimax; mode-bits=0'
+    if mode in ('current_cf2','r8_minimax_cf2') and (cf2_banner not in et or cf2_banner in dt):
+        raise ValueError(f'wrong encoder-only budget mode {stem}')
     if mode in ('current_extra','median_extra') and f'TS R16 extra-level=apply-v1; syntax={runtime}; mode-bits=0' not in et:
         raise ValueError(f'wrong extended candidate binary {enc}')
     if pictures(et,frames,False) != pictures(dt,frames,True):
@@ -285,6 +291,9 @@ def main():
     if args.phase in ('dev_ibc3','transfer_ibc3'):
         comparisons += [('r16_median_ibc','r16_median'), ('r16_median_nonibc','r16_median'),
                         ('r16_median_ibc','r16_median_nonibc')]
+    if args.phase=='dev_cf2_3':
+        comparisons += [('r8_minimax','r8_minimax_cf2'),('current_cf2','r8_minimax_cf2'),
+                        ('r8_minimax','current_cf2')]
     if args.phase=='extra3':
         comparisons += [('r16_median','median_extra'), ('current_extra','median_extra')]
     for amode,tmode in comparisons:
@@ -316,13 +325,16 @@ def main():
     if args.phase=='independent_sparse9' and not missing:
         identity=paired_picture_identity(args.runs,points,seqs,frames,('r8_minimax','r16_minimax_sparse_min'))
         write_csv(out/'paired_picture_identity.csv',identity)
-    if args.phase in ('dev_ibc3','transfer_ibc3','sparse_minimax3'):
+    if args.phase in ('dev_ibc3','transfer_ibc3','sparse_minimax3','dev_cf2_3'):
         interactions = []
         modes = ('current','r16_median_ibc','r16_median_nonibc','r16_median')
         difference = 'both_minus_ibc_minus_nonibc_plus_current_'
         if args.phase=='sparse_minimax3':
             modes = ('r8_raw_sparse_max','r8_raw_sparse_min','r8_minimax','r16_minimax_sparse_min')
             difference = 'combined_minus_sparse_min_minus_minimax_plus_raw_max_'
+        if args.phase=='dev_cf2_3':
+            modes = ('current','current_cf2','r8_minimax','r8_minimax_cf2')
+            difference = 'combined_minus_cf2_minus_minimax_plus_current_'
         for seq in seqs:
             for q in QPS:
                 base, first, second, both = (points[m,seq,q] for m in modes)
