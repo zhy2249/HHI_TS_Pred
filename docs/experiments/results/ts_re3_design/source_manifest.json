@@ -1,0 +1,61 @@
+{
+  "head": "83fd167c52f2ff2bce6eabee311e4d104cc95b97",
+  "files": [
+    {
+      "path": "docs/experiments/results/bugfix_20261203/bugfix20/rd_points.csv",
+      "sha256": "098e0cf8ddd769c0590d8cbb65a071f890b4a8aa4aff5f77c88c675e59e1ec99"
+    },
+    {
+      "path": "docs/experiments/results/bugfix_20261203/next10/rd_points.csv",
+      "sha256": "2a0e6ff7d72ef28c45c87e4f70d9183fd49a73749b2805cbe84a0424d0d26261"
+    },
+    {
+      "path": "docs/experiments/results/bugfix_b_20261204/intake_points.csv",
+      "sha256": "559c8a6f4ce81ee1a6a48c6ae234575235e01b4235357f07969025550c627e58"
+    },
+    {
+      "path": "docs/experiments/results/re1_re2_20261208/b_bce_bdrate.csv",
+      "sha256": "eff15d856236da77cbbb431e271d8573e9c966ee9a200956b80f5b276af3d611"
+    },
+    {
+      "path": "docs/experiments/results/re1_re2_20261208/b_imputed_points.csv",
+      "sha256": "1a12572d273fb849f85143bac2ccaa8d94b0c754fa4bf2f4a18e2510832e886f"
+    },
+    {
+      "path": "docs/experiments/results/re1_re2_20261208/b_qp27_37.csv",
+      "sha256": "3ff2e45b456612dcc6fd6f4e5f6b6f6d668d10f2777c379a58b8197bfbfefd4a"
+    },
+    {
+      "path": "docs/experiments/results/re1_re2_20261208/ce_pairs.csv",
+      "sha256": "c02aac89289fd07c0281cfba17c4c241966308fd6d12f4358f9684688bc88c2a"
+    },
+    {
+      "path": "docs/experiments/results/re1_re2_20261208/ce_ranking.csv",
+      "sha256": "08071ae17d8325dc5097888ee4237841af6249ebca2e75cf19af379a3b21e340"
+    },
+    {
+      "path": "docs/experiments/results/re1_re2_20261208/current_b.csv",
+      "sha256": "46d058749c2238e219ede23b9bf6356dd33dd8b24cfd3ce2b94a68860a92b35d"
+    },
+    {
+      "path": "docs/experiments/results/re1_re2_20261208/imputation_backtest.csv",
+      "sha256": "a94a68c5bde00a8c54c7be477e3e75a4d522c4579652b05bc41d30b6482e4ee6"
+    },
+    {
+      "path": "docs/experiments/results/re1_re2_20261208/rd_points.csv",
+      "sha256": "ed02aa430478b0e7d45fb623f2128c628528da20b8a6f6634e0b8b3d346fe5a7"
+    },
+    {
+      "path": "docs/experiments/results/ts_re1_20261204/current_b_received.csv",
+      "sha256": "ce794b722867e69d08ce05ae1df77cc6f7c95e6d5cd46aea1fc5304e6d75dc0d"
+    },
+    {
+      "path": "docs/experiments/results/ts_re1_20261204/rd_points.csv",
+      "sha256": "71cac2b3049ee48fbe36013d5d5d7d6ed2b633005065dd1ac146f79a1d2fa0e3"
+    },
+    {
+      "path": "docs/experiments/results/ts_re1_design/experiment_inventory.csv",
+      "sha256": "6a81a357af913b38936c52376c03f945ac6a86e3cacc49988cfbfafbb6989224"
+    }
+  ]
+}

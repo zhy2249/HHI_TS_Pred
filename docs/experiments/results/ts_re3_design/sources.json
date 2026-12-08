@@ -1,0 +1,229 @@
+{
+  "head": "83fd167c52f2ff2bce6eabee311e4d104cc95b97",
+  "branch": "codex/ts-predictor-bugfix-anchor",
+  "scope": "Verified repository inputs; raw workbooks and video logs not independently downloaded in this analysis.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 4535,
+      "sha256": "526075b55d14790ff461f779ac2faaf736f05f7bdd935e9cfa6bd5e3e2f3ca23",
+      "git_blob_sha1": "86479d759323d94dcfee4cf403d9dd04c30e6213"
+    },
+    {
+      "path": "docs/experiments/Codec_Experiment_Script_Handoff.md",
+      "bytes": 2755,
+      "sha256": "9821020ae04522d5aa67f7db8af3b5bfa95b1c097a8c189f3d7ec085b92ced94",
+      "git_blob_sha1": "753f1298f3a728c3016f0dd3a6e69e4e8aa082f5"
+    },
+    {
+      "path": "docs/experiments/TS_Predictor_R5_LB_CE_Results_20260923.md",
+      "bytes": 6328,
+      "sha256": "c262834e599b8eb7f1fc77217e98d6910dc88ea9d522419a05add5394b595dd6",
+      "git_blob_sha1": "1aa7b505d5375ec6f275024e9441d20ff1e4182c"
+    },
+    {
+      "path": "docs/experiments/results/bugfix_20261203/bugfix20/rd_points.csv",
+      "bytes": 107270,
+      "sha256": "098e0cf8ddd769c0590d8cbb65a071f890b4a8aa4aff5f77c88c675e59e1ec99",
+      "git_blob_sha1": "eda066ab06b41a9b78fd937aa088eef4fcbfce9d"
+    },
+    {
+      "path": "docs/experiments/results/bugfix_20261203/next10/rd_points.csv",
+      "bytes": 88301,
+      "sha256": "2a0e6ff7d72ef28c45c87e4f70d9183fd49a73749b2805cbe84a0424d0d26261",
+      "git_blob_sha1": "ada5d34fce7811d13f90ca267a0ad32c3184a58a"
+    },
+    {
+      "path": "docs/experiments/results/bugfix_b_20261204/intake_points.csv",
+      "bytes": 27961,
+      "sha256": "559c8a6f4ce81ee1a6a48c6ae234575235e01b4235357f07969025550c627e58",
+      "git_blob_sha1": "2f2173bf18a1b3bd7d04054e2dea75207acf7759"
+    },
+    {
+      "path": "docs/experiments/results/group_summary.csv",
+      "bytes": 48632,
+      "sha256": "3190ad29069d3f6216fd702449d1d2574ff156935d7490f4dc317590a220c5c7",
+      "git_blob_sha1": "53cd13aebb0805ce9d8321516be8581a7a9f0548"
+    },
+    {
+      "path": "docs/experiments/results/re1_re2_20261208/b_bce_bdrate.csv",
+      "bytes": 65390,
+      "sha256": "eff15d856236da77cbbb431e271d8573e9c966ee9a200956b80f5b276af3d611",
+      "git_blob_sha1": "d0e117be8b337e3e39c13dcf9d0ee6137672b135"
+    },
+    {
+      "path": "docs/experiments/results/re1_re2_20261208/b_imputed_points.csv",
+      "bytes": 3765,
+      "sha256": "1a12572d273fb849f85143bac2ccaa8d94b0c754fa4bf2f4a18e2510832e886f",
+      "git_blob_sha1": "1bbf74f8ba992e309e7973305e8ca415e9bce7bf"
+    },
+    {
+      "path": "docs/experiments/results/re1_re2_20261208/b_qp27_37.csv",
+      "bytes": 4897,
+      "sha256": "3ff2e45b456612dcc6fd6f4e5f6b6f6d668d10f2777c379a58b8197bfbfefd4a",
+      "git_blob_sha1": "1051c31d08d734367ed6f4ed7b90c83f85c7bebe"
+    },
+    {
+      "path": "docs/experiments/results/re1_re2_20261208/ce_pairs.csv",
+      "bytes": 6523,
+      "sha256": "c02aac89289fd07c0281cfba17c4c241966308fd6d12f4358f9684688bc88c2a",
+      "git_blob_sha1": "4fa9226ffebb99b34e29fcad93d877febd92ddb0"
+    },
+    {
+      "path": "docs/experiments/results/re1_re2_20261208/ce_ranking.csv",
+      "bytes": 22702,
+      "sha256": "08071ae17d8325dc5097888ee4237841af6249ebca2e75cf19af379a3b21e340",
+      "git_blob_sha1": "4b35f0443f8ad8a43084cd8accf2a7b8d74bf7ea"
+    },
+    {
+      "path": "docs/experiments/results/re1_re2_20261208/current_b.csv",
+      "bytes": 2556,
+      "sha256": "46d058749c2238e219ede23b9bf6356dd33dd8b24cfd3ce2b94a68860a92b35d",
+      "git_blob_sha1": "1b56529ea43e445301579b8cd523311b962f8e92"
+    },
+    {
+      "path": "docs/experiments/results/re1_re2_20261208/imputation_backtest.csv",
+      "bytes": 1157,
+      "sha256": "a94a68c5bde00a8c54c7be477e3e75a4d522c4579652b05bc41d30b6482e4ee6",
+      "git_blob_sha1": "bbe5158a3e6ea9062718ec4238975f105aecb833"
+    },
+    {
+      "path": "docs/experiments/results/re1_re2_20261208/rd_points.csv",
+      "bytes": 247578,
+      "sha256": "ed02aa430478b0e7d45fb623f2128c628528da20b8a6f6634e0b8b3d346fe5a7",
+      "git_blob_sha1": "fb27d8e7a9dd0dbd96f4300781a6372259f7c088"
+    },
+    {
+      "path": "docs/experiments/results/ts_re1_20261204/current_b_received.csv",
+      "bytes": 2372,
+      "sha256": "ce794b722867e69d08ce05ae1df77cc6f7c95e6d5cd46aea1fc5304e6d75dc0d",
+      "git_blob_sha1": "6f4aec207e43ed77ad4ae66fb1a1a9197fb3512c"
+    },
+    {
+      "path": "docs/experiments/results/ts_re1_20261204/rd_points.csv",
+      "bytes": 138553,
+      "sha256": "71cac2b3049ee48fbe36013d5d5d7d6ed2b633005065dd1ac146f79a1d2fa0e3",
+      "git_blob_sha1": "d45590b927bdcd7d209534eab1cb4eb92864a0ac"
+    },
+    {
+      "path": "docs/experiments/results/ts_re1_design/complexity_catalog.csv",
+      "bytes": 59219,
+      "sha256": "d7e8627a8c3c47c2f1bebe3d37f530b6939600636bc9c4a267da4aa0e14d5aad",
+      "git_blob_sha1": "00885b16b4dddc24ed0eaba3db9b5d224b8edc1a"
+    },
+    {
+      "path": "docs/experiments/results/ts_re1_design/deferred_52_methods.csv",
+      "bytes": 30656,
+      "sha256": "d6795ed81baa76e4c4973e216b46914252e81e2d877f23c737b6bf64216d9fc1",
+      "git_blob_sha1": "fcad82744bfec5e25aa008e3defb277ee0db8013"
+    },
+    {
+      "path": "docs/experiments/results/ts_re1_design/experiment_inventory.csv",
+      "bytes": 70619,
+      "sha256": "6a81a357af913b38936c52376c03f945ac6a86e3cacc49988cfbfafbb6989224",
+      "git_blob_sha1": "12572b5de0d2a9cca71770fb1631e6f5c6b460a7"
+    },
+    {
+      "path": "docs/experiments/results/ts_re2_design/remaining_18_candidates.csv",
+      "bytes": 9719,
+      "sha256": "bf11c12c45be32025ee8dbb1f0254b6302e12f927c39c5339426e7ad7cba9e48",
+      "git_blob_sha1": "97cef1719e952b6ff125d7451fbce5deba661c78"
+    },
+    {
+      "path": "scripts/README_批量测试规范.md",
+      "bytes": 13123,
+      "sha256": "5195eb2e33307a58137644e2c8c239ae3298cc2b29143f18064ce45034e3e955",
+      "git_blob_sha1": "7948b73ef5fc0dc88d8e647d2443afe7489d197c"
+    },
+    {
+      "path": "scripts/bugfix20/panel.py",
+      "bytes": 5996,
+      "sha256": "5f32872106cf28caf9729868b0e4da7be1b411367f5366af6fa56e87d14fed71",
+      "git_blob_sha1": "a8ea30029435fa1659239d7c16d2bda47b8cb482"
+    },
+    {
+      "path": "source/Lib/CommonLib/ContextModelling.cpp",
+      "bytes": 106698,
+      "sha256": "5be4d21b40c90da606005bcf162ca7ccfdbdfa8c50b0b5478d7f60282eba3c8f",
+      "git_blob_sha1": "9a9ee336110b92384517cee1e769c7765d60e6ff"
+    },
+    {
+      "path": "source/Lib/CommonLib/ContextModelling.h",
+      "bytes": 42279,
+      "sha256": "40efac1ca2492c445586276cf1527e70633d0d0bdfc9d8f88b8727f47292d865",
+      "git_blob_sha1": "3e6b04bc38a002f14950d8ce8770edd1c4e86586"
+    },
+    {
+      "path": "source/Lib/CommonLib/QuantRDOQ.cpp",
+      "bytes": 89328,
+      "sha256": "5cd3383e95f9b9b580b5a3475f7c97aa2422713ebcce916fd52e3a5ea5f1735b",
+      "git_blob_sha1": "4b82ea7bac2be910a3f4f9055c4f802405e77c50"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsFixedPrediction.h",
+      "bytes": 36153,
+      "sha256": "99b53fd7bd7a4ba56413b8e38a5b68a1a2266dbd3e0458f3447a120cab31aaba",
+      "git_blob_sha1": "19c915acc95890363673aa467f4135e452181e35"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR12Exact.h",
+      "bytes": 5571,
+      "sha256": "7ddb8812abfc986315f03b45f65bda65b08275dd557750677ab93d3ece0eaadb",
+      "git_blob_sha1": "61155c61d3d3a7415cf27e9039ee4c6acd0a772e"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR12Prediction.h",
+      "bytes": 6223,
+      "sha256": "546106eb1a493b5315467f648d736f358326fc5856662c11bb2768aebd4a1cb4",
+      "git_blob_sha1": "dfc0e342a94865b04c33b2e227661dc8865b02a0"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR14Prediction.h",
+      "bytes": 4705,
+      "sha256": "8ee0d33f7cc3338289ce9ad30211ed5930ed980e1c820dc3284be919a1814e1e",
+      "git_blob_sha1": "3d3c6fad3003c68fa171eeeebfa0d97f6e1c085f"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR36Exact.h",
+      "bytes": 4037,
+      "sha256": "2b8a5690d22f9f2b462f4827c0a41abb6a2b8da685b92a1c49d5ac44c4ed2aa8",
+      "git_blob_sha1": "3b0efb91d6b76c877624a1aec46963e9de76293c"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR4Prediction.h",
+      "bytes": 6229,
+      "sha256": "579e799e8325a718b3fb3f5f0ce658e245fd03ab76161ac08207ee25af7a9f54",
+      "git_blob_sha1": "ae9008bfd63680dbab695f9957d5a606aae4dc54"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR8Prediction.h",
+      "bytes": 6143,
+      "sha256": "a6e869d29d0cbec4463a0c97c33d58f798f27758756186a991be8171a64426d9",
+      "git_blob_sha1": "520fad0f11443d3a0c2c667292538272e0e31ba8"
+    },
+    {
+      "path": "source/Lib/CommonLib/TsR9Prediction.h",
+      "bytes": 3281,
+      "sha256": "e9e226a37170ae01637ad1d20f61cfc1eb17d569e60fd15056626b5368a2971d",
+      "git_blob_sha1": "ca66852303eb30daa5874c818083905f6ede4576"
+    },
+    {
+      "path": "source/Lib/CommonLib/TypeDef.h",
+      "bytes": 71748,
+      "sha256": "e6521a0d973f659da75ac78d7bf62706953749a32eda2dd5ea5f1497b818b482",
+      "git_blob_sha1": "daba67a2e9176092bb44143ea5b86d143c9494ee"
+    },
+    {
+      "path": "source/Lib/DecoderLib/CABACReader.cpp",
+      "bytes": 155754,
+      "sha256": "d1bccfb4042c72e6ba7e3fd16a646efa1e8cbc8c9db19e0a23ca436d18ee9e71",
+      "git_blob_sha1": "7baf97be17bba2a6f75690bb23d54ceee236dd33"
+    },
+    {
+      "path": "source/Lib/EncoderLib/CABACWriter.cpp",
+      "bytes": 154698,
+      "sha256": "d42e877818d8aad53f51816d67bbf107e2060e43de311b0ddc5c02059e39bc86",
+      "git_blob_sha1": "21a4105e5f1744e91776f8531ebb5a744fd05177"
+    }
+  ]
+}

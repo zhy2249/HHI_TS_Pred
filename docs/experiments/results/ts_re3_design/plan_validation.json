@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "data_head": "83fd167c52f2ff2bce6eabee311e4d104cc95b97",
+  "frozen_inputs_verified": 37,
+  "full_ce_methods": 60,
+  "real_ce_points": 1680,
+  "current_b_real_points": 20,
+  "b_method_real_points": 122,
+  "new_ce": 10,
+  "new_b": 3,
+  "new_rd_points": 340,
+  "existing_b_pending": 18,
+  "total_if_no_new_returns": 358,
+  "inventory_counts": {
+    "measured_complete_ce": 60,
+    "selected_re3_ce": 10,
+    "eligible_remaining": 9,
+    "complexity_deferred": 51,
+    "covered_equivalent_control": 2
+  },
+  "old_positive_ce_retests": 6,
+  "expert_promotions": 1,
+  "macros_runtime_verified": 13,
+  "no_duplicate_existing_scope_methods": true,
+  "algorithm_changes": 0,
+  "new_rd_measurements": 0,
+  "encoding_jobs_launched": 0,
+  "imputation_added": 0,
+  "log_timing_used": false,
+  "source_workbooks_redownloaded": false
+}

@@ -1,0 +1,13 @@
+scope,sequence,class_name,actual_frames,qps,base_configuration,class_configuration,sequence_configuration,test_channel,reference_channel_if_needed,already_half_frames
+CE,BasketballDrill,C,250,22;27;32;37,encoder_lowdelay_nx2High.cfg,,per-sequence/BasketballDrill.cfg,LBeu2,LBeu1,True
+CE,BQMall,C,300,22;27;32;37,encoder_lowdelay_nx2High.cfg,,per-sequence/BQMall.cfg,LBeu2,LBeu1,True
+CE,PartyScene,C,250,22;27;32;37,encoder_lowdelay_nx2High.cfg,,per-sequence/PartyScene.cfg,LBeu2,LBeu1,True
+CE,RaceHorsesC,C,150,22;27;32;37,encoder_lowdelay_nx2High.cfg,,per-sequence/RaceHorsesC.cfg,LBeu2,LBeu1,True
+CE,FourPeople,E,300,22;27;32;37,encoder_lowdelay_nx2High.cfg,,per-sequence/FourPeople.cfg,LBeu2,LBeu1,True
+CE,Johnny,E,300,22;27;32;37,encoder_lowdelay_nx2High.cfg,,per-sequence/Johnny.cfg,LBeu2,LBeu1,True
+CE,KristenAndSara,E,300,22;27;32;37,encoder_lowdelay_nx2High.cfg,,per-sequence/KristenAndSara.cfg,LBeu2,LBeu1,True
+B,MarketPlace,B,300,22;27;32;37,encoder_lowdelay_nx2High.cfg,per-class/classB_lowdelay.cfg,per-sequence/MarketPlace.cfg,LBeu2,LBeu1,True
+B,RitualDance,B,300,22;27;32;37,encoder_lowdelay_nx2High.cfg,per-class/classB_lowdelay.cfg,per-sequence/RitualDance.cfg,LBeu2,LBeu1,True
+B,Cactus,B,250,22;27;32;37,encoder_lowdelay_nx2High.cfg,per-class/classB_lowdelay.cfg,per-sequence/Cactus.cfg,LBeu2,LBeu1,True
+B,BasketballDrive,B,250,22;27;32;37,encoder_lowdelay_nx2High.cfg,per-class/classB_lowdelay.cfg,per-sequence/BasketballDrive.cfg,LBeu2,LBeu1,True
+B,BQTerrace,B,300,22;27;32;37,encoder_lowdelay_nx2High.cfg,per-class/classB_lowdelay.cfg,per-sequence/BQTerrace.cfg,LBeu2,LBeu1,True

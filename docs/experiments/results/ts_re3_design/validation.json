@@ -1,0 +1,43 @@
+{
+  "head": "83fd167c52f2ff2bce6eabee311e4d104cc95b97",
+  "raw_planned_rows": 980,
+  "raw_measured_rows": 962,
+  "raw_missing_rows": 18,
+  "complete_ce_methods": 60,
+  "measured_ce_points": 1680,
+  "current_b_measured_points": 20,
+  "b_test_measured_points": 122,
+  "existing_authorized_missing_points": 18,
+  "complete_measured_B_methods": [
+    "R13-2",
+    "Fixed-NoPred"
+  ],
+  "formal_dual_target_pass_methods": [],
+  "even_authorized_estimate_dual_target_pass_methods": [],
+  "max_ce_reproduction_error_pp": 8.115730310009894e-14,
+  "max_ce_direct_error_pp": 5.460215612984598e-14,
+  "max_B_error_pp": 5.016820292524926e-14,
+  "max_BCE_error_pp": 1.482147737874584e-14,
+  "max_B_threepoint_error_pp": 1.4482859356235167e-13,
+  "previous_unchanged_rows": {
+    "B": 34,
+    "CE": 1112,
+    "Current_B": 18
+  },
+  "historical_native_pairs": 53,
+  "historical_spearman": -0.2214965328172875,
+  "historical_sign_changed": [
+    "R8-17",
+    "R8-3",
+    "R14-12",
+    "R14-1",
+    "R2-1",
+    "R8-7",
+    "R7-2",
+    "R14-8",
+    "R3-2",
+    "R3-1"
+  ],
+  "declared_server_frame_check_consistent": true,
+  "note": "Time fields excluded. Only the exact 18 existing authorized substitutions and ten existing backtests are reproduced; no new imputation or encoding."
+}
