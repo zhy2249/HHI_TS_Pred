@@ -8,7 +8,9 @@
 namespace R16FixedQ
 {
 using Action = TsFixedPrediction::MagnitudeAction;
-constexpr std::array<const char *, 4> policies = {"current", "r16_median", "r16_axial", "r16_rank2"};
+constexpr std::array<const char *, 6> sources = {
+  "current", "r16_median", "r16_axial", "r16_rank2", "r16_median_inter", "r16_median_intra"
+};
 
 inline bool enabled()
 {
@@ -39,9 +41,9 @@ public:
   {
     CHECK(std::getenv("TS_CORPUS") || std::getenv("TS_SCORE_AUDIT") || std::getenv("TS_R15_AUDIT"),
           "Select a single decoder observer");
-    const auto it = std::find(policies.begin(), policies.end(), std::string(TsFixedPrediction::name()));
-    CHECK(it == policies.end(), "R16 fixed-q replay needs one of its four native policies");
-    m_native = std::distance(policies.begin(), it);
+    const auto it = std::find(sources.begin(), sources.end(), std::string(TsFixedPrediction::name()));
+    CHECK(it == sources.end(), "Unsupported native R16 source for fixed-q replay");
+    m_native = std::distance(sources.begin(), it);
   }
 
   TsAudit::Native *begin(const TransformUnit &tu, CompID comp, const Ctx &contexts)
@@ -80,12 +82,15 @@ public:
     }
     const int kind = int(tu.cu->predMode);
     CHECK(kind < 0 || kind >= NUMBER_OF_PREDICTION_MODES, "Unknown CU prediction mode");
+    size_t nativeAction = m_native;
+    if (m_native == 4) { nativeAction = kind == MODE_INTER ? 1 : 0; }
+    if (m_native == 5) { nativeAction = kind == MODE_INTRA ? 1 : 0; }
     auto &total = m_totals[comp][kind];
     std::array<uint64_t, 4> rates{};
     for (size_t i = 0; i < actions.size(); ++i)
     {
       auto result = TsAudit::replay(s, actions[i]);
-      if (i == m_native) { TsAudit::validateNative(s, result); }
+      if (i == nativeAction) { TsAudit::validateNative(s, result); }
       rates[i] = result.bins.bits;
       total.fractionalBits[i] += rates[i];
     }
@@ -110,7 +115,7 @@ public:
         for (auto rate : t.fractionalBits) { std::cout << ' ' << rate; }
         std::cout << ' ' << t.medianLower << ' ' << t.medianHigher << ' ' << t.gain << ' ' << t.loss << '\n';
       }
-    std::cout << "@R16FIXEDQ_END " << policies[m_native] << ' ' << m_visited << ' ' << m_bdpcm << ' ' << m_checked << '\n';
+    std::cout << "@R16FIXEDQ_END " << sources[m_native] << ' ' << m_visited << ' ' << m_bdpcm << ' ' << m_checked << '\n';
   }
 };
 

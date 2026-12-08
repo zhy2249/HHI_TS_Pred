@@ -10,6 +10,7 @@ from results import ROOT, pictures, sha, write_csv
 
 
 POLICIES = ('current', 'r16_median', 'r16_axial', 'r16_rank2')
+SOURCES = (*POLICIES, 'r16_median_inter', 'r16_median_intra')
 CU_KINDS = ('inter', 'intra', 'ibc', 'palette')
 FIELDS = ('blocks', 'positions', 'nonzero', 'current_frac', 'median_frac', 'axial_frac',
           'rank2_frac', 'median_lower_blocks', 'median_higher_blocks', 'gain_frac', 'loss_frac')
@@ -48,9 +49,10 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--runs', type=Path, default=ROOT / 'runs/ts_amp')
+    parser.add_argument('--source-modes', nargs='+', choices=SOURCES, default=POLICIES)
     args = parser.parse_args()
     with (args.results / 'rd_points.csv').open() as f:
-        points = [p for p in csv.DictReader(f) if p['mode'] in POLICIES]
+        points = [p for p in csv.DictReader(f) if p['mode'] in args.source_modes]
     args.raw.mkdir(parents=True, exist_ok=False)
     summary, detail = [], []
     for p in points:
