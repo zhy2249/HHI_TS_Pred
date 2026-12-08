@@ -4,7 +4,9 @@
 
 ## 运行检查点
 
-2026-12-08 21:21。统一修复版 Current 下，60 个完整站点 C/E 方法的最低加权均值为 R8-17 的 −0.132448%。R16-1 在完整 RaceHorses 和 BlowingBubbles 上为 +0.084120% 和 +0.054320%。R16-12 按两个父方法的真实工作点组成的两条完整曲线分别为 −0.031212% 和 −0.111487%，八条所选流均经 R16-12 原生解码核验。已冻结的三项进一步实编是 R16-12 独立重编完整 BlowingBubbles，及 RaceHorsesC、Johnny 各自完整长度的两个高 QP。R16-13 在九帧保留集直接相对 R8-17 为 +0.021126%。R16-14 在已见七条 C/E 上按两个父方法重组为 −0.167593%，其独立完整 D 类评价正在执行。19:21 中断前的十个未完成任务已单独封存。[60 个站点方法](results/r16_spatial/ce_complexity/groups.csv) · [完整双序列](results/r16_spatial/formal_summary.csv) · [R16-12 工作点与交叉解码](results/r16_spatial/pps_equivalence.csv)
+2026-12-08 22:44。R8-17 在 60 个已验收完整站点 C/E 方法中均值最低，6:1:1 为 −0.132448%，编码、解码时间分别为修复版 Current 的 116.99%、109.77%。独立 D 类全长实编的 R16-1 在 RaceHorses 和 BlowingBubbles 为 +0.084120%、+0.054320%。R16-12 从真实父工作点取出的两条全长曲线为 −0.031212%、−0.111487%，八条所选流经门控解码器核验；正在独立重编 BlowingBubbles 四点和 RaceHorsesC、Johnny 的高 QP。R16-13 在独立九帧样本上对 R8-17 为 +0.021126%。R16-14 在完整 RaceHorses 实编对 Current 为 +0.079727%；按已见站点父曲线组成的七条 C/E 为 −0.167593%。[正式站点比较](results/r16_spatial/ce_complexity/groups.csv) · [整段 D 类实编](results/r16_spatial/formal_summary.csv) · [门控和父流交叉读回](results/r16_spatial/pps_equivalence.csv)
+
+TS-RDOQ 的新阶段按真实两遍边界修正局部估价。原估价过早进入完全旁路的修正已实现，正在开发四臂上实编。对另一种原估价仍为 CF10 的情况，Lean 已给出基于剩余位置数和已知前缀的充要判定。两种方法在 16 条原父流上分别核对了 500 和 569 个确定为 CF2 的位置。两类私有影子试验各重编四条三帧流，在同一实际候选序列上比较保留的量化幅度及原生 double 代价。[跨组试算](results/r16_spatial/quant_budget_dev/per_sequence.csv) · [原估价为旁路](results/r16_spatial/cf2_state_dev/per_sequence.csv) · [原估价为 CF10](results/r16_spatial/suffix_cut_dev/per_sequence.csv)
 
 ## 参考身份与实际编码路径
 
@@ -384,6 +386,8 @@ python3 scripts/ts_r16/checkpoint.py --panels dev_cf2_3 pps_r8_race150 pair_exac
 ```
 
 R16-14 按冻结的 v9 程序已完成 RaceHorses 的独立 150 帧四 QP。相对通过修复归档核验的 Current，Y +0.039680%、U −0.404940%、V +0.804679%、6:1:1 +0.079727%。将各 QP 分别替换入参考曲线，依次为 −0.019438%、+0.190133%、−0.029454%、−0.063876%。本机工作点 CPU 秒总和的编码和解码比值分别为 86.95%、87.68%，两组运行的主机负载不同。22:12 的逐点快照位于 `runs/ts_amp/race_gate_completed_2212/`。另按同一原生配置独立编码全部 R8-17 控制点，然后直接积分比较。
+
+开发短片的一个编码器按两核池的可用名额暂停和恢复。22:43 核查时发现 Python 批处理的工作线程仍继承旧 CPU 亲和性，已把该工作线程及其编码子进程移至空闲名额。该轮三帧数据记录实际 CPU 秒，墙钟包含等待，严格计时使用另行登记的固定核交错测量。有限调度器 `cf2_spare.py`、`collect_cf2_prices.py` 和 `collect_suffix_prices.py` 保存在 `runs/ts_amp/`。开发面板、真实读回和同状态检查各有独立成功文件。当前测点可通过上述 `checkpoint.py` 查询。
 
 ### 同一量化状态下的打分检查
 
