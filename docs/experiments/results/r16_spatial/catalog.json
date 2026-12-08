@@ -335,5 +335,25 @@
     },
     "resumed_units": "ts-r16-local-{race-current,race-median,bubbles-current,bubbles-median,transfer-components,collect}",
     "policy": "never append a restarted picture to a partial stream; reuse matching complete job markers, reencode incomplete streams from POC 0"
+  },
+  "retained_formal_ce_leader": {
+    "method": "R8-11",
+    "scope": "seven repaired LBeu C/E sequences, four QPs, retained until comparable formal evidence",
+    "source": "b29a351f86569426299fc79048560d5cbddbeaa1",
+    "source_tree_sha256": "5a50bf2ee738dec2e1b90a95384b4bed9e98558ad75eeb363f4986a51b4d1b48",
+    "mode": "r8_reject_sparse_max",
+    "macro": {
+      "JVET_BJUT_TS_R8_MODE": 11
+    },
+    "binary_sha256": {
+      "DecoderApp": "30cf7647f181f387bc47aa5e231673d9437ab1bd8a6c386fbd4cb3118208e20a",
+      "EncoderApp": "18cb9c50ddb8ccbb91f476bcc19f8b5d20e7a4e5f16d8ee86020c21acf05b107",
+      "parcat": "8755bb8d9a22a37895e400ba31b08a858df638d4bdc71621686d63e8589b2c04"
+    },
+    "server_csv_sha256": "7b1b4a91c417fb54de870bced0558398c98e6bbb19dcbee39f5fe254fc7fd690",
+    "receipts": 28,
+    "passed": 28,
+    "frames": 7400,
+    "hash_checks": 74000
   }
 }

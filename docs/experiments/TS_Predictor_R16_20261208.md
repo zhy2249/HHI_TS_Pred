@@ -11,6 +11,7 @@
 - 上级项目 `/home/zhy/HHI/HHI_TS_pred` 的起点为 `c7ac9afb53053f97cea80a884ef19609c63b78b7`，分支 `codex/ts-predictor-bugfix-anchor`。最近一次改变源码的提交为 `2605209416fd54ea510f2e5545be5a90ce2109da`。核验了源码、配置、批处理脚本、独立参考构建，并记录父工作树当时的未提交内容。原 `lean/` 是尚无提交的嵌套 Git 项目，本工作树使用其中已登记指纹的六个规格和构建文件作起点。[身份快照](results/r16_spatial/baseline.json) · [修复审计](TS_Predictor_Fixed_Anchor_20261201.md)
 - 独立参考 `HHI_baseline_fixed_2@57cff82d05657681e6ea644447fcb8a72bef791d`。正式表为 `anchor_bugfix_20261201`，CSV SHA256 为 `416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408`。同一份 BasketballPass LB 五帧 QP27 码流与独立参考逐字节相同，SHA256 为 `65ae9c64e7eb1e0a92fbfdc86f2bb99ca6823f948a4cd66b41fcfd52fdcec35a`。独立参考与实验 Current 两个方向交叉解码的逐图三分量 MD5 均相符。最终源码另以总开关 0 全量编译，BasketballPass QP37 三帧与修复参考逐字节相同。[总关实测](results/r16_spatial/master_off.json)
 - LBeu 使用 `encoder_lowdelay_nx2High.cfg` 和每序列配置。8-bit 4:2:0 输入，10-bit 内部精度，RDQ、RDQTS、TransformSkip、ChromaTransformSkip 和 DQ 开启，最大 TS 边长 32，BDPCM 配置为 0。每个码流保存 decoded-picture-hash SEI。常规 Release 使用 GCC 11.4.0，关闭链接时优化，保留当前 R36/R12 的精确加速设置。
+- 历史 CE 最低均值可复现于 `b29a351f86569426299fc79048560d5cbddbeaa1` 的 `r8_reject_sparse_max`，公开宏 11。RE1-05 的 28 份成功回执覆盖 7,400 帧；该表相对修复版 Current 的编码与解码时间比分别为 112.53% 和 109.64%。R8-16 七条均改善，是另一项稳定性对照。各自的实际二进制 SHA256 和来源已登记。[历史来源指纹](results/ts_re1_20261204/sources.json) · [历史分量及用时](results/ts_re1_20261204/overview.csv)
 - `DepQuant::quant` 在非普通残差语法上转交 `QuantRDOQ::quant`。启用 TS 专用语法和 RDQTS、BDPCM 为 NONE 时，执行 `xRateDistOptQuantTS`。候选阶段使用已经落定的前驱量化值。TU 码率估计与真正编码复用 `CABACWriter::residual_coding_subblockTS` 的幅度接口，解码端 `CABACReader::residual_coding_subblockTS` 在第三遍恢复幅度。R16 使用这三处已有分派，普通变换仍执行原有量化。[DepQuant](../../source/Lib/CommonLib/DepQuant.cpp) · [TS-RDOQ](../../source/Lib/CommonLib/QuantRDOQ.cpp) · [Writer](../../source/Lib/EncoderLib/CABACWriter.cpp) · [Reader](../../source/Lib/DecoderLib/CABACReader.cpp)
 
 ## 候选与选择依据
@@ -29,6 +30,8 @@
 | 7 | r16_median_uv | Y 用 H，U/V 用 M | 与量化相同 |
 | 8 | r16_median_inter | 仅 `MODE_INTER` 的 CU 用 M | 同一 CU 门控；IBC、帧内和调色板走 H |
 | 9 | r16_median_intra | 仅 `MODE_INTRA` 的 CU 用 M | 同一 CU 门控；IBC、帧间和调色板走 H |
+| 10 | r16_median_ibc | 仅 `MODE_IBC` 的 CU 用 M | 同一 CU 门控 |
+| 11 | r16_median_nonibc | 除 `MODE_IBC` 外的 CU 用 M | 同一 CU 门控，与 10 号互补 |
 
 实现用 `clamp(D,min(L,U),max(L,U))` 求 M。R16-3 的逆操作保留 0、1，把 2 还原成 H，3 至 H 各减一。纯旁路编码原幅度。BDPCM、普通变换和关闭 TS 残差语法沿用对应路径。作用域由 TU 与分量在两端确定，只有测试程序的固定配置需要带外匹配，码流内新增模式位为 0。接收方必须预先获知实验模式，跨配置的外部协商开销不在本批码流统计内。单独启用量化侧的 5 号可用原始 Current 解码器解码，4 号可用完整中值解码器解码，均作了独立实测。[C++ 决策与映射](../../source/Lib/CommonLib/ContextModelling.h) · [TU 作用域](../../source/Lib/CommonLib/ContextModelling.cpp) · [编译开关](../../source/Lib/CommonLib/TypeDef.h)
 
@@ -96,6 +99,8 @@ R16-1 在该选择集的两条加权曲线上均改善，但 BQSquare 的 Y 退�
 
 新增 Lean 性质 `cu_roles` 对帧间、帧内、IBC、调色板逐类给出预测动作，覆盖量化与语法两种角色。原生两种新模式各检查 327 个 TU、42,732 个位置、2,209 个组预算；实际发生映射差异的常规位置分别为 64、1,120，全部位于对应 CU 类型。31 个定理的公理审计和 `leanchecker TSPred.Supported` 均通过。调色板合成输入用于验证作用域，真实调色板 CU 不携带这里的 TS 残差。[验证结果](results/r16_spatial/verification_cu.json)
 
+8、9 号开发集闭环均值分别为 −0.0324%、−0.0156%。BasketballPass 上两者为 −0.0876%、+0.0199%，BQSquare 为 +0.0228%、−0.0512%。两者均留下了 IBC 这一类。这促成一个完整的二因素对照，即 Current、仅 IBC 用 M、仅非 IBC 用 M、全部用 M。真实 CU 的 `predMode` 在两端均已知；10、11 号没有调节参数。对每个开关分别比较“另一开关关”和“另一开关开”时的直接四点 BD-Rate；另在各固定 QP 算 `全部−仅IBC−仅非IBC+Current` 的码流字节数、码率、分量 PSNR，检查对搜索和重建的交互。四点 BD-Rate 的百分数不作可加性假设。[8、9 号开发数据](results/r16_spatial/dev_cu3/sequence_bdrate.csv)
+
 另一条假设是每个目标 TU 用一个旁路标志选择 Current 或 M。对已经选好的 TU，分别从真实入口计算两个分数，取较小者，再加一个等概率旁路 bin。这个事后选择器在两种既定映射中给出了该 TU 的最低估计代价。相对于 Current，在 BasketballPass、BQSquare、BasketballDrill、KristenAndSara 的 Current 源码流上，即使允许逐 TU 取较小者，四 QP 合计仍分别多花 96.6、679.9、757.3、229.9 比特。对 M 源流，相对于其原有 M 映射也都要多花比特。由此搁置“对每个 TU 固定付一位”的显式标志。只对部分块信令、按上下文编码标志及让新状态传播至下一 TU，成本模型各不相同。[带开销的逐序列和 CU 上界](results/r16_spatial/fixedq_oracle_prefix.csv)
 
 ## 量化候选的额外实验
@@ -110,7 +115,7 @@ R16-1 在该选择集的两条加权曲线上均改善，但 BQSquare 的 Y 退�
 
 ## 复现与恢复
 
-独立源码提交和每次实际使用的程序散列均登记在冻结目录。用于编码的 v1、v2、v3、v4 分别是 `15a8ec2`、`138ce24`、`70e5497`、`f58443c`。二进制冻结在本工作树 `runs/ts_amp/release_v1` 至 `release_v4`。另一台机器可以从相应提交重新构建，然后按同一码流与逐图 MD5 核对。普通发布版的量化观测开关均关闭。[冻结目录与 SHA256](results/r16_spatial/catalog.json)
+独立源码提交和每次实际使用的程序散列均登记在冻结目录。用于编码的 v1、v2、v3、v4、v5 分别是 `15a8ec2`、`138ce24`、`70e5497`、`f58443c`、`3160c5b`。二进制冻结在本工作树 `runs/ts_amp/release_v1` 至 `release_v5`。另一台机器可以从相应提交重新构建，然后按同一码流与逐图 MD5 核对。普通发布版的量化和解码观察开关均关闭。[冻结目录与 SHA256](results/r16_spatial/catalog.json)
 
 在所选提交的源码根目录构建 Release，并从规格目录检查 Lean。
 
@@ -134,6 +139,20 @@ python3 scripts/ts_r16/workbooks.py --runs runs/ts_amp/reproduction \
   --results runs/ts_amp/reproduction/derived_lb150 --out runs/ts_amp/reproduction/workbooks
 ```
 
+只拿到 Git 源码时，可以在新的临时目录重建冻结的 R16-1。下例假定站点输入放在 `$HOME/videos` 且目录结构与本项目一致，脚本会读取原 LBeu 配置。
+
+```bash
+repro_dir=$(mktemp -d)
+git worktree add --detach "$repro_dir/source" 15a8ec203caa6d0758acb1e451c3e61e530003db
+cmake -S "$repro_dir/source" -B "$repro_dir/build" -DCMAKE_BUILD_TYPE=Release \
+  -DNX2_ENABLE_LINK_TIME_OPT=OFF -DNX2_TOPLEVEL_OUTPUT_DIRS=OFF
+cmake --build "$repro_dir/build" --target EncoderApp DecoderApp -j4
+mkdir -p "$repro_dir/bin/release_v1"
+cp -p "$repro_dir/build/bin/EncoderApp" "$repro_dir/build/bin/DecoderApp" "$repro_dir/bin/release_v1/"
+python3 scripts/ts_r16/run_stage.py bubbles-median --binaries "$repro_dir/bin" \
+  --input-dir "$HOME/videos" --output "$repro_dir/runs" --jobs 2
+```
+
 对开发集依次运行 `dev-current`、`dev-spatial`、`dev-rank2`、`dev-r8`、`dev-roles`、`dev-components`；迁移集运行 `transfer`。原始单项命令、编码配置顺序和输入路径可在各任务的 `.done.json` 以及双端日志头查到。各批缺点和失败点由原批处理入口重新核验完成标记；对正在编码的原目录等待现有进程退出再恢复。原始 v1 开发试验从当时的 build 路径运行，复测使用冻结副本并另取输出目录。
 
 对现有结果独立运行形式化与差分检查。
@@ -143,6 +162,17 @@ python3 scripts/ts_r16/verify.py --extra --out runs/ts_amp/verified_again.json
 python3 scripts/ts_r16/results.py prefix3 --out runs/ts_amp/prefix_recomputed
 python3 scripts/ts_r16/results.py transfer3 --out runs/ts_amp/transfer_recomputed
 python3 scripts/ts_r16/results.py extra3 --out runs/ts_amp/extra_recomputed
+python3 scripts/ts_r16/results.py transfer_components3 --out runs/ts_amp/components_recomputed
+```
+
+CU 门控两组的入口为 `dev-cu` 与 `transfer-cu`，对应的结果阶段为 `dev_cu3`、`transfer_cu3`。固定系数重放须从 `0eb9111` 以 `-DCMAKE_CXX_FLAGS=-DTS_R16_FIXEDQ_REPLAY=1` 编译 DecoderApp。对已登记的完整阶段可执行下列命令。
+
+```bash
+python3 scripts/ts_r16/fixedq.py --results docs/experiments/results/r16_spatial/prefix3 \
+  --decoder runs/ts_amp/fixedq_v2/DecoderApp --raw runs/ts_amp/repeat_fixedq_raw \
+  --out runs/ts_amp/repeat_fixedq
+python3 scripts/ts_r16/fixedq_summary.py runs/ts_amp/repeat_fixedq \
+  --out runs/ts_amp/repeat_fixedq_oracle.csv
 ```
 
 原生重放输入可由下列命令重建。四条旧码流各取 QP22 最先出现的 32 个已核验 TS 块，再加入有确定种子的形状、分量、BDPCM、关闭 TSRC 等用例。普通 CABAC 使用原生 writer 产生的字节和真实 reader 回读，有 50 个普通变换或 TSRC 关闭块只检查路由。额外量化候选归档使用 `-DTS_R16_LEVEL_AUDIT=1`，实际应用实验再加 `-DTS_R16_LEVEL_APPLY=1`；两者均使用独立输出目录。早期量化列表采集使用 `-DTS_R16_REPLAY_QUANT=1`。
@@ -160,7 +190,7 @@ python3 scripts/ts_r16/screen.py "$corpus" runs/ts_amp/rank2_repeat.csv --rank2 
 ## 给脚本窗口的交接单
 
 1. 轮次目录 `ts_r16_spatial`。复现 R16-1 使用 `codex/ts-amplitude-rd@15a8ec203caa6d0758acb1e451c3e61e530003db`，方法表和源码映射见本报告。构建及结果保存在该轮的独立子目录。
-2. 候选 `R16-1 → r16_median → JVET_BJUT_TS_FIXED_PREDICTOR=1, JVET_BJUT_TS_R16_MODE=1`。编解码日志都应有 `TS R16 revision=spatial-support-v1; public=1; runtime=r16_median; master=1; mode-bits=0`。正式构建关闭三个私有诊断宏。R8-16 是已有机制对照。
+2. 候选 `R16-1 → r16_median → JVET_BJUT_TS_FIXED_PREDICTOR=1, JVET_BJUT_TS_R16_MODE=1`。编解码日志都应有 `TS R16 revision=spatial-support-v1; public=1; runtime=r16_median; master=1; mode-bits=0`。正式构建关闭量化列表、额外候选观察与应用、解码重放等私有诊断开关。R8-16 是已有机制对照。
 3. 正式参考为修复版 `anchor_bugfix_20261201` 的只读 CSV 和配套工作簿，SHA256 见身份快照。测试使用 LBeu2，若另有必要补测参考，按项目约定走 LBeu1。所有输入、帧数、源码和实际工具配置须能与对应参考配对。
 4. 站点主矩阵为 LB C 四序列与 E 三序列，QP22/27/32/37，单方法 28 点。BasketballDrill/PartyScene 各 250 帧、BQMall 300 帧、RaceHorsesC 150 帧，FourPeople/Johnny/KristenAndSara 各 300 帧。两条本地 D 类完整曲线和三帧前缀分别独立登记。[逐点核对过的 28 项预检](results/r16_spatial/ce_preflight.csv)
 5. 使用站点模板、EncoderApp、DecoderApp 的独立副本及编译摘要；保存双端实际模式、QP、帧数、总码率、Y/U/V PSNR、峰值内存、编码和解码 CPU 秒、逐 POC MD5。按相同节点、并发和顺序记录计时。程序放在 `zhy_HHI/HHI/bin/ts_r16_spatial/`，码流、日志和回执放在同级 `zhy/ts_r16_spatial/` 下的对应子实验。
