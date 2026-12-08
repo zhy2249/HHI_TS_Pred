@@ -130,6 +130,8 @@ def main():
             capture='group_parents_'+scope
             check_derived('group_memory.py','group_memory_'+scope,['--source',args.results/capture/'identity.json',
                 '--transcript',args.runs/capture/'replay.txt'])
+        check_derived('sparse_sign.py','sparse_sign_dev',['--panel',temp/'incumbent3',
+            '--decoder',args.runs/'sparse_sign_binary/DecoderApp','--runs',args.runs,'--raw',args.runs/'sparse_sign_dev'])
         for length in ('short','full'):
             check_derived('pps12_compare.py','pps12_vs_parents_'+length,[length,'--results',args.results,'--runs',args.runs])
         native_gate='pps12_bubbles250/equivalence.json'

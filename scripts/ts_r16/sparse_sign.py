@@ -79,7 +79,12 @@ def main():
             n += 1
         captures.append(dict(sequence=seq,qp=qp,frames=frames,cases=n,stream_sha256=sha(stream),log_sha256=sha(log)))
     source = args.raw/'transcript.txt'
-    source.write_text('\n'.join(transcript)+'\n')
+    data='\n'.join(transcript)+'\n'
+    if source.exists():
+        if source.read_text()!=data:
+            raise ValueError('existing signed transcript differs from the verified decoded logs')
+    else:
+        with source.open('x') as f: f.write(data)
     lean = ROOT/'lean'
     env['PATH']=str(Path.home()/'.elan/bin')+os.pathsep+env['PATH']
     module='TSPred.SparseSign'
