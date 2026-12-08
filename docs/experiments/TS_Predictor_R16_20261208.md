@@ -4,14 +4,14 @@
 
 ## 运行检查点
 
-2026-12-08 17:58，RaceHorses 的 150 帧正式长度四点已收齐，R16-1 加权 +0.084120%，参考四点与归档完全一致。BlowingBubbles 250 帧与两组 CU 消融继续按各自的完成标记运行。十一种模式的 Lean 检查及真实候选差分已落盘。此前系统中断时已保留十二个未完成点的部分日志和码流；恢复使用相同冻结程序从各自的 POC 0 重编。历史正式 CE 最低均值仍为 R8-11 的 −0.131856%。[运行身份](results/r16_spatial/catalog.json) · [历史登记](TS_Predictor_RE1_First_Results_20261204.md)
+2026-12-08 18:35。RaceHorses 150 帧的 R16-1 四点加权为 +0.084120%，本地参考四点与归档完全一致。BlowingBubbles 250 帧、IBC 对照和 R16-12 两条独立九帧曲线在各自目录运行。十二种模式已通过 Lean 检查及原生差分。系统中断时保留了十二个未完成点的部分日志和码流，各自从 POC 0 重新编码。18:24 收到的 RE1 完整 CE 结果已通过独立验收，新最低均值为 R8-17 的 −0.132448%。[运行身份](results/r16_spatial/catalog.json) · [新参考竞争方案](results/r16_spatial/re1_received_ce/ce_overview.csv)
 
 ## 参考身份与实际编码路径
 
 - 上级项目 `/home/zhy/HHI/HHI_TS_pred` 的起点为 `c7ac9afb53053f97cea80a884ef19609c63b78b7`，分支 `codex/ts-predictor-bugfix-anchor`。最近一次改变源码的提交为 `2605209416fd54ea510f2e5545be5a90ce2109da`。核验了源码、配置、批处理脚本、独立参考构建，并记录父工作树当时的未提交内容。原 `lean/` 是尚无提交的嵌套 Git 项目，本工作树使用其中已登记指纹的六个规格和构建文件作起点。[身份快照](results/r16_spatial/baseline.json) · [修复审计](TS_Predictor_Fixed_Anchor_20261201.md)
 - 独立参考 `HHI_baseline_fixed_2@57cff82d05657681e6ea644447fcb8a72bef791d`。正式表为 `anchor_bugfix_20261201`，CSV SHA256 为 `416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408`。同一份 BasketballPass LB 五帧 QP27 码流与独立参考逐字节相同，SHA256 为 `65ae9c64e7eb1e0a92fbfdc86f2bb99ca6823f948a4cd66b41fcfd52fdcec35a`。独立参考与实验 Current 两个方向交叉解码的逐图三分量 MD5 均相符。最终源码另以总开关 0 全量编译，BasketballPass QP37 三帧与修复参考逐字节相同。[总关实测](results/r16_spatial/master_off.json)
 - LBeu 使用 `encoder_lowdelay_nx2High.cfg` 和每序列配置。8-bit 4:2:0 输入，10-bit 内部精度，RDQ、RDQTS、TransformSkip、ChromaTransformSkip 和 DQ 开启，最大 TS 边长 32，BDPCM 配置为 0。每个码流保存 decoded-picture-hash SEI。常规 Release 使用 GCC 11.4.0，关闭链接时优化，保留当前 R36/R12 的精确加速设置。
-- 历史 CE 最低均值可复现于 `b29a351f86569426299fc79048560d5cbddbeaa1` 的 `r8_reject_sparse_max`，公开宏 11。RE1-05 的 28 份成功回执覆盖 7,400 帧；该表相对修复版 Current 的编码与解码时间比分别为 112.53% 和 109.64%。R8-16 七条均改善，是另一项稳定性对照。各自的实际二进制 SHA256 和来源已登记。[历史来源指纹](results/ts_re1_20261204/sources.json) · [历史分量及用时](results/ts_re1_20261204/overview.csv)
+- 研究开始时的完整 CE 最低均值是 R8-11 的 −0.131856%。运行期间上级目录收到完整 RE1 回传。我在隔离工作树复制原件，以项目验收程序重新对照 20 个正式 CE 方法、560 个点、逐方法分表、修复参考、运行模式和逐点回执。新最低均值是 R8-17 的 −0.132448%，源码 `b29a351f86569426299fc79048560d5cbddbeaa1`，模式 `r8_minimax`，公开宏 17。28 个成功回执覆盖 7,400 帧、74,000 次站点图像核验。在七条中五条改善，RaceHorsesC +0.105878%、FourPeople +0.118080%。编码与解码时间为修复版 Current 的 116.99%、109.77%。R8-11 的编码/解码为 112.53%/109.64%，三条改善。直接用 R8-11 作锚重新积分，R8-17 是 +0.000041%，两方法相对统一 Current 的均值相差 0.000592 个百分点。R8-16 七条均改善。[正式 20 组](results/r16_spatial/re1_received_ce/ce_overview.csv) · [R8-17 七序列与直接比较](results/r16_spatial/re1_received_ce/leader_sequences.csv) · [程序与原件身份](results/r16_spatial/re1_received_ce/identity.json)
 - `DepQuant::quant` 在非普通残差语法上转交 `QuantRDOQ::quant`。启用 TS 专用语法和 RDQTS、BDPCM 为 NONE 时，执行 `xRateDistOptQuantTS`。候选阶段使用已经落定的前驱量化值。TU 码率估计与真正编码复用 `CABACWriter::residual_coding_subblockTS` 的幅度接口，解码端 `CABACReader::residual_coding_subblockTS` 在第三遍恢复幅度。R16 使用这三处已有分派，普通变换仍执行原有量化。[DepQuant](../../source/Lib/CommonLib/DepQuant.cpp) · [TS-RDOQ](../../source/Lib/CommonLib/QuantRDOQ.cpp) · [Writer](../../source/Lib/EncoderLib/CABACWriter.cpp) · [Reader](../../source/Lib/DecoderLib/CABACReader.cpp)
 
 ## 候选与选择依据

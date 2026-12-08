@@ -426,6 +426,45 @@
     "policy": "never append a restarted picture to a partial stream; reuse matching complete job markers, reencode incomplete streams from POC 0"
   },
   "retained_formal_ce_leader": {
+    "method": "R8-17",
+    "scope": "repaired LBeu CE seven full sequences, four QPs",
+    "source": "b29a351f86569426299fc79048560d5cbddbeaa1",
+    "source_tree_sha256": "5a50bf2ee738dec2e1b90a95384b4bed9e98558ad75eeb363f4986a51b4d1b48",
+    "mode": "r8_minimax",
+    "macro": {
+      "JVET_BJUT_TS_R8_MODE": 17
+    },
+    "binary_sha256": {
+      "DecoderApp": "b8a5d072a22b1fd54ed985962cce91e2f13bf7614e9aab3ba69df442e5968314",
+      "EncoderApp": "dca9f36f0c7fbe6152ec5313ceae8fd315201127e8a59a4c15fdc2bfab820e67",
+      "parcat": "8755bb8d9a22a37895e400ba31b08a858df638d4bdc71621686d63e8589b2c04"
+    },
+    "server_csv_sha256": "3228517604685567ffd0613ed07e55d4657789ebe532d7e28bdb2c491e317bef",
+    "receipts": 28,
+    "passed": 28,
+    "frames": 7400,
+    "hash_checks": 74000,
+    "source_identity": "re1_received_ce/identity.json",
+    "arrival": "2026-12-08 18:24 Asia/Shanghai"
+  },
+  "pps_operating_points": {
+    "source_commit": "15c643c9fad3bf35fc432e2a9f2d3b56eae1a817",
+    "policy": "r16_median_pps32",
+    "public_macro": 12,
+    "signaled_field": "pps_init_qp_minus26",
+    "enable_if": ">= 6",
+    "control": "current",
+    "screening_policies": "median QP22/27 only, or QP32/37 only, all other points Current",
+    "decision_inputs": "all-mode outcome already visible for first five sequences, second full D outcome not yet visible at definition",
+    "native_validation": "two independent 9-frame C/E sequences and byte-equivalence on two development sequences",
+    "native_observer": {
+      "commit": "7fa14e747a4bae03ba785810007fef2e4ff94c69",
+      "binary": "runs/ts_amp/fixedq_pps_fields_binary/DecoderApp",
+      "decoder_sha256": "dc7e92bf51a7b3645dc6dcd13d99eb2aa75788c574cf6ea79f0b1e4a065f05f1",
+      "flag": "-DTS_R16_FIXEDQ_REPLAY=1"
+    }
+  },
+  "previous_formal_ce_leader_20261204": {
     "method": "R8-11",
     "scope": "seven repaired LBeu C/E sequences, four QPs, retained until comparable formal evidence",
     "source": "b29a351f86569426299fc79048560d5cbddbeaa1",
@@ -444,16 +483,5 @@
     "passed": 28,
     "frames": 7400,
     "hash_checks": 74000
-  },
-  "pps_operating_points": {
-    "source_commit": "15c643c9fad3bf35fc432e2a9f2d3b56eae1a817",
-    "policy": "r16_median_pps32",
-    "public_macro": 12,
-    "signaled_field": "pps_init_qp_minus26",
-    "enable_if": ">= 6",
-    "control": "current",
-    "screening_policies": "median QP22/27 only, or QP32/37 only, all other points Current",
-    "decision_inputs": "all-mode outcome already visible for first five sequences, second full D outcome not yet visible at definition",
-    "native_validation": "two independent 9-frame C/E sequences and byte-equivalence on two development sequences"
   }
 }

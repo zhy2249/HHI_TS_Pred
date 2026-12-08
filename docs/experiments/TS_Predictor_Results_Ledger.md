@@ -24,6 +24,8 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 
 ## 2026-12-08 · 修复版 R16 的本地 LBeu 实测
 
+同日 18:24 的外部 RE1 回传另行只读验收。正式 CE 20 组全部 28/28，共 560 点。统一 Current 下最低均值是 R8-17，Y −0.072971%、U −0.132590%、V −0.489168%、6:1:1 −0.132448%，编码 116.9890%、解码 109.7653%。本批来源独立于 R16 的本地编码。[20 组及覆盖](results/r16_spatial/re1_received_ce/ce_overview.csv) · [领先方法的逐点](results/r16_spatial/re1_received_ce/leader_rd_points.csv) · [七条序列及时间](results/r16_spatial/re1_received_ce/leader_sequences.csv) · [逐 QP](results/r16_spatial/re1_received_ce/leader_qp_bdrate.csv)
+
 参考为修复后的 Current。BasketballPass 和 BQSquare 前三帧共 72 个有效开发点，九种模式、两条序列、四个 QP。下表按两序列等权平均，单位为百分比。[原始 RD 元组](results/r16_spatial/prefix3/rd_points.csv) · [逐序列及计时](results/r16_spatial/prefix3/sequence_bdrate.csv) · [逐 QP](results/r16_spatial/prefix3/qp_bdrate.csv)
 
 | 模式 | Y | U | V | 6:1:1 |

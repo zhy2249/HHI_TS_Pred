@@ -9,6 +9,8 @@
 
 ## 2026-12-08 · R16 幅度空间支持与受保护映射
 
+18:24 的新 RE1 回传补齐正式 CE 的 20 组 560 点。复用项目原有验收代码在本地副本核对方法身份、工作簿与逐点回执，R8-17 成为相对统一修复参考的最低均值，与 R8-11 直接积分相差 +0.000041%。R16 的参考继续使用修复版 Current。旧的首批收件保留原时间和数值。[新来源与程序身份](results/r16_spatial/re1_received_ce/identity.json) · [七序列实测](results/r16_spatial/re1_received_ce/leader_sequences.csv)
+
 独立修复版起点为 `c7ac9afb`。中值、轴向支持和第二秩保护先经过旧最终系数回放，再进入固定 QP22/27/32/37 的真实编码。BasketballPass、BQSquare 三帧前缀上三者相对 Current 的加权均值分别为 −0.325490%、+0.010533%、−0.254008%。只改语法或只改 TS-RDOQ 时分别为 −0.127105% 和 +0.020723%。分量消融显示仅在 Y 上启用即可带来 BQSquare 的 U 改善。冻结 `15a8ec2` 的中值方法进入独立样本检查。原生 CABAC 与 Lean 逐位置、逐组预算以及量化候选的差分另行登记。[研究与阶段结论](TS_Predictor_R16_20261208.md) · [结果索引](results/r16_spatial/README.md)
 
 三帧 C/E 迁移的全分量中值均值为 +0.073220%，仅 Y 为 +0.069717%，仅 U/V 为 +0.008212%。追加真实 TS-RDOQ 候选产生 406 次严格局部获胜，16 条应用后的码流与各自对照逐字节相同。RaceHorses 的第一条正式长度四点曲线为 +0.084120%；该序列的 7,193 个最终 TS TU 说明在中值自己选出的系数上有条件的熵估价节省仍可伴随整段 BD-Rate 退化。新增普通帧间、帧内、IBC、非 IBC 四个作用域对照，逐 CU 核验并保留直接四点比较。[量化应用实测](results/r16_spatial/extra3/rd_points.csv) · [完整长度四点](results/r16_spatial/lb150/sequence_bdrate.csv) · [作用域规格和已检查性质](results/r16_spatial/verification_ibc.json)

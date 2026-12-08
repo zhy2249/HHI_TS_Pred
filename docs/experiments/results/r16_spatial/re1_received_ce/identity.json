@@ -1,0 +1,60 @@
+{
+  "scope": "independent RE1 intake, local source copies verified; reported server encodes",
+  "protocol": "TS-RE1-20CE-2B-v1",
+  "source": "b29a351f86569426299fc79048560d5cbddbeaa1",
+  "tree": "5a50bf2ee738dec2e1b90a95384b4bed9e98558ad75eeb363f4986a51b4d1b48",
+  "repaired_anchor_sha256": "416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408",
+  "source_files_sha256": {
+    "plans-and-sources.json": "42afd9c80be33166307211fd24ed9acb2fa5d94c82e33186bcba97349d5f279f",
+    "汇总.xlsx": "41d4e01451c6cca49084564fc9d1d0d0e500b787a4569c1734bb3a85fd74f48f",
+    "catalog.csv": "90d3e9492e65c6d0774faecf33d38ca96cec61f8f10a3e26d424acbfa40c13f3",
+    "paired_ce.csv": "aaa03cb350b28d799891285e5f61bb283b9ab96eb49303a7c643c9d9c91d9ca9",
+    "RE1-01.xlsm": "e444be80e5e09768a650e75610a4e025ff4e9553be5d8d01c2977007b710c38c",
+    "RE1-02.xlsm": "1577135bcc25f30ed80c78712b9bec5e0f5b655e0c18cc99b24a609e2cd3ab76",
+    "RE1-03.xlsm": "883348436f98b5a202804acce7828a9213cdfbe341fff3810d24d7175472098f",
+    "RE1-04.xlsm": "f14ed939c1ff38981f52e2a1f5c22130705896eadaa890fa26b88632801fa8db",
+    "RE1-05.xlsm": "f7b4e0b42224fde6048e84093bc2efb0707a6e13e14223ec2ad09a7bbe4653cf",
+    "RE1-06.xlsm": "d6436b86afbd548a2aeb898658b406ad96bf1672d050b74372e55d5d194dc8e1",
+    "RE1-07.xlsm": "9c603c18494751b1a3651da56462a158b09395f3fa16e0d71a889285d84d251e",
+    "RE1-08.xlsm": "36c977c9c82f4c5ad8fe0c51b5b8a9e3f741a11612fe2085d94c70155e3dfaca",
+    "RE1-09.xlsm": "0d76450e9262637fa0c980997b75f04ca5cdb4ad69ff1fb69f2c3b7bec22068a",
+    "RE1-10.xlsm": "c490c47de25e1bf92e21cf253ad42f5d90630fde8ec743363bfdd11020fae6dd",
+    "RE1-11.xlsm": "ae4b0fe47fa96eeb4109a20503096d78d45353e951f9e23e44c4c6576f07fb8a",
+    "RE1-12.xlsm": "5ccaa3c4e6272ebdb78e3572e75d07480c4681a1710c7b7c3bc7fc03f6aeefeb",
+    "RE1-13.xlsm": "c833fb9a2a187111e53e08260691b5b4b521ff4078066310cd956985acf286a4",
+    "RE1-14.xlsm": "4675eba262878e5939b954caf61131ed250375b7a01388c4c097cf0e98a1abb8",
+    "RE1-15.xlsm": "437166a0fba00f3b518680db177ee68e059bf89c18ea471e07ab4806c199a18b",
+    "RE1-16.xlsm": "0b79d42808ed69eeb4f7d4cba0d564944afc144787c1e27caa997f0be58dc70b",
+    "RE1-17.xlsm": "e2539c74ac9fd8fc7a8ee673af1130389509a27afdddf8bfb482459583a46500",
+    "RE1-18.xlsm": "5f8bc720e465bc60136aa30ea353652d06ed0d11a82b13796988badf962212ce",
+    "RE1-19.xlsm": "3532af2054aa5070a57242eb07ed49fb6e2f1608a462e9b8e7bd229da1e69656",
+    "RE1-20.xlsm": "1412554b477080f3849d1ca50b2f53da8b4bb66522f641c1c98f0de890fd6785",
+    "RE1-B1_未完成.xlsm": "a8ce9041f62c35ed3961df84c0ad5d17a043c1f34e5f85cf2f7e8c2cc0a03412",
+    "RE1-B2_未完成.xlsm": "d6eaa8ef7a9ea9fdad8b62ce64e6b0691544b70cfbac7d3f4c71578823ea1d95"
+  },
+  "measured_ce_points": 560,
+  "leader": "R8-17",
+  "leader_identity": {
+    "mode": "r8_minimax",
+    "macro": {
+      "JVET_BJUT_TS_R8_MODE": 17
+    },
+    "binary_sha256": {
+      "DecoderApp": "b8a5d072a22b1fd54ed985962cce91e2f13bf7614e9aab3ba69df442e5968314",
+      "EncoderApp": "dca9f36f0c7fbe6152ec5313ceae8fd315201127e8a59a4c15fdc2bfab820e67",
+      "parcat": "8755bb8d9a22a37895e400ba31b08a858df638d4bdc71621686d63e8589b2c04"
+    },
+    "server_csv_sha256": "3228517604685567ffd0613ed07e55d4657789ebe532d7e28bdb2c491e317bef",
+    "receipts": 28,
+    "passed": 28,
+    "frames": 7400,
+    "hash_checks": 74000
+  },
+  "former_leader": "R8-11",
+  "direct_vs_former_leader": {
+    "bd_y_pct": 0.01872840934831243,
+    "bd_u_pct": 0.30044375964266223,
+    "bd_v_pct": -0.4124870044887612,
+    "bd_611_pct": 4.090140547195059e-05
+  }
+}
