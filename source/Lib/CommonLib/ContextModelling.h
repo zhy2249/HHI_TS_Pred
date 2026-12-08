@@ -625,8 +625,8 @@ public:
     const int upper = std::max(left, up);
     const int median = std::clamp(diagonal, std::min(left, up), upper);
     // If the robust prediction maps 1 to itself, try the less reliable maximum in slot 2.
-    if (policy == 135 && median <= 1 && upper > 2) { return {upper, 1}; }
-    if (policy != 134 || median == upper) { return {median, 0}; }
+    if (policy == TsFixedPrediction::r16Rank2 && median <= 1 && upper > 2) { return {upper, 1}; }
+    if (policy != TsFixedPrediction::r16Axial || median == upper) { return {median, 0}; }
     const int left2 = point.x >= 2 ? std::abs(here[-2]) : 0;
     const int up2 = point.y >= 2 ? std::abs(here[-2 * stride]) : 0;
     return {std::max({ median, std::min(left, left2), std::min(up, up2) }), 0};

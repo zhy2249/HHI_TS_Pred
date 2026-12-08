@@ -98,7 +98,7 @@ int main()
       CHECK(binDec.decodeBinTrm() != 1 || q != decoded, "Native signed reconstruction mismatch");
       binDec.finish();
     }
-    std::cout << "T " << w << ' ' << h << ' ' << mode()-132 << ' ' << bd << ' ' << tsrcOff << ' ' << ts << '\n';
+    std::cout << "T " << w << ' ' << h << ' ' << mode()-132 << ' ' << bd << ' ' << tsrcOff << ' ' << ts << ' ' << component << '\n';
     for (int s = 0; s < w*h; ++s)
     {
       const int pos = enc.blockPos(s), x = pos % w, y = pos / w;

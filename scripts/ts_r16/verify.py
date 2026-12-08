@@ -14,7 +14,7 @@ AXIOMS = (
     'median_l1', 'greatest_supported', 'upper_bound', 'choose_bound', 'rank2_slots',
     'unmap_map', 'map_unmap', 'inverse_forward', 'forward_inverse', 'legal_symbol', 'zero_iff',
     'join_split', 'synchronized_step', 'scan_roundtrip', 'signed_reconstruction',
-    'syntax_only_roles', 'quant_only_roles',
+    'syntax_only_roles', 'quant_only_roles', 'component_roles', 'quant_candidates_nodup', 'quant_candidates_legal',
 )
 
 
@@ -53,27 +53,53 @@ def compile_switches(tmp):
         require('master is OFF' in run([probe], mode=name, expected=False), 'master gate')
     for flags, diagnostic in [
         (['-DJVET_BJUT_TS_R16_MODE=-1'], 'Invalid TS R16 mode'),
-        (['-DJVET_BJUT_TS_R16_MODE=6'], 'Invalid TS R16 mode'),
+        (['-DJVET_BJUT_TS_R16_MODE=8'], 'Invalid TS R16 mode'),
         (['-DJVET_BJUT_TS_R16_MODE=1', '-DJVET_BJUT_TS_FIXED_PREDICTOR=0'], 'exclusive compiled default'),
         (['-DJVET_BJUT_TS_R16_MODE=1', '-DJVET_BJUT_TS_R8_MODE=16'], 'exclusive compiled default'),
     ]:
         require(diagnostic in run([*cmd,*flags], expected=False), 'wrong compile-time rejection')
-    return dict(public_defaults=public, current_overrides=6, master_off_runtime_rejections=5,
+    return dict(public_defaults=public, current_overrides=len(public), master_off_runtime_rejections=len(R16_MODE_NUMBERS),
                 invalid_or_conflicting_builds_rejected=4)
 
 
+def altered_by_component(transcript):
+    counts = dict.fromkeys(('Y','U','V'), 0)
+    for line in transcript.splitlines():
+        fields = line.split()
+        if fields[0] == 'T':
+            width, height = map(int, fields[1:3])
+            component = ('Y','U','V')[int(fields[-1])]
+            state = [0] * (width*height)
+        else:
+            _, index, signed, prediction, protect, cutoff, mapped, *_ = fields
+            index, signed, cutoff = int(index), int(signed), int(cutoff)
+            x, y = index % width, index // width
+            hi = max(state[index-1] if x else 0, state[index-width] if y else 0)
+            a = abs(signed)
+            baseline = 0 if not a else 1 if a == hi else a + int(a < hi)
+            if cutoff > 0 and int(mapped) != baseline and (int(prediction) != hi or int(protect)):
+                counts[component] += 1
+            state[index] = a
+    return counts
+
+
 def native_replay(runs, corpus, tmp):
-    vectors = run(['python3', TOOLS/'vectors.py', corpus])
-    require(vectors == (runs/'vectors.txt').read_text(), 'archived signed-q fixtures changed')
+    vectors = run(['python3', TOOLS/'vectors.py', corpus, '--components'])
+    require(vectors == (runs/'vectors_v4.txt').read_text(), 'archived signed-q fixtures changed')
     checker = ['lake', 'env', 'lean', '--run', 'CheckR16.lean']
     report = {}
     for mode in R16_MODE_NUMBERS:
-        native = run([runs/'release_v3/TsR16Replay'], mode=mode, data=vectors)
+        native = run([runs/'release_v4/TsR16Replay'], mode=mode, data=vectors)
         path = tmp / (mode + '.native')
         path.write_text(native)
         result = run(checker, cwd=LEAN, data=native).strip()
-        require(result.startswith('PASS blocks=253 positions=33892'), f'incomplete {mode} replay')
-        report[mode] = dict(result=result, transcript_sha256=sha(path))
+        require(result.startswith('PASS blocks=303 positions=41580'), f'incomplete {mode} replay')
+        changed = altered_by_component(native)
+        report[mode] = dict(result=result, transcript_sha256=sha(path), regular_symbol_changes=changed)
+        if mode == 'r16_median_y':
+            require(changed['Y'] > 0 and changed['U'] == changed['V'] == 0, 'Y-only scope')
+        if mode == 'r16_median_uv':
+            require(changed['Y'] == 0 and min(changed['U'],changed['V']) > 0, 'UV-only scope')
         if mode == 'r16_median':
             lines = native.splitlines()
             fields = lines[1].split()
@@ -120,6 +146,16 @@ def cross_decode(runs, anchor):
                         f'cross decoder output {stream}')
                 digests.append(sha(stream))
         checks[encoded] = dict(decoder_method=decoded, decoder_sha256=sha(decoder), streams=digests, matched_pictures=24)
+    archived_bin = ROOT.parent/'HHI_TS_pred/runs/anchor_sync_20261201/bugfix-anchor-n4l3kj9e/LB.ref.bin'
+    require(sha(archived_bin) == sha(runs/'current_off/LB.bin'), 'reference and experimental Current streams differ')
+    for mode, previous in [('current','current'),('r16_median','r16')]:
+        sub = Path(directory_name(mode))/'LBeu_BasketballPass/LBeu_BasketballPass_QP37'
+        new = runs/'v4_compat'/sub
+        old = runs/'dev'/previous/sub
+        require(sha(new.with_suffix('.bin')) == sha(old.with_suffix('.bin')), f'v4 reencode changed {mode}')
+        require(pictures(new.with_suffix('.decode.log').read_text(),3,True) ==
+                pictures(old.with_suffix('.encode.log').read_text(),3,False), 'v4 compatibility decode')
+        checks['v4_' + mode] = dict(stream_sha256=sha(new.with_suffix('.bin')), matched_pictures=3)
     expected = pictures((runs/'current_off/LB.enc.log').read_text(),5,False)
     for name in ('r16_to_ref','ref_to_r16'):
         require(pictures((runs/f'current_off/{name}.log').read_text(),5,True)==expected, 'Current cross-decode')
@@ -144,7 +180,7 @@ def main():
         require('sorryAx' not in axioms and all(n in axioms for n in AXIOMS), 'incomplete proof audit')
         report = dict(lean_version=run(['lake','env','lean','--version'],cwd=LEAN).strip(),
                       axioms=axioms.splitlines(), switches=compile_switches(tmp),
-                      native=native_replay(args.runs,args.corpus,tmp), fixture_sha256=sha(args.runs/'vectors.txt'),
+                      native=native_replay(args.runs,args.corpus,tmp), fixture_sha256=sha(args.runs/'vectors_v4.txt'),
                       quantizer=quantizer_replay(args.runs), cross_decode=cross_decode(args.runs,args.anchor_bins),
                       negative_replay='altered native predictor rejected')
     with args.out.open('x') as out:

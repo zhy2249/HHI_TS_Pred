@@ -1,0 +1,55 @@
+"""Run or resume a single frozen R16 encoder/decoder batch using batch_test.py."""
+import argparse
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+D_PREFIX = ['LBeu:D:BasketballPass,BQSquare']
+D_FULL = ['LBeu:D:RaceHorses']
+TRANSFER = ['LBeu:C:BasketballDrill', 'LBeu:E:KristenAndSara']
+# Each entry is a finite work unit. Jobs within it share a process pool.
+STAGES = {
+    'dev-current': ('dev/current', 'anchor', 'current', D_PREFIX, 3),
+    'dev-spatial': ('dev/r16', 'release_v1', 'r16_median,r16_axial', D_PREFIX, 3),
+    'dev-rank2': ('dev/rank2', 'release_v2', 'r16_rank2', D_PREFIX, 3),
+    'dev-r8': ('dev/r8control', 'release_v2', 'r8_complete_sparse_max', D_PREFIX, 3),
+    'dev-roles': ('dev/controls', 'release_v3', 'r16_median_syntax,r16_median_quant', D_PREFIX, 3),
+    'dev-components': ('dev/components', 'release_v4', 'r16_median_y,r16_median_uv', D_PREFIX, 3),
+    'transfer': ('transfer', 'release_v1', 'current,r16_median', TRANSFER, 3),
+    'race-current': ('lb150/current', 'release_v1', 'current', D_FULL, None),
+    'race-median': ('lb150/r16', 'release_v1', 'r16_median', D_FULL, None),
+}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('stage',choices=STAGES)
+    p.add_argument('--output',type=Path,default=ROOT/'runs/ts_amp/reproduction')
+    p.add_argument('--binaries',type=Path,default=ROOT/'runs/ts_amp')
+    p.add_argument('--anchor',type=Path,default=ROOT.parent/'HHI_TS_pred/build/anchor-sync-20261201/ts/bin')
+    p.add_argument('--input-dir',type=Path,default=Path.home()/'videos')
+    p.add_argument('--jobs',type=int,default=2)
+    p.add_argument('--dry-run',action='store_true')
+    args = p.parse_args()
+    if args.jobs < 1:
+        p.error('--jobs must be positive')
+    sub, version, modes, selectors, frames = STAGES[args.stage]
+    out = args.output.resolve()/sub
+    bins = args.anchor if version == 'anchor' else args.binaries/version
+    if args.stage=='dev-spatial' and out == ROOT/'runs/ts_amp/dev/r16':
+        p.error('the original dev-spatial markers use a historical live build path; use a fresh output root')
+    cmd = [sys.executable,ROOT/'scripts/batch_test.py','--encoder',(bins/'EncoderApp').resolve(),
+           '--decoder',(bins/'DecoderApp').resolve(),'--input-dir',args.input_dir,'--out-dir',out,
+           '--fixed-predictors',modes,'--no-recon','--decode-md5','--no-xlsm-report','--jobs',str(args.jobs),
+           '--qps','22,27,32,37']
+    for selector in selectors:
+        cmd.extend(['--run',selector])
+    if frames is not None:
+        cmd.extend(['--frames',str(frames)])
+    if args.dry_run:
+        cmd.append('--dry-run')
+    subprocess.run(cmd,cwd=ROOT,check=True)
+
+if __name__ == '__main__':
+    main()

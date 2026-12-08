@@ -25,6 +25,7 @@ def main : IO Unit := do
   let mut profile := Profile.median
   let mut active := false
   let mut bdpcm := false
+  let mut luma := true
   let mut coeffs : Array Nat := #[]
   let mut seen : Array Bool := #[]
   let mut blocks := 0
@@ -36,14 +37,17 @@ def main : IO Unit := do
     if line.isEmpty then break
     let fields := line.trimAscii.toString.splitOn " "
     match fields with
-    | ["T", width, height, id, bd, off, ts] =>
+    | ["T", width, height, id, bd, off, ts, comp] =>
       if done != w*h then fail "incomplete previous TU"
       w ← nat width
       h ← nat height
       profile ← match id with
         | "1" => pure .median | "2" => pure .axial | "3" => pure .rank2
-        | "4" => pure .syntaxOnly | "5" => pure .quantOnly | _ => fail "unknown profile"
+        | "4" => pure .syntaxOnly | "5" => pure .quantOnly
+        | "6" => pure .lumaOnly | "7" => pure .chromaOnly | _ => fail "unknown profile"
       if w == 0 || h == 0 then fail "invalid geometry"
+      if (← nat comp) > 2 then fail "invalid component"
+      luma := comp == "0"
       bdpcm := bd != "0"
       active := ts == "1" && off == "0" && !bdpcm
       coeffs := Array.replicate (w*h) 0
@@ -56,8 +60,8 @@ def main : IO Unit := do
       let q ← sint signed
       let cutoff := (← sint cut).toNat
       let hood := hoodAt (fun i => coeffs[i]!) w (k%w) (k/w)
-      let act := profileAction profile false active hood
-      let trial := profileAction profile true active hood
+      let act := profileAction profile false active hood luma
+      let trial := profileAction profile true active hood luma
       if trial.p != (← nat quantPred) || trial.protectOne != (quantProtect == "1") then
         fail s!"trial mismatch at block {blocks}, row {fields}"
       let m := forward act q.natAbs cutoff bdpcm

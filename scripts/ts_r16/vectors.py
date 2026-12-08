@@ -7,6 +7,7 @@ from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('corpus', type=Path)
+parser.add_argument('--components', action='store_true', help='add active U and V fixtures for each geometry')
 args = parser.parse_args()
 for name in ('BQMall', 'FourPeople', 'PartyScene', 'Johnny'):
     path = args.corpus / f'{name}_QP22__R13-1' / 'corpus.jsonl.gz'
@@ -31,3 +32,12 @@ for w in (2,4,8,16,32):
             levels = [rng.choice((0,0,-1,1,2,-3,7,10,-11,51,-32768,32767)) for _ in range(w*h)]
             levels[0] = -32768
             print(w,h,index%3,27,1+(index%4),bd,off,ts,1,1,*levels)
+
+# Append these blocks after v3's fixtures to preserve the exact original prefix.
+if args.components:
+    for w in (2,4,8,16,32):
+        for h in (2,4,8,16,32):
+            for comp in (1,2):
+                levels = [rng.choice((0,0,-1,1,2,-3,7,10,-11,51,-32768,32767)) for _ in range(w*h)]
+                levels[0] = -32768
+                print(w,h,comp,27,2,0,0,1,1,1,*levels)

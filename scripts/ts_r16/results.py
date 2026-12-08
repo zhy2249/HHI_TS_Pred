@@ -23,7 +23,8 @@ PANELS = {
         ('current','dev/current','anchor'), ('r16_median','dev/r16','release_v1'),
         ('r16_axial','dev/r16','release_v1'), ('r16_rank2','dev/rank2','release_v2'),
         ('r8_complete_sparse_max','dev/r8control','release_v2'),
-        ('r16_median_syntax','dev/controls','release_v3'), ('r16_median_quant','dev/controls','release_v3'))),
+        ('r16_median_syntax','dev/controls','release_v3'), ('r16_median_quant','dev/controls','release_v3'),
+        ('r16_median_y','dev/components','release_v4'), ('r16_median_uv','dev/components','release_v4'))),
     'transfer3': (3, ('BasketballDrill','KristenAndSara'), (
         ('current','transfer','release_v1'), ('r16_median','transfer','release_v1'))),
     'lb150': (150, ('RaceHorses',), (
@@ -77,7 +78,7 @@ def batch_fingerprint(mode, src, cfgs, qp, frames, encoder, decoder, bindir):
         spec.update(r8_stats='0', r8_trace='0')
     return hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()
 
-def collect(root, phase, frames, seq, mode, folder, build, qp, anchor_bins, files):
+def collect(root, phase, frames, seq, mode, folder, build, qp, anchor_bins, binaries, files):
     sub = Path(folder)/directory_name(mode)/f'LBeu_{seq}'
     stem = root/sub/f'LBeu_{seq}_QP{qp}'
     marker = stem.with_suffix('.done.json')
@@ -111,7 +112,7 @@ def collect(root, phase, frames, seq, mode, folder, build, qp, anchor_bins, file
     stream = stem.with_suffix('.bin')
     if rd.get('encoded_frames') != frames or stream.stat().st_size != mark['bitstream_bytes']:
         raise ValueError(f'frame/byte count mismatch {stem}')
-    bindir = anchor_bins if build == 'anchor' else root/build
+    bindir = anchor_bins if build == 'anchor' else binaries/build
     decoder_command = shlex.split(dt.splitlines()[1])
     if decoder_command[1:] != ['-b',str(stream),'-dph','1','-o','']:
         raise ValueError(f'unexpected decoder command {dec}')
@@ -149,6 +150,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('phase', choices=PANELS)
     ap.add_argument('--runs',type=Path,default=ROOT/'runs/ts_amp')
+    ap.add_argument('--binaries',type=Path,default=ROOT/'runs/ts_amp')
     ap.add_argument('--anchor-bins',type=Path,default=ROOT.parent/'HHI_TS_pred/build/anchor-sync-20261201/ts/bin')
     ap.add_argument('--archive',type=Path,default=ROOT.parent/'HHI_baseline_fixed_2/experiments/anchors/anchor_bugfix_20261201/anchor_bugfix_20261201.csv')
     ap.add_argument('--out',type=Path,required=True,help='new or separate derived results directory')
@@ -159,13 +161,13 @@ def main():
     for mode, folder, build in methods:
         for seq in seqs:
             for qp in QPS:
-                points[mode,seq,qp]=collect(args.runs.resolve(),args.phase,frames,seq,mode,folder,build,qp,args.anchor_bins.resolve(),files)
+                points[mode,seq,qp]=collect(args.runs.resolve(),args.phase,frames,seq,mode,folder,build,qp,args.anchor_bins.resolve(),args.binaries.resolve(),files)
     missing = [key for key, point in points.items() if point['status'] != 'measured']
     if missing and not args.partial:
         raise SystemExit(f'waiting for {len(missing)} points, first {missing[0]}')
     comparisons=[('current',mode) for mode,_,_ in methods if mode!='current']
     if args.phase=='prefix3':
-        comparisons += [('r16_median',m) for m in ('r16_axial','r16_rank2','r16_median_syntax','r16_median_quant','r8_complete_sparse_max')]
+        comparisons += [('r16_median',m) for m in ('r16_axial','r16_rank2','r16_median_syntax','r16_median_quant','r8_complete_sparse_max','r16_median_y','r16_median_uv')]
         comparisons += [('r16_median_syntax','r16_median_quant'),
                         ('r16_median_syntax','r16_median'), ('r16_median_quant','r16_median')]
     for amode,tmode in comparisons:

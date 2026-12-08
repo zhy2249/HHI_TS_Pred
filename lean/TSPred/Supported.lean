@@ -71,14 +71,15 @@ def choose (r : Rule) (rank2 active : Bool) (h : Hood) : Action :=
   if active && rank2 && p ≤ 1 && upper > 2 then ⟨upper, true⟩ else ⟨p, false⟩
 
 inductive Profile where
-  | median | axial | rank2 | syntaxOnly | quantOnly
+  | median | axial | rank2 | syntaxOnly | quantOnly | lumaOnly | chromaOnly
   deriving DecidableEq, Repr
 
 /-- Target TU flag is transform skip, TS residual syntax enabled, BDPCM off.
     The two ablations independently select the quantizer or syntax role. -/
-def profileAction (profile : Profile) (quantTrial target : Bool) (h : Hood) : Action :=
+def profileAction (profile : Profile) (quantTrial target : Bool) (h : Hood) (luma : Bool := true) : Action :=
   let roleEnabled := if quantTrial then profile != .syntaxOnly else profile != .quantOnly
-  choose (if profile = .axial then .axial else .median) (profile == .rank2) (target && roleEnabled) h
+  let componentEnabled := (profile != .lumaOnly || luma) && (profile != .chromaOnly || !luma)
+  choose (if profile = .axial then .axial else .median) (profile == .rank2) (target && roleEnabled && componentEnabled) h
 
 theorem syntax_only_roles (h : Hood) (target : Bool) :
     profileAction .syntaxOnly true target h = ⟨max h.l h.u, false⟩ ∧
@@ -89,6 +90,13 @@ theorem quant_only_roles (h : Hood) (target : Bool) :
     profileAction .quantOnly false target h = ⟨max h.l h.u, false⟩ ∧
     profileAction .quantOnly true target h = profileAction .median true target h := by
   simp [profileAction, choose, effective]
+
+theorem component_roles (trial target luma : Bool) (h : Hood) :
+    profileAction (if luma then .lumaOnly else .chromaOnly) trial target h luma =
+      profileAction .median trial target h luma ∧
+    profileAction (if luma then .chromaOnly else .lumaOnly) trial target h luma =
+      ⟨max h.l h.u, false⟩ := by
+  cases luma <;> cases trial <;> simp [profileAction, choose, effective]
 
 theorem choose_bound (r : Rule) (rank2 active : Bool) (h : Hood) :
     (choose r rank2 active h).p ≤ max h.l h.u := by
@@ -237,5 +245,37 @@ def quantCandidates (src qScale qBits range : Nat) (act : Action) : List Nat :=
   let allowUp := if act.protectOne then decide (up = act.p ∧ act.p > 2) else decide (encodeLevel act.p up = 1)
   [round] ++ (if low ≠ round then [low] else []) ++
     (if up ≠ round ∧ up ≠ low ∧ allowUp then [up] else [])
+
+private theorem trials_nodup (r l u : Nat) (allow : Bool) :
+    ([r] ++ (if l ≠ r then [l] else []) ++
+      (if u ≠ r ∧ u ≠ l ∧ allow then [u] else [])).Nodup := by
+  by_cases hl : l = r <;> by_cases hu : u = r <;> by_cases hul : u = l <;>
+    cases allow <;> simp_all [eq_comm]
+
+theorem quant_candidates_nodup (src qScale qBits range : Nat) (act : Action) :
+    (quantCandidates src qScale qBits range act).Nodup := by
+  unfold quantCandidates
+  apply trials_nodup
+
+private theorem trials_bounded (r l u limit : Nat) (allow : Bool)
+    (hr : r ≤ limit) (hl : l ≤ limit) (hu : u ≤ limit) :
+    ∀ a ∈ ([r] ++ (if l ≠ r then [l] else []) ++
+      (if u ≠ r ∧ u ≠ l ∧ allow then [u] else [])), a ≤ limit := by
+  intro a ha
+  by_cases h : l = r <;> by_cases k : u ≠ r ∧ u ≠ l ∧ allow <;>
+    simp_all <;> grind
+
+theorem quant_candidates_legal (src qScale qBits range : Nat) (act : Action) (hr : 0 < range) :
+    ∀ a ∈ quantCandidates src qScale qBits range act, a ≤ 2^range-1 := by
+  have hb : 1 ≤ 2^range-1 := by
+    obtain ⟨n,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : range ≠ 0)
+    have hn : 0 < (2:Nat)^n := Nat.two_pow_pos n
+    rw [Nat.pow_succ]
+    omega
+  unfold quantCandidates
+  apply trials_bounded
+  · apply Nat.min_le_left
+  · exact Nat.max_le.mpr ⟨hb, Nat.le_trans (Nat.sub_le ..) (Nat.min_le_left ..)⟩
+  · apply Nat.min_le_left
 
 end TSPred.R16
