@@ -1,0 +1,17 @@
+sequence,policy,cutoff,events,changed,shorter,longer,original_bins,mapped_bins,delta_bins
+RaceHorsesC,previous,0,67,2,0,2,183,185,2
+RaceHorsesC,previous,all,122,10,3,7,325,327,2
+RaceHorsesC,previous,2,51,6,2,4,131,131,0
+RaceHorsesC,previous,10,4,2,1,1,11,11,0
+RaceHorsesC,repeated,0,67,0,0,0,183,183,0
+RaceHorsesC,repeated,all,122,1,1,0,325,322,-3
+RaceHorsesC,repeated,2,51,1,1,0,131,128,-3
+RaceHorsesC,repeated,10,4,0,0,0,11,11,0
+Johnny,previous,0,2,0,0,0,6,6,0
+Johnny,previous,all,15,4,3,1,42,40,-2
+Johnny,previous,2,5,1,1,0,12,11,-1
+Johnny,previous,10,8,3,2,1,24,23,-1
+Johnny,repeated,0,2,0,0,0,6,6,0
+Johnny,repeated,all,15,1,0,1,42,43,1
+Johnny,repeated,2,5,0,0,0,12,12,0
+Johnny,repeated,10,8,1,0,1,24,25,1

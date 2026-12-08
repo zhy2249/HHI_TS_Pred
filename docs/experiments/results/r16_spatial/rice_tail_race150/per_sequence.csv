@@ -1,0 +1,9 @@
+sequence,policy,cutoff,events,changed,shorter,longer,original_bins,mapped_bins,delta_bins
+RaceHorses,previous,0,128,6,2,4,330,335,5
+RaceHorses,previous,all,255,17,5,12,613,623,10
+RaceHorses,previous,2,121,11,3,8,267,272,5
+RaceHorses,previous,10,6,0,0,0,16,16,0
+RaceHorses,repeated,0,128,0,0,0,330,330,0
+RaceHorses,repeated,all,255,3,2,1,613,612,-1
+RaceHorses,repeated,2,121,3,2,1,267,266,-1
+RaceHorses,repeated,10,6,0,0,0,16,16,0

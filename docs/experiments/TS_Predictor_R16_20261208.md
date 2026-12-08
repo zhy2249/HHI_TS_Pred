@@ -446,6 +446,14 @@ R16-14 按冻结的 v9 程序已完成 RaceHorses 的独立 150 帧四 QP。相�
 
 先在真正的第三遍记录送进 Rice 解码器的 cutoff、参数、初始幅度、余值及实耗 EP bin 数。用相同位深和原始符号顺序比较两种重排各自增加与减少的位数，按序列、QP、分量、cutoff 分开。开发为 BasketballPass 和 BQSquare 三帧，复核为 RaceHorsesC、Johnny 九帧及 RaceHorses 全长 150 帧。在两条开发素材都严格降低余值位数且全长及保留片段有独立支持时才考虑重编。此处固定 q 和第一、二遍的语法，需另行检查量化反馈后才能得出闭环判断。
 
+两次相同商的置换在 BasketballPass 与 BQSquare 分别改变 2、19 个余值，净增 0、4 个 EP bin。只用上次商分别多 8、106 个。九帧 RaceHorsesC 和 Johnny 的两次相同方案分别少 3、多 1 个，全长 RaceHorses 少 1 个。开发的两条均未严格减少，结束这项置换。Lean 证明有界置换、自逆、纯旁路零保留、解码后的历史状态和原始幅度还原。20 条冻结 R8-17 流由私有读码器逐图读回，实际 EP bin 逐事件与项目原有编码端估价器、Lean Rice 长度相等。首次读码尝试使用的 `getNumBitsRead()` 在关闭 tracing 的构建中不计 FIFO 字节补充，已隔离其输出，正式记录改为逐次捕获原生 decodeBinEP/decodeBinsEP 事件。[开发原始计数](results/r16_spatial/rice_tail_dev/per_sequence.csv) · [留出片段](results/r16_spatial/rice_tail_independent/per_sequence.csv) · [完整段](results/r16_spatial/rice_tail_race150/per_sequence.csv) · [双端状态与证明](../../lean/TSPred/RiceTail.lean)
+
+### TS 幅度余值的码长模型
+
+上述重排只碰到少数较大的商，未能缩短常见小幅度的码字。项目常规 TS 的第三遍用 k=1 起始，即使余值为零仍耗 2 个 EP bin。新的筛选比较直接改变余值到码字的映射，在原生截断 Rice 码中使用原参数 k 或相邻的 max(0,k−1)。参照为现有 R8-17。候选一固定使用较小参数。候选二在同一 CG、同一 cutoff 内比较所有先前已还原余值在两种参数下的累计实际码长，只有较小参数严格获胜时才选它，同价用父参数。开头用父参数，各次更新均只用还原的同一原余值，第一、二遍和符号保持其既有语义。
+
+在上面五条序列的相同完整事件上重新按两种映射逐个计算，并用原生编码器和解码器往返检查包含 k=0 的码字。若开发 BasketballPass、BQSquare 均严格节省、另外两条九帧和完整 D 的总体现象支持，才登记公开闭环分支。两者都达到时，以开发两条各自节省的原始 EP 比例等权择优，同值取固定参数。正式进入公开码流后先将语法改动和 TS-RDOQ 价格改动单独消融，比较修复 Current 与 R8-17 两种幅度映射。[父流原始 EP](results/r16_spatial/rice_tail_dev/identity.json)
+
 ## 给脚本窗口的交接单
 
 1. 轮次目录 `ts_r16_spatial`。复现 R16-1 使用 `codex/ts-amplitude-rd@15a8ec203caa6d0758acb1e451c3e61e530003db`，方法表和源码映射见本报告。构建及结果保存在该轮的独立子目录。

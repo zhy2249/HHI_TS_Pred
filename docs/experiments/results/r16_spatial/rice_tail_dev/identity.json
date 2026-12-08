@@ -1,0 +1,104 @@
+{
+  "probe": {
+    "source": "59fba81c26f06f84294193aa50f2a86e281504af",
+    "unit": "source/Lib/DecoderLib/CABACReader.cpp",
+    "generated_sha256": "9f7cc14661e18190b0ee40babef26464caa88b2b73c3205cb8d57ed6b46107bf",
+    "decoder_sha256": "d73f92e6917f8a4bdcae31347483e8862411529f8e714a98e0552ca9bd18ec7d",
+    "evaluator_source_sha256": "4d2063f004f6029d672f7f3f8783294539ac0716e4732697f231cebe55df6831",
+    "evaluator_sha256": "ca4b45f562e27e9bf68f602d9039fe5a7bc47dcae7f84f49c01899e962018030",
+    "encoder_lib_sha256": "3e9e1098b7cf096c85aa08f95768d534bcbbc1317c8e77a6913ae891edf09337",
+    "common_lib_sha256": "704ecc2238109efd7d802a66a85063f02da195403443eff35cb1c8b11df6873d"
+  },
+  "panel_sha256": "6177ae3f65850fb19541206bdcd99d5e002aa04529aad273c484a017ef82d93b",
+  "scope": "fixed parent q, native measured EP bins, exact two causal remainder permutations",
+  "negative_length": "rejected",
+  "proofs": [
+    "'TSPred.R16.RiceTail.involutive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.RiceTail.maps_within' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.RiceTail.preserves_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.RiceTail.step_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.RiceTail.recovered_magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "points": [
+    {
+      "sequence": "BasketballPass",
+      "qp": 22,
+      "frames": 3,
+      "events": 75,
+      "groups": 145,
+      "stream_sha256": "f01b79ef3924dd46b1a73ac67546ad2aed901c7119be860e11c782a156da0968",
+      "log_sha256": "af1f10e1274092e8926ec9c8b5f680300520d526142ea46cae3012c53c829fb5",
+      "lean": "PASS events=75 groups=145"
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 27,
+      "frames": 3,
+      "events": 12,
+      "groups": 157,
+      "stream_sha256": "1d7facd027c189005630a3e9344c398b294f135c192cf34bc01397681eb4354b",
+      "log_sha256": "da2da952754e9f369b42dee88ba8650de49bf29cc7c7b15f29261f51f4f27df6",
+      "lean": "PASS events=12 groups=157"
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 32,
+      "frames": 3,
+      "events": 0,
+      "groups": 58,
+      "stream_sha256": "bb3f2d2a002006d6dff8d63ff5330557a37e6b88d62568766e79d88feb5e5c4e",
+      "log_sha256": "24f54e366273beb48c560213d3bd6fc0de66e1a640cee54e5535f487e6a5457f",
+      "lean": "PASS events=0 groups=58"
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 37,
+      "frames": 3,
+      "events": 0,
+      "groups": 52,
+      "stream_sha256": "ef69d64de58a1967254f7ac44e58353607237b6c0016c906c3167f66edffd2c1",
+      "log_sha256": "a783639abd531b91f940b5456be6c0159f2341f5b7b9ab2bb0661fddebdae092",
+      "lean": "PASS events=0 groups=52"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 22,
+      "frames": 3,
+      "events": 933,
+      "groups": 1824,
+      "stream_sha256": "06cb695752abf56795dd74c5a428dffc11fd01187296eefd4b99ca0c8b31b8d4",
+      "log_sha256": "3532adc184f07f5cd20bb0820b2c60f601e954882ec392672bb9bc164bff51b8",
+      "lean": "PASS events=933 groups=1824"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 27,
+      "frames": 3,
+      "events": 405,
+      "groups": 1206,
+      "stream_sha256": "1ed581e5d7db745f39b06ed9891e3dfea4676765bcebc31d9b2110387641864d",
+      "log_sha256": "a1fa3192f671f9238480930da6f8d69ef70c32dfd601cc5a210989ae10812f23",
+      "lean": "PASS events=405 groups=1206"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 32,
+      "frames": 3,
+      "events": 73,
+      "groups": 866,
+      "stream_sha256": "eab8adff81845fac27bbdc030f2ba18dccfbb773c5f2a3714f95ac3091bf482c",
+      "log_sha256": "d89fac605c66826149eff539f1bc99d258932b8104f2c596b535db964ecddd09",
+      "lean": "PASS events=73 groups=866"
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 37,
+      "frames": 3,
+      "events": 24,
+      "groups": 437,
+      "stream_sha256": "32c604e085176767e9deb6f306120b2d286e8708adce89d34a311160e07c6ec3",
+      "log_sha256": "2cfedd7cb0d510cfe5be955586aaafc4b0a1ac168d83ace6335fca7f17c58901",
+      "lean": "PASS events=24 groups=437"
+    }
+  ]
+}

@@ -934,5 +934,17 @@
     "logged_partial_pictures": 511,
     "policy": "restart from zero, compare logged prefix bits, binary64 PSNR and three hashes after a matched full completion",
     "resource_limit": "one codec worker per physical core, at most six; small diagnostic and compiler work on nice priority"
+  },
+  "rice_tail_observer": {
+    "source": "59fba81c26f06f84294193aa50f2a86e281504af",
+    "unit": "source/Lib/DecoderLib/CABACReader.cpp",
+    "generated_sha256": "9f7cc14661e18190b0ee40babef26464caa88b2b73c3205cb8d57ed6b46107bf",
+    "decoder_sha256": "d73f92e6917f8a4bdcae31347483e8862411529f8e714a98e0552ca9bd18ec7d",
+    "evaluator_source_sha256": "4d2063f004f6029d672f7f3f8783294539ac0716e4732697f231cebe55df6831",
+    "evaluator_sha256": "ca4b45f562e27e9bf68f602d9039fe5a7bc47dcae7f84f49c01899e962018030",
+    "encoder_lib_sha256": "3e9e1098b7cf096c85aa08f95768d534bcbbc1317c8e77a6913ae891edf09337",
+    "common_lib_sha256": "704ecc2238109efd7d802a66a85063f02da195403443eff35cb1c8b11df6873d",
+    "archive": "runs/ts_amp/rice_tail_probe_2329",
+    "scope": "native third-pass remainder events, cutoff 0/2/10, fixed R8-17 parent"
   }
 }

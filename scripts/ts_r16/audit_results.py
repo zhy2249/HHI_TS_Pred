@@ -170,6 +170,9 @@ def main():
                 '--raw',args.runs/original])
         check_derived('cf2_price.py','suffix_trial_prices',['report','--second-pass','--panel',temp/'incumbent3',
             '--probe',args.runs/'suffix_price_probe_2234','--raw',args.runs/'suffix_score_trials','--runs',args.runs])
+        for tag,panel in (('dev','incumbent3'),('independent','independent_sparse9'),('race150','pps_r8_race150')):
+            check_derived('rice_tail.py','rice_tail_'+tag,['verify','--panel',temp/panel,'--probe',args.runs/'rice_tail_probe_2329',
+                          '--raw',args.runs/('rice_tail_events_'+tag),'--runs',args.runs])
         for tag,panel in (('dev','dev_cf2_3'),('held','held_cf2_9')):
             name='cf2_cross_'+tag+'.json'
             run('cf2_release.py','--panel',temp/panel,'--raw',args.runs/('cf2_cross_'+tag),

@@ -1,0 +1,17 @@
+sequence,policy,cutoff,events,changed,shorter,longer,original_bins,mapped_bins,delta_bins
+BasketballPass,previous,0,44,3,2,1,134,135,1
+BasketballPass,previous,all,87,10,4,6,234,242,8
+BasketballPass,previous,2,39,7,2,5,92,99,7
+BasketballPass,previous,10,4,0,0,0,8,8,0
+BasketballPass,repeated,0,44,0,0,0,134,134,0
+BasketballPass,repeated,all,87,2,1,1,234,234,0
+BasketballPass,repeated,2,39,2,1,1,92,92,0
+BasketballPass,repeated,10,4,0,0,0,8,8,0
+BQSquare,previous,0,894,53,11,42,2722,2793,71
+BQSquare,previous,all,1435,136,40,96,4108,4214,106
+BQSquare,previous,2,507,81,28,53,1295,1330,35
+BQSquare,previous,10,34,2,1,1,91,91,0
+BQSquare,repeated,0,894,4,2,2,2722,2725,3
+BQSquare,repeated,all,1435,19,9,10,4108,4112,4
+BQSquare,repeated,2,507,15,7,8,1295,1296,1
+BQSquare,repeated,10,34,0,0,0,91,91,0
