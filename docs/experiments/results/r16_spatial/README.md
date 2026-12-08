@@ -12,7 +12,8 @@
 | [开发集原生 CABAC 重放](fixedq_prefix/per_stream.csv) · [开发分量与 CU 类型](fixedq_prefix/components.csv) · [迁移集原生重放](fixedq_transfer/per_stream.csv) · [迁移分量与 CU 类型](fixedq_transfer/components.csv) | 实际选定 q 与 TU 入口上下文下的四种映射开销，逐 bin 对照原生，码流和日志指纹可追溯。单位为估计比特或 1/32768 比特 |
 | [逐 TU 两者取优与旁路标志成本](fixedq_oracle_prefix.csv) · [九种模式验证](verification_cu.json) | 四条短样本的事后估计下界；含帧间、帧内、IBC、调色板作用域的 Lean 与原生验证 |
 | [开发集按 CU 类型编码](dev_cu3/sequence_bdrate.csv) · [16 条门控码流的原生 CABAC 验证](fixedq_dev_cu3/per_stream.csv) · [IBC 互补门控证明与原生验证](verification_ibc.json) | 8/9 号真实短帧效果、原生末态，以及 10/11 号的 32 项定理审计 |
-| [发布版与总开关兼容性](compat_v5.json) · [带外配置错配的对照](profile_compatibility.json) | 匹配配置的相同码流与重建；错配时两个方向的逐图 MD5 差异 |
+| [迁移集按 CU 类型编码](transfer_cu3/sequence_bdrate.csv) · [实际原生重放](fixedq_transfer_cu3/per_stream.csv) · [开发集 IBC 互补对照](dev_ibc3/sequence_bdrate.csv) · [固定 QP 二因素差](dev_ibc3/factorial_qp.csv) | 8/9 号独立素材的验证及 10/11 号开发集编解码、直接配对和交互量 |
+| [v5 兼容性](compat_v5.json) · [v6 发布版与总开关兼容性](compat_v6.json) · [带外配置错配的对照](profile_compatibility.json) | 匹配配置的相同码流与重建，以及错配时两个方向的逐图 MD5 差异 |
 | [正式 CE 输入清单](ce_preflight.csv) | 独立完成 7 条序列、28 个点的本地预检 |
 | [RaceHorses 150 帧四点](lb150/sequence_bdrate.csv) · [逐点](lb150/rd_points.csv) · [逐 QP](lb150/qp_bdrate.csv) · [参考核验](lb150/archive_check.csv) · [前缀](lb150/windows/curves.csv) · [原生重放](fixedq_lb150/per_stream.csv) | 独立完整 INI 长度，配对的八条码流，参考四点与修复归档一致 |
 | [早期五个模式验证](verification.json) · [七模式预算验证](verification_budget.json) · [含额外候选的最终验证](verification_full.json) | Lean 版本和使用的公理、编译开关矩阵、逐模式原生重放和组预算、真实量化候选、交叉解码与复编码指纹 |

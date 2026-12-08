@@ -56,6 +56,15 @@ TS-RDOQ 额外候选应用试验有 16 个新增三帧点。八个 Current 基�
 | R16-7 BasketballDrill | +0.002501 | +0.175589 | −0.120110 | +0.008810 |
 | R16-7 KristenAndSara | −0.144103 | +0.295698 | +0.629824 | +0.007613 |
 
+三帧 CU 类型消融每个新模式、每条序列均独立编码四个 QP。下表为相对 Current 的 6:1:1，单位为 %。分量、用时、直接配对与逐 QP 结果在各批明细内。[8/9 开发](results/r16_spatial/dev_cu3/sequence_bdrate.csv) · [8/9 迁移](results/r16_spatial/transfer_cu3/sequence_bdrate.csv) · [10/11 开发](results/r16_spatial/dev_ibc3/sequence_bdrate.csv)
+
+| 模式 | BasketballPass | BQSquare | BasketballDrill | KristenAndSara |
+|---|---:|---:|---:|---:|
+| R16-8 普通帧间 | −0.087616 | +0.022805 | −0.003382 | +0.008627 |
+| R16-9 帧内 | +0.019947 | −0.051229 | −0.098949 | +0.453020 |
+| R16-10 IBC | −0.068802 | +0.019024 | 待收齐 | 待收齐 |
+| R16-11 非 IBC | −0.053977 | −0.088607 | 待收齐 | 待收齐 |
+
 R16-1 完整 INI 长度的 D 类序列使用相同冻结程序运行 Current 与 M，四个 QP 均实测。时间为本机应用 CPU 秒之比，100% 为等时。[RaceHorses 逐点](results/r16_spatial/lb150/rd_points.csv) · [逐 QP](results/r16_spatial/lb150/qp_bdrate.csv) · [参考核验](results/r16_spatial/lb150/archive_check.csv)
 
 | 序列 | 帧数 | Y | U | V | 6:1:1 | 编码时间比 | 当次解码时间比 |

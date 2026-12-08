@@ -111,6 +111,12 @@ RaceHorses 150 帧的四个本地 Current 码率和 Y/U/V PSNR 元组均与修�
 
 10、11 号冻结在 `f61f21a907b23d5128389de950f35099a467f1a8`。`ibc_partition` 证明每个 CU 类型在两种互补配置上分别选出完整 M 或 Current 的动作，两种动作允许在数值上相同。新模式分别检查 327 个 TU、42,732 个位置和 2,209 个组预算。仅 IBC 模式有 48 个常规映射差异，均在 IBC；互补配置的 IBC 差异为零。32 个性质均通过允许公理审计。8、9 号另外在 16 条真实开发码流的 2,118 个最终 TS TU 上逐个验证了完整 CABAC 事件与末态。[11 模式验证](results/r16_spatial/verification_ibc.json) · [真实门控码流](results/r16_spatial/fixedq_dev_cu3/per_stream.csv)
 
+8 号在独立 BasketballDrill、KristenAndSara 三帧上分别为 −0.0034%、+0.0086%。9 号为 −0.0989%、+0.4530%，其中 KristenAndSara 的 U 达到 +3.1989%。普通帧间门控在这两条上接近零，帧内门控放大了已知色度退化。[迁移闭环](results/r16_spatial/transfer_cu3/sequence_bdrate.csv) · [迁移原生重放](results/r16_spatial/fixedq_transfer_cu3/per_stream.csv)
+
+开发集上仅 IBC 为 −0.0688%、+0.0190%，仅非 IBC 为 −0.0540%、−0.0886%。在已经启用非 IBC 的编码器上再启用 IBC，直接比较分别为 −0.3096%、−0.1905%，与从 Current 单独启用 IBC 的结果不同。四 QP 的码流字节二因素差在 BasketballPass 为 +162、−12、0、0，在 BQSquare 为 +109、−86、+35、0。[开发四种配置](results/r16_spatial/dev_ibc3/sequence_bdrate.csv) · [固定 QP 交互](results/r16_spatial/dev_ibc3/factorial_qp.csv)
+
+根据完整 RaceHorses 的 TS 块数随 QP 从 2,885 个降至 34 个，增加一项无需新增编码的工作点筛选。在 BlowingBubbles 完整曲线到齐前固定两种互补策略，仅在 QP22/27 用 M 或仅在 QP32/37 用 M，其余点用 Current。每个 QP 的码流独立编解码，因此可按工作点选取实际测量值并重新积分。各点的码流散列单列。这个实验只考察整条码流预先选择带外模式的情况，逐图或逐 CU 随 QP 切换需要独立编解码。四条三帧素材和 RaceHorses 的全模式结果此前已可见，BlowingBubbles 保留作完整长度复核。[四点重新积分](../../scripts/ts_r16/operating_points.py)
+
 另一条假设是每个目标 TU 用一个旁路标志选择 Current 或 M。对已经选好的 TU，分别从真实入口计算两个分数，取较小者，再加一个等概率旁路 bin。这个事后选择器在两种既定映射中给出了该 TU 的最低估计代价。相对于 Current，在 BasketballPass、BQSquare、BasketballDrill、KristenAndSara 的 Current 源码流上，即使允许逐 TU 取较小者，四 QP 合计仍分别多花 96.6、679.9、757.3、229.9 比特。对 M 源流，相对于其原有 M 映射也都要多花比特。由此搁置“对每个 TU 固定付一位”的显式标志。只对部分块信令、按上下文编码标志及让新状态传播至下一 TU，成本模型各不相同。[带开销的逐序列和 CU 上界](results/r16_spatial/fixedq_oracle_prefix.csv)
 
 ## 量化候选的额外实验

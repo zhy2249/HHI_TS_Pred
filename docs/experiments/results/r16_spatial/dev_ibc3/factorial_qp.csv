@@ -1,0 +1,9 @@
+sequence,qp,status,both_minus_ibc_minus_nonibc_plus_current_stream_bytes,both_minus_ibc_minus_nonibc_plus_current_rate_kbps,both_minus_ibc_minus_nonibc_plus_current_psnr_y_db,both_minus_ibc_minus_nonibc_plus_current_psnr_u_db,both_minus_ibc_minus_nonibc_plus_current_psnr_v_db
+BasketballPass,22,complete,162,21.4667,0.0458,0.2298,-0.134
+BasketballPass,27,complete,-12,-1.6001,0.0201,0.0407,0.0795
+BasketballPass,32,complete,0,0.0,0.0,0.0,0.0
+BasketballPass,37,complete,0,0.0,0.0,0.0,0.0
+BQSquare,22,complete,109,17.44,0.031,0.0195,-0.1244
+BQSquare,27,complete,-86,-13.76,-0.0258,-0.0795,0.1814
+BQSquare,32,complete,35,5.6,-0.011,-0.0089,0.2571
+BQSquare,37,complete,0,0.0,0.0,0.0,0.0
