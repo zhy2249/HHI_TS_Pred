@@ -1,6 +1,7 @@
 """Fixed-q bin-count screen. Recompute pass cutoffs for each rule on archived R13 quantized TUs."""
 import argparse
 import csv
+from collections import Counter
 import gzip
 import hashlib
 import json
@@ -31,7 +32,7 @@ def symbols(tu, rank2):
             mapped.append(second if median <= 1 and hi > 2 else mapped[1])
         yield a, mapped
 
-def count(tu, all_symbols, policy):
+def count(tu, all_symbols, policy, evidence=None):
     # Width and height >= 4 throughout this screen, native group size is 16.
     budget = len(all_symbols)*7//4
     bins = 0
@@ -42,10 +43,22 @@ def count(tu, all_symbols, policy):
             continue
         last1 = last2 = -1
         seen = False
+        last_nonzero = 0
         for j, (a, maps) in enumerate(group):
             if budget < 4:
                 break
             m = maps[policy]
+            if evidence is not None and a:
+                k, w = tu['scan'][start+j], tu['w']
+                left = abs(tu['q'][k-1]) if k % w else 0
+                above = abs(tu['q'][k-w]) if k >= w else 0
+                if not (left or above):
+                    evidence['isolated_regular_nonzero'] += 1
+                    evidence['isolated_ones'] += int(a == 1)
+                    if last_nonzero > 1:
+                        evidence['isolated_with_previous_above_one'] += 1
+                        evidence['isolated_matches_previous_above_one'] += int(a == last_nonzero)
+                last_nonzero = a
             used = int(seen or j != len(group)-1) + (2 + int(m > 1) if a else 0)
             budget -= used
             bins += used
@@ -80,7 +93,9 @@ def main():
     parser.add_argument('corpus', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--rank2', action='store_true', help='add the second-round protected rank-two candidate')
+    parser.add_argument('--evidence', type=Path, help='additional descriptive counts under the Current fixed-q mapping')
     args = parser.parse_args()
+    evidence_rows = []
     rules = (*RULES, 'rank2') if args.rank2 else RULES
     with args.output.open('x', newline='') as out:
         writer = csv.writer(out)
@@ -92,6 +107,7 @@ def main():
                     path = args.corpus / f'{name}_QP{qp}__R13-1' / 'corpus.jsonl.gz'
                     digest = hashlib.sha256(path.read_bytes()).hexdigest()
                     totals = [[0]*5 for _ in rules]
+                    evidence = Counter()
                     n = excluded = 0
                     footer = None
                     with gzip.open(path, 'rt') as records:
@@ -106,14 +122,25 @@ def main():
                             if min(tu['w'], tu['h']) < 4:
                                 excluded += 1
                                 continue
+                            evidence[('Y','U','V')[tu['component']]] += 1
                             mapped = list(symbols(tu, args.rank2))
                             for i in range(len(rules)):
-                                totals[i] = [a+b for a,b in zip(totals[i],count(tu,mapped,i))]
+                                totals[i] = [a+b for a,b in zip(totals[i],count(tu,mapped,i,evidence if args.evidence and i==0 else None))]
                             n += 1
                     if not footer or not footer['complete'] or n + excluded != footer['verified_tu']:
                         raise ValueError(f'Incomplete corpus in {path}')
+                    evidence_rows.append(dict(split=split,sequence=name,qp=qp,excluded_small=excluded,
+                        regular_isolated_nonzero=evidence['isolated_regular_nonzero'],isolated_ones=evidence['isolated_ones'],
+                        isolated_with_previous_above_one=evidence['isolated_with_previous_above_one'],
+                        isolated_matches_previous_above_one=evidence['isolated_matches_previous_above_one'],
+                        current_pure_bypass=totals[0][2],**{c+'_tu':evidence[c] for c in ('Y','U','V')}))
                     for rule,row in zip(rules,totals):
                         writer.writerow([split,name,qp,rule,n,excluded,*row,row[0]-totals[0][0],digest])
+    if args.evidence:
+        with args.evidence.open('x',newline='') as f:
+            writer = csv.DictWriter(f,evidence_rows[0].keys(),lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(evidence_rows)
 
 if __name__ == '__main__':
     main()

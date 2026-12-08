@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -14,7 +15,7 @@ AXIOMS = (
     'median_l1', 'greatest_supported', 'upper_bound', 'choose_bound', 'rank2_slots',
     'unmap_map', 'map_unmap', 'inverse_forward', 'forward_inverse', 'legal_symbol', 'zero_iff',
     'join_split', 'synchronized_step', 'scan_roundtrip', 'signed_reconstruction',
-    'syntax_only_roles', 'quant_only_roles', 'component_roles', 'quant_candidates_nodup', 'quant_candidates_legal',
+    'syntax_only_roles', 'quant_only_roles', 'component_roles', 'quant_candidates_nodup', 'quant_candidates_legal', 'pass_one_fits', 'pass_one_budget', 'pass_two_budget', 'group_budget',
 )
 
 
@@ -68,9 +69,9 @@ def altered_by_component(transcript):
         fields = line.split()
         if fields[0] == 'T':
             width, height = map(int, fields[1:3])
-            component = ('Y','U','V')[int(fields[-1])]
+            component = ('Y','U','V')[int(fields[-2])]
             state = [0] * (width*height)
-        else:
+        elif fields[0] == 'C':
             _, index, signed, prediction, protect, cutoff, mapped, *_ = fields
             index, signed, cutoff = int(index), int(signed), int(cutoff)
             x, y = index % width, index // width
@@ -89,7 +90,7 @@ def native_replay(runs, corpus, tmp):
     checker = ['lake', 'env', 'lean', '--run', 'CheckR16.lean']
     report = {}
     for mode in R16_MODE_NUMBERS:
-        native = run([runs/'release_v4/TsR16Replay'], mode=mode, data=vectors)
+        native = run([runs/'replay_budget/TsR16Replay'], mode=mode, data=vectors)
         path = tmp / (mode + '.native')
         path.write_text(native)
         result = run(checker, cwd=LEAN, data=native).strip()
@@ -107,6 +108,12 @@ def native_replay(runs, corpus, tmp):
             lines[1] = ' '.join(fields)
             require('native mismatch' in run(checker, cwd=LEAN, data='\n'.join(lines)+'\n', expected=False),
                     'checker accepted corrupted native predictor')
+            lines = native.splitlines()
+            j = next(i for i,line in enumerate(lines) if line.startswith('G '))
+            kind, index, remaining = lines[j].split()
+            lines[j] = f'{kind} {index} {int(remaining)+1}'
+            require('native budget mismatch' in run(checker, cwd=LEAN, data='\n'.join(lines)+'\n', expected=False),
+                    'checker accepted corrupted native group budget')
     return report
 
 
@@ -177,12 +184,14 @@ def main():
         proof = tmp/'Axioms.lean'
         proof.write_text('import TSPred.Supported\n' + ''.join(f'#print axioms TSPred.R16.{n}\n' for n in AXIOMS))
         axioms = run(['lake','env','lean',proof],cwd=LEAN)
-        require('sorryAx' not in axioms and all(n in axioms for n in AXIOMS), 'incomplete proof audit')
+        basis = {s.strip() for group in re.findall(r'depends on axioms: \[(.*?)\]', axioms) for s in group.split(',')}
+        require(basis <= {'propext','Classical.choice','Quot.sound'} and all(n in axioms for n in AXIOMS),
+                'unexpected axiom or incomplete proof audit')
         report = dict(lean_version=run(['lake','env','lean','--version'],cwd=LEAN).strip(),
                       axioms=axioms.splitlines(), switches=compile_switches(tmp),
                       native=native_replay(args.runs,args.corpus,tmp), fixture_sha256=sha(args.runs/'vectors_v4.txt'),
                       quantizer=quantizer_replay(args.runs), cross_decode=cross_decode(args.runs,args.anchor_bins),
-                      negative_replay='altered native predictor rejected')
+                      negative_replay='altered native predictor and altered group budget independently rejected')
     with args.out.open('x') as out:
         json.dump(report,out,indent=2,ensure_ascii=False)
         out.write('\n')

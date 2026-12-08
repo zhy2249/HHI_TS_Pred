@@ -54,6 +54,7 @@ int main()
       scanRank[enc.blockPos(k)] = k;
     }
     const bool syntax = ts && !tsrcOff;
+    std::vector<int> endBudget;
     if (syntax)
     {
       CHECK(std::none_of(q.begin(), q.end(), [](int a){ return a != 0; }), "Native TS syntax requires CBF");
@@ -62,7 +63,6 @@ int main()
       CABACWriter writer(bins, nullptr);
       writer.initBitstream(&bits);
       bins.reset(qp, slice.m_eSliceType);
-      std::vector<int> endBudget;
       for (int g = 0; g <= enc.lastSubSet(); ++g)
       {
         enc.initSubblock(g);
@@ -98,7 +98,7 @@ int main()
       CHECK(binDec.decodeBinTrm() != 1 || q != decoded, "Native signed reconstruction mismatch");
       binDec.finish();
     }
-    std::cout << "T " << w << ' ' << h << ' ' << mode()-132 << ' ' << bd << ' ' << tsrcOff << ' ' << ts << ' ' << component << '\n';
+    std::cout << "T " << w << ' ' << h << ' ' << mode()-132 << ' ' << bd << ' ' << tsrcOff << ' ' << ts << ' ' << component << ' ' << (1 << enc.log2CGSize()) << '\n';
     for (int s = 0; s < w*h; ++s)
     {
       const int pos = enc.blockPos(s), x = pos % w, y = pos / w;
@@ -121,6 +121,12 @@ int main()
       std::cout << "C " << pos << ' ' << q[pos] << ' ' << p << ' ' << action.protect << ' ' << cutoff[s] << ' ' << m << ' ' << a
                 << ' ' << qpPred << ' ' << trial.protect << '\n';
       prefix[pos] = a;
+      const int groupSize = 1 << enc.log2CGSize();
+      if (syntax && (s + 1) % groupSize == 0)
+      {
+        const int group = s / groupSize;
+        std::cout << "G " << group << ' ' << endBudget[group] << '\n';
+      }
     }
     ++blocks;
   }

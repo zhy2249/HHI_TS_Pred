@@ -30,6 +30,13 @@ def main : IO Unit := do
   let mut seen : Array Bool := #[]
   let mut blocks := 0
   let mut positions := 0
+  let mut group := 0
+  let mut groupCount := 0
+  let mut groupWidth := 0
+  let mut remaining := 0
+  let mut hasSyntax := false
+  let mut regular : Array Nat := #[]
+  let mut cuts : Array Int := #[]
   let mut candidates := 0
   let mut protectedSites := 0
   repeat
@@ -37,15 +44,19 @@ def main : IO Unit := do
     if line.isEmpty then break
     let fields := line.trimAscii.toString.splitOn " "
     match fields with
-    | ["T", width, height, id, bd, off, ts, comp] =>
-      if done != w*h then fail "incomplete previous TU"
+    | ["T", width, height, id, bd, off, ts, comp, cg] =>
+      if done != w*h || !cuts.isEmpty then fail "incomplete previous TU"
       w ← nat width
       h ← nat height
       profile ← match id with
         | "1" => pure .median | "2" => pure .axial | "3" => pure .rank2
         | "4" => pure .syntaxOnly | "5" => pure .quantOnly
         | "6" => pure .lumaOnly | "7" => pure .chromaOnly | _ => fail "unknown profile"
-      if w == 0 || h == 0 then fail "invalid geometry"
+      groupWidth := groupSize w h
+      if w == 0 || h == 0 || groupWidth != (← nat cg) then fail "invalid native geometry"
+      group := 0
+      remaining := initialBudget w h
+      hasSyntax := ts == "1" && off == "0"
       if (← nat comp) > 2 then fail "invalid component"
       luma := comp == "0"
       bdpcm := bd != "0"
@@ -58,7 +69,8 @@ def main : IO Unit := do
       let k ← nat key
       if k ≥ w*h || seen[k]! then fail "invalid native scan"
       let q ← sint signed
-      let cutoff := (← sint cut).toNat
+      let signedCut ← sint cut
+      let cutoff := signedCut.toNat
       let hood := hoodAt (fun i => coeffs[i]!) w (k%w) (k/w)
       let act := profileAction profile false active hood luma
       let trial := profileAction profile true active hood luma
@@ -69,11 +81,24 @@ def main : IO Unit := do
       if act.p != (← nat predicted) || act.protectOne != (protect == "1") ||
           m != (← nat mapped) || a != (← nat restored) || withSign (q < 0) a != q then
         fail s!"native mismatch at block {blocks} row {fields}; Lean {repr act}, {m}, {a}"
+      if hasSyntax then
+        regular := regular.push (forward act q.natAbs 2 bdpcm)
+        cuts := cuts.push signedCut
       if act.protectOne then protectedSites := protectedSites + 1
       coeffs := coeffs.set! k a
       seen := seen.set! k true
       done := done + 1
       positions := positions + 1
+    | ["G", idx, endBudget] =>
+      if !hasSyntax || (← nat idx) != group || regular.size != groupWidth then fail "group geometry mismatch"
+      let (expected, b) := groupPlan regular.toList remaining
+      if expected != cuts.toList || b != (← nat endBudget) then
+        fail s!"native budget mismatch block {blocks} group {group}: {remaining}, {expected}, {b} vs {cuts}, {endBudget}"
+      regular := #[]
+      cuts := #[]
+      remaining := b
+      group := group + 1
+      groupCount := groupCount + 1
     | "R16Q2" :: args =>
       quant args
       candidates := candidates + 1
@@ -81,5 +106,5 @@ def main : IO Unit := do
       quant ([src,scale,bits,range,pred,"0"] ++ rest)
       candidates := candidates + 1
     | _ => fail s!"unrecognized record {fields.take 8}"
-  if done != w*h || positions + candidates == 0 then fail "incomplete transcript"
-  IO.println s!"PASS blocks={blocks} positions={positions} protected={protectedSites} quant_lists={candidates}"
+  if done != w*h || !cuts.isEmpty || positions + candidates == 0 then fail "incomplete transcript"
+  IO.println s!"PASS blocks={blocks} positions={positions} protected={protectedSites} groups={groupCount} quant_lists={candidates}"
