@@ -198,9 +198,12 @@ def report(args):
     subprocess.run(['lake','env','leanchecker',module],cwd=lean,env=env,check=True)
     with TemporaryDirectory() as tmp:
         audit=Path(tmp)/'Audit.lean'
-        audit.write_text('import '+module+'\n'+''.join('#print axioms '+module+'.'+n+'\n'
-                         for n in ('lowest_price','winner_is_offered','stable_tie','small_rank_price','full_bins')))
-        proofs=subprocess.check_output(['lake','env','lean',audit],cwd=lean,env=env,text=True)
+        names=('lowest_price','winner_is_offered','stable_tie','small_rank_price','full_bins')
+        audit.write_text('import '+module+'\n'+''.join('#print axioms TSPred.R16.CF2Price.'+n+'\n' for n in names))
+        result=subprocess.run(['lake','env','lean',audit],cwd=lean,env=env,text=True,capture_output=True)
+        if result.returncode or any('.'+n not in result.stdout for n in names):
+            raise ValueError('price theorem audit failed: '+result.stdout+result.stderr)
+        proofs=result.stdout
         used={s.strip() for g in re.findall(r'depends on axioms: \[(.*?)\]',proofs) for s in g.split(',')}
         if not used <= {'propext','Quot.sound','Classical.choice'}:
             raise ValueError('unexpected axiom dependency')

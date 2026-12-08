@@ -1,0 +1,83 @@
+{
+  "points": 4,
+  "matched_encoder_pictures": 600,
+  "cross_decoded_pictures": 1200,
+  "pairs": [
+    {
+      "sequence": "RaceHorses",
+      "qp": 22,
+      "frames": 150,
+      "stream_sha256": "8bc29983cc0da7bca44df7df3687974ce28b2b90bfec5806f011c20ab971c526",
+      "bits_hexpsnr_sha256": "56ab6882f2b96fd4e365c43e31bf08d1acf79b12257d25169919a35771c3c2b0",
+      "cross_decodes": [
+        {
+          "decoder_sha256": "6b2c5908ac29dae137bda2aaafd9194b9fb93fd910e56b139f8935283a38a423",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/pps_r8_race/exact/r16_14_pps_minimax_reject/LBeu_RaceHorses/LBeu_RaceHorses_QP22.bin",
+          "log_sha256": "7c9019ec980dad86709bff9da23af3499c2bccc36477cb2367c2fd4ba597fe08"
+        },
+        {
+          "decoder_sha256": "62f0536e214f1dc2e242cfd2afd98c925304f1a9fa1a904c0c40576c44388b2e",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/pps_r8_race/candidate/r16_14_pps_minimax_reject/LBeu_RaceHorses/LBeu_RaceHorses_QP22.bin",
+          "log_sha256": "6690e3cdd717a6745d8526963dc803d70998e56270144b6e08926e94ca794926"
+        }
+      ]
+    },
+    {
+      "sequence": "RaceHorses",
+      "qp": 27,
+      "frames": 150,
+      "stream_sha256": "c51c183bf7cd46edf06e8e46d73822dc325d60de9f4bbce162aa8de60901f50c",
+      "bits_hexpsnr_sha256": "e88e98d215a05ce03475961d8ba7b5bbcf5fa497ff922b13e2707ce0acbc250f",
+      "cross_decodes": [
+        {
+          "decoder_sha256": "6b2c5908ac29dae137bda2aaafd9194b9fb93fd910e56b139f8935283a38a423",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/pps_r8_race/exact/r16_14_pps_minimax_reject/LBeu_RaceHorses/LBeu_RaceHorses_QP27.bin",
+          "log_sha256": "d755b050d83539f242402079e0a5c5aed1c8f35ea2e56c978b9e8ec8eab1ae2b"
+        },
+        {
+          "decoder_sha256": "62f0536e214f1dc2e242cfd2afd98c925304f1a9fa1a904c0c40576c44388b2e",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/pps_r8_race/candidate/r16_14_pps_minimax_reject/LBeu_RaceHorses/LBeu_RaceHorses_QP27.bin",
+          "log_sha256": "8355d2834360d98fde69e44b44ed64014ea2d463ffb9a70b17a297fd75bc0a15"
+        }
+      ]
+    },
+    {
+      "sequence": "RaceHorses",
+      "qp": 32,
+      "frames": 150,
+      "stream_sha256": "c245936f43a4b6b2aa262d781a6974b19e8e150c710821af7968e81c0ae7def8",
+      "bits_hexpsnr_sha256": "6f1f661f24faa449ae4ea543f213e7160066633adf83b1eb7d4c9ea8377d0887",
+      "cross_decodes": [
+        {
+          "decoder_sha256": "6b2c5908ac29dae137bda2aaafd9194b9fb93fd910e56b139f8935283a38a423",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/pps_r8_race/exact/r16_14_pps_minimax_reject/LBeu_RaceHorses/LBeu_RaceHorses_QP32.bin",
+          "log_sha256": "1bab21c26b20e1f801de9da73d4efcd5112dfcb3612b5a70d79c59d9fc8f7843"
+        },
+        {
+          "decoder_sha256": "62f0536e214f1dc2e242cfd2afd98c925304f1a9fa1a904c0c40576c44388b2e",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/pps_r8_race/candidate/r16_14_pps_minimax_reject/LBeu_RaceHorses/LBeu_RaceHorses_QP32.bin",
+          "log_sha256": "68259814147bc261d03a17cdc4cb9e87cb4e28cdee3e25f0920e587c05af1230"
+        }
+      ]
+    },
+    {
+      "sequence": "RaceHorses",
+      "qp": 37,
+      "frames": 150,
+      "stream_sha256": "aa9151b283eb0358a514b55ada23c272a839ea70de8f7eba69e0f572c0c0eb5d",
+      "bits_hexpsnr_sha256": "be78c6bdb9136c53f4580ff58b0404e8815c5ff25b62e3ee99b0692206bd795d",
+      "cross_decodes": [
+        {
+          "decoder_sha256": "6b2c5908ac29dae137bda2aaafd9194b9fb93fd910e56b139f8935283a38a423",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/pps_r8_race/exact/r16_14_pps_minimax_reject/LBeu_RaceHorses/LBeu_RaceHorses_QP37.bin",
+          "log_sha256": "fbbf6a320d6036d958ddf627db6b156d7cbcd465fd424bd09dcd0f35310b61a5"
+        },
+        {
+          "decoder_sha256": "62f0536e214f1dc2e242cfd2afd98c925304f1a9fa1a904c0c40576c44388b2e",
+          "stream": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/pps_r8_race/candidate/r16_14_pps_minimax_reject/LBeu_RaceHorses/LBeu_RaceHorses_QP37.bin",
+          "log_sha256": "e8917b106e29eb3f5ad5670a41638983a61005e08e414b030d7956b6b3cc530e"
+        }
+      ]
+    }
+  ]
+}

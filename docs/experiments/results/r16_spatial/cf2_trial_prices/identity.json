@@ -1,0 +1,53 @@
+{
+  "probe": {
+    "source": "77e6d7a67e5af1ba58268627fb0f56ad44e25a9d",
+    "unit": "source/Lib/CommonLib/QuantRDOQ.cpp",
+    "header_sha256": "f678afe328c92bb7f497d936c9071024dd952991f5f86450eb89f2f7616515b0",
+    "generated_sha256": "9e2bb5adb735495e5ec1756006286599ba279ae8da0c7f2a0564e9d998f78463",
+    "encoder_sha256": "ae2338462c2a761995f2a73892a2bc518a6fb433f66efbccfacebc294b87c399"
+  },
+  "paired_release": [
+    {
+      "sequence": "BasketballPass",
+      "mode": "current",
+      "reference": "dev/cf2/current/LBeu_BasketballPass/LBeu_BasketballPass_QP22",
+      "stream_sha256": "c6c613a50a96dc17664f232f7b3a0aaae6ceae8d55b4b9fc88b7ad1edb8fdc52",
+      "log_sha256": "9dec296ac4eae481973f87de120ca5f4fb00eb541ab74c40a9a95e5db1529d75",
+      "matched_native_pocs": 3
+    },
+    {
+      "sequence": "BasketballPass",
+      "mode": "r8_minimax",
+      "reference": "dev/cf2/r8_17_minimax/LBeu_BasketballPass/LBeu_BasketballPass_QP22",
+      "stream_sha256": "f01b79ef3924dd46b1a73ac67546ad2aed901c7119be860e11c782a156da0968",
+      "log_sha256": "0de334e586dccb9eb5a57c6c339917914e9580dba944f71a805f2f20641849e3",
+      "matched_native_pocs": 3
+    },
+    {
+      "sequence": "BQSquare",
+      "mode": "current",
+      "reference": "dev/cf2/current/LBeu_BQSquare/LBeu_BQSquare_QP22",
+      "stream_sha256": "ba27feb0f248f682fa9fd2f5c908fe779910d818fcc17778a2f0736b533b067e",
+      "log_sha256": "2c4e2f2f30b63e9710542a3398b621ad534cb782c91d0a4982216674ebfe580a",
+      "matched_native_pocs": 3
+    },
+    {
+      "sequence": "BQSquare",
+      "mode": "r8_minimax",
+      "reference": "dev/cf2/r8_17_minimax/LBeu_BQSquare/LBeu_BQSquare_QP22",
+      "stream_sha256": "4c0cdab1f128f7ad7b7a1f5c7e1e2b2d62d41b440a47329c6809645892817300",
+      "log_sha256": "829b91e648e8938b2f7c86b571af4a5e45c6f7fbdf20b389bd747f4932baa021",
+      "matched_native_pocs": 3
+    }
+  ],
+  "checked": "PASS scores=2526 different=1233",
+  "check_fields": "candidate order, scaled source and zero distortion, selected level, binary64 cost and significance, bins for both price calls",
+  "corrupt_price": "rejected",
+  "proofs": [
+    "'TSPred.R16.CF2Price.lowest_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.CF2Price.winner_is_offered' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.CF2Price.stable_tie' depends on axioms: [propext]",
+    "'TSPred.R16.CF2Price.small_rank_price' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.CF2Price.full_bins' depends on axioms: [propext]"
+  ]
+}
