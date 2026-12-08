@@ -4,7 +4,7 @@
 
 ## 运行检查点
 
-2026-12-08 22:44。R8-17 在 60 个已验收完整站点 C/E 方法中均值最低，6:1:1 为 −0.132448%，编码、解码时间分别为修复版 Current 的 116.99%、109.77%。独立 D 类全长实编的 R16-1 在 RaceHorses 和 BlowingBubbles 为 +0.084120%、+0.054320%。R16-12 从真实父工作点取出的两条全长曲线为 −0.031212%、−0.111487%，八条所选流经门控解码器核验；正在独立重编 BlowingBubbles 四点和 RaceHorsesC、Johnny 的高 QP。R16-13 在独立九帧样本上对 R8-17 为 +0.021126%。R16-14 在完整 RaceHorses 实编对 Current 为 +0.079727%；按已见站点父曲线组成的七条 C/E 为 −0.167593%。[正式站点比较](results/r16_spatial/ce_complexity/groups.csv) · [整段 D 类实编](results/r16_spatial/formal_summary.csv) · [门控和父流交叉读回](results/r16_spatial/pps_equivalence.csv)
+2026-12-08 22:52。R8-17 在 60 个已验收完整站点 C/E 方法中均值最低，6:1:1 为 −0.132448%，编码、解码时间分别为修复版 Current 的 116.99%、109.77%。独立 D 类全长实编的 R16-1 在 RaceHorses 和 BlowingBubbles 为 +0.084120%、+0.054320%。R16-12 从真实父工作点取出的两条全长曲线为 −0.031212%、−0.111487%，八条所选流经门控解码器核验；正在独立重编 BlowingBubbles 四点和 RaceHorsesC、Johnny 的高 QP。R16-13 在独立九帧样本上对 R8-17 为 +0.021126%。R16-14 在完整 RaceHorses 实编对 Current 为 +0.079727%，对独立实编 R8-17 为 +0.011986%；按已见站点父曲线组成的七条 C/E 为 −0.167593%。[正式站点比较](results/r16_spatial/ce_complexity/groups.csv) · [整段 D 类实编](results/r16_spatial/formal_summary.csv) · [门控和父流交叉读回](results/r16_spatial/pps_equivalence.csv)
 
 TS-RDOQ 的新阶段按真实两遍边界修正局部估价。原估价过早进入完全旁路的修正已实现，正在开发四臂上实编。对另一种原估价仍为 CF10 的情况，Lean 已给出基于剩余位置数和已知前缀的充要判定。两种方法在 16 条原父流上分别核对了 500 和 569 个确定为 CF2 的位置。两类私有影子试验各重编四条三帧流，在同一实际候选序列上比较保留的量化幅度及原生 double 代价。[跨组试算](results/r16_spatial/quant_budget_dev/per_sequence.csv) · [原估价为旁路](results/r16_spatial/cf2_state_dev/per_sequence.csv) · [原估价为 CF10](results/r16_spatial/suffix_cut_dev/per_sequence.csv)
 
@@ -385,7 +385,7 @@ python3 scripts/ts_r16/run_stage.py dev-cf2 --dry-run
 python3 scripts/ts_r16/checkpoint.py --panels dev_cf2_3 pps_r8_race150 pair_exact_race150 --pps12-ce
 ```
 
-R16-14 按冻结的 v9 程序已完成 RaceHorses 的独立 150 帧四 QP。相对通过修复归档核验的 Current，Y +0.039680%、U −0.404940%、V +0.804679%、6:1:1 +0.079727%。将各 QP 分别替换入参考曲线，依次为 −0.019438%、+0.190133%、−0.029454%、−0.063876%。本机工作点 CPU 秒总和的编码和解码比值分别为 86.95%、87.68%，两组运行的主机负载不同。22:12 的逐点快照位于 `runs/ts_amp/race_gate_completed_2212/`。另按同一原生配置独立编码全部 R8-17 控制点，然后直接积分比较。
+R16-14 按冻结的 v9 程序已完成 RaceHorses 的独立 150 帧四 QP。相对通过修复归档核验的 Current，Y +0.039680%、U −0.404940%、V +0.804679%、6:1:1 +0.079727%。将各 QP 分别替换入参考曲线，依次为 −0.019438%、+0.190133%、−0.029454%、−0.063876%。本机工作点 CPU 秒总和的编码和解码比值分别为 86.95%、87.68%，两组运行的主机负载不同。22:12 的逐点快照位于 `runs/ts_amp/race_gate_completed_2212/`。22:51 完成独立实编的 R8-17 四点，其对 Current 为 +0.067856%。
 
 开发短片的一个编码器按两核池的可用名额暂停和恢复。22:43 核查时发现 Python 批处理的工作线程仍继承旧 CPU 亲和性，已把该工作线程及其编码子进程移至空闲名额。该轮三帧数据记录实际 CPU 秒，墙钟包含等待，严格计时使用另行登记的固定核交错测量。有限调度器 `cf2_spare.py`、`collect_cf2_prices.py` 和 `collect_suffix_prices.py` 保存在 `runs/ts_amp/`。开发面板、真实读回和同状态检查各有独立成功文件。当前测点可通过上述 `checkpoint.py` 查询。
 
@@ -394,6 +394,12 @@ R16-14 按冻结的 v9 程序已完成 RaceHorses 的独立 150 帧四 QP。相�
 固定两条开发序列 QP22 的 Current+修正和 R8-17+修正：每次触发时保存实际生产打分，在同一输入和有序候选上调用原完全旁路打分器，冻结其它上下文并丢弃影子结果。按分量统计触发、变零、变非零和两种非零幅度之间的改变。从每条码流的各分量、各类选优分层最多取 40 例，将原始幅度、量化步长、整数截断边界、分数比特、两项 double 系数和原生返回值逐项交给 Lean。每个观察程序产生的码流和三帧重建必须与对应冻结程序完全相同。记录单次估价选择及其后续闭环结果，能够区分量化器是否真正使用了纠正的价格和该变化是否传至最终码流。
 
 `CF2Price` 对两个真实分支实现有限或普通 Rice 长度、Q15 价格、零的提前返回、有序候选和 binary64 乘加次序。显著性开销按原程序保留在返回值中。非负有限 IEEE binary64 的位表示按无符号整数排序，Lean 证明给定的候选及初始项中返回值价最低、同价保留先出现者。机器范围和原生浮点比较在每个实际样本单独检查。其结论仅限单次固定上下文的原生近似目标；TS-RDOQ 之后仍执行整组、整 TU 和模式选择。[打分规格](../../lean/TSPred/CF2Price.lean) · [实际状态验证程序](../../lean/CheckCF2Price.lean) · [原生量化调用及采样入口](../../scripts/ts_r16/cf2_price.py)
+
+### 完整 RaceHorses 对照与误差随帧数的变化
+
+用 R8-17 自己的四个实测点直接积分，R16-14 的 Y +0.013206%、U −0.481935%、V +0.498588%、6:1:1 +0.011986%。编码 CPU 秒 99.78%，解码 103.62%，为各点各次实编原始时间总和之比。两条低 QP 流在 150 帧内分别与父流字节相同。两个高 QP 均到 POC 40 才首次改变重建，单点替换 QP32 为 +0.054019%、QP37 为 −0.042106%（四舍五入）。按前 32、64、96 和完整 150 帧分别积分，结果为 0.000000%、−0.045598%、−0.044245%、+0.011986%。因此保留正式对照 R8-17。四条门控成流均用各自被选父方法交叉读回，1,265 条真实状态通过 Lean 核对。[完整逐分量和计时](results/r16_spatial/pps_r8_race150/sequence_bdrate.csv) · [逐 QP](results/r16_spatial/pps_r8_race150/qp_bdrate.csv) · [图像变化](results/r16_spatial/pps_r8_race150/picture_differences/per_point.csv) · [前缀积分](results/r16_spatial/pps_r8_race150/windows/curves.csv) · [两端语法与散列](results/r16_spatial/pps_r8_full_verification.json)
+
+另用同一序列已实编的 Current 低 QP、中值高 QP 四条流组成 R16-12，再逐条用 R16-12 解码。这个既定组合在完整 150 帧相对新实编 R8-17 为 Y −0.026242%、U −0.445012%、V −0.204612%、6:1:1 −0.100884%；相对新实编 R16-14 为 −0.110501%。该组的时间来自所选父编码工作点。BlowingBubbles 的独立门控程序四点正在实编。完整 RaceHorses 的原生 R8-17 流上，18,460 个非末组出口没有出现跨组预算数值分歧。组内全部替换为 R8-11 在原 R8-17 系数和冻结 Q15 表上增加 200.699 个估计比特；此前登记的非零否决条件增加 23.437 个。要求码率和三分量 PSNR 同时支配的事后挑选在该序列四点均未改变选择。[完整父流与不同对照](results/r16_spatial/pps12_vs_parents_full/sequences.csv) · [组出口](results/r16_spatial/quant_budget_chosen_race150/per_sequence.csv) · [真实秩价格](results/r16_spatial/parent_costs_race150/per_sequence.csv) · [严格支配条件](results/r16_spatial/dominance_race150/groups.csv)
 
 ### 利用尚余扫描位置的另一项筛选
 

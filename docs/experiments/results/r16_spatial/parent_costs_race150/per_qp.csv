@@ -1,0 +1,13 @@
+sequence,qp,frames,policy,eligible,different_symbols,cheaper,costlier,delta_q15,delta_estimated_bits
+RaceHorses,22,150,positive,142,0,0,0,0,0.0
+RaceHorses,22,150,veto_nonzero,96,73,34,39,304771,9.300872802734375
+RaceHorses,22,150,all_parent11,13753,153,39,114,5532960,168.8525390625
+RaceHorses,27,150,positive,19,0,0,0,0,0.0
+RaceHorses,27,150,veto_nonzero,16,14,5,9,218670,6.67327880859375
+RaceHorses,27,150,all_parent11,2134,23,7,16,398387,12.157806396484375
+RaceHorses,32,150,positive,6,0,0,0,0,0.0
+RaceHorses,32,150,veto_nonzero,4,3,0,3,244545,7.462921142578125
+RaceHorses,32,150,all_parent11,564,11,2,9,435016,13.275634765625
+RaceHorses,37,150,positive,2,0,0,0,0,0.0
+RaceHorses,37,150,veto_nonzero,0,0,0,0,0,0.0
+RaceHorses,37,150,all_parent11,189,3,0,3,210155,6.413421630859375

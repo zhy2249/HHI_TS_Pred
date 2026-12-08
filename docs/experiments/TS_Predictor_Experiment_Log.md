@@ -23,6 +23,8 @@ R16-14 实编完整 RaceHorses 150 帧四 QP 对修复版 Current 为 +0.079727%
 
 剩余位置个数进一步限定了显著组能交给第二遍的预算。原父码流上共有 3,776 个旧估价仍为 CF10、实际为 CF2 的位置，其中 569 个在不知道当前幅度时已经可以精确判定，113 个映射幅度超过一。两条开发序列均达到预设的非零条件，进入同状态的原父量化器影子打分。Lean 给出这一前缀信息下的充要条件，并构造达到界的显著后缀。[定理和逐点核对](results/r16_spatial/suffix_cut_dev/identity.json) · [开发两序列和两个父方法](results/r16_spatial/suffix_cut_dev/per_sequence.csv)
 
+RaceHorses 150 帧的门控与纯 R8-17 四 QP 全部验收。R16-14 直接对 R8-17 为 +0.011986%。在前 64 和 96 帧分别观察到 −0.045598%、−0.044245%，终点改变了判断。两条高 QP 的重建均从 POC 40 分歧。R16-12 的预定父流组合在同一整段直接对 R8-17 为 −0.100884%，对应四条父流已原生交叉解码。继续用另一条完整 D 的门控程序重编和独立 C/E 高 QP 检验它。[完整门控实编](results/r16_spatial/pps_r8_race150/sequence_bdrate.csv) · [不同帧数](results/r16_spatial/pps_r8_race150/windows/curves.csv) · [R16-12 的父流来源](results/r16_spatial/pps12_vs_parents_full/selected.csv)
+
 ## 2026-12-04 · TS-RE1 首批十组回传
 
 本地收件目录由 `experiments/reports_re1/` 更名为 `experiments/test_ts_re1_LB_CE_B/`，28 个原件 SHA256 一致。新 CE 实测 272/560 点，RE1-01～09 收齐，RE1-10 缺两条序列共八点。新增 B 方法均为 0/20。独立 B_Current 新收到 BQTerrace QP22，与先前登记参考相同。三种方法超过此前修复版 CE 首位，R8-11 为 −0.131856%（3/7 序列改善），R8-16 为 −0.120534%（7/7），R6-4 为 −0.119325%（6/7）。R8-16 相对 R8-15 直接改善 −0.07479%，R8-10 相对整数 R6-4 直接退化 +0.03110%。R9-13 的五条已测序列为 +0.091837%，完整 CE 待回传。若追加 B，先验证 R8-16 的跨类别稳定性，保留 R6-4 作整数和计时对照。[分析报告](TS_Predictor_RE1_First_Results_20261204.md) · [可复算数据](results/ts_re1_20261204/README.md)

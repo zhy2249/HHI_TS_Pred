@@ -1,0 +1,44 @@
+{
+  "scope": "transmitted q; simulated RDOQ debit; measured native decoder debit",
+  "build": {
+    "source": "59fba81c26f06f84294193aa50f2a86e281504af",
+    "unit": "source/Lib/DecoderLib/CABACReader.cpp",
+    "generated_sha256": "d4568cd4ead8ed3e589c8d785979c51828fc54653c104b95ff0e35743a1fead7",
+    "decoder_sha256": "6f89e15e4aa007525842d12eece7cd29a0d8c98a3af400343d2ce607a1de11b0"
+  },
+  "panel_sha256": "9afa5363844a2c25cf29bd4680866b96776b1109812fd554c9d6521c70f230d4",
+  "points": [
+    {
+      "sequence": "RaceHorses",
+      "qp": "22",
+      "frames": 150,
+      "stream_sha256": "8bc29983cc0da7bca44df7df3687974ce28b2b90bfec5806f011c20ab971c526",
+      "log_sha256": "16f5da2c6dc8f8bdec15eb9ae2783f209e29665aa7fb24ecab0ce5b3c5dbcd85",
+      "lean": "PASS quantizer groups=15913"
+    },
+    {
+      "sequence": "RaceHorses",
+      "qp": "27",
+      "frames": 150,
+      "stream_sha256": "c51c183bf7cd46edf06e8e46d73822dc325d60de9f4bbce162aa8de60901f50c",
+      "log_sha256": "35049614c93ceeeb3b4f5cc8799008f35368a46cf1a11ca199a4055c257a779c",
+      "lean": "PASS quantizer groups=4455"
+    },
+    {
+      "sequence": "RaceHorses",
+      "qp": "32",
+      "frames": 150,
+      "stream_sha256": "775f48a49f2d0564e000f7c71058ec985442a936ce22d989e4fb968e4e33ac8e",
+      "log_sha256": "9dc274357bc860ab53cf79592651ade9c5c6c8f55fcaf44a8052ba9af966bd67",
+      "lean": "PASS quantizer groups=1187"
+    },
+    {
+      "sequence": "RaceHorses",
+      "qp": "37",
+      "frames": 150,
+      "stream_sha256": "fbf6820126377ab09ba9950dd2771371370b356ffee89d71e80a83e198596833",
+      "log_sha256": "2619865e40c593a72a2d0b12998823786c8b62e3abd54b0584521fc9d226a7e5",
+      "lean": "PASS quantizer groups=337"
+    }
+  ]
+}

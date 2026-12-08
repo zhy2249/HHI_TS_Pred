@@ -1,0 +1,5 @@
+sequence,qp,frames,transmitted_tus,groups,nonterminal,numeric_difference,live_difference,new_live
+RaceHorses,22,150,2783,15913,13130,0,0,0
+RaceHorses,27,150,513,4455,3942,0,0,0
+RaceHorses,32,150,105,1187,1082,0,0,0
+RaceHorses,37,150,31,337,306,0,0,0

@@ -26,7 +26,7 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 
 同日 18:24 的外部 RE1 回传另行只读验收。正式 CE 20 组全部 28/28，共 560 点。统一 Current 下最低均值是 R8-17，Y −0.072971%、U −0.132590%、V −0.489168%、6:1:1 −0.132448%，编码 116.9890%、解码 109.7653%。本批来源独立于 R16 的本地编码。[20 组及覆盖](results/r16_spatial/re1_received_ce/ce_overview.csv) · [领先方法的逐点](results/r16_spatial/re1_received_ce/leader_rd_points.csv) · [七条序列及时间](results/r16_spatial/re1_received_ce/leader_sequences.csv) · [逐 QP](results/r16_spatial/re1_received_ce/leader_qp_bdrate.csv)
 
-R16-14 冻结版在 RaceHorses 150 帧、QP22/27/32/37 的四项本机工作点全部完成。对四个修复参考点，Y +0.039680%、U −0.404940%、V +0.804679%、6:1:1 +0.079727%；编码 CPU 秒为参考的 86.9544%、解码 87.6825%（工作点各一次）。码流与逐点日志在独立工作树 `runs/ts_amp/race_gate_completed_2212/rd_points.csv` 对应的原始位置。[阶段身份和参数](results/r16_spatial/catalog.json)
+R16-14 冻结版在 RaceHorses 150 帧、QP22/27/32/37 的四项本机工作点全部完成。对四个修复参考点，Y +0.039680%、U −0.404940%、V +0.804679%、6:1:1 +0.079727%；编码 CPU 秒为参考的 86.9544%、解码 87.6825%（工作点各一次）。同一序列纯 R8-17 的四点也已完成，对 Current 加权 +0.067856%。R16-14 直接对 R8-17 的 Y +0.013206%、U −0.481935%、V +0.498588%、6:1:1 +0.011986%，对应编码 99.7759%、解码 103.6205%。12 个实际工作点各 150 帧。[原始元组](results/r16_spatial/pps_r8_race150/rd_points.csv) · [三组直接积分](results/r16_spatial/pps_r8_race150/sequence_bdrate.csv) · [逐 QP](results/r16_spatial/pps_r8_race150/qp_bdrate.csv)
 
 参考为修复后的 Current。BasketballPass 和 BQSquare 前三帧共 72 个有效开发点，九种模式、两条序列、四个 QP。下表按两序列等权平均，单位为百分比。[原始 RD 元组](results/r16_spatial/prefix3/rd_points.csv) · [逐序列及计时](results/r16_spatial/prefix3/sequence_bdrate.csv) · [逐 QP](results/r16_spatial/prefix3/qp_bdrate.csv)
 

@@ -1,0 +1,6 @@
+{
+  "source": "pps_r8_race150",
+  "table_sha256": "9afa5363844a2c25cf29bd4680866b96776b1109812fd554c9d6521c70f230d4",
+  "alternative": "R16-14",
+  "scope": "existing complete parents at a given operating point, before explicit signalling; PSNR rounded as reported"
+}

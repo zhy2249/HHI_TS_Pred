@@ -1,0 +1,4 @@
+sequence,policy,eligible,different_symbols,cheaper,costlier,delta_q15,delta_estimated_bits
+RaceHorses,positive,169,0,0,0,0,0.0
+RaceHorses,veto_nonzero,116,90,39,51,767986,23.43707275390625
+RaceHorses,all_parent11,16640,190,48,142,6576518,200.69940185546875

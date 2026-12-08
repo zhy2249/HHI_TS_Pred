@@ -1,0 +1,9 @@
+policy,sequence,qp,selected,alternative_minus_incumbent_kbps,alternative_minus_incumbent_psnr_y_db,alternative_minus_incumbent_psnr_u_db,alternative_minus_incumbent_psnr_v_db,dual_enc_cpu_seconds
+nondecreasing_all_psnr,RaceHorses,22,R8-17,0.0,0.0,0.0,0.0,9484.862000000001
+nondecreasing_all_psnr,RaceHorses,27,R8-17,0.0,0.0,0.0,0.0,6777.642
+nondecreasing_all_psnr,RaceHorses,32,R8-17,-0.45120000000000005,-0.008900000000000574,0.0020000000000024443,-0.05469999999999686,4894.713
+nondecreasing_all_psnr,RaceHorses,37,R8-17,0.2767999999999944,0.0031999999999996476,0.09700000000000131,0.018899999999995032,3422.154
+strict_all_psnr,RaceHorses,22,R8-17,0.0,0.0,0.0,0.0,9484.862000000001
+strict_all_psnr,RaceHorses,27,R8-17,0.0,0.0,0.0,0.0,6777.642
+strict_all_psnr,RaceHorses,32,R8-17,-0.45120000000000005,-0.008900000000000574,0.0020000000000024443,-0.05469999999999686,4894.713
+strict_all_psnr,RaceHorses,37,R8-17,0.2767999999999944,0.0031999999999996476,0.09700000000000131,0.018899999999995032,3422.154

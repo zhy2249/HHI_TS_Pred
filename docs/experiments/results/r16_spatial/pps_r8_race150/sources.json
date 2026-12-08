@@ -1,0 +1,12 @@
+{
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v1/DecoderApp": "04403d28ae5b478931e9e3ae4fc35337b570b26bf27b071090135f0be8bfb573",
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v1/EncoderApp": "13b0f2dd0676c026dffd99d0bf09dccc1bc1cc9407174f23b960cd1a5694c888",
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v8/DecoderApp": "198342a4f0d739388996f5e4b15b2136cb82742c8e9f66b81fa6dc76a5ffd06c",
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v8/EncoderApp": "a26816c379fd189bcc5addc1c20e4f7a1211eabd096654ea89aca1cd6a37278f",
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v9/DecoderApp": "6b2c5908ac29dae137bda2aaafd9194b9fb93fd910e56b139f8935283a38a423",
+  "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/release_v9/EncoderApp": "0c60e0ecbe0df59e499becfd09c17bd189e03ac61a9f1363a369e7c382013019",
+  "/home/zhy/HHI/HHI_TS_amp_rd/scripts/HHI测试cfg/LBeu/cfg/encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+  "/home/zhy/HHI/HHI_TS_amp_rd/scripts/HHI测试cfg/LBeu/cfg/per-sequence/RaceHorses.cfg": "965ce3c85629ca0ee85d494ea0db8ce566cafc410ea3fc4b6efa27c4b82a491e",
+  "/home/zhy/HHI/HHI_baseline_fixed_2/experiments/anchors/anchor_bugfix_20261201/anchor_bugfix_20261201.csv": "416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408",
+  "/home/zhy/videos/classD/RaceHorses_416x240_30.yuv": "7acc40cf8de083b465035eb2b2baf1dd4ee3ae49fbe4b143eeaf2e9677f054bb"
+}
