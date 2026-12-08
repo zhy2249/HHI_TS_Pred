@@ -210,4 +210,35 @@ theorem selected_minimax (cost : Nat → Nat) (h : R16.Hood) (p : Nat)
 theorem decoded_magnitude (cost : Nat → Nat) (h : R16.Hood) (a : Nat) :
     decodeLevel (select cost h) (encodeLevel (select cost h) a) = a := decode_encode ..
 
+def onlyDirect (h : R16.Hood) : Prop :=
+  0 < h.l ∧ 0 < h.u ∧ h.d = 0 ∧ h.ll = 0 ∧ h.uu = 0
+
+instance (h : R16.Hood) : Decidable (onlyDirect h) := by unfold onlyDirect; infer_instance
+
+def selectSparseMin (cost : Nat → Nat) (h : R16.Hood) :=
+  if onlyDirect h then canonical (min h.l h.u) else select cost h
+
+/-- Exact two-axis branch using the original five positions. -/
+theorem sparse_min_value (cost : Nat → Nat) (h : R16.Hood) (s : onlyDirect h) :
+    selectSparseMin cost h = canonical (min h.l h.u) := by simp [selectSparseMin,s]
+
+theorem sparse_min_equiv_else (cost : Nat → Nat) (h : R16.Hood) (s : ¬onlyDirect h) :
+    selectSparseMin cost h = select cost h := by simp [selectSparseMin,s]
+
+theorem sparse_min_dense (cost : Nat → Nat) (h : R16.Hood) (dense : 3 ≤ (support h).length) :
+    selectSparseMin cost h = select cost h := by
+  apply sparse_min_equiv_else
+  rintro ⟨hl,hu,hd,hll,huu⟩
+  simp [support,hd,hll,huu,Nat.ne_of_gt hl,Nat.ne_of_gt hu] at dense
+
+theorem sparse_min_minimax (cost : Nat → Nat) (h : R16.Hood) (p : Nat)
+    (dense : 3 ≤ (support h).length) (member : p ∈ candidates (support h)) :
+    regret cost (support h) (selectSparseMin cost h) ≤ regret cost (support h) p := by
+  rw [sparse_min_dense cost h dense]
+  exact selected_minimax cost h p dense member
+
+theorem sparse_min_roundtrip (cost : Nat → Nat) (h : R16.Hood) (a : Nat) :
+    decodeLevel (selectSparseMin cost h) (encodeLevel (selectSparseMin cost h) a) = a :=
+  decode_encode ..
+
 end TSPred.R8Minimax

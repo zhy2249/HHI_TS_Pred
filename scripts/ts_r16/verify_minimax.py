@@ -41,6 +41,7 @@ int main() {
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--results',type=Path,required=True)
+    p.add_argument('--mode', choices=('r8_minimax','r16_minimax_sparse_min'), default='r8_minimax')
     p.add_argument('--runs',type=Path,default=ROOT/'runs/ts_amp')
     p.add_argument('--decoder',type=Path,required=True)
     p.add_argument('--raw',type=Path,required=True)
@@ -54,7 +55,7 @@ def main():
     subprocess.run(['lake','env','leanchecker','TSPred.Minimax'],cwd=lean,check=True)
     checker = ['lake','env','lean','--run','CheckMinimax.lean']
     with (args.results/'rd_points.csv').open() as f:
-        points = [r for r in csv.DictReader(f) if r['mode']=='r8_minimax']
+        points = [r for r in csv.DictReader(f) if r['mode']==args.mode]
     if len(points) != 8 or any(r['status']!='measured' for r in points):
         raise ValueError('requires both measured development curves')
     streams, rows = [], []
@@ -68,9 +69,9 @@ def main():
         log = args.raw/(root.name+'.log')
         with log.open('x') as f:
             subprocess.run([args.decoder,'-b',stream,'-dph','1','-o',''],stdout=f,stderr=subprocess.STDOUT,
-                           env={**os.environ,'TS_FIXED_PREDICTOR':'r8_minimax','TS_R8_MINIMAX_DUMP':'1'},check=True)
+                           env={**os.environ,'TS_FIXED_PREDICTOR':args.mode,'TS_R8_MINIMAX_DUMP':'1'},check=True)
         text = log.read_text()
-        if 'TS_FIXED_PREDICTOR=r8_minimax;' not in text or pictures(text,frames,True)!=pictures(reference.read_text(),frames,False):
+        if f'TS_FIXED_PREDICTOR={args.mode};' not in text or pictures(text,frames,True)!=pictures(reference.read_text(),frames,False):
             raise ValueError('native reconstruction mismatch')
         native = [line.removeprefix('@R8MIN ') for line in text.splitlines() if line.startswith('@R8MIN ')]
         rows.extend(native)
@@ -81,6 +82,9 @@ def main():
         proof = directory/'Axioms.lean'
         names = ['dense_feasible','scenario_min_le','selected_minimax','decoded_magnitude',
                  'erase_loss','cf10_bound','machine_score_bound']
+        hybrid = args.mode == 'r16_minimax_sparse_min'
+        if hybrid:
+            names.extend(['sparse_min_value','sparse_min_equiv_else','sparse_min_dense','sparse_min_minimax','sparse_min_roundtrip'])
         proof.write_text('import TSPred.Minimax\n'+''.join(f'#print axioms TSPred.R8Minimax.{n}\n' for n in names))
         axioms = subprocess.check_output(['lake','env','lean',proof],cwd=lean,text=True)
         basis = {s.strip() for g in re.findall(r'depends on axioms: \[(.*?)\]',axioms) for s in g.split(',')}
@@ -88,14 +92,17 @@ def main():
             raise ValueError('unverified proof dependencies')
         rice_rows = native_rice(directory)
     transcript = args.raw/'transcript.txt'
-    transcript.write_text('\n'.join(rows+rice_rows)+'\n')
+    prefix = 'hybrid ' if hybrid else ''
+    transcript.write_text('\n'.join([prefix+r for r in rows]+rice_rows)+'\n')
     with transcript.open() as f:
         result = subprocess.check_output(checker,cwd=lean,stdin=f,text=True).strip()
+    if hybrid and 'sparse_min_changes=' not in result:
+        raise ValueError('no native differing sparse prediction tested')
     # Change one actual dense candidate's regret while keeping its coefficients,
     # CABAC entries, predictor, reconstruction and every other score unchanged.
     line = next(r.split() for r in rows if int(r.split()[22]) > 1)
     line[-1] = str(int(line[-1])+1)
-    broken = subprocess.run(checker,cwd=lean,input=' '.join(line)+'\n',text=True,capture_output=True)
+    broken = subprocess.run(checker,cwd=lean,input=prefix+' '.join(line)+'\n',text=True,capture_output=True)
     if broken.returncode == 0 or 'native score or regret mismatch' not in broken.stderr+broken.stdout:
         raise ValueError('corrupted native regret did not fail as expected')
     report = dict(checked=result, axioms=axioms.splitlines(), streams=streams, native_rice_cases=len(rice_rows),

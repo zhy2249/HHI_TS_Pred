@@ -47,6 +47,10 @@ PANELS = {
     'incumbent3': (3, ('BasketballPass','BQSquare'), (
         ('current','dev/current','anchor'), ('r16_median','dev/r16','release_v1'),
         ('r8_complete_sparse_max','dev/r8control','release_v2'), ('r8_minimax','dev/incumbent','release_v7'))),
+    'sparse_minimax3': (3, ('BasketballPass','BQSquare'), (
+        ('current','dev/current','anchor'),
+        ('r8_raw_sparse_max','dev/sparse_controls','release_v7'), ('r8_raw_sparse_min','dev/sparse_controls','release_v7'),
+        ('r8_minimax','dev/incumbent','release_v7'), ('r16_minimax_sparse_min','dev/sparse_minimax','release_v8'))),
     'independent_pps9': (9, ('RaceHorsesC','Johnny'), (
         ('current','independent_pps','release_v7'), ('r16_median_pps32','independent_pps','release_v7'))),
     'extra3': (3, ('BasketballPass','BQSquare'), (
@@ -206,6 +210,9 @@ def main():
         comparisons += [('r16_median','r16_median_y'),('r16_median','r16_median_uv')]
     if args.phase=='incumbent3':
         comparisons += [('r8_minimax','r16_median'),('r8_complete_sparse_max','r8_minimax')]
+    if args.phase=='sparse_minimax3':
+        comparisons += [('r8_raw_sparse_max','r8_raw_sparse_min'), ('r8_raw_sparse_max','r8_minimax'),
+                        ('r8_raw_sparse_min','r16_minimax_sparse_min'), ('r8_minimax','r16_minimax_sparse_min')]
     if args.phase in ('dev_cu3','transfer_cu3'):
         comparisons += [('r16_median','r16_median_inter'),('r16_median','r16_median_intra'),
                         ('r16_median_inter','r16_median_intra')]

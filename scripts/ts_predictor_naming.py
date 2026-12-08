@@ -99,7 +99,8 @@ def r14_protocol(mode: str) -> dict:
 R16_MODE_NUMBERS = {'r16_median': 1, 'r16_axial': 2, 'r16_rank2': 3,
                     'r16_median_syntax': 4, 'r16_median_quant': 5, 'r16_median_y': 6, 'r16_median_uv': 7,
                     'r16_median_inter': 8, 'r16_median_intra': 9,
-                    'r16_median_ibc': 10, 'r16_median_nonibc': 11, 'r16_median_pps32': 12}
+                    'r16_median_ibc': 10, 'r16_median_nonibc': 11, 'r16_median_pps32': 12,
+                    'r16_minimax_sparse_min': 13}
 R16_REVISION = 'spatial-support-v1'
 
 R15_REVISION = 'R15-CODEC-v1'

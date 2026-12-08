@@ -39,6 +39,7 @@ R8-17 本地八条三帧码流中，1,773 个抽样的非零常规位置覆盖 9
 | 10 | r16_median_ibc | 仅 `MODE_IBC` 的 CU 用 M | 同一 CU 门控 |
 | 11 | r16_median_nonibc | 除 `MODE_IBC` 外的 CU 用 M | 同一 CU 门控，与 10 号互补 |
 | 12 | r16_median_pps32 | 当前 PPS 的初始 QP ≥32 用 M，否则用 H | 同一 PPS 门控，使用已传输的有符号 `pps_init_qp_minus26` |
+| 13 | r16_minimax_sparse_min | R8-17 稠密及默认分支，恰有左、上两非零邻居时取较小值 | 与量化共用五邻居条件、相同的秩提升和组入口 CF10 表；两端均从各自的 CABAC 状态取表 |
 
 实现用 `clamp(D,min(L,U),max(L,U))` 求 M。R16-3 的逆操作保留 0、1，把 2 还原成 H，3 至 H 各减一。纯旁路编码原幅度。BDPCM、普通变换和关闭 TS 残差语法沿用对应路径。作用域由 TU 与分量在两端确定，只有测试程序的固定配置需要带外匹配，码流内新增模式位为 0。接收方必须预先获知实验模式，跨配置的外部协商开销不在本批码流统计内。单独启用量化侧的 5 号可用原始 Current 解码器解码，4 号可用完整中值解码器解码，均作了独立实测。[C++ 决策与映射](../../source/Lib/CommonLib/ContextModelling.h) · [TU 作用域](../../source/Lib/CommonLib/ContextModelling.cpp) · [编译开关](../../source/Lib/CommonLib/TypeDef.h)
 
@@ -48,6 +49,8 @@ R8-17 本地八条三帧码流中，1,773 个抽样的非零常规位置覆盖 9
 2. 固定 q 时分别重算组内两遍常规预算、旁路余数及符号，统计单位 bin 数。在留出的 PartyScene QP22 上，M、A 相对 Current 分别少 5,431、4,753 个 bin。设计集 BQMall QP32 上 M 反而多 43 个。此代理使用相同的最终 q，省略公共组标志成本和算术编码概率。闭环结果另用实际码流计算。[第一轮全表](results/r16_spatial/screen.csv)
 3. R16-3 检验弱支持的大幅度是否值得占用第二个秩。八个固定 q 点中，六个比 M 的 bin 数更少，两个持平。三帧四 QP 编码中它相对 M 的两序列平均 6:1:1 却为 +0.0772%。保留这项反例，筛选规则以实际编码结果为准。[第二轮全表](results/r16_spatial/rank2_screen.csv) · [方法直接比较](results/r16_spatial/prefix3/group_summary.csv)
 4. R16-4/5 拆分量化候选估价与语法作用。R16-6/7 根据短样本的 U 结果追查跨分量影响。BQSquare 仅 Y 启用时，U 仍改善 2.4815%。BasketballPass 仅 U/V 启用时 6:1:1 改善 0.4223%，在 BQSquare 则退化 0.0107%。此实验能定位启用位置。究竟是哪一个 CU 决策、色度预测或时域参考传播造成某一分量变化，逐点 RD 表无法单独确定。[逐序列实测](results/r16_spatial/prefix3/sequence_bdrate.csv)
+
+5. R16-13 的开发对照采用四个实编组合：R8-1 为稠密总价与稀疏 max，R8-3 只改为 min，R8-17 只改为稠密 minimax，13 号同时采用后两项。定参前的 R8-17 实流冻结 q 观察覆盖 76 个适用位置；BP 和 BQSquare 的四 QP 合计各多 6.05、4.37 估计比特。历史完整 CE 中原始稠密分支下改变稀疏规则仍有小幅均值收益，值得用闭环实测查明相互作用。[八条完整位置计数与原始流身份](results/r16_spatial/sparse_cost.csv)
 
 ## Lean 与原生实现的对应
 

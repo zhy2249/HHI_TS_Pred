@@ -615,6 +615,8 @@ public:
   {
     if (!m_tsR16Active || (quantTrial ? policy == TsFixedPrediction::r16SyntaxOnly
                                       : policy == TsFixedPrediction::r16QuantOnly)) { return {-1, 0}; }
+    if (policy == TsFixedPrediction::r16MinimaxSparseMin)
+      return {r8PredictionTS(17, scanPos, coeff, true).predictor, 0};
     const auto &point = m_scan[scanPos];
     const TCoeff *here = coeff + point.idx;
     const int stride = int(m_width);
@@ -749,7 +751,8 @@ public:
     };
     return TsFixedPrediction::rateDecision(std::max(a[0],a[1]), nz, n, cost);
   }
-  TsFixedPrediction::R8Decision r8PredictionTS(int publicMode, int scanPos, const TCoeff *coeff) const
+  TsFixedPrediction::R8Decision r8PredictionTS(int publicMode, int scanPos, const TCoeff *coeff,
+                                               bool sparseAxialMin = false) const
   {
     const int pos = blockPos(scanPos), x = pos % m_width, y = pos / m_width;
     const auto read = [&](int dx, int dy) { return x + dx < 0 || y + dy < 0 ? 0 : std::abs(int(coeff[pos + dx + dy * m_width])); };
@@ -763,7 +766,10 @@ public:
     };
     const auto integer = [&](int level) { return int64_t(TsFixedPrediction::syntaxCost(level, m_tsRice, m_maxLog2TrDynamicRange)) << SCALE_BITS; };
     // Negative legal levels may have magnitude 2^range (e.g. -32768).
-    return TsFixedPrediction::r8Decision(publicMode, a, 1 << m_maxLog2TrDynamicRange, fractional, integer);
+    // R8-3 and R8-17 share the sparse fallback. Only two nonzero axial
+    // observations select between their min and max, without consulting a cost.
+    const int decisionMode = sparseAxialMin && a[0] && a[1] && !a[2] && !a[3] && !a[4] ? 3 : publicMode;
+    return TsFixedPrediction::r8Decision(decisionMode, a, 1 << m_maxLog2TrDynamicRange, fractional, integer);
   }
   TsFixedPrediction::R6Result r6PredictionTS(int mode, int scanPos, const TCoeff *coeff) const
   {

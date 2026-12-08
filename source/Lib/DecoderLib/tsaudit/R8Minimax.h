@@ -11,9 +11,10 @@ inline void observeR8Minimax(const CoeffCodingContext &cctx, int scan, const TCo
   static const bool sparseCosts = std::getenv("TS_R8_SPARSE_COSTS") &&
                                   std::string(std::getenv("TS_R8_SPARSE_COSTS")) == "1" &&
                                   TsFixedPrediction::r8PublicMode(TsFixedPrediction::mode()) == 17;
+  static const bool hybrid = TsFixedPrediction::mode() == TsFixedPrediction::r16MinimaxSparseMin;
   static const bool enabled = std::getenv("TS_R8_MINIMAX_DUMP") &&
                               std::string(std::getenv("TS_R8_MINIMAX_DUMP")) == "1" &&
-                              TsFixedPrediction::r8PublicMode(TsFixedPrediction::mode()) == 17;
+                              (hybrid || TsFixedPrediction::r8PublicMode(TsFixedPrediction::mode()) == 17);
   if (!enabled && !sparseCosts) { return; }
   int h[5];
   cctx.r13SupportTS(scan, coeff, h);
@@ -29,10 +30,11 @@ inline void observeR8Minimax(const CoeffCodingContext &cctx, int scan, const TCo
               << t.cost(alt, rice, range, cutoff) << '\n';
   }
   if (!enabled) { return; }
-  const auto decision = cctx.r8PredictionTS(17, scan, coeff);
+  const auto decision = cctx.r8PredictionTS(17, scan, coeff, hybrid);
   CHECK(decision.predictor != prediction, "Observed minimax decision differs from decoder");
-  const int group = decision.n < 3 ? 0 : decision.count == 1 ? 1 : decision.predictor == decision.rawWinner ? 2 : 3;
-  static thread_local unsigned emitted[4]{};
+  const bool differsFromMax = hybrid && h[0] && h[1] && h[0] != h[1] && !h[2] && !h[3] && !h[4];
+  const int group = differsFromMax ? 4 : decision.n < 3 ? 0 : decision.count == 1 ? 1 : decision.predictor == decision.rawWinner ? 2 : 3;
+  static thread_local unsigned emitted[5]{};
   if (emitted[group] >= 128) { return; }
   ++emitted[group];
   const auto &table = cctx.tsRateTable(int(h[0] > 0) + int(h[1] > 0));
