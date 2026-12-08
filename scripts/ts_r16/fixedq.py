@@ -10,6 +10,7 @@ from results import ROOT, pictures, sha, write_csv
 
 
 POLICIES = ('current', 'r16_median', 'r16_axial', 'r16_rank2')
+CU_KINDS = ('inter', 'intra', 'ibc', 'palette')
 FIELDS = ('blocks', 'positions', 'nonzero', 'current_frac', 'median_frac', 'axial_frac',
           'rank2_frac', 'median_lower_blocks', 'median_higher_blocks', 'gain_frac', 'loss_frac')
 
@@ -19,20 +20,20 @@ def parse_replay(log, mode):
     footer = None
     for line in log.splitlines():
         if line.startswith('@R16FIXEDQ '):
-            comp, intra, *values = map(int, line.split()[1:])
-            if (comp, intra) in cells or len(values) != len(FIELDS) or min(values) < 0:
+            comp, kind, *values = map(int, line.split()[1:])
+            if (comp, kind) in cells or len(values) != len(FIELDS) or min(values) < 0:
                 raise ValueError(f'invalid replay cell {line}')
             cell = dict(zip(FIELDS, values))
             if (cell['loss_frac'] - cell['gain_frac'] != cell['median_frac'] - cell['current_frac']
                     or cell['median_lower_blocks'] + cell['median_higher_blocks'] > cell['blocks']):
                 raise ValueError(f'inconsistent fixed-q cost {line}')
-            cells[comp, intra] = cell
+            cells[comp, kind] = cell
         if line.startswith('@R16FIXEDQ_END '):
             if footer is not None:
                 raise ValueError('duplicate replay footer')
             _, native, visited, bdpcm, checked = line.split()
             footer = (native, int(visited), int(bdpcm), int(checked))
-    if set(cells) != {(c, i) for c in range(3) for i in range(2)} or footer is None:
+    if set(cells) != {(c, i) for c in range(3) for i in range(len(CU_KINDS))} or footer is None:
         raise ValueError('incomplete replay')
     native, visited, bdpcm, checked = footer
     if native != mode or visited != bdpcm + checked or sum(c['blocks'] for c in cells.values()) != checked:
@@ -69,8 +70,8 @@ def main():
             raise ValueError('replayed decoder changed pictures or mode')
         cells, visited, bdpcm = parse_replay(output, mode)
         keys = dict(phase=p['phase'], sequence=sequence, qp=qp, frames=frames, source_mode=mode)
-        for (c, intra), cell in cells.items():
-            detail.append(dict(**keys, component=('Y','U','V')[c], intra_cu=intra, **cell))
+        for (c, kind), cell in cells.items():
+            detail.append(dict(**keys, component=('Y','U','V')[c], cu_kind=CU_KINDS[kind], **cell))
         total = {k:sum(c[k] for c in cells.values()) for k in FIELDS}
         sums = {m + '_minus_current_bits':(total[m+'_frac'] - total['current_frac'])/32768
                 for m in ('median','axial','rank2')}

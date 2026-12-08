@@ -30,7 +30,7 @@ struct Totals
 class Collector
 {
   std::unique_ptr<TsAudit::Snapshot> m_block;
-  std::array<std::array<Totals, 2>, 3> m_totals{};
+  std::array<std::array<Totals, NUMBER_OF_PREDICTION_MODES>, 3> m_totals{};
   uint64_t m_visited = 0, m_bdpcm = 0, m_checked = 0;
   size_t m_native = 0;
 
@@ -78,7 +78,9 @@ public:
       actions[2].push_back({axial, 0});
       actions[3].push_back(median <= 1 && upper > 2 ? Action{upper, 1} : Action{median, 0});
     }
-    auto &total = m_totals[comp][s.isIntraCu];
+    const int kind = int(tu.cu->predMode);
+    CHECK(kind < 0 || kind >= NUMBER_OF_PREDICTION_MODES, "Unknown CU prediction mode");
+    auto &total = m_totals[comp][kind];
     std::array<uint64_t, 4> rates{};
     for (size_t i = 0; i < actions.size(); ++i)
     {
@@ -101,10 +103,10 @@ public:
     if (!success) { return; }
     CHECK(m_block || m_visited != m_checked + m_bdpcm, "Incomplete R16 fixed-q replay");
     for (size_t comp = 0; comp < m_totals.size(); ++comp)
-      for (int intra = 0; intra <= 1; ++intra)
+      for (int kind = 0; kind < NUMBER_OF_PREDICTION_MODES; ++kind)
       {
-        const auto &t = m_totals[comp][intra];
-        std::cout << "@R16FIXEDQ " << comp << ' ' << intra << ' ' << t.blocks << ' ' << t.positions << ' ' << t.nonzero;
+        const auto &t = m_totals[comp][kind];
+        std::cout << "@R16FIXEDQ " << comp << ' ' << kind << ' ' << t.blocks << ' ' << t.positions << ' ' << t.nonzero;
         for (auto rate : t.fractionalBits) { std::cout << ' ' << rate; }
         std::cout << ' ' << t.medianLower << ' ' << t.medianHigher << ' ' << t.gain << ' ' << t.loss << '\n';
       }
