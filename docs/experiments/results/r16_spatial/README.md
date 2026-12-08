@@ -14,6 +14,7 @@
 | [开发集按 CU 类型编码](dev_cu3/sequence_bdrate.csv) · [16 条门控码流的原生 CABAC 验证](fixedq_dev_cu3/per_stream.csv) · [IBC 互补门控证明与原生验证](verification_ibc.json) | 8/9 号真实短帧效果、原生末态，以及 10/11 号的 32 项定理审计 |
 | [发布版与总开关兼容性](compat_v5.json) · [带外配置错配的对照](profile_compatibility.json) | 匹配配置的相同码流与重建；错配时两个方向的逐图 MD5 差异 |
 | [正式 CE 输入清单](ce_preflight.csv) | 独立完成 7 条序列、28 个点的本地预检 |
+| [RaceHorses 150 帧四点](lb150/sequence_bdrate.csv) · [逐点](lb150/rd_points.csv) · [逐 QP](lb150/qp_bdrate.csv) · [参考核验](lb150/archive_check.csv) · [前缀](lb150/windows/curves.csv) · [原生重放](fixedq_lb150/per_stream.csv) | 独立完整 INI 长度，配对的八条码流，参考四点与修复归档一致 |
 | [早期五个模式验证](verification.json) · [七模式预算验证](verification_budget.json) · [含额外候选的最终验证](verification_full.json) | Lean 版本和使用的公理、编译开关矩阵、逐模式原生重放和组预算、真实量化候选、交叉解码与复编码指纹 |
 
 原始日志、码流和完成标记在本工作树 `runs/ts_amp/`。每个逐点表中的 `result` 为相对此目录的文件名前缀，指定 `.encode.log`、`.decode.log`、`.bin` 和 `.done.json` 即可定位。每个阶段的 `sources.json` 给出输入文件、两份配置和两个程序的内容指纹。逐点表另给码流、双端日志指纹、时间、峰值虚拟内存以及纳入计算的图像数。

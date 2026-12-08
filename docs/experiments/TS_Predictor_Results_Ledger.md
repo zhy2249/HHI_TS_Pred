@@ -56,6 +56,12 @@ TS-RDOQ 额外候选应用试验有 16 个新增三帧点。八个 Current 基�
 | R16-7 BasketballDrill | +0.002501 | +0.175589 | −0.120110 | +0.008810 |
 | R16-7 KristenAndSara | −0.144103 | +0.295698 | +0.629824 | +0.007613 |
 
+R16-1 完整 INI 长度的 D 类序列使用相同冻结程序运行 Current 与 M，四个 QP 均实测。时间为本机应用 CPU 秒之比，100% 为等时。[RaceHorses 逐点](results/r16_spatial/lb150/rd_points.csv) · [逐 QP](results/r16_spatial/lb150/qp_bdrate.csv) · [参考核验](results/r16_spatial/lb150/archive_check.csv)
+
+| 序列 | 帧数 | Y | U | V | 6:1:1 | 编码时间比 | 当次解码时间比 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| RaceHorses | 150 | +0.061217 | +0.464521 | −0.158864 | +0.084120 | 99.7217% | 98.2790% |
+
 ## 2026-12-04 · TS-RE1 首批 LB CE
 
 20 组 CE 中 9 组完整、1 组部分、10 组未回点。以下为修复版 Current 上的实测，0 补点。RE1-B1/B2 的 B 测试各 0/20，独立复用的 B_Current 为 18/20。CE 对 C 四条和 E 三条共七条序列等权。[逐点码率、PSNR 和 Current](results/ts_re1_20261204/rd_points.csv) · [逐序列、分量、QP 及单元格来源说明](results/ts_re1_20261204/README.md)

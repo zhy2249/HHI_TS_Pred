@@ -366,6 +366,15 @@
         "-DTS_R16_FIXEDQ_REPLAY=1",
         "TS_R16_FIXEDQ=1"
       ]
+    },
+    "ibc_native_replay": {
+      "commit": "f61f21a907b23d5128389de950f35099a467f1a8",
+      "path": "runs/ts_amp/fixedq_ibc_binary/DecoderApp",
+      "decoder_sha256": "e8113c33ed07890ea94d6c6b3783a048cbcc96b24eb3f2366a32352ed4c962bb",
+      "flags": [
+        "-DTS_R16_FIXEDQ_REPLAY=1",
+        "TS_R16_FIXEDQ=1"
+      ]
     }
   },
   "recovery_20261208": {

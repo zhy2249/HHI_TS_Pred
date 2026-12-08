@@ -1,0 +1,2 @@
+phase,sequence,anchor,test,measured_points,imputed_points,missing_points,bd_y_pct,bd_u_pct,bd_v_pct,bd_611_pct,calculation_error,y_overlap_low_db,y_overlap_high_db,u_overlap_low_db,u_overlap_high_db,v_overlap_low_db,v_overlap_high_db,max_vba_gap_pp,status,enc_cpu_s_ratio_pct,dec_cpu_s_ratio_pct,enc_elapsed_s_ratio_pct
+lb150,RaceHorses,current,r16_median,4,0,0,0.0612167781512453,0.46452101147222963,-0.158863676497379,0.0841197504852903,,28.4931,39.1009,34.6146,40.408,35.0474,41.7472,1.933245230567593e-13,complete,99.72166013948656,98.2789691836367,99.7403075230202

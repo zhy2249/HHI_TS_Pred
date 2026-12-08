@@ -4,7 +4,7 @@
 
 ## 运行检查点
 
-2026-12-08 17:02，短帧筛选、角色与分量消融、额外量化候选实测、真实 CABAC 入口重放及 Lean 差分已落盘。恢复环境时发现编码进程退出，保留十二个未完成点的截断日志与码流，在原目录按完整标记重新调度；已完成的四个 RaceHorses 点与十二个分量对照点均通过续跑身份检查。RaceHorses、BlowingBubbles 的完整长度为 150、250 帧。按真实 CU 模式拆分的两项新门控已冻结。历史正式 CE 的已核验首位仍为 R8-11，其 7 序列均值为 −0.131856%。[恢复身份](results/r16_spatial/catalog.json) · [历史登记](TS_Predictor_RE1_First_Results_20261204.md)
+2026-12-08 17:58，RaceHorses 的 150 帧正式长度四点已收齐，R16-1 加权 +0.084120%，参考四点与归档完全一致。BlowingBubbles 250 帧与两组 CU 消融继续按各自的完成标记运行。十一种模式的 Lean 检查及真实候选差分已落盘。此前系统中断时已保留十二个未完成点的部分日志和码流；恢复使用相同冻结程序从各自的 POC 0 重编。历史正式 CE 最低均值仍为 R8-11 的 −0.131856%。[运行身份](results/r16_spatial/catalog.json) · [历史登记](TS_Predictor_RE1_First_Results_20261204.md)
 
 ## 参考身份与实际编码路径
 
@@ -79,6 +79,12 @@ R16-1 在该选择集的两条加权曲线上均改善，但 BQSquare 的 Y 退�
 在两条 C/E 短样本上补做分量消融，共新增 16 个点。仅 Y 启用时两条加权分别为 −0.1686%、+0.3080%，而仅 U/V 启用时为 +0.0088%、+0.0076%。对 KristenAndSara，单独使能 Y 已使 U 退化 1.9062%，单独使能色度则使 Y 改善 0.1441%。这排除了“关闭色度侧改动即可消除 KristenAndSara 退化”的解释。[原始测点](results/r16_spatial/transfer_components3/rd_points.csv) · [逐分量与时间](results/r16_spatial/transfer_components3/sequence_bdrate.csv)
 
 第二条完整长度独立序列为 Class D BlowingBubbles，按 INI 编 250 帧。冻结选择时尚未见 RaceHorses 四点终值。选择依据是同一组 RaceHorses 码流的前三帧、前十六帧和前三十二帧曾出现加权符号翻转。两条独立完整序列使用相同 v1 编解码程序配对测试；分别将 Current 四个元组与修复归档核对。完整四条 Class D 还包括作为开发素材的 BasketballPass、BQSquare。
+
+## 完整长度四点结果
+
+RaceHorses 150 帧的四个本地 Current 码率和 Y/U/V PSNR 元组均与修复归档逐值相等。两种模式的八条码流共 1,200 个图像完成逐分量 MD5 核验。R16-1 相对 Current 的 Y/U/V/加权分别为 +0.061217%、+0.464521%、−0.158864%、**+0.084120%**。四 QP 编码 CPU 时间比为 99.72%，首遍解码为 98.28%。每列只替换单个 QP 的加权结果依次为 −0.023520%、+0.138447%、+0.020485%、−0.051339%。QP27 的 U 为 +0.866380%；原始码率由 407.0784 升为 408.1648 kbps，U-PSNR 由 37.6713 降为 37.6333 dB。[逐点](results/r16_spatial/lb150/rd_points.csv) · [四个参考核验](results/r16_spatial/lb150/archive_check.csv) · [逐 QP](results/r16_spatial/lb150/qp_bdrate.csv)
+
+从相同八条完整码流按 POC 的真实比特数和二进制双精度 PSNR 重建各前缀，150 帧终点与编码器汇总一致。加权值在 3、16、32、64、96、150 帧依次为 −0.2320%、+0.1265%、−0.1863%、−0.0496%、+0.1451%、+0.0841%。同一序列完整固定系数重放覆盖 7,193 个最终 TS TU；四 QP 合计，中值对 Current 源的估计为 +274.36 比特，对中值自己选出的 q 和入口为 −2,141.63 比特。这个反差与完整编码的正 BD-Rate 可以同时成立。[前缀及终点](results/r16_spatial/lb150/windows/curves.csv) · [逐码流的原生重放](results/r16_spatial/fixedq_lb150/per_stream.csv)
 
 ## 已选系数、实际 CABAC 入口与 CU 对照
 

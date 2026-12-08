@@ -1,0 +1,9 @@
+{
+  "observer_decoder_sha256": "493b438b9721ba14f74707f7524c06d97473294bd9891d8af5e7b303d835b7d6",
+  "fractional_bit_scale": 32768,
+  "stream_count": 8,
+  "checked_pictures": 1200,
+  "checked_native_blocks": 7193,
+  "raw_logs": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/fixedq_lb150",
+  "unit": "copied CABAC contexts at each native TU entry, selected coefficients held fixed"
+}

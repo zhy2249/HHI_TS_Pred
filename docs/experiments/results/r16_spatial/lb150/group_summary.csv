@@ -1,0 +1,2 @@
+phase,anchor,test,sequences,complete,bd_y_pct,bd_u_pct,bd_v_pct,bd_611_pct,enc_cpu_s_ratio_pct,dec_cpu_s_ratio_pct,enc_elapsed_s_ratio_pct
+lb150,current,r16_median,1,1,0.0612167781512453,0.46452101147222963,-0.158863676497379,0.0841197504852903,99.72166013948656,98.2789691836367,99.7403075230202
