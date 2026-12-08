@@ -7,12 +7,16 @@ namespace TsAudit
 {
 // Optional chronological CG census for the fixed-q parent replay, including
 // empty groups that produce no regular nonzero observations.
-inline void observeR8ParentGroup(const CoeffCodingContext &cctx)
+inline bool r8ParentGroups()
 {
   static const bool enabled = TsFixedPrediction::r8PublicMode(TsFixedPrediction::mode()) == 17 &&
                               std::getenv("TS_R16_PARENT_GROUPS") &&
                               std::string(std::getenv("TS_R16_PARENT_GROUPS")) == "1";
-  if (enabled)
+  return enabled;
+}
+inline void observeR8ParentGroup(const CoeffCodingContext &cctx)
+{
+  if (r8ParentGroups())
   {
     std::cout << "@R16CGPARENT " << cctx.subSetId() << ' '
               << (((cctx.maxNumCoeff() - 1) >> cctx.log2CGSize()) + 1) << ' ' << int(cctx.compID()) << '\n';
@@ -66,6 +70,16 @@ inline void observeR8Minimax(const CoeffCodingContext &cctx, int scan, const TCo
           minimax.margin != reject.margin, "Counterfactual R8 parent provenance");
     const auto &t = cctx.tsRateTable(int(h[0] > 0) + int(h[1] > 0));
     const int range = cctx.maxLog2TrDRange();
+    if (r8ParentGroups() && code != alternative)
+    {
+      std::cout << "@R16CGSTATE " << cutoff << ' ' << rice << ' ' << range;
+      for (int a : h) { std::cout << ' ' << a; }
+      for (const auto *pair : {&t.gt1,&t.parity,&t.gt[0],&t.gt[1],&t.gt[2],&t.gt[3]})
+        { std::cout << ' ' << pair->intBits[0] << ' ' << pair->intBits[1]; }
+      std::cout << ' ' << decoded << ' ' << prediction << ' ' << reject.predictor << ' '
+                << code << ' ' << alternative << ' ' << t.cost(code,rice,range,cutoff)
+                << ' ' << t.cost(alternative,rice,range,cutoff) << '\n';
+    }
     std::cout << "@R8PARENT " << int(cctx.compID()) << ' ' << cutoff << ' ' << minimax.n << ' '
               << minimax.current << ' ' << minimax.rawWinner << ' ' << minimax.margin << ' '
               << prediction << ' ' << reject.predictor << ' ' << decoded << ' ' << code << ' ' << alternative
