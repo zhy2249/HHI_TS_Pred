@@ -247,18 +247,21 @@ def main():
     write_csv(out/'sequence_bdrate.csv',curves)
     write_csv(out/'qp_bdrate.csv',qps)
     write_csv(out/'group_summary.csv',groups)
-    if args.phase in ('dev_ibc3','transfer_ibc3'):
+    if args.phase in ('dev_ibc3','transfer_ibc3','sparse_minimax3'):
         interactions = []
+        modes = ('current','r16_median_ibc','r16_median_nonibc','r16_median')
+        difference = 'both_minus_ibc_minus_nonibc_plus_current_'
+        if args.phase=='sparse_minimax3':
+            modes = ('r8_raw_sparse_max','r8_raw_sparse_min','r8_minimax','r16_minimax_sparse_min')
+            difference = 'combined_minus_sparse_min_minus_minimax_plus_raw_max_'
         for seq in seqs:
             for q in QPS:
-                base, ibc, rest, both = (points[m,seq,q] for m in
-                    ('current','r16_median_ibc','r16_median_nonibc','r16_median'))
-                complete = all(p['status']=='measured' for p in (base,ibc,rest,both))
+                base, first, second, both = (points[m,seq,q] for m in modes)
+                complete = all(p['status']=='measured' for p in (base,first,second,both))
                 row = dict(sequence=seq,qp=q,status='complete' if complete else 'unfinished')
                 if complete:
                     for metric in ('stream_bytes','rate_kbps','psnr_y_db','psnr_u_db','psnr_v_db'):
-                        row['both_minus_ibc_minus_nonibc_plus_current_'+metric] = round(
-                            both[metric] - ibc[metric] - rest[metric] + base[metric], 8)
+                        row[difference+metric] = round(both[metric] - first[metric] - second[metric] + base[metric], 8)
                 interactions.append(row)
         write_csv(out/'factorial_qp.csv',interactions)
     if args.phase in FULL_SEQUENCES:

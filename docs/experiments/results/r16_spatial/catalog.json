@@ -523,7 +523,12 @@
       "older_receipts_verified": 336,
       "verify_log": "runs/ts_amp/check_external_sources.log",
       "recalculation_log": "runs/ts_amp/check_external_ranking.log",
-      "no_complete_class_b_for_r8_17": true
+      "no_complete_class_b_for_r8_17": true,
+      "source_git_commit": "83fd167c52f2ff2bce6eabee311e4d104cc95b97",
+      "source_codec_git_tree": "887c72eae6d5cc71fb3a11754ec2770a41cc787f",
+      "verified_clean_git_archive": true,
+      "immutable_audit_log": "runs/ts_amp/re1_re2_immutable_source_check.log",
+      "immutable_audit_log_sha256": "89b4f56ba4404f3f301ab91e1cd69f1034d720013aa6bc2e384081df5e4e3b8e"
     }
   },
   "pps_operating_points": {
