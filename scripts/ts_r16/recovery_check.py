@@ -49,9 +49,23 @@ def main():
         if (len(previous)+int(cut) != r['logged_pocs'] or len(final) != marker['encoded_frames']
                 or previous != final[:len(previous)]):
             raise ValueError(f'restarted picture differs from a complete interrupted record {new}')
+        partial_stream = old.with_suffix('').with_suffix('.bin')
+        final_stream = new.with_suffix('').with_suffix('.bin')
+        partial = partial_stream.read_bytes()
+        with final_stream.open('rb') as f:
+            prefix = f.read(len(partial))
+        if len(prefix)!=len(partial):
+            raise ValueError(f'restarted stream shorter than archived partial {new}')
+        first = next((i for i,(a,b) in enumerate(zip(partial,prefix)) if a!=b),len(partial))
+        # An unclean shutdown can leave a zero-filled tail at the end of an
+        # interrupted file. Report the bytes outside the verified prefix explicitly.
+        if any(partial[first:]):
+            raise ValueError(f'nonzero interrupted stream data differs at byte {first} in {partial_stream}')
         rows.append(dict(result=str(rel), preinterruption_log_sha256=r['sha256'],
                          final_log_sha256=sha(new), matched_prefix_pocs=len(previous),
-                         ignored_cut_tail=int(cut), final_encoded_pocs=len(final)))
+                         ignored_cut_tail=int(cut), final_encoded_pocs=len(final),
+                         matched_stream_prefix_bytes=first, differing_zero_tail_bytes=len(partial)-first,
+                         partial_stream_sha256=sha(partial_stream), final_stream_sha256=sha(final_stream)))
     if args.out.exists() or not rows:
         raise ValueError('expected a new output path and an interrupted log manifest')
     write_csv(args.out,rows)

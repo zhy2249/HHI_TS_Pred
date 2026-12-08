@@ -35,10 +35,28 @@ inline void observeR8Minimax(const CoeffCodingContext &cctx, int scan, const TCo
   static const bool enabled = std::getenv("TS_R8_MINIMAX_DUMP") &&
                               std::string(std::getenv("TS_R8_MINIMAX_DUMP")) == "1" &&
                               (hybrid || TsFixedPrediction::r8PublicMode(TsFixedPrediction::mode()) == 17);
+  static const bool compareParents = TsFixedPrediction::r8PublicMode(TsFixedPrediction::mode()) == 17 &&
+                                     std::getenv("TS_R16_PARENT_COSTS") &&
+                                     std::string(std::getenv("TS_R16_PARENT_COSTS")) == "1";
   const bool pps = ppsR8Audit();
-  if (!enabled && !sparseCosts && !pps) { return; }
+  if (!enabled && !sparseCosts && !pps && !compareParents) { return; }
   int h[5];
   cctx.r13SupportTS(scan, coeff, h);
+  if (compareParents)
+  {
+    const auto minimax = cctx.r8PredictionTS(17, scan, coeff);
+    const auto reject = cctx.r8PredictionTS(11, scan, coeff);
+    const int alternative = TsFixedPrediction::remap(decoded, reject.predictor);
+    CHECK(prediction != minimax.predictor || TsFixedPrediction::remap(decoded, prediction) != code ||
+          (minimax.n < 3 && prediction != reject.predictor) || minimax.rawWinner != reject.rawWinner ||
+          minimax.margin != reject.margin, "Counterfactual R8 parent provenance");
+    const auto &t = cctx.tsRateTable(int(h[0] > 0) + int(h[1] > 0));
+    const int range = cctx.maxLog2TrDRange();
+    std::cout << "@R8PARENT " << int(cctx.compID()) << ' ' << cutoff << ' ' << minimax.n << ' '
+              << minimax.current << ' ' << minimax.rawWinner << ' ' << minimax.margin << ' '
+              << prediction << ' ' << reject.predictor << ' ' << decoded << ' ' << code << ' ' << alternative
+              << ' ' << t.cost(code, rice, range, cutoff) << ' ' << t.cost(alternative, rice, range, cutoff) << '\n';
+  }
   if (sparseCosts && h[0] && h[1] && h[0] != h[1] && !h[2] && !h[3] && !h[4])
   {
     const int high = std::max(h[0], h[1]), low = std::min(h[0], h[1]);

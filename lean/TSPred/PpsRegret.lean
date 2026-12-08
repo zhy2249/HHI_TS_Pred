@@ -75,6 +75,40 @@ theorem positive_survives_deletion (cost : Nat → Nat) (xs : List Nat) (cur raw
     unfold saving at bound
     omega
 
+private theorem maxSaving_lt (cost : Nat → Nat) (cur raw : Nat) (xs : List Nat) (gain : Int)
+    (pos : 0 < gain) (each : ∀ a ∈ xs, (saving cost cur raw a : Int) < gain) :
+    (maxSaving cost cur raw xs : Int) < gain := by
+  induction xs with
+  | nil => simpa [maxSaving] using pos
+  | cons a xs ih =>
+    have head := each a (by simp)
+    have tail := ih (fun x hx => each x (List.mem_cons_of_mem _ hx))
+    change ((max (saving cost cur raw a) (maxSaving cost cur raw xs) : Nat) : Int) < gain
+    omega
+
+/-- For a non-Current raw winner, this is exactly the native R8-11 acceptance
+    test. Repetitions are separate positions and the empty support is allowed. -/
+theorem positive_iff_survives (cost : Nat → Nat) (xs : List Nat) (cur raw : Nat) :
+    0 < rejectMargin cost xs cur raw ↔
+    total cost xs raw < total cost xs cur ∧
+    ∀ i, i < xs.length → total cost (xs.eraseIdx i) raw < total cost (xs.eraseIdx i) cur := by
+  constructor
+  · exact positive_survives_deletion cost xs cur raw
+  · rintro ⟨full, deleted⟩
+    let gain : Int := (total cost xs cur : Int) - (total cost xs raw : Int)
+    have positive : 0 < gain := by dsimp [gain]; omega
+    have bound := maxSaving_lt cost cur raw xs gain positive (by
+      intro a ha
+      obtain ⟨i,hi,rfl⟩ := List.getElem_of_mem ha
+      have hc := erase_loss cost xs cur i hi
+      have hr := erase_loss cost xs raw i hi
+      have smaller := deleted i hi
+      unfold saving
+      dsimp [gain]
+      omega)
+    change 0 < gain - (maxSaving cost cur raw xs : Int)
+    omega
+
 theorem reject_sparse (cost : Nat → Nat) (h : R16.Hood) (s : (support h).length < 3) :
     reject cost h = select cost h := by simp [reject,s]
 
@@ -112,6 +146,14 @@ theorem margin_int64 (cost : Nat → Nat) (xs : List Nat) (cur raw : Nat)
   have cap := maxSaving_le_total cost xs cur raw
   unfold rejectMargin
   omega
+
+theorem cf10_margin_int64 (t : Table) (k cur raw : Nat) (xs : List Nat) (hk : k ≤ 8)
+    (ht : tableWithin t 4294967295) (hc : cur ≤ 32768) (hr : raw ≤ 32768) (n : xs.length ≤ 5)
+    (legal : ∀ a ∈ xs, a ≤ 32768) :
+    -(2^63 : Int) < rejectMargin (cf10 t k 15) xs cur raw ∧
+    rejectMargin (cf10 t k 15) xs cur raw < 2^63 :=
+  margin_int64 _ _ _ _ (machine_score_bound t k cur xs hk ht hc n legal)
+    (machine_score_bound t k raw xs hk ht hr n legal)
 
 theorem pps_signed_reconstruction (delta : Int) (cost : Nat → Nat) (h : R16.Hood)
     (q : Int) (cutoff : Nat) (bdpcm : Bool) :

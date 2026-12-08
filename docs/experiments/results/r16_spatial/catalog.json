@@ -549,6 +549,28 @@
       "flag": "-DTS_R16_REPLAY_QUANT=1",
       "program": "runs/ts_amp/sparse_quant_encoder/EncoderApp",
       "sha256": "c4dc3ac675f237324fdb303710bef430a2f43959a6a1fdf1540782bf3e9e27f7"
+    },
+    "pps_r8_diag": {
+      "commit": "82301edd861d0bf2aaafb441c2bd3f6ac45a63ff",
+      "binaries": {
+        "EncoderApp": "b70001d49b28130f58d95dc7e6f68b96cacc938da071af83fc475de059165381",
+        "DecoderApp": "7178f7fbc6713e505788f107dc77abc8e53e38770027d5fe0029b737f66722fd"
+      },
+      "flags": [
+        "TS_R16_FIXEDQ_REPLAY=1",
+        "TS_R16_REPLAY_QUANT=1"
+      ],
+      "purpose": "observe signed PPS, fixed CF10 table, raw winner, signed gain/margin, complete per-candidate scores, inverse/forward rank and ordered RDOQ trials"
+    },
+    "master_off_v9_binary": {
+      "commit": "82301edd861d0bf2aaafb441c2bd3f6ac45a63ff",
+      "binaries": {
+        "EncoderApp": "34e02a41841cf4d3e845597542f6e955992d25c01d14bb4c87ff0ff3768129de",
+        "DecoderApp": "5ab35271693ab3c3f73e071540e4da8b956c3f5f85724ba12fe44afd73d59d74"
+      },
+      "flags": [
+        "JVET_BJUT_TS_FIXED_PREDICTOR=0"
+      ]
     }
   },
   "recovery_20261208": {

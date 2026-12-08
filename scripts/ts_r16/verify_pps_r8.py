@@ -12,9 +12,9 @@ from results import ROOT, pictures, sha
 
 MODE = 'r16_pps_minimax_reject'
 MODULE = 'TSPred.PpsRegret'
-NAMES = ('raw_min', 'raw_feasible', 'pps_low', 'pps_high', 'positive_survives_deletion', 'reject_sparse',
-         'reject_bound', 'pps_legal_symbol', 'margin_int64', 'pps_signed_reconstruction', 'selected_minimax',
-         'machine_score_bound')
+NAMES = ('raw_min', 'raw_feasible', 'pps_low', 'pps_high', 'positive_survives_deletion', 'positive_iff_survives',
+         'reject_sparse', 'reject_bound', 'pps_legal_symbol', 'margin_int64', 'cf10_margin_int64',
+         'pps_signed_reconstruction', 'selected_minimax', 'machine_score_bound')
 
 
 def decode(exe, stream, mode, path, expected, observe=False):

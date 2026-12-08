@@ -1,0 +1,22 @@
+{
+  "public_defaults": {
+    "current": 0,
+    "r16_median": 1,
+    "r16_axial": 2,
+    "r16_rank2": 3,
+    "r16_median_syntax": 4,
+    "r16_median_quant": 5,
+    "r16_median_y": 6,
+    "r16_median_uv": 7,
+    "r16_median_inter": 8,
+    "r16_median_intra": 9,
+    "r16_median_ibc": 10,
+    "r16_median_nonibc": 11,
+    "r16_median_pps32": 12,
+    "r16_minimax_sparse_min": 13,
+    "r16_pps_minimax_reject": 14
+  },
+  "current_overrides": 15,
+  "master_off_runtime_rejections": 14,
+  "invalid_or_conflicting_builds_rejected": 4
+}
