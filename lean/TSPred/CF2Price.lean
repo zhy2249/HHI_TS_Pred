@@ -56,6 +56,27 @@ def rate (s : Site) (regular : Bool) (a : Nat) (full : Option GreaterFour := non
         (common+gt+rem,3+min 4 (m/2))
   else (32768*((if a=0 then 0 else 1)+riceBits s a),0)
 
+/-- Switching between the two regular price paths leaves ranks zero and one
+    exactly unchanged, including their regular-bin charge. -/
+theorem small_rank_price (s : Site) (a : Nat) (t : GreaterFour)
+    (small : encodeLevel s.predictor a ≤ 1) :
+    rate s true a (some t) = rate s true a none := by
+  by_cases z : encodeLevel s.predictor a = 0
+  · simp [rate,z]
+  · have one : encodeLevel s.predictor a = 1 := by omega
+    simp [rate,one]
+
+/-- This is the original sequential debit when a CF2-priced winner is
+    charged to a CF10 estimator for the next position. -/
+theorem full_bins (s : Site) (a : Nat) (t : GreaterFour) :
+    (rate s true a (some t)).2 =
+      (rate s true a none).2 + min 4 (encodeLevel s.predictor a / 2) := by
+  by_cases z : encodeLevel s.predictor a = 0
+  · simp [rate,z]
+  by_cases one : encodeLevel s.predictor a = 1
+  · simp [rate,one]
+  simp [rate,z,one]
+
 /-- The signed 32-bit subtraction precedes conversion to binary64. Its square
     has the same representation for either sign of the integer difference. Check the
     shift and integer bounds separately before comparing native observations. -/
@@ -65,32 +86,32 @@ def distortion (s : Site) (a : Nat) : Float :=
 
 def price (s : Site) (r : Nat) : Float := Float.ofBits s.lambda * r.toUInt64.toFloat
 
-def initial (s : Site) (cf2 : Bool) (round : Nat) : Trial :=
-  let bins := if cf2 && !s.last then 1 else 0
+def initial (s : Site) (regular : Bool) (round : Nat) : Trial :=
+  let bins := if regular && !s.last then 1 else 0
   if !s.last && round < 3 then
-    let z := price s (if cf2 then s.sig.1 else 32768)
+    let z := price s (if regular then s.sig.1 else 32768)
     ⟨0,(distortion s 0 + z).toBits,z.toBits,bins⟩
   else ⟨0,0x7fefffffffffffff,0,bins⟩
 
-def trial (s : Site) (cf2 : Bool) (a : Nat) (full : Option GreaterFour := none) : Trial :=
-  let (r,bins) := rate s cf2 a full
-  let z := if s.last then (0 : Float) else price s (if cf2 then s.sig.2 else 32768)
+def trial (s : Site) (regular : Bool) (a : Nat) (full : Option GreaterFour := none) : Trial :=
+  let (r,bins) := rate s regular a full
+  let z := if s.last then (0 : Float) else price s (if regular then s.sig.2 else 32768)
   let cost := distortion s a + price s r
-  ⟨a,(if cf2 then cost + z else cost).toBits,z.toBits,
-    bins + if cf2 && !s.last then 1 else 0⟩
+  ⟨a,(if regular then cost + z else cost).toBits,z.toBits,
+    bins + if regular && !s.last then 1 else 0⟩
 
 /-- Positive finite IEEE binary64 encodings are ordered by their unsigned
     bit pattern. Lower replaces the incumbent; equal retains the earlier trial. -/
 def keepBest (earlier later : Trial) : Trial :=
   if later.costBits.toNat < earlier.costBits.toNat then later else earlier
 
-def options (s : Site) (cf2 : Bool) (full : Option GreaterFour := none) : Trial × List Trial :=
+def options (s : Site) (regular : Bool) (full : Option GreaterFour := none) : Trial × List Trial :=
   let qs := levels s
   let round := qs.headD 0
-  (initial s cf2 round, if !s.last && round == 0 then [] else qs.map (fun a => trial s cf2 a full))
+  (initial s regular round, if !s.last && round == 0 then [] else qs.map (fun a => trial s regular a full))
 
-def winner (s : Site) (cf2 : Bool) (full : Option GreaterFour := none) : Trial :=
-  let (first,rest) := options s cf2 full
+def winner (s : Site) (regular : Bool) (full : Option GreaterFour := none) : Trial :=
+  let (first,rest) := options s regular full
   rest.foldl keepBest first
 
 private theorem step_le (x y : Trial) :
@@ -116,9 +137,9 @@ private theorem fold_le_member (x y : Trial) (xs : List Trial) (h : y ∈ xs) :
       exact Nat.le_trans (fold_le (keepBest x y) zs) (step_le x y).2
     · exact ih (keepBest x z) h
 
-theorem lowest_price (s : Site) (cf2 : Bool) (full : Option GreaterFour) (t : Trial)
-    (h : t ∈ (options s cf2 full).1 :: (options s cf2 full).2) :
-    (winner s cf2 full).costBits.toNat ≤ t.costBits.toNat := by
+theorem lowest_price (s : Site) (regular : Bool) (full : Option GreaterFour) (t : Trial)
+    (h : t ∈ (options s regular full).1 :: (options s regular full).2) :
+    (winner s regular full).costBits.toNat ≤ t.costBits.toNat := by
   rcases List.mem_cons.mp h with h | h
   · subst t; exact fold_le _ _
   · exact fold_le_member _ _ _ h
@@ -139,8 +160,8 @@ private theorem fold_from_list (x : Trial) (xs : List Trial) :
       · exact List.mem_cons.mpr (Or.inr (List.mem_cons.mpr (Or.inl (h.trans ey))))
     · exact List.mem_cons.mpr (Or.inr (List.mem_cons.mpr (Or.inr h)))
 
-theorem winner_is_offered (s : Site) (cf2 : Bool) (full : Option GreaterFour) :
-    winner s cf2 full ∈ (options s cf2 full).1 :: (options s cf2 full).2 := fold_from_list _ _
+theorem winner_is_offered (s : Site) (regular : Bool) (full : Option GreaterFour) :
+    winner s regular full ∈ (options s regular full).1 :: (options s regular full).2 := fold_from_list _ _
 
 theorem stable_tie (x y : Trial) (h : x.costBits = y.costBits) : keepBest x y = x := by
   simp [keepBest,h]

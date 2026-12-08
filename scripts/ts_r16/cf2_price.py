@@ -196,7 +196,7 @@ def report(args):
     with TemporaryDirectory() as tmp:
         audit=Path(tmp)/'Audit.lean'
         audit.write_text('import '+module+'\n'+''.join('#print axioms '+module+'.'+n+'\n'
-                         for n in ('lowest_price','winner_is_offered','stable_tie')))
+                         for n in ('lowest_price','winner_is_offered','stable_tie','small_rank_price','full_bins')))
         proofs=subprocess.check_output(['lake','env','lean',audit],cwd=lean,env=env,text=True)
         used={s.strip() for g in re.findall(r'depends on axioms: \[(.*?)\]',proofs) for s in g.split(',')}
         if not used <= {'propext','Quot.sound','Classical.choice'}:
