@@ -150,6 +150,13 @@
 #if JVET_BJUT_TS_R36_EXACT_OPT != 0 && JVET_BJUT_TS_R36_EXACT_OPT != 1
 #error TS R3/R6 exact optimization must be 0 or 1
 #endif
+// Exact specialization of the R8-11/17 predictor when P0 has at most two entries.
+#ifndef JVET_BJUT_TS_R8_PAIR_EXACT_OPT
+#define JVET_BJUT_TS_R8_PAIR_EXACT_OPT                      0
+#endif
+#if JVET_BJUT_TS_R8_PAIR_EXACT_OPT != 0 && JVET_BJUT_TS_R8_PAIR_EXACT_OPT != 1
+#error TS R8 pair exact optimization must be 0 or 1
+#endif
 // R7（TS-014，原名Rate estimator实验）：使用CG入口冻结的CABAC fractional-bit评分。
 // 0=不选择R7；1=R7-1/rate_raw：原R2-2仅更换评分，仍无强guard；
 // 2=R7-2/rate_guard：原R3-1(YUV)仅更换评分及G/H，保留候选、n<3回退和H>0 guard。

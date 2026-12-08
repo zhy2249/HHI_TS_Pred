@@ -11,6 +11,51 @@ struct R8Decision
   int64_t scores[21]{}, regrets[21]{}, gain = 0, margin = 0;
 };
 inline int r8Canonical(int p) { return p <= 1 ? 0 : p; }
+#if JVET_BJUT_TS_R8_PAIR_EXACT_OPT
+// Return -1 for the general multi-candidate path. The native CF10 table is
+// queried lazily, exactly as in the detailed decision on sparse support.
+template<class Cost>
+int r8PairPredictor(int parent, const int (&hood)[5], int limit, const Cost &cost)
+{
+  CHECK(parent != 11 && parent != 17, "Expected an R8 pair parent");
+  int nonzero = 0, v = 0;
+  bool multiple = false;
+  for (int a : hood)
+  {
+    CHECK(a < 0 || a > limit, "R8 magnitude out of range");
+    nonzero += a != 0;
+    if (a > 1)
+    {
+      multiple |= v != 0 && a != v;
+      v = a;
+    }
+  }
+  const int current = r8Canonical(std::max(hood[0], hood[1]));
+  if (nonzero < 3) { return nonzero == 2 && hood[0] && hood[1] ? current : 0; }
+  if (multiple) { return -1; }
+  if (!v) { return 0; }
+
+  const int64_t one = cost(1), two = cost(2), hit = v == 2 ? two : cost(v);
+  int64_t gain = 0, maxDelta = 0, minDelta = 0;
+  for (int a : hood)
+  {
+    if (!a) { continue; }
+    const int64_t delta = a == v ? hit - one : one - two;
+    gain += delta;
+    maxDelta = std::max(maxDelta, delta);
+    minDelta = std::min(minDelta, delta);
+  }
+  const int raw = gain > 0 ? v : gain < 0 ? 0 : current;
+  if (parent == 11)
+  {
+    // Only a nonzero raw winner against Current=0 can change the return value.
+    return raw != current && raw != 0 && gain <= maxDelta ? 0 : raw;
+  }
+  const int64_t risk0 = std::max<int64_t>(0, gain - minDelta);
+  const int64_t riskV = std::max<int64_t>(0, maxDelta - gain);
+  return riskV < risk0 ? v : risk0 < riskV ? 0 : raw;
+}
+#endif
 inline bool r8TieLess(int a, int b, int current)
 {
   const auto rank = [&](int p) { return p == current ? 0 : p == 0 ? 1 : 2; };

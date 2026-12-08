@@ -618,7 +618,7 @@ public:
     if (policy == TsFixedPrediction::r16MinimaxSparseMin)
       return {r8PredictionTS(17, scanPos, coeff, true).predictor, 0};
     if (policy == TsFixedPrediction::r16PpsMinimaxReject)
-      return {r8PredictionTS(m_tsR16UseReject ? 11 : 17, scanPos, coeff).predictor, 0};
+      return {r8PredictorOnlyTS(m_tsR16UseReject ? 11 : 17, scanPos, coeff), 0};
     const auto &point = m_scan[scanPos];
     const TCoeff *here = coeff + point.idx;
     const int stride = int(m_width);
@@ -753,6 +753,22 @@ public:
     };
     return TsFixedPrediction::rateDecision(std::max(a[0],a[1]), nz, n, cost);
   }
+  int r8PredictorOnlyTS(int publicMode, int scanPos, const TCoeff *coeff) const
+  {
+#if JVET_BJUT_TS_R8_PAIR_EXACT_OPT
+    if (publicMode == 11 || publicMode == 17)
+    {
+      int hood[5];
+      r13SupportTS(scanPos, coeff, hood);
+      const auto cost = [&](int a) {
+        return tsRateTable(int(hood[0] != 0) + int(hood[1] != 0)).cost(a, m_tsRice, m_maxLog2TrDynamicRange);
+      };
+      const int p = TsFixedPrediction::r8PairPredictor(publicMode, hood, 1 << m_maxLog2TrDynamicRange, cost);
+      if (p >= 0) { return p; }
+    }
+#endif
+    return r8PredictionTS(publicMode, scanPos, coeff).predictor;
+  }
   TsFixedPrediction::R8Decision r8PredictionTS(int publicMode, int scanPos, const TCoeff *coeff,
                                                bool sparseAxialMin = false) const
   {
@@ -856,7 +872,7 @@ public:
     if (TsFixedPrediction::r8(mode))
     {
       if (m_bdpcm != BdpcmMode::NONE) { return -1; }
-      return r8PredictionTS(TsFixedPrediction::r8PublicMode(mode), scanPos, coeff).predictor;
+      return r8PredictorOnlyTS(TsFixedPrediction::r8PublicMode(mode), scanPos, coeff);
     }
     if (TsFixedPrediction::rateMode(mode))
     {

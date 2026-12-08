@@ -575,6 +575,8 @@ inline void announce()
     // Retain legacy identity/schema for existing log readers and results.
     std::printf("TS RATE revision=RATE-20260924-v1; mode=%d; CG-entry-frozen-CABAC; full-regular-local-model; anchor=current\n", mode() - 31);
   }
+  if (mode() == r16PpsMinimaxReject || r8PublicMode(mode()) == 11 || r8PublicMode(mode()) == 17)
+    std::printf("TS R8 pair-exact=%d; parents=11,17; candidates=identical\n", JVET_BJUT_TS_R8_PAIR_EXACT_OPT);
   if (r8(mode()))
   {
     const int m = r8PublicMode(mode());
