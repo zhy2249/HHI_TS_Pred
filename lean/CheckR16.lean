@@ -48,6 +48,7 @@ def main : IO Unit := do
   let mut bdpcm := false
   let mut luma := true
   let mut cu := CuKind.intra
+  let mut ppsDelta : Int := 0
   let mut coeffs : Array Nat := #[]
   let mut seen : Array Bool := #[]
   let mut blocks := 0
@@ -78,7 +79,14 @@ def main : IO Unit := do
         | "4" => pure .syntaxOnly | "5" => pure .quantOnly
         | "6" => pure .lumaOnly | "7" => pure .chromaOnly
         | "8" => pure .interOnly | "9" => pure .intraOnly
-        | "10" => pure .ibcOnly | "11" => pure .nonIbcOnly | _ => fail "unknown profile"
+        | "10" => pure .ibcOnly | "11" => pure .nonIbcOnly | "12" => pure .pps32
+        | _ => fail "unknown profile"
+      let (kind, delta) ← if profile == .pps32 then
+        match kind with
+        | [k, value] => do pure ([k], ← sint value)
+        | _ => fail "missing CU kind or signed PPS delta"
+        else pure (kind, (0 : Int))
+      ppsDelta := delta
       cu ← match kind with
         | [] => if (← nat id) >= 8 then fail "missing CU kind" else pure .intra
         | ["0"] => pure .inter | ["1"] => pure .intra
@@ -108,8 +116,8 @@ def main : IO Unit := do
       let signedCut ← sint cut
       let cutoff := signedCut.toNat
       let hood := hoodAt (fun i => coeffs[i]!) w (k%w) (k/w)
-      let act := profileAction profile false active hood luma cu
-      let trial := profileAction profile true active hood luma cu
+      let act := profileAction profile false active hood luma cu ppsDelta
+      let trial := profileAction profile true active hood luma cu ppsDelta
       if trial.p != (← nat quantPred) || trial.protectOne != (quantProtect == "1") then
         fail s!"trial mismatch at block {blocks}, row {fields}"
       let m := forward act q.natAbs cutoff bdpcm

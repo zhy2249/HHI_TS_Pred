@@ -8,9 +8,9 @@
 namespace R16FixedQ
 {
 using Action = TsFixedPrediction::MagnitudeAction;
-constexpr std::array<const char *, 8> sources = {
+constexpr std::array<const char *, 9> sources = {
   "current", "r16_median", "r16_axial", "r16_rank2", "r16_median_inter", "r16_median_intra",
-  "r16_median_ibc", "r16_median_nonibc"
+  "r16_median_ibc", "r16_median_nonibc", "r16_median_pps32"
 };
 
 inline bool enabled()
@@ -88,6 +88,7 @@ public:
     if (m_native == 5) { nativeAction = kind == MODE_INTRA ? 1 : 0; }
     if (m_native == 6) { nativeAction = kind == MODE_IBC ? 1 : 0; }
     if (m_native == 7) { nativeAction = kind != MODE_IBC ? 1 : 0; }
+    if (m_native == 8) { nativeAction = 26 + tu.cu->slice->m_pps->m_picInitQPMinus26 >= 32 ? 1 : 0; }
     auto &total = m_totals[comp][kind];
     std::array<uint64_t, 4> rates{};
     for (size_t i = 0; i < actions.size(); ++i)

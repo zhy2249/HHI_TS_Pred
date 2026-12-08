@@ -15,16 +15,20 @@ int main()
   XuPool pool;
   CodingStructure cs(pool);
   SPS sps;
+  PPS pps;
   Slice slice;
   cs.sps = &sps;
+  cs.pps = &pps;
   cs.slice = &slice;
   slice.m_sps = &sps;
+  slice.m_pps = &pps;
   sps.m_dualITree = false;
   sps.m_bitDepths[ChannelType::LUMA] = sps.m_bitDepths[ChannelType::CHROMA] = 10;
   int w, h, component, qp, rice, bd, tsrcOff, ts, cuMode, intraSlice;
   unsigned blocks = 0;
   while (std::cin >> w >> h >> component >> qp >> rice >> bd >> tsrcOff >> ts >> cuMode >> intraSlice)
   {
+    if (mode() == r16Pps32) { CHECK(!(std::cin >> pps.m_picInitQPMinus26), "Missing PPS initial QP delta"); }
     CHECK(w < 2 || h < 2 || w > 32 || h > 32 || (w & (w-1)) || (h & (h-1)) ||
           component < 0 || component > 2 || bd < 0 || bd > 2 || rice < 1 || rice > 8 ||
           cuMode < MODE_INTER || cuMode >= NUMBER_OF_PREDICTION_MODES, "Invalid fixture");
@@ -100,7 +104,9 @@ int main()
       binDec.finish();
     }
     std::cout << "T " << w << ' ' << h << ' ' << mode()-132 << ' ' << bd << ' ' << tsrcOff << ' ' << ts
-              << ' ' << component << ' ' << (1 << enc.log2CGSize()) << ' ' << cuMode << '\n';
+              << ' ' << component << ' ' << (1 << enc.log2CGSize()) << ' ' << cuMode;
+    if (mode() == r16Pps32) { std::cout << ' ' << pps.m_picInitQPMinus26; }
+    std::cout << '\n';
     for (int s = 0; s < w*h; ++s)
     {
       const int pos = enc.blockPos(s), x = pos % w, y = pos / w;

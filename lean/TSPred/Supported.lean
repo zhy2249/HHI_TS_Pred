@@ -72,7 +72,7 @@ def choose (r : Rule) (rank2 active : Bool) (h : Hood) : Action :=
 
 inductive Profile where
   | median | axial | rank2 | syntaxOnly | quantOnly | lumaOnly | chromaOnly | interOnly | intraOnly
-  | ibcOnly | nonIbcOnly
+  | ibcOnly | nonIbcOnly | pps32
   deriving DecidableEq, Repr
 
 inductive CuKind where
@@ -82,13 +82,14 @@ inductive CuKind where
 /-- Target TU flag is transform skip, TS residual syntax enabled, BDPCM off.
     The two ablations independently select the quantizer or syntax role. -/
 def profileAction (profile : Profile) (quantTrial target : Bool) (h : Hood) (luma : Bool := true)
-    (cu : CuKind := .intra) : Action :=
+    (cu : CuKind := .intra) (ppsInitMinus26 : Int := 0) : Action :=
   let roleEnabled := if quantTrial then profile != .syntaxOnly else profile != .quantOnly
   let componentEnabled := (profile != .lumaOnly || luma) && (profile != .chromaOnly || !luma)
   let cuEnabled := (profile != .interOnly || cu == .inter) && (profile != .intraOnly || cu == .intra) &&
     (profile != .ibcOnly || cu == .ibc) && (profile != .nonIbcOnly || cu != .ibc)
+  let ppsEnabled := profile != .pps32 || decide (32 ≤ ppsInitMinus26 + 26)
   choose (if profile = .axial then .axial else .median) (profile == .rank2)
-    (target && roleEnabled && componentEnabled && cuEnabled) h
+    (target && roleEnabled && componentEnabled && cuEnabled && ppsEnabled) h
 
 theorem syntax_only_roles (h : Hood) (target : Bool) :
     profileAction .syntaxOnly true target h = ⟨max h.l h.u, false⟩ ∧
@@ -122,6 +123,16 @@ theorem ibc_partition (trial target luma : Bool) (h : Hood) (cu : CuKind) :
     profileAction (if cu = .ibc then .nonIbcOnly else .ibcOnly) trial target h luma cu =
       ⟨max h.l h.u, false⟩ := by
   cases cu <;> cases trial <;> simp [profileAction, choose, effective]
+
+/-- Both roles use the signed field from the active picture parameter set. The
+    integer threshold in the implementation and the PPS initial-QP test coincide. -/
+theorem pps32_roles (trial target luma : Bool) (h : Hood) (cu : CuKind) (delta : Int) :
+    profileAction .pps32 trial target h luma cu delta =
+      (if 6 ≤ delta then profileAction .median trial target h luma cu
+       else ⟨max h.l h.u, false⟩) := by
+  have bound : 32 ≤ delta + 26 ↔ 6 ≤ delta := by omega
+  by_cases enabled : 6 ≤ delta <;> cases trial <;>
+    simp [profileAction, choose, effective, bound, enabled]
 
 theorem choose_bound (r : Rule) (rank2 active : Bool) (h : Hood) :
     (choose r rank2 active h).p ≤ max h.l h.u := by

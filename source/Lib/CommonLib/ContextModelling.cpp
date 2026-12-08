@@ -157,7 +157,8 @@ CoeffCodingContext::CoeffCodingContext(const TransformUnit &tu, CompID component
                   && (r16Policy != TsFixedPrediction::r16InterOnly || tu.cu->predMode == MODE_INTER)
                   && (r16Policy != TsFixedPrediction::r16IntraOnly || tu.cu->predMode == MODE_INTRA)
                   && (r16Policy != TsFixedPrediction::r16IbcOnly || tu.cu->predMode == MODE_IBC)
-                  && (r16Policy != TsFixedPrediction::r16NonIbcOnly || tu.cu->predMode != MODE_IBC);
+                  && (r16Policy != TsFixedPrediction::r16NonIbcOnly || tu.cu->predMode != MODE_IBC)
+                  && (r16Policy != TsFixedPrediction::r16Pps32 || tu.cu->slice->m_pps->m_picInitQPMinus26 >= 32 - 26);
   if(TsFixedPrediction::r15(TsFixedPrediction::mode()) && tu.mtsIdx[component]==MtsType::SKIP &&
      !tu.cu->slice->m_tsResidualCodingDisabledFlag && bdpcm==BdpcmMode::NONE)
     { m_tsR15Mode=TsFixedPrediction::r15PublicMode(TsFixedPrediction::mode()); }

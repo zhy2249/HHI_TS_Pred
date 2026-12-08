@@ -32,6 +32,7 @@
 | 9 | r16_median_intra | 仅 `MODE_INTRA` 的 CU 用 M | 同一 CU 门控；IBC、帧间和调色板走 H |
 | 10 | r16_median_ibc | 仅 `MODE_IBC` 的 CU 用 M | 同一 CU 门控 |
 | 11 | r16_median_nonibc | 除 `MODE_IBC` 外的 CU 用 M | 同一 CU 门控，与 10 号互补 |
+| 12 | r16_median_pps32 | 当前 PPS 的初始 QP ≥32 用 M，否则用 H | 同一 PPS 门控，使用已传输的有符号 `pps_init_qp_minus26` |
 
 实现用 `clamp(D,min(L,U),max(L,U))` 求 M。R16-3 的逆操作保留 0、1，把 2 还原成 H，3 至 H 各减一。纯旁路编码原幅度。BDPCM、普通变换和关闭 TS 残差语法沿用对应路径。作用域由 TU 与分量在两端确定，只有测试程序的固定配置需要带外匹配，码流内新增模式位为 0。接收方必须预先获知实验模式，跨配置的外部协商开销不在本批码流统计内。单独启用量化侧的 5 号可用原始 Current 解码器解码，4 号可用完整中值解码器解码，均作了独立实测。[C++ 决策与映射](../../source/Lib/CommonLib/ContextModelling.h) · [TU 作用域](../../source/Lib/CommonLib/ContextModelling.cpp) · [编译开关](../../source/Lib/CommonLib/TypeDef.h)
 
@@ -118,6 +119,8 @@ RaceHorses 150 帧的四个本地 Current 码率和 Y/U/V PSNR 元组均与修�
 根据完整 RaceHorses 的 TS 块数随 QP 从 2,885 个降至 34 个，增加一项无需新增编码的工作点筛选。在 BlowingBubbles 完整曲线到齐前固定两种互补策略，仅在 QP22/27 用 M 或仅在 QP32/37 用 M，其余点用 Current。每个 QP 的码流独立编解码，因此可按工作点选取实际测量值并重新积分。各点的码流散列单列。这个实验只考察整条码流预先选择带外模式的情况，逐图或逐 CU 随 QP 切换需要独立编解码。四条三帧素材和 RaceHorses 的全模式结果此前已可见，BlowingBubbles 保留作完整长度复核。[四点重新积分](../../scripts/ts_r16/operating_points.py)
 
 另一条假设是每个目标 TU 用一个旁路标志选择 Current 或 M。对已经选好的 TU，分别从真实入口计算两个分数，取较小者，再加一个等概率旁路 bin。这个事后选择器在两种既定映射中给出了该 TU 的最低估计代价。相对于 Current，在 BasketballPass、BQSquare、BasketballDrill、KristenAndSara 的 Current 源码流上，即使允许逐 TU 取较小者，四 QP 合计仍分别多花 96.6、679.9、757.3、229.9 比特。对 M 源流，相对于其原有 M 映射也都要多花比特。由此搁置“对每个 TU 固定付一位”的显式标志。只对部分块信令、按上下文编码标志及让新状态传播至下一 TU，成本模型各不相同。[带开销的逐序列和 CU 上界](results/r16_spatial/fixedq_oracle_prefix.csv)
+
+低 QP 策略在 BasketballDrill、KristenAndSara、完整 RaceHorses 上为 +0.0725%、+0.0884%、+0.1152%。互补的高 QP 策略分别为 −0.2492%、+0.2332%、−0.0312%。把高 QP 策略登记为 R16-12。在编码器和解码器中均比较当前 PPS 字段与 6，在所测低延时 GOP8 配置下，默认 PPS 初始 QP 等于命令行工作点。新验证预先选定 C 类 RaceHorsesC 和 E 类 Johnny，各编 I 图像和一个完整 GOP，共九帧，Current 与 R16-12 各自独立编码全部四个 QP。两条此前均未用于 R16 的闭环开发。开发集的另八条实编码流用于与选取的原始 QP 码流逐字节核对。依据两条新序列和仍在编码的完整 BlowingBubbles 检验高 QP 的方向性，可重复的跨素材收益才有理由扩大正式批次。PPS 切换、RPR 或其它 GOP 配置按实际 PPS 字段执行，本文的 QP 码流选取只适用于已核验的一致工作点。
 
 ## 量化候选的额外实验
 

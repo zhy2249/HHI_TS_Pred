@@ -15,7 +15,7 @@ AXIOMS = (
     'median_l1', 'greatest_supported', 'upper_bound', 'choose_bound', 'rank2_slots',
     'unmap_map', 'map_unmap', 'inverse_forward', 'forward_inverse', 'legal_symbol', 'zero_iff',
     'join_split', 'synchronized_step', 'scan_roundtrip', 'signed_reconstruction',
-    'syntax_only_roles', 'quant_only_roles', 'component_roles', 'cu_roles', 'ibc_partition', 'quant_candidates_nodup', 'quant_candidates_legal', 'pass_one_fits', 'pass_one_budget', 'pass_two_budget', 'group_budget', 'extra_preserves', 'extra_nodup', 'extra_new_legal', 'change_requires_strict', 'spatial_precedes', 'offset_precedes',
+    'syntax_only_roles', 'quant_only_roles', 'component_roles', 'cu_roles', 'ibc_partition', 'pps32_roles', 'quant_candidates_nodup', 'quant_candidates_legal', 'pass_one_fits', 'pass_one_budget', 'pass_two_budget', 'group_budget', 'extra_preserves', 'extra_nodup', 'extra_new_legal', 'change_requires_strict', 'spatial_precedes', 'offset_precedes',
 )
 
 
@@ -54,7 +54,7 @@ def compile_switches(tmp):
         require('master is OFF' in run([probe], mode=name, expected=False), 'master gate')
     for flags, diagnostic in [
         (['-DJVET_BJUT_TS_R16_MODE=-1'], 'Invalid TS R16 mode'),
-        (['-DJVET_BJUT_TS_R16_MODE=12'], 'Invalid TS R16 mode'),
+        (['-DJVET_BJUT_TS_R16_MODE=13'], 'Invalid TS R16 mode'),
         (['-DJVET_BJUT_TS_R16_MODE=1', '-DJVET_BJUT_TS_FIXED_PREDICTOR=0'], 'exclusive compiled default'),
         (['-DJVET_BJUT_TS_R16_MODE=1', '-DJVET_BJUT_TS_R8_MODE=16'], 'exclusive compiled default'),
     ]:
@@ -71,7 +71,7 @@ def altered_by_component(transcript):
         if fields[0] == 'T':
             width, height = map(int, fields[1:3])
             component = ('Y','U','V')[int(fields[7])]
-            kind = ('inter','intra','ibc','palette')[int(fields[9])] if len(fields) == 10 else None
+            kind = ('inter','intra','ibc','palette')[int(fields[9])] if len(fields) >= 10 else None
             state = [0] * (width*height)
         elif fields[0] == 'C':
             _, index, signed, prediction, protect, cutoff, mapped, *_ = fields
@@ -98,6 +98,26 @@ def native_replay(runs, corpus, tmp):
     gate_binaries = {'r16_median_inter':'release_v5', 'r16_median_intra':'release_v5',
                      'r16_median_ibc':'release_v6', 'r16_median_nonibc':'release_v6'}
     for mode in R16_MODE_NUMBERS:
+        if mode == 'r16_median_pps32':
+            checks = {}
+            # Keep CU QP and slice type unchanged while moving the signed PPS
+            # field across the decision boundary and its configured extrema.
+            for delta in (-14, 5, 6, 37):
+                rows = []
+                for line in cu_vectors.splitlines():
+                    fields = line.split()
+                    fields.insert(10, str(delta))
+                    rows.append(' '.join(fields))
+                native = run([runs/'release_v7/TsR16Replay'], mode=mode, data='\n'.join(rows)+'\n')
+                transcript = tmp/f'pps_delta_{delta}.native'
+                transcript.write_text(native)
+                result = run(checker, cwd=LEAN, data=native).strip()
+                require(result.startswith('PASS blocks=327 positions=42732'), f'PPS fixtures {delta}')
+                changes, _ = altered_by_component(native)
+                require(all((n > 0) == (delta >= 6) for n in changes.values()), f'PPS gate {delta}')
+                checks[delta] = dict(result=result, regular_symbol_changes=changes, transcript_sha256=sha(transcript))
+            report[mode] = checks
+            continue
         gated = mode in gate_binaries
         binary = runs/gate_binaries.get(mode,'replay_budget')/'TsR16Replay'
         native = run([binary], mode=mode, data=cu_vectors if gated else vectors)

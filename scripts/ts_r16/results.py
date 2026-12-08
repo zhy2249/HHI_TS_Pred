@@ -42,6 +42,10 @@ PANELS = {
     'transfer_components3': (3, ('BasketballDrill','KristenAndSara'), (
         ('current','transfer','release_v1'),('r16_median','transfer','release_v1'),
         ('r16_median_y','transfer_components','release_v4'),('r16_median_uv','transfer_components','release_v4'))),
+    'dev_pps3': (3, ('BasketballPass','BQSquare'), (
+        ('current','dev/current','anchor'), ('r16_median_pps32','dev/pps','release_v7'))),
+    'independent_pps9': (9, ('RaceHorsesC','Johnny'), (
+        ('current','independent_pps','release_v7'), ('r16_median_pps32','independent_pps','release_v7'))),
     'extra3': (3, ('BasketballPass','BQSquare'), (
         ('current','dev/current','anchor'), ('r16_median','dev/r16','release_v1'),
         ('current_extra','dev/level_apply','level_apply_binary'),('median_extra','dev/level_apply','level_apply_binary'))),
