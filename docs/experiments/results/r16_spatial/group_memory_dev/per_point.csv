@@ -1,0 +1,9 @@
+sequence,qp,tus,groups,informative_tus,tus_with_later_difference,later_different_groups,sticky_switched_different_groups,sticky_minus_17_q15,bound_minus_17_q15,oracle_minus_17_q15,previous_minus_17_q15
+BasketballPass,22,53,145,4,0,0,0,0,0,0,0
+BasketballPass,27,34,157,4,0,0,0,0,0,-94269,0
+BasketballPass,32,13,58,3,0,0,0,0,0,-82959,0
+BasketballPass,37,8,52,0,0,0,0,0,0,0,0
+BQSquare,22,416,1824,35,4,4,1,-25619,-58041,-624898,0
+BQSquare,27,247,1206,24,1,1,0,0,0,-569791,0
+BQSquare,32,193,866,27,0,0,0,0,0,-466802,0
+BQSquare,37,143,437,18,1,1,1,116780,0,-348860,0

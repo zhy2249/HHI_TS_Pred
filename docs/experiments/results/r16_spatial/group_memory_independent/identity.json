@@ -1,0 +1,13 @@
+{
+  "scope": "prior informative CG, frozen ranks and entry prices",
+  "checked": "PASS TU=884 CG=6407",
+  "proofs": [
+    "'TSPred.R8Minimax.GroupParents.history_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.GroupParents.remember_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.GroupParents.previous_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.GroupParents.hindsight_le_history' depends on axioms: [propext, Quot.sound]"
+  ],
+  "capture_sha256": "c2ae8fbde418c44514b5787b2d1570620b3e9a1188a2c0b5490e9fa12a4e3d0e",
+  "transcript_sha256": "bdc04cdd67b0018de5d68b972e2f8b159fd756a788a68a23ab8e27673c1d7908",
+  "corrupted_bound_rejected": true
+}

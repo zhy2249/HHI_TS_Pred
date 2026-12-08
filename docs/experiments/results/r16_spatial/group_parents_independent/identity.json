@@ -1,0 +1,110 @@
+{
+  "scope": "frozen q, actual regular cutoff, previous completed CG only",
+  "decoder_sha256": "461e92bcdd3fc9fb93553b8ea6c224c45f7240de14007eb1004806eebcc55351",
+  "source_commit": "4de26bc",
+  "previous_identity_sha256": "26cabef6986b3a8e137c72bb67627bf8f136fc27298f31210cd79dc752e46bd2",
+  "transcript_sha256": "bdc04cdd67b0018de5d68b972e2f8b159fd756a788a68a23ab8e27673c1d7908",
+  "checked": "PASS TU=884 CG=6407 different_ranks=54 cutoff_2=2 cutoff_10=52",
+  "proofs": [
+    "'TSPred.R8Minimax.GroupParents.causal' depends on axioms: [propext]",
+    "'TSPred.R8Minimax.GroupParents.previous_group' does not depend on any axioms",
+    "'TSPred.R8Minimax.GroupParents.reset_and_tie' depends on axioms: [propext]",
+    "'TSPred.R8Minimax.GroupParents.oracle_le' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.GroupParents.oracle_le_static' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.GroupParents.counterexample' does not depend on any axioms"
+  ],
+  "rejected_corruption": [
+    "CG choice",
+    "CF price"
+  ],
+  "captures": [
+    {
+      "sequence": "RaceHorsesC",
+      "qp": 22,
+      "frames": 9,
+      "log_sha256": "437f680f7fa6bb9b9d516b1ece881cb845b9aa6f208f5c539a1e6574b2952b61",
+      "stream_sha256": "4335fc76b4fd59840800e91173259402b3e01671300810b97b1784dcb355910f",
+      "old_log_sha256": "a7f51a36873c8edcd323cb26a37bf93c01d1677d3e01ef6347e7f91c7e30fa4c",
+      "tus": 511,
+      "regular_nonzeros": 2818,
+      "different_ranks": 33
+    },
+    {
+      "sequence": "RaceHorsesC",
+      "qp": 27,
+      "frames": 9,
+      "log_sha256": "1ad3d66296bd774ea573e3fc0855a629d81f5d9976008dc4307f869a8f38c4a3",
+      "stream_sha256": "d3b7d34511eb7a03b0c062593fbacd7c8b5e9d95543376cf2400e85f80eaa745",
+      "old_log_sha256": "7fffbc68363ba4281ecf6f3cba13ec15a7cf4d265ffb922ba33521f5cd0db8ab",
+      "tus": 197,
+      "regular_nonzeros": 937,
+      "different_ranks": 10
+    },
+    {
+      "sequence": "RaceHorsesC",
+      "qp": 32,
+      "frames": 9,
+      "log_sha256": "bb2e7d3c88e7e3d13c12ec876e6a5c30fea3a86aa2ce8bcf6377f5fb12883e8f",
+      "stream_sha256": "7450c90ca3662993af881c94c8378736184474a62b2204551471ea329fdeb511",
+      "old_log_sha256": "66324667ccc0b9d6478a21c8b484fc08fb0e07a42c6a78a2c43083aa6b8f792a",
+      "tus": 59,
+      "regular_nonzeros": 305,
+      "different_ranks": 5
+    },
+    {
+      "sequence": "RaceHorsesC",
+      "qp": 37,
+      "frames": 9,
+      "log_sha256": "a852de86db3eba22d145ea8e41f9cae4f543341116eaaf9dfe87cf0498f43ed2",
+      "stream_sha256": "eff3fc0584125dc31f89cbd39320185d0d64514ccaba5e6c91e71605da627833",
+      "old_log_sha256": "ca2d60df46c3506eace05163e9db5361e06a40f785f3571a7573a9b5d5c3d38a",
+      "tus": 40,
+      "regular_nonzeros": 162,
+      "different_ranks": 1
+    },
+    {
+      "sequence": "Johnny",
+      "qp": 22,
+      "frames": 9,
+      "log_sha256": "151ad3ed870b27aae801040a3518b4dea5ee782de770af4982713a910e8a5a08",
+      "stream_sha256": "6e220a26b9700bc02dcb8aa12316ff4c843db12f1f62b896dcbee2942f5a62f4",
+      "old_log_sha256": "461362616f46ca3f7936efd0fcbf1c79dd8f56fc767ac26fb8bbd6f4b97dc0c2",
+      "tus": 39,
+      "regular_nonzeros": 135,
+      "different_ranks": 1
+    },
+    {
+      "sequence": "Johnny",
+      "qp": 27,
+      "frames": 9,
+      "log_sha256": "10a06ba822da8ec80774b8fc3cf624e42b50ae9ae2ebec5778dba4ccdc589765",
+      "stream_sha256": "f5e78b8ed34207073601cb4dfde98c16752cc0b6919b1f07c271040e773f722d",
+      "old_log_sha256": "4a51d66f20123e09cf0cc00822b51915bf95ac06155690e2866d323820ca8b09",
+      "tus": 20,
+      "regular_nonzeros": 110,
+      "different_ranks": 4
+    },
+    {
+      "sequence": "Johnny",
+      "qp": 32,
+      "frames": 9,
+      "log_sha256": "7fec9b423dae25629e870570f98d2327fc1e22681d065b0ccb3de14c18e34552",
+      "stream_sha256": "dd34d55bcf0f9d78cdb90cfcf42824b4e090f598cf2e1c08267fc24ee6c3606e",
+      "old_log_sha256": "e817ff12c12f9ca2ae8707bd2c3815f54cc78aa3ae516a4473f284611d427883",
+      "tus": 11,
+      "regular_nonzeros": 47,
+      "different_ranks": 0
+    },
+    {
+      "sequence": "Johnny",
+      "qp": 37,
+      "frames": 9,
+      "log_sha256": "1deff8071002bc84e737e7638dff9129830b3dd51f51240d4e6ff5d861441a3b",
+      "stream_sha256": "b4552e829332c310bcaae0375c7de8d4e5cd01eb6193a3ce10c3bd91b0544d12",
+      "old_log_sha256": "cb994a592cf2dc6efbe1e71aee28807bc29cfe372b91e7c9f94b0b90e76294e9",
+      "tus": 7,
+      "regular_nonzeros": 41,
+      "different_ranks": 0
+    }
+  ]
+}

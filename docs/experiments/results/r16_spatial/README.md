@@ -7,6 +7,8 @@
 | [18:24 新到 RE1 完整 CE](re1_received_ce/ce_overview.csv) · [R8-17 七序列](re1_received_ce/leader_sequences.csv) · [原件和执行指纹](re1_received_ce/identity.json) | 重新验收的独立站点批次，20 组 560 点。相对同一修复版 Current 的当前最低均值 |
 | [60 个完整方法](re1_received_ce/complete_ce_60.csv) · [两种父方法的工作点组合](re1_halves/groups.csv) · [逐序列](re1_halves/sequences.csv) · [逐 QP](re1_halves/qp_bdrate.csv) · [逐点父程序计时](re1_halves/parent_times.csv) | 1,680 个站点实测点的固定版本排名；两种预定组合来自父程序的完整已编码曲线 |
 | [R16-12 独立九帧曲线](independent_pps9/sequence_bdrate.csv) · [原生遍界与 PPS](fixedq_independent_pps9/per_stream.csv) · [两种局部选择的真实符号代价](parent_costs_independent/per_sequence.csv) | RaceHorsesC、Johnny 各 QP22/27/32/37 |
+| [16 种四点父分配](parent_masks/uniform.csv) · [留一与事后下界](parent_masks/groups.csv) · [D 开发点迁移](mask_dev3/sequences.csv) | 56 个已编码父点，分别报告设计集、按序列留一和跨素材验证 |
+| [相邻 CG 策略的机会](group_parents_dev/per_sequence.csv) · [保留历史的可达界](group_memory_dev/per_sequence.csv) · [九帧条件界](group_memory_independent/per_sequence.csv) | 原生逐 CG 顺序、全部变秩位置的真实 Q15 CF2/CF10 差分、Lean 因果模型和回放 |
 | [精确二候选求值](binary_verification.json) | 16 项 Lean 性质、1,773 个真实状态和 230,400 个合成状态；C++ 两父决策、原生价格查询数和边界条件 |
 | [R16-13 稠密与稀疏、真实 TS-RDOQ 差分](minimax_sparse_verification.json) · [v8 发布兼容性](compat_v8.json) · [v9 模式开关矩阵](switches_v9.json) · [v9 共用语法验证](verification_v9.json) | 本地构建、开关和模型核验；按配置提供源程序与码流指纹 |
 | [非零位置分支比较](parent_costs_dev/per_sequence.csv) · [按分量及实际遍界](parent_costs_dev/strata.csv) | 控制流为实编 R8-17，冻结最终量化值和组入口代价，对照稠密分支中 R8-11 与 R8-17 的不同作用 |

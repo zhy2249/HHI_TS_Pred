@@ -70,4 +70,62 @@ theorem oracle_le_static (gs : List Group) (useReject : Bool) :
 theorem counterexample :
     paid false [⟨9,1⟩,⟨1,9⟩] > ([⟨9,1⟩,⟨1,9⟩].map (charge false)).sum := by decide
 
+
+/-- Hold the previous choice across groups where the completed prices agree. -/
+def remember (state : Bool) (g : Group) :=
+  if g.minimax = g.reject then state else next g
+
+def runPolicy (step : Bool → Group → Bool) (start : Bool) : List Group → Nat
+  | [] => 0
+  | g::gs => charge start g + runPolicy step (step start g) gs
+
+/-- The first non-tie is observed only after it has been coded. A clairvoyant
+    decision on subsequent groups gives a lower bound for the stated policy class. -/
+def afterFirst (seen : Bool) : List Group → Nat
+  | [] => 0
+  | g::gs => (if seen then min g.minimax g.reject else g.minimax) +
+            afterFirst (seen || g.minimax != g.reject) gs
+
+theorem history_bound (step : Bool → Group → Bool)
+    (quiet : ∀ g : Group, g.minimax = g.reject → step false g = false)
+    (gs : List Group) (seen state : Bool) (init : seen = false → state = false) :
+    afterFirst seen gs ≤ runPolicy step state gs := by
+  induction gs generalizing seen state with
+  | nil => simp [afterFirst,runPolicy]
+  | cons g gs ih =>
+    simp only [afterFirst,runPolicy]
+    apply Nat.add_le_add
+    · cases seen with
+      | false => simp [init rfl,charge]
+      | true =>
+        cases state <;> simp only [charge,Bool.false_eq_true,↓reduceIte] <;> omega
+    · apply ih
+      intro hn
+      have none := (Bool.or_eq_false_iff.mp hn).1
+      have equal : g.minimax = g.reject := by simpa using (Bool.or_eq_false_iff.mp hn).2
+      rw [init none]
+      exact quiet g equal
+
+theorem remember_bound (gs : List Group) :
+    afterFirst false gs ≤ runPolicy remember false gs :=
+  history_bound remember (fun g eq => by simp [remember,eq]) gs false false (fun _ => rfl)
+
+theorem previous_bound (gs : List Group) : afterFirst false gs ≤ paid false gs := by
+  have fold (xs : List Group) (s : Bool) : runPolicy (fun _ => next) s xs = paid s xs := by
+    induction xs generalizing s with
+    | nil => rfl
+    | cons g xs ih => simp [runPolicy,paid,ih]
+  rw [← fold gs false]
+  apply history_bound (fun _ => next) _ gs false false (fun _ => rfl)
+  intro g same
+  simp [next,same]
+
+theorem hindsight_le_history (gs : List Group) (seen : Bool) : oracle gs ≤ afterFirst seen gs := by
+  induction gs generalizing seen with
+  | nil => simp [oracle,afterFirst]
+  | cons g gs ih =>
+    change min g.minimax g.reject + oracle gs ≤ _ + afterFirst _ gs
+    apply Nat.add_le_add _ (ih _)
+    cases seen <;> simp only [Bool.false_eq_true,↓reduceIte] <;> omega
+
 end TSPred.R8Minimax.GroupParents
