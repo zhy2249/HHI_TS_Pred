@@ -96,6 +96,9 @@ def r14_protocol(mode: str) -> dict:
     }
 
 
+R16_MODE_NUMBERS = {'r16_median': 1, 'r16_axial': 2}
+R16_REVISION = 'spatial-support-v1'
+
 R15_REVISION = 'R15-CODEC-v1'
 R15_NUMBERING = 'compact-18-v1'
 R15_MODE_NUMBERS = dict(zip((
@@ -125,6 +128,8 @@ def r15_protocol(mode: str) -> dict:
 
 
 def directory_name(mode: str) -> str:
+    if mode in R16_MODE_NUMBERS:
+        return f'r16_{R16_MODE_NUMBERS[mode]}_{mode.removeprefix("r16_")}'
     if mode in R15_MODE_NUMBERS:
         return f'r15_{R15_MODE_NUMBERS[mode]}_{mode.removeprefix("r15_")}'
     if mode in R14_MODE_NUMBERS:

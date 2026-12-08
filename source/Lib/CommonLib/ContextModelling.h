@@ -772,6 +772,24 @@ public:
     if (!TsFixedPrediction::componentEnabled(mode, m_compID == COMP_Y)) { return -1; }
     if (mode == 0) { return 0; }
     if (mode == 1) { return -1; } // Native path, also used by macro-OFF builds.
+    if (TsFixedPrediction::r16(mode))
+    {
+      if (!m_tsR16Active) { return -1; }
+      const auto &point = m_scan[scanPos];
+      const TCoeff *here = coeff + point.idx;
+      const int stride = int(m_width);
+      const int left = point.x ? std::abs(here[-1]) : 0;
+      const int up = point.y ? std::abs(here[-stride]) : 0;
+      if (left == up) { return left; }
+      const int diagonal = point.x && point.y ? std::abs(here[-stride - 1]) : 0;
+      const int upper = std::max(left, up);
+      const int median = std::clamp(diagonal, std::min(left, up), upper);
+      if (mode == 133 || median == upper) { return median; }
+      // A straight run can corroborate an amplitude even when the diagonal is zero.
+      const int left2 = point.x >= 2 ? std::abs(here[-2]) : 0;
+      const int up2 = point.y >= 2 ? std::abs(here[-2 * stride]) : 0;
+      return std::max({ median, std::min(left, left2), std::min(up, up2) });
+    }
     if (TsFixedPrediction::r15(mode))
     {
       CHECK(tsR15Active(),"R15 requires the full multi-target action, not a single predictor");
@@ -950,6 +968,7 @@ private:
   int m_tsR12HistoryBins = 0; // Separate final-Writer observation/trace budget.
   int m_tsR13EntryBins = -1; // Same-CG observation snapshot only; never used to select p.
   TsFixedPrediction::R14Config m_tsR14Config{};
+  bool m_tsR16Active = false;
   bool m_tsR14Active=false;
   int m_tsR15Mode=0;
   int m_tsR14State=0,m_tsR14EntryState=0;

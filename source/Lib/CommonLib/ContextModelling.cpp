@@ -149,6 +149,8 @@ CoeffCodingContext::CoeffCodingContext(const TransformUnit &tu, CompID component
   m_tsPoc = tu.cu->slice->m_poc;
   m_tsTuX=tu.blocks[component].x; m_tsTuY=tu.blocks[component].y;
   m_tsIntra = tu.cu->predMode == MODE_INTRA;
+  m_tsR16Active = TsFixedPrediction::r16(TsFixedPrediction::mode()) && tu.mtsIdx[component] == MtsType::SKIP
+                  && !tu.cu->slice->m_tsResidualCodingDisabledFlag && bdpcm == BdpcmMode::NONE;
   if(TsFixedPrediction::r15(TsFixedPrediction::mode()) && tu.mtsIdx[component]==MtsType::SKIP &&
      !tu.cu->slice->m_tsResidualCodingDisabledFlag && bdpcm==BdpcmMode::NONE)
     { m_tsR15Mode=TsFixedPrediction::r15PublicMode(TsFixedPrediction::mode()); }

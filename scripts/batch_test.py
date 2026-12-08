@@ -16,7 +16,7 @@ from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
 from typing import Iterable
-from ts_predictor_naming import experiment_directory, R9_MODE_NUMBERS, R10_MODE_NUMBERS, R11_MODE_NUMBERS, R12_MODE_NUMBERS, R13_MODE_NUMBERS, R14_MODE_NUMBERS, R14_REVISION, r14_protocol, R15_MODE_NUMBERS, R15_REVISION, r15_protocol
+from ts_predictor_naming import experiment_directory, R9_MODE_NUMBERS, R10_MODE_NUMBERS, R11_MODE_NUMBERS, R12_MODE_NUMBERS, R13_MODE_NUMBERS, R14_MODE_NUMBERS, R14_REVISION, r14_protocol, R15_MODE_NUMBERS, R15_REVISION, r15_protocol, R16_MODE_NUMBERS, R16_REVISION
 
 
 _CFG_INPUTFILE_RE = re.compile(r"^\s*InputFile\s*:\s*(.*?)\s*(?:#.*)?$")
@@ -40,7 +40,7 @@ _TS_PREDICTOR_MODES = ("current", "nopred", "gradient", "directional",
                        "r8_raw_sparse_mean", "r8_raw_sparse_min", "r8_guard_sparse_mean", "r8_guard_sparse_min",
                        "r8_dense_nopred", "r8_trim_cost", "r8_trim_saving", "r8_reject_sparse_max", "r8_trim_sparse_max",
                        "r8_mixed_guard", "r8_minimax_complete", "r8_smoothed_all_support", "r8_dual_path", "r8_causal_path",
-                       "r8_r3_dual_quant", "r8_raw_dual_quant", *R9_MODE_NUMBERS, *R10_MODE_NUMBERS, *R11_MODE_NUMBERS, *R12_MODE_NUMBERS, *R13_MODE_NUMBERS, *R14_MODE_NUMBERS, *R15_MODE_NUMBERS)
+                       "r8_r3_dual_quant", "r8_raw_dual_quant", *R9_MODE_NUMBERS, *R10_MODE_NUMBERS, *R11_MODE_NUMBERS, *R12_MODE_NUMBERS, *R13_MODE_NUMBERS, *R14_MODE_NUMBERS, *R15_MODE_NUMBERS, *R16_MODE_NUMBERS)
 _TS_CONDITIONAL_MODES = set(_TS_PREDICTOR_MODES[4:])
 # Store raw observer settings rather than guessing the executable's compiled
 # defaults. In particular TS_COND_TRACE is enabled by presence (even "0"),
@@ -534,6 +534,13 @@ def _r14_startup_matches(text: str, mode: str | None) -> bool:
     return False
 
 
+def _r16_startup_matches(text: str, mode: str | None) -> bool:
+    if mode not in R16_MODE_NUMBERS:
+        return True
+    return (f"TS R16 revision={R16_REVISION}; public={R16_MODE_NUMBERS[mode]}; "
+            f"runtime={mode}; master=1; mode-bits=0") in text.splitlines()
+
+
 def _r15_startup_matches(text: str, mode: str | None) -> bool:
     if mode not in R15_MODE_NUMBERS:
         return True
@@ -580,6 +587,7 @@ def _run_decode(job: TestJob) -> dict:
         expected = f"EXPERIMENT: TS_FIXED_PREDICTOR={job.fixed_predictor}; syntax=experimental-v1"
         if (expected not in text or not _r14_startup_matches(text, job.fixed_predictor)
                 or not _r15_startup_matches(text, job.fixed_predictor)
+                or not _r16_startup_matches(text, job.fixed_predictor)
                 or (job.frames and text.count("(OK)") != job.frames)):
             status = "failed"
     result = {
@@ -711,7 +719,14 @@ def _run_one(job: TestJob) -> dict:
         def identity(path):
             st = path.stat()
             return [str(path), st.st_size, st.st_mtime_ns]
+        def binary_stat(path):
+            st = path.stat()
+            return st.st_size, st.st_mtime_ns, st.st_ctime_ns
         ts_fingerprint = hashlib.sha256(json.dumps({
+            **({"r16_revision": R16_REVISION,
+                "encoder_sha256": _binary_sha256(str(job.encoder), *binary_stat(job.encoder)),
+                "decoder_sha256": _binary_sha256(str(job.decoder), *binary_stat(job.decoder)) if job.decode_md5 else None}
+               if job.fixed_predictor in R16_MODE_NUMBERS else {}),
             "encoder": identity(job.encoder), "input": identity(job.input_path),
             "cfgs": [(str(p), p.read_text(encoding="utf-8")) for p in [*job.cfgs, job.sequence_cfg]],
             "qp": job.qp, "frames": job.frames, "extra": job.extra_args,
@@ -853,6 +868,7 @@ def _run_one(job: TestJob) -> dict:
         expected = f"EXPERIMENT: TS_FIXED_PREDICTOR={job.fixed_predictor}; syntax=experimental-v1"
         if (expected not in enc_text or not _r14_startup_matches(enc_text, job.fixed_predictor)
                 or not _r15_startup_matches(enc_text, job.fixed_predictor)
+                or not _r16_startup_matches(enc_text, job.fixed_predictor)
                 or not job.bitstream.is_file() or job.bitstream.stat().st_size == 0
                 or not result.get("encoded_frames")
                 or (job.frames and result.get("encoded_frames") != job.frames)):
