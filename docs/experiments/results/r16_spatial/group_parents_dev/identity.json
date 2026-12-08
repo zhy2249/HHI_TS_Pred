@@ -1,0 +1,110 @@
+{
+  "scope": "frozen q, actual regular cutoff, previous completed CG only",
+  "decoder_sha256": "461e92bcdd3fc9fb93553b8ea6c224c45f7240de14007eb1004806eebcc55351",
+  "source_commit": "4de26bc",
+  "previous_identity_sha256": "b59a7e0ea0a4c67471ae4d5980e2135906544d48c409ab6f34a2213f2aa87163",
+  "transcript_sha256": "2320c2db76639b2268bec44514e8ccaa3a5763a004fc36911e6d7a9f1eac80e6",
+  "checked": "PASS TU=1107 CG=4745 different_ranks=149 cutoff_2=39 cutoff_10=110",
+  "proofs": [
+    "'TSPred.R8Minimax.GroupParents.causal' depends on axioms: [propext]",
+    "'TSPred.R8Minimax.GroupParents.previous_group' does not depend on any axioms",
+    "'TSPred.R8Minimax.GroupParents.reset_and_tie' depends on axioms: [propext]",
+    "'TSPred.R8Minimax.GroupParents.oracle_le' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.GroupParents.oracle_le_static' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.GroupParents.counterexample' does not depend on any axioms"
+  ],
+  "rejected_corruption": [
+    "CG choice",
+    "CF price"
+  ],
+  "captures": [
+    {
+      "sequence": "BasketballPass",
+      "qp": 22,
+      "frames": 3,
+      "log_sha256": "202cec8f294abe8be5c1de93b19e5408db52596ba6d1aacb3599cc36f94a494c",
+      "stream_sha256": "f01b79ef3924dd46b1a73ac67546ad2aed901c7119be860e11c782a156da0968",
+      "old_log_sha256": "9f3f9c72b3cdb7aa0869e14fb47dcddadd6dc2dc4f3c774cb9a63f2802a8d651",
+      "tus": 53,
+      "regular_nonzeros": 264,
+      "different_ranks": 4
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 27,
+      "frames": 3,
+      "log_sha256": "b18b9908f716ce066fa2064a4b74f5d956149612f43e1bc6cd98d6448021ff90",
+      "stream_sha256": "1d7facd027c189005630a3e9344c398b294f135c192cf34bc01397681eb4354b",
+      "old_log_sha256": "008108c93a77c3c342555fd6227f138c9f559dbca4a992643342e2aa272b7114",
+      "tus": 34,
+      "regular_nonzeros": 174,
+      "different_ranks": 4
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 32,
+      "frames": 3,
+      "log_sha256": "444a38feba47ba3b0f015caf561719619464fd6fa5d850a8207a63083ad613ce",
+      "stream_sha256": "bb3f2d2a002006d6dff8d63ff5330557a37e6b88d62568766e79d88feb5e5c4e",
+      "old_log_sha256": "cbf2280bd1d05f6efcbec86f9fdde3a9246809d2d1baca6bb6c2da4eef8d2475",
+      "tus": 13,
+      "regular_nonzeros": 83,
+      "different_ranks": 3
+    },
+    {
+      "sequence": "BasketballPass",
+      "qp": 37,
+      "frames": 3,
+      "log_sha256": "b89b39c84e92476d3a62891c4984ba8685966c0788ee0303b4ab42e82123075c",
+      "stream_sha256": "ef69d64de58a1967254f7ac44e58353607237b6c0016c906c3167f66edffd2c1",
+      "old_log_sha256": "cdfc1b5d0bc18b01a806b64a8df695f7dbf30048239626eb4dd83a005979a3b7",
+      "tus": 8,
+      "regular_nonzeros": 46,
+      "different_ranks": 0
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 22,
+      "frames": 3,
+      "log_sha256": "141205738fd2f8d9acb67e07823c6e628fac265f2ab0c689712a5cde87f948f6",
+      "stream_sha256": "06cb695752abf56795dd74c5a428dffc11fd01187296eefd4b99ca0c8b31b8d4",
+      "old_log_sha256": "68d487cdf7986e072f02972ce865e44f58c200164c25101e0419297ef6bca7aa",
+      "tus": 416,
+      "regular_nonzeros": 2461,
+      "different_ranks": 48
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 27,
+      "frames": 3,
+      "log_sha256": "62a3fd2e4edbc8edd939a6774931ddeae834e2bb067c6c61fbb363c425e1e714",
+      "stream_sha256": "1ed581e5d7db745f39b06ed9891e3dfea4676765bcebc31d9b2110387641864d",
+      "old_log_sha256": "8677c2d442921fc1e7de93de132403208e20e41afeaec7e841b664938e86861c",
+      "tus": 247,
+      "regular_nonzeros": 1258,
+      "different_ranks": 29
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 32,
+      "frames": 3,
+      "log_sha256": "cac2edb3fc0706f792119e7348f36e39a3eec1c1e5f7bd35a0370c30df3abfab",
+      "stream_sha256": "eab8adff81845fac27bbdc030f2ba18dccfbb773c5f2a3714f95ac3091bf482c",
+      "old_log_sha256": "8f47e4558dea39b67d30dceef44f239cfd6f0c0274b15e7bcc99394a21b340f3",
+      "tus": 193,
+      "regular_nonzeros": 995,
+      "different_ranks": 34
+    },
+    {
+      "sequence": "BQSquare",
+      "qp": 37,
+      "frames": 3,
+      "log_sha256": "fec599ea4617bcfeb1de75d49e514812a4fe6b7072727889406cd9fbf2196d45",
+      "stream_sha256": "32c604e085176767e9deb6f306120b2d286e8708adce89d34a311160e07c6ec3",
+      "old_log_sha256": "831b1bcba6040434d032299ae7efddf1b699909ef40fc6fd0a8ab9a5a1cc65e8",
+      "tus": 143,
+      "regular_nonzeros": 751,
+      "different_ranks": 27
+    }
+  ]
+}
