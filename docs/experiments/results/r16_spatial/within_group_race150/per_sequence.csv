@@ -1,0 +1,2 @@
+sequence,groups,regular_nonzeros,different_ranks,groups_with_disagreement,groups_with_multiple,later_different_ranks,switched_different_ranks,rank_minus_17_q15,bound_minus_17_q15,oracle_minus_17_q15,rank_minus_17_estimated_bits,bound_minus_17_estimated_bits,oracle_minus_17_estimated_bits
+RaceHorses,21892,16640,190,161,25,29,5,229415,-188615,-1999332,7.001190185546875,-5.756072998046875,-61.0147705078125

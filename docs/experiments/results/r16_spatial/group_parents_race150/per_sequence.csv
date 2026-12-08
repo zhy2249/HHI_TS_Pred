@@ -1,0 +1,2 @@
+sequence,tus,multigroup_tus,positions,different_ranks,active_groups,groups,use_11,use_11_groups_different_rank,use_11_changed_ranks,use_11_cheaper,use_11_costlier,oracle_favors_11,oracle_favors_17,previous_minus_17_q15,oracle_minus_17_q15,always11_minus_17_q15,previous_minus_17_estimated_bits,oracle_minus_17_estimated_bits,always11_minus_17_estimated_bits
+RaceHorses,3432,3068,16640,190,5554,21892,26,1,1,1,0,40,121,-1739,-1746742,6576518,-0.053070068359375,-53.30633544921875,200.69940185546875

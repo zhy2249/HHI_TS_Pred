@@ -1,0 +1,13 @@
+sequence,qp,component,tus,multigroup_tus,positions,different_ranks,active_groups,groups,use_11,use_11_groups_different_rank,use_11_changed_ranks,use_11_cheaper,use_11_costlier,oracle_favors_11,oracle_favors_17,previous_minus_17_q15,oracle_minus_17_q15,always11_minus_17_q15
+RaceHorses,22,Y,2728,2428,13614,152,4549,15818,21,1,1,1,0,32,94,-1739,-1395935,5493723
+RaceHorses,22,U,25,10,50,0,27,43,0,0,0,0,0,0,0,0,0,0
+RaceHorses,22,V,30,14,89,1,37,52,0,0,0,0,0,0,1,0,0,39237
+RaceHorses,27,Y,510,480,2124,23,721,4444,3,0,0,0,0,6,16,0,-285493,398387
+RaceHorses,27,U,,,,,,,,,,,,,,,,
+RaceHorses,27,V,3,2,10,0,4,11,0,0,0,0,0,0,0,0,0,0
+RaceHorses,32,Y,104,103,555,11,156,1171,2,0,0,0,0,2,7,0,-65314,435016
+RaceHorses,32,U,,,,,,,,,,,,,,,,
+RaceHorses,32,V,1,1,9,0,3,16,0,0,0,0,0,0,0,0,0,0
+RaceHorses,37,Y,31,30,189,3,57,337,0,0,0,0,0,0,3,0,0,210155
+RaceHorses,37,U,,,,,,,,,,,,,,,,
+RaceHorses,37,V,,,,,,,,,,,,,,,,

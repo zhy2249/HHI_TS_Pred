@@ -401,6 +401,8 @@ R16-14 按冻结的 v9 程序已完成 RaceHorses 的独立 150 帧四 QP。相�
 
 另用同一序列已实编的 Current 低 QP、中值高 QP 四条流组成 R16-12，再逐条用 R16-12 解码。这个既定组合在完整 150 帧相对新实编 R8-17 为 Y −0.026242%、U −0.445012%、V −0.204612%、6:1:1 −0.100884%；相对新实编 R16-14 为 −0.110501%。该组的时间来自所选父编码工作点。BlowingBubbles 的独立门控程序四点正在实编。完整 RaceHorses 的原生 R8-17 流上，18,460 个非末组出口没有出现跨组预算数值分歧。组内全部替换为 R8-11 在原 R8-17 系数和冻结 Q15 表上增加 200.699 个估计比特；此前登记的非零否决条件增加 23.437 个。要求码率和三分量 PSNR 同时支配的事后挑选在该序列四点均未改变选择。[完整父流与不同对照](results/r16_spatial/pps12_vs_parents_full/sequences.csv) · [组出口](results/r16_spatial/quant_budget_chosen_race150/per_sequence.csv) · [真实秩价格](results/r16_spatial/parent_costs_race150/per_sequence.csv) · [严格支配条件](results/r16_spatial/dominance_race150/groups.csv)
 
+独立完整 R8-17 在 21,892 个 CG 上重放了先前两种历史规则。仅用上一组的选择少 0.053 个估计比特，保留最近一次非等价选择少 2.705 个。在本组按上一个分歧系数的秩更新反而多 7.001 个；25 个组出现至少两次分歧，能在第一次分歧后观测的独立位置只有 29 个。已见七序列选出的单独 QP32 切换规则在该独立序列直接对 R8-17 为 +0.054019%。两父等价快算的原生和 Lean 核验另含 4,088 个真实解码状态，其中 1,113 个进入二选一。继续保留这些观察的原始正负值。[跨组规则](results/r16_spatial/group_parents_race150/per_sequence.csv) · [最近有效组](results/r16_spatial/group_memory_race150/per_sequence.csv) · [组内规则](results/r16_spatial/within_group_race150/per_sequence.csv) · [单点迁移](results/r16_spatial/mask_race150/groups.csv) · [等价计算](results/r16_spatial/binary_pps_full.json)
+
 ### 利用尚余扫描位置的另一项筛选
 
 上一项只改变原估价已进入完全旁路的位置。另有一个可检验的假设：原估价仍使用两个常规遍（余量至少 8）时，已知还有多少扫描位置就可能确定第二遍到不了当前点。设此前第一遍余量为 f、此前第二遍实际 gt 数之和为 g、包含当前位置在内尚有 k 项。在最终显著组内，第一遍如能走完整个后缀，至少还要付 k 个 bin；前缀全零时最低还多付 1 个。若第一遍中途耗尽，第二遍入口也低于 4。在能进入当前第一遍的前提下，检验这一界是否精确判定“对所有可能的显著后缀都只能走 CF2”。它只使用已恢复的前缀与扫描几何。

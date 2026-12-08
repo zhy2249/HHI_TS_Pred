@@ -1,0 +1,5 @@
+sequence,qp,groups,regular_nonzeros,different_ranks,groups_with_disagreement,groups_with_multiple,later_different_ranks,switched_different_ranks,rank_minus_17_q15,bound_minus_17_q15,oracle_minus_17_q15
+RaceHorses,22,15913,13753,153,127,22,26,5,229415,-114364,-1574274
+RaceHorses,27,4455,2134,23,22,1,1,0,0,-74251,-359744
+RaceHorses,32,1187,564,11,9,2,2,0,0,0,-65314
+RaceHorses,37,337,189,3,3,0,0,0,0,0,0

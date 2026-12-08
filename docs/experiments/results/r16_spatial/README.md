@@ -33,6 +33,7 @@
 | [稀疏反事实代价](sparse_cost.csv) · [R16-13 四臂直接比较](sparse_minimax3/sequence_bdrate.csv) · [同 QP 二因素差](sparse_minimax3/factorial_qp.csv) | 稀疏轴向 min/max 与稠密总价/minimax；数据包含四种组合、共同 Current 和全部公开负结果 |
 | [完整 RaceHorses 三种实编对照](pps_r8_race150/sequence_bdrate.csv) · [逐点](pps_r8_race150/rd_points.csv) · [前缀](pps_r8_race150/windows/curves.csv) · [逐图分歧](pps_r8_race150/picture_differences/per_point.csv) · [门控遍界](pps_r8_full_verification.json) | R16-14、纯 R8-17、修复版 Current，各四个独立 150 帧点 |
 | [R16-12 完整父流对两套新实编](pps12_vs_parents_full/sequences.csv) · [四个来源](pps12_vs_parents_full/selected.csv) · [R8-17 真实秩价格](parent_costs_race150/per_sequence.csv) · [非末组出口](quant_budget_chosen_race150/per_sequence.csv) · [严格支配](dominance_race150/groups.csv) | 各个机制保持自己的比较父方法，计时注明所选程序 |
+| [整段父选择](group_parents_race150/per_sequence.csv) · [保留最近非等价组](group_memory_race150/per_sequence.csv) · [组内秩](within_group_race150/per_sequence.csv) · [单 QP 策略迁移](mask_race150/groups.csv) · [等价计算验证](binary_pps_full.json) | 完整 RaceHorses 的 R8-17 与门控原生观测，覆盖 150 帧四 QP |
 | [正式 CE 输入清单](ce_preflight.csv) | 独立完成 7 条序列、28 个点的本地预检 |
 | [RaceHorses 150 帧四点](lb150/sequence_bdrate.csv) · [逐点](lb150/rd_points.csv) · [逐 QP](lb150/qp_bdrate.csv) · [参考核验](lb150/archive_check.csv) · [前缀](lb150/windows/curves.csv) · [原生重放](fixedq_lb150/per_stream.csv) | 独立完整 INI 长度，配对的八条码流，参考四点与修复归档一致 |
 | [完整两序列原生编码](formal_summary.csv) · [BlowingBubbles 250 帧](bubbles250/sequence_bdrate.csv) · [各工作点的前缀](bubbles250/windows/curves.csv) · [实测结果图](median_bdrate.png) | 两条独立 D 序列，共 3,200 个图像，八个 Current 元组均与修复归档相等 |

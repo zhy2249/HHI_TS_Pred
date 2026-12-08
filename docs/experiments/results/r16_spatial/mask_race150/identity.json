@@ -1,0 +1,8 @@
+{
+  "scope": "held D original parent stream RD, no new signalling",
+  "panel": "pps_r8_race150",
+  "trained_mask": 4,
+  "training_identity_sha256": "e8c9c8ad1c2069fef5494a2d2c819fb3ced639c9da8af75d07317641ed5ecb2e",
+  "parent_check_sha256": "97eba0a0a45d195da5f19c8d0e6684070995e52930051741f260bc3a5ef05fe4",
+  "original_panel_sha256": "9afa5363844a2c25cf29bd4680866b96776b1109812fd554c9d6521c70f230d4"
+}

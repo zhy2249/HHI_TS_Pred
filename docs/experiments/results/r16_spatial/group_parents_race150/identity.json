@@ -1,0 +1,68 @@
+{
+  "scope": "frozen q, actual regular cutoff, previous completed CG only",
+  "decoder_sha256": "461e92bcdd3fc9fb93553b8ea6c224c45f7240de14007eb1004806eebcc55351",
+  "source_commit": "4de26bc",
+  "previous_identity_sha256": "0dd880a833c7c87fa9f22066f0b3cb0e0dac52c255e2097bd87fd64ea5daf50c",
+  "transcript_sha256": "c5bcf6035d22beff31eb55b991f24939849960d97acff8717715eebd64c6ac65",
+  "checked": "PASS TU=3432 CG=21892 different_ranks=190 cutoff_2=9 cutoff_10=181",
+  "proofs": [
+    "'TSPred.R8Minimax.GroupParents.causal' depends on axioms: [propext]",
+    "'TSPred.R8Minimax.GroupParents.previous_group' does not depend on any axioms",
+    "'TSPred.R8Minimax.GroupParents.reset_and_tie' depends on axioms: [propext]",
+    "'TSPred.R8Minimax.GroupParents.oracle_le' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.GroupParents.oracle_le_static' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.GroupParents.counterexample' does not depend on any axioms",
+    "'TSPred.R8Minimax.GroupParents.price_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R8Minimax.GroupParents.aggregate_int64' depends on axioms: [propext, Quot.sound]"
+  ],
+  "rejected_corruption": [
+    "CG choice",
+    "CF price"
+  ],
+  "captures": [
+    {
+      "sequence": "RaceHorses",
+      "qp": 22,
+      "frames": 150,
+      "log_sha256": "6d807b7ff047c085c98654f4b461dc2c635282acddaf345948d942ad572f724c",
+      "stream_sha256": "8bc29983cc0da7bca44df7df3687974ce28b2b90bfec5806f011c20ab971c526",
+      "old_log_sha256": "da473bcba0661a8f6ac4c548dd19cd53fd5664fb5b2ecb0b5b2afc833c67ad62",
+      "tus": 2783,
+      "regular_nonzeros": 13753,
+      "different_ranks": 153
+    },
+    {
+      "sequence": "RaceHorses",
+      "qp": 27,
+      "frames": 150,
+      "log_sha256": "b618373f0af33728bcfc3a7d4592741462e11e1b49251e953f675688da9f2355",
+      "stream_sha256": "c51c183bf7cd46edf06e8e46d73822dc325d60de9f4bbce162aa8de60901f50c",
+      "old_log_sha256": "3398cfb4d6665e5b89a787fc1ba20d7a5ad1926b417ebd76edf2c2a414406912",
+      "tus": 513,
+      "regular_nonzeros": 2134,
+      "different_ranks": 23
+    },
+    {
+      "sequence": "RaceHorses",
+      "qp": 32,
+      "frames": 150,
+      "log_sha256": "7fb4b58042019edf0d20132f405b1df87465fd6e4a54d7f8ca80e9f388869f6a",
+      "stream_sha256": "775f48a49f2d0564e000f7c71058ec985442a936ce22d989e4fb968e4e33ac8e",
+      "old_log_sha256": "fc97b393e65472a75a47957089779cb3038ee42e5c69dfc594d3b0abcf75deeb",
+      "tus": 105,
+      "regular_nonzeros": 564,
+      "different_ranks": 11
+    },
+    {
+      "sequence": "RaceHorses",
+      "qp": 37,
+      "frames": 150,
+      "log_sha256": "ee2c29b5da88fc6af44b12e3b14be85fea45b55cc876979fca18c749c516ba29",
+      "stream_sha256": "fbf6820126377ab09ba9950dd2771371370b356ffee89d71e80a83e198596833",
+      "old_log_sha256": "b5bbd632db04b36bb858107f1dcbb50f90903df574c66816c48b636b5f60a6ae",
+      "tus": 31,
+      "regular_nonzeros": 189,
+      "different_ranks": 3
+    }
+  ]
+}
