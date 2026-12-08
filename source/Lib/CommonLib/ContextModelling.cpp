@@ -153,7 +153,9 @@ CoeffCodingContext::CoeffCodingContext(const TransformUnit &tu, CompID component
   m_tsR16Active = TsFixedPrediction::r16(r16Policy) && tu.mtsIdx[component] == MtsType::SKIP
                   && !tu.cu->slice->m_tsResidualCodingDisabledFlag && bdpcm == BdpcmMode::NONE
                   && (r16Policy != TsFixedPrediction::r16LumaOnly || isLuma(component))
-                  && (r16Policy != TsFixedPrediction::r16ChromaOnly || !isLuma(component));
+                  && (r16Policy != TsFixedPrediction::r16ChromaOnly || !isLuma(component))
+                  && (r16Policy != TsFixedPrediction::r16InterOnly || tu.cu->predMode == MODE_INTER)
+                  && (r16Policy != TsFixedPrediction::r16IntraOnly || tu.cu->predMode == MODE_INTRA);
   if(TsFixedPrediction::r15(TsFixedPrediction::mode()) && tu.mtsIdx[component]==MtsType::SKIP &&
      !tu.cu->slice->m_tsResidualCodingDisabledFlag && bdpcm==BdpcmMode::NONE)
     { m_tsR15Mode=TsFixedPrediction::r15PublicMode(TsFixedPrediction::mode()); }

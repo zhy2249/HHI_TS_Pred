@@ -300,9 +300,9 @@
 #endif
 // R16 uses the existing TS fixed-predictor master and its explicit runtime override.
 #ifndef JVET_BJUT_TS_R16_MODE
-#define JVET_BJUT_TS_R16_MODE                              0  // 0 Current, 1 median, 2 axial, 3 rank two, 4 syntax-only median, 5 quant-only median, 6 Y median, 7 UV median
+#define JVET_BJUT_TS_R16_MODE                              0  // 0 Current; 1 median, 2 axial, 3 rank two; 4/5 syntax/quant only; 6/7 Y/UV; 8/9 inter/intra CU only
 #endif
-#if JVET_BJUT_TS_R16_MODE < 0 || JVET_BJUT_TS_R16_MODE > 7
+#if JVET_BJUT_TS_R16_MODE < 0 || JVET_BJUT_TS_R16_MODE > 9
 #error Invalid TS R16 mode
 #endif
 #if JVET_BJUT_TS_R16_MODE && (!JVET_BJUT_TS_FIXED_PREDICTOR || JVET_BJUT_TS_R15_MODE || JVET_BJUT_TS_R14_MODE || JVET_BJUT_TS_R13_MODE || JVET_BJUT_TS_R12_MODE || JVET_BJUT_TS_R11_MODE || JVET_BJUT_TS_R10_CACHE || JVET_BJUT_TS_R10_MODE || JVET_BJUT_TS_R9_MODE || JVET_BJUT_TS_R8_MODE || JVET_BJUT_TS_R7_MODE || JVET_BJUT_TS_R6_MODE || JVET_BJUT_TS_R5_MODE || JVET_BJUT_TS_R4_MODE || JVET_BJUT_TS_R3_MODE || JVET_BJUT_TS_R2_MODE || JVET_BJUT_TS_CONDITIONAL_MODE || JVET_BJUT_TS_FIXED_NOPRED || JVET_BJUT_TS_FIXED_GRADIENT || JVET_BJUT_TS_FIXED_DIRECTIONAL)

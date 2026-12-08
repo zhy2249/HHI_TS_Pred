@@ -21,12 +21,13 @@ int main()
   slice.m_sps = &sps;
   sps.m_dualITree = false;
   sps.m_bitDepths[ChannelType::LUMA] = sps.m_bitDepths[ChannelType::CHROMA] = 10;
-  int w, h, component, qp, rice, bd, tsrcOff, ts, intra, intraSlice;
+  int w, h, component, qp, rice, bd, tsrcOff, ts, cuMode, intraSlice;
   unsigned blocks = 0;
-  while (std::cin >> w >> h >> component >> qp >> rice >> bd >> tsrcOff >> ts >> intra >> intraSlice)
+  while (std::cin >> w >> h >> component >> qp >> rice >> bd >> tsrcOff >> ts >> cuMode >> intraSlice)
   {
     CHECK(w < 2 || h < 2 || w > 32 || h > 32 || (w & (w-1)) || (h & (h-1)) ||
-          component < 0 || component > 2 || bd < 0 || bd > 2 || rice < 1 || rice > 8, "Invalid fixture");
+          component < 0 || component > 2 || bd < 0 || bd > 2 || rice < 1 || rice > 8 ||
+          cuMode < MODE_INTER || cuMode >= NUMBER_OF_PREDICTION_MODES, "Invalid fixture");
     const auto comp = CompID(component);
     const int scale = isLuma(comp) ? 1 : 2;
     const Area area(0, 0, w*scale, h*scale);
@@ -35,7 +36,7 @@ int main()
     cu.cs = &cs;
     cu.slice = &slice;
     cu.qp = qp;
-    cu.predMode = intra ? MODE_INTRA : MODE_INTER;
+    cu.predMode = PredMode(cuMode);
     cu.bdpcmMode[isLuma(comp) ? 0 : 1] = BdpcmMode(bd);
     tu.cs = &cs;
     tu.cu = &cu;
@@ -98,7 +99,8 @@ int main()
       CHECK(binDec.decodeBinTrm() != 1 || q != decoded, "Native signed reconstruction mismatch");
       binDec.finish();
     }
-    std::cout << "T " << w << ' ' << h << ' ' << mode()-132 << ' ' << bd << ' ' << tsrcOff << ' ' << ts << ' ' << component << ' ' << (1 << enc.log2CGSize()) << '\n';
+    std::cout << "T " << w << ' ' << h << ' ' << mode()-132 << ' ' << bd << ' ' << tsrcOff << ' ' << ts
+              << ' ' << component << ' ' << (1 << enc.log2CGSize()) << ' ' << cuMode << '\n';
     for (int s = 0; s < w*h; ++s)
     {
       const int pos = enc.blockPos(s), x = pos % w, y = pos / w;

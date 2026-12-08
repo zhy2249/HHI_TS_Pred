@@ -15,11 +15,13 @@ constexpr int r16SyntaxOnly = 136;
 constexpr int r16QuantOnly  = 137;
 constexpr int r16LumaOnly   = 138;
 constexpr int r16ChromaOnly = 139;
-constexpr int r16PublicCount = r16ChromaOnly - 132;
+constexpr int r16InterOnly  = 140;
+constexpr int r16IntraOnly  = 141;
+constexpr int r16PublicCount = r16IntraOnly - 132;
 inline const char *r16Name(int number)
 {
   static constexpr const char *names[] = {"r16_median", "r16_axial", "r16_rank2", "r16_median_syntax", "r16_median_quant",
-                                          "r16_median_y", "r16_median_uv"};
+                                          "r16_median_y", "r16_median_uv", "r16_median_inter", "r16_median_intra"};
   return number >= 1 && number <= r16PublicCount ? names[number-1] : nullptr;
 }
 inline int r16Policy(const char *name)
@@ -28,7 +30,7 @@ inline int r16Policy(const char *name)
     if (!std::strcmp(name, r16Name(i))) { return 132+i; }
   return 0;
 }
-inline bool r16(int policy) { return policy >= 133 && policy <= r16ChromaOnly; }
+inline bool r16(int policy) { return policy >= 133 && policy <= r16IntraOnly; }
 
 inline const char *r15Name(int m)
 {

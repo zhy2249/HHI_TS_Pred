@@ -15,7 +15,7 @@ AXIOMS = (
     'median_l1', 'greatest_supported', 'upper_bound', 'choose_bound', 'rank2_slots',
     'unmap_map', 'map_unmap', 'inverse_forward', 'forward_inverse', 'legal_symbol', 'zero_iff',
     'join_split', 'synchronized_step', 'scan_roundtrip', 'signed_reconstruction',
-    'syntax_only_roles', 'quant_only_roles', 'component_roles', 'quant_candidates_nodup', 'quant_candidates_legal', 'pass_one_fits', 'pass_one_budget', 'pass_two_budget', 'group_budget', 'extra_preserves', 'extra_nodup', 'extra_new_legal', 'change_requires_strict', 'spatial_precedes', 'offset_precedes',
+    'syntax_only_roles', 'quant_only_roles', 'component_roles', 'cu_roles', 'quant_candidates_nodup', 'quant_candidates_legal', 'pass_one_fits', 'pass_one_budget', 'pass_two_budget', 'group_budget', 'extra_preserves', 'extra_nodup', 'extra_new_legal', 'change_requires_strict', 'spatial_precedes', 'offset_precedes',
 )
 
 
@@ -54,7 +54,7 @@ def compile_switches(tmp):
         require('master is OFF' in run([probe], mode=name, expected=False), 'master gate')
     for flags, diagnostic in [
         (['-DJVET_BJUT_TS_R16_MODE=-1'], 'Invalid TS R16 mode'),
-        (['-DJVET_BJUT_TS_R16_MODE=8'], 'Invalid TS R16 mode'),
+        (['-DJVET_BJUT_TS_R16_MODE=10'], 'Invalid TS R16 mode'),
         (['-DJVET_BJUT_TS_R16_MODE=1', '-DJVET_BJUT_TS_FIXED_PREDICTOR=0'], 'exclusive compiled default'),
         (['-DJVET_BJUT_TS_R16_MODE=1', '-DJVET_BJUT_TS_R8_MODE=16'], 'exclusive compiled default'),
     ]:
@@ -65,11 +65,13 @@ def compile_switches(tmp):
 
 def altered_by_component(transcript):
     counts = dict.fromkeys(('Y','U','V'), 0)
+    kinds = dict.fromkeys(('inter','intra','ibc','palette'), 0)
     for line in transcript.splitlines():
         fields = line.split()
         if fields[0] == 'T':
             width, height = map(int, fields[1:3])
-            component = ('Y','U','V')[int(fields[-2])]
+            component = ('Y','U','V')[int(fields[7])]
+            kind = ('inter','intra','ibc','palette')[int(fields[9])] if len(fields) == 10 else None
             state = [0] * (width*height)
         elif fields[0] == 'C':
             _, index, signed, prediction, protect, cutoff, mapped, *_ = fields
@@ -80,23 +82,34 @@ def altered_by_component(transcript):
             baseline = 0 if not a else 1 if a == hi else a + int(a < hi)
             if cutoff > 0 and int(mapped) != baseline and (int(prediction) != hi or int(protect)):
                 counts[component] += 1
+                if kind is not None:
+                    kinds[kind] += 1
             state[index] = a
-    return counts
+    return counts, kinds
 
 
 def native_replay(runs, corpus, tmp):
     vectors = run(['python3', TOOLS/'vectors.py', corpus, '--components'])
     require(vectors == (runs/'vectors_v4.txt').read_text(), 'archived signed-q fixtures changed')
+    cu_vectors = run(['python3', TOOLS/'vectors.py', corpus, '--components', '--cu-kinds'])
+    require(cu_vectors.startswith(vectors), 'archived fixture prefix changed')
     checker = ['lake', 'env', 'lean', '--run', 'CheckR16.lean']
     report = {}
     for mode in R16_MODE_NUMBERS:
-        native = run([runs/'replay_budget/TsR16Replay'], mode=mode, data=vectors)
+        gated = mode in ('r16_median_inter','r16_median_intra')
+        binary = runs / ('release_v5/TsR16Replay' if gated else 'replay_budget/TsR16Replay')
+        native = run([binary], mode=mode, data=cu_vectors if gated else vectors)
         path = tmp / (mode + '.native')
         path.write_text(native)
         result = run(checker, cwd=LEAN, data=native).strip()
-        require(result.startswith('PASS blocks=303 positions=41580'), f'incomplete {mode} replay')
-        changed = altered_by_component(native)
+        expected = '327 positions=42732' if gated else '303 positions=41580'
+        require(result.startswith('PASS blocks='+expected), f'incomplete {mode} replay')
+        changed, kinds = altered_by_component(native)
         report[mode] = dict(result=result, transcript_sha256=sha(path), regular_symbol_changes=changed)
+        if gated:
+            selected = mode.rsplit('_',1)[1]
+            require(kinds[selected] > 0 and sum(kinds.values()) == kinds[selected], 'wrong CU class for changed symbols')
+            report[mode]['changes_by_cu'] = kinds
         if mode == 'r16_median_y':
             require(changed['Y'] > 0 and changed['U'] == changed['V'] == 0, 'Y-only scope')
         if mode == 'r16_median_uv':

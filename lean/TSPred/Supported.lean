@@ -71,15 +71,22 @@ def choose (r : Rule) (rank2 active : Bool) (h : Hood) : Action :=
   if active && rank2 && p ≤ 1 && upper > 2 then ⟨upper, true⟩ else ⟨p, false⟩
 
 inductive Profile where
-  | median | axial | rank2 | syntaxOnly | quantOnly | lumaOnly | chromaOnly
+  | median | axial | rank2 | syntaxOnly | quantOnly | lumaOnly | chromaOnly | interOnly | intraOnly
+  deriving DecidableEq, Repr
+
+inductive CuKind where
+  | inter | intra | ibc | palette
   deriving DecidableEq, Repr
 
 /-- Target TU flag is transform skip, TS residual syntax enabled, BDPCM off.
     The two ablations independently select the quantizer or syntax role. -/
-def profileAction (profile : Profile) (quantTrial target : Bool) (h : Hood) (luma : Bool := true) : Action :=
+def profileAction (profile : Profile) (quantTrial target : Bool) (h : Hood) (luma : Bool := true)
+    (cu : CuKind := .intra) : Action :=
   let roleEnabled := if quantTrial then profile != .syntaxOnly else profile != .quantOnly
   let componentEnabled := (profile != .lumaOnly || luma) && (profile != .chromaOnly || !luma)
-  choose (if profile = .axial then .axial else .median) (profile == .rank2) (target && roleEnabled && componentEnabled) h
+  let cuEnabled := (profile != .interOnly || cu == .inter) && (profile != .intraOnly || cu == .intra)
+  choose (if profile = .axial then .axial else .median) (profile == .rank2)
+    (target && roleEnabled && componentEnabled && cuEnabled) h
 
 theorem syntax_only_roles (h : Hood) (target : Bool) :
     profileAction .syntaxOnly true target h = ⟨max h.l h.u, false⟩ ∧
@@ -97,6 +104,13 @@ theorem component_roles (trial target luma : Bool) (h : Hood) :
     profileAction (if luma then .chromaOnly else .lumaOnly) trial target h luma =
       ⟨max h.l h.u, false⟩ := by
   cases luma <;> cases trial <;> simp [profileAction, choose, effective]
+
+theorem cu_roles (trial target luma : Bool) (h : Hood) (cu : CuKind) :
+    profileAction .interOnly trial target h luma cu =
+      (if cu = .inter then profileAction .median trial target h luma cu else ⟨max h.l h.u, false⟩) ∧
+    profileAction .intraOnly trial target h luma cu =
+      (if cu = .intra then profileAction .median trial target h luma cu else ⟨max h.l h.u, false⟩) := by
+  cases cu <;> cases trial <;> simp [profileAction, choose, effective]
 
 theorem choose_bound (r : Rule) (rank2 active : Bool) (h : Hood) :
     (choose r rank2 active h).p ≤ max h.l h.u := by

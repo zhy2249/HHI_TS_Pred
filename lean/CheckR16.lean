@@ -47,6 +47,7 @@ def main : IO Unit := do
   let mut active := false
   let mut bdpcm := false
   let mut luma := true
+  let mut cu := CuKind.intra
   let mut coeffs : Array Nat := #[]
   let mut seen : Array Bool := #[]
   let mut blocks := 0
@@ -68,14 +69,19 @@ def main : IO Unit := do
     if line.isEmpty then break
     let fields := line.trimAscii.toString.splitOn " "
     match fields with
-    | ["T", width, height, id, bd, off, ts, comp, cg] =>
+    | "T" :: width :: height :: id :: bd :: off :: ts :: comp :: cg :: kind =>
       if done != w*h || !cuts.isEmpty then fail "incomplete previous TU"
       w ← nat width
       h ← nat height
       profile ← match id with
         | "1" => pure .median | "2" => pure .axial | "3" => pure .rank2
         | "4" => pure .syntaxOnly | "5" => pure .quantOnly
-        | "6" => pure .lumaOnly | "7" => pure .chromaOnly | _ => fail "unknown profile"
+        | "6" => pure .lumaOnly | "7" => pure .chromaOnly
+        | "8" => pure .interOnly | "9" => pure .intraOnly | _ => fail "unknown profile"
+      cu ← match kind with
+        | [] => if id == "8" || id == "9" then fail "missing CU kind" else pure .intra
+        | ["0"] => pure .inter | ["1"] => pure .intra
+        | ["2"] => pure .ibc | ["3"] => pure .palette | _ => fail "invalid CU kind"
       groupWidth := groupSize w h
       if w == 0 || h == 0 || groupWidth != (← nat cg) then fail "invalid native geometry"
       group := 0
@@ -101,8 +107,8 @@ def main : IO Unit := do
       let signedCut ← sint cut
       let cutoff := signedCut.toNat
       let hood := hoodAt (fun i => coeffs[i]!) w (k%w) (k/w)
-      let act := profileAction profile false active hood luma
-      let trial := profileAction profile true active hood luma
+      let act := profileAction profile false active hood luma cu
+      let trial := profileAction profile true active hood luma cu
       if trial.p != (← nat quantPred) || trial.protectOne != (quantProtect == "1") then
         fail s!"trial mismatch at block {blocks}, row {fields}"
       let m := forward act q.natAbs cutoff bdpcm

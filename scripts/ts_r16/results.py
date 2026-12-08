@@ -27,6 +27,12 @@ PANELS = {
         ('r16_median_y','dev/components','release_v4'), ('r16_median_uv','dev/components','release_v4'))),
     'transfer3': (3, ('BasketballDrill','KristenAndSara'), (
         ('current','transfer','release_v1'), ('r16_median','transfer','release_v1'))),
+    'dev_cu3': (3, ('BasketballPass','BQSquare'), (
+        ('current','dev/current','anchor'), ('r16_median','dev/r16','release_v1'),
+        ('r16_median_inter','dev/cu','release_v5'), ('r16_median_intra','dev/cu','release_v5'))),
+    'transfer_cu3': (3, ('BasketballDrill','KristenAndSara'), (
+        ('current','transfer','release_v1'), ('r16_median','transfer','release_v1'),
+        ('r16_median_inter','transfer_cu','release_v5'), ('r16_median_intra','transfer_cu','release_v5'))),
     'transfer_components3': (3, ('BasketballDrill','KristenAndSara'), (
         ('current','transfer','release_v1'),('r16_median','transfer','release_v1'),
         ('r16_median_y','transfer_components','release_v4'),('r16_median_uv','transfer_components','release_v4'))),
@@ -185,6 +191,9 @@ def main():
                         ('r16_median_syntax','r16_median'), ('r16_median_quant','r16_median')]
     if args.phase=='transfer_components3':
         comparisons += [('r16_median','r16_median_y'),('r16_median','r16_median_uv')]
+    if args.phase in ('dev_cu3','transfer_cu3'):
+        comparisons += [('r16_median','r16_median_inter'),('r16_median','r16_median_intra'),
+                        ('r16_median_inter','r16_median_intra')]
     if args.phase=='extra3':
         comparisons += [('r16_median','median_extra'), ('current_extra','median_extra')]
     for amode,tmode in comparisons:
