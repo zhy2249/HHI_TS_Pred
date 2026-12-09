@@ -48,6 +48,8 @@
 | [CF2 双侧价格的全部命中](cf2_trial_prices/per_component.csv) · [两侧原生代价及 Lean](cf2_trial_prices/identity.json) | 两条开发片段、两种修正配置的 QP22 全部试算，另有 2,526 个真实分层样本逐位重算 |
 | [帧间独立分量的成对试算](cf2_owner_dev/per_component.csv) · [原生价格与回放](cf2_owner_dev/identity.json) · [四臂逐图首个差异](cf2_onset_dev/first_difference.csv) | BasketballPass QP27、BQSquare QP37 合计 49,822 次合格帧间试算，比较后提交原 R8-17；四臂完整开发点另按 POC 对齐 |
 | [早期 CF10/CF2 的原生双侧选优](suffix_trial_prices/per_component.csv) · [开发的生产前缀与扣费差分](suffix_native_dev/identity.json) · [完整 RaceHorses 的生产前缀](suffix_native_race150/identity.json) | 四条 QP22 开发观察轨迹，分别为两种父预测的两条素材；真实开发和全长组状态逐位核验 |
+| [早期修正逐序列](dev_suffix_cf2_3/sequence_bdrate.csv) · [工作点](dev_suffix_cf2_3/rd_points.csv) · [双向读回](suffix_cross_dev.json) · [实际早期掩码](suffix_native_changed/per_point.csv) | 两个原父与两项独立早期估价修正，三帧、32 个实测点、96 幅交叉解码 |
+| [Lean 独立进程复检](lean_20261209.json) | 当前 19 个模块的源文件指纹、独立退出码和组合调用异常 |
 | [四位小数的数值敏感度](precision/formal_perturbed_means.csv) · [真实未舍入积分](precision/native_curves.csv) · [来源](precision/identity.json) | 构造扰动仅检验报表记录精度；D 类由真实逐图比特与十六进制 PSNR 另算 |
 | [原实现与等价快算的完整 RaceHorses](pair_exact_race150/sequence_bdrate.csv) · [逐点](pair_exact_race150/rd_points.csv) · [双向读回](pair_exact_race150/equivalence.json) | 四条 150 帧码流与父程序字节相同，记录两种程序各自的 CPU 时间 |
 | [秩条件价格的开发覆盖](rank_cut_dev/per_sequence.csv) · [完整 RaceHorses](rank_cut_race150/per_sequence.csv) · [价格、选优及复核](rank_cut_race150/identity.json) | 仅在原估价 ≥8、仅用剩余长度仍无法保证 CF2 时统计新增位置，低秩可实际走 CF10 |

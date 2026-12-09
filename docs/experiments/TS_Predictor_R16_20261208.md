@@ -442,6 +442,17 @@ R16-14 按冻结的 v9 程序已完成 RaceHorses 的独立 150 帧四 QP。相�
 
 开发矩阵为 BasketballPass、BQSquare 各三帧、四个 QP，两个冻结父方法与各自一组早期修正。新增 16 点另保存到 `dev/suffix_cf2`。独立检查两个改进侧的码流与父解码器双向兼容，并用新流重新测实际认证位置。由于完整 RaceHorses 的原 R8-17 只出现 5 个获认证的大秩位置，且先前开发码率主要来自首张 I，本次把扩展条件定为相对原 R8-17 在两个开发片段均无 6:1:1 退化、至少一个严格改善。达到条件后再检验独立内容；两点都无变化则仅保留该机制的局部结论。此门槛在早期修正公开实编出数前冻结。
 
+12 月 9 日 10:31，这组开发实编、父程序交叉解码和原生终点核验完成。32 个实测点无补点，双向交叉解码 96 幅。早期修正两种配置的真实输出合计 8,766 组、140,256 个位置，生产前缀条件命中 587 次，全部与真实 CF2 终点一致。单独列出的旧旁路判据同流记录用于恢复 CG，按早期判据计数时以新生产头文件的掩码为准。九种开关组合的编译接受或拒绝符合定义。[整组实测](results/r16_spatial/dev_suffix_cf2_3/rd_points.csv) · [早期掩码](results/r16_spatial/suffix_native_changed/identity.json) · [原生成流及交叉读回](results/r16_spatial/suffix_cross_dev.json)
+
+| 父程序 | 三帧开发序列 | Y | U | V | 6:1:1 | 编码 CPU | 解码 CPU |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Current | BasketballPass | 0 | 0 | 0 | 0 | 108.86% | 109.43% |
+| Current | BQSquare | +0.085750% | −0.574517% | +1.096644% | +0.129578% | 108.78% | 108.65% |
+| R8-17 | BasketballPass | −0.062919% | −0.181610% | −0.776143% | −0.166908% | 78.08% | 73.54% |
+| R8-17 | BQSquare | +0.136769% | +0.754774% | +1.623427% | +0.399852% | 93.12% | 89.74% |
+
+早期修正相对 Current 和 R8-17 各自的平均 6:1:1 为 +0.064789% 和 +0.116472%。R8-17 的 BasketballPass 变化全部在 QP27，BQSquare 单点替换 QP22 为 −0.024075%，QP32 为 +0.421411%。在 R8-17 修正流中，BasketballPass 和 BQSquare 分别有 19、308 个早期认证位置。BQSquare 的 QP32 单点 V 退化达 +1.431772%。修正两组的 CPU 秒来自不同批次和恢复前后的现场负载，只作原始开销记录。早期修正没有通过两素材扩展门槛，结束公开扩测。依赖相同定价机制扩大范围的条件秩扩展也暂缓。[逐序列](results/r16_spatial/dev_suffix_cf2_3/sequence_bdrate.csv) · [单点替换](results/r16_spatial/dev_suffix_cf2_3/qp_bdrate.csv) · [四臂交互](results/r16_spatial/dev_suffix_cf2_3/factorial_qp.csv) · [首个差异](results/r16_spatial/suffix_onset_dev/first_difference.csv)
+
 ### 映射秩对价格界的影响
 
 真实打分的两条常规路径对映射秩 0 和 1 返回完全相同的分数比特和 bin 数。由此提出一个可单独检验的条件。若只要求“所有可能改变价格的秩必走 CF2”，可把后缀最低开销按当前候选秩至少为 2 来计算。当前显著性、符号、greater1 和奇偶的开销加上随后位置的最低显著性开销构成界，最后一个位置的推断标志单独处理。这样即使低秩的真实遍界仍可能是 CF10，使用 CF2 对整份有序候选的定价也可能逐项成立。
@@ -506,6 +517,14 @@ python3 scripts/ts_r16/results.py dev_suffix_cf2_3 --out runs/ts_amp/recheck_suf
 python3 scripts/ts_r16/cf2_release.py --suffix --panel runs/ts_amp/recheck_suffix_dev --raw runs/ts_amp/recheck_suffix_cross --out runs/ts_amp/recheck_suffix_cross.json
 python3 scripts/ts_r16/recovery_check.py --interrupted runs/ts_amp/interrupted_before_1019 --out runs/ts_amp/recheck_1019.csv
 ```
+
+### 初始 I 图像的原生亮度变换候选
+
+R8-17 的晚期修正改变四条开发码流，早期修正改变三条，七次的重建首次分歧全部发生在 I 图像。帧间独立分量的试算无法解释这一类首图差异。下一次固定父程序为原 R8-17，固定为与帧间观察相同的 BasketballPass QP27 和 BQSquare QP37 各三帧，只考虑 I 条带内普通帧内亮度 TS（IntraSearch 的 owner 0）。两点均已用于筛选。比较原量化和晚期 CF2 各自得到的整份 TU，保留原有 CU 上下文重置、预计算预测信号、逆变换、样本裁剪、LMCS/BIF 条件、亮度失真及整棵相关语法的原生估价。用真实的在先变换最优值判断竞争关系。若无认证位置则沿用原试算；发生认证时，从同一入口重新求完整修正结果，并强制复原原程序。
+
+统计每条素材上的试算数、两臂有效且 q 改变的次数、严格胜过在先变换和原 TS 的次数，以及本来能战胜在先变换的原 TS 被修正损害的次数。先验证所有双侧回放、成流和逐图重建。在两条素材上均出现能胜过两项的修正候选，同时至少出现一次需要保护原 TS 的有效反例，才有理由为此单独增加可提交双候选的公开对照。后续留出材料与本次开发试算分开。
+
+本轮 19 个 Lean 模块均已以独立进程通过内核复检。把六个模块交给同一 `leanchecker` 进程的两次试验均在本机 Lean 共享库中退出 139。逐模块复检的源文件指纹和返回值另存，后续按独立进程命令复现。[复检回执](results/r16_spatial/lean_20261209.json)
 
 ## 给脚本窗口的交接单
 

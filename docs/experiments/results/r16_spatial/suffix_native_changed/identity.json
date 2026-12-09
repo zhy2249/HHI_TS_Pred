@@ -1,0 +1,25 @@
+{
+  "build": {
+    "release": "1b23300b633dcb4ddcbfcd26dc3fe64ae0481be4",
+    "budget_header": "6b9c97492427f09729872c3af79b802e0dc1a3cec34de3e487103595ab5a348e",
+    "mapping_header": "6363c95fb1c969353e0790b51224990e138590a41ef30cc8a1a8c50426c0d910",
+    "driver_source": "b377c80e7421b1c14e8f67a3cc7e2de4d5a0741c36342e5fdd2c3d9d49143a62",
+    "executable": "3bb5932b7a161346e9fc8c5faa51038be416671fe5d6174ead688f10de34b7ba"
+  },
+  "point_source": "86a00fa9887c5c1c2caca116688ad3f03ac7dd3f3749acb6ad789d6086bf34f5",
+  "sample_source": null,
+  "groups": 8766,
+  "positions": 140256,
+  "certified": 587,
+  "quantizer_winners": 0,
+  "original_cf10_bins": 0,
+  "negative_controls": [
+    "native mask"
+  ],
+  "proofs": [
+    "'TSPred.R16.SuffixPrice.winner_charge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.SuffixPrice.charged_as_original' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.SuffixPrice.actual_cf2' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.SuffixPrice.threshold_fits' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

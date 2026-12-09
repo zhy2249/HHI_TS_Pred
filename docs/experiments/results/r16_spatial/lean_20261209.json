@@ -1,0 +1,117 @@
+{
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "build": "Build completed successfully (1480 jobs).",
+  "command": "lake env leanchecker TSPred.<module> (one process per module)",
+  "modules": [
+    {
+      "module": "InterOwner",
+      "exit_code": 0,
+      "source_sha256": "b19c8ba81410fb6077ee38a055f104b6fc527a22fb091c307329b12c2aa025c5"
+    },
+    {
+      "module": "SuffixPrice",
+      "exit_code": 0,
+      "source_sha256": "3bbe89d5c855de40042af06b977f56a9ea89f9d7158a4e03ad4fc0d6d8c17b81"
+    },
+    {
+      "module": "CF2Price",
+      "exit_code": 0,
+      "source_sha256": "edc50f0413aa29f65dbe34f408cb0787e0fccfce00d7f4b1182e0959695958ea"
+    },
+    {
+      "module": "RankCut",
+      "exit_code": 0,
+      "source_sha256": "b5b5fe84983ef61d6ecba47344122517a9b45b70e60ff35393367b1ebc5fc1de"
+    },
+    {
+      "module": "RiceTail",
+      "exit_code": 0,
+      "source_sha256": "3c0b2cbc2e28e335a1ca66593b5a39b8c6753ac932fd00b7669f443dd9795573"
+    },
+    {
+      "module": "RiceCode",
+      "exit_code": 0,
+      "source_sha256": "3fad1fe3408143b11e150034b35e4534b795b460a5e75ca76f0c7704039edaf7"
+    },
+    {
+      "module": "SuffixCut",
+      "exit_code": 0,
+      "source_sha256": "6e7f9a4373e5870ceda79386d387f6265661afd7bdf15d11812da8072cd45857"
+    },
+    {
+      "module": "CertifiedCF2",
+      "exit_code": 0,
+      "source_sha256": "1d2bd7ac212f8a3d9f74e68cd9b6c4c38149d70fa8d5aae2237232a46fc56d91"
+    },
+    {
+      "module": "Minimax",
+      "exit_code": 0,
+      "source_sha256": "6ff61092db00071d2b497be169150a10a03145fe821d96caad02978e8cc659e7"
+    },
+    {
+      "module": "Supported",
+      "exit_code": 0,
+      "source_sha256": "84e21478896cbba089a970aa8cdc04a4cff2311b54be4476ff1a4580e7b1e46d"
+    },
+    {
+      "module": "PpsRegret",
+      "exit_code": 0,
+      "source_sha256": "0d9f0a178f4f130ee717becf50b154907bd306474fca84e28471dd055598f57d"
+    },
+    {
+      "module": "Remap",
+      "exit_code": 0,
+      "source_sha256": "a76fc3c3c56e82cf7bf15a6528a8961e9d344a52615e124f01dff2a843f15ab8"
+    },
+    {
+      "module": "BinaryParents",
+      "exit_code": 0,
+      "source_sha256": "92460e22a8a5929a9678ae9ffb4f886ba1aeb171d78cdd0563a9febe174e459b"
+    },
+    {
+      "module": "GroupParents",
+      "exit_code": 0,
+      "source_sha256": "645ac64a18ff5c41d80ab22bd8a9dbf1e2abb39ba6a3e86f691feba0aaab1805"
+    },
+    {
+      "module": "SparseSign",
+      "exit_code": 0,
+      "source_sha256": "fb5a9474dc74585f11dbde090e99c415a933ded34b4d4893e59f0297fb422b32"
+    },
+    {
+      "module": "WithinGroup",
+      "exit_code": 0,
+      "source_sha256": "3a6d038737a727db0c89af05abf773c8572a7ff6e70352960a76a20a29066041"
+    },
+    {
+      "module": "MinimaxDomain",
+      "exit_code": 0,
+      "source_sha256": "b6c8621fed0755bd4280f5b02cf0df83afcbf5d5c66f715a424cc356ec5122ee"
+    },
+    {
+      "module": "QuantBudget",
+      "exit_code": 0,
+      "source_sha256": "68dd87a55ecf41aba3076f588813f3f6f0a29bd2b7e62345e681a5c1f2ddba3b"
+    },
+    {
+      "module": "Cost",
+      "exit_code": 0,
+      "source_sha256": "156d169ade3ae81c3fda5ae17c656c3f54ecf99154570f19eef79b9236bb52d4"
+    }
+  ],
+  "batch_attempt": {
+    "modules": [
+      "InterOwner",
+      "SuffixPrice",
+      "CF2Price",
+      "RankCut",
+      "RiceTail",
+      "RiceCode"
+    ],
+    "exit_codes": [
+      139,
+      139
+    ],
+    "status": "Multi-target process crashed twice in libleanshared; repeated with each individual module separately."
+  }
+}

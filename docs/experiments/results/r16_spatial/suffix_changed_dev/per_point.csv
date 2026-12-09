@@ -1,0 +1,17 @@
+sequence,mode,qp,groups,positions,certified,certified_nonzero,certified_rank_above_one
+BasketballPass,current_suffix_cf2,22,176,2816,7,4,2
+BasketballPass,current_suffix_cf2,27,174,2784,11,4,4
+BasketballPass,current_suffix_cf2,32,110,1760,0,0,0
+BasketballPass,current_suffix_cf2,37,52,832,0,0,0
+BQSquare,current_suffix_cf2,22,1802,28832,142,80,61
+BQSquare,current_suffix_cf2,27,934,14944,91,63,54
+BQSquare,current_suffix_cf2,32,590,9440,21,12,6
+BQSquare,current_suffix_cf2,37,534,8544,13,4,3
+BasketballPass,r8_minimax_suffix_cf2,22,145,2320,18,10,6
+BasketballPass,r8_minimax_suffix_cf2,27,149,2384,12,5,2
+BasketballPass,r8_minimax_suffix_cf2,32,58,928,0,0,0
+BasketballPass,r8_minimax_suffix_cf2,37,52,832,0,0,0
+BQSquare,r8_minimax_suffix_cf2,22,1697,27152,145,87,63
+BQSquare,r8_minimax_suffix_cf2,27,1206,19296,72,41,30
+BQSquare,r8_minimax_suffix_cf2,32,650,10400,26,13,7
+BQSquare,r8_minimax_suffix_cf2,37,437,6992,7,2,1

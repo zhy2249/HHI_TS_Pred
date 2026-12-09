@@ -1,6 +1,6 @@
 # TS predictor 实验结果台账
 
-最后更新于 2026-12-08。修复版 Current 的复测单独登记。历史 LB 数值各自保留修复前 Current 参考。
+最后更新于 2026-12-09。修复版 Current 的复测单独登记。历史 LB 数值各自保留修复前 Current 参考。
 
 本文件仅记录实验标识、测试范围、数值结果和数据状态，不记录算法分析或后续建议。
 历史库已登记固定 predictor、条件/历史选择及 R2～R15 的 117 组方法。修复版复测按收件批次单列。
@@ -29,6 +29,8 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 R16-14 冻结版在 RaceHorses 150 帧、QP22/27/32/37 的四项本机工作点全部完成。对四个修复参考点，Y +0.039680%、U −0.404940%、V +0.804679%、6:1:1 +0.079727%；编码 CPU 秒为参考的 86.9544%、解码 87.6825%（工作点各一次）。同一序列纯 R8-17 的四点也已完成，对 Current 加权 +0.067856%。R16-14 直接对 R8-17 的 Y +0.013206%、U −0.481935%、V +0.498588%、6:1:1 +0.011986%，对应编码 99.7759%、解码 103.6205%。12 个实际工作点各 150 帧。[原始元组](results/r16_spatial/pps_r8_race150/rd_points.csv) · [三组直接积分](results/r16_spatial/pps_r8_race150/sequence_bdrate.csv) · [逐 QP](results/r16_spatial/pps_r8_race150/qp_bdrate.csv)
 
 R16-14 的等价双候选实现对 R16-14 原程序，RaceHorses 四点各 150 帧，Y/U/V/6:1:1 全部 0.000000%。新增四个 v10 工作点的整条码流与 v9 对照分别字节相同。工作点原始编码和解码 CPU 秒比分别为 98.1749% 和 98.3455%。[完整元组](results/r16_spatial/pair_exact_race150/rd_points.csv) · [逐 QP](results/r16_spatial/pair_exact_race150/qp_bdrate.csv) · [交叉解码 1,200 帧](results/r16_spatial/pair_exact_race150/equivalence.json)
+
+12 月 9 日，早期 CF10→CF2 单独修正。BasketballPass、BQSquare 各三帧、四 QP，复用 16 个原父点并新增 16 点。对 Current 的 Y/U/V/6:1:1 为 +0.042875%/−0.287259%/+0.548322%/+0.064789%，两条 6:1:1 为 0%、+0.129578%。直接对 R8-17 为 +0.036925%/+0.286582%/+0.423642%/+0.116472%，两条 6:1:1 为 −0.166908%、+0.399852%。R8-17 加早期修正对 Current 为 +0.014015%。交叉解码 96 帧均匹配。[逐点及来源](results/r16_spatial/dev_suffix_cf2_3/rd_points.csv) · [分量与复杂度](results/r16_spatial/dev_suffix_cf2_3/sequence_bdrate.csv) · [单点替换](results/r16_spatial/dev_suffix_cf2_3/qp_bdrate.csv)
 
 组内 TS-RDOQ CF2 修正，BasketballPass 和 BQSquare 各三帧、四 QP，新增 16 个真实测点。Current+修正对 Current 的 Y/U/V/6:1:1 均值为 +0.063056%/−0.242578%/+0.705056%/+0.105102%。R8-17+修正直接对 R8-17 为 +0.161252%/−0.863367%/−0.784559%/−0.085052%，两条 6:1:1 分别为 −0.337252%、+0.167148%。R8-17+修正对 Current 为 −0.193071%。[原始 RD 与程序指纹](results/r16_spatial/dev_cf2_3/rd_points.csv) · [所有直接对照和双端时间](results/r16_spatial/dev_cf2_3/group_summary.csv) · [逐 QP](results/r16_spatial/dev_cf2_3/qp_bdrate.csv)
 

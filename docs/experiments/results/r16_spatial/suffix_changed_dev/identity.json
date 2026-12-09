@@ -1,0 +1,162 @@
+{
+  "observer": {
+    "source": "59fba81c26f06f84294193aa50f2a86e281504af",
+    "unit": "source/Lib/DecoderLib/CABACReader.cpp",
+    "generated_sha256": "b5f353400e9210e51b30815b4f1728b599c2ede26320c09d011188455128ead0",
+    "decoder_sha256": "e84421e7c2a8cd274faff2b1d3968521422c600dec914180e1856766cc216912"
+  },
+  "helper_sha256": "a4877ee832a3f5ce3255d3ca9df45743e773f388237fb82f92bc9e8ef30fa271",
+  "proofs": [
+    "'TSPred.R16.CertifiedCF2.certified_cut' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R16.CertifiedCF2.next_group' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R16.CertifiedCF2.rollback' does not depend on any axioms"
+  ],
+  "scope": "transmitted q, actual reader pass ends, production prefix helper, regular and bypass branches",
+  "corrupt_mask": "rejected",
+  "points": [
+    {
+      "sequence": "BasketballPass",
+      "mode": "current_suffix_cf2",
+      "qp": 22,
+      "frames": 3,
+      "stream_sha256": "742049030da6cee7f0730dc09219f499a8dcba8d65f8760ff5a112e59c28426f",
+      "log_sha256": "469891c1df2b13769289c5680ffca76db7f0620915e18bddca4c51f29bbd232e",
+      "checked": "PASS groups=176 certified=7"
+    },
+    {
+      "sequence": "BasketballPass",
+      "mode": "current_suffix_cf2",
+      "qp": 27,
+      "frames": 3,
+      "stream_sha256": "a3da0df319681a2dbd9300cd334c24e78f7e0e938f27bc4167310a759a9bb037",
+      "log_sha256": "4ff967db16a9f7e6c22b6d076f2863bcf18279ce541cc167ec7866104f96c3c6",
+      "checked": "PASS groups=174 certified=11"
+    },
+    {
+      "sequence": "BasketballPass",
+      "mode": "current_suffix_cf2",
+      "qp": 32,
+      "frames": 3,
+      "stream_sha256": "4cff7faae81cd74a4e058b06026a0838e53dab56ccad39a3d68b652755306178",
+      "log_sha256": "3bcac55d3d73079bdd5ca98ca6e2399648c20d192130fa066f8cc73629aa6610",
+      "checked": "PASS groups=110 certified=0"
+    },
+    {
+      "sequence": "BasketballPass",
+      "mode": "current_suffix_cf2",
+      "qp": 37,
+      "frames": 3,
+      "stream_sha256": "fc51164f3279b6f096bf7735419b74fc20660fccc1c29bcfc75ef517a76e32a7",
+      "log_sha256": "2fcc04187bfa77bdabc03da28c7af8149f7566a3c0ac2df577594460050c1ae4",
+      "checked": "PASS groups=52 certified=0"
+    },
+    {
+      "sequence": "BQSquare",
+      "mode": "current_suffix_cf2",
+      "qp": 22,
+      "frames": 3,
+      "stream_sha256": "3f805df2fbf0ceffdfd2784100266d3498becabc51721548fa20fe86cc80a2d0",
+      "log_sha256": "cc9f1ce9ab324288f6f238cc1c3ce34adf2ad735db0f8afdf92820edc427af11",
+      "checked": "PASS groups=1802 certified=142"
+    },
+    {
+      "sequence": "BQSquare",
+      "mode": "current_suffix_cf2",
+      "qp": 27,
+      "frames": 3,
+      "stream_sha256": "f94087c044b8766277b6c94b0b801aaeaa58831916e48bde937dac2d4f92d176",
+      "log_sha256": "c71fc4cf130f7efcabf778b53f4f43400e4c96461dd12cf7dd45a3ee73a53bd9",
+      "checked": "PASS groups=934 certified=91"
+    },
+    {
+      "sequence": "BQSquare",
+      "mode": "current_suffix_cf2",
+      "qp": 32,
+      "frames": 3,
+      "stream_sha256": "f0260ea3d65bbd609be9a86e1d1cfea35666cd38955ee5c71a6b437663631dce",
+      "log_sha256": "8453e72311465710b2d47eb5ce9e475b4371f370db7473233de3157ae74eeab1",
+      "checked": "PASS groups=590 certified=21"
+    },
+    {
+      "sequence": "BQSquare",
+      "mode": "current_suffix_cf2",
+      "qp": 37,
+      "frames": 3,
+      "stream_sha256": "56fa04f65e58f203b4ea27ca1d27a3e1bee75f603274316bab512b5524ce9c34",
+      "log_sha256": "29828d3330f6d513970fe0b32236d2e3c8c4b5c6f8dbfdcc4a0765c7c8b43c35",
+      "checked": "PASS groups=534 certified=13"
+    },
+    {
+      "sequence": "BasketballPass",
+      "mode": "r8_minimax_suffix_cf2",
+      "qp": 22,
+      "frames": 3,
+      "stream_sha256": "f01b79ef3924dd46b1a73ac67546ad2aed901c7119be860e11c782a156da0968",
+      "log_sha256": "303804b90cec2a447455d65e770a33fcddcec5997d127ffa25737957f33f45c4",
+      "checked": "PASS groups=145 certified=18"
+    },
+    {
+      "sequence": "BasketballPass",
+      "mode": "r8_minimax_suffix_cf2",
+      "qp": 27,
+      "frames": 3,
+      "stream_sha256": "296da0bc01f6ab9e816c7af439a6f55ebc2817c5dab932827d7b0dc50389ac51",
+      "log_sha256": "651786db30f0b9c0c4cd11c5bb200c92b9f48d9f0290eba4bb5a02f2c5a2e721",
+      "checked": "PASS groups=149 certified=12"
+    },
+    {
+      "sequence": "BasketballPass",
+      "mode": "r8_minimax_suffix_cf2",
+      "qp": 32,
+      "frames": 3,
+      "stream_sha256": "bb3f2d2a002006d6dff8d63ff5330557a37e6b88d62568766e79d88feb5e5c4e",
+      "log_sha256": "468d4a5ab3d1afdbd027166a90b5e948f16855826900382dbb7401ee96ff424f",
+      "checked": "PASS groups=58 certified=0"
+    },
+    {
+      "sequence": "BasketballPass",
+      "mode": "r8_minimax_suffix_cf2",
+      "qp": 37,
+      "frames": 3,
+      "stream_sha256": "ef69d64de58a1967254f7ac44e58353607237b6c0016c906c3167f66edffd2c1",
+      "log_sha256": "cc8aa9622e1667079dc49bf0546f90b873ad34463c8b0a90c0205133df14794d",
+      "checked": "PASS groups=52 certified=0"
+    },
+    {
+      "sequence": "BQSquare",
+      "mode": "r8_minimax_suffix_cf2",
+      "qp": 22,
+      "frames": 3,
+      "stream_sha256": "741d345695e98ce9a0aaea1918b7e6dce7f46d63c38e337dd588689b5671cd05",
+      "log_sha256": "c5112ecac0a9b71a4defceb8d491f93e01454b40c719be911edc2433a3c9e695",
+      "checked": "PASS groups=1697 certified=145"
+    },
+    {
+      "sequence": "BQSquare",
+      "mode": "r8_minimax_suffix_cf2",
+      "qp": 27,
+      "frames": 3,
+      "stream_sha256": "1ed581e5d7db745f39b06ed9891e3dfea4676765bcebc31d9b2110387641864d",
+      "log_sha256": "cd03805697f6a70a13df41b9d33cf634f62907c12df65b9478ae9336be11d9b2",
+      "checked": "PASS groups=1206 certified=72"
+    },
+    {
+      "sequence": "BQSquare",
+      "mode": "r8_minimax_suffix_cf2",
+      "qp": 32,
+      "frames": 3,
+      "stream_sha256": "3aad08e540e746ecd57be5045ffd31da778834b28925a4770ddd4c2c5bd97327",
+      "log_sha256": "2dcb996d03692a8d62a5cb4924c1c767170d20670b01ca21527ce79475789386",
+      "checked": "PASS groups=650 certified=26"
+    },
+    {
+      "sequence": "BQSquare",
+      "mode": "r8_minimax_suffix_cf2",
+      "qp": 37,
+      "frames": 3,
+      "stream_sha256": "32c604e085176767e9deb6f306120b2d286e8708adce89d34a311160e07c6ec3",
+      "log_sha256": "aa03be9f6880b4b9491e6737d8982f715ad1e935cf1b27145305b9f19c117b61",
+      "checked": "PASS groups=437 certified=7"
+    }
+  ]
+}
