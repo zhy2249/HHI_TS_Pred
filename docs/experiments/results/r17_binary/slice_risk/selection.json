@@ -1,0 +1,22 @@
+{
+  "initial_I": {
+    "scope": "initial_I",
+    "method": "parent",
+    "minimum_bits_per_event": "0",
+    "minimum_decimal": 0.0,
+    "worst_sequence": "BQSquare",
+    "worst_start": 96,
+    "positive_strata": 0,
+    "strata": 6
+  },
+  "following_B": {
+    "scope": "following_B",
+    "method": "price",
+    "minimum_bits_per_event": "494797/67371008",
+    "minimum_decimal": 0.007344360945289701,
+    "worst_sequence": "BasketballPass",
+    "worst_start": 352,
+    "positive_strata": 6,
+    "strata": 6
+  }
+}

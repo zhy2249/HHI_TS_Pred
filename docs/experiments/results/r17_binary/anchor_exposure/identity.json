@@ -1,0 +1,7 @@
+{
+  "points": 16,
+  "matched_pictures": 512,
+  "readbacks": 1024,
+  "scope": "fixed q, four independent paths, three-context banks reset at common boundaries",
+  "source": "0933525aa0c6ae9df956495133190dcd3a530a195fa9a2270e455cf3d212919f"
+}

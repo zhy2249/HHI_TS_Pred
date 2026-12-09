@@ -91,7 +91,7 @@ def run(args):
                 interactions.append(dict(sequence=seq,start=start,qp=q,joint=family[0],**{
                     'joint_minus_syntax_minus_quant_plus_current_'+k:round(both[k]-syntax[k]-quant[k]+current[k],9)
                     for k in metrics}))
-    summaries=[]
+    summaries=[];by_start=[];stability=[]
     for a,b in comparisons:
         for seq in [*sorted({r['sequence'] for r in points}),'mean']:
             def selected(rows):
@@ -102,8 +102,26 @@ def run(args):
             summaries.append(dict(sequence=seq,anchor=a,test=b,windows=len(rows),
                 improved_windows=sum(r['bd_611_pct']<0 for r in rows),**stats,
                 **ratios(selected(by_mode[a]),selected(by_mode[b]))))
+        blocks=[r for r in curves if (r['anchor'],r['test'])==(a,b)]
+        tails=[r for r in sensitivity if (r['anchor'],r['test'])==(a,b)]
+        for offset in sorted({r['start'] for r in blocks}):
+            per_time=[r for r in blocks if r['start']==offset]
+            by_start.append(dict(start=offset,last=offset+31,anchor=a,test=b,sequences=len(per_time),
+                                 **{k:mean(r[k] for r in per_time) for k in BD}))
+        sequence_signs=[r['bd_611_pct'] for r in summaries if (r['anchor'],r['test'])==(a,b) and r['sequence']!='mean']
+        time_signs=[r['bd_611_pct'] for r in by_start if (r['anchor'],r['test'])==(a,b)]
+        improved=sum(r['bd_611_pct']<0 for r in blocks)
+        stable=improved>=3 and max(sequence_signs)<0 and max(time_signs)<0
+        worst=max(blocks,key=lambda r:r['bd_611_pct'])
+        stability.append(dict(anchor=a,test=b,windows=len(blocks),improved=improved,
+                              sequence_means_below_zero=sum(v<0 for v in sequence_signs),
+                              time_means_below_zero=sum(v<0 for v in time_signs),
+                              passes_window_rule=int(stable),worst_sequence=worst['sequence'],
+                              worst_start=worst['start'],worst_611_pct=worst['bd_611_pct'],
+                              poc_1_31_mean_pct=mean(r['bd_611_pct'] for r in tails)))
     args.out.mkdir(parents=True)
     for name,rows in [('rd_points',points),('windows',curves),('summary',summaries),
+                      ('by_start',by_start),('stability',stability),
                       ('qp_bdrate',increments),('poc_1_31',sensitivity),('factorial_qp',interactions)]:
         if rows:write_csv(args.out/(name+'.csv'),rows)
     files[str(WINDOWS)]=sha(WINDOWS)

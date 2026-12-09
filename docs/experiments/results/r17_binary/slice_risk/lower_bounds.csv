@@ -1,0 +1,9 @@
+scope,method,minimum_bits_per_event,minimum_decimal,worst_sequence,worst_start,positive_strata,strata
+initial_I,parent,0,0.0,BQSquare,96,0,6
+initial_I,simple,-486779/4030464,-0.12077492814723069,BasketballPass,352,0,6
+initial_I,price,-191715/2686976,-0.07134972549066311,BasketballPass,352,0,6
+initial_I,partition,-605831/8060928,-0.07515648322376778,BasketballPass,352,0,6
+following_B,parent,0,0.0,BQSquare,96,0,6
+following_B,simple,39333/67371008,0.0005838267998008877,BasketballPass,352,6,6
+following_B,price,494797/67371008,0.007344360945289701,BasketballPass,352,6,6
+following_B,partition,-21887/33685504,-0.0006497453622780886,BasketballPass,352,5,6

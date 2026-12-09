@@ -28,3 +28,5 @@ public import TSPred.PrefixDomain
 public import TSPred.PrefixProbability
 public import TSPred.PrefixPartition
 public import TSPred.PartitionLog
+public import TSPred.AmplitudePrior
+public import TSPred.SliceSavings

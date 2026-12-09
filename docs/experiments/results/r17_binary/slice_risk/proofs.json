@@ -1,0 +1,8 @@
+{
+  "source": "57e1b47e5be843e0994162876914041c777306d1548e520b9d5c70d5cbb4c252",
+  "proof": [
+    "'TSPred.R17.SliceSavings.direct' depends on axioms: [propext]",
+    "'TSPred.R17.SliceSavings.decomposition' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R17.SliceSavings.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

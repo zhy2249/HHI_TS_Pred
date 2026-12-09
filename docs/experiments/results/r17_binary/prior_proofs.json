@@ -1,0 +1,8 @@
+{
+  "source_sha256": "630cd727e9e75445675c21485e8e1568491fe3167b285d4222e582ecab8a01d7",
+  "proofs": [
+    "'TSPred.R17.AmplitudePrior.hit_mass' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.AmplitudePrior.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.AmplitudePrior.expected_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
