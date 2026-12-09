@@ -1068,5 +1068,61 @@
         "capture_complete": true
       }
     ]
+  },
+  "recovery_20261209_1019": {
+    "interruption": "last active codec logs around 00:24; guest no longer running original services at 10:19",
+    "snapshot": "runs/ts_amp/interrupted_before_1019/manifest.json",
+    "snapshot_sha256": "8e29cd34685947f4648c8ad8be3cb27e55d4e2f48ea2a2d958564acc9100d9b1",
+    "partial_points": 9,
+    "saved_files": 20,
+    "logged_picture_lines": 720,
+    "quarantine": "runs/ts_amp/retired_at_1019",
+    "stored_interrupted_slice": {
+      "target": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp/pps12_full/bubbles/r16_12_median_pps32/LBeu_BlowingBubbles/LBeu_BlowingBubbles_QP22.bin",
+      "pid": 82537,
+      "cpus": [
+        0,
+        2
+      ],
+      "start": "2026-12-09T00:15:32.315875+08:00",
+      "completed_pocs_before": 138,
+      "limit_seconds": 1080
+    },
+    "rechecked_successes": {
+      "dev_suffix_cf2_3/current_suffix_cf2": 8,
+      "pps12_bubbles250/gate_Q27": 1,
+      "pps12_ce_high/RaceHorsesC_gate_Q37": 1
+    },
+    "resumed": "2026-12-09T10:21:34+08:00",
+    "active_budget_minutes": 340,
+    "postprocessing_deadline_minutes": 450,
+    "processors": {
+      "0": [
+        "dev-suffix-cf2",
+        "johnny-control37",
+        "racec-control37"
+      ],
+      "2": [
+        "bubbles-pps12"
+      ],
+      "4": [
+        "racec-pps12-high"
+      ],
+      "6": [
+        "johnny-pps12-high"
+      ],
+      "8": [
+        "held-cf2-parents"
+      ],
+      "10": [
+        "held-cf2-new"
+      ]
+    },
+    "entrypoints": [
+      "runs/ts_amp/resume_1020.py",
+      "runs/ts_amp/collect_after_1019.py",
+      "runs/ts_amp/finalize_after_1019.py"
+    ],
+    "scope": "Fresh full reruns for interrupted single-QP jobs. Earlier successful markers are reused after verification."
   }
 }

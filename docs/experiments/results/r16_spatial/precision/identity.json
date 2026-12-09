@@ -1,0 +1,12 @@
+{
+  "workbooks": {
+    "RE1-17.xlsm": "e2539c74ac9fd8fc7a8ee673af1130389509a27afdddf8bfb482459583a46500",
+    "RE1-05.xlsm": "f7b4e0b42224fde6048e84093bc2efb0707a6e13e14223ec2ad09a7bbe4653cf"
+  },
+  "ranking_sha256": "08071ae17d8325dc5097888ee4237841af6249ebca2e75cf19af379a3b21e340",
+  "formal_scope": "constructed PSNR perturbations with identical rounded input observations; original rate and Current fixed",
+  "local_scope": "actual unfitted per-POC bit counts and binary64 PSNR of completed four-QP native runs",
+  "quantum_db": "0.0001",
+  "offset_db": "0.000049",
+  "paired_formal_working_points": 56
+}

@@ -487,6 +487,26 @@ BasketballPass QP27 的 44,496 次合格帧间分量试算中，143 次在父路
 
 把四臂开发原始 POC 逐对对齐后，R8-17 的八个工作点中有四条流改变，这四条的码率/PSNR 或重建散列首次分歧都在首张 I 图像。Current 的四条改变流中，三条首次分歧在首张 I，BasketballPass QP22 在 POC 1。开发 R8-17 各点第一张 I 的比特占比，BasketballPass 为 83.5%～92.1%，BQSquare 为 87.5%～97.8%。同一组已完成的 RaceHorses R8-17 码流，取前三张时 I 占 71.49%～85.12%，取前九张时占 37.22%～53.86%，取全长 150 张时占 3.34%～7.49%。这些占比使用项目逐图编码比特，并逐点重算整段码率。后续图片还可能使用不同的重建参考；仅凭后续码率变化无法归因到帧间量化。留出四臂沿用同一逐图核验。[开发首个差异与比特](results/r16_spatial/cf2_onset_dev/first_difference.csv) · [相同完整码流的首帧占比](results/r16_spatial/cf2_onset_dev/race150_I_share.csv)
 
+### 正式榜首差距与原始报表精度
+
+R8-17 和 R8-11 的正式 CE 均值相差约 0.000592 个百分点，实际复杂度不同。检查原始报表能分辨多小的差距。先验证这两种方法 56 个工作点的三个测试 PSNR 均落在四位小数上，再固定同一份修复 Current 和所有码率，只给两个测试方法的 Y/U/V 分别施加方向相反的 0.000049 dB 常量。两种方向均完整重算，逐值验证仍能四舍五入为报告原值。它是同一记录精度下的构造性敏感度试验，不用于更改正式榜次。另用已完成的 D 类码流，将每幅图像原生十六进制 PSNR 还原为 binary64、逐图比特累加，在真实的四点曲线上比较四位表和未取四位的积分。[正式 60 组](results/r16_spatial/re1_received_ce/complete_ce_60.csv)
+
+原始 Test 单元格和统一明细均可对应。两条曲线保持打印值的两种构造中，“R8-17 减 R8-11”的均值差分别为 −0.003950 和 +0.002767 个百分点，显示次序可以交换。这些扰动仅满足表格精度和曲线条件，未对应新码流。正式记录仍为 R8-17 的 −0.132448% 和 R8-11 的 −0.131856%。在有真实逐图记录的 D 类，R16-1 对 Current 的 BlowingBubbles 由四位表 +0.054320% 变为实际逐图累加的 +0.053568%，相差 −0.000751 个百分点；R16-14 对 R8-17 的 RaceHorses 由 +0.011986% 变为 +0.012212%。这两项真实方向一致。现有站点精度适合报告该组最低均值，也应同时报告两个方法的实际时间和逐序列分布。[构造表与工作簿核查](results/r16_spatial/precision/identity.json) · [敏感度](results/r16_spatial/precision/formal_perturbed_means.csv) · [实流逐点](results/r16_spatial/precision/native_points.csv) · [未取四位的积分](results/r16_spatial/precision/native_curves.csv)
+
+### 12 月 9 日中断与可恢复运行
+
+00:24 前后本机中断。10:19 检查时原服务均已退出。9 个工作点的 20 个文件及原始 SHA256 存入 `runs/ts_amp/interrupted_before_1019`，另保留原位置移出的文件。包括一条完成了编码、解码日志和完成标记均为零字节的三帧流。所有中断点从第 0 帧重编。BlowingBubbles QP22 在此前两次短时让出编码槽，第三次在记录了 138 幅图像时让给开发试算，随后中断；这些时间不并入重编后的完整点。10 个已完成点先通过程序、输入、配置、回执、双端原始日志和每幅图像散列复核，分别为早期 Current 修正 8 点、R16-12 的 BlowingBubbles QP27 和 RaceHorsesC QP37。
+
+10:21 恢复时，按同一六物理核上限把六路固定到 0/2/4/6/8/10 各一个逻辑核。为已登记任务保留最多 340 分钟的本次活动编码时间；停机时段没有原生作业。采集和固定核复测使用独立收尾服务。恢复入口见目录的 `recovery_20261209_1019`，可用下列只读命令检查各点。执行 `run_stage.py` 时只恢复已经停止且缺少有效完成标记的对应组。压测、观测和正式程序按各自指纹分开。[阶段、时限、原始位置与核对身份](results/r16_spatial/catalog.json)
+
+```bash
+python3 scripts/ts_r16/checkpoint.py --panels dev_suffix_cf2_3 held_cf2_9 pps12_bubbles250 --pps12-ce
+python3 scripts/ts_r16/run_stage.py dev-suffix-cf2 --dry-run --output runs/ts_amp
+python3 scripts/ts_r16/results.py dev_suffix_cf2_3 --out runs/ts_amp/recheck_suffix_dev
+python3 scripts/ts_r16/cf2_release.py --suffix --panel runs/ts_amp/recheck_suffix_dev --raw runs/ts_amp/recheck_suffix_cross --out runs/ts_amp/recheck_suffix_cross.json
+python3 scripts/ts_r16/recovery_check.py --interrupted runs/ts_amp/interrupted_before_1019 --out runs/ts_amp/recheck_1019.csv
+```
+
 ## 给脚本窗口的交接单
 
 1. 轮次 `ts_r16_spatial`，隔离分支 `codex/ts-amplitude-rd`。正式参照方法 R8-17 源码为 `b29a351f86569426299fc79048560d5cbddbeaa1`。R16-1、R16-12、R16-14、双候选等价计算、晚期与早期 CF2 分别使用 `15a8ec2`、`15c643c`、`59fba81`、`5817708`、`77e6d7a`、`1b23300`。每个版本的完整提交、程序 SHA256、构建和阶段名见[冻结目录](results/r16_spatial/catalog.json)。

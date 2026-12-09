@@ -1,6 +1,6 @@
 # TS predictor 实验记录
 
-最后更新于 2026-12-08。这是本项目 TS predictor 研究的统一实验台账。
+最后更新于 2026-12-09。这是本项目 TS predictor 研究的统一实验台账。
 后续实验在本文件追加和更新，不另建互相冲突的总记录。
 
 仅数值查询见 [实验结果台账](TS_Predictor_Results_Ledger.md) 和 [逐序列/逐 QP 明细](results/README.md)：记录码率、PSNR 与 BD-rate，不含分析。
@@ -38,6 +38,8 @@ RaceHorses 150 帧的门控与纯 R8-17 四 QP 全部验收。R16-14 直接对 R
 帧间独立分量的成对原生估价在两条指定开发点完成。49,822 次普通帧间分量试算中，143 次认证、8 次改变系数且分量代价下降；8 次均未胜过该分量已经测试的变换。两条父流恢复一致。R8-17 开发中四条改变的流均从初始 I 图像即分歧，完整 150 帧的首 I 比特占比远低于三帧。结束该帧间双候选筛选，继续既定的跨序列四臂验证。[原生试算](results/r16_spatial/cf2_owner_dev/strata.csv) · [逐图工作点](results/r16_spatial/cf2_onset_dev/first_difference.csv)
 
 12 月 9 日 00:01，早期 CF10 修正的四次原轨迹打分核验完成。1,019,939 次命中中 19,122 次改变优胜幅度。新生产头文件随后对开发 147,808 个位置、完整 RaceHorses 731,536 个位置逐点核验。早期单独开启的四臂开发矩阵为 16 个新增三帧点与 16 个冻结父点。R16-12 的 BlowingBubbles QP22 在 POC 94 和 100 两次暂让同一编码槽，用于上述有限诊断；保留暂停起止记录及完整码流，墙钟和 CPU 秒分别报告。[两种父映射的原生量化试算](results/r16_spatial/suffix_trial_prices/per_component.csv) · [源码与调度身份](results/r16_spatial/catalog.json)
+
+12 月 9 日 10:19，原调度已退出。9 个未完工作点、20 个文件按指纹封存。10 个已通过的工作点再次核验，10:21 恢复原矩阵。两项正式领先结果的差距为 0.000592 个百分点，四位小数兼容的构造扰动足以改变其显示排序，正式榜次仍取项目原始表。另在 D 类真实完整码流上复核末位精度。[中断记录](results/r16_spatial/catalog.json) · [来自真实逐图数据的积分差](results/r16_spatial/precision/native_curves.csv)
 
 ## 2026-12-04 · TS-RE1 首批十组回传
 

@@ -105,6 +105,10 @@ def main():
         run('recovery_check.py','--interrupted',args.runs/'interrupted_before_1921',
             '--runs',args.runs,'--out',temp/second)
         compare(args.results/second,temp/second)
+        recovered_1019='restarted_prefixes_1019.csv'
+        run('recovery_check.py','--interrupted',args.runs/'interrupted_before_1019',
+            '--runs',args.runs,'--out',temp/recovered_1019)
+        compare(args.results/recovered_1019,temp/recovered_1019)
 
         def check_derived(script, name, extra):
             dest=temp/name
@@ -113,6 +117,8 @@ def main():
                 compare(args.results/name/file.name,file)
 
         re1=args.runs/'re1_received_1824'
+        check_derived('precision.py','precision',['--reports',re1,'--results',temp,'--runs',args.runs,
+            '--rank',args.results/'re1_received_ce/complete_ce_60.csv'])
         check_derived('ce_complexity.py','ce_complexity',['--next10',args.runs/'next10_received_1851',
             '--re1',re1,'--re2',args.runs/'re2_received_1851/rd-points.csv'])
         check_derived('parent_masks.py','parent_masks',['--reports',re1,'--registered',args.results/'re1_halves'])
