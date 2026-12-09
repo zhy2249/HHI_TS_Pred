@@ -45,6 +45,8 @@ def metrics(x):
             'raw_delta_pct':ratio(100*raw,x['anchor']),'best_delta_pct':ratio(100*best,x['best_anchor']),
             'raw_delta_bits_per_1000':ratio(1000*raw,Q15*x['finite_pairs']),
             'best_delta_bits_per_1000':ratio(1000*best,Q15*x['comparable']),
+            'raw_anchor_bits_sum':float(x['anchor']/Q15),
+            'best_anchor_bits_sum':float(x['best_anchor']/Q15),
             **{k+'_bits_sum':float(x[k]/Q15) for k in ('rate_delta','dist_delta','gross_gain','gross_harm')},
             'raw_delta_bits_sum':float(raw/Q15),'best_delta_bits_sum':float(best/Q15)}
 
@@ -94,7 +96,7 @@ def check_witnesses(samples):
     return ok.stdout.strip()
 
 
-def main():
+def main(lattice=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--probe',type=Path,default=PROBE)
     p.add_argument('--digest',required=True)
@@ -107,6 +109,13 @@ def main():
     source=json.loads((probe/'build.json').read_text())
     if source['encoder_sha256']!=args.digest or sha(probe/'EncoderApp')!=args.digest:
         raise ValueError('observer differs from the frozen build')
+    if (probe/'lattice.json').is_file() != (lattice is not None):
+        raise ValueError('select the report for this observation protocol')
+    methods=METHODS
+    lattice_traces=[]
+    if lattice is not None:
+        source['lattice']=json.loads((probe/'lattice.json').read_text())
+        methods=tuple(source['lattice']['methods'])
     proofs=verify_theorems('TSPred.ShadowJ','TSPred.R17.ShadowJ',
                             ['improves','worsens','rejected_pair','change_bound'])
     totals=defaultdict(Counter)
@@ -120,8 +129,12 @@ def main():
         text,ok=validate(args.folder,probe/'EncoderApp',case)
         cover,groups,witnesses=parse(text)
         samples.extend(witnesses)
+        if lattice is not None:
+            if any(o not in (0,4) or c!=0 for _,_,o,c in groups):
+                raise ValueError('lattice search outside its luma domain')
+            lattice_traces.extend(s.split(' ',1)[1] for s in text.splitlines() if s.startswith('@R18T '))
         for (m,i,o,c),r in sorted(groups.items()):
-            mode,scope=METHODS[m],('I' if i else 'B')
+            mode,scope=methods[m],('I' if i else 'B')
             owners.append(dict(sequence=seq,start=start,qp=q,method=mode,slice_type=scope,
                                owner=OWNERS[o],component='YUV'[c],**metrics(r)))
             for part in (scope,'all'):
@@ -133,24 +146,37 @@ def main():
         stored=sum(f.stat().st_size for f in logs.glob('*.log.gz'))
         receipts.append(dict(sequence=seq,start=start,qp=q,frames=32,matched_bytes=ok['matched_bytes'],
                              current_stream=ok['current_stream'],receipt=ok['current_receipt'],
+                             observer_cpu_s=ok['observer_cpu_s'],readback_cpu_s=ok['readback_cpu_s'],
+                             current_cpu_s=ok['current_cpu_s'],
                              observer_log_sha256=ok['encode_log'],decoder_log_sha256=ok['decode_log'],
                              calls=sum(n for n,_ in cover.values()),state_checks=sum(n for _,n in cover.values()),
                              witnesses=len(witnesses),stored_log_bytes=stored))
-    if any(totals[m,'all']['swapped_prices']==0 or totals[m,'all']['estimated_gt1']==0 for m in METHODS):
-        raise ValueError('inactive quantizer or estimator')
+    if any(totals[m,'all']['swapped_prices']==0 for m in methods):
+        raise ValueError('inactive quantizer')
+    if lattice is None and any(totals[m,'all']['estimated_gt1']==0 for m in methods):
+        raise ValueError('inactive estimator')
+    extra={}
+    if lattice is not None:
+        extra=lattice(methods,totals,lattice_traces)
     check=check_witnesses(samples)
+    # The private quantizer reuses the three observation channels for site
+    # visits, amplitude edits and changed decisions due to child costs.
+    labels={} if lattice is None else dict(regular_price_calls='positive_sites',
+                 swapped_prices='amplitude_edits',estimated_gt1='child_decisions')
+    def write_metrics(path,rows):
+        write_csv(path,[{labels.get(k,k):v for k,v in r.items()} for r in rows])
     args.out.mkdir(parents=True)
-    write_csv(args.out/'owners.csv',owners)
-    write_csv(args.out/'windows.csv',[dict(sequence=s,start=t,qp=q,method=m,slice_type=i,**metrics(r))
+    write_metrics(args.out/'owners.csv',owners)
+    write_metrics(args.out/'windows.csv',[dict(sequence=s,start=t,qp=q,method=m,slice_type=i,**metrics(r))
               for (s,t,q,m,i),r in sorted(by_point.items())])
-    write_csv(args.out/'by_owner.csv',[dict(method=m,slice_type=i,owner=OWNERS[o],component='YUV'[c],**metrics(r))
+    write_metrics(args.out/'by_owner.csv',[dict(method=m,slice_type=i,owner=OWNERS[o],component='YUV'[c],**metrics(r))
               for (m,i,o,c),r in sorted(by_owner.items())])
     window_rows=[]
     for (s,t,m,i),r in sorted(intervals.items()):
         qps=[metrics(row) for (seq,start,_,mode,part),row in by_point.items() if (seq,start,mode,part)==(s,t,m,i)]
         window_rows.append(dict(sequence=s,start=t,method=m,slice_type=i,points=len(qps),
                     improved_best_points=sum(v['best_delta_pct']<0 for v in qps),**metrics(r)))
-    write_csv(args.out/'intervals.csv',window_rows)
+    write_metrics(args.out/'intervals.csv',window_rows)
     balanced=[]
     for m,i in sorted(totals):
         group=[r for r in window_rows if r['method']==m and r['slice_type']==i]
@@ -158,13 +184,13 @@ def main():
                     intervals_below_zero=sum(r['best_delta_pct']<0 for r in group),
                     **{k:mean(r[k] for r in group) for k in ('raw_delta_pct','best_delta_pct','best_delta_bits_per_1000')}))
     write_csv(args.out/'equal_intervals.csv',balanced)
-    write_csv(args.out/'summary.csv',[dict(method=m,slice_type=i,**metrics(r)) for (m,i),r in sorted(totals.items())])
+    write_metrics(args.out/'summary.csv',[dict(method=m,slice_type=i,**metrics(r)) for (m,i),r in sorted(totals.items())])
     write_csv(args.out/'receipts.csv',receipts)
     info=dict(build=source,scope='one Current trajectory, paired transform-owner costs, always re-evaluate and commit Current',
               programs=len(receipts),pictures=32*len(receipts),owner_entries=sum(r['calls'] for r in receipts),
               replay_fingerprints=sum(r['state_checks'] for r in receipts),
               stored_log_bytes=sum(r['stored_log_bytes'] for r in receipts),witnesses=check,
-              incorrect_cost='rejected',theorems=proofs,checker_sha256=sha(LEAN/'CheckShadowJ.lean'))
+              incorrect_cost='rejected',theorems=proofs,checker_sha256=sha(LEAN/'CheckShadowJ.lean'),**extra)
     (args.out/'identity.json').write_text(json.dumps(info,indent=2)+'\n')
     print(info['pictures'],info['owner_entries'],check,info['stored_log_bytes'])
 

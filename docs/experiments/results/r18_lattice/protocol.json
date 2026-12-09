@@ -1,0 +1,63 @@
+{
+  "encoder": "8f4afc8caf8a2fbffc4aa0494bece59ff43c3ea40080bd45b88a5a8deecb943a",
+  "banner": "TS R18 lattice-J=v1; commit=current; collect=1,2,3; owners=0,4; Y",
+  "methods": [
+    "r18_identity",
+    "r18_local",
+    "r18_children"
+  ],
+  "base": "d751281ccd0be522139075b43005f03fc07d824d",
+  "lattice": "3cc8ae0d10b72562815a110e18873e058e74808e2049bf6d67c88c857bba74e3",
+  "recipe": "b418a9d23698b4ffc670bd04f82204279e8881c6768cbdb3fe944da034ca2b96",
+  "owner": "6802b605e7cde77083ea9f28f2ea4d01ccc9b71010fa29ff7ba2c2ed3cac83c2",
+  "observer_recipe": "915be87f3bf3586cc7e8f7a9d6bd25a354286acadab4742400649626000b6c15",
+  "build": {
+    "source": "d751281ccd0be522139075b43005f03fc07d824d",
+    "files": {
+      "Lib/CommonLib/TsFixedPrediction.h": "92a52f8c1588cf7b6468b4f8f73de7301381c9e9affb2b723f643917f8ed03b6",
+      "Lib/CommonLib/QuantRDOQ.cpp": "0cb6eddc029a5ef0e44ea6342bae9a6a49147c74a561714b5fce15362ba00aa0",
+      "Lib/EncoderLib/R17OwnerProbe.h": "6802b605e7cde77083ea9f28f2ea4d01ccc9b71010fa29ff7ba2c2ed3cac83c2",
+      "Lib/EncoderLib/CABACWriter.cpp": "fb0d858d16cec647678db32bbf2b91e63ef01254b5033bea3e5210cc55be2e63",
+      "Lib/EncoderLib/InterSearch.cpp": "68e5496575e859809e8e552db16d7ace0697a59c588ff0a5d20a392014c8deaa",
+      "Lib/EncoderLib/IntraSearch.cpp": "78a744ee6134ac3c1c7bc37be35756db7bda5a7c84db137c63ad632787cb9d24",
+      "Lib/EncoderLib/BinEncoder.h": "6459ed13981f60b509678f7c8bd0971261d0c3a749531bc49670dfc6fce265d6",
+      "Lib/EncoderLib/CABACWriter.h": "2d2c9b3c77ae617c69b631126ae656a001529737b1af1dd8098469c024bb170e",
+      "App/EncoderApp/encmain.cpp": "eeed56e833d704b935c482ca90b08a04b420ee98b674649caecb56ab7e8850b1"
+    },
+    "encoder_sha256": "8f4afc8caf8a2fbffc4aa0494bece59ff43c3ea40080bd45b88a5a8deecb943a",
+    "build_recipe": "915be87f3bf3586cc7e8f7a9d6bd25a354286acadab4742400649626000b6c15"
+  },
+  "pilot": [
+    0,
+    1
+  ],
+  "conditional_stage": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "per_point_frames": 32,
+  "sequence": [
+    "BasketballPass",
+    "BQSquare"
+  ],
+  "source_intervals": [
+    [
+      96,
+      127
+    ],
+    [
+      352,
+      383
+    ]
+  ],
+  "anchor": "r17_binary/windows.json",
+  "scope": "Current-only trajectory, luma TS, owners 0 and 4",
+  "rejected_override": "r17_prefix",
+  "valid_override": "current",
+  "native_log": "runs/ts_amp_r18/j_current",
+  "sample_limit": 27
+}

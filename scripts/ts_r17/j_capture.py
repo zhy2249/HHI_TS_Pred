@@ -10,10 +10,21 @@ import subprocess
 
 from j_build import PROBE,SOURCE
 from window_results import RAW,ROOT,WINDOWS,actual,sha
-from results import pictures,picture_rd
+from results import pictures,picture_rd,seconds
 
 CASES=tuple((seq,skip,q) for q in (32,27,22,37) for skip in (96,352) for seq in ('BasketballPass','BQSquare'))
 BANNER='TS R17 owner-J=v1; commit=current; collect=1,4,7; owners=0..5'
+LATTICE_BANNER='TS R18 lattice-J=v1; commit=current; collect=1,2,3; owners=0,4; Y'
+
+
+def identifier(binary):
+    path=binary.parent/'lattice.json'
+    if not path.exists():
+        return BANNER
+    spec=json.loads(path.read_text())
+    if spec['banner']!=LATTICE_BANNER or spec['encoder']!=sha(binary) or spec['base']!=SOURCE:
+        raise ValueError('lattice observer identity')
+    return LATTICE_BANNER
 
 
 def paths(folder,case):
@@ -43,9 +54,10 @@ def validate(folder,binary,case):
     with gzip.open(attempt/'encode.log.gz','rt') as f: text=f.read()
     with gzip.open(attempt/'decode.log.gz','rt') as f: decoded=f.read()
     parent=(RAW/r['result']).with_suffix('.encode.log').read_text()
-    if (BANNER not in text or 'TS_FIXED_PREDICTOR=current;' not in text or
+    if (identifier(binary) not in text or 'TS_FIXED_PREDICTOR=current;' not in text or
             pictures(text,32,False)!=pictures(parent,32,False) or pictures(decoded,32,True)!=pictures(parent,32,False)):
         raise ValueError('incomplete Current-only replay')
+    ok.update(observer_cpu_s=seconds(text),readback_cpu_s=seconds(decoded),current_cpu_s=r['enc_cpu_s'])
     return text,ok
 
 
@@ -84,7 +96,7 @@ def capture(folder,binary,case):
         subprocess.run(cmd,cwd=ROOT/'scripts/HHI测试cfg/LBeu',env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
     native=base.with_suffix('.encode.log')
     text=enc.read_text()
-    if (BANNER not in text or 'TS_FIXED_PREDICTOR=current;' not in text or
+    if (identifier(binary) not in text or 'TS_FIXED_PREDICTOR=current;' not in text or
             not filecmp.cmp(base.with_suffix('.bin'),stream,shallow=False) or sha(stream)!=r['stream_sha'] or
             picture_rd(enc)!=picture_rd(native) or pictures(text,32,False)!=pictures(native.read_text(),32,False)):
         raise ValueError(f'experimental state leaked into the parent: {case}')
@@ -92,6 +104,8 @@ def capture(folder,binary,case):
         raise ValueError('missing paired scores')
     if text.count('@R17JW ')>288:
         raise ValueError('unbounded witness log')
+    if LATTICE_BANNER in text and not 0<text.count('@R18T ')<=27:
+        raise ValueError('missing or excessive lattice traces')
     with dec.open('x') as log:
         subprocess.run([decoder,'-b',stream,'-dph','1','-o',''],cwd=ROOT,env=env,stdout=log,
                        stderr=subprocess.STDOUT,check=True)
