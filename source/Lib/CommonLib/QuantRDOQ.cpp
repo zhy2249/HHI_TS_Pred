@@ -1391,6 +1391,7 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
 #if JVET_BJUT_TS_FIXED_PREDICTOR
   const bool useR17 = TsFixedPrediction::r17Quant(TsFixedPrediction::mode()) && isTransformSkip &&
                       m_bdpcm == BdpcmMode::NONE && !tu.cu->slice->m_tsResidualCodingDisabledFlag;
+  const bool pricedR17 = TsFixedPrediction::r17PriceAware(TsFixedPrediction::mode());
 #endif
 #if JVET_BJUT_TS_R16_RDOQ_CF2 || JVET_BJUT_TS_R16_RDOQ_SUFFIX_CF2
   const int profile = TsFixedPrediction::mode();
@@ -1580,7 +1581,7 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
       if (priceR17)
       {
         r17Decision = r17Prefix.at(cctx, dstCoeff, scanPos);
-        if (r17Decision.predictor == TsR17::large)
+        if (pricedR17 ? r17Decision.priceFlip(fracBitsGr1) : r17Decision.predictor == TsR17::large)
         {
           std::swap(fracBitsGr1.intBits[0], fracBitsGr1.intBits[1]);
         }

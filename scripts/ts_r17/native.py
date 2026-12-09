@@ -22,6 +22,16 @@ def build(args):
     probe=args.probe.resolve()
     probe.mkdir(parents=True,exist_ok=False)
     hook=Path(__file__).with_name('observe.h').resolve()
+    if args.price:
+        t=hook.read_text()
+        declaration='  const unsigned mapped=d.map(gt);'
+        site='  const auto &alternative=pair.alternative;'
+        if t.count(declaration)!=1 or t.count(site)!=1:raise ValueError('wrong price hooks')
+        hook=probe/'price_observer.h'
+        hook.write_text(t.replace(declaration,'').replace(site,site+"""
+  const bool flip = d.predictor==TsR17::large ? alternative.estFracBits(1)>alternative.estFracBits(0) :
+                    d.predictor==TsR17::small && alternative.estFracBits(0)>alternative.estFracBits(1);
+  const unsigned mapped=gt^unsigned(flip);"""))
     helper=ROOT/'source/Lib/CommonLib/TsR17Prefix.h'
     s=subprocess.check_output(['git','show',f'{PARENT}:{UNIT}'],cwd=ROOT,text=True)
     start='void CABACReader::initCtxModels(Slice &slice)\n{'
@@ -42,6 +52,7 @@ def build(args):
     relink(args.build.resolve(),probe,ROOT/UNIT,generated,['DecoderApp'])
     meta=dict(source=PARENT,modified_unit=sha(generated),hook_sha256=sha(hook),
               helper_sha256=sha(helper),decoder_sha256=sha(probe/'DecoderApp'))
+    if args.price:meta['pricing']='assign the predicted majority to the cheaper native bin'
     (probe/'identity.json').write_text(json.dumps(meta,indent=2)+'\n')
 
 
@@ -74,17 +85,22 @@ def replay(row,decoder,log):
     return text
 
 
-def measure(text):
+def polarity(state,zero,one):
+    return (state==2 and one>zero) or (state==0 and zero>one)
+
+
+def measure(text,price=False):
     rows=[]
     n=flips=ones=before=after=frozen=starts=resets=tus=0
     for line in text.splitlines():
         if line.startswith('@R17E '):
             _,idx,slot,state,g,par,e,b0,b1,a0,a1,rem,start,reset=map(int,line.split()[1:])
-            if state>2 or slot>=16 or e!=g^(state==2) or g>1 or par>g:
+            toggle=polarity(state,a0,a1) if price else state==2
+            if state>2 or slot>=16 or e!=g^toggle or g>1 or par>g:
                 raise ValueError('invalid issued flag')
             before+=(b0,b1)[g]
             after+=(a0,a1)[e]
-            frozen+=(b0,b1)[e]
+            frozen+=(b0,b1)[g^polarity(state,b0,b1) if price else e]
             flips+=g!=e
             ones+=int(g)-int(e)
             starts+=start
@@ -103,6 +119,7 @@ def report(args):
     if args.out.exists():raise FileExistsError(args.out)
     args.raw.mkdir(parents=True,exist_ok=True)
     meta=json.loads((args.probe/'identity.json').read_text())
+    if ('pricing' in meta)!=args.price:raise ValueError('wrong native replay mode')
     decoder=args.probe.resolve()/'DecoderApp'
     if sha(decoder)!=meta['decoder_sha256']:raise ValueError('observer changed')
     results=[]
@@ -110,7 +127,15 @@ def report(args):
         seq,qp,n=row['sequence'],int(row['qp']),int(row['frames'])
         log=args.raw/f'{seq}_{qp}.log'
         data=replay(row,decoder,log)
-        counts,_=measure(data)
+        counts,records=measure(data,args.price)
+        if args.price:
+            original=RAW/'current_traces'/log.name
+            _,ref=measure(original.read_text())
+            def parent_part(line):
+                parts=line.split()
+                return parts[:7]+parts[8:10]+parts[12:] if parts[0]=='E' else parts
+            if len(ref)!=len(records) or any(parent_part(a)!=parent_part(b) for a,b in zip(ref,records)):
+                raise ValueError('two hypotheses did not observe the identical native Current path')
         results.append(dict(sequence=seq,qp=qp,frames=n,**counts,stream_sha256=row['stream_sha'],log_sha256=sha(log)))
         print(seq,qp,counts,flush=True)
     args.out.mkdir(parents=True)
@@ -123,6 +148,7 @@ def report(args):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('action',choices=('build','report'))
+    p.add_argument('--price',action='store_true')
     p.add_argument('--build',type=Path,default=ROOT/'build/ts_amp_suffix_off12')
     p.add_argument('--probe',type=Path,default=RAW/'prefix_observer')
     p.add_argument('--raw',type=Path,default=RAW/'current_traces')

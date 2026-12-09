@@ -17,7 +17,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Iterable
 from ts_predictor_naming import experiment_directory, R9_MODE_NUMBERS, R10_MODE_NUMBERS, R11_MODE_NUMBERS, R12_MODE_NUMBERS, R13_MODE_NUMBERS, R14_MODE_NUMBERS, R14_REVISION, r14_protocol, R15_MODE_NUMBERS, R15_REVISION, r15_protocol, R16_MODE_NUMBERS, R16_REVISION
-from ts_predictor_naming import R17_MODE_NUMBERS, R17_REVISION
+from ts_predictor_naming import R17_MODE_NUMBERS, r17_revision
 
 
 _CFG_INPUTFILE_RE = re.compile(r"^\s*InputFile\s*:\s*(.*?)\s*(?:#.*)?$")
@@ -539,8 +539,8 @@ def _r17_startup_matches(text: str, mode: str | None) -> bool:
     if mode not in R17_MODE_NUMBERS:
         return True
     number = R17_MODE_NUMBERS[mode]
-    banner = (f"TS R17 revision={R17_REVISION}; public={number}; runtime={mode}; master=1; "
-              f"syntax={int(number != 3)}; RDOQ={int(number != 2)}; mode-bits=0")
+    banner = (f"TS R17 revision={r17_revision(mode)}; public={number}; runtime={mode}; master=1; "
+              f"syntax={int(number not in (3,6))}; RDOQ={int(number not in (2,5))}; mode-bits=0")
     return banner in text.splitlines()
 
 
@@ -738,7 +738,7 @@ def _run_one(job: TestJob) -> dict:
                 "encoder_sha256": _binary_sha256(str(job.encoder), *binary_stat(job.encoder)),
                 "decoder_sha256": _binary_sha256(str(job.decoder), *binary_stat(job.decoder)) if job.decode_md5 else None}
                if job.fixed_predictor in R16_MODE_NUMBERS else {}),
-            **({"r17_revision": R17_REVISION,
+            **({"r17_revision": r17_revision(job.fixed_predictor),
                 "encoder_sha256": _binary_sha256(str(job.encoder), *binary_stat(job.encoder)),
                 "decoder_sha256": _binary_sha256(str(job.decoder), *binary_stat(job.decoder)) if job.decode_md5 else None}
                if job.fixed_predictor in R17_MODE_NUMBERS else {}),

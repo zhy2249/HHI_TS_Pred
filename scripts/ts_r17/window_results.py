@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import mean
 import sys
 
-from window_batch import ROOT,RAW,WINDOWS,MODES,checked_inputs
+from window_batch import ROOT,RAW,WINDOWS,MODES,PRICE_MODES,checked_inputs,release_file
 sys.path.insert(0,str(ROOT/'scripts/ts_r16'))
 from results import BD,QPS,collect,matched,qp_result,sequence_result,sha,write_csv
 from picture_differences import parse
@@ -44,12 +44,15 @@ def ratios(a,b):
 
 def run(args):
     spec=json.loads(WINDOWS.read_text())
-    release=json.loads((WINDOWS.parent/'release.json').read_text())
+    releases={mode:json.loads(release_file(mode).read_text()) for mode in args.modes}
     if args.out.exists():raise FileExistsError(args.out)
     for start in sorted({w['start'] for w in spec['panels']}):checked_inputs(spec,start)
     comparisons=[('current',m) for m in args.modes]
-    if 'r17_prefix' in args.modes:
-        comparisons.extend((m,'r17_prefix') for m in ('r17_syntax','r17_quant') if m in args.modes)
+    for joint,syntax,quant in (MODES[1:],PRICE_MODES):
+        if joint in args.modes:
+            comparisons.extend((m,joint) for m in (syntax,quant) if m in args.modes)
+    if 'r17_prefix' in args.modes and 'r17_price' in args.modes:
+        comparisons.append(('r17_prefix','r17_price'))
     points,curves,sensitivity,increments,interactions=[],[],[],[],[]
     files={}; by_mode=defaultdict(list)
     for case in spec['panels']:
@@ -58,7 +61,7 @@ def run(args):
         grid={}
         for mode in ['current',*args.modes]:
             for qp in QPS:
-                item=actual(args.raw,mode,case,qp,spec,release,files)
+                item=actual(args.raw,mode,case,qp,spec,releases.get(mode),files)
                 grid[mode,qp]=item
                 points.append(item[0])
                 by_mode[mode].append(item[0])
@@ -75,11 +78,12 @@ def run(args):
                         equal_streams=sum(x['stream_sha']==y['stream_sha'] for x,y in zip(base,test))))
                     for q in QPS:increments.append(dict(**key,**qp_result(pairs,q)))
                 else:sensitivity.append(dict(**key,first_poc=1,last_poc=31,**rate))
-        if set(args.modes)==set(MODES[1:]):
+        for family in (MODES[1:],PRICE_MODES):
+            if not set(family)<=set(args.modes):continue
             for q in QPS:
-                current,both,syntax,quant=[grid[m,q][0] for m in MODES]
+                current,both,syntax,quant=[grid[m,q][0] for m in ('current',*family)]
                 metrics=['total_bits','rate_kbps','psnr_y_db','psnr_u_db','psnr_v_db']
-                interactions.append(dict(sequence=seq,start=start,qp=q,**{
+                interactions.append(dict(sequence=seq,start=start,qp=q,joint=family[0],**{
                     'joint_minus_syntax_minus_quant_plus_current_'+k:round(both[k]-syntax[k]-quant[k]+current[k],9)
                     for k in metrics}))
     summaries=[]
@@ -98,7 +102,9 @@ def run(args):
                       ('qp_bdrate',increments),('poc_1_31',sensitivity),('factorial_qp',interactions)]:
         if rows:write_csv(args.out/(name+'.csv'),rows)
     files[str(WINDOWS)]=sha(WINDOWS)
-    files['release.json']=sha(WINDOWS.parent/'release.json')
+    for mode in args.modes:
+        path=release_file(mode)
+        files[path.name]=sha(path)
     (args.out/'sources.json').write_text(json.dumps(dict(files=files,measurements=len(points),
         decoded_pictures=sum(r['md5_pocs'] for r in points)),indent=2)+'\n')
 
@@ -106,7 +112,7 @@ def run(args):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--raw',type=Path,default=RAW)
-    p.add_argument('--modes',choices=MODES[1:],nargs='+',default=list(MODES[1:]))
+    p.add_argument('--modes',choices=MODES[1:]+PRICE_MODES,nargs='+',default=list(MODES[1:]))
     p.add_argument('--out',type=Path,required=True)
     args=p.parse_args()
     if len(set(args.modes))!=len(args.modes):p.error('duplicate method')

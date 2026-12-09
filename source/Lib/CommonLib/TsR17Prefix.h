@@ -16,6 +16,14 @@ struct Decision
   Bound predictor;
 
   unsigned map(unsigned bit) const { return bit ^ unsigned(predictor == large); }
+
+  // Price ties and ambiguous classes keep the original bin assignment.
+  template<class Prices>
+  bool priceFlip(const Prices &p) const
+  {
+    return (predictor == large && p.intBits[1] > p.intBits[0]) ||
+           (predictor == small && p.intBits[0] > p.intBits[1]);
+  }
 };
 
 class Prefix

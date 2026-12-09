@@ -12,6 +12,13 @@ RAW=ROOT/'runs/ts_amp_r17'
 MODES=('current','r17_prefix','r17_syntax','r17_quant')
 
 
+PRICE_MODES=('r17_price','r17_price_syntax','r17_price_quant')
+
+
+def release_file(mode):
+    return WINDOWS.parent/('release_price.json' if mode in PRICE_MODES else 'release.json')
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -39,7 +46,7 @@ def checked_inputs(spec,start):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--start',type=int,choices=(96,352),required=True)
-    p.add_argument('--mode',choices=MODES,default='current')
+    p.add_argument('--mode',choices=MODES+PRICE_MODES,default='current')
     p.add_argument('--dry-run',action='store_true')
     p.add_argument('--output',type=Path,default=RAW)
     args=p.parse_args()
@@ -48,7 +55,7 @@ def main():
     bins=Path(spec['anchor_directory'])
     identities=spec['anchor_programs']
     if args.mode!='current':
-        release=json.loads((WINDOWS.parent/'release.json').read_text())
+        release=json.loads(release_file(args.mode).read_text())
         bins=RAW/release['directory']
         identities=release['binaries']
     if any(digest(bins/k)!=v for k,v in identities.items()):

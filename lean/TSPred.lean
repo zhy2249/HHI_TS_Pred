@@ -21,3 +21,5 @@ public import TSPred.RiceCode
 public import TSPred.InterOwner
 public import TSPred.SuffixPrice
 public import TSPred.BinaryMagnitude
+public import TSPred.PricePolarity
+public import TSPred.BinaryPrice

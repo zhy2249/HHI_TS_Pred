@@ -42,17 +42,22 @@ inline bool r16(int policy) { return policy >= 133 && policy <= r16PpsMinimaxRej
 constexpr int r17Prefix = 147;
 constexpr int r17SyntaxOnly = 148;
 constexpr int r17QuantOnly = 149;
-inline bool r17(int m) { return m >= r17Prefix && m <= r17QuantOnly; }
-inline bool r17Syntax(int m) { return m == r17Prefix || m == r17SyntaxOnly; }
-inline bool r17Quant(int m) { return m == r17Prefix || m == r17QuantOnly; }
+constexpr int r17Price = 150;
+constexpr int r17PriceSyntaxOnly = 151;
+constexpr int r17PriceQuantOnly = 152;
+inline bool r17(int m) { return m >= r17Prefix && m <= r17PriceQuantOnly; }
+inline bool r17PriceAware(int m) { return m >= r17Price && m <= r17PriceQuantOnly; }
+inline bool r17Syntax(int m) { return r17(m) && m != r17QuantOnly && m != r17PriceQuantOnly; }
+inline bool r17Quant(int m) { return r17(m) && m != r17SyntaxOnly && m != r17PriceSyntaxOnly; }
 inline const char *r17Name(int number)
 {
-  static constexpr const char *names[] = {"r17_prefix", "r17_syntax", "r17_quant"};
-  return number >= 1 && number <= 3 ? names[number - 1] : nullptr;
+  static constexpr const char *names[] = {"r17_prefix", "r17_syntax", "r17_quant",
+                                          "r17_price", "r17_price_syntax", "r17_price_quant"};
+  return number >= 1 && number <= 6 ? names[number - 1] : nullptr;
 }
 inline int r17Policy(const char *name)
 {
-  for (int i = 1; i <= 3; ++i)
+  for (int i = 1; i <= 6; ++i)
     if (!std::strcmp(name, r17Name(i))) { return r17Prefix + i - 1; }
   return 0;
 }
@@ -562,8 +567,9 @@ inline void announce()
               std::getenv("TS_FIXED_PREDICTOR") ? "environment override" : "TypeDef.h default");
   if (r17(mode()))
   {
-    std::printf("TS R17 revision=prefix-bounds-v1; public=%d; runtime=%s; master=1; syntax=%d; RDOQ=%d; mode-bits=0\n",
-                mode() - r17Prefix + 1, name(), int(r17Syntax(mode())), int(r17Quant(mode())));
+    std::printf("TS R17 revision=%s; public=%d; runtime=%s; master=1; syntax=%d; RDOQ=%d; mode-bits=0\n",
+                r17PriceAware(mode()) ? "prefix-prices-v1" : "prefix-bounds-v1", mode() - r17Prefix + 1,
+                name(), int(r17Syntax(mode())), int(r17Quant(mode())));
   }
   if (r16(mode()))
   {

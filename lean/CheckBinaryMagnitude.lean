@@ -1,4 +1,4 @@
-import TSPred.BinaryMagnitude
+import TSPred.PricePolarity
 
 open TSPred TSPred.R17
 
@@ -19,7 +19,7 @@ structure Totals where
   alternative : Nat := 0
   frozen : Nat := 0
 
-private def checkTU (values : List String) (events : Array (List Nat)) (start : Totals) : IO Totals := do
+private def checkTU (values : List String) (events : Array (List Nat)) (start : Totals) (price : Bool) : IO Totals := do
   let [_picture,comp,w,h,gw,gh,final] ← (values.take 7).mapM parse | throw (IO.userError "TU header")
   if w==0 || h==0 || w>32 || h>32 || comp>2 || gw==0 || gh==0 || gw*gh>16 ||
       w%gw != 0 || h%gh != 0 || values.length != 7+2*w*h then throw (IO.userError "geometry")
@@ -63,16 +63,18 @@ private def checkTU (values : List String) (events : Array (List Nat)) (start : 
         let left := if x==0 then .small else if x%gw==0 then exactBound q[k-1]! else bounds[slot-1]!
         let up := if y==0 then .small else if y%gh==0 then exactBound q[k-w]! else bounds[slot-gw]!
         let d := merge left up
-        let word := pack cut.toNat d m
         let some [pos,_,nativeSlot,tag,raw,par,coded,p0,p1,a0,a1,rem,init,reset] := events[cursor]? |
           throw (IO.userError "missing native event")
+        let label := if price then PricePolarity.polarity d (a0,a1) else d
+        let frozenLabel := if price then PricePolarity.polarity d (p0,p1) else d
+        let word := pack cut.toNat label m
         if pos != s || nativeSlot != slot || d.index != tag || raw != (gt m).toNat ||
             par != word.par.toNat || coded != word.error.toNat || rem != firstLeft ||
             init>1 || reset>1 || (d==.large && high[j]!≤1) || (d==.small && high[j]!>1) then
           throw (IO.userError s!"native magnitude prefix mismatch at TU {start.blocks} scan {s}")
-        let g := flip d (coded==1)
-        if g != gt m || readRank d word != m || restored cut.toNat high[j]! q[k]! d != q[k]! ||
-            cost (prices d (p0,p1)) g != cost (p0,p1) word.error then
+        let g := flip label (coded==1)
+        if g != gt m || readRank label word != m || restored cut.toNat high[j]! q[k]! label != q[k]! ||
+            cost (prices label (a0,a1)) g != cost (a0,a1) word.error then
           throw (IO.userError "inverse or frozen Q15 price")
         bounds := bounds.set! slot (accept d g word.par)
         cursor := cursor+1
@@ -81,14 +83,15 @@ private def checkTU (values : List String) (events : Array (List Nat)) (start : 
           flips := totals.flips+(raw != coded).toNat
           parent := totals.parent+cost (p0,p1) g
           alternative := totals.alternative+cost (a0,a1) word.error
-          frozen := totals.frozen+cost (prices d (p0,p1)) g}
+          frozen := totals.frozen+cost (prices frozenLabel (p0,p1)) g}
       else if (cut == -1 && q[k]! != 0) || (cut == 0 && restored 0 high[j]! q[k]! .small != q[k]!) then
         throw (IO.userError "inactive coefficient")
     remaining := after
   if cursor != events.size || remaining != final then throw (IO.userError "group budget or event count")
   return {totals with blocks := totals.blocks+1}
 
-def main : IO Unit := do
+def main (args : List String) : IO Unit := do
+  if args != [] && args != ["--price"] then throw (IO.userError "unknown replay rule")
   let input ← IO.getStdin
   let mut counts : Totals := {}
   let mut records := #[]
@@ -98,7 +101,7 @@ def main : IO Unit := do
     match line.trimAscii.toString.splitOn " " with
     | "E"::xs => records := records.push (← xs.mapM parse)
     | "TU"::xs =>
-      counts ← checkTU xs records counts
+      counts ← checkTU xs records counts (!args.isEmpty)
       records := #[]
     | _ => throw (IO.userError "bad tag")
   if !records.isEmpty then throw (IO.userError "truncated TU")

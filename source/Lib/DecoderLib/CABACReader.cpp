@@ -4501,6 +4501,7 @@ void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *c
 {
 #if JVET_BJUT_TS_FIXED_PREDICTOR
   const bool useR17 = TsFixedPrediction::r17Syntax(TsFixedPrediction::mode()) && cctx.bdpcm() == BdpcmMode::NONE;
+  const bool pricedR17 = TsFixedPrediction::r17PriceAware(TsFixedPrediction::mode());
   TsR17::Prefix r17Prefix;
   cctx.beginTsR14CG();
   const bool r14Active=cctx.tsR14Active();
@@ -4597,15 +4598,18 @@ void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *c
       RExt__DECODER_DEBUG_BIT_STATISTICS_SET(ctype_gt1);
       unsigned       gt1Flag;
       const unsigned gt1CtxId = cctx.lrg1CtxIdAbsTS(nextSigPos, coeff, cctx.bdpcm());
-      gt1Flag                 = m_binDecoder.decodeBin(gt1CtxId);
+      unsigned gt1Mask = 0;
 #if JVET_BJUT_TS_FIXED_PREDICTOR
       TsR17::Decision r17Decision{};
       if (useR17)
       {
         r17Decision = r17Prefix.at(cctx, coeff, nextSigPos);
-        gt1Flag = r17Decision.map(gt1Flag);
+        // Read the price before decodeBin updates the probability model.
+        gt1Mask = pricedR17 ? unsigned(r17Decision.priceFlip(getCtx().getFracBitsAcess().getFracBitsArray(gt1CtxId)))
+                            : r17Decision.map(0);
       }
 #endif
+      gt1Flag = m_binDecoder.decodeBin(gt1CtxId) ^ gt1Mask;
       DTRACE(g_trace_ctx, D_SYNTAX_RESI, "ts_gt1_flag() bin=%d ctx=%d\n", gt1Flag, gt1CtxId);
       cctx.remRegBins--;
 

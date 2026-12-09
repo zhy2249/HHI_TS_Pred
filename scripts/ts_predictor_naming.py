@@ -102,8 +102,13 @@ R16_MODE_NUMBERS = {'r16_median': 1, 'r16_axial': 2, 'r16_rank2': 3,
                     'r16_median_ibc': 10, 'r16_median_nonibc': 11, 'r16_median_pps32': 12,
                     'r16_minimax_sparse_min': 13, 'r16_pps_minimax_reject': 14}
 R16_REVISION = 'spatial-support-v1'
-R17_MODE_NUMBERS = {'r17_prefix': 1, 'r17_syntax': 2, 'r17_quant': 3}
-R17_REVISION = 'prefix-bounds-v1'
+R17_MODE_NUMBERS = {'r17_prefix': 1, 'r17_syntax': 2, 'r17_quant': 3,
+                    'r17_price': 4, 'r17_price_syntax': 5, 'r17_price_quant': 6}
+
+
+def r17_revision(mode: str) -> str:
+    return 'prefix-prices-v1' if R17_MODE_NUMBERS[mode] > 3 else 'prefix-bounds-v1'
+
 
 R15_REVISION = 'R15-CODEC-v1'
 R15_NUMBERING = 'compact-18-v1'

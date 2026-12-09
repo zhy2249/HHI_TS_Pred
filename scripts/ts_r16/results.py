@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT/'scripts'))
 from batch_test import _observation_identity, _parse_encoder_summary, _r17_startup_matches
 from check_bugfix_anchor import FRAME, MD5, RD
 from ts_predictor_naming import directory_name, R16_MODE_NUMBERS, R16_REVISION
-from ts_predictor_naming import R17_MODE_NUMBERS, R17_REVISION
+from ts_predictor_naming import R17_MODE_NUMBERS, r17_revision
 from ts_results_ledger import BD, QPS, qp_result, sequence_result
 
 # (method, run subdirectory, preserved binary directory relative to the run root)
@@ -140,7 +140,7 @@ def batch_fingerprint(mode, src, cfgs, qp, frames, encoder, decoder, bindir, fra
     if frame_skip is not None:
         spec['extra'].append(f'--FrameSkip={frame_skip}')
     if mode in R17_MODE_NUMBERS:
-        spec.update(r17_revision=R17_REVISION, encoder_sha256=sha(bindir/'EncoderApp'),
+        spec.update(r17_revision=r17_revision(mode), encoder_sha256=sha(bindir/'EncoderApp'),
                     decoder_sha256=sha(bindir/'DecoderApp'))
     if mode in R16_MODE_NUMBERS:
         spec.update(r16_revision=R16_REVISION, encoder_sha256=sha(bindir/'EncoderApp'),
