@@ -11,6 +11,8 @@
 
 10:49 起转用不同源区间的 32 帧低延迟实验。原来的三帧和九帧排队退出选型。R17 按普通 TS 首遍已知的幅度区间预测 gt1，保持真实判定决定奇偶、后续阈值及预算。固定 q 的 12 条统计中 11 条降低静态长度，KristenAndSara 增加 331.99 比特。两个独立 Current 完整序列的 96,466 个原生决策均经 Lean 重放，真实 Writer/Reader 另完成 19,022 个有符号 TU 和 225 个边界案例的四配置往返。分段自适应价格的合计变化与冻结价格方向相反。已冻结 32 帧四臂矩阵，以及用实际价格判定翻转方向的下一项数学筛选。[理论条件与证伪路径](TS_Predictor_R17_20261209.md) · [原始状态](results/r17_binary/native_current/per_point.csv) · [源区间](results/r17_binary/windows.json)
 
+在同样的输入上引入预更新整数价格，约束是分类正确的条件概率至少一半。两种标号上的期望代价最小性、静态熵严格下降的充要条件、前缀状态与有符号恢复、15 位概率窗口更新和 512 行价格索引均已通过 Lean 内核复检。96,466 个真实 gt1 的父模型入口与更新值、两个候选的独立价格轨迹均逐个对应。按价选择在两条完整父流上各比原始 Current 少 125.47、822.86 个估计位。两个候选均以四个 32 帧片段做独立成流检验，各保留只改语法及只改 TS-RDOQ 的对照。[价格复核](results/r17_binary/price_current/per_point.csv) · [内核回执](results/r17_binary/proofs.json) · [概率状态](results/r17_binary/probability/identity.json)
+
 ## 2026-12-08 · R16 幅度空间支持与受保护映射
 
 18:24 的新 RE1 回传补齐正式 CE 的 20 组 560 点。复用项目原有验收代码在本地副本核对方法身份、工作簿与逐点回执，R8-17 成为相对统一修复参考的最低均值，与 R8-11 直接积分相差 +0.000041%。R16 的参考继续使用修复版 Current。旧的首批收件保留原时间和数值。[新来源与程序身份](results/r16_spatial/re1_received_ce/identity.json) · [七序列实测](results/r16_spatial/re1_received_ce/leader_sequences.csv)

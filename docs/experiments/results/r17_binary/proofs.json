@@ -1,0 +1,39 @@
+{
+  "PrefixEntropy": {
+    "source_sha256": "38286b47caff63089f8083e9bd013cb050dda986545c7835563ccac2ecdc6cc1",
+    "theorems": [
+      "'TSPred.R17.entropy_order' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R17.static_improves' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R17.frozen_delta' depends on axioms: [propext, Quot.sound]"
+    ]
+  },
+  "PrefixDomain": {
+    "source_sha256": "2ed7f0438dc7813376d3b19971768bf2815f45be6ddde24ef938aec9602aab31",
+    "theorems": [
+      "'TSPred.R17.rank_bounded' depends on axioms: [propext, Quot.sound]",
+      "'TSPred.R17.restore_signed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R17.machine_rank' depends on axioms: [propext, Quot.sound]",
+      "'TSPred.R17.slot_bounded' depends on axioms: [propext, Quot.sound]",
+      "'TSPred.R17.same_charge' depends on axioms: [propext, Quot.sound]"
+    ]
+  },
+  "PricePolarity": {
+    "source_sha256": "606fc883a09385fb0e01dec5f3913e3925e8d3b0717fab4954111cd8d4e1ae3a",
+    "theorems": [
+      "'TSPred.R17.PricePolarity.small_optimal' depends on axioms: [propext, Quot.sound]",
+      "'TSPred.R17.PricePolarity.large_optimal' depends on axioms: [propext, Quot.sound]",
+      "'TSPred.R17.PricePolarity.no_unconditional_exchange' depends on axioms: [propext]",
+      "'TSPred.R17.PricePolarity.inverse' does not depend on any axioms",
+      "'TSPred.R17.PricePolarity.synchronized' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "BinaryPrice": {
+    "source_sha256": "232a9983e2022ff5e33342349a9b7908d9d97d5cef4725be25e04e972ebe39bc",
+    "theorems": [
+      "'TSPred.R17.BinaryPrice.same_levels' does not depend on any axioms",
+      "'TSPred.R17.BinaryPrice.rate_identity' depends on axioms: [propext, Quot.sound]",
+      "'TSPred.R17.BinaryPrice.local_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R17.BinaryPrice.bypass_identity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  }
+}

@@ -47,9 +47,13 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--start',type=int,choices=(96,352),required=True)
     p.add_argument('--mode',choices=MODES+PRICE_MODES,default='current')
+    p.add_argument('--sequence',choices=('BasketballPass','BQSquare'))
+    p.add_argument('--qp',type=int,choices=(22,27,32,37))
     p.add_argument('--dry-run',action='store_true')
     p.add_argument('--output',type=Path,default=RAW)
     args=p.parse_args()
+    if (args.sequence is None)!=(args.qp is None):
+        p.error('a single worker takes both --sequence and --qp')
     spec=json.loads(WINDOWS.read_text())
     panels=checked_inputs(spec,args.start)
     bins=Path(spec['anchor_directory'])
@@ -61,10 +65,15 @@ def main():
     if any(digest(bins/k)!=v for k,v in identities.items()):
         raise ValueError('unexpected frozen executables')
     out=args.output.resolve()/args.mode/f's{args.start:04d}'
+    qps=spec['qp']
+    if args.sequence:
+        panels=[p for p in panels if p['sequence']==args.sequence]
+        qps=[args.qp]
+        out=out/f'{args.sequence}_q{args.qp}'
     cmd=[sys.executable,ROOT/'scripts/batch_test.py','--encoder',bins/'EncoderApp','--decoder',bins/'DecoderApp',
          '--input-dir',Path.home()/'videos','--out-dir',out,'--fixed-predictors',args.mode,
          '--no-recon','--decode-md5','--no-xlsm-report','--jobs','1','--frames','32',
-         '--run','LBeu:D:'+','.join(r['sequence'] for r in panels),'--qps',','.join(map(str,spec['qp'])),
+         '--run','LBeu:D:'+','.join(r['sequence'] for r in panels),'--qps',','.join(map(str,qps)),
          f'--extra-args=--PrintHexPSNR=1 --SEIDecodedPictureHash=1 --FrameSkip={args.start}']
     if args.dry_run:cmd.append('--dry-run')
     print(json.dumps([str(v) for v in cmd],ensure_ascii=False),flush=True)

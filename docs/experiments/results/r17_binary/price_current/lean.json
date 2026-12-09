@@ -1,0 +1,73 @@
+{
+  "module": "829d9d69b7d4a13fcd1a12a79137b849cffc18f5046086b57eb6ba23d4cd1152",
+  "checker": "0bcbcfa3ec3dca12b1494309864dc3e2bc0efd000e7ad8962aa046f921dfc1ec",
+  "price": "606fc883a09385fb0e01dec5f3913e3925e8d3b0717fab4954111cd8d4e1ae3a",
+  "theorems": [
+    "'TSPred.R17.exact_sound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R17.merge_sound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R17.flag_identity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.involution' does not depend on any axioms",
+    "'TSPred.R17.advance_sound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R17.even_ambiguity' does not depend on any axioms",
+    "'TSPred.R17.read_pack' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R17.synchronized' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.bypass_zero_regular' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.price_exact' does not depend on any axioms",
+    "'TSPred.R17.PricePolarity.small_optimal' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R17.PricePolarity.large_optimal' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R17.PricePolarity.no_unconditional_exchange' depends on axioms: [propext]",
+    "'TSPred.R17.PricePolarity.inverse' does not depend on any axioms",
+    "'TSPred.R17.PricePolarity.synchronized' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "replay": [
+    {
+      "sequence": "RaceHorses",
+      "qp": 22,
+      "verified": "PASS 2885 13277 2219 302176684 299478235 300285721",
+      "log_sha256": "6c15b0c08cf8ee113b8cdd29411cb6ae9cbbbcd85292ab478917971ec8780b5b"
+    },
+    {
+      "sequence": "RaceHorses",
+      "qp": 27,
+      "verified": "PASS 496 1946 411 50481746 49571923 49657682",
+      "log_sha256": "9a9c88ce03d745296a16697f4e31ebfd7110ac35fe6576469f4fd2070a3891c0"
+    },
+    {
+      "sequence": "RaceHorses",
+      "qp": 32,
+      "verified": "PASS 107 518 115 13926987 13583525 13550991",
+      "log_sha256": "c7c3c473ebd4f34c78c6df1adba8ae67e5b9c2004c1e10f9a776bc30a6c6d28b"
+    },
+    {
+      "sequence": "RaceHorses",
+      "qp": 37,
+      "verified": "PASS 34 182 44 4695499 4535778 4579574",
+      "log_sha256": "0be1f3872772afc9ca1f6ebab6d61f972a638f575c7abfd3586ffa1a5b6fd43e"
+    },
+    {
+      "sequence": "BlowingBubbles",
+      "qp": 22,
+      "verified": "PASS 10877 57185 5326 951969078 931358946 937739459",
+      "log_sha256": "54d0c48237cd2a123f60964ce6dd34a710411fcacb28f9a13bca3a9c3a1bf439"
+    },
+    {
+      "sequence": "BlowingBubbles",
+      "qp": 27,
+      "verified": "PASS 3499 17452 1950 325795478 319051276 320221790",
+      "log_sha256": "33b8d59f3d201c9977c4d17355b50f58d585c843aa8f0b4e1e43aefa63652a49"
+    },
+    {
+      "sequence": "BlowingBubbles",
+      "qp": 32,
+      "verified": "PASS 912 4698 454 77880563 77371555 78153198",
+      "log_sha256": "e6114c3fefecb9b5b7ed36ef76b878d6876ebc622d050c0a18914eec7933a0b3"
+    },
+    {
+      "sequence": "BlowingBubbles",
+      "qp": 37,
+      "verified": "PASS 212 1208 179 23930266 24830139 25224496",
+      "log_sha256": "128e64c202a7a60453ce06aca77c1cf2c3063b907a3c921c6bdde0e4a4eda6a5"
+    }
+  ],
+  "flipped_bit_negative": "rejected"
+}

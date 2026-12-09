@@ -23,3 +23,6 @@ public import TSPred.SuffixPrice
 public import TSPred.BinaryMagnitude
 public import TSPred.PricePolarity
 public import TSPred.BinaryPrice
+public import TSPred.PrefixEntropy
+public import TSPred.PrefixDomain
+public import TSPred.PrefixProbability

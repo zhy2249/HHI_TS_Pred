@@ -17,6 +17,9 @@ def actual(raw,mode,case,qp,spec,release,files):
     start=case['start']
     version='anchor' if mode=='current' else release['directory']
     folder=f'{mode}/s{start:04d}'
+    isolated=f'{folder}/{seq}_q{qp}'
+    if (raw/isolated).is_dir():
+        folder=isolated
     r=collect(raw,'R17_LBeu32',32,seq,mode,folder,version,qp,Path(spec['anchor_directory']),raw,files,start)
     if r['status']!='measured':raise ValueError(f'incomplete {mode} {seq} {start} QP{qp}')
     expected=spec['anchor_programs'] if mode=='current' else release['binaries']

@@ -1,0 +1,15 @@
+{
+  "probe": {
+    "source": "1b23300b633dcb4ddcbfcd26dc3fe64ae0481be4",
+    "generated": "493e1cc455d00adcb5a889fc70d0856c42bfd800787ff52adfb6e20e2abdccae",
+    "decoder": "28b1b161eebdbc7a4f2ad88488bac0f90413dc3cf98b2543a7c8a1e15a2ed68d"
+  },
+  "table_source": "192a0ffce30d7036acab35e4303a6bfd5eeabd85004a31ad079d8b0ffe90ec75",
+  "proof": [
+    "'TSPred.R17.PrefixProbability.update_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R17.PrefixProbability.index_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R17.PrefixProbability.price_synchrony' depends on axioms: [propext]"
+  ],
+  "altered_state": "rejected",
+  "bins": 96466
+}

@@ -50,12 +50,43 @@ Lean 重建原生分组扫描中每个有效位置的秩、前缀类别、第一
 
 静态熵优势和逐事件冻结价格的符号相反，说明确定大时固定翻转可能把较可能的事件送给较贵的 bin。推导第二个独立假设。在高类别中只知道 Pr(g=1)≥1/2，在低类别中只知道 Pr(g=1)≤1/2。对这两个半区间，将假设的众数映到当前较便宜的 bin，便能使两个可逆标号中较坏的期望代价不增。价格同值或类别未知时使用原标号。未知时若价格不同，翻转总能找到一个概率使其严格劣于原标号。先用相同真实入口的第三份概率状态进行独立自适应回放，使用该份模型自身的当时价格。只有两条材料的总量都胜过已有的单纯分类翻转，才进入公开候选。这项筛选不接触待测窗口的候选结果。
 
+### 价格选择的结果与冻结版本
+
+令 c₀、c₁ 为编码该位之前的 Q15 价格，z、o 为同一条件下两个原始标号的非负权重。保持标号的代价为 zc₀+oc₁，交换后为 zc₁+oc₀。低类别只要求 z≥o，高类别只要求 o≥z。先验众数映到较便宜的符号，在各自整个权重半区间上都达到两种标号的最小期望代价。并列时保留原标号。未知类别使用恒等，任意不相等的价格下都能构造一个使翻转严格变差的分布。形成判定的实际代码只比较整数，不取对数，不估计每个源幅度的概率。
+
+| 固定 q 的原始 Current 流 | 单纯翻转，自适应 | 按价选择，自适应 | 按价选择，冻结原价 |
+|---|---:|---:|---:|
+| RaceHorses，150 帧，四 QP | +56.797 | +125.472 | +97.868 |
+| BlowingBubbles，250 帧，四 QP | +663.899 | +822.860 | +556.532 |
+
+单位为原 gt1 估计位数减去候选 gt1 估计位数。两条的分段自适应总量都优于单纯翻转，故按原登记进入独立公开试验。BlowingBubbles QP37 仍多用 27.46 个估计位。二者在原始位、坐标、上下文号和断点处逐事件对齐。单个试算上的定理以给定的多数方向和预更新价格成立；历史切换以及量化后 q 变化还将改变后续事件。[逐 QP 明细](results/r17_binary/price_current/per_point.csv) · [条件期望证明](../../lean/TSPred/PricePolarity.lean)
+
+原生编码和解码程序中的 R17-4、5、6 分别表示按价选择的联合、语法、量化路径。编译默认值为 4，正式源码为 `8f5ec93d3b6b74156c51645a0a4f8c38a30c0761`。Reader 在 decodeBin 更新上下文之前取得整数价格。两端对发送的误差位更新 CABAC，用恢复的 g 更新幅度类别。用名义 QP 初始化的原生双向 TU 打包中，价格模式改变了 4,237 个真实 TU 包，两个语法开启模式输出一致。按价选择独立加入同样的四个窗口，和 R17-1 直接按同一工作点比较。[原生双端验证](results/r17_binary/price_roundtrip.json) · [双端程序指纹和开关](results/r17_binary/release_price.json)
+
+### 规格、证明和实际状态的对应
+
+- `TsR17Prefix.h` 用每组 16 个局部槽表示三种界。槽号由组内行列决定，位于组边界才读取已恢复的左方或上方真幅度。输入像素沿用 8 位源、10 位内部精度，系数范围为 −32768 到 32767。Lean 证明界的传播、槽的范围、映射秩范围、普通截止 2/10 下的反解、带符号恢复、零与纯旁路分支和两个遍的扣费相等。[规则](../../source/Lib/CommonLib/TsR17Prefix.h) · [幅度规格](../../lean/TSPred/BinaryMagnitude.lean) · [边界](../../lean/TSPred/PrefixDomain.lean)
+- 静态熵不等式用实数权重在 Mathlib 的二元熵定义上完成，换算成比特时除以 log 2。冻结 Q15 差值使用有符号整数。对实际 `xGetICRateTS` 的两种常规价格分支，证明改动恰好等于交换 gt1 那一项，候选表与 bin 数不变，并复用真实有序列表、舍入、定点概率与 binary64 目标的局部极小定理。端到端的模式、递归划分和后续参考选择仍由 C++ 完成。[熵的充要条件](../../lean/TSPred/PrefixEntropy.lean) · [定点费率与量化](../../lean/TSPred/BinaryPrice.lean) · [内核与公理核对](results/r17_binary/proofs.json)
+- `BinProbModel_Std` 有两个 15 位存储状态和两个用于估价的状态。Lean 从原生实际入口恢复窗口率、权重和按 bin 选择的偏移，逐次以移位截断更新，并从项目原始 512 项表取价。核对 96,466 次原生父模型更新以及三个轨迹的预更新 Q15 价格，逐事件重置点来自读回记录。在同一预状态下证明收发两端的符号、CABAC 更新和类别更新同步；移位截断、状态界及价格索引界均已证明。破坏一个真实出口状态被拒绝。码流算术区间缩放和整个图像重建由原生编解码检验。[概率状态](../../lean/TSPred/PrefixProbability.lean) · [真实重放](results/r17_binary/probability/identity.json)
+
+### 运行和恢复
+
+```bash
+python3 scripts/ts_r17/window_batch.py --start 96 --mode current --dry-run
+python3 scripts/ts_r17/window_batch.py --start 352 --mode r17_price --sequence BQSquare --qp 32 --dry-run
+python3 scripts/ts_r17/window_results.py --modes r17_prefix r17_price --out runs/ts_amp_r17/recomputed_joint
+python3 scripts/ts_r17/quant_trace.py report --out runs/ts_amp_r17/recomputed_quant
+(cd lean && lake build && lake env leanchecker TSPred.PrefixEntropy)
+```
+
+参考组每个起点一次执行八点。测试组的每个序列、起点、QP 独立保存，去掉该点预检命令中的 `--dry-run` 即可按指纹补跑。两套公开二进制保存在 `runs/ts_amp_r17/release_v1` 与 `release_v2`。启动器及真实预检明细在同目录的 `point_pool.py`、`isolated_jobs.json` 和 `preflight/` 中；每次最多一个持续编码器占用一个物理核。统计程序复核程序、两个配置、YUV 整文件和实际窗口指纹、帧数、控制参数、启动标号、逐帧重建和总码率，既有回执按原路径复用。诊断程序对每个联合模式另取 BasketballPass 的 96–127 帧 QP27，用同一程序输入验证量化试算，诊断耗时单列。
+
 ## 给脚本窗口的交接单
 
 1. 轮次 `ts_r17_binary`，分支 `codex/ts-amplitude-rd`，首批原型的数学判据、源码根与有效范围见本文件。
-2. 先运行已核验的修复 Current，运行名 `current`，两端检查 `TS_FIXED_PREDICTOR=current`。发布源码 `9d4465e`，`JVET_BJUT_TS_FIXED_PREDICTOR=1`；`JVET_BJUT_TS_R17_MODE=1/2/3` 分别对应 `r17_prefix/r17_syntax/r17_quant`，双端核对 `prefix-bounds-v1` 与语法和量化角色。
+2. 先运行已核验的修复 Current，运行名 `current`，两端检查 `TS_FIXED_PREDICTOR=current`。两组源码 `9d4465e` 和 `8f5ec93`，`JVET_BJUT_TS_FIXED_PREDICTOR=1`；`JVET_BJUT_TS_R17_MODE=1/2/3` 分别对应 `r17_prefix/r17_syntax/r17_quant`，第二组 4/5/6 对应 `r17_price/r17_price_syntax/r17_price_quant`，双端核对 `prefix-bounds-v1` 或 `prefix-prices-v1`、实际模式与两个角色。
 3. 修复版 Current 归档身份 `57cff82d05657681e6ea644447fcb8a72bef791d`。新窗口逐点重测，LBeu1 参考，LBeu2 测试。
-4. BasketballPass、BQSquare 各 96–127、352–383 两段，QP22/27/32/37，每方法 16 点，每点 32 帧，四臂总计 64 点。起点从零计数。
+4. BasketballPass、BQSquare 各 96–127、352–383 两段，QP22/27/32/37，每方法 16 点，每点 32 帧，两次四臂共享 16 个 Current 点，合计 112 个不同测点。起点从零计数。
 5. 原生 EncoderApp 和 DecoderApp，各点保留命令与二进制 SHA256、输入窗口指纹、总比特、分量 PSNR、CPU 秒和双端逐 POC MD5。关闭额外统计和重建文件。站点脚本模板与二进制路径沿用项目规范。
 6. 分区间独立保存，按方法自动写表并返回 reports、manifest、CSV 和回执。短段独立于正式整段。
-7. 本地 16 个 Current 点已发起，三个实验配置共 48 点已逐项预检并进入有限队列。入口 `scripts/ts_r17/window_batch.py --start 96` 或 `--start 352`，可加 `--dry-run`。原始目录 `runs/ts_amp_r17`。
+7. 本地 16 个 Current 点已发起，六个实验配置共 96 点已逐项预检并进入有限队列。入口 `scripts/ts_r17/window_batch.py --start 96` 或 `--start 352`，可加 `--dry-run`。原始目录 `runs/ts_amp_r17`。

@@ -1,0 +1,12 @@
+{
+  "observer": {
+    "source": "1b23300b633dcb4ddcbfcd26dc3fe64ae0481be4",
+    "modified_unit": "7d33ce95c6ab01cb79ef93dc14f28887dc479ea290fe386e052865b5360fdfe5",
+    "hook_sha256": "7f4dd41c8790e15d132f6bb007014fe5825a43921f7e7a76a7571f4f8709b621",
+    "helper_sha256": "9e3888940107bc72556e2ecb92e825df9048d03c9a8e3fe703cacf558172db4f",
+    "decoder_sha256": "fd9c6956fbf249d38f46047b73fb2af6ecb8346f1b85b16200f84c695643bb83",
+    "pricing": "assign the predicted majority to the cheaper native bin"
+  },
+  "scope": "fixed native Current q, per-context adaptive continuation from actual slice entries",
+  "matched_pictures": 1600
+}

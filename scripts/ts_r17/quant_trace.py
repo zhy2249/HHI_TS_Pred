@@ -5,10 +5,10 @@ import os
 from pathlib import Path
 import subprocess
 
+from verify import ENV,LEAN,verify_theorems
 from native import ROOT,RAW,sha
 from compile_unit import relink
 from results import pictures,picture_rd,write_csv
-from verify import ENV,LEAN,verify_theorems
 from window_batch import WINDOWS,release_file
 from window_results import actual
 
