@@ -1,0 +1,11 @@
+{
+  "observer": {
+    "source": "1b23300b633dcb4ddcbfcd26dc3fe64ae0481be4",
+    "modified_unit": "335f4664cd68a94618313f6045f09240d839f83c8abbb44791ab5e6710b8a577",
+    "hook_sha256": "7d8ba0ff9d529b442e10392004031156f13eab18b1cf277fc47bf13a6432ec8d",
+    "helper_sha256": "9e3888940107bc72556e2ecb92e825df9048d03c9a8e3fe703cacf558172db4f",
+    "decoder_sha256": "5f613302cd86fc5d9898d728987936578616c7089740f0436c6726391f38d25f"
+  },
+  "scope": "fixed native Current q, per-context adaptive continuation from actual slice entries",
+  "matched_pictures": 1600
+}

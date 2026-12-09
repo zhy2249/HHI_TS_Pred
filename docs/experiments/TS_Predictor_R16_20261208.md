@@ -1,5 +1,7 @@
 # R16 · TS 幅度的空间支持、秩映射和闭环验证
 
+**12 月 9 日 10:49 研究范围更新。** 按新的评价要求，三帧和九帧退出方案选择。已保存的四个 PartyScene 九帧工作点用于溯源，其余九帧待测和首 I 影子诊断暂停。后者在首次编码完成前终止，保留 `runs/ts_amp/deferred_intra_1049.patch` 和私有程序。新研究转入 [R17 的数学推导和不同区间的 32 帧实编](TS_Predictor_R17_20261209.md)。下文涉及这些未完成阶段的运行安排为此前登记。
+
 2026-12-08。研究分支为 `codex/ts-amplitude-rd`，位于独立工作树 `/home/zhy/HHI/HHI_TS_amp_rd`。所有方法使用相同的修复版 Current 作为比较起点。R16-1 的正式实验冻结在 `15a8ec203caa6d0758acb1e451c3e61e530003db`。[数值和原始文件索引](results/r16_spatial/README.md)
 
 ## 运行检查点
