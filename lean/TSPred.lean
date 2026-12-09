@@ -30,3 +30,4 @@ public import TSPred.PrefixPartition
 public import TSPred.PartitionLog
 public import TSPred.AmplitudePrior
 public import TSPred.SliceSavings
+public import TSPred.ShadowJ

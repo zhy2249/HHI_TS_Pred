@@ -15,6 +15,8 @@
 
 在七种可达观察状态向三个已有上下文分组的试验中，四素材最大化最差单位节约量的结果为 0122222。Lean 独立重算 301 个有理区间并确认唯一胜出，另在 96,466 个原生事件中核对 8,575 次改槽。另查八条固定 q 全部进一步降低静态长度。在真实模型按三槽统一复位时，RaceHorses、BlowingBubbles 分别少 147.93、1,209.90 个估计位。第三组按预定门槛进入 32 帧测试。四个区间的全部 16 个 Current 点均已验收；BQSquare 的首 I 占比最高仍为 64.9%，保留 POC 1–31 敏感度。[全部区间](results/r17_binary/partition/partitions.csv) · [原生成本](results/r17_binary/grouped_current/per_sequence.csv) · [三套实验源码和时限](TS_Predictor_R17_20261209.md)
 
+13:19，R17-1 与 R17-4 的两起点、两序列、四 QP 实编已经齐全，6:1:1 分别为 +0.23865%、−0.07481%，两者跨区间门槛均未达到。R17-4 两起点分别为 −0.35901% 和 +0.20939%。13:28 补充的同入口 J 诊断采用修复 Current 所有权，三项备选不进入真实选择。首点 521,310 次原入口、168 对精确位样通过核验，成流与 Current 字节相同。后续 J 测点用两个独立 32 帧窗口，按入口和分量聚合，逐点压缩留样。[实编结果](results/r17_binary/joint_comparison/summary.csv) · [独立观察器](results/r17_binary/j_protocol.json)
+
 ## 2026-12-08 · R16 幅度空间支持与受保护映射
 
 18:24 的新 RE1 回传补齐正式 CE 的 20 组 560 点。复用项目原有验收代码在本地副本核对方法身份、工作簿与逐点回执，R8-17 成为相对统一修复参考的最低均值，与 R8-11 直接积分相差 +0.000041%。R16 的参考继续使用修复版 Current。旧的首批收件保留原时间和数值。[新来源与程序身份](results/r16_spatial/re1_received_ce/identity.json) · [七序列实测](results/r16_spatial/re1_received_ce/leader_sequences.csv)

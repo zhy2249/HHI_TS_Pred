@@ -158,12 +158,38 @@ R17-4 的较低均值主要来自 U。96 起点等权 −0.35901%，352 起点�
 
 新检验在不同的源帧上独立启动。RaceHorses 使用 160–191，BlowingBubbles 使用 256–287。它们均位于原估价试验用过的 0–149 和 0–249 之外。每段四 QP，五个方法分别为修复 Current、全开 R17-4、只在 B 条带按价选择的联合方法及其单独语法和量化对照，共 40 点。先核对后三项的首图编码比特、十六进制 PSNR 和三分量 MD5 与各自 Current 完全一致，再比较后续轨迹。两条新素材各自对 Current 的 6:1:1 均严格改善，且相对 R17-4 的直接比较均值也改善，才进入第二次复核。预留 RaceHorses 256–287、BlowingBubbles 416–447。首轮两条独立素材中任一退化即不把它认作稳定候选。新验证按实际完成的点登记。
 
+## 只提交 Current 的同入口 J 对照
+
+12 月 9 日 13:28 起，按补充要求优先在原始 Current 编码轨迹上做成对观察。暂停新的按 B 条带门控公开成流；上节的未查看窗口仍保留。此前已经登记的独立实编用于 BD-Rate。同入口试验中的三个新方法仅提供数据，不向编码搜索返回候选。
+
+私有副本从 `d751281` 导出，默认和最终模式为修复 Current。覆盖帧内亮度、帧内独立色度、帧内双分量、帧内联合色度、帧间独立分量、帧间联合色度六个调用位置。只计有残差、常规 TSRC、未使用 BDPCM 的 TS 变换试算。联合色度成对保存两个平面的输出。每次进入时保存独立的系数与符号、重建/残差/预测/原残差/图像重建缓冲、CABAC 概率、Rice 基值、估价累加器、是否更新概率、量化 lambda 和调用位置的原有上下文。各自从同一入口执行 Current、R17-1、R17-4、R17-7。每个候选使用原生量化、逆变换、样本裁剪、相应的滤波和真实分量失真，再由原 CABAC 估价器给出分数比特。
+
+每次无条件恢复入口并重跑 Current，只保留这个输出。逐次比较两次 Current 的系数、CBF、估算比特、失真、代价位样和估价器状态。每个位置最初四次及每 4096 次另查缓冲区和 CABAC 状态指纹。最终 32 帧的每幅比特、十六进制 PSNR、重建 MD5 以及整流字节须与之前封存的同窗口 Current 相同。再由原生 Current 解码器逐图读回。只有这些核对都通过才登记成功。
+
+工作点选 BasketballPass、BQSquare，各 96–127、352–383，先做 QP32/27，再在核验通过和剩余预算内补 QP22/37。每次同时观察三种方法。这里的 J 是原始代码的 `scale × Distortion + fracBits`，scale 由对应调用的实际 lambda 路径确定。为了同量纲比较，报告增量时除以 32768 转成等效比特，负值有利。真实不可用候选的 MAX_DOUBLE 独立计数，绝不直接加入有限 J 之和。
+
+- 直接配对量对两边均有效的试算累计 J、ΔR 和折算失真差。单次目标价变小，仍可能两边都被其它变换淘汰。
+- 记同一位置此前已测变换最小值为 p，记录 `min(p,J新) − min(p,J原)`，只对两侧最小值有限的项求和。另记严格改善和严格退化的次数与总量、新进入和退出竞争的次数。若两边都不胜 p，该项严格为零。Lean 证明严格改善、严格退化条件和截断差值的绝对值界，并用实际 binary64 位样复算。
+- 按方法、条带类型、分量和调用位置聚合。每个程序按 3 种方法、2 种条带、6 个位置、8 种结果格各最多保留第一对，至多 288 对。有符号系数和像素只在内存中核对。观察日志压缩保存，验证相同后只引用已有的 Current 码流。重复走过的搜索节点并非最终选中块，累计的等效比特是局部诊断量。
+
+[私有构建](../../scripts/ts_r17/j_build.py) · [原生配对及统计](../../scripts/ts_r17/j_probe.h) · [回读与字节核验](../../scripts/ts_r17/j_capture.py) · [判定与上界](../../lean/TSPred/ShadowJ.lean) · [按组汇总](../../scripts/ts_r17/j_results.py)
+
+首个试点为 BasketballPass 96–127、QP32。521,310 个 Current 入口经三项独立比较，144 个额外状态指纹和 168 对保留的实际 J 均通过。按价方案直接 J 降 0.28031%，加入在先变换后局部最小 J 降 0.05269%；有效最优值改善 18,756 次、退化 8,134 次。两份压缩日志共 17,912 字节。由此把观察范围拓展到全部四个 QP。资料保存位置和三个模式的不可变程序身份见[配对协议](results/r17_binary/j_protocol.json)。
+
+重建观察器时用新的 `--probe` 目录。下面后两条命令对应本机已经冻结的程序，编号 0 至 15 依次覆盖协议中的 16 个工作点。每个点只引用一个匹配的 Current 完成回执。复编后对采集、汇总两条命令均指定新程序的 `--probe`、构建输出的 `--digest` 和新观测目录 `--folder`，最后用新的 `--out` 保存复算。
+
+```bash
+python3 scripts/ts_r17/j_build.py --prepare --probe runs/ts_amp_r17/owner_j_rebuild
+python3 scripts/ts_r17/j_capture.py --digest f25d48c5e937b44b5ff21ffff7206a806da5afba32066ab6cb54067c870a8903 --case 0
+python3 scripts/ts_r17/j_results.py --digest f25d48c5e937b44b5ff21ffff7206a806da5afba32066ab6cb54067c870a8903 --out runs/ts_amp_r17/j_review
+```
+
 ## 给脚本窗口的交接单
 
 1. 轮次 `ts_r17_binary`，分支 `codex/ts-amplitude-rd`，首批原型的数学判据、源码根与有效范围见本文件。
 2. 先运行已核验的修复 Current，运行名 `current`，两端检查 `TS_FIXED_PREDICTOR=current`。三组源码 `9d4465e`、`8f5ec93` 和 `d751281`，`JVET_BJUT_TS_FIXED_PREDICTOR=1`；`JVET_BJUT_TS_R17_MODE=1/2/3` 分别对应 `r17_prefix/r17_syntax/r17_quant`，第二组 4/5/6 对应 `r17_price/r17_price_syntax/r17_price_quant`，第三组 7/8/9 对应 `r17_partition/r17_partition_syntax/r17_partition_quant`，双端核对 `prefix-bounds-v1`、`prefix-prices-v1` 或 `prefix-partition-v1`、实际模式与两个角色。
 3. 修复版 Current 归档身份 `57cff82d05657681e6ea644447fcb8a72bef791d`。新窗口逐点重测，LBeu1 参考，LBeu2 测试。
-4. BasketballPass、BQSquare 各 96–127、352–383 两段，QP22/27/32/37，每方法 16 点，每点 32 帧，三次四臂共享 16 个 Current 点，合计 160 个不同测点。起点从零计数。
+4. BasketballPass、BQSquare 各 96–127、352–383 两段，QP22/27/32/37，每方法 16 点，每点 32 帧，三次四臂共享 16 个 Current 点，合计 160 个不同测点。另有 16 个只提交 Current 的同入口配对观察点，每点从同一入口比较三种新方法的局部目标。起点从零计数。
 5. 原生 EncoderApp 和 DecoderApp，各点保留命令与二进制 SHA256、输入窗口指纹、总比特、分量 PSNR、CPU 秒和双端逐 POC MD5。关闭额外统计和重建文件。站点脚本模板与二进制路径沿用项目规范。
-6. 分区间独立保存，按方法自动写表并返回 reports、manifest、CSV 和回执。短段独立于正式整段。
+6. 分区间独立保存，按方法自动写表并返回 reports、manifest、CSV 和回执。短段独立于正式整段。J 观察单独导出压缩日志、程序指纹和逐点配对汇总，不计入公开方法的时间或 RD 表。
 7. 本地 16 个 Current 点已发起，九个实验配置共 144 点已逐项预检，分阶段运行。入口 `scripts/ts_r17/window_batch.py --start 96` 或 `--start 352`，可加 `--dry-run`。原始目录 `runs/ts_amp_r17`。
