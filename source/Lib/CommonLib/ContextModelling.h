@@ -489,7 +489,7 @@ public:
   unsigned parityCtxIdAbsTS() const { return m_tsParFlagCtxSet(0); }
   unsigned greaterXCtxIdAbsTS(uint8_t offset) const { return m_tsGtxFlagCtxSet(offset); }
 
-  unsigned lrg1CtxIdAbsTS(int scanPos, const TCoeff *coeff, const BdpcmMode bdpcm)
+  unsigned lrg1CtxIdAbsTS(int scanPos, const TCoeff *coeff, const BdpcmMode bdpcm, bool promoteSingle = false)
   {
     const uint32_t posY = m_scan[scanPos].y;
     const uint32_t posX = m_scan[scanPos].x;
@@ -519,7 +519,9 @@ public:
     }
 
 #undef UPDATE
-    return m_tsLrg1FlagCtxSet(numPos);
+    // The seven reachable (nonzero count, prefix class) cells use slots
+    // 0,1,2,2,2,2,2. Slot 3 is reserved for BDPCM.
+    return m_tsLrg1FlagCtxSet(promoteSingle && numPos == 1 ? 2 : numPos);
   }
 
   unsigned signCtxIdAbsTS(int scanPos, const TCoeff *coeff, const BdpcmMode bdpcm)

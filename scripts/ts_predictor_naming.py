@@ -103,10 +103,13 @@ R16_MODE_NUMBERS = {'r16_median': 1, 'r16_axial': 2, 'r16_rank2': 3,
                     'r16_minimax_sparse_min': 13, 'r16_pps_minimax_reject': 14}
 R16_REVISION = 'spatial-support-v1'
 R17_MODE_NUMBERS = {'r17_prefix': 1, 'r17_syntax': 2, 'r17_quant': 3,
-                    'r17_price': 4, 'r17_price_syntax': 5, 'r17_price_quant': 6}
+                    'r17_price': 4, 'r17_price_syntax': 5, 'r17_price_quant': 6,
+                    'r17_partition': 7, 'r17_partition_syntax': 8, 'r17_partition_quant': 9}
 
 
 def r17_revision(mode: str) -> str:
+    if R17_MODE_NUMBERS[mode] > 6:
+        return 'prefix-partition-v1'
     return 'prefix-prices-v1' if R17_MODE_NUMBERS[mode] > 3 else 'prefix-bounds-v1'
 
 

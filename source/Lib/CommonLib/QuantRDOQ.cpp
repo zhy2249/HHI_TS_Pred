@@ -1392,6 +1392,7 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
   const bool useR17 = TsFixedPrediction::r17Quant(TsFixedPrediction::mode()) && isTransformSkip &&
                       m_bdpcm == BdpcmMode::NONE && !tu.cu->slice->m_tsResidualCodingDisabledFlag;
   const bool pricedR17 = TsFixedPrediction::r17PriceAware(TsFixedPrediction::mode());
+  const bool groupedR17 = TsFixedPrediction::r17Grouped(TsFixedPrediction::mode());
 #endif
 #if JVET_BJUT_TS_R16_RDOQ_CF2 || JVET_BJUT_TS_R16_RDOQ_SUFFIX_CF2
   const int profile = TsFixedPrediction::mode();
@@ -1573,18 +1574,22 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
 
       DTRACE_COND((coeffLevels[0] != 0), g_trace_ctx, D_RDOQ_MORE, " uiCtxSig=%d", ctxIdSig);
 
-      unsigned          gt1CtxId    = cctx.lrg1CtxIdAbsTS(scanPos, dstCoeff, m_bdpcm);
-      BinFracBits       fracBitsGr1 = fracBits.getFracBitsArray(gt1CtxId);
+      bool promoteSingle = false;
 #if JVET_BJUT_TS_FIXED_PREDICTOR
       TsR17::Decision r17Decision{};
       const bool priceR17 = useR17 && cctx.remRegBins >= 4;
       if (priceR17)
       {
         r17Decision = r17Prefix.at(cctx, dstCoeff, scanPos);
-        if (pricedR17 ? r17Decision.priceFlip(fracBitsGr1) : r17Decision.predictor == TsR17::large)
-        {
-          std::swap(fracBitsGr1.intBits[0], fracBitsGr1.intBits[1]);
-        }
+        promoteSingle = groupedR17 && r17Decision.predictor != TsR17::small;
+      }
+#endif
+      const unsigned gt1CtxId = cctx.lrg1CtxIdAbsTS(scanPos, dstCoeff, m_bdpcm, promoteSingle);
+      BinFracBits fracBitsGr1 = fracBits.getFracBitsArray(gt1CtxId);
+#if JVET_BJUT_TS_FIXED_PREDICTOR
+      if (priceR17 && (pricedR17 ? r17Decision.priceFlip(fracBitsGr1) : r17Decision.predictor == TsR17::large))
+      {
+        std::swap(fracBitsGr1.intBits[0], fracBitsGr1.intBits[1]);
       }
 #endif
 

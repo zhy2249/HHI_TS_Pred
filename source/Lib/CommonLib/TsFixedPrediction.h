@@ -45,19 +45,24 @@ constexpr int r17QuantOnly = 149;
 constexpr int r17Price = 150;
 constexpr int r17PriceSyntaxOnly = 151;
 constexpr int r17PriceQuantOnly = 152;
-inline bool r17(int m) { return m >= r17Prefix && m <= r17PriceQuantOnly; }
+constexpr int r17Partition = 153;
+constexpr int r17PartitionSyntaxOnly = 154;
+constexpr int r17PartitionQuantOnly = 155;
+inline bool r17(int m) { return m >= r17Prefix && m <= r17PartitionQuantOnly; }
 inline bool r17PriceAware(int m) { return m >= r17Price && m <= r17PriceQuantOnly; }
-inline bool r17Syntax(int m) { return r17(m) && m != r17QuantOnly && m != r17PriceQuantOnly; }
-inline bool r17Quant(int m) { return r17(m) && m != r17SyntaxOnly && m != r17PriceSyntaxOnly; }
+inline bool r17Grouped(int m) { return m >= r17Partition && m <= r17PartitionQuantOnly; }
+inline bool r17Syntax(int m) { return r17(m) && m != r17QuantOnly && m != r17PriceQuantOnly && m != r17PartitionQuantOnly; }
+inline bool r17Quant(int m) { return r17(m) && m != r17SyntaxOnly && m != r17PriceSyntaxOnly && m != r17PartitionSyntaxOnly; }
 inline const char *r17Name(int number)
 {
   static constexpr const char *names[] = {"r17_prefix", "r17_syntax", "r17_quant",
-                                          "r17_price", "r17_price_syntax", "r17_price_quant"};
-  return number >= 1 && number <= 6 ? names[number - 1] : nullptr;
+                                          "r17_price", "r17_price_syntax", "r17_price_quant",
+                                          "r17_partition", "r17_partition_syntax", "r17_partition_quant"};
+  return number >= 1 && number <= 9 ? names[number - 1] : nullptr;
 }
 inline int r17Policy(const char *name)
 {
-  for (int i = 1; i <= 6; ++i)
+  for (int i = 1; i <= 9; ++i)
     if (!std::strcmp(name, r17Name(i))) { return r17Prefix + i - 1; }
   return 0;
 }
@@ -567,9 +572,10 @@ inline void announce()
               std::getenv("TS_FIXED_PREDICTOR") ? "environment override" : "TypeDef.h default");
   if (r17(mode()))
   {
+    const auto revision = r17Grouped(mode()) ? "prefix-partition-v1" :
+                          r17PriceAware(mode()) ? "prefix-prices-v1" : "prefix-bounds-v1";
     std::printf("TS R17 revision=%s; public=%d; runtime=%s; master=1; syntax=%d; RDOQ=%d; mode-bits=0\n",
-                r17PriceAware(mode()) ? "prefix-prices-v1" : "prefix-bounds-v1", mode() - r17Prefix + 1,
-                name(), int(r17Syntax(mode())), int(r17Quant(mode())));
+                revision, mode() - r17Prefix + 1, name(), int(r17Syntax(mode())), int(r17Quant(mode())));
   }
   if (r16(mode()))
   {

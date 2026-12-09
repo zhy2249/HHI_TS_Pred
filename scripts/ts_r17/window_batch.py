@@ -13,9 +13,11 @@ MODES=('current','r17_prefix','r17_syntax','r17_quant')
 
 
 PRICE_MODES=('r17_price','r17_price_syntax','r17_price_quant')
+PARTITION_MODES=('r17_partition','r17_partition_syntax','r17_partition_quant')
 
 
 def release_file(mode):
+    if mode in PARTITION_MODES:return WINDOWS.parent/'release_partition.json'
     return WINDOWS.parent/('release_price.json' if mode in PRICE_MODES else 'release.json')
 
 
@@ -46,7 +48,7 @@ def checked_inputs(spec,start):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--start',type=int,choices=(96,352),required=True)
-    p.add_argument('--mode',choices=MODES+PRICE_MODES,default='current')
+    p.add_argument('--mode',choices=MODES+PRICE_MODES+PARTITION_MODES,default='current')
     p.add_argument('--sequence',choices=('BasketballPass','BQSquare'))
     p.add_argument('--qp',type=int,choices=(22,27,32,37))
     p.add_argument('--dry-run',action='store_true')

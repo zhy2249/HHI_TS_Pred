@@ -21,7 +21,8 @@ RAW=ROOT/'runs/ts_amp_r17'
 def build(args):
     probe=args.probe.resolve()
     probe.mkdir(parents=True,exist_ok=False)
-    hook=Path(__file__).with_name('observe.h').resolve()
+    grouped=getattr(args,'grouped',False)
+    hook=Path(__file__).with_name('group_probe.h' if grouped else 'observe.h').resolve()
     if args.price:
         t=hook.read_text()
         declaration='  const unsigned mapped=d.map(gt);'
@@ -38,12 +39,14 @@ def build(args):
     group='void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *coeff, const int riceParam)\n{'
     bin_call='      gt1Flag                 = m_binDecoder.decodeBin(gt1CtxId);'
     post='      coeff[blkPos] = (sign ? -1 : 1) * (TCoeff)(1 + parFlag + gt1Flag);'
+    observe='      R17Probe::bin(cctx,coeff,nextSigPos,gt1CtxId,entry,gt1Flag,parFlag,prefix'
+    observe+=',getCtx());' if grouped else ');'
     finish='  m_binDecoder.tsAudit=nullptr;'
     for old,new in (
         (start,f'#include "{hook}"\n'+start+'\n  R17Probe::start(slice.m_poc);'),
         (group,group+'\n  TsR17::Prefix prefix;\n  CHECK(cctx.bdpcm()!=BdpcmMode::NONE,"Unexpected BDPCM in ordinary TS replay");'),
         (bin_call,'      const auto entry = static_cast<const CtxStore<BinProbModel_Std>&>(getCtx())[gt1CtxId];\n'+bin_call),
-        (post,'      R17Probe::bin(cctx,coeff,nextSigPos,gt1CtxId,entry,gt1Flag,parFlag,prefix);\n'+post),
+        (post,observe+'\n'+post),
         (finish,'  R17Probe::finish(cctx,coeff,compID);\n'+finish)):
         if s.count(old)!=1:raise ValueError(f'non-unique native hook {old}')
         s=s.replace(old,new)

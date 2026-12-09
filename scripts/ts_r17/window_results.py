@@ -6,7 +6,7 @@ from pathlib import Path
 from statistics import mean
 import sys
 
-from window_batch import ROOT,RAW,WINDOWS,MODES,PRICE_MODES,checked_inputs,release_file
+from window_batch import ROOT,RAW,WINDOWS,MODES,PRICE_MODES,PARTITION_MODES,checked_inputs,release_file
 sys.path.insert(0,str(ROOT/'scripts/ts_r16'))
 from results import BD,QPS,collect,matched,qp_result,sequence_result,sha,write_csv
 from picture_differences import parse
@@ -51,11 +51,13 @@ def run(args):
     if args.out.exists():raise FileExistsError(args.out)
     for start in sorted({w['start'] for w in spec['panels']}):checked_inputs(spec,start)
     comparisons=[('current',m) for m in args.modes]
-    for joint,syntax,quant in (MODES[1:],PRICE_MODES):
+    for joint,syntax,quant in (MODES[1:],PRICE_MODES,PARTITION_MODES):
         if joint in args.modes:
             comparisons.extend((m,joint) for m in (syntax,quant) if m in args.modes)
     if 'r17_prefix' in args.modes and 'r17_price' in args.modes:
         comparisons.append(('r17_prefix','r17_price'))
+    if 'r17_partition' in args.modes:
+        comparisons.extend((m,'r17_partition') for m in ('r17_prefix','r17_price') if m in args.modes)
     points,curves,sensitivity,increments,interactions=[],[],[],[],[]
     files={}; by_mode=defaultdict(list)
     for case in spec['panels']:
@@ -81,7 +83,7 @@ def run(args):
                         equal_streams=sum(x['stream_sha']==y['stream_sha'] for x,y in zip(base,test))))
                     for q in QPS:increments.append(dict(**key,**qp_result(pairs,q)))
                 else:sensitivity.append(dict(**key,first_poc=1,last_poc=31,**rate))
-        for family in (MODES[1:],PRICE_MODES):
+        for family in (MODES[1:],PRICE_MODES,PARTITION_MODES):
             if not set(family)<=set(args.modes):continue
             for q in QPS:
                 current,both,syntax,quant=[grid[m,q][0] for m in ('current',*family)]
@@ -115,7 +117,7 @@ def run(args):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--raw',type=Path,default=RAW)
-    p.add_argument('--modes',choices=MODES[1:]+PRICE_MODES,nargs='+',default=list(MODES[1:]))
+    p.add_argument('--modes',choices=MODES[1:]+PRICE_MODES+PARTITION_MODES,nargs='+',default=list(MODES[1:]))
     p.add_argument('--out',type=Path,required=True)
     args=p.parse_args()
     if len(set(args.modes))!=len(args.modes):p.error('duplicate method')

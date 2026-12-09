@@ -4235,6 +4235,7 @@ void CABACWriter::residual_coding_subblockTS(CoeffCodingContext &cctx, const TCo
 #if JVET_BJUT_TS_FIXED_PREDICTOR
   const bool useR17 = TsFixedPrediction::r17Syntax(TsFixedPrediction::mode()) && cctx.bdpcm() == BdpcmMode::NONE;
   const bool pricedR17 = TsFixedPrediction::r17PriceAware(TsFixedPrediction::mode());
+  const bool groupedR17 = TsFixedPrediction::r17Grouped(TsFixedPrediction::mode());
   TsR17::Prefix r17Prefix;
 #endif
   for (; nextSigPos <= minSubPos && cctx.remRegBins >= 4; nextSigPos++)
@@ -4265,12 +4266,20 @@ void CABACWriter::residual_coding_subblockTS(CoeffCodingContext &cctx, const TCo
       remAbsLevel = modAbsCoeff - 1;
 
       unsigned       gt1      = !!remAbsLevel;
-      const unsigned gt1CtxId = cctx.lrg1CtxIdAbsTS(nextSigPos, coeff, cctx.bdpcm());
+      bool promoteSingle = false;
+#if JVET_BJUT_TS_FIXED_PREDICTOR
+      TsR17::Decision d{};
+      if (useR17)
+      {
+        d = r17Prefix.at(cctx, coeff, nextSigPos);
+        promoteSingle = groupedR17 && d.predictor != TsR17::small;
+      }
+#endif
+      const unsigned gt1CtxId = cctx.lrg1CtxIdAbsTS(nextSigPos, coeff, cctx.bdpcm(), promoteSingle);
       unsigned codedGt1 = gt1;
 #if JVET_BJUT_TS_FIXED_PREDICTOR
       if (useR17)
       {
-        const auto d = r17Prefix.at(cctx, coeff, nextSigPos);
         codedGt1 = pricedR17 ? gt1 ^ unsigned(d.priceFlip(getCtx().getFracBitsAcess().getFracBitsArray(gt1CtxId)))
                              : d.map(gt1);
         r17Prefix.accept(d, gt1, modAbsCoeff & 1);

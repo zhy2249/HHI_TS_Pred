@@ -10,7 +10,7 @@ import shlex
 import subprocess
 
 from native import ROOT,RAW,PARENT,sha
-from window_batch import MODES,PRICE_MODES
+from window_batch import MODES,PRICE_MODES,PARTITION_MODES
 
 # Reuse the original native fixture's real encoder, decoder and termination checks.
 # Replace only its R16-specific input guard and text reporter, before test output.
@@ -66,6 +66,12 @@ def build(args):
         }
         if (isGt) flags.push_back''')
         source=source.replace(' << byteString <<', """ << byteString << ' ' << (cheaper.empty() ? "-" : cheaper) <<""")
+    if args.grouped:
+        source=source.replace('std::string flags,syntaxBins,byteString;', 'std::string flags,syntaxBins,byteString,slots;')
+        source=source.replace('        if (isGt) flags.push_back', '''        if (isGt) slots.push_back(char('0'+event.id-first));
+        if (isGt) flags.push_back''')
+        source=source.replace('2*(event.id+1)','2*((isGt ? first : event.id)+1)')
+        source=source.replace(' << byteString <<', """ << byteString << ' ' << (slots.empty() ? "-" : slots) <<""")
     cpp.write_text(source)
     build=args.build.resolve()
     flags=(build/'CMakeFiles/TsR16Replay.dir/flags.make').read_text().splitlines()
@@ -129,6 +135,7 @@ def report(args):
     baseline=None
     records={}
     modes=('current',*PRICE_MODES) if args.price else MODES
+    if args.grouped:modes=('current',*PARTITION_MODES)
     for mode in modes:
         log=subprocess.check_output([binary],cwd=ROOT,env={**os.environ,'TS_FIXED_PREDICTOR':mode},input=payload,text=True)
         rows=[row.split() for row in log.splitlines()]
@@ -137,8 +144,12 @@ def report(args):
         if baseline is None:baseline=rows
         changed=0
         for i,((old,new,bd,classes),ref,row) in enumerate(zip(expected,baseline,rows)):
-            if len(row)!=4+int(args.price) or row[0]!=ref[0] or row[2]!=ref[2]:
+            if len(row)!=4+int(args.price or args.grouped) or row[0]!=ref[0] or row[2]!=ref[2]:
                 raise ValueError(f'budget, context indices or other coded bins changed at {i}')
+            if args.grouped and syntax and classes:
+                expected_slots=''.join('2' if n=='1' and d!='0' else n for n,d in zip(ref[4],classes))
+                if len(row[4])!=len(classes) or row[4]!=expected_slots:
+                    raise ValueError(f'wrong native conditional context {i}')
             if args.price and classes:
                 if len(row[4])!=len(classes):raise ValueError('missing isolated prices')
                 new=''.join(str(int(bit)^int((tag,cheap) in (('0','1'),('2','0'))))
@@ -161,7 +172,9 @@ def report(args):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('action',choices=('build','report'))
-    p.add_argument('--price',action='store_true')
+    policies=p.add_mutually_exclusive_group()
+    policies.add_argument('--price',action='store_true')
+    policies.add_argument('--grouped',action='store_true')
     p.add_argument('--build',type=Path,default=ROOT/'build/ts_amp_r17_v1')
     p.add_argument('--probe',type=Path,default=RAW/'native_roundtrip')
     p.add_argument('--traces',type=Path,default=RAW/'current_traces')

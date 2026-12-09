@@ -540,7 +540,7 @@ def _r17_startup_matches(text: str, mode: str | None) -> bool:
         return True
     number = R17_MODE_NUMBERS[mode]
     banner = (f"TS R17 revision={r17_revision(mode)}; public={number}; runtime={mode}; master=1; "
-              f"syntax={int(number not in (3,6))}; RDOQ={int(number not in (2,5))}; mode-bits=0")
+              f"syntax={int(number not in (3,6,9))}; RDOQ={int(number not in (2,5,8))}; mode-bits=0")
     return banner in text.splitlines()
 
 
