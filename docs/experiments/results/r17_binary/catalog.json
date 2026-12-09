@@ -59,5 +59,27 @@
         37
       ]
     }
-  ]
+  ],
+  "issued_reader": {
+    "source": "d751281ccd0be522139075b43005f03fc07d824d",
+    "unit": "e49449479b1e46b2ebf98b24fae5824d44f1801794b1bc0b5916dc4c21c30581",
+    "hook": "7d8ba0ff9d529b442e10392004031156f13eab18b1cf277fc47bf13a6432ec8d",
+    "decoder": "cf2b73dd8ac192a67580f8f0d7b94a76109e53fd6ec25dbba6cde5e8a2dcd14f"
+  },
+  "quantizer_probes": {
+    "quant_observer": {
+      "source": "8f5ec93d3b6b74156c51645a0a4f8c38a30c0761",
+      "unit": "e8eb8d71be22d519751bed1f1d8aa06ba3dcc15af8aa1dfebff4961e96bbd9ea",
+      "header": "143ffae54bb7df3624819a0e3f0b9ac25ae726f71864141da009487bcfaeed12",
+      "instrumentation": "b51cad5eff5b96e306fcf3f0801d2be863c72da5547c3eee3ea8f137de4702a9",
+      "encoder": "cfca9fd98e39d0090758066bc22166a0ae336dbde4e84202ef319902041b6927"
+    },
+    "partition_quant_observer": {
+      "source": "d751281ccd0be522139075b43005f03fc07d824d",
+      "unit": "33f7faaa39fc8c237d2844d2e0ded7c9e7a372afe6cfebafd0e10a9157d5a435",
+      "header": "143ffae54bb7df3624819a0e3f0b9ac25ae726f71864141da009487bcfaeed12",
+      "instrumentation": "b51cad5eff5b96e306fcf3f0801d2be863c72da5547c3eee3ea8f137de4702a9",
+      "encoder": "25b3ed951344d3367d403556d655518e3e6d2e4e852ff20dfb5e8bf7a5f23d0e"
+    }
+  }
 }

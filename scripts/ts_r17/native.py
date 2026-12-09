@@ -69,9 +69,9 @@ def points():
         yield from rows
 
 
-def replay(row,decoder,log):
+def replay(row,decoder,log,runs=RUNS,runtime='current'):
     n=int(row['frames'])
-    stem=RUNS/row['result']
+    stem=runs/row['result']
     enc=stem.with_suffix('.encode.log')
     stream=stem.with_suffix('.bin')
     if row['status']!='measured' or int(row['md5_pocs'])!=n or sha(enc)!=row['encode_log_sha'] or sha(stream)!=row['stream_sha']:
@@ -79,11 +79,11 @@ def replay(row,decoder,log):
     if not log.exists():
         temp=log.with_suffix('.partial')
         with temp.open('x') as f:
-            subprocess.run([decoder,'-b',stream,'-dph','1','-o',''],env={**os.environ,'TS_FIXED_PREDICTOR':'current'},
+            subprocess.run([decoder,'-b',stream,'-dph','1','-o',''],env={**os.environ,'TS_FIXED_PREDICTOR':runtime},
                            cwd=ROOT,check=True,stdout=f,stderr=subprocess.STDOUT)
         temp.rename(log)
     text=log.read_text()
-    if 'TS_FIXED_PREDICTOR=current;' not in text or pictures(text,n,True)!=pictures(enc.read_text(),n,False):
+    if f'TS_FIXED_PREDICTOR={runtime};' not in text or pictures(text,n,True)!=pictures(enc.read_text(),n,False):
         raise ValueError(f'failed readback {log}')
     return text
 
