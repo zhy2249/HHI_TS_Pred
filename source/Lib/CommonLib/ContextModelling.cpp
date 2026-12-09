@@ -1103,6 +1103,7 @@ void CoeffCodingContext::finishTsPredictorCG(const TCoeff *coeff, bool trace, bo
 {
   using namespace TsFixedPrediction;
   const int policy = mode();
+  if(r17(policy)) { return; } // First-pass bounds live only inside the current CG call.
   if(r15(policy)) { return; } // Stateless; the next CG reads its finalized q.
   if(r14(policy))
   {

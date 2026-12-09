@@ -20,3 +20,4 @@ public import TSPred.RiceTail
 public import TSPred.RiceCode
 public import TSPred.InterOwner
 public import TSPred.SuffixPrice
+public import TSPred.BinaryMagnitude

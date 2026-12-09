@@ -36,6 +36,7 @@
 */
 
 #include "QuantRDOQ.h"
+#include "TsR17Prefix.h"
 #include "TsR16QuantBudget.h"
 #if JVET_BJUT_TS_FIXED_PREDICTOR
 #include "TsR15CodecStats.h"
@@ -1387,6 +1388,10 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
 
   int maxCtxBins  = (cctx.maxNumCoeff() * 7) >> 2;
   cctx.remRegBins = maxCtxBins;
+#if JVET_BJUT_TS_FIXED_PREDICTOR
+  const bool useR17 = TsFixedPrediction::r17Quant(TsFixedPrediction::mode()) && isTransformSkip &&
+                      m_bdpcm == BdpcmMode::NONE && !tu.cu->slice->m_tsResidualCodingDisabledFlag;
+#endif
 #if JVET_BJUT_TS_R16_RDOQ_CF2 || JVET_BJUT_TS_R16_RDOQ_SUFFIX_CF2
   const int profile = TsFixedPrediction::mode();
   const bool useCf2 = (profile == 1 || TsFixedPrediction::r8PublicMode(profile) == 17) &&
@@ -1397,6 +1402,9 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
   for (int sbId = 0; sbId < sbNum; sbId++)
   {
     cctx.initSubblock(sbId);
+#if JVET_BJUT_TS_FIXED_PREDICTOR
+    TsR17::Prefix r17Prefix;
+#endif
 #if JVET_BJUT_TS_R16_RDOQ_CF2 || JVET_BJUT_TS_R16_RDOQ_SUFFIX_CF2
     if (useCf2) { syntaxBudget.beginGroup(); }
 #endif
@@ -1565,7 +1573,19 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
       DTRACE_COND((coeffLevels[0] != 0), g_trace_ctx, D_RDOQ_MORE, " uiCtxSig=%d", ctxIdSig);
 
       unsigned          gt1CtxId    = cctx.lrg1CtxIdAbsTS(scanPos, dstCoeff, m_bdpcm);
-      const BinFracBits fracBitsGr1 = fracBits.getFracBitsArray(gt1CtxId);
+      BinFracBits       fracBitsGr1 = fracBits.getFracBitsArray(gt1CtxId);
+#if JVET_BJUT_TS_FIXED_PREDICTOR
+      TsR17::Decision r17Decision{};
+      const bool priceR17 = useR17 && cctx.remRegBins >= 4;
+      if (priceR17)
+      {
+        r17Decision = r17Prefix.at(cctx, dstCoeff, scanPos);
+        if (r17Decision.predictor == TsR17::large)
+        {
+          std::swap(fracBitsGr1.intBits[0], fracBitsGr1.intBits[1]);
+        }
+      }
+#endif
 
       const BinFracBits fracBitsSig = fracBits.getFracBitsArray(ctxIdSig);
       bool              lastCoeff   = false;   //
@@ -1815,6 +1835,13 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
         }
 #endif
         syntaxBudget.accept(rank, lastCoeff);
+      }
+#endif
+#if JVET_BJUT_TS_FIXED_PREDICTOR
+      if (priceR17 && cLevel)
+      {
+        const int rank = cctx.deriveModCoeff(rightPixel, belowPixel, cLevel, false, action.predictor, action.protect);
+        r17Prefix.accept(r17Decision, rank > 1, rank & 1);
       }
 #endif
       cctx.remRegBins -= numUsedCtxBins;

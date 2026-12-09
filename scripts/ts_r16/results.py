@@ -12,9 +12,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'scripts'))
-from batch_test import _observation_identity, _parse_encoder_summary
+from batch_test import _observation_identity, _parse_encoder_summary, _r17_startup_matches
 from check_bugfix_anchor import FRAME, MD5, RD
 from ts_predictor_naming import directory_name, R16_MODE_NUMBERS, R16_REVISION
+from ts_predictor_naming import R17_MODE_NUMBERS, R17_REVISION
 from ts_results_ledger import BD, QPS, qp_result, sequence_result
 
 # (method, run subdirectory, preserved binary directory relative to the run root)
@@ -124,7 +125,7 @@ def pictures(text, n, decoder):
 def seconds(text):
     return float(re.search(r'Total Time:\s*([0-9.]+) sec\.', text)[1])
 
-def batch_fingerprint(mode, src, cfgs, qp, frames, encoder, decoder, bindir):
+def batch_fingerprint(mode, src, cfgs, qp, frames, encoder, decoder, bindir, frame_skip=None):
     # Frozen executable copies preserve the original size and nanosecond timestamp,
     # including the v1 jobs that ran from the build tree before the freeze.
     def identity(original, preserved):
@@ -136,6 +137,11 @@ def batch_fingerprint(mode, src, cfgs, qp, frames, encoder, decoder, bindir):
                 qp=qp, frames=frames, extra=['--PrintHexPSNR=1', '--SEIDecodedPictureHash=1'],
                 rate_shadow='0', rate_rdoq_shadow='0', observation_env=_observation_identity(mode),
                 decode=True, decoder_args=['-dph','1'], fixed_predictor=mode, no_recon=True)
+    if frame_skip is not None:
+        spec['extra'].append(f'--FrameSkip={frame_skip}')
+    if mode in R17_MODE_NUMBERS:
+        spec.update(r17_revision=R17_REVISION, encoder_sha256=sha(bindir/'EncoderApp'),
+                    decoder_sha256=sha(bindir/'DecoderApp'))
     if mode in R16_MODE_NUMBERS:
         spec.update(r16_revision=R16_REVISION, encoder_sha256=sha(bindir/'EncoderApp'),
                     decoder_sha256=sha(bindir/'DecoderApp'))
@@ -143,7 +149,7 @@ def batch_fingerprint(mode, src, cfgs, qp, frames, encoder, decoder, bindir):
         spec.update(r8_stats='0', r8_trace='0')
     return hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()
 
-def collect(root, phase, frames, seq, mode, folder, build, qp, anchor_bins, binaries, files):
+def collect(root, phase, frames, seq, mode, folder, build, qp, anchor_bins, binaries, files, frame_skip=None):
     runtime = EXTRA_RUNTIME.get(mode, mode)
     sub = Path(folder)/directory_name(runtime)/f'LBeu_{seq}'
     stem = root/sub/f'LBeu_{seq}_QP{qp}'
@@ -159,6 +165,9 @@ def collect(root, phase, frames, seq, mode, folder, build, qp, anchor_bins, bina
     if any(result.get(k) != v for k, v in expected.items()):
         raise ValueError(f'invalid completion marker {marker}')
     command = mark['command']
+    if frame_skip is not None and command[command.index('-f')+2:] != [
+            '--PrintHexPSNR=1','--SEIDecodedPictureHash=1',f'--FrameSkip={frame_skip}','-o','']:
+        raise ValueError(f'wrong interval or argument order {marker}')
     if command[command.index('-q')+1] != str(qp) or command[command.index('-f')+1] != str(frames):
         raise ValueError(f'wrong parameters {marker}')
     src = Path(command[command.index('-i')+1])
@@ -172,6 +181,8 @@ def collect(root, phase, frames, seq, mode, folder, build, qp, anchor_bins, bina
             raise ValueError(f'mode or exit status {stem}')
         if runtime in R16_MODE_NUMBERS and f'TS R16 revision=spatial-support-v1; public={R16_MODE_NUMBERS[runtime]};' not in text:
             raise ValueError(f'R16 revision {stem}')
+        if not _r17_startup_matches(text,runtime):
+            raise ValueError(f'R17 revision or experimental role {stem}')
     if mode=='r16_pps_minimax_reject_exact' and any('TS R8 pair-exact=1; parents=11,17;' not in t for t in (et,dt)):
         raise ValueError(f'missing compiled exact R8 evaluation {stem}')
     cf2_banner = 'TS R16 RDOQ-CF2=1; profiles=current,r8_minimax; mode-bits=0'
@@ -193,7 +204,7 @@ def collect(root, phase, frames, seq, mode, folder, build, qp, anchor_bins, bina
     decoder_command = shlex.split(dt.splitlines()[1])
     if decoder_command[1:] != ['-b',str(stream),'-dph','1','-o','']:
         raise ValueError(f'unexpected decoder command {dec}')
-    fingerprint = batch_fingerprint(runtime, src, cfgs, qp, frames, command[0], decoder_command[0], bindir)
+    fingerprint = batch_fingerprint(runtime, src, cfgs, qp, frames, command[0], decoder_command[0], bindir, frame_skip)
     if fingerprint != mark['fingerprint']:
         raise ValueError(f'frozen binary/configuration identity mismatch {marker}')
     for path in [src,*cfgs,bindir/'EncoderApp',bindir/'DecoderApp']:

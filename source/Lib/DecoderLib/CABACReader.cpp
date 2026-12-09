@@ -36,6 +36,7 @@
  */
 
 #include "CABACReader.h"
+#include "CommonLib/TsR17Prefix.h"
 #include "tsaudit/Manager.h"
 #if JVET_BJUT_TS_FIXED_PREDICTOR && defined(TS_R16_FIXEDQ_REPLAY)
 #include "tsaudit/R8Minimax.h"
@@ -4499,6 +4500,8 @@ void CABACReader::residual_codingTS(TransformUnit &tu, CompID compID)
 void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *coeff, const int riceParam)
 {
 #if JVET_BJUT_TS_FIXED_PREDICTOR
+  const bool useR17 = TsFixedPrediction::r17Syntax(TsFixedPrediction::mode()) && cctx.bdpcm() == BdpcmMode::NONE;
+  TsR17::Prefix r17Prefix;
   cctx.beginTsR14CG();
   const bool r14Active=cctx.tsR14Active();
   cctx.beginTsR13CGObservation();
@@ -4595,6 +4598,14 @@ void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *c
       unsigned       gt1Flag;
       const unsigned gt1CtxId = cctx.lrg1CtxIdAbsTS(nextSigPos, coeff, cctx.bdpcm());
       gt1Flag                 = m_binDecoder.decodeBin(gt1CtxId);
+#if JVET_BJUT_TS_FIXED_PREDICTOR
+      TsR17::Decision r17Decision{};
+      if (useR17)
+      {
+        r17Decision = r17Prefix.at(cctx, coeff, nextSigPos);
+        gt1Flag = r17Decision.map(gt1Flag);
+      }
+#endif
       DTRACE(g_trace_ctx, D_SYNTAX_RESI, "ts_gt1_flag() bin=%d ctx=%d\n", gt1Flag, gt1CtxId);
       cctx.remRegBins--;
 
@@ -4606,6 +4617,9 @@ void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *c
         DTRACE(g_trace_ctx, D_SYNTAX_RESI, "ts_par_flag() bin=%d ctx=%d\n", parFlag, cctx.parityCtxIdAbsTS());
         cctx.remRegBins--;
       }
+#if JVET_BJUT_TS_FIXED_PREDICTOR
+      if (useR17) { r17Prefix.accept(r17Decision, gt1Flag, parFlag); }
+#endif
       coeff[blkPos] = (sign ? -1 : 1) * (TCoeff)(1 + parFlag + gt1Flag);
     }
     lastScanPosPass1 = nextSigPos;

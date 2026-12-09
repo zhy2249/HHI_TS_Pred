@@ -37,6 +37,7 @@
 
 #include "CommonLib/Contexts.h"
 #include "CABACWriter.h"
+#include "CommonLib/TsR17Prefix.h"
 #if JVET_BJUT_TS_FIXED_PREDICTOR
 #include "CommonLib/TsR15CodecStats.h"
 #endif
@@ -4231,6 +4232,10 @@ void CABACWriter::residual_coding_subblockTS(CoeffCodingContext &cctx, const TCo
 
   int lastScanPosPass1 = -1;
   int lastScanPosPass2 = -1;
+#if JVET_BJUT_TS_FIXED_PREDICTOR
+  const bool useR17 = TsFixedPrediction::r17Syntax(TsFixedPrediction::mode()) && cctx.bdpcm() == BdpcmMode::NONE;
+  TsR17::Prefix r17Prefix;
+#endif
   for (; nextSigPos <= minSubPos && cctx.remRegBins >= 4; nextSigPos++)
   {
 #if JVET_BJUT_TS_PRED_ANALYSIS
@@ -4260,7 +4265,16 @@ void CABACWriter::residual_coding_subblockTS(CoeffCodingContext &cctx, const TCo
 
       unsigned       gt1      = !!remAbsLevel;
       const unsigned gt1CtxId = cctx.lrg1CtxIdAbsTS(nextSigPos, coeff, cctx.bdpcm());
-      m_binEncoder.encodeBin(gt1, gt1CtxId);
+      unsigned codedGt1 = gt1;
+#if JVET_BJUT_TS_FIXED_PREDICTOR
+      if (useR17)
+      {
+        const auto d = r17Prefix.at(cctx, coeff, nextSigPos);
+        codedGt1 = d.map(gt1);
+        r17Prefix.accept(d, gt1, modAbsCoeff & 1);
+      }
+#endif
+      m_binEncoder.encodeBin(codedGt1, gt1CtxId);
       DTRACE(g_trace_ctx, D_SYNTAX_RESI, "ts_gt1_flag() bin=%d ctx=%d\n", gt1, gt1CtxId);
       cctx.remRegBins--;
 

@@ -316,6 +316,17 @@
 #error R16 requires the TS predictor master and an exclusive compiled default
 #endif
 
+// R17: map the first magnitude flag to a causal binary prediction error.
+#ifndef JVET_BJUT_TS_R17_MODE
+#define JVET_BJUT_TS_R17_MODE 0 // 0 Current, 1 syntax + RDOQ, 2 syntax only, 3 RDOQ only
+#endif
+#if JVET_BJUT_TS_R17_MODE < 0 || JVET_BJUT_TS_R17_MODE > 3
+#error Invalid TS R17 mode
+#endif
+#if JVET_BJUT_TS_R17_MODE && (!JVET_BJUT_TS_FIXED_PREDICTOR || JVET_BJUT_TS_R16_MODE || JVET_BJUT_TS_R15_MODE || JVET_BJUT_TS_R14_MODE || JVET_BJUT_TS_R13_MODE || JVET_BJUT_TS_R12_MODE || JVET_BJUT_TS_R11_MODE || JVET_BJUT_TS_R10_CACHE || JVET_BJUT_TS_R10_MODE || JVET_BJUT_TS_R9_MODE || JVET_BJUT_TS_R8_MODE || JVET_BJUT_TS_R7_MODE || JVET_BJUT_TS_R6_MODE || JVET_BJUT_TS_R5_MODE || JVET_BJUT_TS_R4_MODE || JVET_BJUT_TS_R3_MODE || JVET_BJUT_TS_R2_MODE || JVET_BJUT_TS_CONDITIONAL_MODE || JVET_BJUT_TS_FIXED_NOPRED || JVET_BJUT_TS_FIXED_GRADIENT || JVET_BJUT_TS_FIXED_DIRECTIONAL)
+#error R17 requires the TS predictor master and an exclusive compiled default
+#endif
+
 // R12 等价复杂度优化，不是新实验模式：1=动作专用评分/相同动作短路/延迟外层CF；
 // 0=原 R12 完整计算路径，供逐字节回归。两者须得到完全相同码流。
 // 不改变 R12_MODE；全部旧实验及 Current 不受影响；统计仍使用完整诊断路径。

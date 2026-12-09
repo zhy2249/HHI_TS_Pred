@@ -39,6 +39,24 @@ inline int r16Policy(const char *name)
 }
 inline bool r16(int policy) { return policy >= 133 && policy <= r16PpsMinimaxReject; }
 
+constexpr int r17Prefix = 147;
+constexpr int r17SyntaxOnly = 148;
+constexpr int r17QuantOnly = 149;
+inline bool r17(int m) { return m >= r17Prefix && m <= r17QuantOnly; }
+inline bool r17Syntax(int m) { return m == r17Prefix || m == r17SyntaxOnly; }
+inline bool r17Quant(int m) { return m == r17Prefix || m == r17QuantOnly; }
+inline const char *r17Name(int number)
+{
+  static constexpr const char *names[] = {"r17_prefix", "r17_syntax", "r17_quant"};
+  return number >= 1 && number <= 3 ? names[number - 1] : nullptr;
+}
+inline int r17Policy(const char *name)
+{
+  for (int i = 1; i <= 3; ++i)
+    if (!std::strcmp(name, r17Name(i))) { return r17Prefix + i - 1; }
+  return 0;
+}
+
 inline const char *r15Name(int m)
 {
   static const char *const names[]={"r15_identity","r15_g_eq_k2","r15_g_eq_k3","r15_g_eq_k4",
@@ -268,7 +286,8 @@ inline const char *defaultName()
 #elif JVET_BJUT_TS_FIXED_PREDICTOR && JVET_BJUT_TS_FIXED_DIRECTIONAL
   return "directional";
 #else
-  return JVET_BJUT_TS_R16_MODE ? r16Name(JVET_BJUT_TS_R16_MODE) :
+  return JVET_BJUT_TS_R17_MODE ? r17Name(JVET_BJUT_TS_R17_MODE) :
+         JVET_BJUT_TS_R16_MODE ? r16Name(JVET_BJUT_TS_R16_MODE) :
          JVET_BJUT_TS_R15_MODE ? r15Name(JVET_BJUT_TS_R15_MODE) :
          JVET_BJUT_TS_R14_MODE ? r14Name(JVET_BJUT_TS_R14_MODE) :
          JVET_BJUT_TS_R13_MODE ? r13Name(JVET_BJUT_TS_R13_MODE) :
@@ -330,7 +349,7 @@ inline const char *name()
         std::strcmp(v, "r6_dense_nopred") && std::strcmp(v, "r6_reject_nopred") &&
         std::strcmp(v, "r6_trim_cost") && std::strcmp(v, "r6_trim_saving") &&
         std::strcmp(v, "r6_sparse_max") && std::strcmp(v, "r6_sparse_mean") && std::strcmp(v, "r6_sparse_min") &&
-        std::strcmp(v, "rate_raw") && std::strcmp(v, "rate_guard") && !r8Policy(v) && !r9Policy(v) && !r10Policy(v) && !r11Policy(v) && !r12Policy(v) && !r13Policy(v) && !r14Policy(v) && !r15Policy(v) && !r16Policy(v))
+        std::strcmp(v, "rate_raw") && std::strcmp(v, "rate_guard") && !r8Policy(v) && !r9Policy(v) && !r10Policy(v) && !r11Policy(v) && !r12Policy(v) && !r13Policy(v) && !r14Policy(v) && !r15Policy(v) && !r16Policy(v) && !r17Policy(v))
     {
       std::fprintf(stderr, "Invalid TS_FIXED_PREDICTOR: %s\n", v);
       std::exit(EXIT_FAILURE);
@@ -387,7 +406,7 @@ inline int mode()
                           r10Policy(name()) ? r10Policy(name()) : r11Policy(name()) ? r11Policy(name()) :
                           r12Policy(name()) ? r12Policy(name()) : r13Policy(name()) ? r13Policy(name()) :
                           r14Policy(name()) ? r14Policy(name()) : r15Policy(name()) ? r15Policy(name()) :
-                          r16Policy(name()) ? r16Policy(name()) : 1;
+                          r16Policy(name()) ? r16Policy(name()) : r17Policy(name()) ? r17Policy(name()) : 1;
   return value;
 }
 inline bool r15StatsEnabled()
@@ -541,6 +560,11 @@ inline void announce()
   std::printf("EXPERIMENT: TS_FIXED_PREDICTOR=%s; syntax=experimental-v1\n", name());
   std::printf("TS predictor default: %s; selection: %s\n", defaultName(),
               std::getenv("TS_FIXED_PREDICTOR") ? "environment override" : "TypeDef.h default");
+  if (r17(mode()))
+  {
+    std::printf("TS R17 revision=prefix-bounds-v1; public=%d; runtime=%s; master=1; syntax=%d; RDOQ=%d; mode-bits=0\n",
+                mode() - r17Prefix + 1, name(), int(r17Syntax(mode())), int(r17Quant(mode())));
+  }
   if (r16(mode()))
   {
     std::printf("TS R16 revision=spatial-support-v1; public=%d; runtime=%s; master=%d; mode-bits=0\n",

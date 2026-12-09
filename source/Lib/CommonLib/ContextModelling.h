@@ -591,6 +591,8 @@ public:
   TsFixedPrediction::MagnitudeAction magnitudeActionTS(int scanPos, const TCoeff *coeff) const
   {
 #if JVET_BJUT_TS_FIXED_PREDICTOR
+    if (TsFixedPrediction::r17(TsFixedPrediction::mode()))
+      return {magnitudePredictorModeTS(1, scanPos, coeff), 0};
     if (TsFixedPrediction::r16(TsFixedPrediction::mode()))
       return r16ActionTS(TsFixedPrediction::mode(), scanPos, coeff);
 #if JVET_BJUT_TS_R36_EXACT_OPT

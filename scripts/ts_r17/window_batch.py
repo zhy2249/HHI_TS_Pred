@@ -9,6 +9,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[2]
 WINDOWS=ROOT/'docs/experiments/results/r17_binary/windows.json'
 RAW=ROOT/'runs/ts_amp_r17'
+MODES=('current','r17_prefix','r17_syntax','r17_quant')
 
 
 def digest(path):
@@ -38,15 +39,20 @@ def checked_inputs(spec,start):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--start',type=int,choices=(96,352),required=True)
-    p.add_argument('--mode',choices=('current',),default='current')
+    p.add_argument('--mode',choices=MODES,default='current')
     p.add_argument('--dry-run',action='store_true')
     p.add_argument('--output',type=Path,default=RAW)
     args=p.parse_args()
     spec=json.loads(WINDOWS.read_text())
     panels=checked_inputs(spec,args.start)
     bins=Path(spec['anchor_directory'])
-    if any(digest(bins/k)!=v for k,v in spec['anchor_programs'].items()):
-        raise ValueError('unexpected frozen Current executables')
+    identities=spec['anchor_programs']
+    if args.mode!='current':
+        release=json.loads((WINDOWS.parent/'release.json').read_text())
+        bins=RAW/release['directory']
+        identities=release['binaries']
+    if any(digest(bins/k)!=v for k,v in identities.items()):
+        raise ValueError('unexpected frozen executables')
     out=args.output.resolve()/args.mode/f's{args.start:04d}'
     cmd=[sys.executable,ROOT/'scripts/batch_test.py','--encoder',bins/'EncoderApp','--decoder',bins/'DecoderApp',
          '--input-dir',Path.home()/'videos','--out-dir',out,'--fixed-predictors',args.mode,
