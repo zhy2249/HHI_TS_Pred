@@ -15,6 +15,7 @@ from results import pictures,picture_rd,seconds
 CASES=tuple((seq,skip,q) for q in (32,27,22,37) for skip in (96,352) for seq in ('BasketballPass','BQSquare'))
 BANNER='TS R17 owner-J=v1; commit=current; collect=1,4,7; owners=0..5'
 LATTICE_BANNER='TS R18 lattice-J=v1; commit=current; collect=1,2,3; owners=0,4; Y'
+WRITER_BANNER='TS R18 selected-Y=v1; source=Current; stats=final-writer'
 
 
 def identifier(binary):
@@ -24,7 +25,7 @@ def identifier(binary):
     spec=json.loads(path.read_text())
     if spec['banner']!=LATTICE_BANNER or spec['encoder']!=sha(binary) or spec['base']!=SOURCE:
         raise ValueError('lattice observer identity')
-    return LATTICE_BANNER
+    return WRITER_BANNER if 'selected' in spec else LATTICE_BANNER
 
 
 def paths(folder,case):
@@ -106,6 +107,8 @@ def capture(folder,binary,case):
         raise ValueError('unbounded witness log')
     if LATTICE_BANNER in text and not 0<text.count('@R18T ')<=27:
         raise ValueError('missing or excessive lattice traces')
+    if WRITER_BANNER in text and (text.count('@R18P ')!=32 or text.count('@R18Y ')!=12):
+        raise ValueError('missing or excessive Writer summary')
     with dec.open('x') as log:
         subprocess.run([decoder,'-b',stream,'-dph','1','-o',''],cwd=ROOT,env=env,stdout=log,
                        stderr=subprocess.STDOUT,check=True)

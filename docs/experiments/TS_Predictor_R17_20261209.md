@@ -184,6 +184,10 @@ python3 scripts/ts_r17/j_capture.py --digest f25d48c5e937b44b5ff21ffff7206a806da
 python3 scripts/ts_r17/j_results.py --digest f25d48c5e937b44b5ff21ffff7206a806da5afba32066ab6cb54067c870a8903 --out runs/ts_amp_r17/j_review
 ```
 
+### 中间检查 · QP27 与 32
+
+8 个工作点共 256 幅图像、8,789,131 个入口。全部码流逐字节核对，Lean 重放 1,177 对 J。两端压缩日志共 139,418 字节。同一方法先在每个窗口合计两个 QP 的竞争后 J，再对四个窗口等权。R17-1、4、7 的变化依次为 −0.08140%、−0.12119%、−0.07333%。三个方法各有 8/8 个测点的竞争后 J 变小。首图 I 的分层值依次为 +0.11187%、−0.09098%、+0.12617%，B 图像为 −0.12746%、−0.13058%、−0.12101%。按价方法在首图上的符号与固定原始系数、只算 gt1 的结论相反，因而暂时不能由固定系数的首图退化直接推断应关闭 I 图上的试算。[中间检查](results/r17_binary/j_mid/equal_intervals.csv) · [有限对与无效对](results/r17_binary/j_mid/summary.csv) · [逐点校验](results/r17_binary/j_mid/receipts.csv)
+
 ## 给脚本窗口的交接单
 
 1. 轮次 `ts_r17_binary`，分支 `codex/ts-amplitude-rd`，首批原型的数学判据、源码根与有效范围见本文件。

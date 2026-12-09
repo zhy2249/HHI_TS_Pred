@@ -66,21 +66,36 @@ def prepare(folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--prepare', action='store_true')
+    parser.add_argument('--selected', action='store_true', help='Trace ownership through final Writer selection')
     parser.add_argument('--probe', type=Path, default=PROBE)
     parser.add_argument('--jobs', type=int, choices=(1, 2), default=2)
     args = parser.parse_args()
     folder = args.probe.resolve()
+    if args.selected and folder == PROBE:
+        parser.error('use a separate --probe for the selected-TU diagnostic')
     if args.prepare:
         prepare(folder)
+        if args.selected:
+            from selection import instrument
+            instrument(folder)
+    selected = folder / 'selected_owner.h'
+    if args.selected != selected.exists():
+        raise ValueError('selected-TU study and private build directory differ')
     header = folder / 'src/source/Lib/CommonLib/TsR18Lattice.h'
     shutil.copyfile(HERE / 'lattice.h', header)
-    j_build.build(folder, args.jobs, False)
+    j_build.build(folder, args.jobs, False, selected if args.selected else None)
     sha = digest(folder / 'build/bin/EncoderApp')
     tag = folder / sha
     record = dict(encoder=sha, banner=PROGRAM, methods=METHODS, base=j_build.SOURCE,
                   lattice=digest(header), recipe=digest(Path(__file__)),
                   owner=digest(HERE.parent / 'ts_r17/j_probe.h'),
                   observer_recipe=digest(Path(j_build.__file__)))
+    if args.selected:
+        src = folder / 'src/source/Lib'
+        record['selected'] = {k:digest(src/k) for k in (
+            'CommonLib/Unit.h', 'CommonLib/Unit.cpp', 'CommonLib/TrQuant.cpp',
+            'EncoderLib/TsR18Selected.h', 'EncoderLib/R17OwnerProbe.h')}
+        record['selected_recipe'] = digest(HERE / 'selection.py')
     identity = tag / 'lattice.json'
     if not identity.exists():
         with identity.open('x') as stream:

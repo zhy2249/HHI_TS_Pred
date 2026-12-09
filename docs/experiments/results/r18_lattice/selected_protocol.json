@@ -1,0 +1,59 @@
+{
+  "encoder": "5a668aa5be5091d5afafa73096728bf58b4bb6b921701b049d5bce618d571624",
+  "banner": "TS R18 lattice-J=v1; commit=current; collect=1,2,3; owners=0,4; Y",
+  "methods": [
+    "r18_identity",
+    "r18_local",
+    "r18_children"
+  ],
+  "base": "d751281ccd0be522139075b43005f03fc07d824d",
+  "lattice": "3cc8ae0d10b72562815a110e18873e058e74808e2049bf6d67c88c857bba74e3",
+  "recipe": "de48dc4c49f138f774bf3aaf42b2cea17ad0f08acbe8542b41727ca7ffd10275",
+  "owner": "6802b605e7cde77083ea9f28f2ea4d01ccc9b71010fa29ff7ba2c2ed3cac83c2",
+  "observer_recipe": "04feeedaacfec69b687c99e1dbf2e27c3091e4c8d2b5284689a7735242487888",
+  "selected": {
+    "CommonLib/Unit.h": "fd317c44c8919e3434346ff3b56a984e20e1640a96e7d43cdd7ccfb1683d94c1",
+    "CommonLib/Unit.cpp": "d5182680f4c1b62f98fb6d4aa6ff8ad97ee255e0a740198808cd0c227691be55",
+    "CommonLib/TrQuant.cpp": "289f5e300b388604d48fa3a998c4c6ecb43ac99aa84381a4dc9a328630f77f86",
+    "EncoderLib/TsR18Selected.h": "677b1a514999b6074109d29ce05bf21391abc7e2d32835103cb4bee2748f5f34",
+    "EncoderLib/R17OwnerProbe.h": "8acea424d4408cf00b93fb0e4bf9e6abe7f0e5c1eaf6bc657aa33fc0fc870fe4"
+  },
+  "selected_recipe": "740340c2660360d99716282a6b3d81db01894ce0e1bc30d0ada24fc5caea6698",
+  "build": {
+    "source": "d751281ccd0be522139075b43005f03fc07d824d",
+    "files": {
+      "Lib/CommonLib/TsFixedPrediction.h": "92a52f8c1588cf7b6468b4f8f73de7301381c9e9affb2b723f643917f8ed03b6",
+      "Lib/CommonLib/QuantRDOQ.cpp": "0cb6eddc029a5ef0e44ea6342bae9a6a49147c74a561714b5fce15362ba00aa0",
+      "Lib/EncoderLib/R17OwnerProbe.h": "8acea424d4408cf00b93fb0e4bf9e6abe7f0e5c1eaf6bc657aa33fc0fc870fe4",
+      "Lib/EncoderLib/CABACWriter.cpp": "f3366f68f1cbf6658b80a04ccc047d215b444cd00e96d087265437551f4ad757",
+      "Lib/EncoderLib/InterSearch.cpp": "68e5496575e859809e8e552db16d7ace0697a59c588ff0a5d20a392014c8deaa",
+      "Lib/EncoderLib/IntraSearch.cpp": "78a744ee6134ac3c1c7bc37be35756db7bda5a7c84db137c63ad632787cb9d24",
+      "Lib/EncoderLib/BinEncoder.h": "6459ed13981f60b509678f7c8bd0971261d0c3a749531bc49670dfc6fce265d6",
+      "Lib/EncoderLib/CABACWriter.h": "2d2c9b3c77ae617c69b631126ae656a001529737b1af1dd8098469c024bb170e",
+      "App/EncoderApp/encmain.cpp": "88bc0bd62b2a0d11a126503771e8c2562dab53821b6a886b6119d86cd7a2cd19"
+    },
+    "encoder_sha256": "5a668aa5be5091d5afafa73096728bf58b4bb6b921701b049d5bce618d571624",
+    "build_recipe": "04feeedaacfec69b687c99e1dbf2e27c3091e4c8d2b5284689a7735242487888"
+  },
+  "directory": "runs/ts_amp_r18/j_selected",
+  "observer_banner": "TS R18 selected-Y=v1; source=Current; stats=final-writer",
+  "reference": "r17_binary/anchor_exposure/checks.csv",
+  "windows": "r17_binary/windows.json",
+  "scope": "All issued Current luma TS with native lineage to the initial transform search",
+  "first_cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "repeat_cases": [
+    0,
+    1
+  ],
+  "max_picture_rows": 32,
+  "max_total_rows": 12
+}

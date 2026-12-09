@@ -93,7 +93,7 @@ inline int mode()
                    cwd=ROOT,check=True)
 
 
-def build(folder,jobs,core_only):
+def build(folder,jobs,core_only,owner_hook=None):
     target='CommonLib' if core_only else 'EncoderApp'
     src=folder/'src/source'
     if not core_only:
@@ -116,7 +116,8 @@ def build(folder,jobs,core_only):
     CHECK(isEncoding() || m_binEncoder.getBinBuffer(),"R17 requires the non-buffering estimator");
     return static_cast<BitEstimatorBase&>(m_binEncoder);
   }'''))
-        shutil.copyfile(Path(__file__).with_name('j_probe.h'),src/'Lib/EncoderLib/R17OwnerProbe.h')
+        original=Path(__file__).with_name('j_probe.h')
+        shutil.copyfile(owner_hook or original,src/'Lib/EncoderLib/R17OwnerProbe.h')
     subprocess.run(['cmake','--build',folder/'build','--target',target,'-j',str(jobs)],cwd=ROOT,check=True)
     if core_only:return
     changed=['Lib/CommonLib/TsFixedPrediction.h','Lib/CommonLib/QuantRDOQ.cpp','Lib/EncoderLib/R17OwnerProbe.h',

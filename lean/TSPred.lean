@@ -32,3 +32,4 @@ public import TSPred.AmplitudePrior
 public import TSPred.SliceSavings
 public import TSPred.ShadowJ
 public import TSPred.Lattice
+public import TSPred.LineSearch

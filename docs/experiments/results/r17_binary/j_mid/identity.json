@@ -1,0 +1,33 @@
+{
+  "build": {
+    "source": "d751281ccd0be522139075b43005f03fc07d824d",
+    "files": {
+      "Lib/CommonLib/TsFixedPrediction.h": "7389cb02a4ac9d2adc6ab97aa1959c0cc6ab9b9c5edf1525811385e794e98ccf",
+      "Lib/CommonLib/QuantRDOQ.cpp": "ced108fefe487267d871123d2663f18ed76cb76602db0a226d9b01e1630ba4d2",
+      "Lib/EncoderLib/R17OwnerProbe.h": "6802b605e7cde77083ea9f28f2ea4d01ccc9b71010fa29ff7ba2c2ed3cac83c2",
+      "Lib/EncoderLib/CABACWriter.cpp": "fb0d858d16cec647678db32bbf2b91e63ef01254b5033bea3e5210cc55be2e63",
+      "Lib/EncoderLib/InterSearch.cpp": "feb792a8387680858bc3719ce3677bb76ccd85017383985d0ee296fbf1014cd1",
+      "Lib/EncoderLib/IntraSearch.cpp": "802b2d29140cc11902c3669821e48906705d688d6a65f5e8f4e2dec7b846a970",
+      "Lib/EncoderLib/BinEncoder.h": "6459ed13981f60b509678f7c8bd0971261d0c3a749531bc49670dfc6fce265d6",
+      "Lib/EncoderLib/CABACWriter.h": "2d2c9b3c77ae617c69b631126ae656a001529737b1af1dd8098469c024bb170e",
+      "App/EncoderApp/encmain.cpp": "92225e9d1e6ee97b3b26cd63e9b7d5d43347fe2be0d12e3401c82c4e7f232be1"
+    },
+    "encoder_sha256": "f25d48c5e937b44b5ff21ffff7206a806da5afba32066ab6cb54067c870a8903",
+    "build_recipe": "915be87f3bf3586cc7e8f7a9d6bd25a354286acadab4742400649626000b6c15"
+  },
+  "scope": "one Current trajectory, paired transform-owner costs, always re-evaluate and commit Current",
+  "programs": 8,
+  "pictures": 256,
+  "owner_entries": 8789131,
+  "replay_fingerprints": 2288,
+  "stored_log_bytes": 139418,
+  "witnesses": "PASS witnesses=1177",
+  "incorrect_cost": "rejected",
+  "theorems": [
+    "'TSPred.R17.ShadowJ.improves' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.ShadowJ.worsens' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.ShadowJ.rejected_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.ShadowJ.change_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "checker_sha256": "3f9f579aa043b8f2393ecfae2f386164787dbe9f5069041e61284544565a4710"
+}
