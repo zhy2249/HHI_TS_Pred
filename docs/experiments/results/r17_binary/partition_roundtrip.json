@@ -1,0 +1,35 @@
+{
+  "build": {
+    "scaffold": "1b23300b633dcb4ddcbfcd26dc3fe64ae0481be4",
+    "harness": "f950966316691a5523b2023fd2c7183618fb7b7bcb855b6bc0db528b9ac1404b",
+    "libraries": {
+      "libEncoderLib.a": "31e5af8150572613d7c8764c5c836995bfc4ef6aefdefe89f72e3e8fa33a4c8c",
+      "libDecoderLib.a": "68475ce65dec2dd59d867dbea1ba3b2182a16068f1c3b562307c91bb74f2cfc7",
+      "libCommonLib.a": "df55588dbfc73190d0bbeadd4aa9add5d0a451dcd9f75ecd6e7923b4dd5b82b3"
+    },
+    "binary": "c85d6cffb9846ebba69e71155980397acf80b63ef375e6716ab460e1444697ac"
+  },
+  "scope": "isolated native TS packets using actual signed q and nominal-QP reset",
+  "original_tus": 19022,
+  "boundary_tus": 225,
+  "bdpcm_controls": 150,
+  "input_sha256": "8366051a0a900846b9d65e5c128f18a635be7b0bcc496b997e65841acbd5c82c",
+  "modes": {
+    "current": {
+      "physical_TU_packets_changed": 0,
+      "entire_transcript_sha256": "72e8d70cbbe1a80fc1e3a6faf83ceb3be2bcd88d272e1630bab3ec26dae5581d"
+    },
+    "r17_partition": {
+      "physical_TU_packets_changed": 4249,
+      "entire_transcript_sha256": "2bd9d41a1c1e4509f6308d5fc9a4efdeced3427ba4693bbabd6135df4e94159a"
+    },
+    "r17_partition_syntax": {
+      "physical_TU_packets_changed": 4249,
+      "entire_transcript_sha256": "2bd9d41a1c1e4509f6308d5fc9a4efdeced3427ba4693bbabd6135df4e94159a"
+    },
+    "r17_partition_quant": {
+      "physical_TU_packets_changed": 0,
+      "entire_transcript_sha256": "72e8d70cbbe1a80fc1e3a6faf83ceb3be2bcd88d272e1630bab3ec26dae5581d"
+    }
+  }
+}

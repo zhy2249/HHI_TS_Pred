@@ -14,11 +14,12 @@ from window_results import actual
 
 QUANT=Path('source/Lib/CommonLib/QuantRDOQ.cpp')
 METHODS=('r17_prefix','r17_price')
+GROUPED=('r17_partition',)
 
 
 def build(args):
     args.probe.mkdir(parents=True,exist_ok=False)
-    src=json.loads(release_file('r17_price').read_text())['source']
+    src=json.loads(release_file('r17_partition' if args.grouped else 'r17_price').read_text())['source']
     text=subprocess.check_output(['git','show',f'{src}:{QUANT}'],cwd=ROOT,text=True)
     hook=Path(__file__).with_name('quant_probe.h').resolve()
     code=Path(__file__).with_name('quant_site.inc')
@@ -26,7 +27,15 @@ def build(args):
     mark='                                    action.predictor,action.protect,multiAction);'
     if text.count(head)!=1 or text.count(mark)!=1:raise ValueError('wrong quantization hook')
     generated=args.probe/QUANT.name
-    text=text.replace(head,f'#include "{hook}"\n'+head).replace(mark,mark+'\n'+code.read_text())
+    sample=code.read_text()
+    if args.grouped:
+        start='        const auto &unmapped ='
+        sample=sample.replace(start,'''        const int count = int(rightPixel!=0) + int(belowPixel!=0);
+        const unsigned original = cctx.lrg1CtxIdAbsTS(scanPos,dstCoeff,m_bdpcm);
+        const unsigned delta = count==1 && r17Decision.predictor!=TsR17::small ? 1u : 0u;
+        CHECK(!groupedR17 || gt1CtxId!=original+delta, "R17 quantizer context reassignment");
+'''+start)
+    text=text.replace(head,f'#include "{hook}"\n'+head).replace(mark,mark+'\n'+sample)
     generated.write_text(f'#line 1 "{ROOT/QUANT}"\n'+text)
     relink(args.build.resolve(),args.probe,ROOT/QUANT,generated,['EncoderApp'])
     info=dict(source=src,unit=sha(generated),header=sha(hook),instrumentation=sha(code),encoder=sha(args.probe/'EncoderApp'))
@@ -72,7 +81,7 @@ def report(args):
     names=['same_levels','rate_identity','local_minimum','bypass_identity']
     proofs=verify_theorems('TSPred.BinaryPrice','TSPred.R17.BinaryPrice',names)
     totals,points,selection=[],[],[]
-    for mode in METHODS:
+    for mode in GROUPED if args.grouped else METHODS:
         lines,point=validated(args,mode)
         records=[];exchanged=0;components=set()
         for line in lines.splitlines():
@@ -111,8 +120,16 @@ if __name__=='__main__':
     p.add_argument('--probe',type=Path,default=RAW/'quant_observer')
     p.add_argument('--raw',type=Path,default=RAW/'quant_traces')
     p.add_argument('--out',type=Path,default=WINDOWS.parent/'quant')
-    p.add_argument('--mode',choices=METHODS)
+    p.add_argument('--mode',choices=METHODS+GROUPED)
+    p.add_argument('--grouped',action='store_true')
     args=p.parse_args()
+    if args.mode and (args.mode in GROUPED)!=args.grouped:
+        p.error('different observation role')
+    if args.grouped:
+        if args.build==ROOT/'build/ts_amp_r17_v2':args.build=ROOT/'build/ts_amp_r17_v3'
+        if args.probe==RAW/'quant_observer':args.probe=RAW/'partition_quant_observer'
+        if args.raw==RAW/'quant_traces':args.raw=RAW/'partition_quant_traces'
+        if args.out==WINDOWS.parent/'quant':args.out=WINDOWS.parent/'partition_quant'
     args.probe=args.probe.resolve()
     if args.action=='build':build(args)
     elif args.action=='report':report(args)

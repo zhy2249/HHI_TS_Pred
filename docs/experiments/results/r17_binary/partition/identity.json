@@ -1,0 +1,63 @@
+{
+  "cell_order": [
+    "0 small",
+    "1 known_small",
+    "1 unknown",
+    "1 known_large",
+    "2 known_small",
+    "2 unknown",
+    "2 known_large"
+  ],
+  "fixed_error_labels": true,
+  "original": [
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2
+  ],
+  "canonical": [
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "physical": [
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "possible_maximizers": [
+    [
+      0,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  ],
+  "bound_scale": 1208925819614629174706176,
+  "series_terms": 20,
+  "design_minimum_nats_per_event": [
+    "66469755725524329581370633/16731533343466467777933475840",
+    "66469755725524330743373247/16731533343466467777933475840"
+  ],
+  "check_improved": 8,
+  "check_total_positive": true,
+  "qualifies_for_replay": true,
+  "sources": {
+    "static_design": "eb30f6ffd932b957e7c002b1d254974c8e40eb14709ae8e3cda05a5dbbb6cace",
+    "static_check": "cf082be43335f2d58402aa793087ea0214b45f4c580def97f0a0655776bbf0e8"
+  }
+}

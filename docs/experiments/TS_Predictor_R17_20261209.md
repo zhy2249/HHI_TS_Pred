@@ -79,7 +79,7 @@ python3 scripts/ts_r17/quant_trace.py report --out runs/ts_amp_r17/recomputed_qu
 (cd lean && lake build && lake env leanchecker TSPred.PrefixEntropy)
 ```
 
-参考组每个起点一次执行八点。测试组的每个序列、起点、QP 独立保存，去掉该点预检命令中的 `--dry-run` 即可按指纹补跑。两套公开二进制保存在 `runs/ts_amp_r17/release_v1` 与 `release_v2`。启动器及真实预检明细在同目录的 `point_pool.py`、`isolated_jobs.json` 和 `preflight/` 中；每次最多一个持续编码器占用一个物理核。统计程序复核程序、两个配置、YUV 整文件和实际窗口指纹、帧数、控制参数、启动标号、逐帧重建和总码率，既有回执按原路径复用。诊断程序对每个联合模式另取 BasketballPass 的 96–127 帧 QP27，用同一程序输入验证量化试算，诊断耗时单列。
+参考组每个起点一次执行八点。测试组的每个序列、起点、QP 独立保存，去掉该点预检命令中的 `--dry-run` 即可按指纹补跑。三套公开二进制保存在 `runs/ts_amp_r17/release_v1`、`release_v2` 与 `release_v3`。启动器及真实预检明细在同目录的 `point_pool.py`、`isolated_jobs.json` 和 `preflight/` 中；每次最多一个持续编码器占用一个物理核。统计程序复核程序、两个配置、YUV 整文件和实际窗口指纹、帧数、控制参数、启动标号、逐帧重建和总码率，既有回执按原路径复用。诊断程序对每个联合模式另取 BasketballPass 的 96–127 帧 QP27，用同一程序输入验证量化试算，诊断耗时单列。
 
 ## 三种幅度类别中还剩多少可压缩信息
 
@@ -89,12 +89,35 @@ python3 scripts/ts_r17/quant_trace.py report --out runs/ts_amp_r17/recomputed_qu
 
 这一步只用已查看的独立系数库。只有四条设计素材均严格获益，另查的八条合计也获益、其中至少六条改善，才进行原生分支回放。分组需在两个原始完整 Current 序列上分别比简单翻转和按价选择都省实际估计位，才进入新公开对照的候选范围。现有 32 帧矩阵作为不同机制的独立观测，不参与选表。
 
+### 有界对数、最差素材收益与三上下文验证
+
+对计数 x>0 取 k=⌊log₂x⌋，令 z=(x−2ᵏ)/(x+2ᵏ)，于是 0≤z≤1/3。计算 ln x 时，把 k ln 2 加上 ln((1+z)/(1−z))。后一项用前 20 个奇次项的有理数和，下界是该和，上界再加 2z⁴¹/(41(1−z²))。给 x ln x 的下端乘 2⁸⁰ 后向下取整，上端向上取整。相减时分别取被减数下界和减数上界，或交换两者。零计数按连续延拓为零。依据四个 QP 的实际词频，对每项最差素材的节约量给出每事件自然对数单位的上下界。
+
+固定的七格顺序为零邻居且小、单邻居小/未知/大、双邻居小/未知/大。唯一通过严格分离的划分为 **0122222**。这意味着只有一个邻居非零、且其幅度不能确定为小的时候，由槽 1 改用槽 2，其余不变。固定使用 R17-1 的误差位。候选的最差素材节约约 0.003972724 nat/事件，次席为 0.003025350。这个最优性只覆盖这套设计计数、固定误差标号和三个非空的静态上下文。实际 CABAC 有独立的初始化、适应和重置。物理上下文号按保留原编号次数最多分配，BDPCM 继续使用专用槽 3。
+
+Lean 内核核验对数归一化、上述严格的尾项界、二元熵的计数形式、类别少数位下界及其可达性。另由可执行 Lean 检查器独立计算 2,750 个 x ln x 区间，从 3⁷ 个标号串重新筛出 301 种规范划分，逐一比对目标区间，检验入选下界严格超过全部其它上界。重新把 96,466 个实际事件送进上下文选择器，8,575 个改用另一槽。错误的上下文号会触发核验失败。[对数证明](../../lean/TSPred/PartitionLog.lean) · [状态与少数位证明](../../lean/TSPred/PrefixPartition.lean) · [301 个区间](results/r17_binary/partition/partitions.csv) · [检查器运行结果](results/r17_binary/partition/lean.json)
+
+相对单纯翻转，设计四条平均方向均改善，合计额外节约 2,701.72 个静态比特；另查八条逐条改善，合计额外节约 20,477.27 个。原生检验需要同步三套概率槽，因此在任何一个原生槽出现断点时重置整个同族上下文组，使四条轨迹仍从共同状态比较。与上节逐槽重置的数字分开。下表为固定 q 的估计位节约，正数代表比 Current 少用位。
+
+| 序列 | 单纯翻转 | 按实时价格 | 三槽划分 | 改槽事件 |
+|---|---:|---:|---:|---:|
+| RaceHorses 150 帧 | 55.53 | 124.33 | 147.93 | 2,030 |
+| BlowingBubbles 250 帧 | 647.85 | 834.34 | 1,209.90 | 6,545 |
+
+通过预定门槛后，新增 R17-7 / 8 / 9，分别做联合、只改语法和只改量化。无额外标志，非零邻居数和前缀界在读 gt1 前可得。实际联合程序在独立打包的 19,022 个真实有符号 TU 和 225 个人工案例上逐项核对原生上下文索引，另验收组出口预算、其它所有 bin 和系数重建。源代码与两个较早方法的二进制分别封存。[独立素材明细](results/r17_binary/partition/sequences.csv) · [四条同入口轨迹](results/r17_binary/grouped_current/per_point.csv) · [语法往返](results/r17_binary/partition_roundtrip.json) · [第三组开关和源码](results/r17_binary/release_partition.json)
+
+### 预先固定的判读范围
+
+锚点采用重新编码的 16 个长为 32 帧的独立片段工作点，512 幅图像都通过编码端、解码端和第二程序读回。首图占当段总比特在 BasketballPass 为 8.4%～22.7%，在 BQSquare 为 25.2%～64.9%。后一条即使 32 帧也可能仍由开头主导。保留所有完整窗口、去首图敏感度和单 QP 替换。在这些测试数据上不重挑分类、语法或参数。对三套方法用相同的扩展门槛。三项机制对照不作为事后挑出的主方案。[基线逐点](results/r17_binary/anchor_32/rd_points.csv)
+
+四个早期长点完成后归还各自的编码核。当前两套方案共 96 个新点、两个同长度量化观察点使用第一阶段的有限队列。三槽划分在预先约定的数学与原生筛选通过后单独登记 48 个新点和一个观察点，等第一阶段全部回执通过后才开始，上限仍为六个工作核、第二阶段独立计时 120 分钟。全程按指纹续跑。三个联合方案的报价器对照和所有单点原始输出均隔离。另收到的 RE3 十组正式 CE 共 280 点按工作簿、修复版参考和原生回执复核后，七条 CE 上正式可比的方法数为 70，最低的已登记均值仍为 R8-17。该事实只用来维护正式参考身份。[新到参考核验](results/r17_binary/formal_reference.json)
+
 ## 给脚本窗口的交接单
 
 1. 轮次 `ts_r17_binary`，分支 `codex/ts-amplitude-rd`，首批原型的数学判据、源码根与有效范围见本文件。
-2. 先运行已核验的修复 Current，运行名 `current`，两端检查 `TS_FIXED_PREDICTOR=current`。两组源码 `9d4465e` 和 `8f5ec93`，`JVET_BJUT_TS_FIXED_PREDICTOR=1`；`JVET_BJUT_TS_R17_MODE=1/2/3` 分别对应 `r17_prefix/r17_syntax/r17_quant`，第二组 4/5/6 对应 `r17_price/r17_price_syntax/r17_price_quant`，双端核对 `prefix-bounds-v1` 或 `prefix-prices-v1`、实际模式与两个角色。
+2. 先运行已核验的修复 Current，运行名 `current`，两端检查 `TS_FIXED_PREDICTOR=current`。三组源码 `9d4465e`、`8f5ec93` 和 `d751281`，`JVET_BJUT_TS_FIXED_PREDICTOR=1`；`JVET_BJUT_TS_R17_MODE=1/2/3` 分别对应 `r17_prefix/r17_syntax/r17_quant`，第二组 4/5/6 对应 `r17_price/r17_price_syntax/r17_price_quant`，第三组 7/8/9 对应 `r17_partition/r17_partition_syntax/r17_partition_quant`，双端核对 `prefix-bounds-v1`、`prefix-prices-v1` 或 `prefix-partition-v1`、实际模式与两个角色。
 3. 修复版 Current 归档身份 `57cff82d05657681e6ea644447fcb8a72bef791d`。新窗口逐点重测，LBeu1 参考，LBeu2 测试。
-4. BasketballPass、BQSquare 各 96–127、352–383 两段，QP22/27/32/37，每方法 16 点，每点 32 帧，两次四臂共享 16 个 Current 点，合计 112 个不同测点。起点从零计数。
+4. BasketballPass、BQSquare 各 96–127、352–383 两段，QP22/27/32/37，每方法 16 点，每点 32 帧，三次四臂共享 16 个 Current 点，合计 160 个不同测点。起点从零计数。
 5. 原生 EncoderApp 和 DecoderApp，各点保留命令与二进制 SHA256、输入窗口指纹、总比特、分量 PSNR、CPU 秒和双端逐 POC MD5。关闭额外统计和重建文件。站点脚本模板与二进制路径沿用项目规范。
 6. 分区间独立保存，按方法自动写表并返回 reports、manifest、CSV 和回执。短段独立于正式整段。
-7. 本地 16 个 Current 点已发起，六个实验配置共 96 点已逐项预检并进入有限队列。入口 `scripts/ts_r17/window_batch.py --start 96` 或 `--start 352`，可加 `--dry-run`。原始目录 `runs/ts_amp_r17`。
+7. 本地 16 个 Current 点已发起，九个实验配置共 144 点已逐项预检，分阶段运行。入口 `scripts/ts_r17/window_batch.py --start 96` 或 `--start 352`，可加 `--dry-run`。原始目录 `runs/ts_amp_r17`。

@@ -1,0 +1,18 @@
+{
+  "checked": "PASS partitions=301 events=96466 rerouted=8575",
+  "log_values_recomputed": 2750,
+  "negative_control": "rejected",
+  "checker": "cdf56102dec55285f316d1054912f10948db0e7f17c07ff5cfd84bf2c0d510c6",
+  "proofs": [
+    "'TSPred.R17.Partition.lower_bound' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R17.Partition.attained' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.Partition.best_polarity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.Partition.selected_assignment' does not depend on any axioms",
+    "'TSPred.R17.Partition.valid_context' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R17.Partition.same_slot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.Partition.bank_synchrony' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.PartitionLog.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.PartitionLog.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.PartitionLog.count_length' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

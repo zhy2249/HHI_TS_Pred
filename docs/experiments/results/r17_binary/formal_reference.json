@@ -1,0 +1,112 @@
+{
+  "archive": "416731989ceb81ff8c84307ea0f38d2e1967c5f7d6d16f2292b40a19e39bb408",
+  "prior_sha256": "08071ae17d8325dc5097888ee4237841af6249ebca2e75cf19af379a3b21e340",
+  "scope": "CE only. Added repaired Current paired RE3 workbooks and matched receipt metadata; excludes B.",
+  "new_points": 280,
+  "protocol": "TS-RE3-10CE-3B-v1",
+  "manifest_sha256": "66e67dcd0c0450225de83b1f1f759d6826606653bf1a9832da7e4b171ae67a60",
+  "ce_leader": "R8-17",
+  "formal_methods": 70,
+  "added": [
+    {
+      "experiment": "R9-5",
+      "mode": "r9_feature_penalty",
+      "book": "RE3-06.xlsm",
+      "sha256": "f88a455d006fdc8c8f3f59311c7703a28bf5ad2d31365e917496f36c868d1aec",
+      "bd_y_pct": -0.04657644601573643,
+      "bd_u_pct": -0.29070648956338974,
+      "bd_v_pct": -0.48123346919766674,
+      "bd_611_pct": -0.1314248293569344
+    },
+    {
+      "experiment": "R8-13",
+      "mode": "r8_mixed_raw",
+      "book": "RE3-03.xlsm",
+      "sha256": "b2c57b2d2b5e8f1687535b2011b65edf43bd73e841fe13a7787177f33611357b",
+      "bd_y_pct": -0.028446481490121064,
+      "bd_u_pct": -0.33313524200990535,
+      "bd_v_pct": -0.2156937721933739,
+      "bd_611_pct": -0.0899384878930007
+    },
+    {
+      "experiment": "R8-2",
+      "mode": "r8_raw_sparse_mean",
+      "book": "RE3-01.xlsm",
+      "sha256": "f06401167579cf5eda523b826cc20dc87e03d375a5b3ceffea325d72b3c80a2d",
+      "bd_y_pct": -0.018810088847668143,
+      "bd_u_pct": -0.10638069046464,
+      "bd_v_pct": -0.3888122254818586,
+      "bd_611_pct": -0.07600668112906343
+    },
+    {
+      "experiment": "R12-11",
+      "mode": "r12_c_distance_softtrim",
+      "book": "RE3-10.xlsm",
+      "sha256": "26e06fb51e10c6cfc1246d4244f3628ca1af2f6238d34e615c255729f70eb72e",
+      "bd_y_pct": -0.06997687726427182,
+      "bd_u_pct": 0.15506858248459823,
+      "bd_v_pct": -0.23710901350475885,
+      "bd_611_pct": -0.06273771182572395
+    },
+    {
+      "experiment": "R8-5",
+      "mode": "r8_guard_sparse_mean",
+      "book": "RE3-02.xlsm",
+      "sha256": "b6c9ae52ff991cab4a396744c1d9f08763a7b61ed9ba208d4c4bea7fe24daa07",
+      "bd_y_pct": -0.029702378356409796,
+      "bd_u_pct": -0.20100449462083414,
+      "bd_v_pct": -0.120407143384693,
+      "bd_611_pct": -0.06245323851799824
+    },
+    {
+      "experiment": "R9-4",
+      "mode": "r9_half_penalty",
+      "book": "RE3-05.xlsm",
+      "sha256": "74832094690d41d2fff458b91176d415ff1fd3b3d824efe0c2d1c267d515f307",
+      "bd_y_pct": -0.011410137135361001,
+      "bd_u_pct": -0.13790368587118157,
+      "bd_v_pct": -0.268976260521304,
+      "bd_611_pct": -0.05941759615058145
+    },
+    {
+      "experiment": "R9-6",
+      "mode": "r9_unit_risk",
+      "book": "RE3-07.xlsm",
+      "sha256": "56b5952d6b106a05835b2822d373b56137b8ca698148a66f5445058e7f618fe0",
+      "bd_y_pct": -0.04629476658238984,
+      "bd_u_pct": 0.48286930858524496,
+      "bd_v_pct": -0.6735145779928662,
+      "bd_611_pct": -0.05855173361274504
+    },
+    {
+      "experiment": "R8-14",
+      "mode": "r8_mixed_guard",
+      "book": "RE3-04.xlsm",
+      "sha256": "2a9964f7b7eb208363264493cd6f87a29f4d3f1bacf68d83893a725520559be9",
+      "bd_y_pct": -0.06497377314668737,
+      "bd_u_pct": -0.06173705131702656,
+      "bd_v_pct": -0.015313207680800344,
+      "bd_611_pct": -0.058361612234743884
+    },
+    {
+      "experiment": "R4-2",
+      "mode": "r4_magnitude_only",
+      "book": "RE3-09.xlsm",
+      "sha256": "73f06702a98072db7ab72b0ca04c41def8992ef1c073eb8129dfc8f09f865f27",
+      "bd_y_pct": 0.028509882509532007,
+      "bd_u_pct": -0.10041042371445245,
+      "bd_v_pct": -0.10490466154302361,
+      "bd_611_pct": -0.004281973775035494
+    },
+    {
+      "experiment": "R4-1",
+      "mode": "r4_identity_only",
+      "book": "RE3-08.xlsm",
+      "sha256": "e454085d0468b85a8d5e6661ed2975d39f4856819e61cc73737d1f6839b2262a",
+      "bd_y_pct": 0.018780539565120886,
+      "bd_u_pct": 0.08465246082936928,
+      "bd_v_pct": -0.010592282839972404,
+      "bd_611_pct": 0.023342926922515272
+    }
+  ]
+}

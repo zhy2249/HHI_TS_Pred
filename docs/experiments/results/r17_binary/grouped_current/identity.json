@@ -1,0 +1,12 @@
+{
+  "probe": {
+    "source": "1b23300b633dcb4ddcbfcd26dc3fe64ae0481be4",
+    "modified_unit": "6f460016aa6c3428b40f48e159ae5fed96bfa274d04a5335c547a1468f1ab0c4",
+    "hook_sha256": "cf16b128af3c95b9a0177759627c38b8f5474ec764853afd422d5a24363519f2",
+    "helper_sha256": "557725e70fc92fbf4375ddfbe5e38d341e3b16bd52b699e7b984a220ee9d3fac",
+    "decoder_sha256": "6dfccde183e0b06c9d2bacca8e3aabb2e00f77156ba5306cb1d5f540059be2d4"
+  },
+  "improved_on_both": true,
+  "reset": "whole three-context bank on native discontinuity or slice initialization",
+  "partition_sha256": "e0c61cb8da56f9a5939a3040cd91cafd0ca6b52f9166b29c4f2730fa53a5edf2"
+}

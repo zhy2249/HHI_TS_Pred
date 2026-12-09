@@ -1,0 +1,303 @@
+{
+  "directory": "release_v3",
+  "source": "d751281ccd0be522139075b43005f03fc07d824d",
+  "flags": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_CXX_FLAGS=-DJVET_BJUT_TS_R17_MODE=7",
+    "-DNX2_ENABLE_LINK_TIME_OPT=OFF",
+    "-DNX2_TOPLEVEL_OUTPUT_DIRS=OFF",
+    "-DNX2_BUILD_TS_TESTS=ON"
+  ],
+  "modes": {
+    "r17_partition": 7,
+    "r17_partition_syntax": 8,
+    "r17_partition_quant": 9
+  },
+  "binaries": {
+    "EncoderApp": "debba408a16bb5df85196acf49e3e0320c0329066f8056292648282824ed1b83",
+    "DecoderApp": "ac9552393587c83056fa426b7c2825582e5fc8b3dfc822be273c2af548f1f299",
+    "TsFixedPredictorTest": "f7dd49300550e80e51ca0b013a69dd5a136d7abb9beda033f8f453896e44aa3b"
+  },
+  "startup": [
+    {
+      "program": "EncoderApp",
+      "override": null,
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_partition; syntax=experimental-v1",
+        "TS R17 revision=prefix-partition-v1; public=7; runtime=r17_partition; master=1; syntax=1; RDOQ=1; mode-bits=0"
+      ]
+    },
+    {
+      "program": "EncoderApp",
+      "override": "current",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=current; syntax=experimental-v1"
+      ]
+    },
+    {
+      "program": "EncoderApp",
+      "override": "r17_prefix",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_prefix; syntax=experimental-v1",
+        "TS R17 revision=prefix-bounds-v1; public=1; runtime=r17_prefix; master=1; syntax=1; RDOQ=1; mode-bits=0"
+      ]
+    },
+    {
+      "program": "EncoderApp",
+      "override": "r17_syntax",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_syntax; syntax=experimental-v1",
+        "TS R17 revision=prefix-bounds-v1; public=2; runtime=r17_syntax; master=1; syntax=1; RDOQ=0; mode-bits=0"
+      ]
+    },
+    {
+      "program": "EncoderApp",
+      "override": "r17_quant",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_quant; syntax=experimental-v1",
+        "TS R17 revision=prefix-bounds-v1; public=3; runtime=r17_quant; master=1; syntax=0; RDOQ=1; mode-bits=0"
+      ]
+    },
+    {
+      "program": "EncoderApp",
+      "override": "r17_price",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_price; syntax=experimental-v1",
+        "TS R17 revision=prefix-prices-v1; public=4; runtime=r17_price; master=1; syntax=1; RDOQ=1; mode-bits=0"
+      ]
+    },
+    {
+      "program": "EncoderApp",
+      "override": "r17_price_syntax",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_price_syntax; syntax=experimental-v1",
+        "TS R17 revision=prefix-prices-v1; public=5; runtime=r17_price_syntax; master=1; syntax=1; RDOQ=0; mode-bits=0"
+      ]
+    },
+    {
+      "program": "EncoderApp",
+      "override": "r17_price_quant",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_price_quant; syntax=experimental-v1",
+        "TS R17 revision=prefix-prices-v1; public=6; runtime=r17_price_quant; master=1; syntax=0; RDOQ=1; mode-bits=0"
+      ]
+    },
+    {
+      "program": "EncoderApp",
+      "override": "r17_partition",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_partition; syntax=experimental-v1",
+        "TS R17 revision=prefix-partition-v1; public=7; runtime=r17_partition; master=1; syntax=1; RDOQ=1; mode-bits=0"
+      ]
+    },
+    {
+      "program": "EncoderApp",
+      "override": "r17_partition_syntax",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_partition_syntax; syntax=experimental-v1",
+        "TS R17 revision=prefix-partition-v1; public=8; runtime=r17_partition_syntax; master=1; syntax=1; RDOQ=0; mode-bits=0"
+      ]
+    },
+    {
+      "program": "EncoderApp",
+      "override": "r17_partition_quant",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_partition_quant; syntax=experimental-v1",
+        "TS R17 revision=prefix-partition-v1; public=9; runtime=r17_partition_quant; master=1; syntax=0; RDOQ=1; mode-bits=0"
+      ]
+    },
+    {
+      "program": "EncoderApp",
+      "override": "r17_bad",
+      "startup": [
+        "Invalid TS_FIXED_PREDICTOR: r17_bad"
+      ]
+    },
+    {
+      "program": "DecoderApp",
+      "override": null,
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_partition; syntax=experimental-v1",
+        "TS R17 revision=prefix-partition-v1; public=7; runtime=r17_partition; master=1; syntax=1; RDOQ=1; mode-bits=0"
+      ]
+    },
+    {
+      "program": "DecoderApp",
+      "override": "current",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=current; syntax=experimental-v1"
+      ]
+    },
+    {
+      "program": "DecoderApp",
+      "override": "r17_prefix",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_prefix; syntax=experimental-v1",
+        "TS R17 revision=prefix-bounds-v1; public=1; runtime=r17_prefix; master=1; syntax=1; RDOQ=1; mode-bits=0"
+      ]
+    },
+    {
+      "program": "DecoderApp",
+      "override": "r17_syntax",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_syntax; syntax=experimental-v1",
+        "TS R17 revision=prefix-bounds-v1; public=2; runtime=r17_syntax; master=1; syntax=1; RDOQ=0; mode-bits=0"
+      ]
+    },
+    {
+      "program": "DecoderApp",
+      "override": "r17_quant",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_quant; syntax=experimental-v1",
+        "TS R17 revision=prefix-bounds-v1; public=3; runtime=r17_quant; master=1; syntax=0; RDOQ=1; mode-bits=0"
+      ]
+    },
+    {
+      "program": "DecoderApp",
+      "override": "r17_price",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_price; syntax=experimental-v1",
+        "TS R17 revision=prefix-prices-v1; public=4; runtime=r17_price; master=1; syntax=1; RDOQ=1; mode-bits=0"
+      ]
+    },
+    {
+      "program": "DecoderApp",
+      "override": "r17_price_syntax",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_price_syntax; syntax=experimental-v1",
+        "TS R17 revision=prefix-prices-v1; public=5; runtime=r17_price_syntax; master=1; syntax=1; RDOQ=0; mode-bits=0"
+      ]
+    },
+    {
+      "program": "DecoderApp",
+      "override": "r17_price_quant",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_price_quant; syntax=experimental-v1",
+        "TS R17 revision=prefix-prices-v1; public=6; runtime=r17_price_quant; master=1; syntax=0; RDOQ=1; mode-bits=0"
+      ]
+    },
+    {
+      "program": "DecoderApp",
+      "override": "r17_partition",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_partition; syntax=experimental-v1",
+        "TS R17 revision=prefix-partition-v1; public=7; runtime=r17_partition; master=1; syntax=1; RDOQ=1; mode-bits=0"
+      ]
+    },
+    {
+      "program": "DecoderApp",
+      "override": "r17_partition_syntax",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_partition_syntax; syntax=experimental-v1",
+        "TS R17 revision=prefix-partition-v1; public=8; runtime=r17_partition_syntax; master=1; syntax=1; RDOQ=0; mode-bits=0"
+      ]
+    },
+    {
+      "program": "DecoderApp",
+      "override": "r17_partition_quant",
+      "startup": [
+        "EXPERIMENT: TS_FIXED_PREDICTOR=r17_partition_quant; syntax=experimental-v1",
+        "TS R17 revision=prefix-partition-v1; public=9; runtime=r17_partition_quant; master=1; syntax=0; RDOQ=1; mode-bits=0"
+      ]
+    },
+    {
+      "program": "DecoderApp",
+      "override": "r17_bad",
+      "startup": [
+        "Invalid TS_FIXED_PREDICTOR: r17_bad"
+      ]
+    }
+  ],
+  "compile_checks": [
+    {
+      "default": 0,
+      "master": 0,
+      "r16": 0,
+      "accepted": true
+    },
+    {
+      "default": 0,
+      "master": 1,
+      "r16": 0,
+      "accepted": true
+    },
+    {
+      "default": 1,
+      "master": 1,
+      "r16": 0,
+      "accepted": true
+    },
+    {
+      "default": 2,
+      "master": 1,
+      "r16": 0,
+      "accepted": true
+    },
+    {
+      "default": 3,
+      "master": 1,
+      "r16": 0,
+      "accepted": true
+    },
+    {
+      "default": 4,
+      "master": 1,
+      "r16": 0,
+      "accepted": true
+    },
+    {
+      "default": 5,
+      "master": 1,
+      "r16": 0,
+      "accepted": true
+    },
+    {
+      "default": 6,
+      "master": 1,
+      "r16": 0,
+      "accepted": true
+    },
+    {
+      "default": 7,
+      "master": 1,
+      "r16": 0,
+      "accepted": true
+    },
+    {
+      "default": 8,
+      "master": 1,
+      "r16": 0,
+      "accepted": true
+    },
+    {
+      "default": 9,
+      "master": 1,
+      "r16": 0,
+      "accepted": true
+    },
+    {
+      "default": -1,
+      "master": 1,
+      "r16": 0,
+      "accepted": false
+    },
+    {
+      "default": 10,
+      "master": 1,
+      "r16": 0,
+      "accepted": false
+    },
+    {
+      "default": 7,
+      "master": 0,
+      "r16": 0,
+      "accepted": false
+    },
+    {
+      "default": 7,
+      "master": 1,
+      "r16": 3,
+      "accepted": false
+    }
+  ]
+}

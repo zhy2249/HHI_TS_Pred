@@ -1,0 +1,63 @@
+{
+  "name": "ts_r17_binary",
+  "baseline": "windows.json",
+  "protocols": [
+    "release.json",
+    "release_price.json",
+    "release_partition.json"
+  ],
+  "scope": "LBeu 32 frames, physical source offsets 96/352, two sequences and four QPs; eligibility screen, no station points",
+  "points_per_mode": 16,
+  "physical_workers": 6,
+  "phases": [
+    {
+      "name": "prefix and price",
+      "manifest": "runs/ts_amp_r17/isolated_jobs.json",
+      "sha256": "d3eaaecab447d7578f4bde2a46f655201387d92f955d7a427066be30664e0a89",
+      "launcher": "runs/ts_amp_r17/point_pool.py",
+      "points": 96,
+      "modes": [
+        "r17_prefix",
+        "r17_price",
+        "r17_price_quant",
+        "r17_price_syntax",
+        "r17_quant",
+        "r17_syntax"
+      ],
+      "windows": [
+        96,
+        352
+      ],
+      "frames": 32,
+      "qps": [
+        22,
+        27,
+        32,
+        37
+      ]
+    },
+    {
+      "name": "three-context partition",
+      "manifest": "runs/ts_amp_r17/partition_jobs.json",
+      "sha256": "9208123c800899a55ccf63fc7acb376b647b830a5c50e41d07dce847ef3a07d4",
+      "launcher": "runs/ts_amp_r17/partition_pool.py",
+      "points": 48,
+      "modes": [
+        "r17_partition",
+        "r17_partition_quant",
+        "r17_partition_syntax"
+      ],
+      "windows": [
+        96,
+        352
+      ],
+      "frames": 32,
+      "qps": [
+        22,
+        27,
+        32,
+        37
+      ]
+    }
+  ]
+}

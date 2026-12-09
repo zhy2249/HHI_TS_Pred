@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-09 · R17 独立 32 帧区间
+
+修复版 Current，LBeu，BasketballPass 和 BQSquare 的 96–127、352–383 源帧各自独立启动，QP 22、27、32、37。实测 16/16，独立第二程序读回 512/512 幅。新方案的计算参考为匹配区间的实测 Current，编码矩阵、预检和正式全长结果分别登记。[原始比特、质量、时间与程序指纹](results/r17_binary/anchor_32/rd_points.csv) · [第二程序读回](results/r17_binary/cross_anchor/streams.csv) · [输入身份](results/r17_binary/windows.json) · [组别与范围](results/r17_binary/catalog.json)
+
 ## 2026-12-08 · 修复版 R16 的本地 LBeu 实测
 
 同日 18:24 的外部 RE1 回传另行只读验收。正式 CE 20 组全部 28/28，共 560 点。统一 Current 下最低均值是 R8-17，Y −0.072971%、U −0.132590%、V −0.489168%、6:1:1 −0.132448%，编码 116.9890%、解码 109.7653%。本批来源独立于 R16 的本地编码。[20 组及覆盖](results/r16_spatial/re1_received_ce/ce_overview.csv) · [领先方法的逐点](results/r16_spatial/re1_received_ce/leader_rd_points.csv) · [七条序列及时间](results/r16_spatial/re1_received_ce/leader_sequences.csv) · [逐 QP](results/r16_spatial/re1_received_ce/leader_qp_bdrate.csv)
