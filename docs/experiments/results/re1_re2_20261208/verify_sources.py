@@ -34,15 +34,20 @@ def check_earlier(old, latest):
     return len(measured)
 
 
-def crosscheck_exports(re2, sources):
-    sheet = table(re2/"汇总.xlsx","逐点结果",POINT_COLUMNS,(0,2,3))
-    with (re2/"rd-points.csv").open(encoding="utf-8-sig",newline="") as f:
+def crosscheck_rd_export(reports):
+    sheet = table(reports/"汇总.xlsx","逐点结果",POINT_COLUMNS,(0,2,3))
+    with (reports/"rd-points.csv").open(encoding="utf-8-sig",newline="") as f:
         for r in csv.DictReader(f):
             k = r["方法"],r["序列"],int(r["QP"])
             _, original = sheet.pop(k)
+            require(len(r)==len(original),f"RD export column count differs: {k}")
             fields = [float(v) if isinstance(w,(float,int)) else v or None for v,w in zip(r.values(),original)]
             compare_row(fields,original,k)
-    require(not sheet, "Incomplete RE2 CSV export")
+    require(not sheet, "Incomplete RD CSV export")
+
+
+def crosscheck_exports(re2, sources):
+    crosscheck_rd_export(re2)
     receipts = read_csv(re2/"prior-receipts.csv")
     seen = set()
     for row in receipts:

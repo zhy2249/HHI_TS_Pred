@@ -26,10 +26,10 @@ def use_anchor(row):
     return dict(row,status="anchor_imputed",**{"test_"+m:row["anchor_"+m] for m in METRICS})
 
 
-def ce_results(curves, rounds):
+def ce_results(curves, rounds, *, detail_rounds=("RE1","RE2"), comparisons=PAIRS):
     rates,summary,pairs = [],[],[]
     for name, records in curves.items():
-        run = records[0]["run_id"] if rounds[name] in ("RE1","RE2") else ""
+        run = records[0]["run_id"] if rounds[name]!="prior" else ""
         table = scores(run,name,"CE",records,"measured")
         vals = {(r["scope"],r["qp_or_curve"]):r for r in table}
         values = {s:vals[s,"四点"]["bd_611_pct"] for s in CE}
@@ -42,9 +42,9 @@ def ce_results(curves, rounds):
                             **{f"qp{q}_pct":vals["CE",q]["bd_611_pct"] for q in QPS},**sensitivity(values),
                             leave_two_best_out_pct=mean(sorted(values.values())[2:]),
                             b_required_pct=min(-.04,(-1.2-7*full["bd_611_pct"])/5)))
-        if run:
+        if rounds[name] in detail_rounds:
             rates.extend(dict(round=rounds[name],**r) for r in table)
-    for name,control in PAIRS:
+    for name,control in comparisons:
         ref = {(r["sequence"],int(r["qp"])):r for r in curves[control]}
         for r in curves[name]:
             other=ref[r["sequence"],int(r["qp"])]
@@ -59,17 +59,24 @@ def ce_results(curves, rounds):
     return rates,sorted(summary,key=lambda r:r["bd_611_pct"]),pairs
 
 
-def estimates(name, records, ce, current):
+def estimates(name, records, ce, current, *, fill_keys=None, measured_only=False):
     actual = grid_rows(records)
     missing = {k for k,r in actual.items() if r["status"]=="missing"}
-    require(set(actual)==set(current) and missing==FILL[name], f"Unexpected B grid or imputation scope: {name}")
+    require(set(actual)==set(current), f"Unexpected B grid: {name}")
+    if measured_only:
+        require(fill_keys is None,"Measured-only results cannot request imputation")
+        fill_keys = set()
+    else:
+        if fill_keys is None:
+            fill_keys = FILL[name]
+        require(missing==fill_keys, f"Unexpected B imputation scope: {name}")
     mixed, log = {}, []
     for r in records:
         k = (r["sequence"],int(r["qp"]))
         a = actual[k]
         require(a["anchor_record_status"]==current[k]["run_status"]=="pass" and
                 all(a["anchor_"+m]==float(current[k][m]) for m in METRICS),f"Current mismatch: {name}/{k}")
-        if k in missing:
+        if k in fill_keys:
             require(r["status"]=="缺失" and all(a["test_"+m] is None for m in METRICS),f"Nonempty missing point: {k}")
             mixed[k]=use_anchor(a)
             log.append(dict(run_id=r["run_id"],experiment=name,sequence=k[0],qp=k[1],raw_status=r["status"],
@@ -81,14 +88,16 @@ def estimates(name, records, ce, current):
     cache = {}
     for s in (*B,*CE):
         base=[(actual if s in B else ce_grid)[s,q] for q in QPS]
-        fill=[(mixed if s in B else ce_grid)[s,q] for q in QPS]
         cache[s,"measured4"]=sequence_result(base)
-        cache[s,"anchor_fill4"]=sequence_result(fill)
+        if not measured_only:
+            fill=[(mixed if s in B else ce_grid)[s,q] for q in QPS]
+            cache[s,"anchor_fill4"]=sequence_result(fill)
         for q in QPS:
             cache[s,q]=qp_result(base,q)
     result=[]
     for scope,seqs in GROUPS.items():
-        for label in ("measured4","anchor_fill4",*QPS):
+        labels = ("measured4",*QPS) if measured_only else ("measured4","anchor_fill4",*QPS)
+        for label in labels:
             good=[s for s in seqs if cache[s,label]["status"] in ("complete","imputed","calculated")]
             missing_count=sum(s in seqs and (isinstance(label,str) or label==q) for s,q in missing)
             total=len(seqs)*(4 if isinstance(label,str) else 1)
@@ -108,7 +117,7 @@ def estimates(name, records, ce, current):
     good=[r for r in diag if r["valid_sequences"]]
     diag.append(dict(experiment=name,scope="B" if len(good)==5 else "available_B_subset",
                      valid_sequences=len(good),planned_sequences=5,valid_names="|".join(r["scope"] for r in good),
-                     **{k:mean(r[k] for r in good) for k in BD}))
+                     **{k:mean(r[k] for r in good) if good else None for k in BD}))
     return result,log,diag
 
 

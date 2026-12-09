@@ -1,0 +1,5 @@
+run_id,experiment,sequence,qp,raw_status,source,current_log_sha256,workbook,empty_test_cell,reference_cell,rate_kbps,psnr_y_db,psnr_u_db,psnr_v_db
+RE2-B1,R8-11,MarketPlace,22,缺失,B_Current,b31e235535b07d19fabcee81193642c687d74426fd6bc37fc59a57fab7b7440e,RE2-B1_未完成.xlsm,Test!B265:K265,Reference!B265:K265,9258.5056,40.586,44.4465,45.0604
+RE2-B1,R8-11,BQTerrace,22,缺失,B_Current,06043b39167ed8457f4fe3b6075591c9dd46d10e1bfea7a477ce6c8ac1cd94ef,RE2-B1_未完成.xlsm,Test!B281:K281,Reference!B281:K281,28647.8672,38.223,42.9402,45.3845
+RE2-B2,R8-16,BasketballDrive,22,缺失,B_Current,8c5a782a1636126f0aae3d5ce278087af674f4a231146bb925a489aceb02b327,RE2-B2_未完成.xlsm,Test!B277:K277,Reference!B277:K277,13113.4832,39.5592,44.2569,45.5735
+RE2-B3,R6-4,MarketPlace,22,缺失,B_Current,b31e235535b07d19fabcee81193642c687d74426fd6bc37fc59a57fab7b7440e,RE2-B3_未完成.xlsm,Test!B265:K265,Reference!B265:K265,9258.5056,40.586,44.4465,45.0604

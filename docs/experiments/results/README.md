@@ -4,7 +4,7 @@
 
 [返回总结果台账](../TS_Predictor_Results_Ledger.md)
 
-下列轮次和 CSV 使用修复前 Current。修复版 Current 的 20 组 LB CE 复测有[独立数值明细](bugfix20_lb_ce/README.md)。
+下列轮次和 CSV 使用修复前 Current。修复版 Current 的 20 组 LB CE 复测有[独立数值明细](bugfix20_lb_ce/README.md)，后续 CE/B/BCE 的逐点归档按日期列在[实验文档索引](../README.md#常用入口)。
 
 每个实验按配置、序列列出 QP22/27/32/37 的总码率（kbps）、Y/U/V PSNR（dB），
 并并列 Current 参考点；每条序列单独列出 Y/U/V BD-rate 及 6:1:1 加权 BD-rate（%）。

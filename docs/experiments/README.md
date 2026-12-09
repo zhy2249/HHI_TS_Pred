@@ -5,6 +5,7 @@
 
 ## 常用入口
 
+- [RE3 十组 CE、三组部分 B 及既有七组 B 更新（2026-12-09）](TS_Predictor_RE3_Results_20261209.md) · [逐点、逐 QP、补点转实测与复算](results/re3_20261209/README.md)
 - [TS-RE3：最新完整CE复核、源码预算与10 CE＋3 B（2026-12-08）](TS_Predictor_RE3_Analysis_and_Plan_20261208.md) · [冻结执行表、18个旧B缺点及独立审计](results/ts_re3_design/README.md)
 - [修复版 RE1、RE2 完整 CE 与七组 Class B/BCE（2026-12-08）](TS_Predictor_RE1_RE2_Results_20261208.md) · [逐点、逐 QP、补点清单与遮点回查](results/re1_re2_20261208/README.md)
 - [TS-RE2：当前收益、源码计算量与下一轮10 CE＋3 B（2026-12-04）](TS_Predictor_RE2_Analysis_and_Plan_20261204.md) · [冻结清单、直接对照与独立复算](results/ts_re2_design/README.md)
