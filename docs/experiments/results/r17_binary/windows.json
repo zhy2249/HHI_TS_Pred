@@ -1,0 +1,91 @@
+{
+  "project": "HHI_TS_pred",
+  "branch": "codex/ts-amplitude-rd",
+  "research_base": "1b23300b633dcb4ddcbfcd26dc3fe64ae0481be4",
+  "reference": "repaired Current, anchor_bugfix_20261201",
+  "anchor_source": "57cff82d05657681e6ea644447fcb8a72bef791d",
+  "anchor_programs": {
+    "EncoderApp": "792815fccc10c16da9635245342ad56f9551b5e215488b5d37642d59b834357b",
+    "DecoderApp": "216783953ec5627206196df586cc4cd2e6bda02d85c0cbbb9bdedd9149ccddbe"
+  },
+  "anchor_directory": "/home/zhy/HHI/HHI_TS_pred/build/anchor-sync-20261201/ts/bin",
+  "preset": "LBeu",
+  "gop": 8,
+  "intra_period": -1,
+  "qp": [
+    22,
+    27,
+    32,
+    37
+  ],
+  "input_format": "YUV420p8",
+  "panels": [
+    {
+      "sequence": "BasketballPass",
+      "start": 96,
+      "last": 127,
+      "frames": 32,
+      "fps": 50,
+      "configured_frames": 500,
+      "file_frames": 501,
+      "input": "/home/zhy/videos/classD/BasketballPass_416x240_50.yuv",
+      "input_sha256": "629671d615902dcca0632c3bbdbd7be6f1c339f80b30834dc325904e0da628ba",
+      "interval_sha256": "81dd21682f296c5af9766f9e8a1304fb98e4446d88aaeaabfc829f6b22be9342",
+      "configuration_sha256": [
+        "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+        "ed617993566583cecc7462e72f4bc2c3d3866bbbd8431e3b7da577ebe5d8c182"
+      ]
+    },
+    {
+      "sequence": "BasketballPass",
+      "start": 352,
+      "last": 383,
+      "frames": 32,
+      "fps": 50,
+      "configured_frames": 500,
+      "file_frames": 501,
+      "input": "/home/zhy/videos/classD/BasketballPass_416x240_50.yuv",
+      "input_sha256": "629671d615902dcca0632c3bbdbd7be6f1c339f80b30834dc325904e0da628ba",
+      "interval_sha256": "717b024edf369c470b26a8ae57826ab3c9385809af40bef6ab7322472feaee27",
+      "configuration_sha256": [
+        "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+        "ed617993566583cecc7462e72f4bc2c3d3866bbbd8431e3b7da577ebe5d8c182"
+      ]
+    },
+    {
+      "sequence": "BQSquare",
+      "start": 96,
+      "last": 127,
+      "frames": 32,
+      "fps": 60,
+      "configured_frames": 600,
+      "file_frames": 601,
+      "input": "/home/zhy/videos/classD/BQSquare_416x240_60.yuv",
+      "input_sha256": "ede0e25f083b4b779c589d7f3ed7a1e6fce7eed4b19569be9c171608ba621a81",
+      "interval_sha256": "efbd268a2a4b5f5b166bfc51f6097fa430b89c3dce72a61c1d225e9b8743c881",
+      "configuration_sha256": [
+        "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+        "793d237692ef480ffe8ee83b101a4ccd2ae39802d62e4975016821a5c39fe2ae"
+      ]
+    },
+    {
+      "sequence": "BQSquare",
+      "start": 352,
+      "last": 383,
+      "frames": 32,
+      "fps": 60,
+      "configured_frames": 600,
+      "file_frames": 601,
+      "input": "/home/zhy/videos/classD/BQSquare_416x240_60.yuv",
+      "input_sha256": "ede0e25f083b4b779c589d7f3ed7a1e6fce7eed4b19569be9c171608ba621a81",
+      "interval_sha256": "000401e62fd87ee01688f799d1862050e306ded184af70768ef8c7c7341674c7",
+      "configuration_sha256": [
+        "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+        "793d237692ef480ffe8ee83b101a4ccd2ae39802d62e4975016821a5c39fe2ae"
+      ]
+    }
+  ],
+  "design": "separate previously encoded B/C/E coefficient data, no D intervals for tuning",
+  "evaluation": "restart from initial I at each source offset; PCHIP Y,U,V then 6:1:1 per sequence and interval; equal intervals within a sequence then equal sequences; no splicing",
+  "schedule": "16 actual anchor tasks, at most two simultaneous jobs on CPUs 8 and 10; the other four active slots are reserved for previously running long sequences"
+}

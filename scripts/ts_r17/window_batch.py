@@ -1,0 +1,62 @@
+"""Run an isolated 32-picture LBeu window on the frozen physical source frames."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT=Path(__file__).resolve().parents[2]
+WINDOWS=ROOT/'docs/experiments/results/r17_binary/windows.json'
+RAW=ROOT/'runs/ts_amp_r17'
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def checked_inputs(spec,start):
+    panels=[p for p in spec['panels'] if p['start']==start]
+    base=ROOT/'scripts/HHI测试cfg/LBeu/cfg'
+    for p in panels:
+        name=p['sequence']
+        configs=[base/'encoder_lowdelay_nx2High.cfg',base/'per-sequence'/f'{name}.cfg']
+        source=Path(p['input'])
+        frame=416*240*3//2
+        if ([digest(path) for path in configs]!=p['configuration_sha256'] or digest(source)!=p['input_sha256']
+                or p['frames']!=32 or start+32>p['configured_frames'] or p['last']!=start+31):
+            raise ValueError(f'unregistered input or configuration {name}')
+        with source.open('rb') as f:
+            f.seek(start*frame)
+            block=f.read(32*frame)
+        if len(block)!=32*frame or hashlib.sha256(block).hexdigest()!=p['interval_sha256']:
+            raise ValueError(f'unexpected interval {name}')
+    if len(panels)!=2:raise ValueError('requires both registered sequence windows')
+    return panels
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--start',type=int,choices=(96,352),required=True)
+    p.add_argument('--mode',choices=('current',),default='current')
+    p.add_argument('--dry-run',action='store_true')
+    p.add_argument('--output',type=Path,default=RAW)
+    args=p.parse_args()
+    spec=json.loads(WINDOWS.read_text())
+    panels=checked_inputs(spec,args.start)
+    bins=Path(spec['anchor_directory'])
+    if any(digest(bins/k)!=v for k,v in spec['anchor_programs'].items()):
+        raise ValueError('unexpected frozen Current executables')
+    out=args.output.resolve()/args.mode/f's{args.start:04d}'
+    cmd=[sys.executable,ROOT/'scripts/batch_test.py','--encoder',bins/'EncoderApp','--decoder',bins/'DecoderApp',
+         '--input-dir',Path.home()/'videos','--out-dir',out,'--fixed-predictors',args.mode,
+         '--no-recon','--decode-md5','--no-xlsm-report','--jobs','1','--frames','32',
+         '--run','LBeu:D:'+','.join(r['sequence'] for r in panels),'--qps',','.join(map(str,spec['qp'])),
+         f'--extra-args=--PrintHexPSNR=1 --SEIDecodedPictureHash=1 --FrameSkip={args.start}']
+    if args.dry_run:cmd.append('--dry-run')
+    print(json.dumps([str(v) for v in cmd],ensure_ascii=False),flush=True)
+    subprocess.run(cmd,cwd=ROOT,check=True)
+
+
+if __name__=='__main__':
+    main()

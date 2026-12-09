@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [R17 幅度前缀的二元预测、可逆性与跨区间实验](TS_Predictor_R17_20261209.md) · [32 帧窗口身份](results/r17_binary/windows.json)
+
 - [R16 空间支持中值、秩映射与闭环验证（2026-12-08）](TS_Predictor_R16_20261208.md) · [编解码、Lean 与逐序列数据](results/r16_spatial/README.md)
 
 - [TS-RE1 首批十组 LB CE 结果与方法间比较（2026-12-04）](TS_Predictor_RE1_First_Results_20261204.md) · [逐点、逐序列、逐 QP 与回传校验](results/ts_re1_20261204/README.md)
