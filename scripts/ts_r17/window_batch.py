@@ -41,7 +41,8 @@ def checked_inputs(spec,start):
             block=f.read(32*frame)
         if len(block)!=32*frame or hashlib.sha256(block).hexdigest()!=p['interval_sha256']:
             raise ValueError(f'unexpected interval {name}')
-    if len(panels)!=2:raise ValueError('requires both registered sequence windows')
+    if len(panels)!=spec.get('sequences_per_offset',2):
+        raise ValueError('incomplete registered sequence windows')
     return panels
 
 
@@ -56,7 +57,10 @@ def main():
     args=p.parse_args()
     if (args.sequence is None)!=(args.qp is None):
         p.error('a single worker takes both --sequence and --qp')
-    spec=json.loads(WINDOWS.read_text())
+    run_point(args,json.loads(WINDOWS.read_text()))
+
+
+def run_point(args,spec):
     panels=checked_inputs(spec,args.start)
     bins=Path(spec['anchor_directory'])
     identities=spec['anchor_programs']
@@ -70,6 +74,8 @@ def main():
     qps=spec['qp']
     if args.sequence:
         panels=[p for p in panels if p['sequence']==args.sequence]
+        if len(panels)!=1 or args.qp not in qps:
+            raise ValueError('unregistered single-point worker')
         qps=[args.qp]
         out=out/f'{args.sequence}_q{args.qp}'
     cmd=[sys.executable,ROOT/'scripts/batch_test.py','--encoder',bins/'EncoderApp','--decoder',bins/'DecoderApp',

@@ -1,0 +1,73 @@
+{
+  "project": "HHI_TS_pred",
+  "branch": "codex/ts-amplitude-rd",
+  "reference": "repaired Current, anchor_bugfix_20261201",
+  "anchor_source": "57cff82d05657681e6ea644447fcb8a72bef791d",
+  "anchor_programs": {
+    "EncoderApp": "792815fccc10c16da9635245342ad56f9551b5e215488b5d37642d59b834357b",
+    "DecoderApp": "216783953ec5627206196df586cc4cd2e6bda02d85c0cbbb9bdedd9149ccddbe"
+  },
+  "anchor_directory": "/home/zhy/HHI/HHI_TS_pred/build/anchor-sync-20261201/ts/bin",
+  "preset": "LBeu",
+  "sequences_per_offset": 1,
+  "gop": 8,
+  "intra_period": -1,
+  "input_format": "YUV420p8",
+  "derivation_sha256": "307df60bddcc60314a1dbbb55c432ec394ac35412e4941447f3f3dd0c9e9db2c",
+  "panels": [
+    {
+      "sequence": "RaceHorses",
+      "start": 160,
+      "last": 191,
+      "frames": 32,
+      "fps": 30,
+      "configured_frames": 300,
+      "file_frames": 300,
+      "input": "/home/zhy/videos/classD/RaceHorses_416x240_30.yuv",
+      "input_sha256": "7acc40cf8de083b465035eb2b2baf1dd4ee3ae49fbe4b143eeaf2e9677f054bb",
+      "interval_sha256": "811b73479fee5d0cd1ac8c6a157a591d21f227ad8bfdcb87b936a66649783cf9",
+      "configuration_sha256": [
+        "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+        "965ce3c85629ca0ee85d494ea0db8ce566cafc410ea3fc4b6efa27c4b82a491e"
+      ],
+      "split": "forward"
+    },
+    {
+      "sequence": "BlowingBubbles",
+      "start": 256,
+      "last": 287,
+      "frames": 32,
+      "fps": 50,
+      "configured_frames": 500,
+      "file_frames": 501,
+      "input": "/home/zhy/videos/classD/BlowingBubbles_416x240_50.yuv",
+      "input_sha256": "752d490a975dfa16e1c96fd9116f56a7d109410b66df192a57124227c846d83d",
+      "interval_sha256": "a2169b440f88df7bd736ab217e6477fe65da3940999cec7be609ad969bd0f0e7",
+      "configuration_sha256": [
+        "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+        "49afabfa74df4d35c289d16a92efe793cf9fdd8c50047341891b26e4fd0b33d4"
+      ],
+      "split": "forward"
+    }
+  ],
+  "qp": [
+    27,
+    32
+  ],
+  "modes": [
+    "current"
+  ],
+  "probe": "5a668aa5be5091d5afafa73096728bf58b4bb6b921701b049d5bce618d571624",
+  "spec_revision": "7d5fc55",
+  "tracking_revision": "6efe87e",
+  "rules": "Test both held-out sources only if aggregate selected-TU and eligible-trial effective J beat Current and local rank on both development sources at QP27/32. Test Current output and 32 picture MD5 as gates. Require better selected and eligible J in both held-out sources separately.",
+  "input": "All candidate outputs are discarded, only Current supplies residuals and bitstream.",
+  "raw": "runs/ts_amp_r18/holdout",
+  "cases": [
+    16,
+    17,
+    18,
+    19
+  ],
+  "reader": "5f613302cd86fc5d9898d728987936578616c7089740f0436c6726391f38d25f"
+}

@@ -8,7 +8,7 @@ from statistics import mean
 import subprocess
 
 from verify import ENV,LEAN,verify_theorems
-from j_capture import CASES,PROBE,RAW,paths,validate
+from j_capture import CASES,ALL_CASES,FORWARD,PROBE,RAW,paths,validate
 from results import sha,write_csv
 
 METHODS=('r17_prefix','r17_price','r17_partition')
@@ -101,9 +101,12 @@ def main(lattice=None):
     p.add_argument('--probe',type=Path,default=PROBE)
     p.add_argument('--digest',required=True)
     p.add_argument('--folder',type=Path,default=RAW/'j_current')
-    p.add_argument('--cases',type=int,choices=range(len(CASES)),nargs='+',default=list(range(len(CASES))))
+    choices=ALL_CASES if lattice is not None else CASES
+    p.add_argument('--cases',type=int,choices=range(len(choices)),nargs='+',default=list(range(len(CASES))))
     p.add_argument('--out',type=Path,required=True)
     args=p.parse_args()
+    if len({choices[n] in FORWARD for n in args.cases})>1:
+        p.error('report holdout and development separately')
     if args.out.exists() or len(set(args.cases))!=len(args.cases):p.error('use a new output and distinct cases')
     probe=args.probe.resolve()/args.digest
     source=json.loads((probe/'build.json').read_text())
@@ -124,7 +127,7 @@ def main(lattice=None):
     by_owner=defaultdict(Counter)
     owners=[];receipts=[];samples=[]
     for number in args.cases:
-        case=CASES[number]
+        case=choices[number]
         seq,start,q=case
         text,ok=validate(args.folder,probe/'EncoderApp',case)
         cover,groups,witnesses=parse(text)

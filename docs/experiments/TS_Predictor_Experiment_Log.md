@@ -13,6 +13,8 @@
 
 14:18，两个 QP32、96–127 的 32 帧观察均成功。R18-2 在 BasketballPass、BQSquare 的竞争后 J 分别降 0.02076%、0.03710%，R18-3 分别降 0.04645%、0.08772%。1,211,462 次试算中只有 576 个最终亮度 TS TU。补查锚点最终选中的子集，扩展第二个区间和 QP27。全部观察只提交 Current。[试点](results/r18_lattice/pilot/windows.csv) · [数学检查](results/r18_lattice/pilot/identity.json)
 
+14:31，两试点复跑后，576 个写出的亮度 TS 块全部与原解码器观测匹配。R18-3 最终块有 38 降、10 升，竞争后 J 在两条序列都优于 R18-2。另发现两个实际量化块已无法以单点下降，成对移动仍可获益。按行和列的有限动态规划经 Lean 在 308 条实际链上复核。预留 RaceHorses 160–191、BlowingBubbles 256–287 做强制 Current 的跨素材检查，四个点已预检。[原生追踪](results/r18_lattice/selected_protocol.json) · [行列反例](results/r18_lattice/line_proof/samples.csv) · [独立素材](results/r18_lattice/holdout.json)
+
 ## 2026-12-09 · R17 幅度前缀的可逆预测
 
 10:49 起转用不同源区间的 32 帧低延迟实验。原来的三帧和九帧排队退出选型。R17 按普通 TS 首遍已知的幅度区间预测 gt1，保持真实判定决定奇偶、后续阈值及预算。固定 q 的 12 条统计中 11 条降低静态长度，KristenAndSara 增加 331.99 比特。两个独立 Current 完整序列的 96,466 个原生决策均经 Lean 重放，真实 Writer/Reader 另完成 19,022 个有符号 TU 和 225 个边界案例的四配置往返。分段自适应价格的合计变化与冻结价格方向相反。已冻结 32 帧四臂矩阵，以及用实际价格判定翻转方向的下一项数学筛选。[理论条件与证伪路径](TS_Predictor_R17_20261209.md) · [原始状态](results/r17_binary/native_current/per_point.csv) · [源区间](results/r17_binary/windows.json)
@@ -22,6 +24,8 @@
 在七种可达观察状态向三个已有上下文分组的试验中，四素材最大化最差单位节约量的结果为 0122222。Lean 独立重算 301 个有理区间并确认唯一胜出，另在 96,466 个原生事件中核对 8,575 次改槽。另查八条固定 q 全部进一步降低静态长度。在真实模型按三槽统一复位时，RaceHorses、BlowingBubbles 分别少 147.93、1,209.90 个估计位。第三组按预定门槛进入 32 帧测试。四个区间的全部 16 个 Current 点均已验收；BQSquare 的首 I 占比最高仍为 64.9%，保留 POC 1–31 敏感度。[全部区间](results/r17_binary/partition/partitions.csv) · [原生成本](results/r17_binary/grouped_current/per_sequence.csv) · [三套实验源码和时限](TS_Predictor_R17_20261209.md)
 
 13:19，R17-1 与 R17-4 的两起点、两序列、四 QP 实编已经齐全，6:1:1 分别为 +0.23865%、−0.07481%，两者跨区间门槛均未达到。R17-4 两起点分别为 −0.35901% 和 +0.20939%。13:28 补充的同入口 J 诊断采用修复 Current 所有权，三项备选不进入真实选择。首点 521,310 次原入口、168 对精确位样通过核验，成流与 Current 字节相同。后续 J 测点用两个独立 32 帧窗口，按入口和分量聚合，逐点压缩留样。[实编结果](results/r17_binary/joint_comparison/summary.csv) · [独立观察器](results/r17_binary/j_protocol.json)
+
+14:35，R17 同入口配对 16/16。24,279,707 个入口，三组竞争后 J 等权为 −0.11902%、−0.15265%、−0.11280%，512 帧的所有输出与修复 Current 一致。前两种方法 16 个测点的局部方向全都改善，单 QP 替换曲线分别只改善 7、5 个。后续继续以成流结果验证反馈。[四段汇总](results/r17_binary/j_full/equal_intervals.csv) · [试算与成流检查](results/r17_binary/j_full/identity.json)
 
 ## 2026-12-08 · R16 幅度空间支持与受保护映射
 

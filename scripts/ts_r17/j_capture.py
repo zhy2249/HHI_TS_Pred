@@ -13,6 +13,9 @@ from window_results import RAW,ROOT,WINDOWS,actual,sha
 from results import pictures,picture_rd,seconds
 
 CASES=tuple((seq,skip,q) for q in (32,27,22,37) for skip in (96,352) for seq in ('BasketballPass','BQSquare'))
+HOLDOUT=WINDOWS.parent.parent/'r18_lattice/holdout.json'
+FORWARD=tuple((seq,start,q) for q in (32,27) for seq,start in (('RaceHorses',160),('BlowingBubbles',256)))
+ALL_CASES=CASES+FORWARD
 BANNER='TS R17 owner-J=v1; commit=current; collect=1,4,7; owners=0..5'
 LATTICE_BANNER='TS R18 lattice-J=v1; commit=current; collect=1,2,3; owners=0,4; Y'
 WRITER_BANNER='TS R18 selected-Y=v1; source=Current; stats=final-writer'
@@ -35,9 +38,11 @@ def paths(folder,case):
 
 def reference(case):
     seq,skip,q=case
-    spec=json.loads(WINDOWS.read_text())
+    spec=json.loads((HOLDOUT if case in FORWARD else WINDOWS).read_text())
+    raw=ROOT/spec['raw'] if case in FORWARD else RAW
     w=next(r for r in spec['panels'] if r['sequence']==seq and r['start']==skip)
-    r,_=actual(RAW,'current',w,q,spec,None,{})
+    r,_=actual(raw,'current',w,q,spec,None,{})
+    r['result']=str(raw/r['result'])
     return r,Path(spec['anchor_directory'])/'DecoderApp'
 
 
@@ -54,7 +59,7 @@ def validate(folder,binary,case):
             raise ValueError('stored observation changed')
     with gzip.open(attempt/'encode.log.gz','rt') as f: text=f.read()
     with gzip.open(attempt/'decode.log.gz','rt') as f: decoded=f.read()
-    parent=(RAW/r['result']).with_suffix('.encode.log').read_text()
+    parent=Path(r['result']).with_suffix('.encode.log').read_text()
     if (identifier(binary) not in text or 'TS_FIXED_PREDICTOR=current;' not in text or
             pictures(text,32,False)!=pictures(parent,32,False) or pictures(decoded,32,True)!=pictures(parent,32,False)):
         raise ValueError('incomplete Current-only replay')
@@ -84,7 +89,7 @@ def capture(folder,binary,case):
         return
     attempt=dest/f"attempt_{1+len(list(dest.glob('attempt_*'))):02d}"
     attempt.mkdir()
-    base=RAW/r['result']
+    base=Path(r['result'])
     cmd=json.loads(base.with_suffix('.done.json').read_text())['command']
     stream=attempt/'checked.bin'
     cmd[0]=str(binary)

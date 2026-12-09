@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from build import METHODS, RAW, ROOT, digest
-from j_capture import WRITER_BANNER
+from j_capture import FORWARD, HOLDOUT, WRITER_BANNER
 from results import write_csv
 
 
@@ -117,7 +117,7 @@ def main():
     data = ROOT/'docs/experiments/results/r17_binary'
     checks = read(data/'anchor_exposure/checks.csv')
     registered = {(r['sequence'],r['start'],r['qp'],r['stream'],r['log']) for r in checks}
-    point_rows, owner_rows, coverage = [], [], []
+    point_rows, owner_rows, coverage, anchors = [], [], [], []
     totals = defaultdict(Counter)
     receipts = read(args.panel/'receipts.csv')
     if len(receipts)!=identity['programs']:
@@ -128,14 +128,26 @@ def main():
         receipt = json.loads((path/'ok.json').read_text())
         trace = ROOT/f'runs/ts_amp_r17/window_traces/{seq}_{start}_q{q}_prefix_observer.log'
         archived = path/receipt['attempt']/'encode.log.gz'
-        if (digest(archived)!=r['observer_log_sha256'] or binary['encoder']!=receipt['observer'] or
-                (seq,start,q,r['current_stream'],digest(trace)) not in registered):
+        if digest(archived)!=r['observer_log_sha256'] or binary['encoder']!=receipt['observer']:
             raise ValueError('changed observer or native Reader source')
+        if (seq,int(start),int(q)) in FORWARD:
+            trace=path/'selected_decoder.json'
+            original=json.loads(trace.read_text())
+            spec=json.loads(HOLDOUT.read_text())
+            if (original['reader']!=spec['reader'] or original['stream']!=r['current_stream'] or
+                    original['anchor_receipt']!=r['receipt'] or binary['encoder']!=spec['probe']):
+                raise ValueError('incompatible holdout Reader')
+            expected={int(k):tuple(v) for k,v in original['pictures'].items()}
+            anchors.append(original['point'])
+        else:
+            if (seq,start,q,r['current_stream'],digest(trace)) not in registered:
+                raise ValueError('unregistered development trace')
+            expected=decoder(trace)
         with gzip.open(archived,'rt') as stream:
             text=stream.read()
         if WRITER_BANNER not in text:
             raise ValueError('wrong private mode')
-        group,counts = parse(text,decoder(trace))
+        group,counts = parse(text,expected)
         key = dict(sequence=seq,start=start,qp=q)
         coverage.append(dict(**key,**counts,stream=r['current_stream'],reader_log=digest(trace),
                              repeated_trial_summary=match_pilot(data,r,text)))
@@ -153,6 +165,8 @@ def main():
                 **{k:sum(r[k] for r in coverage) for k in ['issued','matched','missing','stale']})
     info['complete_ownership'] = info['issued']==info['matched'] and info['issued']>0
     args.out.mkdir(parents=True)
+    if anchors:
+        write_csv(args.out/'current_points.csv',anchors)
     write_csv(args.out/'coverage.csv',coverage)
     write_csv(args.out/'owners.csv',owner_rows)
     write_csv(args.out/'points.csv',point_rows)
