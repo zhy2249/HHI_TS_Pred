@@ -1,0 +1,102 @@
+{
+  "project": "HHI_TS_pred",
+  "branch": "codex/ts-amplitude-rd",
+  "research_base": "d751281ccd0be522139075b43005f03fc07d824d",
+  "reference": "repaired Current, anchor_bugfix_20261201",
+  "anchor_source": "57cff82d05657681e6ea644447fcb8a72bef791d",
+  "anchor_programs": {
+    "EncoderApp": "792815fccc10c16da9635245342ad56f9551b5e215488b5d37642d59b834357b",
+    "DecoderApp": "216783953ec5627206196df586cc4cd2e6bda02d85c0cbbb9bdedd9149ccddbe"
+  },
+  "anchor_directory": "/home/zhy/HHI/HHI_TS_pred/build/anchor-sync-20261201/ts/bin",
+  "preset": "LBeu",
+  "gop": 8,
+  "intra_period": -1,
+  "qp": [
+    22,
+    27,
+    32,
+    37
+  ],
+  "input_format": "YUV420p8",
+  "panels": [
+    {
+      "sequence": "RaceHorses",
+      "start": 160,
+      "last": 191,
+      "frames": 32,
+      "fps": 30,
+      "configured_frames": 300,
+      "file_frames": 300,
+      "input": "/home/zhy/videos/classD/RaceHorses_416x240_30.yuv",
+      "input_sha256": "7acc40cf8de083b465035eb2b2baf1dd4ee3ae49fbe4b143eeaf2e9677f054bb",
+      "interval_sha256": "811b73479fee5d0cd1ac8c6a157a591d21f227ad8bfdcb87b936a66649783cf9",
+      "configuration_sha256": [
+        "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+        "965ce3c85629ca0ee85d494ea0db8ce566cafc410ea3fc4b6efa27c4b82a491e"
+      ],
+      "split": "forward"
+    },
+    {
+      "sequence": "RaceHorses",
+      "start": 256,
+      "last": 287,
+      "frames": 32,
+      "fps": 30,
+      "configured_frames": 300,
+      "file_frames": 300,
+      "input": "/home/zhy/videos/classD/RaceHorses_416x240_30.yuv",
+      "input_sha256": "7acc40cf8de083b465035eb2b2baf1dd4ee3ae49fbe4b143eeaf2e9677f054bb",
+      "interval_sha256": "8bcaa8e7f555ee9192d21429dc6f5cda8859265b66fdf199211fa41f813f293a",
+      "configuration_sha256": [
+        "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+        "965ce3c85629ca0ee85d494ea0db8ce566cafc410ea3fc4b6efa27c4b82a491e"
+      ],
+      "split": "replication"
+    },
+    {
+      "sequence": "BlowingBubbles",
+      "start": 256,
+      "last": 287,
+      "frames": 32,
+      "fps": 50,
+      "configured_frames": 500,
+      "file_frames": 501,
+      "input": "/home/zhy/videos/classD/BlowingBubbles_416x240_50.yuv",
+      "input_sha256": "752d490a975dfa16e1c96fd9116f56a7d109410b66df192a57124227c846d83d",
+      "interval_sha256": "a2169b440f88df7bd736ab217e6477fe65da3940999cec7be609ad969bd0f0e7",
+      "configuration_sha256": [
+        "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+        "49afabfa74df4d35c289d16a92efe793cf9fdd8c50047341891b26e4fd0b33d4"
+      ],
+      "split": "forward"
+    },
+    {
+      "sequence": "BlowingBubbles",
+      "start": 416,
+      "last": 447,
+      "frames": 32,
+      "fps": 50,
+      "configured_frames": 500,
+      "file_frames": 501,
+      "input": "/home/zhy/videos/classD/BlowingBubbles_416x240_50.yuv",
+      "input_sha256": "752d490a975dfa16e1c96fd9116f56a7d109410b66df192a57124227c846d83d",
+      "interval_sha256": "07c54f58825b3153a4d656124a91f258e8991792d12d7054e78cad2a68cf9c13",
+      "configuration_sha256": [
+        "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+        "49afabfa74df4d35c289d16a92efe793cf9fdd8c50047341891b26e4fd0b33d4"
+      ],
+      "split": "replication"
+    }
+  ],
+  "design": "six frozen coefficient populations; minimum per-event Q15 savings by slice type",
+  "evaluation": "independent 32-picture windows; matched four-QP Y/U/V PCHIP, 6:1:1 and equal sequence means; check the initial I against paired Current",
+  "schedule": "forty points per pass; replication conditional on both Current comparisons and the mean direct comparison to the unrestricted price arm",
+  "modes": [
+    "current",
+    "r17_price",
+    "r17_bslice",
+    "r17_bslice_syntax",
+    "r17_bslice_quant"
+  ]
+}

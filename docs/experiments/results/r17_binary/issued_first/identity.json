@@ -1,0 +1,14 @@
+{
+  "probe": {
+    "source": "d751281ccd0be522139075b43005f03fc07d824d",
+    "unit": "e49449479b1e46b2ebf98b24fae5824d44f1801794b1bc0b5916dc4c21c30581",
+    "hook": "7d8ba0ff9d529b442e10392004031156f13eab18b1cf277fc47bf13a6432ec8d",
+    "decoder": "cf2b73dd8ac192a67580f8f0d7b94a76109e53fd6ec25dbba6cde5e8a2dcd14f"
+  },
+  "streams": 32,
+  "frames": 1024,
+  "tus": 22697,
+  "events": 122930,
+  "flipped": 15175,
+  "rerouted": 0
+}
