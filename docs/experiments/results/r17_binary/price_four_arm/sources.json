@@ -1,0 +1,17 @@
+{
+  "files": {
+    "/home/zhy/videos/classD/BasketballPass_416x240_50.yuv": "629671d615902dcca0632c3bbdbd7be6f1c339f80b30834dc325904e0da628ba",
+    "/home/zhy/HHI/HHI_TS_amp_rd/scripts/HHI\u6d4b\u8bd5cfg/LBeu/cfg/encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+    "/home/zhy/HHI/HHI_TS_amp_rd/scripts/HHI\u6d4b\u8bd5cfg/LBeu/cfg/per-sequence/BasketballPass.cfg": "ed617993566583cecc7462e72f4bc2c3d3866bbbd8431e3b7da577ebe5d8c182",
+    "/home/zhy/HHI/HHI_TS_pred/build/anchor-sync-20261201/ts/bin/EncoderApp": "792815fccc10c16da9635245342ad56f9551b5e215488b5d37642d59b834357b",
+    "/home/zhy/HHI/HHI_TS_pred/build/anchor-sync-20261201/ts/bin/DecoderApp": "216783953ec5627206196df586cc4cd2e6bda02d85c0cbbb9bdedd9149ccddbe",
+    "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp_r17/release_v2/EncoderApp": "551fb162831ceb9d49525c16882c02f242d97854da5acd3f14ad4cc79e044eb6",
+    "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp_r17/release_v2/DecoderApp": "bf692dcb208f86ecf4bbe0e8210d5235a1bb38a283b3709c180a98be689f5dec",
+    "/home/zhy/videos/classD/BQSquare_416x240_60.yuv": "ede0e25f083b4b779c589d7f3ed7a1e6fce7eed4b19569be9c171608ba621a81",
+    "/home/zhy/HHI/HHI_TS_amp_rd/scripts/HHI\u6d4b\u8bd5cfg/LBeu/cfg/per-sequence/BQSquare.cfg": "793d237692ef480ffe8ee83b101a4ccd2ae39802d62e4975016821a5c39fe2ae",
+    "/home/zhy/HHI/HHI_TS_amp_rd/docs/experiments/results/r17_binary/windows.json": "171a58ffa6a8d40ac36f28ed1cdfa85f649e68c6976e6566ff474a657f372ad6",
+    "release_price.json": "ffab83e6ee3ae42a06ea048199661f9a3f3504bf8991b1c5a7df4c56233e8023"
+  },
+  "measurements": 64,
+  "decoded_pictures": 2048
+}

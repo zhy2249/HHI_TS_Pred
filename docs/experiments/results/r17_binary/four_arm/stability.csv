@@ -1,0 +1,6 @@
+anchor,test,windows,improved,sequence_means_below_zero,time_means_below_zero,passes_window_rule,worst_sequence,worst_start,worst_611_pct,poc_1_31_mean_pct
+current,r17_prefix,4,1,1,0,0,BQSquare,96,0.8485027169729609,0.4515688370725353
+current,r17_syntax,4,1,1,0,0,BQSquare,352,0.5044299796083964,0.27301156134774
+current,r17_quant,4,0,0,0,0,BQSquare,352,0.7995012010139131,0.6571641219790344
+r17_syntax,r17_prefix,4,1,1,1,0,BQSquare,96,0.6593984037157332,0.17946713348326448
+r17_quant,r17_prefix,4,3,1,2,0,BQSquare,96,0.5104358753362337,-0.20250430171722994
