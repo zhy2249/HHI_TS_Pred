@@ -85,12 +85,47 @@ python3 scripts/ts_r18/report.py --probe runs/ts_amp_r18/lattice --folder runs/t
 
 Lean 在反方向按后缀求解相同链问题，证明返回路径可行、代价达到且不大于给定候选域的任一行路径。另证明共同后继的交互项等于该处两次幅度变更的混合差。核查器在各位置检查单点局部最小，逐条重算候选集合、下一行代价与最佳整行增量。候选组合不超过 128 项的 275 行或列另以穷举核对。第一版可执行函数因返回闭包重复计算整个后缀，已停止那次重放。改为显式三状态表后，证明与样本检查通过，篡改整行增量的输入被拒绝。[动态规划与证明](../../lean/TSPred/LineSearch.lean) · [复核入口](../../scripts/ts_r18/line_screen.py) · [实际反例](results/r18_lattice/line_proof/samples.csv) · [核验回执](results/r18_lattice/line_proof/identity.json)
 
+## 8 点开发结果与第二次迭代
+
+全部 7,305,230 个入口和 256 帧验收完毕。额外检查 1,839 次状态指纹，Lean 差分 576 对原生 J、168 个完整 TU、12,384 个位置和 37,152 个反量化值。全套观测与解码日志压缩后 140,355 字节。两个重复试点的统计和样本均逐行相同。
+
+| 计量范围 | R18-1 原幅度 | R18-2 只计自身秩 | R18-3 计入后继 |
+|---|---:|---:|---:|
+| 全部试算，四区间等权 | −0.00070% | −0.02673% | −0.06375% |
+| BasketballPass 最终 307 块 | +0.07114% | −0.02475% | −0.04712% |
+| BQSquare 最终 3,210 块 | +0.07789% | −0.01645% | −0.04188% |
+| 最终 3,517 块合并 | +0.07749% | −0.01695% | −0.04219% |
+
+上表均为竞争后 J，最终块按原 J 总额合并。两条序列在全搜索和最终块上，R18-3 的净降幅均超过 R18-2。最终块的 8 个测点均改善。相对 R18-2，BasketballPass 352–383 在 QP27 净少省 0.150 个等效比特，QP32 持平。R18-3 改动 206 个最终块，155 个变好、51 个变差，估算率降 560.159 位，折算失真升 402.705 位，净降 157.454 等效比特。这两个量仍然属于同一原搜索入口，不能将它们直接计为码流长度。已达到独立复核条件。[全试算](results/r18_lattice/selected8/equal_intervals.csv) · [逐点最终块](results/r18_lattice/selected8/final_writer/points.csv) · [按序列和条带](results/r18_lattice/selected8/final_writer/summary.csv) · [覆盖](results/r18_lattice/selected8/final_writer/coverage.csv)
+
+72 个后继试算的分层见证中，重复三色选择均不能再降低目标。整行或整列联合改动却有 3 个反例。BQSquare 在 QP27 第 117 条见证中，同列的 5、5、3 同时改为 4、4、4，减少 17,600,004 个整数单位，而三项单改分别增加 49,930,957、19,882,555 和 5,180,404。两素材均达到预定的机制筛选条件。对 1,228 条链重算完整 DP，其中 1,100 条另经穷举核对。[原生 TU 见证](results/r18_lattice/line8/samples.csv) · [独立计算](results/r18_lattice/line8/identity.json)
+
+下一项同入口比较取有上述反例的 BasketballPass QP32 和 BQSquare QP27，均为 96–127。依次测试 R18-3、R18-4（同一三选一集合上，三色重复到单点稳定）、R18-5（从 R18-4 出发，只采用降幅最大的一整行或一整列）。R18-4 每轮平手保持当前值，最多检查 64 遍，超限判为未通过。R18-5 先行后列，各自从零开始，同价时保持原链或此前首个改善，链内同价的路径取字典序最小幅度。仍然只输出 Current。除入口和成流验收外，要求 R18-3 与上轮的同点比较完全一致。只有 R18-5 相对 R18-4 在两条素材的全部入口及最终块都严格降低 J，才继续扩大行列试算。
+
+### 12 月 10 日恢复与复算入口
+
+12 月 9 日中断时，行列观察器只完成了部分编译，两个新素材参考点未结束。12 月 10 日将未完成的原始输出和 SHA256 保存到独立恢复目录，重新从对应区间起点编码。三套 R17 发布程序的编解码器和测试可执行文件逐项比对通过。R18 的 8 点 J、写入块和 DP 结果重新从观察日志计算，全部文件一致。[恢复记录](results/r18_lattice/recovery_1210.json)
+
+行列试算单独构建。R18-3 作为原生对照，R18-4、R18-5 以同一遍选择为起点。恢复时对照的估价与样本、原始输出的 TU 数和逐幅系数摘要均须相等。位于一条链外、但紧邻动态变量的下一行或下一列幅度价也计入目标。C++ 在各行列上从后往前求解，Python 按相反次序检查整条链、最终有符号系数和目标差，Lean 重算可达最小值。纯零与没有相邻正值的链在单点稳定后可跳过。[搜索实现](../../scripts/ts_r18/line.h) · [源码和权重身份](results/r18_lattice/line_protocol.json)
+
+下列命令使用本轮冻结程序。若重新构建，可用 `python3 scripts/ts_r18/build.py --prepare --selected --line --probe runs/ts_amp_r18/line_rebuild`，后续同时更换观察器目录和 SHA，使用独立的输出目录。
+
+```bash
+python3 scripts/ts_r17/j_capture.py --probe runs/ts_amp_r18/line_1210 --folder runs/ts_amp_r18/j_lines --digest 560b4328fc9e9bf36ec59efe771b789bb6bc9513d94a1ac3f9b1030b7f4d6989 --case 0
+python3 scripts/ts_r17/j_capture.py --probe runs/ts_amp_r18/line_1210 --folder runs/ts_amp_r18/j_lines --digest 560b4328fc9e9bf36ec59efe771b789bb6bc9513d94a1ac3f9b1030b7f4d6989 --case 5
+python3 scripts/ts_r18/report.py --probe runs/ts_amp_r18/line_1210 --folder runs/ts_amp_r18/j_lines --digest 560b4328fc9e9bf36ec59efe771b789bb6bc9513d94a1ac3f9b1030b7f4d6989 --cases 0 5 --out runs/ts_amp_r18/line_rerun
+python3 scripts/ts_r18/selected_results.py --folder runs/ts_amp_r18/j_lines --panel runs/ts_amp_r18/line_rerun --out runs/ts_amp_r18/line_rerun/final_writer
+python3 scripts/ts_r18/line_screen.py --folder runs/ts_amp_r18/j_lines --panel runs/ts_amp_r18/line_rerun --out runs/ts_amp_r18/line_rerun/chain
+```
+
+原三种方法的完整开发网格使用 `--probe runs/ts_amp_r18/selected`、`--folder runs/ts_amp_r18/j_selected` 和 `--digest 5a668aa5be5091d5afafa73096728bf58b4bb6b921701b049d5bce618d571624`。编号 0–15 对应两个起点、两个素材和四个 QP。独立观察的命令是 `python3 scripts/ts_r18/holdout.py --case 16`，按 16–19 分点。再用同一版 `report.py` 及 `selected_results.py`，观察目录改成 `runs/ts_amp_r18/j_holdout`，汇总编号为 `--cases 16 17 18 19`。
+
 ## 给脚本窗口的交接单
 
 1. 轮次 `ts_r18_lattice`，工程 `HHI_TS_amp_rd`、分支 `codex/ts-amplitude-rd`，从 `d751281` 导出私有源码，复用 `f8e8216` 的同入口检查。方法见本页。
-2. 总开关 `JVET_BJUT_TS_FIXED_PREDICTOR=1`，运行名 `current`。试算顺序为 Current、R18-1 原幅度、R18-2 自身秩、R18-3 含后继、Current。启动核对 `TS_FIXED_PREDICTOR=current` 及 `TS R18 lattice-J=v1`。
+2. 总开关 `JVET_BJUT_TS_FIXED_PREDICTOR=1`，运行名 `current`。试算顺序为 Current、R18-1 原幅度、R18-2 自身秩、R18-3 含后继、Current。启动核对 `TS_FIXED_PREDICTOR=current` 及 `TS R18 lattice-J=v1`。行列组改为 Current、R18-3、R18-4 单点稳定、R18-5 最佳单行或列、Current，另查 `TS R18 line-J=v1`。
 3. 修复 Current 归档 `57cff82d05657681e6ea644447fcb8a72bef791d`。参考沿用 R17 LBeu1 同起点、同 QP 的原生 32 帧回执。私有运行仅用于观测。
-4. LBeu 的 BasketballPass、BQSquare，先 96–127、QP32 两点，满足条件后补 352–383 和 QP27 至 8 点，每点 32 帧。进一步的 QP22/37 按证据与预算另行登记。独立样本为 RaceHorses 160–191 及 BlowingBubbles 256–287，QP27/32，另计四个配对观察点。
+4. LBeu 的 BasketballPass、BQSquare 各 96–127、352–383，QP22/27/32/37 共 16 点，每点 32 帧。独立样本为 RaceHorses 160–191 及 BlowingBubbles 256–287，QP27/32，另计四个配对观察点。行列组仅 BasketballPass QP32 与 BQSquare QP27 的 96–127 两点。
 5. 私有 EncoderApp 加原版 DecoderApp。记录 J、估算率、实际失真、进入与退出竞争次数、修改幅度数、后继引起的选择改变、有限样本和双端校验。最终亮度追踪版另查 `TS R18 selected-Y=v1`，每程序至多 32 个逐图摘要和 12 个分类行。共享既定六个编码核。压缩日志并复用原始码流。
 6. 分点、条带类型与亮度调用位置汇总，同目录带回指纹、回执和 Lean 重放结果。观察时间单列。
 7. 本地分阶段验收，原始位置 `runs/ts_amp_r18`，与 R17 实编分开。脚本窗口请回复最小复制清单、无参数运行与汇总命令、输出位置和实际验证结果。

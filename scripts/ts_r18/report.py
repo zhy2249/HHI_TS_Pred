@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ts_r17'))
 import j_results
 from verify import ENV, LEAN, verify_theorems
 from build import METHODS, digest
+from line_build import ARMS
 
 
 def replay(traces):
@@ -15,13 +16,15 @@ def replay(traces):
 
 
 def verify_lattice(methods, totals, traces):
-    if methods != METHODS or not traces:
+    if methods not in (METHODS,ARMS) or not traces:
         raise ValueError('missing lattice study')
     rows = [totals[m, 'all'] for m in methods]
     if len({r['regular_price_calls'] for r in rows}) != 1:
         raise ValueError('different initial nonzero support between trials')
-    if any(r['estimated_gt1'] for r in rows[:2]) or not rows[2]['estimated_gt1']:
+    if (methods==METHODS and any(r['estimated_gt1'] for r in rows[:2])) or not rows[2]['estimated_gt1']:
         raise ValueError('wrong child-price control')
+    if methods==ARMS and any(len({r[key] for r in rows})!=1 for key in ('swapped_prices','estimated_gt1')):
+        raise ValueError('line refinements did not share a common first sweep')
     names = ['exact_exchange', 'legal', 'minimum', 'offset', 'inverse_range',
              'price_bound', 'distortion_bound', 'accumulator_bound',
              'child_difference', 'adjustment_exact', 'stencil_choice', 'three_colors',

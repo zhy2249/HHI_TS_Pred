@@ -1,0 +1,60 @@
+{
+  "start": "2026-12-10T11:07:04+08:00",
+  "first_deadline": "2026-12-10T12:13:44+08:00",
+  "service_limit": "2026-12-10T14:18:44+08:00",
+  "active_workers": 6,
+  "first_rechecked": 82,
+  "remaining_public": [
+    30,
+    48
+  ],
+  "second_minutes": 120,
+  "held": [
+    16,
+    17,
+    18,
+    19
+  ],
+  "partial_record": "aff979abf86f7569c70a9876b9eaece5eb34bf28ea06591f53c768e808a4494b",
+  "latest_partial_write": "2026-12-09T14:54:53+08:00",
+  "partial_files": 18,
+  "first_qp32_holdout": [
+    16,
+    17
+  ],
+  "second_qp27_holdout": [
+    18,
+    19
+  ],
+  "line_development": [
+    0,
+    5
+  ],
+  "additional_selected": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "resume": "runs/ts_amp_r17/recovery_1210",
+  "origin": "8d08c5a190b34261b12c5874c65b71844ef3a25e",
+  "current_anchor": "57cff82d05657681e6ea644447fcb8a72bef791d",
+  "verified_before_resuming": {
+    "R17": 82,
+    "R18": 8
+  },
+  "selected_identity": "4158d6f2f3bec345df4829716dd7ed9ee7e8b874735e8042434dde1a4fc6e6a9",
+  "chain_identity": "fe4feefc4e0d8d85f009829d95f15649e3ad2b2856f560e4a3ab84f330b9cbcf",
+  "partial_data": [
+    "runs/ts_amp_r17/r17_price_quant/s0096/BQSquare_q22",
+    "runs/ts_amp_r17/r17_price_quant/s0352/BasketballPass_q22",
+    "runs/ts_amp_r17/r17_quant/s0096/BQSquare_q22",
+    "runs/ts_amp_r17/r17_quant/s0352/BasketballPass_q22",
+    "runs/ts_amp_r18/holdout/current/s0160/RaceHorses_q32",
+    "runs/ts_amp_r18/holdout/current/s0256/BlowingBubbles_q32"
+  ]
+}

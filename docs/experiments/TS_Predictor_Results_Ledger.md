@@ -24,6 +24,8 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 
 ## 2026-12-09 · R17 独立 32 帧区间
 
+R17-2、R17-5 单独语法对照均已完成 16/16 个实测点。LBeu，BasketballPass 和 BQSquare 各 96–127、352–383，QP22/27/32/37。四段等权 Y/U/V/6:1:1 依次为 −0.14948%/−0.01866%/+1.94785%/+0.12904% 和 −0.20239%/−0.94849%/+1.77473%/−0.04851%。共用 16 个原生 Current，补点 0。首份复算位于 `runs/ts_amp_r17/syntax_checked`。[配置与版本](results/r17_binary/catalog.json)
+
 修复版 Current，LBeu，BasketballPass 和 BQSquare 的 96–127、352–383 源帧各自独立启动，QP 22、27、32、37。实测 16/16，独立第二程序读回 512/512 幅。新方案的计算参考为匹配区间的实测 Current，编码矩阵、预检和正式全长结果分别登记。[原始比特、质量、时间与程序指纹](results/r17_binary/anchor_32/rd_points.csv) · [第二程序读回](results/r17_binary/cross_anchor/streams.csv) · [输入身份](results/r17_binary/windows.json) · [组别与范围](results/r17_binary/catalog.json)
 
 R17-1、R17-4 联合方案，各新增 16 个 32 帧实测点，独立源区间 96–127 及 352–383。R17-1 的 Y/U/V/6:1:1 分别为 −0.18018%/+1.09901%/+1.89126%/+0.23865%，R17-4 为 +0.02032%/−0.65876%/−0.06167%/−0.07481%。分别改善 1/4、2/4 窗口。[工作点与程序](results/r17_binary/joint_comparison/rd_points.csv) · [曲线、分量与开销](results/r17_binary/joint_comparison/windows.csv) · [单点替换](results/r17_binary/joint_comparison/qp_bdrate.csv)

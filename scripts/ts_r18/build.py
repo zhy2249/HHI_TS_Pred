@@ -67,10 +67,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--prepare', action='store_true')
     parser.add_argument('--selected', action='store_true', help='Trace ownership through final Writer selection')
+    parser.add_argument('--line', action='store_true', help='Compare initial, stationary and coupled trials')
     parser.add_argument('--probe', type=Path, default=PROBE)
     parser.add_argument('--jobs', type=int, choices=(1, 2), default=2)
     args = parser.parse_args()
     folder = args.probe.resolve()
+    if args.line and (not args.selected or folder == RAW/'selected'):
+        parser.error('line search needs --selected and its own --probe')
     if args.selected and folder == PROBE:
         parser.error('use a separate --probe for the selected-TU diagnostic')
     if args.prepare:
@@ -83,10 +86,15 @@ def main():
         raise ValueError('selected-TU study and private build directory differ')
     header = folder / 'src/source/Lib/CommonLib/TsR18Lattice.h'
     shutil.copyfile(HERE / 'lattice.h', header)
+    methods=METHODS
+    if args.line:
+        from line_build import ARMS, extend
+        methods=ARMS
+        extend(folder)
     j_build.build(folder, args.jobs, False, selected if args.selected else None)
     sha = digest(folder / 'build/bin/EncoderApp')
     tag = folder / sha
-    record = dict(encoder=sha, banner=PROGRAM, methods=METHODS, base=j_build.SOURCE,
+    record = dict(encoder=sha, banner=PROGRAM, methods=methods, base=j_build.SOURCE,
                   lattice=digest(header), recipe=digest(Path(__file__)),
                   owner=digest(HERE.parent / 'ts_r17/j_probe.h'),
                   observer_recipe=digest(Path(j_build.__file__)))
@@ -96,6 +104,9 @@ def main():
             'CommonLib/Unit.h', 'CommonLib/Unit.cpp', 'CommonLib/TrQuant.cpp',
             'EncoderLib/TsR18Selected.h', 'EncoderLib/R17OwnerProbe.h')}
         record['selected_recipe'] = digest(HERE / 'selection.py')
+    if args.line:
+        record['line']=digest(HERE/'line.h')
+        record['line_recipe']=digest(HERE/'line_build.py')
     identity = tag / 'lattice.json'
     if not identity.exists():
         with identity.open('x') as stream:

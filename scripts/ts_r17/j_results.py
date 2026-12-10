@@ -166,6 +166,8 @@ def main(lattice=None):
     # visits, amplitude edits and changed decisions due to child costs.
     labels={} if lattice is None else dict(regular_price_calls='positive_sites',
                  swapped_prices='amplitude_edits',estimated_gt1='child_decisions')
+    if 'line' in source.get('lattice',{}):
+        labels.update(swapped_prices='first_sweep_edits',estimated_gt1='first_sweep_child_decisions')
     def write_metrics(path,rows):
         write_csv(path,[{labels.get(k,k):v for k,v in r.items()} for r in rows])
     args.out.mkdir(parents=True)

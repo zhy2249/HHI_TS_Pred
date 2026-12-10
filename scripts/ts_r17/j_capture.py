@@ -19,6 +19,7 @@ ALL_CASES=CASES+FORWARD
 BANNER='TS R17 owner-J=v1; commit=current; collect=1,4,7; owners=0..5'
 LATTICE_BANNER='TS R18 lattice-J=v1; commit=current; collect=1,2,3; owners=0,4; Y'
 WRITER_BANNER='TS R18 selected-Y=v1; source=Current; stats=final-writer'
+LINE_BANNER='TS R18 line-J=v1; commit=current; collect=3,4,5'
 
 
 def identifier(binary):
@@ -28,6 +29,8 @@ def identifier(binary):
     spec=json.loads(path.read_text())
     if spec['banner']!=LATTICE_BANNER or spec['encoder']!=sha(binary) or spec['base']!=SOURCE:
         raise ValueError('lattice observer identity')
+    if 'line' in spec:
+        return LINE_BANNER
     return WRITER_BANNER if 'selected' in spec else LATTICE_BANNER
 
 
@@ -114,6 +117,8 @@ def capture(folder,binary,case):
         raise ValueError('missing or excessive lattice traces')
     if WRITER_BANNER in text and (text.count('@R18P ')!=32 or text.count('@R18Y ')!=12):
         raise ValueError('missing or excessive Writer summary')
+    if LINE_BANNER in text and (text.count('@R18D ')!=text.count('@R18T ') or text.count('@R18C ')!=1):
+        raise ValueError('incomplete line search samples')
     with dec.open('x') as log:
         subprocess.run([decoder,'-b',stream,'-dph','1','-o',''],cwd=ROOT,env=env,stdout=log,
                        stderr=subprocess.STDOUT,check=True)

@@ -1,0 +1,15 @@
+{
+  "source": "4158d6f2f3bec345df4829716dd7ed9ee7e8b874735e8042434dde1a4fc6e6a9",
+  "statements": [
+    "'TSPred.R18.Line.interaction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R18.Line.cell_of' does not depend on any axioms",
+    "'TSPred.R18.Line.best_le' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R18.Line.attained' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R18.Line.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "spec": "048b6107aefe8678f5876557421cced954f257a08fd786c91128e4cdfed306d6",
+  "replay": "3c372a1ca7c5ecfbc99e503fc05f28c6a4cf0319c1c80364b1b5fd572e95604f",
+  "checked": "PASS 72 1228 23476546",
+  "corrupt_gain": "rejected",
+  "energy_unit": "1/(256*32768) bit equivalent"
+}

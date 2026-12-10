@@ -25,7 +25,7 @@ def rice_length(v, k):
     return 6 + k + 2*((q-4).bit_length()-1)
 
 
-def evaluate(record, traces):
+def evaluate(record, traces, observed=None):
     arm, w, h, rice, _, _, _, _, weight, _, _, native = record[:12]
     assert arm==3 and len(record)==28+8*w*h
     prices = record[12:28]
@@ -102,6 +102,7 @@ def evaluate(record, traces):
     witness = []
     exact_checks = 0
     gains = []
+    best_line = -1
     for length,number,stride,step in [(w,h,1,w),(h,w,w,1)]:
         for line in range(number):
             path = [line*step+i*stride for i in range(length)]
@@ -137,18 +138,50 @@ def evaluate(record, traces):
                 exact_checks+=1
             if improved<best:
                 best=improved
+                best_line=len(gains)-1
                 witness=[(p,q[p],b) for p,b in zip(path,values) if q[p]!=b]
     if best<stable and len(witness)<2:
         raise ValueError('spurious trap')
     individual = [local(q,p,b)-local(q,p,a) for p,a,b in witness]
     if any(delta<0 for delta in individual):
         raise ValueError('an isolated step was beneficial at the coordinate minimum')
+    if observed is not None:
+        expected=[passes,best_line,stable-best]
+        final=q.copy()
+        for p,a,b in witness:
+            final[p]=b
+        for p,site in enumerate(sites):
+            sign=-1 if site[3]<0 else 1
+            expected.extend([sign*q[p],sign*final[p]])
+        if observed!=expected:
+            raise ValueError('native line recurrence or reconstruction mismatch')
     traces.append([*record,*q,*gains])
     return dict(positions=len(q),passes=passes,initial_gain=first,
                 extra_coordinate_gain=energy(start)-stable,additional_line_gain=stable-best,
                 exhaustive_lines=exact_checks,changed_positions=len(witness),
                 individual_costs=' '.join(map(str,individual)),
                 change=' '.join(f'{p}/{a}/{b}' for p,a,b in witness))
+
+
+def verify_parent(block, text):
+    source=RAW/'j_selected'/block.name
+    old=json.loads((source/'ok.json').read_text())
+    path=source/old['attempt']/'encode.log.gz'
+    if old['encode_log']!=digest(path):
+        raise ValueError('changed first-sweep control')
+    def control(lines,m):
+        matching=[]
+        for line in lines.splitlines():
+            if line.startswith(('@R17JV ','@R18P ')):
+                matching.append(line)
+            if line.startswith(('@R17JS ','@R17JW ','@R18Y ')):
+                label,method,rest=line.split(' ',2)
+                if method==m:
+                    matching.append((label,rest))
+        return matching
+    with gzip.open(path,'rt') as stream:
+        if control(stream.read(),'2')!=control(text,'0'):
+            raise ValueError('prior paired J or final-TU ownership changed')
 
 
 def main():
@@ -164,6 +197,8 @@ def main():
         receipts = list(csv.DictReader(stream))
     rows=[]
     traces=[]
+    counts=[]
+    native='line' in identity['build']['lattice']
     samples=0
     for point in receipts:
         seq,skip,qp = [point[key] for key in ('sequence','start','qp')]
@@ -173,13 +208,30 @@ def main():
         if digest(source)!=point['observer_log_sha256']:
             raise ValueError('modified trial log')
         with gzip.open(source,'rt') as stream:
-            for line in stream:
-                if not line.startswith('@R18T '):
-                    continue
-                samples+=1
-                if line.startswith('@R18T 3 '):
-                    record = list(map(int,line.split()[1:]))
-                    rows.append(dict(sequence=seq,start=skip,qp=qp,trace_number=samples,**evaluate(record,traces)))
+            text=stream.read()
+        measured=[]
+        if native:
+            verify_parent(block,text)
+            measured=[list(map(int,s.split()[1:])) for s in text.splitlines() if s.startswith('@R18D ')]
+            [raw]=[s.split()[1:] for s in text.splitlines() if s.startswith('@R18C ')]
+            blocks,repeated,improved,changed,maximum=map(int,raw[:5])
+            if repeated>blocks or improved>blocks or changed<2*improved or maximum>=64:
+                raise ValueError('invalid line activity')
+            counts.append(dict(sequence=seq,start=skip,qp=qp,nonempty_trials=blocks,
+                               changed_by_repetition=repeated,improved_by_line=improved,
+                               line_level_edits=changed,max_repeated_passes=maximum,
+                               coordinate_saving=raw[5],line_saving=raw[6],parent_replayed=True))
+        for line in text.splitlines():
+            if not line.startswith('@R18T '):
+                continue
+            samples+=1
+            if line.startswith('@R18T 3 '):
+                record=list(map(int,line.split()[1:]))
+                observation=measured.pop(0) if native else None
+                rows.append(dict(sequence=seq,start=skip,qp=qp,trace_number=samples,
+                                 **evaluate(record,traces,observation)))
+        if measured:
+            raise ValueError('unmatched line samples')
     if samples!=identity['lattice_audit']['sampled_tus']:
         raise ValueError('Lean sample set is incomplete')
     aggregate = []
@@ -213,6 +265,8 @@ def main():
     (args.out/'identity.json').write_text(json.dumps(info,indent=2)+'\n')
     write_csv(args.out/'samples.csv',rows)
     write_csv(args.out/'summary.csv',aggregate)
+    if counts:
+        write_csv(args.out/'activity.csv',counts)
     print(aggregate)
 
 

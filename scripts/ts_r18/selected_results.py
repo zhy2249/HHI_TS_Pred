@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from build import METHODS, RAW, ROOT, digest
+from line_build import ARMS
 from j_capture import FORWARD, HOLDOUT, WRITER_BANNER
 from results import write_csv
 
@@ -60,7 +61,7 @@ COUNTS = ['tus','edited','better','worse','lost']
 SUMS = ['anchor','rate','raw','gain','harm']
 
 
-def parse(text, original):
+def parse(text, original, methods=METHODS):
     pictures = {}
     groups = {}
     missing = stale = 0
@@ -75,7 +76,7 @@ def parse(text, original):
         elif line.startswith('@R18Y '):
             row = line.split()[1:]
             m, i, o = map(int,row[:3])
-            key = METHODS[m], ('I' if i else 'B'), o
+            key = methods[m], ('I' if i else 'B'), o
             if m not in range(3) or i not in (0,1) or o not in (0,4) or len(row)!=13 or key in groups:
                 raise ValueError('selected trial schema')
             x = Counter(dict(zip(COUNTS,map(int,row[3:8]))))
@@ -86,7 +87,7 @@ def parse(text, original):
     if len(groups)!=12 or pictures!=original:
         raise ValueError('issued luma residuals differ from independent Current decode')
     issued = sum(n for n,h in original.values())
-    for m in METHODS:
+    for m in methods:
         if sum(x['tus'] for (mode,i,o),x in groups.items() if mode==m)!=issued-missing-stale:
             raise ValueError('unaccounted Current trial')
     return groups,dict(issued=issued,missing=missing,stale=stale,matched=issued-missing-stale)
@@ -112,7 +113,8 @@ def main():
         parser.error('use a new destination')
     identity = json.loads((args.panel/'identity.json').read_text())
     binary = identity['build']['lattice']
-    if not binary.get('selected') or tuple(binary['methods'])!=METHODS:
+    methods=tuple(binary['methods'])
+    if not binary.get('selected') or methods not in (METHODS,ARMS):
         raise ValueError('a verified selected-Y report is required')
     data = ROOT/'docs/experiments/results/r17_binary'
     checks = read(data/'anchor_exposure/checks.csv')
@@ -147,10 +149,10 @@ def main():
             text=stream.read()
         if WRITER_BANNER not in text:
             raise ValueError('wrong private mode')
-        group,counts = parse(text,expected)
+        group,counts = parse(text,expected,methods)
         key = dict(sequence=seq,start=start,qp=q)
         coverage.append(dict(**key,**counts,stream=r['current_stream'],reader_log=digest(trace),
-                             repeated_trial_summary=match_pilot(data,r,text)))
+                             repeated_trial_summary=match_pilot(data,r,text) if methods==METHODS else ''))
         by_method = defaultdict(Counter)
         for (m,i,o),x in sorted(group.items()):
             owner_rows.append(dict(**key,method=m,slice_type=i,owner=o,**metrics(x)))

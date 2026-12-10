@@ -1,6 +1,8 @@
 # 实验结果明细
 
-[R17 数学判据与跨区间实验](../TS_Predictor_R17_20261209.md) · [窗口输入身份](r17_binary/windows.json) · [双端实测角色](r17_binary/release.json)
+[R18 邻居反馈与亮度 TS 选择](../TS_Predictor_R18_20261209.md) · [同入口 J 试点](r18_lattice/pilot/windows.csv) · [最终亮度观测器](r18_lattice/selected_protocol.json) · [独立源区间](r18_lattice/holdout.json)
+
+[R17 数学判据与跨区间实验](../TS_Predictor_R17_20261209.md) · [窗口输入身份](r17_binary/windows.json) · [双端实测角色](r17_binary/release.json) · [Current 配对 J](r17_binary/j_full/equal_intervals.csv)
 
 [R16 独立工作树实测与恢复索引](r16_spatial/README.md)含原始日志指纹、开发前缀、正式长度曲线及四点分量计算。
 
