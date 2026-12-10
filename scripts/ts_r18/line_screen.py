@@ -25,7 +25,7 @@ def rice_length(v, k):
     return 6 + k + 2*((q-4).bit_length()-1)
 
 
-def evaluate(record, traces, observed=None):
+def problem(record):
     arm, w, h, rice, _, _, _, _, weight, _, _, native = record[:12]
     assert arm==3 and len(record)==28+8*w*h
     prices = record[12:28]
@@ -76,6 +76,13 @@ def evaluate(record, traces, observed=None):
     first = energy(base)-energy(start)
     if first != -native or first<0:
         raise ValueError('frozen energy disagrees with C++')
+    return w,h,base,start,choices,square,energy,local,factor
+
+
+def evaluate(record, traces, observed=None):
+    w,h,base,start,choices,_,energy,local,factor=problem(record)
+    sites = [record[p:p+8] for p in range(28,len(record),8)]
+    first = energy(base)-energy(start)
     q = start.copy()
     passes = 0
     while True:

@@ -1,0 +1,15 @@
+{
+  "panel": "4158d6f2f3bec345df4829716dd7ed9ee7e8b874735e8042434dde1a4fc6e6a9",
+  "total_colors": 216,
+  "proofs": [
+    "'TSPred.R18.Frontier.prune_sound' depends on axioms: [propext]",
+    "'TSPred.R18.Frontier.prune_covers' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R18.Frontier.equivalent_limits' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R18.Frontier.exact_budget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "passed": false,
+  "corrupt_optimum": "rejected",
+  "spec": "81ce059cba69a6dc5531c8d62a7e6048fc559c856f74e8bf6da468206d280271",
+  "checker": "09fb5beea205e753f465f2a0110d037ead50cfd77d5d87a907f7df668d5d1733",
+  "unit": "1/(256*32768) bit equivalent"
+}
