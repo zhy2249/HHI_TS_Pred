@@ -136,12 +136,24 @@ python3 scripts/ts_r18/line_screen.py --folder runs/ts_amp_r18/j_lines --panel r
 
 在只取一个颜色的范围内，BQSquare 的逐点约束和整组约束都节省 6.42 个等效比特，取消两项分别非正的限制后为 50.46。BasketballPass 对应为 10.85 和 22.21。该约束丢掉了大量降价选择，未达到增设原生试算的条件。这是抽样 TU 的冻结诊断结果。Lean 证明删去被支配状态保持每个给定双重预算和总价阈值下的可行性。[逐组状态](results/r18_lattice/frontier8/colors.csv) · [按 TU 择优](results/r18_lattice/frontier8/samples.csv) · [汇总](results/r18_lattice/frontier8/summary.csv) · [严格预算证明](../../lean/TSPred/Frontier.lean) · [交叉核对](../../scripts/ts_r18/frontier.py)
 
+## 同一语法下各候选的互补性
+
+12 月 10 日，两个独立的 QP32 试点已完成。RaceHorses 160–191 的 41 个最终块中 6 块改善，净降 9.341 个等效比特。BlowingBubbles 256–287 的 388 块中 14 降、5 升，净降 13.828 个。两组共 2,259,957 个原搜索入口，429 个最终亮度块均与独立读码核对。结果暂存 `runs/ts_amp_r18/holdout_32`，QP27 按原计划继续。
+
+R18-3 的开发结果含有 51 次最终块退化。若只在候选严格胜过原 TS 与此前最佳值时计入降幅，R18-3 共有 196.961 个等效比特的下降机会。R18-1 虽然直接替换会使总 J 增加，却有 146.554 个等效比特的下降机会。各方法的机会可能集中在同一批块上。从每个工作点、条带和入口类别分别取最大的下降量相加，可得到逐入口择优的下界。BasketballPass 的这个下界从只看 R18-3 的 11.692 提高至 13.839，BQSquare 从 185.269 提高至 187.541。它表明至少有部分方法互补，具体重合度需要同一次试算收集。[分层总量](results/r18_lattice/selected8/final_writer/owners.csv)
+
+设 p 是在先变换，a 是原始 TS，bᵢ 是三个备选。令 c=min(p,a)，每个方法的可用降幅为 gᵢ=max(0,c−bᵢ)。任意集合 S 的局部降幅为 max({0}∪{gᵢ | i∈S})。新方法的边际贡献为其降幅减当前最大值后的正部。候选越多，边际贡献越小。同一语法且入口相同才允许此比较，所以限定在 R18-1/2/3，排除改变语法的 R17。真正在编码器内仍只重跑并提交 Current，额外统计在内存中计算。
+
+拟在 BasketballPass、BQSquare 各 96–127 的 QP32 和 352–383 的 QP27 对七个非空候选子集同时计量。复用现有参考回执，新增四次影子编码。三个独立方案的逐次 J 摘要和最终选中块统计均须逐行重现。对照每个被测入口中不同候选是否产生相同的完整有符号 q，记录扣除与 Current 重合项后不同候选平面的数量，并核对重复 q 的原生估价、失真、CBF 与 J。这里只计算潜在的重复试算。按最终块和全部试算分别登记，检查另一个方法对 R18-3 的边际收益能否在两个素材都出现。
+
+观察器把三个备选编码为掩码 1、2、4。编号 1 至 7 包含每个非空集合。计量时优先保留已有最优值，再按原幅度、自身映射、含后继顺序严格比较，平手采用先前项。每个进程输出两种范围各七行，按范围、集合与胜出角色至多保存 56 条实际 binary64 样本。统计与原方法不同的唯一系数平面是为了估计可复用的重建次数，实际诊断仍运行全部三种方法。预检确认启动标识，并验证非 Current 调用会被拒绝。Lean 已证明择优结果属于可行集合、代价不高于任何在场项、同价保留、边际递减、重复项无额外贡献以及分层下界。[冻结程序](results/r18_lattice/bank_protocol.json) · [原生比较](../../scripts/ts_r18/bank.h) · [定理](../../lean/TSPred/OfferSet.lean) · [比较结果核验](../../scripts/ts_r18/bank_results.py)
+
 ## 给脚本窗口的交接单
 
 1. 轮次 `ts_r18_lattice`，工程 `HHI_TS_amp_rd`、分支 `codex/ts-amplitude-rd`，从 `d751281` 导出私有源码，复用 `f8e8216` 的同入口检查。方法见本页。
-2. 总开关 `JVET_BJUT_TS_FIXED_PREDICTOR=1`，运行名 `current`。试算顺序为 Current、R18-1 原幅度、R18-2 自身秩、R18-3 含后继、Current。启动核对 `TS_FIXED_PREDICTOR=current` 及 `TS R18 lattice-J=v1`。行列组改为 Current、R18-3、R18-4 单点稳定、R18-5 最佳单行或列、Current，另查 `TS R18 line-J=v1`。
+2. 总开关 `JVET_BJUT_TS_FIXED_PREDICTOR=1`，运行名 `current`。试算顺序为 Current、R18-1 原幅度、R18-2 自身秩、R18-3 含后继、Current。启动核对 `TS_FIXED_PREDICTOR=current` 及 `TS R18 lattice-J=v1`。行列组改为 Current、R18-3、R18-4 单点稳定、R18-5 最佳单行或列、Current，另查 `TS R18 line-J=v1`。组合组复用前三项，另查 `TS R18 subsets=v1`。
 3. 修复 Current 归档 `57cff82d05657681e6ea644447fcb8a72bef791d`。参考沿用 R17 LBeu1 同起点、同 QP 的原生 32 帧回执。私有运行仅用于观测。
-4. LBeu 的 BasketballPass、BQSquare 各 96–127、352–383，QP22/27/32/37 共 16 点，每点 32 帧。独立样本为 RaceHorses 160–191 及 BlowingBubbles 256–287，QP27/32，另计四个配对观察点。行列组仅 BasketballPass QP32 与 BQSquare QP27 的 96–127 两点。
+4. LBeu 的 BasketballPass、BQSquare 各 96–127、352–383，QP22/27/32/37 共 16 点，每点 32 帧。独立样本为 RaceHorses 160–191 及 BlowingBubbles 256–287，QP27/32，另计四个配对观察点。行列组仅 BasketballPass QP32 与 BQSquare QP27 的 96–127 两点。组合组在两条开发素材各取 96–127 QP32 和 352–383 QP27，共四次配对复测。
 5. 私有 EncoderApp 加原版 DecoderApp。记录 J、估算率、实际失真、进入与退出竞争次数、修改幅度数、后继引起的选择改变、有限样本和双端校验。最终亮度追踪版另查 `TS R18 selected-Y=v1`，每程序至多 32 个逐图摘要和 12 个分类行。共享既定六个编码核。压缩日志并复用原始码流。
 6. 分点、条带类型与亮度调用位置汇总，同目录带回指纹、回执和 Lean 重放结果。观察时间单列。
 7. 本地分阶段验收，原始位置 `runs/ts_amp_r18`，与 R17 实编分开。脚本窗口请回复最小复制清单、无参数运行与汇总命令、输出位置和实际验证结果。

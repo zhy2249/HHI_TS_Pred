@@ -34,3 +34,4 @@ public import TSPred.ShadowJ
 public import TSPred.Lattice
 public import TSPred.LineSearch
 public import TSPred.Frontier
+public import TSPred.OfferSet

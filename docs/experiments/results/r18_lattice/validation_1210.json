@@ -1,0 +1,35 @@
+{
+  "tests": [
+    {
+      "log": "lean_1210.log",
+      "command": "lake build",
+      "sha256": "17dfd1db1b86e8d3e5d0cd50794efa9c4f9833d674dffe66062907103cff2f11",
+      "verified_output": "Build completed successfully (4658 jobs).",
+      "status": "pass"
+    },
+    {
+      "log": "verify_off_1210.log",
+      "command": "build/ts_amp_r17_off/bin/TsFixedPredictorTest",
+      "sha256": "149ac18a637114495a965add0c88d013f3942a8518965b703769dc18e49463bd",
+      "verified_output": "PASS: predictor examples/ranges; 64 native scan shapes, 1267924 causal neighbour checks",
+      "status": "pass"
+    },
+    {
+      "log": "verify_fixed_1210.log",
+      "command": "python3 -m unittest discover -s scripts -p test_ts_fixed_batch.py",
+      "sha256": "ad37619266397b1f42178075466b533b8ea8eddffbc7742b65eaee5ab5e33e77",
+      "verified_output": "Ran 21 tests in 0.286s",
+      "status": "pass"
+    },
+    {
+      "log": "verify_ledger_1210.log",
+      "command": "python3 -m unittest discover -s scripts -p test_ts_results_ledger.py",
+      "sha256": "ed689dbea616de8aa665a18dce9c1eda2e6d47a306691e5c4f10feb8deff8005",
+      "verified_output": "Ran 40 tests in 0.044s",
+      "status": "pass"
+    }
+  ],
+  "logs": "runs/ts_amp_r18",
+  "lean_dir": "lean",
+  "off_binary": "f7dd49300550e80e51ca0b013a69dd5a136d7abb9beda033f8f453896e44aa3b"
+}

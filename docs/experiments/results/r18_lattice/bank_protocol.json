@@ -1,0 +1,54 @@
+{
+  "encoder": "50a353b58ea610a158425c502700f27843f646a79423562ae5270cedc2eb61c9",
+  "banner": "TS R18 lattice-J=v1; commit=current; collect=1,2,3; owners=0,4; Y",
+  "methods": [
+    "r18_identity",
+    "r18_local",
+    "r18_children"
+  ],
+  "base": "d751281ccd0be522139075b43005f03fc07d824d",
+  "lattice": "3cc8ae0d10b72562815a110e18873e058e74808e2049bf6d67c88c857bba74e3",
+  "recipe": "0b19b9703117bd9b59adc0d56099129d614a15fa0286bd2c53b1ec1394e02350",
+  "owner": "6802b605e7cde77083ea9f28f2ea4d01ccc9b71010fa29ff7ba2c2ed3cac83c2",
+  "observer_recipe": "04feeedaacfec69b687c99e1dbf2e27c3091e4c8d2b5284689a7735242487888",
+  "selected": {
+    "CommonLib/Unit.h": "92504e8cb12b2933dcf669472999b6990d2c9f3005aaf8564c2667a872f3288d",
+    "CommonLib/Unit.cpp": "d5182680f4c1b62f98fb6d4aa6ff8ad97ee255e0a740198808cd0c227691be55",
+    "CommonLib/TrQuant.cpp": "289f5e300b388604d48fa3a998c4c6ecb43ac99aa84381a4dc9a328630f77f86",
+    "EncoderLib/TsR18Selected.h": "ae21e1d9f8dc236a2f8bb2ba72a35894718e61caf4b71a45926b6234c6b49bb8",
+    "EncoderLib/R17OwnerProbe.h": "e779215d664818cd45280562341dea72fd62dd195e76847feaf7eeacb6f0c49c"
+  },
+  "selected_recipe": "740340c2660360d99716282a6b3d81db01894ce0e1bc30d0ada24fc5caea6698",
+  "bank": "c148b01f26ce5f9e055b08004ffdd50f23b48cce6f27ee501f29fe135c6d00e9",
+  "bank_recipe": "e2b98e70c0c8aca97844ff3c6000de6b09ea829cc94a8e46390d618f305510ec",
+  "build": {
+    "source": "d751281ccd0be522139075b43005f03fc07d824d",
+    "files": {
+      "Lib/CommonLib/TsFixedPrediction.h": "92a52f8c1588cf7b6468b4f8f73de7301381c9e9affb2b723f643917f8ed03b6",
+      "Lib/CommonLib/QuantRDOQ.cpp": "0cb6eddc029a5ef0e44ea6342bae9a6a49147c74a561714b5fce15362ba00aa0",
+      "Lib/EncoderLib/R17OwnerProbe.h": "e779215d664818cd45280562341dea72fd62dd195e76847feaf7eeacb6f0c49c",
+      "Lib/EncoderLib/CABACWriter.cpp": "f3366f68f1cbf6658b80a04ccc047d215b444cd00e96d087265437551f4ad757",
+      "Lib/EncoderLib/InterSearch.cpp": "68e5496575e859809e8e552db16d7ace0697a59c588ff0a5d20a392014c8deaa",
+      "Lib/EncoderLib/IntraSearch.cpp": "78a744ee6134ac3c1c7bc37be35756db7bda5a7c84db137c63ad632787cb9d24",
+      "Lib/EncoderLib/BinEncoder.h": "6459ed13981f60b509678f7c8bd0971261d0c3a749531bc49670dfc6fce265d6",
+      "Lib/EncoderLib/CABACWriter.h": "2d2c9b3c77ae617c69b631126ae656a001529737b1af1dd8098469c024bb170e",
+      "App/EncoderApp/encmain.cpp": "66d425fcd8a3d3224016aae4a47a88ac5303a0401d062e07e492059a4fe640bd"
+    },
+    "encoder_sha256": "50a353b58ea610a158425c502700f27843f646a79423562ae5270cedc2eb61c9",
+    "build_recipe": "04feeedaacfec69b687c99e1dbf2e27c3091e4c8d2b5284689a7735242487888"
+  },
+  "cases": [
+    0,
+    1,
+    6,
+    7
+  ],
+  "frames": 32,
+  "scope": "conditional local prices of all nonempty subsets, always return Current",
+  "alternative_signal_bits": 0,
+  "distinct": "different complete signed plane, excluding Current",
+  "rejected_profile": "r17_price",
+  "previous_record": "selected8",
+  "row_cap": 14,
+  "witness_cap": 56
+}

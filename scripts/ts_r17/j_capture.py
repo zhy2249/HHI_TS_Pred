@@ -20,6 +20,7 @@ BANNER='TS R17 owner-J=v1; commit=current; collect=1,4,7; owners=0..5'
 LATTICE_BANNER='TS R18 lattice-J=v1; commit=current; collect=1,2,3; owners=0,4; Y'
 WRITER_BANNER='TS R18 selected-Y=v1; source=Current; stats=final-writer'
 LINE_BANNER='TS R18 line-J=v1; commit=current; collect=3,4,5'
+BANK_BANNER='TS R18 subsets=v1; commit=current; masks=1..7'
 
 
 def identifier(binary):
@@ -31,6 +32,8 @@ def identifier(binary):
         raise ValueError('lattice observer identity')
     if 'line' in spec:
         return LINE_BANNER
+    if 'bank' in spec:
+        return BANK_BANNER
     return WRITER_BANNER if 'selected' in spec else LATTICE_BANNER
 
 
@@ -119,6 +122,8 @@ def capture(folder,binary,case):
         raise ValueError('missing or excessive Writer summary')
     if LINE_BANNER in text and (text.count('@R18D ')!=text.count('@R18T ') or text.count('@R18C ')!=1):
         raise ValueError('incomplete line search samples')
+    if BANK_BANNER in text and (text.count('@R18B ')!=14 or not 0<text.count('@R18BW ')<=56):
+        raise ValueError('missing or excessive subset summaries')
     with dec.open('x') as log:
         subprocess.run([decoder,'-b',stream,'-dph','1','-o',''],cwd=ROOT,env=env,stdout=log,
                        stderr=subprocess.STDOUT,check=True)
