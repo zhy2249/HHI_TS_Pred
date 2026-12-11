@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 
 from check_bugfix_anchor import check_log
+from ts_durable_result import publish_text,sync_directory,sync_files
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'scripts/HHI测试cfg/LBeu'
@@ -111,8 +112,10 @@ def run_arm(args, start, src, configs, enc, dec, case, *, width=416, height=240,
     record['outputs'] = {name:sha(out/name) for name in ['encode.log','encode.stderr','decode.log','decode.stderr','stream.bin','plan.json']}
     record['pictures'] = len(frames)
     tmp = out/'receipt.json'
-    tmp.write_text(json.dumps(record,indent=2,ensure_ascii=False)+'\n')
+    sync_files(out/name for name in record['outputs'])
+    publish_text(tmp,json.dumps(record,indent=2,ensure_ascii=False)+'\n')
     os.link(tmp,ok)
+    sync_directory(case)
     print(f'validated {ok}',flush=True)
 
 

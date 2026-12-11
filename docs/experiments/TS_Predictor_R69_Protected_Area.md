@@ -36,6 +36,8 @@ taskset -c 0 python3 scripts/ts_r69_full.py point --name BQMall --qp 37 --role c
 python3 scripts/ts_r69_full.py report --out docs/experiments/results/r69_joint/full_bqmall_q37_pair
 ```
 
+可携包的 SHA256 为 08044de67060caac6891784fb9768adf6f511e75189e090703521f60ef22e25a，大小 100,674,640 字节。解包后的 README 说明如何提供 YUV、固定两个程序身份、单点运行和汇总。原始视频由测试机提供。[归档和独立核验](results/r69_joint/portable_handoff/identity.json)
+
 ## 给脚本窗口的交接单
 
 1. ts_r69，重训练 Current 和已冻结的 R48、R61、R65 表。编码参数 TS_R69_MODE 取 0 到 7。

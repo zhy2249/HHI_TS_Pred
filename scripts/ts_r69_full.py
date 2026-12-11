@@ -16,6 +16,7 @@ import tempfile
 import time
 from pathlib import Path
 from check_bugfix_anchor import check_log
+from ts_durable_result import sync_directory,sync_files
 from ts_fixed_analyze import bd_rate
 from ts_fixed_quality_bridge import value
 from ts_r20_results import publish,write_csv
@@ -65,8 +66,17 @@ def prepare(args):
                     encode=[str(d/'EncoderApp'),'-c',str(cfg),'-c',s['sequence_cfg'],'-i',s['source'],'-q',str(qp),
                         '-b','stream.bin','-f',str(s['frames']),'--PrintHexPSNR=1','--SEIDecodedPictureHash=1','--FrameSkip=0','-o',''],
                     decode=[str(d/'DecoderApp'),'-b','stream.bin'],tool_environment={'TS_R69_MODE':'7'} if role=='candidate' else {}))
-    plan=dict(protocol='full_LBeu_R69_v1',candidate=VERSION,candidate_source=git('rev-parse',VERSION+':source'),
-        anchor=SOURCE,anchor_source=git('rev-parse',SOURCE+':source'),programs=signatures,common_cfg=str(cfg),common_sha=sha(cfg),
+    if args.archived_identity:
+        reg=read_meta(args.archived_identity)
+        if (reg['candidate']!=VERSION or reg['anchor']!=SOURCE or reg['programs']!=signatures or
+                sha(args.archived_identity.parent/reg['source_archive'])!=reg['archive_sha'] or
+                any(seq[n]['source_sha']!=v for n,v in reg['video_shas'].items()) or set(reg['video_shas'])!=set(seq)):
+            raise ValueError('portable source, binary or video identity mismatch')
+        candidate_tree,anchor_tree=reg['candidate_source'],reg['anchor_source']
+    else:
+        candidate_tree,anchor_tree=git('rev-parse',VERSION+':source'),git('rev-parse',SOURCE+':source')
+    plan=dict(protocol='full_LBeu_R69_v1',candidate=VERSION,candidate_source=candidate_tree,
+        anchor=SOURCE,anchor_source=anchor_tree,programs=signatures,common_cfg=str(cfg),common_sha=sha(cfg),
         sequences=seq,qp=list(QPS),aggregation='PCHIP per component, then (6Y+U+V)/8; seven sequences equal weight',
         planned_commands=jobs)
     args.root.mkdir(parents=True,exist_ok=True);publish(args.root/'plan.json',json.dumps(plan,indent=2,ensure_ascii=False)+'\n')
@@ -99,12 +109,14 @@ def stage(attempt,job,title,stream,env):
     stream=step/'stream.bin' if title=='encode' else stream
     cmd[cmd.index('-b')+1]=str(stream);log=step/(title+'.log');err=step/(title+'.stderr')
     meta=dict(command=cmd,environment=job['tool_environment'],cwd=job['cwd'],host=socket.gethostname(),affinity=sorted(os.sched_getaffinity(0)))
-    (step/'plan.json').write_text(json.dumps(meta,indent=2)+'\n')
+    publish(step/'plan.json',json.dumps(meta,indent=2)+'\n')
+    sync_directory(attempt)
     with log.open('xb') as fp,err.open('xb') as ep:
         t=cpu();stamp=time.monotonic();subprocess.run(cmd,env=env,cwd=job['cwd'],stdout=fp,stderr=ep,check=True)
         meta['cpu']=cpu()-t;meta['wall']=time.monotonic()-stamp
     check_log(log,job['frames'],title=='decode',job['role']=='candidate')
     paths=[log,err,step/'plan.json']+([stream] if title=='encode' else [])
+    sync_files(paths)
     meta.update(files={str(k.relative_to(attempt)):sha(k) for k in paths},log=str(log.relative_to(attempt)),stream=str(stream.relative_to(attempt)))
     publish(receipt,json.dumps(meta,indent=2)+'\n')
     return meta
@@ -141,7 +153,7 @@ def point(args,plan):
         outputs={**enc['files'],**dec['files'],**{k:sha(sub/k) for k in ('pictures.csv','identity.json','encode_done.json','decode_done.json')}}
         receipt=dict(plan_sha=plan_sha,attempt=sub.name,outputs=outputs,commands=dict(encode=enc['command'],decode=dec['command']),
                      env=job['tool_environment'],host=enc['host'],affinity=enc['affinity'],decoded_hash=checksum,metrics=metrics)
-        file=sub/'receipt.json';publish(file,json.dumps(receipt,indent=2)+'\n');os.link(file,ok)
+        file=sub/'receipt.json';publish(file,json.dumps(receipt,indent=2)+'\n');os.link(file,ok);sync_directory(dest)
 
 
 
@@ -186,6 +198,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=('plan','point','report'))
     p.add_argument('--root',type=Path,default=ROOT/'runs/ts_r69_full_validation');p.add_argument('--videos',type=Path,default=Path('/home/zhy/videos'))
     p.add_argument('--reference',type=Path,default=Path('/home/zhy/HHI/HHI_TS_pred/build/retrained-cabac-20261211-verified/reference-bin'))
+    p.add_argument('--archived-identity',type=Path,help='verified registration accompanying a portable Git source archive')
     p.add_argument('--candidate',type=Path,default=ROOT/'runs/ts_r69/native_v1')
     p.add_argument('--name',choices=sum(PANEL.values(),[]));p.add_argument('--qp',type=int,choices=QPS);p.add_argument('--role',choices=('reference','candidate'))
     p.add_argument('--out',type=Path);a=p.parse_args();a.root=a.root.resolve()

@@ -1,0 +1,16 @@
+{
+  "archive": "/home/zhy/HHI/HHI_TS_decoder_r20/runs/ts_r69/portable_release/r69-full-ce-linux-x86_64.tar.gz",
+  "size": 100674640,
+  "archive_sha": "08044de67060caac6891784fb9768adf6f511e75189e090703521f60ef22e25a",
+  "plan_sha": "696ddaa47b2a8f4e1b2e228a42f60435727cfd2f5d5fe7adb0b934274b33af64",
+  "candidate": "ce7ae78f6fce77a60083dfa8a97404a3a4bd61ba",
+  "anchor": "0b22a341c7b58a517e5e0b04b990b9e24abf59ad",
+  "source_archive": "4b8c2db3f4e4346b54d1ebfec66526a3e957bf1e9a50f2b8298694a96be275fb",
+  "payload_files": 29,
+  "planned_normal_jobs": 56,
+  "formal_points_in_packaging_test": 0,
+  "offline_cmake_configured": true,
+  "verified_decode_frames": 32,
+  "probe_stream": "26d5f800adbe0e46e86fcbb7592c4d98601432333f116684d91f20ea50857af9",
+  "reference_stream": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb"
+}

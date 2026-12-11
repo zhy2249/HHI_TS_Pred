@@ -10,6 +10,13 @@ struct Audit
   int poc=-1;
   std::map<std::array<int,2>,std::array<uint64_t,6>> groups;
   unsigned sampled=0;
+#ifdef TS_R74_STATE
+  std::map<std::array<int,2>,std::array<uint64_t,3>> transitions;
+  void checked(int f,unsigned a,unsigned q)
+  {
+    auto &v=transitions[{poc,f}];++v[0];v[1]+=(a>>6)!=(q>>6);v[2]+=(a>>14)!=(q>>14);
+  }
+#endif
   void begin()
   {
     auto &s=TsR61::observed;if(poc==s.poc)return;
@@ -35,7 +42,14 @@ struct Audit
       std::fprintf(stderr,"R74_V %u %u %llu %llu %u\n",lo,hi,(unsigned long long)previous[i],
                    (unsigned long long)mask,TsSupportWords::population(previous[i]&mask));});
   }
-  ~Audit(){for(const auto &kv:groups){std::fprintf(stderr,"R74_P %d %d",kv.first[0],kv.first[1]);
+  ~Audit(){
+#ifdef TS_R74_STATE
+    for(const auto &item:transitions){
+      const auto &v=item.second;std::fprintf(stderr,"R74_S %d %d %llu %llu %llu\n",item.first[0],item.first[1],
+        (unsigned long long)v[0],(unsigned long long)v[1],(unsigned long long)v[2]);
+    }
+#endif
+    for(const auto &kv:groups){std::fprintf(stderr,"R74_P %d %d",kv.first[0],kv.first[1]);
     for(auto v:kv.second){std::fprintf(stderr," %llu",(unsigned long long)v);}
     std::fputc('\n',stderr);}}
 };

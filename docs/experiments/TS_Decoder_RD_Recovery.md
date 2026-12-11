@@ -2,6 +2,14 @@
 
 研究持续进行。正式目标为重训练 Current 上 LBeu 全帧 C/E 的 6:1:1 ≤ −0.10%，编码、解码时间通常分别 <101%。分量先各算 BD 再加权。当前记录没有经过该轮完整验收的候选。上级 `codex/ts-predictor-retrained-cabac@0b22a341c7b58a517e5e0b04b990b9e24abf59ad` 的编解码源码为 `e25ebd6`。工作树为 `/home/zhy/HHI/HHI_TS_decoder_r20`，本地研究分支为 `codex/ts-decoder-r20`。R19 及其旧基线独立归档。
 
+## 正式验证与恢复
+
+正式验证采用 R69 mode 7，编码器与解码器及 Current 都已封存。运行于 600 帧 BQMall QP37 的本地正式配对属于完整七序列清单。运行主机重启时第一次参考编码只记录到 POC 15，完整阶段回执尚未写出。已保留不完整码流和日志；新进程从第 0 帧恢复正确参考链。完整的既有点逐一重验了真实码流及日志签名。以后首先核对活跃编码进程、文件锁和单阶段回执；完成的编码可直接继续解码。含跨主机启动期的编码计时标记并在同一启动期另行配对。[受影响点和已核验输入](results/r69_joint/recovery/references_after_restart.json) · [不可覆盖写入检查](results/r69_joint/recovery/durable_write.json)
+
+Linux x86-64 可携交接包位于 runs/ts_r69/portable_release/r69-full-ce-linux-x86_64.tar.gz。包含两个正常程序对、配置、源码和全帧入口。已解包核对其 SHA256，从新目录生成 56 个操作点、离线配置源码并独立接收 32 图。该预检单独记账。[归档身份与核验](results/r69_joint/portable_handoff/identity.json) · [完整配置及运行说明](TS_Predictor_R69_Protected_Area.md)
+
+## 研究记录
+
 | 范围 | 实验、结果和恢复依据 |
 |---|---|
 | R20–R23 | [整数幅度秩](TS_Predictor_R20_Interval_Rank.md)、[奇偶机会界](TS_Predictor_R21_Parity_Bound.md)、[J 的映射/遍界/适应分解](TS_Predictor_R22_J_Attribution.md)、[非空条件](TS_Predictor_R23_Nonempty.md) |

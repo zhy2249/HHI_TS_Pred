@@ -1,0 +1,6 @@
+{
+  "concurrent_identical_writers": 120,
+  "conflicting_write_rejected": true,
+  "retained_content": true,
+  "published_after_fsync": true
+}

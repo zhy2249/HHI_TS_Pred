@@ -192,7 +192,21 @@ struct Research : private ProbModelTables
     if(q!=raw)TsWire::trace.offer(f==0?8:4,id,raw,q);
 #endif
 #endif
+#ifdef TS_R74_STATE
+    auto checkModel=m;const auto oldWeight=m.getAdaptRateWeight();
+    const uint16_t midpoint=uint16_t(64*(q>>6)+32);
+    checkModel.setAdaptRateWeight(18);checkModel.setStateUsed({midpoint,midpoint});
+    CHECK(checkModel.state_est()!=(q>>6) || checkModel.mps()!=(q>>14),"wrong actually installed gate interval");
+#endif
     pending=true;const unsigned bit=decoder.decodeBin(id);pending=false;
+#ifdef TS_R74_STATE
+    checkModel.update(bit);checkModel.setAdaptRateWeight(oldWeight);
+    CHECK(checkModel.getState()!=m.getState() || checkModel.getStateUsed()!=m.getStateUsed() ||
+          checkModel.state()!=m.state() || checkModel.getAdaptRateWeight()!=m.getAdaptRateWeight() ||
+          checkModel.getAdaptRateOffset(false)!=m.getAdaptRateOffset(false) || checkModel.getAdaptRateOffset(true)!=m.getAdaptRateOffset(true),
+          "gate changed the next native CABAC model");
+    TsR74::audit.checked(f,raw,q);
+#endif
 #ifdef TS_R68
     if(f==0 && n)TsR68::observed.after(online,base.poc,bit);
 #endif

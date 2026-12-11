@@ -8,6 +8,8 @@ R48 起每个 TransformUnit 为符号概率多保存最多 3×8 个单独字节�
 
 原 TU 对象为 320 字节，打包后为 296 字节。头文件的所有 32 种有效 correction/class 组合及 49 个表示边缘的实际 C++ 长度均经 Lean 核对。对象缩小 7.5% 并不确定整程序的加速。正常联合布局由 a23dcc3 的完整 Git 归档构建，原始输入、归档、CMake 参数和 ELF 签名留在 runs/ts_r73/sealed_both/ok.json。毒化程序另编译一个同 ABI 的 Unit.cpp，保留完整正式程序作为对照。[实测对象大小](results/r73_storage/headers/object_sizes.csv) · [字节整数核验](results/r73_storage/headers/identity.json)
 
+BQSquare QP27 的 32 帧正常编码通过非零尾部毒化验证，输出与相同 R72 整流逐字节完全一致。实际 27,676,606 次 TU/分量复制中有 22,983,837 次有效符号数为零。按原分配需要复制 2,341,844,272 字节，活跃前缀为 46,587,265 字节，减少 2,295,257,007 字节。解码端同窗未进入这两个 TU 复制入口。上述试验含尾部填充，时间只取无诊断的普通程序。[真实复制及整流回执](results/r73_storage/poison_bqsquare/points.csv)
+
 ## 给脚本窗口的交接单
 
 1. ts_r73，沿用 R69/R72 的源码和 SPS 身份，使用 JVET_BJUT_TS_R73_LAYOUT 的低二位登记实现。

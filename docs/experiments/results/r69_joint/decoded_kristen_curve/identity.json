@@ -1,0 +1,9 @@
+{
+  "decoder": "d05d4eea6285cf62ac0d961c8cc47771ba6ab6733599620c58a61380ef51b4fb",
+  "logs": "/home/zhy/HHI/HHI_TS_decoder_r20/runs/ts_r69/receiving",
+  "inputs": {
+    "docs/experiments/results/r69_joint/kristen_middle": "e8f11e5ed53663b895c934a655ff1d1bab671a3b0c58423296fe04a89c44c3c5",
+    "docs/experiments/results/r69_joint/prospective_kristen": "bd0125142ed3f8f6a7f345a995ff0b2ac3fdc084948c40eda5bb0053bbffd142",
+    "docs/experiments/results/r69_joint/panel": "10ef28f205e0fbd123b129167dbaeae8a662bd07ed02f02d2f13089475f6338e"
+  }
+}

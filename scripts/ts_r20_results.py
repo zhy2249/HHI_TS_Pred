@@ -9,6 +9,7 @@ import re
 import subprocess
 
 from check_bugfix_anchor import check_log
+from ts_durable_result import publish_text as publish
 from ts_r20_window import ROOT, WINDOWS, sha
 
 SCALE = 1 << 15
@@ -56,15 +57,6 @@ def with_flag(nal):
         escaped.append(val)
         zeros = zeros+1 if val == 0 else 0
     return nal[:header_len] + escaped
-
-
-def publish(path, content):
-    if path.exists():
-        if path.read_text() != content:
-            raise ValueError(f'use a new result directory for changed data: {path}')
-        return
-    with path.open('x', newline='') as dst:
-        dst.write(content)
 
 
 def write_csv(path, rows):
