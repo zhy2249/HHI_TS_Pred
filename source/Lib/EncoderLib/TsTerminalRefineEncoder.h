@@ -143,7 +143,7 @@ struct Evaluator
     if(!first.hasSigns){selected=&first;return option()!=3;}
     const unsigned count=tu.numPredAreaSigns[c],numFlags=count&65535u;
     uint8_t *signs=tu.getSignsPredArea(c);flags.assign(signs,signs+numFlags);
-#if JVET_BJUT_TS_R48
+#if JVET_BJUT_TS_R48 && !(JVET_BJUT_TS_R73_LAYOUT & 2)
     const auto oldClass=tu.signMarginClass[c];
 #endif
     auto q=tu.getCoeffs(c);
@@ -185,7 +185,7 @@ struct Evaluator
     {
       for(auto &e:proposal.edits)std::swap(q.buf[e.first],e.second);
       std::copy(flags.begin(),flags.end(),signs);tu.numPredAreaSigns[c]=count;selected=&first;
-#if JVET_BJUT_TS_R48
+#if JVET_BJUT_TS_R48 && !(JVET_BJUT_TS_R73_LAYOUT & 2)
       tu.signMarginClass[c]=oldClass;
 #endif
     }

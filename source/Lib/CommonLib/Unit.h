@@ -39,6 +39,7 @@
 #define __UNIT__
 
 #include "CommonDef.h"
+#include "TsSignStorage.h"
 #include "Common.h"
 #include "Mv.h"
 #include "MotionInfo.h"
@@ -625,7 +626,17 @@ struct TransformUnit : public UnitArea
   std::array<TsTerminalSign::Trial,MAX_NUM_TBLOCKS> terminalTrial;
 #endif
 #if JVET_BJUT_TS_R48
+#if !(JVET_BJUT_TS_R73_LAYOUT & 2)
   std::array<std::array<uint8_t,SIGN_PRED_MAX_NUM>,MAX_NUM_TBLOCKS> signMarginClass{};
+#endif
+  uint8_t storedSignClass(CompID c,unsigned index) const
+  {
+#if (JVET_BJUT_TS_R73_LAYOUT & 2)
+    return uint8_t(TsSignStorage::classOf(getSignsPredArea(c)[index]));
+#else
+    return signMarginClass[c][index];
+#endif
+  }
 #endif
   std::pair<int8_t, int8_t> derivedIntraDirsLuma;
   int8_t                    derivedIntraDirChroma;

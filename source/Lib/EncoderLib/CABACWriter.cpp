@@ -3644,8 +3644,8 @@ void CABACWriter::deferredCtuSigns(CodingStructure &cs,const UnitArea &area)
 #endif
       const bool larger=k<(tu.numPredAreaSigns[c]>>16);
       const unsigned id=TsSignMargin::ctxId(tu,c,larger);
-      const int h=TsSignMargin::shift(TsSignMargin::family(tu,c,larger),1u<<(n-k),tu.signMarginClass[c][k],TsSignMargin::relative(tu));
-      TsSignMargin::partition(getCtx(),id,h,[&](){m_binEncoder.encodeBin(flags[k],id);return flags[k];});
+      const int h=TsSignMargin::shift(TsSignMargin::family(tu,c,larger),1u<<(n-k),tu.storedSignClass(c,k),TsSignMargin::relative(tu));
+      TsSignMargin::partition(getCtx(),id,h,[&](){const unsigned value=TsSignStorage::bit(flags[k]);m_binEncoder.encodeBin(value,id);return value;});
     }
   };
   const int channels=isChromaEnabled(cs.pcv->chrFormat) && CS::isDualITree(cs)?2:1;
@@ -3749,7 +3749,7 @@ void CABACWriter::residual_coding_sign(const TransformUnit &tu, CompID compID)
 #if JVET_BJUT_TS_R52
       if(k==hidden)continue;
 #endif
-      m_binEncoder.reserveSignBuffer(k<numPredSignsGt1?ctxIdxGt1:ctxIdxEq1).fill(signsPredArea[k]);
+      m_binEncoder.reserveSignBuffer(k<numPredSignsGt1?ctxIdxGt1:ctxIdxEq1).fill(TsSignStorage::bit(signsPredArea[k]));
     }
   }
   else
@@ -3760,14 +3760,14 @@ void CABACWriter::residual_coding_sign(const TransformUnit &tu, CompID compID)
 #if JVET_BJUT_TS_R52
     if(k==hidden)continue;
 #endif
-    m_binEncoder.encodeBin(signsPredArea[k], ctxIdxGt1);
+    m_binEncoder.encodeBin(TsSignStorage::bit(signsPredArea[k]), ctxIdxGt1);
   }
   for (int k = numPredSignsGt1; k < numPredSigns; k++)
   {
 #if JVET_BJUT_TS_R52
     if(k==hidden)continue;
 #endif
-    m_binEncoder.encodeBin(signsPredArea[k], ctxIdxEq1);
+    m_binEncoder.encodeBin(TsSignStorage::bit(signsPredArea[k]), ctxIdxEq1);
   }
   }
   for (int k = numPredSigns; k < numSignsPredArea; k++)
@@ -3775,7 +3775,7 @@ void CABACWriter::residual_coding_sign(const TransformUnit &tu, CompID compID)
 #if JVET_BJUT_TS_R52
     if(k==hidden)continue;
 #endif
-    m_binEncoder.encodeBinEP(signsPredArea[k]);
+    m_binEncoder.encodeBinEP(TsSignStorage::bit(signsPredArea[k]));
   }
 }
 

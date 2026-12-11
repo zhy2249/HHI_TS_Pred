@@ -70,6 +70,15 @@
 #define JVET_BJUT_TS_FIXED_PREDICTOR                       1
 #endif
 // R24 entropy-only TS correction. Group / coefficient bits are independently signalled in the SPS.
+#ifndef JVET_BJUT_TS_R73_LAYOUT
+#define JVET_BJUT_TS_R73_LAYOUT 0
+#endif
+#ifndef JVET_BJUT_TS_R73_AUDIT
+#define JVET_BJUT_TS_R73_AUDIT 0
+#endif
+#if JVET_BJUT_TS_R73_LAYOUT < 0 || JVET_BJUT_TS_R73_LAYOUT > 3
+#error "R73 sign storage layout must be in 0..3"
+#endif
 #ifndef JVET_BJUT_TS_R72
 #define JVET_BJUT_TS_R72 0
 #endif

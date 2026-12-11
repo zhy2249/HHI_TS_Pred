@@ -2236,10 +2236,21 @@ bool TrQuant::prdCoeffSigns(TransformUnit &tu, const CompID compID, const std::v
     const bool   predSign    = bestPattern & signMask;
     resiSign                 = predSign ^ realSign;
 #if JVET_BJUT_TS_R48
-    if(TsSignMargin::enabled(tu,resCompID))
-      tu.signMarginClass[resCompID][signIdx]=uint8_t(TsSignMargin::scratch.confidence(sgnPrdCosts,base,signMask*2,TsSignMargin::family(tu,resCompID,std::abs(int(qIndex))>1),TsSignMargin::relative(tu),bestPattern));
+    unsigned cls=0;
+    if(TsSignMargin::enabled(tu,resCompID)){
+      cls=TsSignMargin::scratch.confidence(sgnPrdCosts,base,signMask*2,TsSignMargin::family(tu,resCompID,std::abs(int(qIndex))>1),TsSignMargin::relative(tu),bestPattern);
+#if !(JVET_BJUT_TS_R73_LAYOUT & 2)
+      tu.signMarginClass[resCompID][signIdx]=uint8_t(cls);
 #endif
-    signsPredArea[signIdx++] = resiSign;
+    }
+#if (JVET_BJUT_TS_R73_LAYOUT & 2)
+    signsPredArea[signIdx++]=TsSignStorage::pack(resiSign,cls);
+#else
+    signsPredArea[signIdx++]=resiSign;
+#endif
+#else
+    signsPredArea[signIdx++]=resiSign;
+#endif
     numGt1 += abs(qIndex) > 1;
     if (realSign)
     {
@@ -2289,7 +2300,7 @@ bool TrQuant::recCoeffSigns(TransformUnit &tu, const CompID compID, const std::v
     CoeffBuf qIndexBuf = tu.getCoeffs(resCompID);
     for (size_t k = maxNumPredSigns; k < predSignPositions.size(); k++)
     {
-      if (signsPredArea[k])
+      if (TsSignStorage::bit(signsPredArea[k]))
       {
         TCoeff &qIndex = qIndexBuf.at(predSignPositions[k]);
 #if (REUSE_CU_RESULTS && !SKIP_SIGN_PREDICTION_IN_REUSE_CU)
@@ -2336,7 +2347,7 @@ bool TrQuant::recCoeffSigns(TransformUnit &tu, const CompID compID, const std::v
     else
 #endif
     {
-      resiSign=signsPredArea[signIdx++];
+      resiSign=TsSignStorage::bit(signsPredArea[signIdx++]);
     }
     const bool realSign = predSign ^ resiSign;
     if (realSign)

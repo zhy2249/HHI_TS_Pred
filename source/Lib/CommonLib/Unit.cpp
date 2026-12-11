@@ -953,6 +953,38 @@ void TransformUnit::init(TCoeff **coeffs, uint8_t **signsPredArea, EnumArray<Pel
   }
 }
 
+#if JVET_BJUT_TS_R73_AUDIT
+namespace {
+struct CopyAudit
+{
+  uint64_t totals[2][4]{};
+  bool poison=std::getenv("TS_R73_POISON")!=nullptr;
+  ~CopyAudit(){
+    for(unsigned k=0;k<2;++k)std::fprintf(stderr,"R73_COPY %u %llu %llu %llu %llu %zu\n",k,
+      (unsigned long long)totals[k][0],(unsigned long long)totals[k][1],(unsigned long long)totals[k][2],
+      (unsigned long long)totals[k][3],sizeof(TransformUnit));
+  }
+};
+thread_local CopyAudit copyAudit;
+}
+#endif
+#if JVET_BJUT_TS_R73_LAYOUT || JVET_BJUT_TS_R73_AUDIT
+static void copyStoredSigns(unsigned site,const uint8_t *src,uint8_t *dst,unsigned area,uint32_t count)
+{
+  const unsigned live=TsSignStorage::live(area,count);
+#if JVET_BJUT_TS_R73_AUDIT
+  auto &v=copyAudit.totals[site];++v[0];v[1]+=area;v[2]+=live;v[3]+=live==0;
+  if(copyAudit.poison)std::fill(dst+live,dst+area,uint8_t(0xa5));
+#else
+  (void)site;
+#endif
+#if (JVET_BJUT_TS_R73_LAYOUT & 1)
+  if(live)std::copy_n(src,live,dst);
+#else
+  (void)live;std::copy_n(src,area,dst);
+#endif
+}
+#endif
 TransformUnit &TransformUnit::operator=(const TransformUnit &other)
 {
   CHECK(chromaFormat != other.chromaFormat, "Incompatible formats");
@@ -971,7 +1003,11 @@ TransformUnit &TransformUnit::operator=(const TransformUnit &other)
     }
     if (m_signsPredArea[i] && other.m_signsPredArea[i] && m_signsPredArea[i] != other.m_signsPredArea[i])
     {
+#if JVET_BJUT_TS_R73_LAYOUT || JVET_BJUT_TS_R73_AUDIT
+      copyStoredSigns(0,other.m_signsPredArea[i],m_signsPredArea[i],area,other.numPredAreaSigns[i]);
+#else
       std::copy_n(other.m_signsPredArea[i], area, m_signsPredArea[i]);
+#endif
     }
 
     cbf[i]              = other.cbf[i];
@@ -990,7 +1026,7 @@ TransformUnit &TransformUnit::operator=(const TransformUnit &other)
 #if JVET_BJUT_TS_R52_AUDIT
     terminalTrial[i]=other.terminalTrial[i];
 #endif
-#if JVET_BJUT_TS_R48
+#if JVET_BJUT_TS_R48 && !(JVET_BJUT_TS_R73_LAYOUT & 2)
     signMarginClass[i]=other.signMarginClass[i];
 #endif
 #if JVET_BJUT_TS_FIXED_PREDICTOR
@@ -1039,7 +1075,11 @@ void TransformUnit::copyComponentFrom(const TransformUnit &other, const CompID i
   }
   if (m_signsPredArea[i] && other.m_signsPredArea[i] && m_signsPredArea[i] != other.m_signsPredArea[i])
   {
+#if JVET_BJUT_TS_R73_LAYOUT || JVET_BJUT_TS_R73_AUDIT
+    copyStoredSigns(1,other.m_signsPredArea[i],m_signsPredArea[i],area,other.numPredAreaSigns[i]);
+#else
     std::copy_n(other.m_signsPredArea[i], area, m_signsPredArea[i]);
+#endif
   }
 
   const ChannelType chType = toChannelType(i);
@@ -1072,7 +1112,7 @@ void TransformUnit::copyComponentFrom(const TransformUnit &other, const CompID i
 #if JVET_BJUT_TS_R52_AUDIT
     terminalTrial[i]=other.terminalTrial[i];
 #endif
-#if JVET_BJUT_TS_R48
+#if JVET_BJUT_TS_R48 && !(JVET_BJUT_TS_R73_LAYOUT & 2)
     signMarginClass[i]=other.signMarginClass[i];
 #endif
 #if JVET_BJUT_TS_FIXED_PREDICTOR
