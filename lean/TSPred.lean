@@ -22,3 +22,6 @@ public import TSPred.RateTree
 public import TSPred.RegionDC
 public import TSPred.LatticeConsensus
 public import TSPred.SupportExtent
+public import TSPred.QuantCentroid
+public import TSPred.DQHazard
+public import TSPred.CosetCentroid

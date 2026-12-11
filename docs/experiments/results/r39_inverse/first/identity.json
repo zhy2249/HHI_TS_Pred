@@ -1,0 +1,79 @@
+[
+  {
+    "sequence": "BasketballPass",
+    "qp": 27,
+    "start": 96,
+    "lean": "native_signed_levels=120 reconstructed_pixels=80",
+    "anchor": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "decoder": "5dfca4be3efbad2b806a6b0ef127967bb4a34b8969030015ffed3901377675c3",
+    "trace": "753c8c00af834b2f9971d4abdfd4489a733f3ac69d39feff98bc56fa8b5f6696",
+    "matched_pre_samples": 663328,
+    "lambda_receipt": "d8631b38cae1766930fc182ff0d9f51844f92b6ca4860073c1884d88050a6d9a"
+  },
+  {
+    "sequence": "BQSquare",
+    "qp": 27,
+    "start": 96,
+    "lean": "native_signed_levels=120 reconstructed_pixels=80",
+    "anchor": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "decoder": "5dfca4be3efbad2b806a6b0ef127967bb4a34b8969030015ffed3901377675c3",
+    "trace": "c937ae087fd90dd5d4b01c55cd49c66e4756ac5091af337d86bf37162c72046a",
+    "matched_pre_samples": 409712,
+    "lambda_receipt": "b25f1566fac5ef474f5a44bc7950a391bb04e028424a0b1668a57ec15a4a9ff9"
+  },
+  {
+    "sequence": "PartyScene",
+    "qp": 27,
+    "start": 96,
+    "lean": "native_signed_levels=120 reconstructed_pixels=80",
+    "anchor": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "decoder": "5dfca4be3efbad2b806a6b0ef127967bb4a34b8969030015ffed3901377675c3",
+    "trace": "d9d568315602ec7c683724aa1ce6e7113954ef0a0a45abef8f30c62ab74b641d",
+    "matched_pre_samples": 3235024,
+    "lambda_receipt": "1c3e87bdda874b8b0a4425423904a266dd9c209848da4e1f01986efd1bb5a432"
+  },
+  {
+    "sequence": "Johnny",
+    "qp": 32,
+    "start": 192,
+    "lean": "native_signed_levels=90 reconstructed_pixels=60",
+    "anchor": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "decoder": "5dfca4be3efbad2b806a6b0ef127967bb4a34b8969030015ffed3901377675c3",
+    "trace": "828aef8fe049918dfd21d9e2ee2b66b6fee660f210df2baeeab85c2098de3bfd",
+    "matched_pre_samples": 1932720,
+    "lambda_receipt": "814e1161153ca3a005759b1003af92deba274248fcb0b223241778bba8d6bf7a"
+  },
+  {
+    "sequence": "BQMall",
+    "qp": 32,
+    "start": 256,
+    "lean": "native_signed_levels=95 reconstructed_pixels=64",
+    "anchor": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "decoder": "5dfca4be3efbad2b806a6b0ef127967bb4a34b8969030015ffed3901377675c3",
+    "trace": "66f17c3561aa67d50960d8fae73e4d9c3b5e871fcd40a2ad842f0f4c7772414c",
+    "matched_pre_samples": 1537552,
+    "lambda_receipt": "7f7b465d60cbd960eb0a3d974e7ed2cd7794a3d34beda923a1fa78dc1227339a"
+  },
+  {
+    "sequence": "FourPeople",
+    "qp": 27,
+    "start": 352,
+    "lean": "native_signed_levels=120 reconstructed_pixels=80",
+    "anchor": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "decoder": "5dfca4be3efbad2b806a6b0ef127967bb4a34b8969030015ffed3901377675c3",
+    "trace": "7f882a0d84f152aa560d77f630afeb566b3f4d206b24b790388d7ee2537bae05",
+    "matched_pre_samples": 2467088,
+    "lambda_receipt": "71861b6feff6c2682d70069de75f8b470e1fae963d312ade1046b6347448f0a3"
+  },
+  {
+    "sequence": "KristenAndSara",
+    "qp": 37,
+    "start": 256,
+    "lean": "native_signed_levels=100 reconstructed_pixels=68",
+    "anchor": "edc9d1acc2ee702c4dc1568e5d1a3557ed2d12bad70bf611a96d523ae359e259",
+    "decoder": "5dfca4be3efbad2b806a6b0ef127967bb4a34b8969030015ffed3901377675c3",
+    "trace": "4ee27a1a0c959413bb1d41b66ae1674284c8ec4be907f223f8f2dcdb8a45ef88",
+    "matched_pre_samples": 1250416,
+    "lambda_receipt": "7ae3bdd28f3f741141e0d04ecfacb7b2f32acb457be4b9d16ab7a747c3425462"
+  }
+]

@@ -22,6 +22,9 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-11 · 重训练 Current 的首级系数和实际环路滤波
+R40 四窗固定 q 的分数位代价均为正。R41 真滤波下，七窗偶格内移的归一化 J 为 +0.0666% 至 +0.1745%，奇格外移为 −0.0168% 至 +0.0192%。各分量 SSE、原图码量及真实 λ 有逐图记录。全帧 BD 和正式编解码时间待测。[R39](results/r39_inverse/first/points.csv) · [R40](results/r40_hazard/development/points.csv) · [R41](results/r41_coset/actual_filters/points.csv)
+
 ## 2026-12-11 · R27–R37 局部测量
 
 R29 五个留出点归一化 ΔJ 为 −0.00210% 至 −0.00405%。R33 四个真实 λ 窗口中三个不发送任何块。R36 六个含地址、参数、量化 λ 的局部结果分别为 −0.0414%、+0.0098%、−0.0417%、+0.0009%、+0.0094%、+0.0241%。R37 六个有 λ 的窗口未启用分组权重。完整 C/E 各分量 BD 与正式时间均未测。[R29](results/r29_calibration/heldout/points.csv) · [R33](results/r33_sparse/first/points.csv) · [R36](results/r36_region/first/points.csv) · [R37](results/r37_lattice/first/points.csv)。

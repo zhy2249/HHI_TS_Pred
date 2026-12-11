@@ -1,0 +1,233 @@
+[
+  {
+    "sequence": "BasketballPass",
+    "start": 96,
+    "qp": 27,
+    "role": "even_in",
+    "stream": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "f339c5f052822689023cb7f67571f418d7ca135bf8891f328a9ea2a9378152b8",
+    "trace": "c33d71cbf9032d637373abe5616e9899e7247b773982409edeae0bb29ba1f1ad",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "BasketballPass",
+    "start": 96,
+    "qp": 27,
+    "role": "odd_out",
+    "stream": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "f339c5f052822689023cb7f67571f418d7ca135bf8891f328a9ea2a9378152b8",
+    "trace": "08c7905bd79c383a9d0be5823a5180c65fcef8c9a9a84a000362885bca25de97",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "BasketballPass",
+    "start": 96,
+    "qp": 27,
+    "role": "opposed",
+    "stream": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "f339c5f052822689023cb7f67571f418d7ca135bf8891f328a9ea2a9378152b8",
+    "trace": "9b66ff2df132a5c4dd613adb82061ca2af2d22e3e6ef8ee535d1d7a682a289cc",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "BQSquare",
+    "start": 96,
+    "qp": 27,
+    "role": "even_in",
+    "stream": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "52bdd471ef7426f6ddf5823cfb487af37fe5bcd609154c82a18c09d3904e8aad",
+    "trace": "e2ec630de4fdc5c3d5166a451f921f458851c641a522d6ffd8c44930fb13faf8",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "BQSquare",
+    "start": 96,
+    "qp": 27,
+    "role": "odd_out",
+    "stream": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "52bdd471ef7426f6ddf5823cfb487af37fe5bcd609154c82a18c09d3904e8aad",
+    "trace": "a57045523d35f37c33d67c78344eba677108f0de4f31d746dec357368087f90f",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "BQSquare",
+    "start": 96,
+    "qp": 27,
+    "role": "opposed",
+    "stream": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "52bdd471ef7426f6ddf5823cfb487af37fe5bcd609154c82a18c09d3904e8aad",
+    "trace": "7bbd249faa7dd251780b83d69a8e46742331e57eae648fd98e2550cdba5122d0",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "PartyScene",
+    "start": 96,
+    "qp": 27,
+    "role": "even_in",
+    "stream": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "cae52444e78171fe90d534f3e0c28c43e02ec9853b273e1756a8146385c4e872",
+    "trace": "a2fca3486e000a3b7b13c05bc5c916ef3e2c8710a0ceb611237b82d39bbf4393",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "PartyScene",
+    "start": 96,
+    "qp": 27,
+    "role": "odd_out",
+    "stream": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "cae52444e78171fe90d534f3e0c28c43e02ec9853b273e1756a8146385c4e872",
+    "trace": "4f29dfe4a142e434d058953c9db16e541ec71541d60571200e73b14d1685422a",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "PartyScene",
+    "start": 96,
+    "qp": 27,
+    "role": "opposed",
+    "stream": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "cae52444e78171fe90d534f3e0c28c43e02ec9853b273e1756a8146385c4e872",
+    "trace": "d2653540e00f6646f1b08bd07676220d88abb1d6a572e55a7c6b91503f5e3651",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "Johnny",
+    "start": 192,
+    "qp": 32,
+    "role": "even_in",
+    "stream": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "03687199e47925f1e2a20d8826c5f48b554c687240429ea0a1e7fa1cd5f4136b",
+    "trace": "8f1a52ef24003128cbea6fa4255dfdd86cad0453b1d301f236bfd5402a68781b",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "Johnny",
+    "start": 192,
+    "qp": 32,
+    "role": "odd_out",
+    "stream": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "03687199e47925f1e2a20d8826c5f48b554c687240429ea0a1e7fa1cd5f4136b",
+    "trace": "cdfa31f83eef9015cefd9fd729b377058646d183b64e5a0b4a43e58677979d53",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "Johnny",
+    "start": 192,
+    "qp": 32,
+    "role": "opposed",
+    "stream": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "03687199e47925f1e2a20d8826c5f48b554c687240429ea0a1e7fa1cd5f4136b",
+    "trace": "83d75d2bf9145c34c6c10530561e2753458837b0f16b854e65afc6150e661b45",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "BQMall",
+    "start": 256,
+    "qp": 32,
+    "role": "even_in",
+    "stream": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "b75230dbd9db3b72dda25dbdf08527d2925fce52daf9d555bffc2adfcbf706d6",
+    "trace": "69be5c89ffee69c4996e89f3a50c73f144b8078044710dd8b356d8b178af0c0b",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "BQMall",
+    "start": 256,
+    "qp": 32,
+    "role": "odd_out",
+    "stream": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "b75230dbd9db3b72dda25dbdf08527d2925fce52daf9d555bffc2adfcbf706d6",
+    "trace": "e1269b0e4bb676ddfc68abbc994f520e97012168a79bbf9781906c706849ea4c",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "BQMall",
+    "start": 256,
+    "qp": 32,
+    "role": "opposed",
+    "stream": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "b75230dbd9db3b72dda25dbdf08527d2925fce52daf9d555bffc2adfcbf706d6",
+    "trace": "2f2eee3051d6119ce6cd62885f0648888cf9bde4f1f540c23a7a9c61d099c8b9",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "FourPeople",
+    "start": 352,
+    "qp": 27,
+    "role": "even_in",
+    "stream": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "14b107503441810b31dfc46f55fdc41215693c820a4e248a27dff24a86d2c895",
+    "trace": "00b965b570e32cfa59bec2b44bce61c8d074b11cc06e3d477f2ce75a39f3ddac",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "FourPeople",
+    "start": 352,
+    "qp": 27,
+    "role": "odd_out",
+    "stream": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "14b107503441810b31dfc46f55fdc41215693c820a4e248a27dff24a86d2c895",
+    "trace": "851699b21206227ae09238078fb4a0baa74570f0b409fe5e5209b9f6a8b108db",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "FourPeople",
+    "start": 352,
+    "qp": 27,
+    "role": "opposed",
+    "stream": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "14b107503441810b31dfc46f55fdc41215693c820a4e248a27dff24a86d2c895",
+    "trace": "352a1efdaf3d7e8910d4ac64b851525f4850a3a5542c0d36129afaedca367565",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "KristenAndSara",
+    "start": 256,
+    "qp": 37,
+    "role": "even_in",
+    "stream": "edc9d1acc2ee702c4dc1568e5d1a3557ed2d12bad70bf611a96d523ae359e259",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "6e884ff3e8bb6a9cd3d17a620d4734819e5cd5ff6cc2422580f13516294f234d",
+    "trace": "86e5a224bba4da58a7d182185c288949609d56acee84c5cf3469ee8ee737b278",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "KristenAndSara",
+    "start": 256,
+    "qp": 37,
+    "role": "odd_out",
+    "stream": "edc9d1acc2ee702c4dc1568e5d1a3557ed2d12bad70bf611a96d523ae359e259",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "6e884ff3e8bb6a9cd3d17a620d4734819e5cd5ff6cc2422580f13516294f234d",
+    "trace": "239762da865e28be75c5fc34bca7a4dab9c6df6e3a47249a37cdc8b56fa1da9e",
+    "restored_md5": 32
+  },
+  {
+    "sequence": "KristenAndSara",
+    "start": 256,
+    "qp": 37,
+    "role": "opposed",
+    "stream": "edc9d1acc2ee702c4dc1568e5d1a3557ed2d12bad70bf611a96d523ae359e259",
+    "decoder": "7a94175d29805b1634b8eb9acfc331e97df51b55fbd0f158d99cb9def0244468",
+    "pre_and_final": "6e884ff3e8bb6a9cd3d17a620d4734819e5cd5ff6cc2422580f13516294f234d",
+    "trace": "8a548632cadd4e029ad1affddcd3aa42113a7b38ef5b2aa15d10c6b07a5243b3",
+    "restored_md5": 32
+  }
+]

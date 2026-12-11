@@ -1,0 +1,42 @@
+[
+  {
+    "sequence": "BasketballPass",
+    "start": 96,
+    "qp": 27,
+    "lean": "verified_native_hazards=80",
+    "decoder": "3df0bb4da5bddae76a764c66b04b153b10c900c1347d6327af36594917e361de",
+    "anchor": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "hist": "d8e0fd2beaaa241f5a0af8f05a39198d75789dd28813182baa75be559f1c852c",
+    "trace": "90ee7b58aea4d94b2adffa524690e4476a2da381ae070eb4ce1ff8a6ee7965f2"
+  },
+  {
+    "sequence": "BQSquare",
+    "start": 96,
+    "qp": 27,
+    "lean": "verified_native_hazards=80",
+    "decoder": "3df0bb4da5bddae76a764c66b04b153b10c900c1347d6327af36594917e361de",
+    "anchor": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "hist": "160a0402c05cfb8acb7bc08e62539f5c13648482df2abb2d4da83f83e32aca8e",
+    "trace": "6fb95b67c72d881d736c35b70fb6fed6b7a49c19044810d2243c66d2776f7b1a"
+  },
+  {
+    "sequence": "PartyScene",
+    "start": 96,
+    "qp": 27,
+    "lean": "verified_native_hazards=81",
+    "decoder": "3df0bb4da5bddae76a764c66b04b153b10c900c1347d6327af36594917e361de",
+    "anchor": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "hist": "4ec37a010a3cf98fd241f466bda5d1a95a2570c88b7789d47f4b42aa1b140a9b",
+    "trace": "e5d3ffa4f33a16d40cd654dcd58389436ac73cf7db10a8cf82aaa7f4c13fe0e4"
+  },
+  {
+    "sequence": "Johnny",
+    "start": 192,
+    "qp": 32,
+    "lean": "verified_native_hazards=80",
+    "decoder": "3df0bb4da5bddae76a764c66b04b153b10c900c1347d6327af36594917e361de",
+    "anchor": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "hist": "d04149bd356b33e6dd2b2060a1d0268ea7bbf4402f132083d19c74506e555434",
+    "trace": "e37dd85a060be601b7690664f2b71f81c12839c3aa6bc2002bd309e23488dda1"
+  }
+]

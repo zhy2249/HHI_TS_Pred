@@ -35,7 +35,10 @@ def build_probe(build,work,ordinary=False):
     at('  if (tsAudit) { tsAudit->bin(ctxId,bin,probModel.estFracBits(bin)); }','  TsWire::trace.regular(ctxId,probModel.state(),bin);\n  if (tsAudit) { tsAudit->bin(ctxId,bin,probModel.estFracBits(bin)); }')
     reader=source_text(True,wire=True)
     if ordinary:
-        if ordinary=='endpoint':
+        if ordinary=='dqhazard':
+            from ts_r40_hazard import instrument_reader
+            flag,header,namespace='TS_WIRE_R40','ts_r40_probe.h','TsR40'
+        elif ordinary=='endpoint':
             from ts_r30_endpoint import instrument_reader
             flag,header,namespace='TS_WIRE_R30','ts_r30_endpoint_probe.h','TsR30'
         elif ordinary=='hurdle':
@@ -87,9 +90,9 @@ def add_flags(rbsp,mask,profile):
     if stop<1 or bits[stop-1]!='0':raise ValueError('unexpected reference SPS extension')
     flags=(0x20 if mask&1 else 0)+(0x10 if mask&2 else 0)
     payload=''
-    if profile in ('hurdle','endpoint') and mask&12:
+    if profile in ('hurdle','endpoint','dqhazard') and mask&12:
         flags|=1
-        version={'hurdle':28,'endpoint':30}[profile]
+        version={'hurdle':28,'endpoint':30,'dqhazard':40}[profile]
         payload=f'{version:08b}{(mask>>2)&3:02b}'
     elif profile=='scale':flags+=(0x04 if mask&4 else 0)+(0x02 if mask&8 else 0)
     elif mask&4:flags+=0x08
