@@ -1,5 +1,7 @@
 # 解码端率失真研究 · 当前状态及复现
 
+07:38 主机第三次更换 WSL 内核。已实际恢复四个正式参考点的进程映像，QP37 从第 50 个已记录图像继续、QP32 从第 40 个继续。运行中的加载器、原始 EncoderApp 可执行映射、码流描述符和新编码日志均已核验。QP37 正常候选的旧进程保留了完整的首 64 图双端证明，本次候选也改为可恢复编码。每八分钟更新单点检查点，最多保留两代。正式计时单列。R82 的四个新增区间均已核验，分数价相对 R69 进一步下降。[64 图双端](results/r69_joint/normal_prefixes/bq37_p64/pair.json) · [R82 理论、真实靶值和对照](TS_Predictor_R82_Support_Target.md)
+
 2026-12-12 07:18 本地复核的上级提交为 0b22a34，远端跟踪与本地源码树相同。前一内核留下 BQMall QP37/32/27 的未完成原版编码，按各自正式计划从中取到 160/96/32 个已闭合图。R69 正常候选与正常 Current 的同起点 QP37 前 32 帧已完成实际配对。正式点仍须覆盖各自全长。[正常双端前缀](results/r69_joint/normal_prefixes/bq37_p32/pair.json) · [各 QP 连续区间](TS_Predictor_R76_Continuous_Prefix.md)
 
 长编码现由本机 Windows 的单次前台 WSL 客户端持有。经用户态 DMTCP 4.1.1（e015fca84038a87a21da4b03750ac1e7ade5a1fe）实际检查，官方 BQSquare 编码在第 2 个图像日志后存完整进程，走到第 4 图后停止，恢复到原检查点完成 32 图。完整字节、逐图位数、十六进制 PSNR 和正常 DecoderApp 的全部重建都与独立存档吻合。恢复任务的时间单列，不能用来验收 1% 门槛。已建立 QP37/32/27 各自第一份可恢复的正式参考进程镜像，每点保留最近两代。恢复时先运行 ts_full_live.py，核对进程、程序映射、文件锁、计划及已签回执。[真实中断恢复](results/r69_joint/recovery/encoder_checkpoint.json) · [DMTCP 官方运行约定](https://github.com/dmtcp/dmtcp/blob/4.1.1/QUICK-START.md) · [WSL 进程生命周期](https://learn.microsoft.com/en-us/windows/wsl/systemd/)

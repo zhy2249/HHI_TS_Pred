@@ -22,7 +22,7 @@ from ts_r80_rank import insert_once
 RECORD=struct.Struct('=16i')
 
 
-def collector(work):
+def collector(work,observer_header=None,finish_ctu=False):
     seal=ROOT/'runs/ts_r77/sealed_temporal_only';recipe=json.loads((seal/'ok.json').read_text())
     if recipe['inputs']['revision']!='ea60e53919638d69e015811c2a4af618e0dccb41' or '-DJVET_BJUT_TS_FIXED_PREDICTOR=0' not in recipe['inputs']['compiler_features']:
         raise ValueError('unregistered R69 receive implementation')
@@ -31,19 +31,26 @@ def collector(work):
     native=(common/'TsTemporal.h').read_text()
     header=re.sub(r'^#include "(\w+.h)"',r'#include "CommonLib/\1"',native,flags=re.M)
     header=insert_once(header,'#include <cstdlib>','#include <cstdlib>\n#include <array>\n#include <cstdio>\n#include <unistd.h>')
+    observer_header=observer_header or ROOT/'scripts/ts_r81_transition.h'
     tag='#if JVET_BJUT_TS_R69\ntemplate<class F> inline unsigned onlineSkip'
-    header=insert_once(header,tag,'#include "'+str(ROOT/'scripts/ts_r81_transition.h')+'"\n'+tag)
+    header=insert_once(header,tag,'#include "'+str(observer_header)+'"\n'+tag)
     tag='  gateOverride=TsTemporalOnline::combine(reference,learned,state.skipOuter)+1;'
     header=insert_once(header,tag,tag+'\n  const unsigned selectedTransitionRow=gateOverride-1;')
     tag='  if(band<5)state.evidence[0][band]='
     header=insert_once(header,tag,'  transitionObservation.record(region,band,raw,selectedTransitionRow,value);\n'+tag)
     native_header=w/'Temporal.h';publish(native_header,header)
     def patch(s):
-        return insert_once(s,'#include "CommonLib/TsTemporal.h"',f'#include "{native_header}"')
+        s=insert_once(s,'#include "CommonLib/TsTemporal.h"',f'#include "{native_header}"')
+        if finish_ctu:
+            start=s.index('void CABACReader::coding_tree_unit(');end=s.index('\n}\n',start)
+            if 'return;' in s[start:end] or 'coding_tree(cs, partitioner, cuCtx);' not in s[start:end]:
+                raise ValueError('current CTU completion no longer follows all of its residuals')
+            s=s[:end]+'\n  TsTemporal::transitionObservation.finish();'+s[end:]
+        return s
     exe=w/'DecoderApp'
     if not exe.is_file():build(src,base,w,patch)
     inputs=dict(binary=sha(exe),base=recipe['inputs']['revision'],library=sha(base/'lib/libDecoderLib.a'),
-                reader=sha(w/'CABACReader.cpp'),temporal=sha(native_header),observer=sha(ROOT/'scripts/ts_r81_transition.h'))
+                reader=sha(w/'CABACReader.cpp'),temporal=sha(native_header),observer=sha(observer_header))
     publish(w/'identity.json',json.dumps(inputs,indent=2)+'\n')
     return exe
 

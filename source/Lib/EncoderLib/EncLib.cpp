@@ -1834,6 +1834,12 @@ void EncLib::xInitSPS(SPS &sps)
   CHECK(onlineMask && sps.m_tsTemporalMask,"select one temporal SPS version");
   sps.m_tsOnlineSkip=onlineMask!=0;
   if(onlineMask)sps.m_tsTemporalMask=onlineMask;
+#if JVET_BJUT_TS_R82
+  const unsigned twoReferenceMask=TsTemporal::encodeMask("TS_R82_MODE");
+  CHECK(twoReferenceMask && (!(twoReferenceMask&4) || sps.m_tsTemporalMask),"R82 requires the skip tool and a single temporal version");
+  sps.m_tsTwoReferenceSkip=twoReferenceMask!=0;
+  if(twoReferenceMask){sps.m_tsOnlineSkip=true;sps.m_tsTemporalMask=twoReferenceMask;}
+#endif
 #if JVET_BJUT_TS_R72
   const unsigned relativeMask=TsTemporal::encodeMask("TS_R72_MODE");
   CHECK(relativeMask && sps.m_tsTemporalMask,"select one temporal syntax version");

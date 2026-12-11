@@ -1,0 +1,51 @@
+{
+  "method": "mean of equally weighted smoothed occupancies; direction for skip is sign(k1-k2); native R69 on absent history or equal counts",
+  "eligible": "POC-1 and POC-2 both active, complete, same geometry; k1 != k2",
+  "controls": [
+    "common adjustment",
+    "recent nonzero fraction >= 1/2 on the same sites",
+    "older versus recent occupancy"
+  ],
+  "training": [
+    "BasketballPass_s96_q27",
+    "BQSquare_s96_q27",
+    "PartyScene_s96_q27",
+    "Johnny_s192_q32"
+  ],
+  "report": "d96e89f8fe0d0f091408421b6c96ef06fb083d2964a71ad740ef892945c92439",
+  "collector": "ba7ab7fac2aad1f22f0cbf907a3a8bbe283afa124990124d49018f18698f2cd9",
+  "winners": [
+    [
+      0,
+      0,
+      -15,
+      877584153
+    ],
+    [
+      1,
+      0,
+      -25,
+      524779909
+    ],
+    [
+      1,
+      1,
+      0,
+      349538367
+    ],
+    [
+      2,
+      0,
+      -30,
+      563023280
+    ],
+    [
+      2,
+      1,
+      7,
+      306435748
+    ]
+  ],
+  "certificate": "47adcc025fa23afb7fa5ad8b4ab329210c6985e0e8764c10cdbf16374fc1fdba",
+  "proof": "exact_native_regular_price_fits=5 histogram_cells=3138 admissible_shifts=129"
+}

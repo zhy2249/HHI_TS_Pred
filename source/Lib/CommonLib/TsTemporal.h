@@ -7,6 +7,9 @@
 #include "TsTemporalOnline.h"
 #endif
 #include "TsTemporalPartition.h"
+#if JVET_BJUT_TS_R82
+#include "TsTwoReference.h"
+#endif
 #if (JVET_BJUT_TS_R74_IMPL & 1)
 #include "TsSupportWords.h"
 #endif
@@ -30,6 +33,9 @@ struct Stream
 {
   History *current=nullptr;
   const History *prior=nullptr;
+#if JVET_BJUT_TS_R82
+  const History *older=nullptr;
+#endif
   unsigned mask=0;
   const CodingStructure *cs=nullptr;
   static unsigned cell(unsigned x,unsigned step){return (x+step-1)/step;}
@@ -37,6 +43,9 @@ struct Stream
   {
     CHECK(current,"overlapping final CTU");
     mask=structure.sps->m_tsTemporalMask;
+#if JVET_BJUT_TS_R82
+    older=nullptr;
+#endif
     auto &pic=*structure.picture;
     if(!(mask&6)){
       if(!address)pic.temporalAmplitude.complete=false;
@@ -50,10 +59,17 @@ struct Stream
     if(!slice.isIntra() && !slice.isIRAP())
       for(unsigned l=0;l<2;++l)for(int i=0;i<slice.m_numRefIdx[l];++i){
         const auto *r=slice.getRefPic(RefPicList(l),i);
-        if(r && r->m_layerId==pic.m_layerId && r->m_poc==pic.m_poc-1){
+        if(!r || r->m_layerId!=pic.m_layerId)continue;
+        if(r->m_poc==pic.m_poc-1){
           const auto &old=r->temporalAmplitude;
           if(old.complete && old.poc==r->m_poc && old.width==pic.Y().width && old.height==pic.Y().height)prior=&old;
         }
+#if JVET_BJUT_TS_R82
+        else if(structure.sps->m_tsTwoReferenceSkip && r->m_poc==pic.m_poc-2){
+          const auto &old=r->temporalAmplitude;
+          if(old.complete && old.poc==r->m_poc && old.width==pic.Y().width && old.height==pic.Y().height)older=&old;
+        }
+#endif
       }
     if(!address){
       current->poc=pic.m_poc;current->width=pic.Y().width;current->height=pic.Y().height;
@@ -61,6 +77,8 @@ struct Stream
 #if (JVET_BJUT_TS_R74_IMPL & 1)
       current->wordStride=(current->stride+63)/64;
       current->occupied.assign(current->wordStride*cell(current->height,4),0);
+#elif JVET_BJUT_TS_R82
+      current->wordStride=0;
 #endif
       current->evidence=prior?prior->evidence:decltype(current->evidence){};
 #if JVET_BJUT_TS_R69
@@ -76,7 +94,12 @@ struct Stream
   }
   void leave(bool completeCtu)
   {
-    if(current && completeCtu){++current->nextCtu;current->complete=current->nextCtu==cs->pcv->sizeInCtus;}
+    if(current && completeCtu){
+      ++current->nextCtu;current->complete=current->nextCtu==cs->pcv->sizeInCtus;
+#if JVET_BJUT_TS_R82 && !(JVET_BJUT_TS_R74_IMPL & 1)
+      if(current->complete && cs->sps->m_tsTwoReferenceSkip)TsTwoReference::pack(*current);
+#endif
+    }
     else if(current)current->complete=false;
     current=nullptr;cs=nullptr;prior=nullptr;mask=0;coefficientSlots=nullptr;
 #if !(JVET_BJUT_TS_R74_IMPL & 2)
@@ -216,8 +239,19 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
   const auto &model=static_cast<const CtxStore<BinProbModel_Std>&>(ctx)[id];
   const unsigned raw=model.state_est();
   unsigned band=5,child=raw,reference=raw;
+#if JVET_BJUT_TS_R82
+  unsigned recentSupport=0,olderSupport=0;
+#endif
   if(active.prior){
+#if JVET_BJUT_TS_R82
+    const unsigned k=active.older?TsTwoReference::area(*active.prior,region):active.count(region,0,true).nonzero;
+    if(active.older){
+      recentSupport=k;
+      olderSupport=TsTwoReference::area(*active.older,region);
+    }
+#else
     const unsigned k=active.count(region,0,true).nonzero;
+#endif
     band=k==0?0:k==n?4:2*k<n?1:2*k==n?2:3;
     const unsigned slot=slots[gateShift[0][band]+255];
     if(slot)child=rows[slot][raw];
@@ -227,7 +261,12 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
   auto &bank=state.skipBanks[band][std::min(10,floorLog2(n))];
   const auto &t=TsTemporalOnline::Prices::at(raw);
   const unsigned learned=TsTemporalOnline::forecast(bank,t);
-  const unsigned row=TsTemporalOnline::combine(reference,learned,state.skipOuter);
+  const unsigned baseRow=TsTemporalOnline::combine(reference,learned,state.skipOuter);
+#if JVET_BJUT_TS_R82
+  const unsigned row=TsTwoReference::select(baseRow,recentSupport,olderSupport);
+#else
+  const unsigned row=baseRow;
+#endif
   const unsigned value=emitRow(ctx,id,raw,row,emit);
   if(band<5)state.evidence[0][band]=TsTemporalEvidence::advance(state.evidence[0][band],Price::at(raw,value)-Price::at(child,value));
   TsTemporalOnline::update(bank,t,value);

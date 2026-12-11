@@ -2795,6 +2795,9 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
   pcSPS->m_tsTemporalMask=0;
 #if JVET_BJUT_TS_R69
   pcSPS->m_tsOnlineSkip=false;
+#if JVET_BJUT_TS_R82
+  pcSPS->m_tsTwoReferenceSkip=false;
+#endif
 #if JVET_BJUT_TS_R72
   pcSPS->m_tsRelativeSign=false;
 #if JVET_BJUT_TS_R79
@@ -2854,6 +2857,11 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
         case SPS_EXT__TS_SIGN_MARGIN:
 #if JVET_BJUT_TS_R48
           xReadCode(8,uiCode,"ts_sign_margin_version");
+#if JVET_BJUT_TS_R82
+          // R82 shares the version-69 tool mask and signs.
+          pcSPS->m_tsTwoReferenceSkip=uiCode==82;
+          if(pcSPS->m_tsTwoReferenceSkip)uiCode=69;
+#endif
 #if JVET_BJUT_TS_R66
 #if JVET_BJUT_TS_R69
 #if JVET_BJUT_TS_R72
@@ -2874,6 +2882,9 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
 #endif
             xReadCode(3,uiCode,"ts_temporal_tools");
             CHECK(!uiCode,"Empty temporal SPS mask");
+#if JVET_BJUT_TS_R82
+            CHECK(pcSPS->m_tsTwoReferenceSkip && !(uiCode&4),"R82 requires a skip model");
+#endif
 #if JVET_BJUT_TS_R79
             CHECK(pcSPS->m_tsPictureSignChoice && uiCode!=7,"incomplete R79 SPS mask");
 #endif

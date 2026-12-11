@@ -1,0 +1,25 @@
+{
+  "collector": "ba7ab7fac2aad1f22f0cbf907a3a8bbe283afa124990124d49018f18698f2cd9",
+  "observations": [
+    {
+      "name": "PartyScene_s96_q32",
+      "receipt": "9ab6c46e3e7b0fa7ef4d8071327df3d876049547ce285b828ecc65351cebe8b7",
+      "lean": "verified_true_CTU_targets=25883"
+    },
+    {
+      "name": "full_BQMall_q37_p160",
+      "receipt": "15bea4e9296e74529bd530047afa0ca33dbbacc3adeb161d66d9cc9c5685baab",
+      "lean": "verified_true_CTU_targets=42113"
+    },
+    {
+      "name": "full_BQMall_q32_p96",
+      "receipt": "39e206a8bcb1320d8f378dc4fb8a89fd2d0e8fc88ef662838e9cb306f5b57779",
+      "lean": "verified_true_CTU_targets=43365"
+    },
+    {
+      "name": "full_BQMall_q27_p32",
+      "receipt": "4e6366fe197d7e6e55607f4a56b63d09b20437357d431299180b00dde1204171",
+      "lean": "verified_true_CTU_targets=23984"
+    }
+  ]
+}

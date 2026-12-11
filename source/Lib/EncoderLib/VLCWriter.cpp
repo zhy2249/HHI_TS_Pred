@@ -1727,19 +1727,20 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
         case SPS_EXT__TS_SIGN_MARGIN:
 #if JVET_BJUT_TS_R66
           if(pcSPS->m_tsTemporalMask){
+            unsigned version=66;
 #if JVET_BJUT_TS_R69
+            if(pcSPS->m_tsOnlineSkip)version=69;
 #if JVET_BJUT_TS_R72
+            if(pcSPS->m_tsRelativeSign)version=72;
 #if JVET_BJUT_TS_R79
-            xWriteCode(pcSPS->m_tsPictureSignChoice?79:pcSPS->m_tsRelativeSign?72:pcSPS->m_tsOnlineSkip?69:66,8,"ts_temporal_version");
-#else
-            xWriteCode(pcSPS->m_tsRelativeSign?72:pcSPS->m_tsOnlineSkip?69:66,8,"ts_temporal_version");
+            if(pcSPS->m_tsPictureSignChoice)version=79;
 #endif
-#else
-            xWriteCode(pcSPS->m_tsOnlineSkip?69:66,8,"ts_temporal_version");
 #endif
-#else
-            xWriteCode(66,8,"ts_temporal_version");
+#if JVET_BJUT_TS_R82
+            if(pcSPS->m_tsTwoReferenceSkip)version=82;
 #endif
+#endif
+            xWriteCode(version,8,"ts_temporal_version");
             xWriteCode(pcSPS->m_tsTemporalMask,3,"ts_temporal_tools");
             break;
           }

@@ -2,6 +2,8 @@
 
 最后更新于 2026-12-12。修复版 Current 的复测单独登记。历史 LB 数值各自保留修复前 Current 参考。
 
+R82 相对 R69 的固定历史分数价格在 26 个复核窗为 −0.017164%，另四个新时段/QP 窗为 −0.017950%。分母为各窗原生图像位数。新内核通过进程映像恢复了正式参考，快照时完整 C/E 点为零。[R82 复核](results/r82_target/heldout_fit/points.csv) · [新增区间](results/r82_target/prospective_fit/points.csv) · [正式进程快照](results/r69_joint/recovery/process_images_new_boot.json)
+
 新增 PartyScene 起点 96 的 QP32、32 帧 R69 正常接收点，实际少 1,496 位。R81 的 4 个开发窗及 26 个复核窗保留分数价格与全部正负结果，全帧 BD 尚待正常双端验收。[PartyScene 组分](results/r69_joint/prospective_party32/contrast.csv) · [R81 复核窗](results/r81_support_transition/heldout_fit/points.csv)
 
 R69 正常全帧计划的 BQMall QP37 前 32 图减少 152 位，Y/U/V 每图重建完全相同。R79 正常接收完成 960 图。R80 的 26 个 C/E 固定历史窗口记录了原生分数价格和覆盖，未新增正式全帧 BD 或普通时间点。[R69 配对](results/r69_joint/normal_prefixes/bq37_p32/pair.json) · [R79 逐文件](results/r79_selector/received/received.csv) · [R80 逐窗口](results/r80_temporal_rank/frozen_pair/points.csv)
