@@ -1,0 +1,24 @@
+{
+  "scope": "conditional on the stated anchor and quality knots and a log error cap at every QP; sampled errors are not population confidence limits",
+  "transfer": "d499e594a3c72e866dfc8e170bd73d4a0b4317e2f2b662a463ad7d9fccb55fe7",
+  "registered_sources": {
+    "BQMall": {
+      "knots": "b56df93f39aa658c596283cb65e41ce55a4f281fd8e652e48eaf2401f9b753e4",
+      "curve": "d9df6ebecbf764ea1c5c90bf83470e3a2e6a5e5051b313e992c6b5293d6b9415"
+    },
+    "FourPeople": {
+      "knots": "9f41bcda1957c8b5153d2bf52b0b460bb790b59c48838bae369695b901b8f101",
+      "curve": "f876332c4d4d9bb0a82e09099c807c63131e7561aa8872fd2987979a373f1421"
+    },
+    "BasketballDrill": {
+      "knots": "9dcea1f9a0e2294cf86abf35fefd9d15d3104163e0fff9c172e749f4bb520e61",
+      "curve": "9e6baa2d2f64fd1b3ba9ae2765f25eecb0281224451e02f41066d035a610caaf"
+    },
+    "KristenAndSara": {
+      "knots": "9fef7469b29ba35682ffdf0b7fb5cb38c2797470868889e7e757f1483c7ec691",
+      "curve": "693a9e1cdcd169b1f55fa15ad8ece07f4b8d6434f798a35673a1c5d56b666dda"
+    }
+  },
+  "inputs": "4efc4700d06f257e752196fa0a699d24a688a7c767e0f58b8b68e3208df6bee7",
+  "checked_boxes": 12288
+}

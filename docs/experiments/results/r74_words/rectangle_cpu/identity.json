@@ -1,0 +1,38 @@
+[
+  {
+    "name": "BQMall_s256_q32",
+    "stream": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "decoder": "07358520304d487987c289bee3e295e72f9f5b3e7d45419c6901f80b23310aeb",
+    "hash": "636ec87c08a97b4ecd32bb3f1b8aa630ed5c4b7944d6b425d7a13bcdcdcc5621",
+    "native_trace": "562fdbbf15eb0c52a7b65be798287e2a9ae07770975de93ec4b5a236f465fa55",
+    "frames": 32,
+    "lean": "native_masked_words=516"
+  },
+  {
+    "name": "FourPeople_s352_q27",
+    "stream": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "decoder": "07358520304d487987c289bee3e295e72f9f5b3e7d45419c6901f80b23310aeb",
+    "hash": "3d4cb6d9a1617c6fd1efb678ca12b8adb12e7dfff64b06fbbafa13e29a0d8482",
+    "native_trace": "5dcaf4c576e351eab61e741dbde75635cfe54d0fb8008c500f40d345dacbbcda",
+    "frames": 32,
+    "lean": "native_masked_words=688"
+  },
+  {
+    "name": "RaceHorsesC_s128_q27",
+    "stream": "334ddaf2f02274e92938fc5e3cc5b3e5d620f13249dd2908ae8f292684f4a76c",
+    "decoder": "07358520304d487987c289bee3e295e72f9f5b3e7d45419c6901f80b23310aeb",
+    "hash": "8923dee83f9b5a3164c547f8d0521bf655699dbd600b2e99ca4486ce8da92992",
+    "native_trace": "52e41388f8e0cffde7bbe7223fb9fb6a92878c5ef644b2d52770dae2251a071f",
+    "frames": 32,
+    "lean": "native_masked_words=196"
+  },
+  {
+    "name": "Johnny_s560_q22",
+    "stream": "3f9cb57fdde6db95abcc6e8910062a8f4e68c3ac600584fa4c49c20ae2c3b81b",
+    "decoder": "07358520304d487987c289bee3e295e72f9f5b3e7d45419c6901f80b23310aeb",
+    "hash": "ceb8e88e316d6f6e8b68f0605d94f5f0f3dd44b22ed0b77da945004bf5022b1f",
+    "native_trace": "5ceed3e556bd19c402e5eb2101d41a7c8ad9385d6f3ceb77607d41a712ca551a",
+    "frames": 32,
+    "lean": "native_masked_words=792"
+  }
+]

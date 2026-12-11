@@ -17,7 +17,7 @@ from ts_r20_window import sha
 from ts_r23_projection import source_text
 
 
-def build_probe(build,work,ordinary=False,extra_objects=()):
+def build_probe(build,work,ordinary=False,extra_objects=(),compact=False,account=False):
     lib=ROOT/'source/Lib/DecoderLib'
     from ts_temporal_probe_source import current_cpp
     src=current_cpp((lib/'BinDecoder.cpp').read_text())
@@ -38,6 +38,8 @@ def build_probe(build,work,ordinary=False,extra_objects=()):
         from ts_r62_zero import instrument as gates
         from ts_r46_boundary import instrument as signs
         defines='#define TS_WIRE_R66 1\n#define TS_R61_WIRE 1\n#define TS_R62_WIRE 1\n#define TS_R65 1\n#define TS_R63 1\n#define TS_R48_WIRE 1\n#define TS_R48_PAIRED 1\n'
+        if compact:defines+='#define TS_WIRE_R76 1\n'
+        if account:defines+='#define TS_R78_RATE 1\n'
         if ordinary in ('joint_online','joint_reduced'):defines+='#define TS_R68 1\n#define TS_R69_DIRECT 1\n'
         if ordinary=='joint_reduced':defines+='#define TS_R72_RELATIVE 1\n'
         reader=defines+signs('CABACReader',gates('CABACReader',current_cpp((lib/'CABACReader.cpp').read_text()),True))
@@ -137,9 +139,9 @@ def add_flags(rbsp,mask,profile):
     if profile.startswith('area_gate_'):
         model={'prior':0,'area':1,'joint':2}[profile[len('area_gate_'):]]
         flags=1;payload=f'{67:08b}{model:02b}{(mask>>2)&3:02b}'
-    elif profile in ('joint_temporal','joint_online','joint_reduced'):
+    elif profile in ('joint_temporal','joint_online','joint_reduced','slice_choice'):
         if mask&3 or not 0<mask//4<8:raise ValueError('invalid joint temporal encoder mask')
-        flags=1;version=72 if profile=='joint_reduced' else 69 if profile=='joint_online' else 66;payload=f'{version:08b}{mask//4:03b}'
+        flags=1;version=79 if profile=='slice_choice' else 72 if profile=='joint_reduced' else 69 if profile=='joint_online' else 66;payload=f'{version:08b}{mask//4:03b}'
     elif profile in ('hurdle','endpoint','dqhazard','conditional','axes','signamplitude','deferred','temporal','zero_reference','adaptive_zero','ternary_skip','log_gate','area_gate','online_gate') and mask&12:
         flags|=1
         version={'hurdle':28,'endpoint':30,'dqhazard':40,'conditional':42,'axes':44,'signamplitude':45,'deferred':48,'temporal':61,'zero_reference':62,'adaptive_zero':63,'ternary_skip':64,'log_gate':65,'area_gate':67,'online_gate':68}[profile]
@@ -176,13 +178,14 @@ def repack(raw,segments,mask,profile='last',picture_detail=None):
     return b''.join(parts)
 
 
-def run_case(work,out,case,decoder,policies=(0,1,2,3),profile='last'):
-    ref,anchor=read_arm(case.resolve(),'reference');sig=ref['signature']
+def run_case(work,out,case,decoder,policies=(0,1,2,3),profile='last',reference=None,mirror=None,validate_masks=None):
+    ref,anchor=reference if reference is not None else read_arm(case.resolve(),'reference');sig=ref['signature']
+    program=mirror if mirror is not None else work/'DecoderApp'
     env={k:v for k,v in os.environ.items() if not k.startswith('TS_')}
     outputs=work/case.name;outputs.mkdir(exist_ok=True)
     log=outputs/'read.log';events=outputs/'trace.log'
     with log.open('w') as f,events.open('w') as e:
-        subprocess.run([str(work/'DecoderApp'),'-b',str(anchor/'stream.bin')],env=dict(env,TS_WIRE_DIR=str(outputs)),
+        subprocess.run([str(program),'-b',str(anchor/'stream.bin')],env=dict(env,TS_WIRE_DIR=str(outputs)),
                        stdout=f,stderr=e,check=True)
     frames=int(sig['frames'])
     pics,rd=check_log(anchor/'encode.log',frames,False,False)
@@ -205,7 +208,7 @@ def run_case(work,out,case,decoder,policies=(0,1,2,3),profile='last'):
         if mask==0 and stream!=raw:raise ValueError('whole anchor failed bit-exact replay')
         streamfile=outputs/f'wire_m{mask}.bin';streamfile.write_bytes(stream)
         decoded=False
-        if decoder:
+        if decoder and (validate_masks is None or mask in validate_masks):
             dst=outputs/f'm{mask}.decode.log'
             with dst.open('w') as f:
                 subprocess.run([str(decoder),'-b',str(streamfile)],env=env,stdout=f,stderr=subprocess.STDOUT,check=True)

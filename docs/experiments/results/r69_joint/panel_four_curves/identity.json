@@ -1,0 +1,32 @@
+{
+  "scope": "actual paired 32/64-picture coding J and confirmed RD knots; full-picture counts are separate",
+  "distinct_cases": 25,
+  "verified_pictures": 864,
+  "complete_32f_curves": [
+    "BQMall",
+    "BasketballDrill",
+    "FourPeople",
+    "KristenAndSara"
+  ],
+  "subset_weighted_mean": {
+    "observed": -0.135926175694312,
+    "stratified_projection": -0.20490505627237973
+  },
+  "sources": {
+    "docs/experiments/results/r69_joint/panel/wire.csv": "10ef28f205e0fbd123b129167dbaeae8a662bd07ed02f02d2f13089475f6338e",
+    "docs/experiments/results/r69_joint/prospective64/wire.csv": "938d8112ea04d4ce9d609a468b8cec043be15aea0eb372b8332821663762d672",
+    "docs/experiments/results/r69_joint/fourpeople64/wire.csv": "c1fbc0f11eab381c5ff7948200f5fa1b5dd598cc68bd2cf7005bca6d2d31cf9d",
+    "docs/experiments/results/r69_joint/prospective_kristen/wire.csv": "bd0125142ed3f8f6a7f345a995ff0b2ac3fdc084948c40eda5bb0053bbffd142",
+    "docs/experiments/results/r69_joint/drill_middle/wire.csv": "60bfed5fbd8bc0eab8268f7f860c0f50a4e6c7e60f6fa1833f70ee8c270dcf30",
+    "docs/experiments/results/r69_joint/kristen_middle/wire.csv": "e8f11e5ed53663b895c934a655ff1d1bab671a3b0c58423296fe04a89c44c3c5",
+    "docs/experiments/results/r69_joint/decoded_first/checked.csv": "a938cae97646134adcaa3e8ec6d2994aa7cd89d65fdcda6bcd2d2e004b854ec6",
+    "docs/experiments/results/r69_joint/decoded_fourpeople64/checked.csv": "784962dd634f9443a7cdd25c9f843be7ed66f08e79fa7a0514f60eb0bb10ffce",
+    "docs/experiments/results/r69_joint/decoded_kristen/checked.csv": "e85377afd2be5d1bce3136ba838f03c2aead7edba50ed539204a437fcb24392b",
+    "docs/experiments/results/r69_joint/decoded_drill_curve/checked.csv": "3ef15f810369c01b71987a4b3db04edeb41a771d6e99b3b9a2ec7ed6543f0fd2",
+    "docs/experiments/results/r69_joint/decoded_kristen_curve/checked.csv": "3fa42d9af27f33c55d78a93e2dae98cf45b08fdf474a259e63bcd193027a2262",
+    "docs/experiments/results/r69_joint/bqmall_curve/integral.csv": "3df99a52fe208fd0ccf1cad720ce2a20a220e0816df148c6a53251ff89633d3c",
+    "docs/experiments/results/r69_joint/fourpeople_curve/integral.csv": "667d613b7ba466dba3844892a0e5f84c064aae9b3fee7cd63d033c8df9ffa763",
+    "docs/experiments/results/r69_joint/drill_curve/integral.csv": "9ef4237782aa39069d1cdf12af5c6a95840cadce3a3bfa103d5a6eff58924def",
+    "docs/experiments/results/r69_joint/kristen_curve/integral.csv": "feacc5afa948ff0abcd9b2bcd076c293e7e7a70356cd88d42a7e1e1aed3cc6e9"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "profile": "LBeu 32 real pictures, fixed before reading candidate results at these locations/QPs",
+  "frozen_versions": {
+    "69": "ce7ae78f6fce77a60083dfa8a97404a3a4bd61ba",
+    "72": "ea60e53919638d69e015811c2a4af618e0dccb41"
+  },
+  "reference": "0b22a341c7b58a517e5e0b04b990b9e24abf59ad",
+  "points": {
+    "PartyScene_s96": [
+      22,
+      32,
+      37
+    ],
+    "RaceHorsesC_s128": [
+      22,
+      32
+    ],
+    "Johnny_s192": [
+      22,
+      27,
+      37
+    ]
+  },
+  "reuse": "existing official 32-picture inputs are checked before running; unchanged available points are not encoded twice",
+  "inference": "complete the remaining three real curves; no new fitting uses these points"
+}

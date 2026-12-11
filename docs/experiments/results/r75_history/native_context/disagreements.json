@@ -1,0 +1,246 @@
+[
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "changed_q",
+    "poc": 0,
+    "ctu": 0,
+    "phase": 1,
+    "temporal_save": 0,
+    "different_models": 2,
+    "example_contexts": [
+      1285,
+      1288
+    ],
+    "reference_spatial_slots": 88,
+    "candidate_spatial_slots": 88
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "changed_q",
+    "poc": 0,
+    "ctu": 1,
+    "phase": 0,
+    "temporal_save": 0,
+    "different_models": 2,
+    "example_contexts": [
+      1285,
+      1288
+    ],
+    "reference_spatial_slots": 0,
+    "candidate_spatial_slots": 0
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "changed_q",
+    "poc": 0,
+    "ctu": 1,
+    "phase": 1,
+    "temporal_save": 0,
+    "different_models": 2,
+    "example_contexts": [
+      1285,
+      1288
+    ],
+    "reference_spatial_slots": 46,
+    "candidate_spatial_slots": 46
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "changed_q",
+    "poc": 0,
+    "ctu": 2,
+    "phase": 0,
+    "temporal_save": 0,
+    "different_models": 2,
+    "example_contexts": [
+      1285,
+      1288
+    ],
+    "reference_spatial_slots": 0,
+    "candidate_spatial_slots": 0
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "changed_q",
+    "poc": 0,
+    "ctu": 2,
+    "phase": 1,
+    "temporal_save": 0,
+    "different_models": 227,
+    "example_contexts": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      13,
+      14
+    ],
+    "reference_spatial_slots": 124,
+    "candidate_spatial_slots": 94
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "changed_q",
+    "poc": 0,
+    "ctu": 3,
+    "phase": 0,
+    "temporal_save": 0,
+    "different_models": 227,
+    "example_contexts": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      13,
+      14
+    ],
+    "reference_spatial_slots": 0,
+    "candidate_spatial_slots": 0
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "changed_q",
+    "poc": 0,
+    "ctu": 3,
+    "phase": 1,
+    "temporal_save": 0,
+    "different_models": 422,
+    "example_contexts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "reference_spatial_slots": 98,
+    "candidate_spatial_slots": 126
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "changed_q",
+    "poc": 0,
+    "ctu": 4,
+    "phase": 0,
+    "temporal_save": 0,
+    "different_models": 422,
+    "example_contexts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "reference_spatial_slots": 0,
+    "candidate_spatial_slots": 0
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "changed_q",
+    "poc": 0,
+    "ctu": 4,
+    "phase": 1,
+    "temporal_save": 0,
+    "different_models": 470,
+    "example_contexts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "reference_spatial_slots": 128,
+    "candidate_spatial_slots": 128
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "changed_q",
+    "poc": 0,
+    "ctu": 5,
+    "phase": 0,
+    "temporal_save": 0,
+    "different_models": 470,
+    "example_contexts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "reference_spatial_slots": 0,
+    "candidate_spatial_slots": 0
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "changed_q",
+    "poc": 0,
+    "ctu": 5,
+    "phase": 1,
+    "temporal_save": 0,
+    "different_models": 480,
+    "example_contexts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "reference_spatial_slots": 128,
+    "candidate_spatial_slots": 128
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "changed_q",
+    "poc": 0,
+    "ctu": 6,
+    "phase": 0,
+    "temporal_save": 0,
+    "different_models": 480,
+    "example_contexts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "reference_spatial_slots": 0,
+    "candidate_spatial_slots": 0
+  }
+]

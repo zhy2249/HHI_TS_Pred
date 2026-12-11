@@ -1,0 +1,52 @@
+[
+  {
+    "name": "BQMall_s256_q32",
+    "version": 69,
+    "reference": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "actual": "26d5f800adbe0e46e86fcbb7592c4d98601432333f116684d91f20ea50857af9",
+    "native_decoder": "d05d4eea6285cf62ac0d961c8cc47771ba6ab6733599620c58a61380ef51b4fb",
+    "mirror": "9c7132634a3369e8fe63921bd1fe1afe4d47a5debb382f49eff13d0d7fb99257",
+    "trace": "b01014237c527ee6876244f437a02629f74752846eed3bf204482e09edf4b92a",
+    "lean": "native_width_values=513 native_range_samples=79 exact_picture_sums=32"
+  },
+  {
+    "name": "BasketballDrill_s192_q22",
+    "version": 69,
+    "reference": "6bf198d4acf8d4bff1a44fff5280335b99dac60c979db827bb34eaed7af943c5",
+    "actual": "0b966d56d411dfe2d2cfa9bf3bd0758a4e456b6dabc0211cb9c9903103898ebe",
+    "native_decoder": "d05d4eea6285cf62ac0d961c8cc47771ba6ab6733599620c58a61380ef51b4fb",
+    "mirror": "9c7132634a3369e8fe63921bd1fe1afe4d47a5debb382f49eff13d0d7fb99257",
+    "trace": "911ab552d871c0475cf30ca49f9627eae9ea982957512e9c214688b08153a06d",
+    "lean": "native_width_values=513 native_range_samples=87 exact_picture_sums=32"
+  },
+  {
+    "name": "FourPeople_s352_q27",
+    "version": 69,
+    "reference": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "actual": "891d0eeaf6a058b1e634267bfd00554b73b0efb3e2bd9b5d537b8f463d21408d",
+    "native_decoder": "d05d4eea6285cf62ac0d961c8cc47771ba6ab6733599620c58a61380ef51b4fb",
+    "mirror": "9c7132634a3369e8fe63921bd1fe1afe4d47a5debb382f49eff13d0d7fb99257",
+    "trace": "f4ef8df8ab6e132d1b07720de9b9b84a6b60f026872a5ef563e7f73063ca9ea3",
+    "lean": "native_width_values=513 native_range_samples=85 exact_picture_sums=32"
+  },
+  {
+    "name": "full_BQMall_q37_p96",
+    "version": 69,
+    "reference": "ed9c4fd1ef8a435e152acc3729b5b6fefdd4952c65895569926ed950c4c2e523",
+    "actual": "27a33e0baf55ab134a3cbacf4522b2bd39c3a1837c3bae395fa7bb253cae9be8",
+    "native_decoder": "d05d4eea6285cf62ac0d961c8cc47771ba6ab6733599620c58a61380ef51b4fb",
+    "mirror": "9c7132634a3369e8fe63921bd1fe1afe4d47a5debb382f49eff13d0d7fb99257",
+    "trace": "36c8434df0dfd3b9f53ead7a724b14d3812702ba9578c4c1a292c290efc8453b",
+    "lean": "native_width_values=513 native_range_samples=88 exact_picture_sums=96"
+  },
+  {
+    "name": "full_BQMall_q32_p32",
+    "version": 69,
+    "reference": "db6369de661451c67e0236087916a5ed129c84c09d6c34fd67417e020beb1162",
+    "actual": "ffb143305f2db672476335471c37b0b79a80127a1c4ceec92641b0ef5e8c8a50",
+    "native_decoder": "d05d4eea6285cf62ac0d961c8cc47771ba6ab6733599620c58a61380ef51b4fb",
+    "mirror": "9c7132634a3369e8fe63921bd1fe1afe4d47a5debb382f49eff13d0d7fb99257",
+    "trace": "8da4d81f03d6f15a983f2f23a75a8f7534ad133cea939f63258e4220702f4991",
+    "lean": "native_width_values=513 native_range_samples=81 exact_picture_sums=32"
+  }
+]

@@ -50,6 +50,9 @@ struct Research
   std::array<std::array<uint32_t,combinations>,3> costs{};
   std::map<Key,std::vector<size_t>> pending;
   std::vector<Event> events;
+#ifdef TS_WIRE_R76
+  size_t retired=0,peakPending=0;
+#endif
   std::array<unsigned,16> samples{};
   void prepare(const TransformUnit &tu,CompID c,const CompArea area,const CPelBuf &reco,const CPelBuf &pred,
                const Pel *native,const std::vector<Pel> *lut)
@@ -120,7 +123,11 @@ struct Research
     Event ev{};ev.native=pre;ev.poc=tu.cu->slice->m_poc;ev.c=int(c);ev.intra=(tu.cu->predMode==MODE_INTRA);
     ev.k=k;ev.ones=int(count);ev.id=id;ev.bin=bit;
     auto &indices=pending[key(tu,c)];CHECK(indices.size()!=k,"unexpected sign payload order");
-    indices.push_back(events.size());events.push_back(ev);return bit;
+    indices.push_back(events.size());events.push_back(ev);
+#ifdef TS_WIRE_R76
+    peakPending=std::max(peakPending,events.size());
+#endif
+    return bit;
   }
   template<class Positions,class Costs> void resolve(const TransformUnit &tu,CompID c,const Positions &pos,const uint8_t *flags,const Costs &native)
   {
@@ -143,7 +150,11 @@ struct Research
 #endif
 #ifdef TS_R48_PAIRED
       TsR48::observed.observe(tu,c,std::abs(int(q.at(pos[k]))),start,len,native,e.native.state(),e.bin,
-                              e.native.estFracBits(e.bin),e.id,it->second[k]);
+                              e.native.estFracBits(e.bin),e.id,
+#ifdef TS_WIRE_R76
+                              retired+
+#endif
+                              it->second[k]);
 #endif
       CHECK(e.flags[0]!=flags[k] || e.bin!=flags[k],"reconstructed true coefficient disagrees with native sign symbol");
       if(real)start+=mask;
@@ -155,6 +166,9 @@ struct Research
     TsR55::observed.note(tu,c,pos,it->second,events);
 #endif
     pending.erase(it);
+#ifdef TS_WIRE_R76
+    if(pending.empty()){retired+=events.size();events.clear();}
+#endif
   }
   static bool same(const BinProbModel_Std &a,const BinProbModel_Std &b)
   {
@@ -165,6 +179,11 @@ struct Research
   void finish()
   {
     CHECK(!pending.empty(),"unreconstructed sign payloads");
+#ifdef TS_WIRE_R76
+    CHECK(!events.empty(),"unconsumed CTU sign events");
+    std::fprintf(stderr,"R76_SIGNS %zu %zu\n",retired,peakPending);
+    return;
+#endif
     struct Sum{uint64_t n=0,changed=0,baseOnes=0,altOnes=0,orig=0,fixed=0,adaptive=0,starts=0,resets=0;};
     std::map<std::array<int,5>,Sum> summary;
     std::map<unsigned,std::array<BinProbModel_Std,3>> models;

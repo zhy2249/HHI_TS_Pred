@@ -12,7 +12,7 @@ R66 v2 通过 19 个 32 帧窗口各八臂的正常 DecoderApp 验证，另有 6
 
 32 帧四点实测加权 BD 为 BQMall −0.06871%、FourPeople −0.10833%。只按正式长度的 GOP 频率重权分别为 −0.08311%、−0.13697%。真实连续编码的 BQMall 64 帧中，前 32 帧的原始码量与活动码量序列均逐 POC 相同。后 32 帧实发 −160 位，对应 −0.09691%；仅用前窗口预测该段为 −0.03218%。同 QP 跨内容时段的稳定阶段误差在 BQMall 和 FourPeople 分别约 0.097、0.055 个百分点。按完整已观测 GOP 形成的条件上下界只对其凸包内的后续内容成立；含尾部不足一周期样本的相位均值可以落在该凸包之外。已保留所有超界值。[C 类曲线](results/r66_joint/bqmall_curve/integral.csv) · [E 类曲线](results/r66_joint/fourpeople_curve/integral.csv) · [连续与异时段实际校验](results/r66_joint/temporal_transfer64/time_transfers.csv)
 
-正常 v1 在四窗各六轮平衡解码的相对官方 CPU 为 99.42%–102.06%。v2 确认整族所有修正为零时省掉前图扫描，普通色度的三个可达概率表相同则省去面积中位数运算。处理禁用图片、版本切换与异常 CTU 的状态具备显式重置。v2 对官方同条件为 99.11%–100.58%；对其自身关闭工具时 RaceHorsesC 为 102.00%。注册表有 13,312 个真实概率行映射以及 10,183,680 个原生划分宽度对照通过。[整数表](results/r66_joint/compiled_table/identity.json) · [v1 计时](results/r66_joint/timing_decoder_v1/points.csv) · [v2 计时](results/r66_joint/timing_decoder_v2/points.csv)
+正常 v1 在四窗各六轮平衡解码的相对官方 CPU 为 99.42%–102.06%。v2 确认整族所有修正为零时省掉前图扫描，普通色度的三个可达概率表相同则省去面积中位数运算。处理禁用图片、版本切换与异常 CTU 的状态具备显式重置。v2 对官方同条件为 99.11%–100.58%；对其自身关闭工具时 RaceHorsesC 为 102.00%。注册表有 13,312 个真实概率行映射以及 10,183,680 个范围 256–510 的原生划分宽度对照通过。R78 把对照扩展到低概率事件可到达的 64–255。[整数表](results/r66_joint/compiled_table/identity.json) · [v1 计时](results/r66_joint/timing_decoder_v1/points.csv) · [v2 计时](results/r66_joint/timing_decoder_v2/points.csv)
 
 ## 给脚本窗口的交接单
 

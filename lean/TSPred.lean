@@ -61,3 +61,8 @@ public import TSPred.ReducedSignCost
 public import TSPred.SignStorage
 public import TSPred.SupportWords
 public import TSPred.SupportWordCount
+public import TSPred.ContextHistory
+public import TSPred.ClosedPrefix
+public import TSPred.NativeMagnitudeGate
+public import TSPred.ArithmeticCost
+public import TSPred.PictureSelector

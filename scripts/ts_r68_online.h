@@ -84,7 +84,12 @@ struct Online : private ProbModelTables
       std::fputc('\n',stderr);
     }
     auto price=[&](unsigned j){return int64_t(m_binFracBits[j].intBits[bit]);};
-    auto &s=summary[{poc,int(t.cls),int(t.area)}];++s[0];s[1]+=bit;
+#ifdef TS_WIRE_R76
+    (void)poc;auto &s=summary[{0,int(t.cls),int(t.area)}];
+#else
+    auto &s=summary[{poc,int(t.cls),int(t.area)}];
+#endif
+    ++s[0];s[1]+=bit;
     s[2]+=price(t.raw);s[3]+=price(t.reference);s[4]+=price(t.pooled);s[5]+=price(t.indexed);
     s[6]+=price(t.nested);s[7]+=price(t.output);s[8]+=t.output!=t.raw;s[9]+=t.output!=t.reference;
     for(unsigned j=1;j<r.size();++j){

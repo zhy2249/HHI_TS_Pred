@@ -8,6 +8,10 @@
 
 
 
+## 连续正式前缀及原生状态
+
+主机重启时没有完成的正式点已保存部分日志并恢复。四个完整短窗曲线现已核对，原生时间 CABAC 的真实入口/末态完全匹配，另建立已付信令的逐图价格分解。随包的源码/程序身份、真实长参考闭合前缀及完整作业回执分开。R69 仍为本地 600 帧正式验证版本。[状态与恢复](TS_Decoder_RD_Recovery.md) · [原生状态](TS_Predictor_R75_Context_History.md) · [长参考已闭合前缀](TS_Predictor_R76_Continuous_Prefix.md) · [字节帐目](TS_Predictor_R78_Arithmetic_Account.md)
+
 ## 直接保护的实发与时耗
 
 R69 完成两个独立时段、两个连续 64 帧和两条四 QP 曲线，后 32 帧在线历史分别贡献约 31 和 30 个等效位。R69 两个 32 帧曲线的加权 BD 为 −0.09418%、−0.16305%。计入实测跨时段误差后 BQMall 仍有跨过 −0.10% 的可能。复杂度上 BQMall 的单个配对与部分解码组超过 101%，继续比较关闭符号、轻量符号和等价 TU 状态复制。[R69](TS_Predictor_R69_Protected_Area.md) · [时段归因](TS_Predictor_R70_Learning_Transfer.md) · [公式核对](TS_Predictor_R71_Curve_Envelope.md) · [复杂度对照](TS_Predictor_R72_Reduced_Sign.md)

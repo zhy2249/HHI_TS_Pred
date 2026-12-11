@@ -1,0 +1,7 @@
+{
+  "decoder": "f05e2b8527c72714414925f3a248e83d1f4cfa816818233f84a50dcccbcfd114",
+  "logs": "/home/zhy/HHI/HHI_TS_decoder_r20/runs/ts_r72/receiving",
+  "inputs": {
+    "docs/experiments/results/r72_reduced/party_first_high": "66ca7fb6c70692efdfd67492c1790ea5fe161e89c7dcc936733182f4bfde7128"
+  }
+}

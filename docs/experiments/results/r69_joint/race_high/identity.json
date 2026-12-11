@@ -1,0 +1,14 @@
+[
+  {
+    "name": "RaceHorsesC_s128_q37",
+    "lean": "direct_protection_trials=93",
+    "source": "f0fce3e905cb5f74e331bb1f093a82566e0339da24c249892a5bc168457df055",
+    "probe": "c67bbb2c657a4c613a9cf6ebcfbae3c52f37ba38b94615c97d9452af8604a0a3",
+    "tables": {
+      "HHI_R61_TABLE": "c9e69471a3a1556299b0a6dc9b0bce4035efaaf8e113807f67c884b53403cbcc",
+      "HHI_R62_TABLE": "7180f6917b7c06eed3b8deabee3fe0958939b8103483a21b450422080edb3e98"
+    },
+    "decoder": null,
+    "identical_independent_single_tool_substreams": []
+  }
+]

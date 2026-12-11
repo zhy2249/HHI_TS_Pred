@@ -1,0 +1,7 @@
+{
+  "comparison": "BQMall_s256_q32",
+  "pictures_and_native_RD_identical": true,
+  "same_complete_native_bytes": true,
+  "separate_reference": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+  "continuous_source": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb"
+}

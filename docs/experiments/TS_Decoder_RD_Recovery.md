@@ -37,6 +37,8 @@ Linux x86-64 可携交接包位于 runs/ts_r69/portable_release/r69-full-ce-linu
 | R66–R69 | [三项联合及接收](TS_Predictor_R66_Joint_Syntax.md)、[残差零质量与面积](TS_Predictor_R67_Area_Evidence.md)、[原生费用在线学习](TS_Predictor_R68_Online_Skip.md)和[单个面积专家组](TS_Predictor_R69_Protected_Area.md)。R66 正常 C 点、两条四 QP 曲线及 64 帧诊断均有可重复数据；R69 正常 v1、三项八臂、两个异时段和一个连续 64 帧窗口已留存，正常计时与更广的曲线验证继续。 |
 | R70–R73 | [学习延续](TS_Predictor_R70_Learning_Transfer.md)、[四 QP 条件包络](TS_Predictor_R71_Curve_Envelope.md)、[低复杂度符号](TS_Predictor_R72_Reduced_Sign.md)及[符号存储](TS_Predictor_R73_Sign_Storage.md)。正常 R69 工具代码固定为 ce7ae78，完整评估清单与 32/64 帧实验独立；BQMall QP37 的正式 600 帧原版/候选以一个核分阶段执行。 |
 | R74 | [参考网格的精确字操作及门控状态恢复](TS_Predictor_R74_Reference_Words.md)。四窗真实面积与位图计数已全部对照。 |
+| R75–R77 | [真实跨图 CABAC](TS_Predictor_R75_Context_History.md)、[正规长编码的已闭合前缀](TS_Predictor_R76_Continuous_Prefix.md)及[隔离历史编译组件](TS_Predictor_R77_Build_Profile.md)。前缀始终单列；R69 正式计划已启动 BQMall QP37、QP32 双臂，另开始 QP27 的官方参考。 |
+| R78–R79 | [精确区间和文件价](TS_Predictor_R78_Arithmetic_Account.md)与[按图收费的符号选择](TS_Predictor_R79_Paid_Sign_Choice.md)。前 96 帧与单窗费用逐图闭合。 |
 
 编解码器给出的 Y/U/V PSNR 在本配置以内部 10 位原始 SSE、峰值 1020 计算；序列 PSNR 是逐图 PSNR 平均。固定重建时，质量结点相同，PCHIP 的对数率差必须包含导数项。R24 在 BQMall 某一窗口实编码率变化的[四点积分与只按 GOP 重加权的投影](results/r24_odds/quality_bridge/integral.csv)专作公式核验。32 帧自身和外推两组均不代表正式全帧曲线。在后续预测中必须另外核对时间变化、参考启动和分量质量位移。
 

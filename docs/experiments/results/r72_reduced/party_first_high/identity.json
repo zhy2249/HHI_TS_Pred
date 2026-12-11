@@ -1,0 +1,16 @@
+[
+  {
+    "name": "PartyScene_s96_q37",
+    "lean": "direct_protection_trials=100 native_minimum_price_witnesses=114",
+    "source": "f222d88653efa4301f4c9d8fc8ab67df500227504fba0b75d768d1ad0f328970",
+    "probe": "d37d9e58a8747ab77c170162715d82ed468cfd35b2fa5b8677b9f312d097e85b",
+    "tables": {
+      "HHI_R61_TABLE": "c9e69471a3a1556299b0a6dc9b0bce4035efaaf8e113807f67c884b53403cbcc",
+      "HHI_R62_TABLE": "7180f6917b7c06eed3b8deabee3fe0958939b8103483a21b450422080edb3e98"
+    },
+    "decoder": null,
+    "identical_independent_single_tool_substreams": [
+      69
+    ]
+  }
+]

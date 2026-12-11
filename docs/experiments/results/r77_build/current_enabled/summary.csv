@@ -1,0 +1,2 @@
+name,order,cpu,pairs,same_boot,cpu_ratio,wall_ratio
+BQMall_s256_q32,RA,10,1,True,105.1309863493619,105.15472712328635

@@ -16,7 +16,7 @@ def readOffset (row range z : Nat) := if z<base row range then mps row else !(mp
 def width (row range : Nat) (b : Bool) :=
   if b=mps row then base row range else lowWidth row range
 
-theorem valid_widths (row range : Nat) (legal : row<512) (normalized : 256≤range) :
+theorem valid_widths (row range : Nat) (legal : row<512) (normalized : 2≤range) :
   0<lowWidth row range ∧ lowWidth row range<range := by
   have bound : min row (511-row)≤255 := by omega
   have prod:=Nat.mul_le_mul_left range bound

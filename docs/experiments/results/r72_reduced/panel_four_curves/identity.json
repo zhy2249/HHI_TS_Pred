@@ -1,0 +1,26 @@
+{
+  "scope": "actual paired 32/64-picture coding J and confirmed RD knots; full-picture counts are separate",
+  "distinct_cases": 25,
+  "verified_pictures": 864,
+  "complete_32f_curves": [
+    "BQMall",
+    "BasketballDrill",
+    "FourPeople",
+    "KristenAndSara"
+  ],
+  "subset_weighted_mean": {
+    "observed": -0.12736870907731968,
+    "stratified_projection": -0.21275553323450716
+  },
+  "sources": {
+    "docs/experiments/results/r72_reduced/panel/wire.csv": "fc5415f5860bfb1c37c92f379b09212d7d494b2e5980d9444526ab126fa8e90c",
+    "docs/experiments/results/r72_reduced/drill_middle/wire.csv": "4891076ad892e68d810fdabd701139a7cb15231f5c9ef6616dae5dfc1b91ce6d",
+    "docs/experiments/results/r72_reduced/kristen_middle/wire.csv": "b3fd623d470cc2fc618555f33c842c1dd86e0ae562a7ba058657b266f4f38c93",
+    "docs/experiments/results/r72_reduced/decoded/checked.csv": "72a2c61883c3cd34e6f9c5a814b27f6f832155c03bfe5333c704895f6ae9be10",
+    "docs/experiments/results/r72_reduced/decoded_kristen_curve/checked.csv": "f1cf45283b227e0c38bad4619429ed17f2aef2704be1040ef8f471d5aa7a61e7",
+    "docs/experiments/results/r72_reduced/BQMall_s256_curve/integral.csv": "84ee5453908d7d5f78e31f9611c6b48dbfcd5ce934b899c5d1bd0177dd7d6fcf",
+    "docs/experiments/results/r72_reduced/FourPeople_s352_curve/integral.csv": "2dda5bfb4fe812e3cc32f80e510535fedeeae2da7a915b942d69b814a905b433",
+    "docs/experiments/results/r72_reduced/BasketballDrill_s192_curve/integral.csv": "ed2301b985cece0ed2eba532ec8b93143b9bd6f3c9193683e657c1b45acf6c30",
+    "docs/experiments/results/r72_reduced/kristen_curve/integral.csv": "691e8383f547c73153770631a62b059357684e943ce80bf265d549b0c33542b2"
+  }
+}

@@ -1,0 +1,2 @@
+name,frames,anchor_bits,sign_bits,coefficient_bits,gate_bits,sign_coeff_interaction,sign_gate_interaction,coeff_gate_interaction,three_way,all_bits,J_pct
+RaceHorsesC_s128_q37,32,363552,-24,-32,-144,-32,-32,-40,40,-264,-0.07261684710852918

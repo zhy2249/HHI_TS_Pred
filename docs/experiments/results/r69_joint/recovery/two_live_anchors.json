@@ -1,0 +1,44 @@
+{
+  "boot_id": "e9a11d1d-96c8-447f-8c2c-3022f414899b",
+  "plan": "696ddaa47b2a8f4e1b2e228a42f60435727cfd2f5d5fe7adb0b934274b33af64",
+  "planned": 56,
+  "completed": 0,
+  "running": 2,
+  "pending_without_attempt": 54,
+  "observed": [
+    {
+      "name": "BQMall",
+      "qp": 32,
+      "role": "reference",
+      "state": "running",
+      "frames": 600,
+      "stage": "encode",
+      "pid": 3840,
+      "affinity": [
+        8
+      ],
+      "source_binary": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+      "cpu_seconds": 150.14,
+      "logged_pictures": 1,
+      "last_logged_poc": 0,
+      "stream": "/home/zhy/HHI/HHI_TS_decoder_r20/runs/ts_r69_full_validation/BQMall/qp32/reference/attempt_992_t4sq/encode_jh35fzcc/stream.bin"
+    },
+    {
+      "name": "BQMall",
+      "qp": 37,
+      "role": "reference",
+      "state": "running",
+      "frames": 600,
+      "stage": "encode",
+      "pid": 992,
+      "affinity": [
+        0
+      ],
+      "source_binary": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+      "cpu_seconds": 1012.32,
+      "logged_pictures": 40,
+      "last_logged_poc": 39,
+      "stream": "/home/zhy/HHI/HHI_TS_decoder_r20/runs/ts_r69_full_validation/BQMall/qp37/reference/attempt_h0hqmrgm/encode_dv3v9d07/stream.bin"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+name,arm,frames,temporal_saves,checkpoints,models,rice_fields,spatial_slots,model_differences,stored_differences,effective_differences,parameter_differences,rice_or_base_differences,spatial_order_differences,spatial_content_differences
+BQMall_s256_q32,same_stream,32,31,1792,2440704,7168,31664,0,0,0,0,0,0,0
+BQMall_s256_q32,R69,32,31,1792,2440704,7168,31664,0,0,0,0,0,0,0
+BQMall_s256_q32,R72,32,31,1792,2440704,7168,31664,0,0,0,0,0,0,0
+BQMall_s256_q32,changed_q,32,31,1792,2440704,7168,31664,672907,669455,672727,0,0,1268,1268
+FourPeople_s352_q27,R69,32,31,3840,5230080,15360,55370,0,0,0,0,0,0,0
+FourPeople_s352_q27,R72,32,31,3840,5230080,15360,55370,0,0,0,0,0,0,0
+RaceHorsesC_s128_q27,R69,32,31,1792,2440704,7168,71636,0,0,0,0,0,0,0
+RaceHorsesC_s128_q27,R72,32,31,1792,2440704,7168,71636,0,0,0,0,0,0,0
+FourPeople_s352_q37_f64,R69,64,63,7680,10460160,30720,58828,0,0,0,0,0,0,0
+FourPeople_s352_q37_f64,R72,64,63,7680,10460160,30720,58828,0,0,0,0,0,0,0

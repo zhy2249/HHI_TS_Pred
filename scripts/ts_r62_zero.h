@@ -21,6 +21,13 @@
 namespace TsR62
 {
 constexpr unsigned unavailable=5;
+#ifdef TS_WIRE_R76
+constexpr int reportPictures=1;
+inline int reportPicture(int){return 0;}
+#else
+constexpr int reportPictures=96;
+inline int reportPicture(int poc){return poc;}
+#endif
 inline unsigned band(unsigned k,unsigned n)
 {
   return k==0?0:k==n?4:2*k<n?1:2*k==n?2:3;
@@ -30,8 +37,8 @@ struct Research : private ProbModelTables
   using Pair=std::array<uint64_t,2>;
   using Triple=std::array<uint64_t,3>;
   std::array<std::array<std::array<std::array<Pair,512>,6>,5>,2> hist{};
-  std::array<std::array<std::array<Triple,6>,5>,96> actual{};
-  std::array<std::array<Triple,5>,96> independent{};
+  std::array<std::array<std::array<Triple,6>,5>,reportPictures> actual{};
+  std::array<std::array<Triple,5>,reportPictures> independent{};
   std::array<std::vector<unsigned>,4> prefix;
   std::array<unsigned,25> sampled{};
   std::array<std::array<int,5>,5> shifts{};
@@ -42,11 +49,11 @@ struct Research : private ProbModelTables
   std::array<std::array<unsigned,6>,5> weights{};
   std::array<std::array<unsigned,5>,5> mixtureSamples{};
   using CostTotals=std::array<int64_t,7>;
-  std::array<std::array<std::array<CostTotals,5>,5>,96> mixed{};
+  std::array<std::array<std::array<CostTotals,5>,5>,reportPictures> mixed{};
 #ifdef TS_R65
   std::array<std::array<int64_t,5>,5> evidence{};
   using Diagnostics=std::array<int64_t,7>;
-  std::array<std::array<std::array<Diagnostics,5>,5>,96> logStats{};
+  std::array<std::array<std::array<Diagnostics,5>,5>,reportPictures> logStats{};
   std::array<std::array<unsigned,5>,5> evidenceSamples{};
 #endif
   int weightPicture=-1;
@@ -119,8 +126,8 @@ struct Research : private ProbModelTables
   void native(unsigned id,const BinProbModel_Std &m,unsigned bit)
   {
     const int f=physical(id);if(f<0)return;
-    int poc=TsR61::observed.poc;CHECK(!pending || poc<0 || poc>=96,"unattributed native gate");
-    auto &q=independent.at(poc)[f];++q[0];q[1]+=bit;q[2]+=m.estFracBits(bit);
+    int poc=TsR61::observed.poc;CHECK(!pending || poc<0 || reportPicture(poc)>=reportPictures,"unattributed native gate");
+    auto &q=independent.at(reportPicture(poc))[f];++q[0];q[1]+=bit;q[2]+=m.estFracBits(bit);
   }
   template<class Decoder> unsigned read(Decoder &decoder,const CompArea &a,unsigned id,int f)
   {
@@ -228,19 +235,19 @@ struct Research : private ProbModelTables
       auto price=[&](unsigned p){return int64_t(ProbModelTables::m_binFracBits[p>>6].intBits[bit]);};
 #ifdef TS_R65
       auto &e=evidence[f][kind];e=TsTemporalEvidence::advance(e,price(raw)-price(child));
-      auto &info=logStats.at(base.poc)[f][kind];++info[0];info[1]+=price(raw);info[2]+=price(child);
+      auto &info=logStats.at(reportPicture(base.poc))[f][kind];++info[0];info[1]+=price(raw);info[2]+=price(child);
       info[3]+=price(local);info[4]+=price(logProb);info[5]=e;info[6]+=unsigned(priorLocal==1 || priorLocal+1==TsLastMagnitude::weights);
       if(evidenceSamples[f][kind]++<6)
         std::fprintf(stderr,"R65_V %lld %u %d %u %u %u %lld %lld %lld\n",(long long)evidenceBefore,raw,h,child,logWeight,logProb,
                      (long long)price(raw),(long long)price(child),(long long)e);
 #endif
-      auto &x=mixed.at(base.poc)[f][kind];++x[0];x[1]+=bit;x[2]+=price(raw);x[3]+=price(child);
+      auto &x=mixed.at(reportPicture(base.poc))[f][kind];++x[0];x[1]+=bit;x[2]+=price(raw);x[3]+=price(child);
       x[4]+=price(shared);x[5]+=price(local);x[6]+=local!=raw;
       if(mixtureSamples[f][kind]++<3)
         std::fprintf(stderr,"R63_V %u %d %u %u %u %u %u %u %u %u\n",raw,h,child,bit,priorShared,priorLocal,shared,local,weights[f][5],weights[f][kind]);
     }
 #endif
-    auto &v=actual.at(base.poc)[f][kind];++v[0];v[1]+=bit;v[2]+=bit?p1:p0;
+    auto &v=actual.at(reportPicture(base.poc))[f][kind];++v[0];v[1]+=bit;v[2]+=bit?p1:p0;
     ++hist[base.poc!=0][f][kind][raw>>6][bit];
     if(kind<5 && sampled[5*f+kind]++<3)
       std::fprintf(stderr,"R62_V %u %u %u %u %u %u %u %u %u %u %u %u %u %u\n",x,y,X,Y,k,n,kind,raw,q,bit,A,B,C,D);
@@ -250,13 +257,13 @@ struct Research : private ProbModelTables
   {
 #ifdef TS_R63
 #ifdef TS_R65
-    for(int i=0;i<96;++i)for(int f=0;f<5;++f)for(int k=0;k<5;++k){
+    for(int i=0;i<reportPictures;++i)for(int f=0;f<5;++f)for(int k=0;k<5;++k){
       const auto &x=logStats[i][f][k];if(x[0]){std::fprintf(stderr,"R65_P %d %d %d",i,f,k);
         for(auto v:x)std::fprintf(stderr," %lld",(long long)v);
         std::fputc('\n',stderr);}
     }
 #endif
-    for(int i=0;i<96;++i)for(int f=0;f<5;++f)for(int k=0;k<5;++k){
+    for(int i=0;i<reportPictures;++i)for(int f=0;f<5;++f)for(int k=0;k<5;++k){
       const auto &x=mixed[i][f][k];if(x[0]){
         std::fprintf(stderr,"R63_P %d %d %d",i,f,k);
         for(auto v:x)std::fprintf(stderr," %lld",(long long)v);
@@ -264,7 +271,7 @@ struct Research : private ProbModelTables
       }
     }
 #endif
-    for(int i=0;i<96;++i)for(int f=0;f<5;++f){
+    for(int i=0;i<reportPictures;++i)for(int f=0;f<5;++f){
       Triple total{};for(int k=0;k<6;++k){auto &v=actual[i][f][k];
         for(unsigned j=0;j<3;++j)total[j]+=v[j];
         if(v[0])std::fprintf(stderr,"R62_P %d %d %d %llu %llu %llu\n",i,f,k,(unsigned long long)v[0],(unsigned long long)v[1],(unsigned long long)v[2]);

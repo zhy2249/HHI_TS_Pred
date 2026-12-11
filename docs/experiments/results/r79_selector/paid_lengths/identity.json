@@ -1,0 +1,226 @@
+[
+  {
+    "name": "BasketballPass_s96_q27",
+    "reference": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "joint": "f6638011da620f07f5c8fe9b43434573b14b07cb2e433e9eed66a3612b129e3b",
+    "relative": "28e9a41031203f7931777483fd65e0b9f39b84905e5eb7feb999c7f27ede07c9",
+    "selected": "c803821073970e48e72e40c5f059eb3e405448b035839e72fecae978f3a6ac11",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "BQSquare_s96_q27",
+    "reference": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "joint": "39d3ab50ae03ecbe1e0453a66c490c663678787b76ac2e477387200dffb30955",
+    "relative": "664f0a3ba3e6e537a3ea75f75071691a9aee13e5b4d14954e76826eeacb504f0",
+    "selected": "1381dbad8ca0915b86532cbf83fae6a0febcec5512ac028ae97e4d72a8f16be7",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "PartyScene_s96_q27",
+    "reference": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "joint": "930fec3feec5a866ac61aa501968522a547eafc66ac8ee862e27fec47a2d7b4a",
+    "relative": "f110631f7a2a32d58e012c205ded2e2b221e3ccb1beec1da2167d387b9db76a3",
+    "selected": "c913f59130dfc4c474d1e30478aeb76254f77239093ac979d280cfd3b8a43894",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "Johnny_s192_q32",
+    "reference": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "joint": "eacc622aab0b21c5ac53bdce9fc3b4f0c59b64e96458908c25d97b06efc54082",
+    "relative": "7337cccb294bb78d4d877ca64c11a380326bd006c80d46d1dab69368537063dc",
+    "selected": "3a676be3a822b197a7be1a180752af99a8a505b88d36bc4fae011bd8e8cf61a0",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "BQMall_s256_q22",
+    "reference": "03dff4eadc53cbd943117bbada34824dfb66c19d51c70fdca9b1ad2080882b1b",
+    "joint": "83453b1c13cd9fe4fd923b493e5add1dc7cb8da7fdff8ed1f804adf3b17d2f88",
+    "relative": "91ebcd1be19b8d3b19a9694ce725c66680219d820ea39301b0537cfaccbd14b4",
+    "selected": "7e59de6a8c3b09c29de4bd41cd46e30c949a537388f8903c268cf62496f0784b",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "BQMall_s256_q27",
+    "reference": "52a8b8f7b4679fbc490105e53b38d337a4c95e2cd8d7aedc2e2acc4421e7b173",
+    "joint": "a2ac27fb8a9d849a556fb723ea92b93e792025f2d5c5c101212da0b8e0f24fe5",
+    "relative": "293d468e21ef415121c510ab23cd2356b367a3d6fe9c2cc5fa1b5433267314be",
+    "selected": "799a9300b0f8b35cbb7ee4c6336f668d15f581a8ad9a08619fb6cf77f79b585f",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "reference": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "joint": "26d5f800adbe0e46e86fcbb7592c4d98601432333f116684d91f20ea50857af9",
+    "relative": "fc97403ed61fc202d0fbf917d062d93c6f125578cbae450fe97f2609656d55bb",
+    "selected": "c1e7bbc9551098b67fde703756f8ef7536ee76ad89c948fbf661b24771c1e7c4",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "BQMall_s256_q37",
+    "reference": "992a92ddaad22cc9bc06311d8104d42f0f5af69a3a062b8ca3a7a720a7c010a0",
+    "joint": "0b7b6c8c72ace471fab726c8344d365a90c144d9ded3080023d9c7deb8238235",
+    "relative": "95f92b0ae447ec559fd0feeb1c95bbe0d08543d669b3d909eeb29d3aa3e5b94b",
+    "selected": "7a3310ea45056e53fa084060bde7d410950dcacbddd5b855fb547582ecf1e954",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "FourPeople_s352_q22",
+    "reference": "5a706c9456928b001d94f46d75a6ac1de6ca0d4983bf5e86e905f07df4505c03",
+    "joint": "9efb3a7de446cd2411ce41af99d4b5371b4df9ad5e9647feb22ecdf1793c478b",
+    "relative": "33e2785ddbf1742b0797ef222a8b36ab04bf68cb864b7316a76d5258e33c9f06",
+    "selected": "d668fa219ae599e769d3c581e114616b528e79fdce5ac527f4c622355d700829",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "FourPeople_s352_q27",
+    "reference": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "joint": "891d0eeaf6a058b1e634267bfd00554b73b0efb3e2bd9b5d537b8f463d21408d",
+    "relative": "f790d2521d5884fb27cbb06191e7b6f71e0ac937416b25381da20d673764a4e1",
+    "selected": "329150f17f53596b1648d947a68452c39ee3b15c3fbd47433f22227c2786d244",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "FourPeople_s352_q32",
+    "reference": "e92e0ee205a917f2c05e273b31b72d2e08afa2d43a7c1defddb909004d540b5b",
+    "joint": "5ed7c479073a77f62712371756b12548d71f62c82e9847e4eb675934aa3e747b",
+    "relative": "4998e8bee4bf59d31707fc113cdb780770cb797d514535c2173f284133235978",
+    "selected": "37eae0c781134f51aed0aa83658de0679e191d62a4f3680e3ac471f498b162ea",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "FourPeople_s352_q37",
+    "reference": "03dd2f911af6f8dc543ae86b23894ca39c0bdacda57bcf5675bc7a46845163c5",
+    "joint": "dfb20d7053d44735af14f6eb6c40fd5feaba082dba6be8db72381e73400cd9f2",
+    "relative": "8ba5e44bc4b4c3c0dc3b31673ec78da36f97be5cc6691b3b613850dd8eec180c",
+    "selected": "7019e82d28a157795d9b35c5c6529c7a434eb8153f5d1f43725c6d3f5fb7bc08",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "BasketballDrill_s192_q22",
+    "reference": "6bf198d4acf8d4bff1a44fff5280335b99dac60c979db827bb34eaed7af943c5",
+    "joint": "0b966d56d411dfe2d2cfa9bf3bd0758a4e456b6dabc0211cb9c9903103898ebe",
+    "relative": "c4e89301cdcd955a1ae101d41eab17b077c80bbe3be9429dca9141c6921d00a7",
+    "selected": "6de659d1c07a6cff891443a5c047afdde0963e6cc1ee476cc3a4acf04fcff3b6",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "BasketballDrill_s192_q27",
+    "reference": "671f49c0c0dfbaf30a3210ae5ef773dd41587c4f94c1f1069359660429c4fcae",
+    "joint": "ec65a268f5c85227c4f625035783c05e10e23df49aa3d736c6058d98f70a3370",
+    "relative": "fbbbdc88c18a473e3e60fae72bcfe5d7e2e2e7d266000573fcd8254ee4ca5e17",
+    "selected": "852524f70caaeace8025789776b1b0692d6f73213a3436aa7da2c27cc2fd9052",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "BasketballDrill_s192_q32",
+    "reference": "cebe5439818cf2ea2f03e680d6196fc3fa11e8b07b83a82e3af839812cb104f2",
+    "joint": "28a099ee56b65dcc2ac78dfab4b6077153c36e30c6268ed2014b8ebc2b66d26c",
+    "relative": "217ddf11fa5c4de500781253ff6cf3a308704085c984003bbbb37c9e4e2fd8a1",
+    "selected": "0ad290c7241bfea17ff357b5a5c3222fe0afedf464bf7d35f0911f52e7ba7f67",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "BasketballDrill_s192_q37",
+    "reference": "71360bc5120d0fea2cdaa0ff07fc046332a1c35e103eb04ab094a265e15667e8",
+    "joint": "e831e61a29ed6144c1453caa970a5cf99e5a8aee855a4f059e8e01d107b89af2",
+    "relative": "3d65826a692bd1769f31d5899c09db7bf4fa2b3b90069dc312ccdc7b21ade8d4",
+    "selected": "ae037dc568e520db846a316dfac492085d4cb03e2f5820fdc4109a7c5a0d949d",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "RaceHorsesC_s128_q27",
+    "reference": "334ddaf2f02274e92938fc5e3cc5b3e5d620f13249dd2908ae8f292684f4a76c",
+    "joint": "fc7fe7742de17d052907cc2c2c6e512738d28c57a9f50db5476ab823820e938b",
+    "relative": "647941d283897ec219ecd2c9e60010660d5f65978a5f75e7649f5d0ba2194032",
+    "selected": "571742617c80165d202a108d35336d5fafe496990bfcd984b7318616ff99827e",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "RaceHorsesC_s128_q37",
+    "reference": "f0fce3e905cb5f74e331bb1f093a82566e0339da24c249892a5bc168457df055",
+    "joint": "1e11d6a50555cfea002359c46b6f805ad0b97f40a8a36cb9a8629cdf58aa3048",
+    "relative": "2bdbca7c2a3762db74abd55337a9c82519a77549d31c3a1c2aaaad1ceec19917",
+    "selected": "c0dc0cb894097cb4d975812b6a3e0a9c7d6075eafd82c2799ae6a8bafcab7ccd",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "KristenAndSara_s256_q22",
+    "reference": "bc6d4d67c74fcf22aa83f84748aa75dc7569445e14d18a64e2da5b47c313a7c3",
+    "joint": "5d1ef7fd1756b2b79f073355a545b396c728f34ed16c3cb4c187acf7b00710e1",
+    "relative": "31b3660e3fc4c1eab2501e64b3b4941af4b62fba5732ca4f44a655f6a0a0bdaf",
+    "selected": "58ff93b438838d94f48ff9ae9c2c22462e8b4b881c2b29f66682c35fac55cb78",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "KristenAndSara_s256_q27",
+    "reference": "003df77d248c24cda93a9496f86020bedce25eb7aa6e73ba740897f5f760dea4",
+    "joint": "e2880341116df8a4fcc66ece5cc9a021ccf7d21078bd7b384548f1ab2a3657e0",
+    "relative": "0cc3ef468b756ea66844e61d099de694afeb8931ec860900cd7dc06eac16ac99",
+    "selected": "0e8620bae5fd2f5af328196dc60718a75e4c8217813feccfa3233ce174c6e317",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "KristenAndSara_s256_q32",
+    "reference": "5ddd76ae328444cc9c59924988ee547fd6cdda277ba239fd8481812a189c5b91",
+    "joint": "ad32b331699d3aca892318ee8bbeef67891547f1aa03b81394ed0c72efc8728f",
+    "relative": "51622c1a20336cbe19736c4bf502ba2f1cbb2e50be7e57c54a8179ff86bc1b35",
+    "selected": "e340aa0fe03bc6602f0bdde8b46c51f143080136b00eb338c237d14db29c100d",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "KristenAndSara_s256_q37",
+    "reference": "edc9d1acc2ee702c4dc1568e5d1a3557ed2d12bad70bf611a96d523ae359e259",
+    "joint": "4054547cef099318a38b763f3bde6980ce72207d64e7375209988c9829c95478",
+    "relative": "be0dbd5919b71a56da3e852a4b789f6f828d45484fc7f95b5a208803ea1e3b49",
+    "selected": "ec25ea618d3295aaec343514d0662d014309756d32883c84924e5bb7237a70b5",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "PartyScene_s464_q37",
+    "reference": "2c688e414603116158fd31ce428b8e2c99dddc95bd3a900c4be60ce1dc0a3079",
+    "joint": "de19152f0e4fce885223e61b05c7b44d5dff0b622ec892385d45c6b840c249e8",
+    "relative": "01ef39ec261cf6ee63b7b65376931b267e708bf1c22d140ebf9f0f922dcd4e76",
+    "selected": "119cd4d6562fa8960929b222f21e74994c542815b246e4237834699b4fa2287d",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "Johnny_s560_q22",
+    "reference": "3f9cb57fdde6db95abcc6e8910062a8f4e68c3ac600584fa4c49c20ae2c3b81b",
+    "joint": "e4d7fb745f050a76cf56ddb5beabad40539970ed41bf62bd04600a3b7ece2dfc",
+    "relative": "dd3ac1c67f31f5dde9cb61375d8ecb3ee9d2f4ad4608e5dbaa10498cedebcefb",
+    "selected": "f3bbed2496f2693d2a7f1669348417bc5a9321eaed6a515253a3c12094a2a15d",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "BQMall_s560_q32",
+    "reference": "832ad615aac952e930794cba6c74d506e934fe266254a83006fcae5dbf3dc215",
+    "joint": "2b86b2af9fec1b844f38dd83e0d44a8ce294ba6fd6cd93a9590c7939312d66d1",
+    "relative": "7c287091e19f31997d48d96991e925fcef941f9498913f2e915dffe012dc91b4",
+    "selected": "1fcca09e6e78d8ba9540c3304b7ed3f775bded0b8cd8f134704fe09e67ac52c1",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "FourPeople_s0_q37",
+    "reference": "fcdcc6058e4c63ff93ef5e62e3e55fb91ea9b8262103a7375ebcf15a6f11850a",
+    "joint": "f086a5a7986eae561775e5d2f664e207bd31835f6383101fcad4228144d1d385",
+    "relative": "15e78ca2f91ab35785cf22555da36b440333e82722a264b955fed4b5f896d07d",
+    "selected": "05d60d3b821fa3515e1ac3b8d8207c3da12c303123f89f31df14383ac9f2e259",
+    "lean": "paid_slice_headers=64"
+  },
+  {
+    "name": "BQMall_s256_q32_f64",
+    "reference": "51ac4b70ea514361a16e0c8cf5f24a663c6fddc31f4afc51c354eeb02eb1fe2a",
+    "joint": "d6ecff2c9e10fa2d71b64598a9700036c3aecd87e3830c6e54e0fc96c4c624b0",
+    "relative": "13f1a8a4450edfa730d0265171ca0a058b22bb9b04363ef4b54cb6abed0f80af",
+    "selected": "f249c3808fe0f8f18623f8cec77039bf721c13401350c01ce9069f47b68fb2c4",
+    "lean": "paid_slice_headers=128"
+  },
+  {
+    "name": "FourPeople_s352_q37_f64",
+    "reference": "1f2b2688bf654c0201e3a48599f68b5be5fdee752c492e6f3ca43d19a3f17058",
+    "joint": "7811d98a11d1f6b9904e627a93ac7da56a09cd759ad0471b51605f2627e15475",
+    "relative": "83dd09b989847626db73683133772c548ef77d26b94ad56b2948609dd884fbe8",
+    "selected": "d2670545919cc0f97d76b4ef08cf7258c1722a73a965ce3243177758223eacb2",
+    "lean": "paid_slice_headers=128"
+  }
+]

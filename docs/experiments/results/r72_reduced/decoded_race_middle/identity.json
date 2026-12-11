@@ -1,0 +1,7 @@
+{
+  "decoder": "f05e2b8527c72714414925f3a248e83d1f4cfa816818233f84a50dcccbcfd114",
+  "logs": "/home/zhy/HHI/HHI_TS_decoder_r20/runs/ts_r72/receiving",
+  "inputs": {
+    "docs/experiments/results/r72_reduced/race_middle": "ef22011970e75b6a88ca283697361e431d91f4aadde4482aed4dc75d8203fec3"
+  }
+}

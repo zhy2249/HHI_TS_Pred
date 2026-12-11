@@ -8,6 +8,10 @@
 
 实际 C++ 以无符号 64 位运算实现 SWAR 布居计数。对全部 2⁶⁴ 种输入，它与逐位求和的 BitVec.cpop 相同已由 Lean 的位向量证明器生成证明并检查；真实掩码与已核验参考数据仍独立回放。[全 64 位域计数证明](../../lean/TSPred/SupportWordCount.lean) · [各窗口掩码核对](results/r74_words/census/identity.json)
 
+## 作用面、热缓冲计时及状态复核
+
+采用真实 R69 门控判定，四窗共 197,813 次实际状态转移，其中 119,254 次目标行与 Current 不同，9,507 次跨过 MPS 一侧。临时安装后再读同一真实 bit，所有后继存储/有效状态、窗口参数及下一原生行完全相同。相同数据和真实查询顺序的配对热缓冲测试中，计入新位图写入后，面积子过程在四窗用时占原来的 67%–94%，但每个 32 帧窗口实际仅省约 30–138 微秒。它的量级无法解释整解码器跨测次的百分比差。R74 联合实现对普通 R72 全开解码器在 BQMall、RaceHorsesC、FourPeople 的计时比分别为 101.25%、99.96%、101.24%。因此不因局部少访存就将此布局列作正式候选。[真实模型状态](results/r74_words/native_exit/transitions.csv) · [分项 CPU](results/r74_words/rectangle_cpu/hot_totals.csv) · [完整解码计时](results/r74_words/decoder_five_arms/summary.csv)
+
 ## 给脚本窗口的交接单
 
 1. ts_r74，编译 JVET_BJUT_TS_R74_IMPL，位 1 控制联合支撑字，位 2 控制单 bin 直接分区。R73 布局开关独立。

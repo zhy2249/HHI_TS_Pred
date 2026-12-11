@@ -1,0 +1,50 @@
+[
+  {
+    "name": "BQSquare_s96_q27",
+    "stream": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "all_events": 6403,
+    "decoders": [
+      "668530fd09d2825045445aa1fe8dd47dcf242b9ee9521d1f305b41f743c14dbe",
+      "2c33b9e913e5c3b1ccf3621a5e54d4cfca1989ac298625eeeccc72576d8a3416"
+    ],
+    "lean": "native_TS_rank_gate_witnesses=28",
+    "frames": 32,
+    "source": "ea60e53919638d69e015811c2a4af618e0dccb41"
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "stream": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "all_events": 135,
+    "decoders": [
+      "668530fd09d2825045445aa1fe8dd47dcf242b9ee9521d1f305b41f743c14dbe",
+      "2c33b9e913e5c3b1ccf3621a5e54d4cfca1989ac298625eeeccc72576d8a3416"
+    ],
+    "lean": "native_TS_rank_gate_witnesses=28",
+    "frames": 32,
+    "source": "ea60e53919638d69e015811c2a4af618e0dccb41"
+  },
+  {
+    "name": "FourPeople_s352_q27",
+    "stream": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "all_events": 118,
+    "decoders": [
+      "668530fd09d2825045445aa1fe8dd47dcf242b9ee9521d1f305b41f743c14dbe",
+      "2c33b9e913e5c3b1ccf3621a5e54d4cfca1989ac298625eeeccc72576d8a3416"
+    ],
+    "lean": "native_TS_rank_gate_witnesses=28",
+    "frames": 32,
+    "source": "ea60e53919638d69e015811c2a4af618e0dccb41"
+  },
+  {
+    "name": "RaceHorsesC_s128_q37",
+    "stream": "f0fce3e905cb5f74e331bb1f093a82566e0339da24c249892a5bc168457df055",
+    "all_events": 470,
+    "decoders": [
+      "668530fd09d2825045445aa1fe8dd47dcf242b9ee9521d1f305b41f743c14dbe",
+      "2c33b9e913e5c3b1ccf3621a5e54d4cfca1989ac298625eeeccc72576d8a3416"
+    ],
+    "lean": "native_TS_rank_gate_witnesses=25",
+    "frames": 32,
+    "source": "ea60e53919638d69e015811c2a4af618e0dccb41"
+  }
+]

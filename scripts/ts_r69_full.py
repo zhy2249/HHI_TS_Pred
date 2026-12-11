@@ -108,7 +108,8 @@ def stage(attempt,job,title,stream,env):
     step=Path(tempfile.mkdtemp(prefix=title+'_',dir=attempt));cmd=list(job[title])
     stream=step/'stream.bin' if title=='encode' else stream
     cmd[cmd.index('-b')+1]=str(stream);log=step/(title+'.log');err=step/(title+'.stderr')
-    meta=dict(command=cmd,environment=job['tool_environment'],cwd=job['cwd'],host=socket.gethostname(),affinity=sorted(os.sched_getaffinity(0)))
+    meta=dict(command=cmd,environment=job['tool_environment'],cwd=job['cwd'],host=socket.gethostname(),affinity=sorted(os.sched_getaffinity(0)),
+              boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip())
     publish(step/'plan.json',json.dumps(meta,indent=2)+'\n')
     sync_directory(attempt)
     with log.open('xb') as fp,err.open('xb') as ep:
@@ -152,7 +153,8 @@ def point(args,plan):
         metrics.update(stream_bytes=stream.stat().st_size,encode_cpu=enc['cpu'],encode_wall=enc['wall'],decode_cpu=dec['cpu'],decode_wall=dec['wall'])
         outputs={**enc['files'],**dec['files'],**{k:sha(sub/k) for k in ('pictures.csv','identity.json','encode_done.json','decode_done.json')}}
         receipt=dict(plan_sha=plan_sha,attempt=sub.name,outputs=outputs,commands=dict(encode=enc['command'],decode=dec['command']),
-                     env=job['tool_environment'],host=enc['host'],affinity=enc['affinity'],decoded_hash=checksum,metrics=metrics)
+                     env=job['tool_environment'],host=enc['host'],affinity=enc['affinity'],decoded_hash=checksum,metrics=metrics,
+                     timing_environment={k:{f:v.get(f) for f in ('host','affinity','boot_id')} for k,v in [('encode',enc),('decode',dec)]})
         file=sub/'receipt.json';publish(file,json.dumps(receipt,indent=2)+'\n');os.link(file,ok);sync_directory(dest)
 
 
@@ -173,7 +175,10 @@ def report(args,plan):
                 if old['decoded_hash']!=new['decoded_hash']:raise ValueError('full reconstruction feedback differs from the frozen-RD model')
                 b,c=old['metrics'],new['metrics']
                 pairs.append(dict(name=n,qp=q,delta_rate_pct=100*(c['bitrate']/b['bitrate']-1),encode_ratio=100*c['encode_cpu']/b['encode_cpu'],
-                           decode_ratio=100*c['decode_cpu']/b['decode_cpu'],identical_reconstruction=True))
+                           decode_ratio=100*c['decode_cpu']/b['decode_cpu'],identical_reconstruction=True,
+                           matched_host_cpu=old.get('host')==new.get('host') and old.get('affinity')==new.get('affinity'),
+                           matched_recorded_boot=bool(old.get('timing_environment',{}).get('encode',{}).get('boot_id')) and
+                             old.get('timing_environment')==new.get('timing_environment')))
         complete[n]=sum(len(v) for v in arms.values())
         if complete[n]==8:
             values={}

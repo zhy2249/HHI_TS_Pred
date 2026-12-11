@@ -1,6 +1,9 @@
 #pragma once
 #include "CommonLib/TsSupportWords.h"
 #include <map>
+#ifdef TS_R74_BENCH
+#include "ts_r74_bench.h"
+#endif
 namespace TsR74
 {
 struct Audit
@@ -10,6 +13,9 @@ struct Audit
   int poc=-1;
   std::map<std::array<int,2>,std::array<uint64_t,6>> groups;
   unsigned sampled=0;
+#ifdef TS_R74_BENCH
+  TsR74Bench::Bench bench;
+#endif
 #ifdef TS_R74_STATE
   std::map<std::array<int,2>,std::array<uint64_t,3>> transitions;
   void checked(int f,unsigned a,unsigned q)
@@ -20,18 +26,27 @@ struct Audit
   void begin()
   {
     auto &s=TsR61::observed;if(poc==s.poc)return;
+#ifdef TS_R74_BENCH
+    bench.finish(poc,previous,current);bench.inputs(s);
+#endif
     const auto &g=s.grids[0];poc=s.poc;stride=(g.stride+63)/64;
     if(s.same)current.swap(previous);else previous.clear();
     current.assign(stride*TsR61::ceilSite(g.height,g.step),0);
   }
   void save(unsigned x,unsigned y,unsigned X,unsigned Y)
   {
+#ifdef TS_R74_BENCH
+    bench.writes.push_back({x,y,X,Y,0});
+#endif
     TsSupportWords::mark(current,stride,x,y,X,Y);
     auto &v=groups[{poc,2}];++v[0];v[1]+=(X-x)*(Y-y);
     if(x<X)v[2]+=(Y-y)*((X-1)/64-x/64+1);
   }
   void query(int f,unsigned x,unsigned y,unsigned X,unsigned Y,unsigned native)
   {
+#ifdef TS_R74_BENCH
+    bench.reads.push_back({x,y,X,Y,native});
+#endif
     const unsigned n=TsSupportWords::count(previous,stride,x,y,X,Y);
     CHECK(n!=native,"packed reference support differs from the actual native byte grid");
     auto &v=groups[{poc,f}];++v[0];v[1]+=(X-x)*(Y-y);
@@ -43,6 +58,9 @@ struct Audit
                    (unsigned long long)mask,TsSupportWords::population(previous[i]&mask));});
   }
   ~Audit(){
+#ifdef TS_R74_BENCH
+    bench.finish(poc,previous,current);
+#endif
 #ifdef TS_R74_STATE
     for(const auto &item:transitions){
       const auto &v=item.second;std::fprintf(stderr,"R74_S %d %d %llu %llu %llu\n",item.first[0],item.first[1],

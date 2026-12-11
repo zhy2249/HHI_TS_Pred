@@ -1,0 +1,3 @@
+sequence,start,qp,mask,segments,changed_offers,raw_cabac_delta,file_delta_bits,anchor_picture_bits,pct_of_picture_bits,stream_sha,decoded_pics
+BQMall,0,37,0,128,202626,0,0,800192,0.0,7f0089eea68017f8b256dab2e05ab6f4d03adb0b4e90a4fd9132e8af531d0843,128
+BQMall,0,37,28,128,202626,-840,-832,800192,-0.10397504598896265,7940160c548021ff0f7a80924daf0ae8ec73774b0a40ac6206e49692da1ac228,128
