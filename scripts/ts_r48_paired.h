@@ -45,7 +45,7 @@ struct Research
     const int h=TsSignMargin::offsets[f][rem][joint];
     const unsigned one=2*(raw>>6)+1,num=one*(256+h),den=num+(1024-one)*(256-h);
     const unsigned q=std::clamp(unsigned((uint64_t(32768)*num+den/2)/den),1u,32767u);
-    TsWire::trace.insert(c==COMP_Y?4:8,((q>>6)==(raw>>6))?raw:q,bit);
+    TsWire::trace.insert(TsWire::signScope(c==COMP_Y),((q>>6)==(raw>>6))?raw:q,bit);
 #endif
     const int group[4]={simple,scale,paired,joint};
     for(int mode=0;mode<4;++mode)++hist[{int(poc!=0),f,rem,mode,group[mode],int(raw>>6)}][bit];

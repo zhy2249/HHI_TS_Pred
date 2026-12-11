@@ -1,0 +1,2 @@
+name,frames,anchor_bits,sign_bits,coefficient_bits,gate_bits,sign_coeff_interaction,sign_gate_interaction,coeff_gate_interaction,three_way,all_bits,J_pct
+BQMall_s560_q32,32,515920,-120,-128,-224,-8,-16,-24,32,-488,-0.09458830826484727

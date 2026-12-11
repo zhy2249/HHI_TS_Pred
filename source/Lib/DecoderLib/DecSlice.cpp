@@ -36,6 +36,9 @@
 */
 
 #include "DecSlice.h"
+#if JVET_BJUT_TS_R66
+#include "CommonLib/TsTemporal.h"
+#endif
 #if JVET_BJUT_TS_R48
 #include "CommonLib/TsSignMargin.h"
 #endif
@@ -279,7 +282,15 @@ void DecSlice::decompressSlice(Slice *slice, InputBitstream *bitstream, int debu
     // Clear the bin counters and prepare for collecting new data for this CTU
     cabacReader.setBinBuffer(getBinVector(ctuXPosInCtus));
 
+#if JVET_BJUT_TS_R66
+    {
+      TsTemporal::CtuScope syntax(cs,ctuRsAddr);
+      cabacReader.coding_tree_unit(cs, ctuArea, pic->m_prevQP, ctuRsAddr);
+      syntax.complete=true;
+    }
+#else
     cabacReader.coding_tree_unit(cs, ctuArea, pic->m_prevQP, ctuRsAddr);
+#endif
 
     cabacReader.setBinBuffer(nullptr); // done with data collection for this CTU
 

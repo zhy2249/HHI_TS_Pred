@@ -32,6 +32,6 @@ theorem disjoint_count (xs : List (Bool×Bool)) (valid : ∀ p∈xs, ¬(p.1=true
     have tail:=ih (fun q h=>valid q (List.mem_cons_of_mem _ h))
     have here:=valid p (by simp)
     rcases p with ⟨a,b⟩
-    cases a <;> cases b <;> simp_all [hits,List.filter_cons] <;> omega
+    cases a <;> cases b <;> simp_all [hits] <;> omega
 
 end TSPred.TemporalSkip

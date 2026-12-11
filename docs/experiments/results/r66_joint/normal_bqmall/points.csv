@@ -1,0 +1,2 @@
+name,mask,frames,anchor_bits,actual_delta_bits,J_pct,matched_pictures,encode_cpu,encode_wall,decode_cpu,decode_wall
+BQMall_s256_q32,7,32,249056,-96,-0.03854554798920724,32,856.794724,858.0160505620006,0.9537660000000869,0.9689495700004045

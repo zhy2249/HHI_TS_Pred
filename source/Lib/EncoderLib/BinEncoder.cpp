@@ -32,6 +32,9 @@
  */
 
 #include "BinEncoder.h"
+#if JVET_BJUT_TS_R66
+#include "CommonLib/TsTemporalPartition.h"
+#endif
 
 #include "CommonLib/Rom.h"
 #include "CommonLib/dtrace_next.h"
@@ -334,13 +337,20 @@ template<class BinProbModel> void TBinEncoder<BinProbModel>::encodeBin(unsigned 
 {
   BinCounter::addCtx(ctxId);
   BinProbModel &probModel = m_ctx[ctxId];
+#if JVET_BJUT_TS_R66
+  const unsigned row=TsTemporal::arithmeticRow(ctxId,probModel.state_est());
+  const unsigned mps=row>>8;
+  uint32_t lpsRange=TsTemporal::lps(row,m_range);
+#else
+  const unsigned mps=probModel.mps();
   uint32_t      lpsRange  = probModel.getLPS(m_range);
+#endif
 
   DTRACE(g_trace_ctx, D_CABAC, "%d %d %d  [%d:%d]  %2d(MPS=%d)    -  %d\n", DTRACE_GET_COUNTER(g_trace_ctx, D_CABAC),
          ctxId, m_range, m_range - lpsRange, lpsRange, (unsigned int)(probModel.state()), bin == probModel.mps(), bin);
 
   m_range -= lpsRange;
-  if (bin != probModel.mps())
+  if (bin != mps)
   {
     int numBits = probModel.getRenormBitsLPS(lpsRange);
     m_bitsLeft -= numBits;

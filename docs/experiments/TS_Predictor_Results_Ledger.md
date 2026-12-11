@@ -3,6 +3,8 @@
 最后更新于 2026-12-11。修复版 Current 的复测单独登记。历史 LB 数值各自保留修复前 Current 参考。
 
 本文件仅记录实验标识、测试范围、数值结果和数据状态，不记录算法分析或后续建议。
+R66 三项联合的 32 帧同质量曲线，BQMall Y/U/V 为 −0.06770%、−0.07031%、−0.07313%，6:1:1 −0.06871%；FourPeople Y/U/V 为 −0.10758%、−0.11062%、−0.11055%，6:1:1 −0.10833%。正式全帧 BD 与时间尚未验证。[C 曲线](results/r66_joint/bqmall_curve/integral.csv) · [E 曲线](results/r66_joint/fourpeople_curve/integral.csv)
+
 R61 的 BQMall 32 帧四点曲线 Y/U/V 为 −0.02258%、−0.02310%、−0.02366%，6:1:1 为 −0.02278%。R62 的 11 个留出窗口中 9 个整流减少，R63 的逐点数据独立登记；各方法均未做正式全帧。[R61 曲线](results/r61_temporal/quality_bqmall/integral.csv) · [R62](results/r62_zero/wire/wire.csv) · [R63](results/r63_mixture/wire/wire.csv)
 
 R57–R61 期间新增的校验均为 32 帧，尚无新的正式全帧分量及 6:1:1 BD-Rate。各点的 J、失真、原生 λ 和真实码率随各实验登记。[窗口及计量索引](TS_Decoder_RD_Recovery.md)

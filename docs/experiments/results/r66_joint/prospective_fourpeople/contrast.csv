@@ -1,0 +1,2 @@
+name,frames,anchor_bits,sign_bits,coefficient_bits,gate_bits,sign_coeff_interaction,sign_gate_interaction,coeff_gate_interaction,three_way,all_bits,J_pct
+FourPeople_s0_q37,32,159880,0,8,24,-40,-32,-32,56,-16,-0.010007505629221916

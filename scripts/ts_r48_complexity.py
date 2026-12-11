@@ -26,13 +26,14 @@ def cpu():
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('names',nargs='+');p.add_argument('--work',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True);p.add_argument('--wire',type=Path,default=ROOT/'runs/ts_r48/wire')
+    p.add_argument('--mask',type=int,default=12,help='verified wire mask for the tested stream')
     p.add_argument('--active',type=Path,default=ROOT/'build/r48-native/bin/DecoderApp')
     a=p.parse_args();w=a.work.resolve();w.mkdir(parents=True,exist_ok=True);out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     if len(os.sched_getaffinity(0))!=1:raise ValueError('set a single fixed CPU before comparing decoder time')
     result=[];points=[];identities=[];orders=list(itertools.permutations(('reference','off','active')))
     for name in a.names:
         receipt,ref=read_arm(folder(name),'reference');official=Path(receipt['decode'][0])
-        md,_=check_log(ref/'encode.log',32,False,False);control=ref/'stream.bin';alt=a.wire/name/'wire_m12.bin'
+        frames=int(receipt['signature']['frames']);md,_=check_log(ref/'encode.log',frames,False,False);control=ref/'stream.bin';alt=a.wire/name/f'wire_m{a.mask}.bin'
         arms={'reference':(official,control),'off':(a.active,control),'active':(a.active,alt)}
         for i,order in enumerate([('reference','off','active'),*orders]):
             for k,arm in enumerate(order):
@@ -41,7 +42,7 @@ def main():
                     st=cpu();sw=time.monotonic()
                     subprocess.run([str(exe),'-b',str(stream)],stdout=f,stderr=subprocess.STDOUT,check=True)
                     wall=time.monotonic()-sw;t=cpu()-st
-                if md!=check_log(op,32,True,arm!='reference')[0]:raise ValueError('unmatched decoder trace')
+                if md!=check_log(op,frames,True,arm!='reference')[0]:raise ValueError('unmatched decoder trace')
                 if i:result.append(dict(name=name,period=i,order=k,arm=arm,user_sys=t,wall=wall,log_sha=sha(op)))
         for base in ('reference','off'):
             ratios=[];walls=[];u=v=0.

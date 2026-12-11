@@ -25,7 +25,8 @@
 | R58 | [显示源与 temporal-filter 参考目标](TS_Predictor_R58_Reference_Target.md)。R57 独立改变 I/B 两阶段，FourPeople 与 BQMall 的整窗交互分别 +1.2153%、+0.8442%。冻结非 I 对照。R58 的全图参考保护在 BQMall32、FourPeople27 分别为 +0.1890%、+1.4662%；两窗原始图与实际滤波输入均已逐帧核验。 |
 | R59–R60 | [一位原生代价门限](TS_Predictor_R59_Terminal_Budget.md)可免去六窗约 87%–91% 的额外候选复核；[真实同坐标参考传递](TS_Predictor_R60_Observed_Copy.md)区分可核验的复制面积、源变化和整图反馈。 |
 | R61 | [前一已解参考图的量化幅度](TS_Predictor_R61_Temporal_Amplitude.md)，固定原生 q，比较已有常规上下文上的时间幅度条件赔率。 |
-| R62–R65 | [参考零幅度](TS_Predictor_R62_Temporal_Zero.md)、[有界权重](TS_Predictor_R63_Adaptive_Gate.md)、[历史 skip 与零残差的分离](TS_Predictor_R64_Ternary_Reference.md)。R61/R62/R63 各有 15×4 条码流经独立解码。R65 核查整数权重的历史证据损失。 |
+| R62–R65 | [参考零幅度](TS_Predictor_R62_Temporal_Zero.md)、[有界权重](TS_Predictor_R63_Adaptive_Gate.md)、[历史 skip 与零残差的分离](TS_Predictor_R64_Ternary_Reference.md)。R61/R62/R63 各有 15×4 条码流经独立解码。[R65 累计原生费用](TS_Predictor_R65_Price_Evidence.md)在 BQMall QP22 将理想混合偏差从约 152 位降至 0.1 位。 |
+| R66–R69 | [三项联合及接收](TS_Predictor_R66_Joint_Syntax.md)、[残差零质量与面积](TS_Predictor_R67_Area_Evidence.md)、[原生费用在线学习](TS_Predictor_R68_Online_Skip.md)和[单个面积专家组](TS_Predictor_R69_Protected_Area.md)。R66 正常 C 点、两条四 QP 曲线及 64 帧诊断均有可重复数据；R69 正常 v1、三项八臂、两个异时段和一个连续 64 帧窗口已留存，正常计时与更广的曲线验证继续。 |
 
 编解码器给出的 Y/U/V PSNR 在本配置以内部 10 位原始 SSE、峰值 1020 计算；序列 PSNR 是逐图 PSNR 平均。固定重建时，质量结点相同，PCHIP 的对数率差必须包含导数项。R24 在 BQMall 某一窗口实编码率变化的[四点积分与只按 GOP 重加权的投影](results/r24_odds/quality_bridge/integral.csv)专作公式核验。32 帧自身和外推两组均不代表正式全帧曲线。在后续预测中必须另外核对时间变化、参考启动和分量质量位移。
 

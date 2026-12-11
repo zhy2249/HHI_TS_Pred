@@ -1,0 +1,13 @@
+[
+  {
+    "name": "BQMall_s560_q32",
+    "source": "832ad615aac952e930794cba6c74d506e934fe266254a83006fcae5dbf3dc215",
+    "probe": "f37539e79334380210916db9710f9d1bc3e2797875dea7be0b40f5fb1568a888",
+    "tables": {
+      "HHI_R61_TABLE": "c9e69471a3a1556299b0a6dc9b0bce4035efaaf8e113807f67c884b53403cbcc",
+      "HHI_R62_TABLE": "7180f6917b7c06eed3b8deabee3fe0958939b8103483a21b450422080edb3e98"
+    },
+    "decoder": null,
+    "identical_independent_single_tool_substreams": []
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "decoder": "19d859a608b094b90bcf805af718c6630123c48f7b900de4089684e2a7815228",
+  "logs": "/home/zhy/HHI/HHI_TS_decoder_r20/runs/ts_r66/receiving_v2",
+  "inputs": {
+    "docs/experiments/results/r66_joint/panel": "c449188de9318b7ccc6fb506e4e367b242f81e60cc8c0ae5c219a6a49738fb6c",
+    "docs/experiments/results/r66_joint/fourpeople_frontier": "e39b937eb67156743e5a7874f01f029ce126a80464bb6e380f9834640451cf60",
+    "docs/experiments/results/r66_joint/prospective_bqmall": "9f56f02fd8b1772d9ecc5963fdebf1e7b989b9e91c477b3cbdad35b632c1a6a7",
+    "docs/experiments/results/r66_joint/prospective_fourpeople": "8748d0c3beea3a904e62779a34bad79ad3b539a5a7c31858cf923eefda1d1b4f"
+  }
+}

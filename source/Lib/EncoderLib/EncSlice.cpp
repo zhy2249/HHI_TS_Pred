@@ -36,6 +36,9 @@
 */
 
 #include "EncSlice.h"
+#if JVET_BJUT_TS_R66
+#include "CommonLib/TsTemporal.h"
+#endif
 
 #include "EncLib.h"
 #include "CommonLib/UnitTools.h"
@@ -2092,7 +2095,15 @@ void EncSlice::encodeSlice(Picture *pic, OutputBitstream *pcSubstreams, uint32_t
 
     m_CABACWriter->setBinBuffer(
       getBinVector(ctuXPosInCtus));   // clear the bin counters and prepare for collecting new data for this CTU
+#if JVET_BJUT_TS_R66
+    {
+      TsTemporal::CtuScope syntax(cs,ctuRsAddr);
+      m_CABACWriter->coding_tree_unit(cs, ctuArea, pic->m_prevQP, ctuRsAddr);
+      syntax.complete=true;
+    }
+#else
     m_CABACWriter->coding_tree_unit(cs, ctuArea, pic->m_prevQP, ctuRsAddr);
+#endif
     m_CABACWriter->setBinBuffer(nullptr);   // done with data collection for this CTU
 #if JVET_BJUT_TS_R48
     m_CABACWriter->deferredCtuSigns(cs,ctuArea);

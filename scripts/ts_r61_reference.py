@@ -19,6 +19,7 @@ from ts_r42_odds import folder
 from ts_r46_boundary import replace
 from ts_r48_paired import select,FEE
 from ts_support_fit import charge,odds_rows
+from ts_temporal_probe_source import current_cpp
 
 FAMILIES=18
 
@@ -50,7 +51,7 @@ def build(build_dir,work,adapt=instrument):
         cc+=shlex.split(next(line.split('=',1)[1] for line in flags if line.startswith(key+' =')))
     objects=[]
     for name in ('CABACReader','BinDecoder'):
-        src=work/(name+'.cpp');src.write_text(adapt(name,(lib/(name+'.cpp')).read_text()))
+        src=work/(name+'.cpp');src.write_text(adapt(name,current_cpp((lib/(name+'.cpp')).read_text())))
         obj=work/(name+'.o')
         subprocess.run([*cc,'-I',str(lib),'-c',str(src),'-o',str(obj)],cwd=build_dir,check=True)
         objects.append(str(obj))

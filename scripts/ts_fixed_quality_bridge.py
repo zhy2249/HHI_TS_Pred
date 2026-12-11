@@ -39,8 +39,9 @@ def main():
                 trial['stream_sha']!=sha(w/case.name/f'wire_m{mask}.bin')):raise ValueError('unverified active R48 stream')
         elif args.checked:
             trial=next(z for z in checks_rd if z['name']==case.name and int(z['mask'])==mask)
-            raw=rp/'stream.bin';test=w/case.name/f'wire_m{mask}.bin';decoded=args.decoder.parent/case.name/f'decode_{mask}.log'
+            raw=rp/'stream.bin';test=w/case.name/f'wire_m{mask}.bin'
             ids=json.loads((args.checked/'identity.json').read_text())
+            decoded=Path(ids.get('logs',args.decoder.parent))/case.name/f'decode_{mask}.log'
             if (ids['decoder']!=sha(args.decoder) or sha(w/case.name/'wire_m0.bin')!=sha(raw) or trial['stream']!=sha(test)
                 or sha(decoded)!=trial['native_log'] or check_log(decoded,32,True,True)[0]!=check_log(rp/'encode.log',32,False,False)[0]
                 or int(trial['file_delta_bits'])!=8*(test.stat().st_size-raw.stat().st_size)):raise ValueError('unverified active wire stream')

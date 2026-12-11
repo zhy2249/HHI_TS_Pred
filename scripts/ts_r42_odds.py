@@ -43,7 +43,9 @@ def instrument_bins(source, wire):
 
 def folder(name):
     p=ROOT/'runs/ts_rd_reference'/name
-    return p if p.exists() else ROOT/'runs/ts_r20/windows'/name
+    if p.exists():return p
+    long=ROOT/'runs/ts_rd_span'/name
+    return long if long.exists() else ROOT/'runs/ts_r20/windows'/name
 
 
 def witness(lines, path):

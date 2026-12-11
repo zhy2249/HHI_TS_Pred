@@ -1,0 +1,2 @@
+name,frames,anchor_bits,sign_bits,coefficient_bits,gate_bits,sign_coeff_interaction,sign_gate_interaction,coeff_gate_interaction,three_way,all_bits,J_pct
+BQMall_s256_q32_f64,64,414160,-64,-72,-160,0,88,16,-64,-256,-0.061811860150666406

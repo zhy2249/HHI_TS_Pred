@@ -1,0 +1,50 @@
+[
+  {
+    "name": "BQMall_s560_q32",
+    "lean": "direct_protection_trials=90",
+    "source": "832ad615aac952e930794cba6c74d506e934fe266254a83006fcae5dbf3dc215",
+    "probe": "c67bbb2c657a4c613a9cf6ebcfbae3c52f37ba38b94615c97d9452af8604a0a3",
+    "tables": {
+      "HHI_R61_TABLE": "c9e69471a3a1556299b0a6dc9b0bce4035efaaf8e113807f67c884b53403cbcc",
+      "HHI_R62_TABLE": "7180f6917b7c06eed3b8deabee3fe0958939b8103483a21b450422080edb3e98"
+    },
+    "decoder": null,
+    "identical_independent_single_tool_substreams": []
+  },
+  {
+    "name": "FourPeople_s0_q37",
+    "lean": "direct_protection_trials=80",
+    "source": "fcdcc6058e4c63ff93ef5e62e3e55fb91ea9b8262103a7375ebcf15a6f11850a",
+    "probe": "c67bbb2c657a4c613a9cf6ebcfbae3c52f37ba38b94615c97d9452af8604a0a3",
+    "tables": {
+      "HHI_R61_TABLE": "c9e69471a3a1556299b0a6dc9b0bce4035efaaf8e113807f67c884b53403cbcc",
+      "HHI_R62_TABLE": "7180f6917b7c06eed3b8deabee3fe0958939b8103483a21b450422080edb3e98"
+    },
+    "decoder": null,
+    "identical_independent_single_tool_substreams": []
+  },
+  {
+    "name": "BasketballDrill_s192_q37",
+    "lean": "direct_protection_trials=94",
+    "source": "71360bc5120d0fea2cdaa0ff07fc046332a1c35e103eb04ab094a265e15667e8",
+    "probe": "c67bbb2c657a4c613a9cf6ebcfbae3c52f37ba38b94615c97d9452af8604a0a3",
+    "tables": {
+      "HHI_R61_TABLE": "c9e69471a3a1556299b0a6dc9b0bce4035efaaf8e113807f67c884b53403cbcc",
+      "HHI_R62_TABLE": "7180f6917b7c06eed3b8deabee3fe0958939b8103483a21b450422080edb3e98"
+    },
+    "decoder": null,
+    "identical_independent_single_tool_substreams": []
+  },
+  {
+    "name": "BQMall_s256_q32_f64",
+    "lean": "direct_protection_trials=100",
+    "source": "51ac4b70ea514361a16e0c8cf5f24a663c6fddc31f4afc51c354eeb02eb1fe2a",
+    "probe": "c67bbb2c657a4c613a9cf6ebcfbae3c52f37ba38b94615c97d9452af8604a0a3",
+    "tables": {
+      "HHI_R61_TABLE": "c9e69471a3a1556299b0a6dc9b0bce4035efaaf8e113807f67c884b53403cbcc",
+      "HHI_R62_TABLE": "7180f6917b7c06eed3b8deabee3fe0958939b8103483a21b450422080edb3e98"
+    },
+    "decoder": null,
+    "identical_independent_single_tool_substreams": []
+  }
+]

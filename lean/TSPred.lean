@@ -50,3 +50,8 @@ public import TSPred.TemporalZero
 public import TSPred.TemporalMixture
 public import TSPred.TemporalSkip
 public import TSPred.TemporalEvidence
+public import TSPred.JointSyntax
+public import TSPred.TemporalHorizon
+public import TSPred.AreaEvidence
+public import TSPred.OnlineOdds
+public import TSPred.ProtectedSkip

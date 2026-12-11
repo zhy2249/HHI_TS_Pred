@@ -10,7 +10,9 @@
 
 namespace TsWire
 {
-#if defined(TS_WIRE_R42) || defined(TS_WIRE_R44) || defined(TS_WIRE_R45) || defined(TS_WIRE_R48) || defined(TS_WIRE_R61) || defined(TS_WIRE_R62)
+#if defined(TS_WIRE_R66)
+inline constexpr std::array<unsigned,8> policies={0,4,8,12,16,20,24,28};
+#elif defined(TS_WIRE_R42) || defined(TS_WIRE_R44) || defined(TS_WIRE_R45) || defined(TS_WIRE_R48) || defined(TS_WIRE_R61) || defined(TS_WIRE_R62)
 inline constexpr std::array<unsigned,4> policies={0,4,8,12};
 #elif defined(TS_WIRE_R27) || defined(TS_WIRE_R28)
 inline constexpr std::array<unsigned,6> policies={0,3,4,8,12,15};
@@ -19,6 +21,14 @@ inline constexpr std::array<unsigned,4> policies={0,3,4,7};
 #else
 inline constexpr std::array<unsigned,4> policies={0,1,2,3};
 #endif
+inline unsigned signScope(bool luma)
+{
+#ifdef TS_WIRE_R66
+  (void)luma;return 4;
+#else
+  return luma?4:8;
+#endif
+}
 struct Arm
 {
   OutputBitstream bits;

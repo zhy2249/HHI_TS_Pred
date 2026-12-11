@@ -1,0 +1,44 @@
+[
+  {
+    "program": "TsFixedPredictorTest",
+    "mode": "current",
+    "binary": "e70e7ebe064ccd9b9167da1b522276747017c9eb8055471c673279b2b6fc2ba0",
+    "log": "149ac18a637114495a965add0c88d013f3942a8518965b703769dc18e49463bd"
+  },
+  {
+    "program": "TsR2RateTest",
+    "mode": "current",
+    "binary": "40b8b5a206cc380e6145ce40793ddc878f79c42534aa4deaaf87ea0a04153b15",
+    "log": "41e0bfeaaf7863f43dffad8a5af67085679df0823f1356987f87469fa25430a3"
+  },
+  {
+    "program": "TsR13NativeTest",
+    "mode": "current",
+    "binary": "9b520d8ff2551ea2b634e48f029affc3477d8d4ff406ae485524f86384db3a08",
+    "log": "741f31f92afcbf74507e910e4095e1df35c8d66d7173079bdf540e4bb43f5a11"
+  },
+  {
+    "program": "TsR3StateTest",
+    "mode": "r3_cn_guard",
+    "binary": "40811a8ebf7377f4dc38ac2d685ecfe515bb5b2aea07c107ce7b78fbcae55491",
+    "log": "7541aa60a92848c3c4f1ace399c07c7026f9753dddf7f26ed77e47b79a7fa9e5"
+  },
+  {
+    "program": "TsR3StateTest",
+    "mode": "r3_cn_guard_y",
+    "binary": "40811a8ebf7377f4dc38ac2d685ecfe515bb5b2aea07c107ce7b78fbcae55491",
+    "log": "a24fce4f16a42f90b2fe339a84d92e08361f1ef517b1528e3c52b91cdf80497d"
+  },
+  {
+    "program": "TsR3StateTest",
+    "mode": "r3_risk_guard",
+    "binary": "40811a8ebf7377f4dc38ac2d685ecfe515bb5b2aea07c107ce7b78fbcae55491",
+    "log": "b21ad4177c5e5e54dcf5bfc575e7fcda38c7e57f76ca12427138a93619494612"
+  },
+  {
+    "program": "TsR3StateTest",
+    "mode": "r3_risk_guard_y",
+    "binary": "40811a8ebf7377f4dc38ac2d685ecfe515bb5b2aea07c107ce7b78fbcae55491",
+    "log": "38edf7fde10a714f2c9b15e8126b3f3242704400bc7ddbe4fd574800c5cede4f"
+  }
+]

@@ -19,7 +19,8 @@ from ts_r23_projection import source_text
 
 def build_probe(build,work,ordinary=False,extra_objects=()):
     lib=ROOT/'source/Lib/DecoderLib'
-    src=(lib/'BinDecoder.cpp').read_text()
+    from ts_temporal_probe_source import current_cpp
+    src=current_cpp((lib/'BinDecoder.cpp').read_text())
     def at(old,new):
         nonlocal src
         if src.count(old)!=1:raise ValueError(f'native arithmetic hook moved: {old}')
@@ -33,37 +34,50 @@ def build_probe(build,work,ordinary=False,extra_objects=()):
     src=src[:a]+src[a:b].replace('return 1;','TsWire::trace.term(1); return 1;').replace('return 0;','TsWire::trace.term(0); return 0;')+src[b:]
     at('void BinDecoderBase::align()\n{','void BinDecoderBase::align()\n{\n  TsWire::trace.align();')
     at('  if (tsAudit) { tsAudit->bin(ctxId,bin,probModel.estFracBits(bin)); }','  TsWire::trace.regular(ctxId,probModel.state(),bin);\n  if (tsAudit) { tsAudit->bin(ctxId,bin,probModel.estFracBits(bin)); }')
-    if ordinary=='deferred':
+    if ordinary in ('joint_temporal','joint_online'):
+        from ts_r62_zero import instrument as gates
+        from ts_r46_boundary import instrument as signs
+        defines='#define TS_WIRE_R66 1\n#define TS_R61_WIRE 1\n#define TS_R62_WIRE 1\n#define TS_R65 1\n#define TS_R63 1\n#define TS_R48_WIRE 1\n#define TS_R48_PAIRED 1\n'
+        if ordinary=='joint_online':defines+='#define TS_R68 1\n#define TS_R69_DIRECT 1\n'
+        reader=defines+signs('CABACReader',gates('CABACReader',current_cpp((lib/'CABACReader.cpp').read_text()),True))
+        src=defines+gates('BinDecoder',src,True)
+        k='  TsWire::trace.regular('
+        if src.count(k)!=1:raise ValueError('joint native bin hook moved')
+        src=src.replace(k,'  TsR61::observed.event(ctxId,probModel,bin);\n'+k)
+    elif ordinary=='deferred':
         from ts_r46_boundary import instrument
-        reader='#define TS_WIRE_R48 1\n#define TS_R48_WIRE 1\n#define TS_R48_PAIRED 1\n'+instrument('CABACReader',(lib/'CABACReader.cpp').read_text())
+        reader='#define TS_WIRE_R48 1\n#define TS_R48_WIRE 1\n#define TS_R48_PAIRED 1\n'+instrument('CABACReader',current_cpp((lib/'CABACReader.cpp').read_text()))
         src='#define TS_WIRE_R48 1\n'+src
     elif ordinary=='signamplitude':
         from ts_r45_sign import instrument
-        reader='#define TS_WIRE_R45 1\n#define TS_R45_WIRE 1\n'+instrument((lib/'CABACReader.cpp').read_text(),True)
+        reader='#define TS_WIRE_R45 1\n#define TS_R45_WIRE 1\n'+instrument(current_cpp((lib/'CABACReader.cpp').read_text()),True)
         src='#define TS_WIRE_R45 1\n'+src
     elif ordinary=='axes':
         from ts_r44_axes import instrument
-        reader='#define TS_WIRE_R44 1\n#define TS_R44_WIRE 1\n'+instrument((lib/'CABACReader.cpp').read_text(),True)
+        reader='#define TS_WIRE_R44 1\n#define TS_R44_WIRE 1\n'+instrument(current_cpp((lib/'CABACReader.cpp').read_text()),True)
         src='#define TS_WIRE_R44 1\n'+src
-    elif ordinary in ('zero_reference','adaptive_zero','ternary_skip'):
+    elif ordinary in ('zero_reference','adaptive_zero','ternary_skip','log_gate','area_gate','online_gate'):
         from ts_r62_zero import instrument
         defines='#define TS_WIRE_R62 1\n#define TS_R62_WIRE 1\n'
+        if ordinary=='online_gate':defines+='#define TS_R68 1\n#define TS_R65 1\n#define TS_R63 1\n'
+        if ordinary=='area_gate':defines+='#define TS_R67 1\n#define TS_R67_WIRE 1\n'
+        if ordinary=='log_gate':defines+='#define TS_R65 1\n#define TS_R63 1\n'
         if ordinary=='adaptive_zero':defines+='#define TS_R63 1\n'
         if ordinary=='ternary_skip':defines+='#define TS_R64 1\n#define TS_R64_WIRE 1\n'
-        reader=defines+instrument('CABACReader',(lib/'CABACReader.cpp').read_text(),True)
+        reader=defines+instrument('CABACReader',current_cpp((lib/'CABACReader.cpp').read_text()),True)
         src=defines+instrument('BinDecoder',src,True)
     elif ordinary=='temporal':
         from ts_r61_reference import instrument
         defines='#define TS_WIRE_R61 1\n#define TS_R61_WIRE 1\n'
-        reader=defines+instrument('CABACReader',(lib/'CABACReader.cpp').read_text(),True)
+        reader=defines+instrument('CABACReader',current_cpp((lib/'CABACReader.cpp').read_text()),True)
         src=defines+instrument('BinDecoder',src,True)
     elif ordinary=='conditional':
         from ts_r42_odds import instrument_bins
-        reader=(lib/'CABACReader.cpp').read_text()
+        reader=current_cpp((lib/'CABACReader.cpp').read_text())
         src='#define TS_WIRE_R42 1\n#define TS_R42_WIRE 1\n'+instrument_bins(src,True)
     else:
         reader=source_text(True,wire=True)
-    if ordinary and ordinary not in ('conditional','axes','signamplitude','deferred','temporal','zero_reference','adaptive_zero','ternary_skip'):
+    if ordinary and ordinary not in ('conditional','axes','signamplitude','deferred','temporal','zero_reference','adaptive_zero','ternary_skip','log_gate','area_gate','online_gate','joint_temporal','joint_online'):
         if ordinary=='dqhazard':
             from ts_r40_hazard import instrument_reader
             flag,header,namespace='TS_WIRE_R40','ts_r40_probe.h','TsR40'
@@ -119,9 +133,15 @@ def add_flags(rbsp,mask,profile):
     if stop<1 or bits[stop-1]!='0':raise ValueError('unexpected reference SPS extension')
     flags=(0x20 if mask&1 else 0)+(0x10 if mask&2 else 0)
     payload=''
-    if profile in ('hurdle','endpoint','dqhazard','conditional','axes','signamplitude','deferred','temporal','zero_reference','adaptive_zero','ternary_skip') and mask&12:
+    if profile.startswith('area_gate_'):
+        model={'prior':0,'area':1,'joint':2}[profile[len('area_gate_'):]]
+        flags=1;payload=f'{67:08b}{model:02b}{(mask>>2)&3:02b}'
+    elif profile in ('joint_temporal','joint_online'):
+        if mask&3 or not 0<mask//4<8:raise ValueError('invalid joint temporal encoder mask')
+        flags=1;version=69 if profile=='joint_online' else 66;payload=f'{version:08b}{mask//4:03b}'
+    elif profile in ('hurdle','endpoint','dqhazard','conditional','axes','signamplitude','deferred','temporal','zero_reference','adaptive_zero','ternary_skip','log_gate','area_gate','online_gate') and mask&12:
         flags|=1
-        version={'hurdle':28,'endpoint':30,'dqhazard':40,'conditional':42,'axes':44,'signamplitude':45,'deferred':48,'temporal':61,'zero_reference':62,'adaptive_zero':63,'ternary_skip':64}[profile]
+        version={'hurdle':28,'endpoint':30,'dqhazard':40,'conditional':42,'axes':44,'signamplitude':45,'deferred':48,'temporal':61,'zero_reference':62,'adaptive_zero':63,'ternary_skip':64,'log_gate':65,'area_gate':67,'online_gate':68}[profile]
         payload=f'{version:08b}{(mask>>2)&3:02b}'
     elif profile=='scale':flags+=(0x04 if mask&4 else 0)+(0x02 if mask&8 else 0)
     elif mask&4:flags+=0x08

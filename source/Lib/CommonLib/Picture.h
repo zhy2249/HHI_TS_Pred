@@ -58,6 +58,9 @@ class AQpLayer;
 
 typedef std::list<SEI *> SEIMessages;
 
+#if JVET_BJUT_TS_R66
+#include "TsTemporalHistory.h"
+#endif
 struct Picture : public UnitArea
 {
   uint32_t margin;
@@ -286,6 +289,9 @@ public:
   uint32_t            m_temporalId;
   ClpRng              m_lumaClpRng;
   ClpRng              m_lumaClpRngforQuant;
+#if JVET_BJUT_TS_R66
+  TsTemporal::History temporalAmplitude;
+#endif
   int                 m_layerId;
   std::vector<SubPic> m_subPictures;
   int                 m_numSlices;

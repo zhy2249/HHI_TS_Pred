@@ -2791,6 +2791,12 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
   }
 
   pcSPS->m_tsIntervalRank = false;
+#if JVET_BJUT_TS_R66
+  pcSPS->m_tsTemporalMask=0;
+#if JVET_BJUT_TS_R69
+  pcSPS->m_tsOnlineSkip=false;
+#endif
+#endif
 #if JVET_BJUT_TS_R52
   pcSPS->m_tsTerminalSign=false;
 #endif
@@ -2842,6 +2848,20 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
         case SPS_EXT__TS_SIGN_MARGIN:
 #if JVET_BJUT_TS_R48
           xReadCode(8,uiCode,"ts_sign_margin_version");
+#if JVET_BJUT_TS_R66
+#if JVET_BJUT_TS_R69
+          pcSPS->m_tsOnlineSkip=uiCode==69;
+          if(uiCode==66 || uiCode==69){
+#else
+          if(uiCode==66){
+#endif
+            xReadCode(3,uiCode,"ts_temporal_tools");
+            CHECK(!uiCode,"Empty temporal SPS mask");
+            pcSPS->m_tsTemporalMask=uiCode;
+            pcSPS->m_tsSignMarginMask=(uiCode&1)?3:0;
+            break;
+          }
+#endif
           CHECK(uiCode!=48,"Unsupported residual-sign SPS version");
           xReadCode(2,uiCode,"ts_sign_margin_components");
           CHECK(!uiCode,"Empty residual-sign component mask");

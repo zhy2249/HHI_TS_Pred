@@ -8,6 +8,10 @@
 
 
 
+## 费用证据的数值偏差、三臂联合和前向验证
+
+R65 保留实际费用差后复现了此前丢失的信号。R66 八臂完整，正常解码的 32、64 帧三分量哈希已逐图核对。32 帧稳定期对连续后续 32 帧的预测出现 0.0647 个百分点误差。R67 修正树的停止位后仍有跨内容退化，R68 的在线面积组在所有先前窗口改善 skip 费用。R69 使用精简的受保护细分组重新核验实际整流与时耗。[R65](TS_Predictor_R65_Price_Evidence.md) · [R66](TS_Predictor_R66_Joint_Syntax.md) · [R67](TS_Predictor_R67_Area_Evidence.md) · [R68](TS_Predictor_R68_Online_Skip.md) · [R69](TS_Predictor_R69_Protected_Area.md)
+
 ## 时间幅度与零残差的真实条件费用
 
 R61、R62、R63 的每种四臂 15 窗均经第二个解码程序逐幅核验。R61 跨内容有同方向的实发收益。零质量预测在 BQMall 高 QP 出现方向逆转，已有按空间类别的偏差计价。已预留 BQMall 与 FourPeople 的相反时段作为新验证，并开始 BQMall 64 帧连续锚点以核对正常参考启动后的传递幅度。[R61](TS_Predictor_R61_Temporal_Amplitude.md) · [R62](TS_Predictor_R62_Temporal_Zero.md) · [R63](TS_Predictor_R63_Adaptive_Gate.md)

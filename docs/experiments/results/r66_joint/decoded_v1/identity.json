@@ -1,0 +1,8 @@
+{
+  "decoder": "89ef4083198e513f10946cc223999cb9e8361ce82cd188447c7b8cf3c8ee564d",
+  "logs": "/home/zhy/HHI/HHI_TS_decoder_r20/runs/ts_r66/receiving_v1",
+  "inputs": {
+    "docs/experiments/results/r66_joint/panel": "c449188de9318b7ccc6fb506e4e367b242f81e60cc8c0ae5c219a6a49738fb6c",
+    "docs/experiments/results/r66_joint/fourpeople_frontier": "e39b937eb67156743e5a7874f01f029ce126a80464bb6e380f9834640451cf60"
+  }
+}

@@ -1,0 +1,212 @@
+#pragma once
+#include "CodingStructure.h"
+#include "Picture.h"
+#include "TsResidualFamilies.h"
+#include "TsTemporalEvidence.h"
+#if JVET_BJUT_TS_R69
+#include "TsTemporalOnline.h"
+#endif
+#include "TsTemporalPartition.h"
+#include <cstdlib>
+
+namespace TsTemporal
+{
+inline unsigned encodeMask(const char *name)
+{
+  const char *s=std::getenv(name);
+  if(!s || !*s)return 0;
+  CHECK(s[0]<'0' || s[0]>'7' || s[1],"temporal syntax expects a three-bit mask (0..7)");
+  return unsigned(s[0]-'0');
+}
+struct Sites
+{
+  unsigned x,y,X,Y;
+  unsigned size() const {return (X-x)*(Y-y);}
+};
+struct Stream
+{
+  History *current=nullptr;
+  const History *prior=nullptr;
+  unsigned mask=0;
+  const CodingStructure *cs=nullptr;
+  static unsigned cell(unsigned x,unsigned step){return (x+step-1)/step;}
+  void enter(CodingStructure &structure,unsigned address)
+  {
+    CHECK(current,"overlapping final CTU");
+    mask=structure.sps->m_tsTemporalMask;
+    auto &pic=*structure.picture;
+    if(!(mask&6)){
+      if(!address)pic.temporalAmplitude.complete=false;
+      return;
+    }
+    CHECK(structure.pcv->chrFormat!=ChromaFormat::_420 || structure.sps->m_numSubPics!=1 ||
+          structure.sps->m_entropyCodingSyncEnabledFlag || structure.pps->getNumTiles()!=1 ||
+          structure.pps->m_numSlicesInPic!=1,"R66 temporal coding requires the single-slice, single-tile 4:2:0 profile");
+    cs=&structure;current=&pic.temporalAmplitude;prior=nullptr;
+    const auto &slice=*cs->slice;
+    if(!slice.isIntra() && !slice.isIRAP())
+      for(unsigned l=0;l<2;++l)for(int i=0;i<slice.m_numRefIdx[l];++i){
+        const auto *r=slice.getRefPic(RefPicList(l),i);
+        if(r && r->m_layerId==pic.m_layerId && r->m_poc==pic.m_poc-1){
+          const auto &old=r->temporalAmplitude;
+          if(old.complete && old.poc==r->m_poc && old.width==pic.Y().width && old.height==pic.Y().height)prior=&old;
+        }
+      }
+    if(!address){
+      current->poc=pic.m_poc;current->width=pic.Y().width;current->height=pic.Y().height;
+      current->stride=cell(current->width,4);current->level.assign(current->stride*cell(current->height,4),0);
+      current->evidence=prior?prior->evidence:decltype(current->evidence){};
+#if JVET_BJUT_TS_R69
+      current->online=structure.sps->m_tsOnlineSkip && (mask&4);
+      if(current->online){
+        if(prior && prior->online){current->skipBanks=prior->skipBanks;current->skipOuter=prior->skipOuter;}
+        else{current->skipBanks={};current->skipOuter=0;}
+      }
+#endif
+      current->nextCtu=0;current->complete=false;
+    }
+    CHECK(current->poc!=pic.m_poc || current->nextCtu!=address,"R66 requires raster-ordered final CTUs");
+  }
+  void leave(bool completeCtu)
+  {
+    if(current && completeCtu){++current->nextCtu;current->complete=current->nextCtu==cs->pcv->sizeInCtus;}
+    else if(current)current->complete=false;
+    current=nullptr;cs=nullptr;prior=nullptr;mask=0;coefficientSlots=nullptr;gateOverride=0;
+  }
+  Sites sites(const CompArea &a) const
+  {
+    const unsigned step=a.compID==COMP_Y?4:2;
+    const unsigned sx=getComponentScaleX(a.compID,ChromaFormat::_420),sy=getComponentScaleY(a.compID,ChromaFormat::_420);
+    const unsigned width=(current->width+(1u<<sx)-1)>>sx,height=(current->height+(1u<<sy)-1)>>sy;
+    return {cell(std::min(unsigned(a.x),width),step),cell(std::min(unsigned(a.y),height),step),
+            cell(std::min(unsigned(a.x)+a.width,width),step),cell(std::min(unsigned(a.y)+a.height,height),step)};
+  }
+  struct Counts {unsigned nonzero=0,larger=0;};
+  Counts count(const Sites &r,unsigned component,bool united=false) const
+  {
+    Counts v;
+    for(unsigned y=r.y;y<r.Y;++y){
+      const uint8_t *p=prior->level.data()+y*prior->stride+r.x;
+      for(unsigned x=r.x;x<r.X;++x){
+        const unsigned a=*p++;
+        if(united)v.nonzero+=a!=0;
+        else{const unsigned q=(a>>(2*component))&3;v.nonzero+=q!=0;v.larger+=q>1;}
+      }
+    }
+    return v;
+  }
+  void beginCoefficients(const TransformUnit &tu,CompID c)
+  {
+    if(!prior || !(mask&2))return;
+    const auto r=sites(tu.blocks[c]);const unsigned n=r.size();if(!n)return;
+    const bool skipSyntax=tu.mtsIdx[c]==MtsType::SKIP && !cs->slice->m_tsResidualCodingDisabledFlag;
+    unsigned cls=0;
+    if(!sharedClass[skipSyntax?0:c==COMP_Y?1:2]){
+      const auto v=count(r,unsigned(c));
+      cls=2*v.nonzero<=n?0:2*v.larger<=n?1:2;
+    }
+    static const auto curves=[](){
+      std::array<std::vector<uint8_t>,3> maps;
+      const auto family=tsResidualFamilies();
+      for(unsigned k=0;k<3;++k){
+        auto &m=maps[k];m.assign(family.size(),0);
+        for(unsigned i=0;i<family.size();++i)if(family[i]>=0)m[i]=slots[coefficientShift[family[i]][k]+255];
+      }
+      return maps;
+    }();
+    coefficientSlots=curves[cls].data();
+  }
+  void saveCoefficients(const TransformUnit &tu,CompID c)
+  {
+    coefficientSlots=nullptr;
+    const auto r=sites(tu.blocks[c]);if(!r.size())return;
+    // A reference coded with the gate alone may later be used by a stream
+    // that also enables coefficient conditioning. Keep its complete peaks.
+    unsigned peak=1;
+    const auto q=tu.getCoeffs(c);
+    for(unsigned y=0;y<q.height && peak==1;++y){
+      const auto *p=q.buf+y*q.stride;
+      for(unsigned x=0;x<q.width;++x)if(p[x]>1 || p[x]<-1){peak=2;break;}
+    }
+    const uint8_t value=uint8_t(peak<<(2*unsigned(c)));
+    for(unsigned y=r.y;y<r.Y;++y){
+      auto *p=current->level.data()+y*current->stride+r.x;
+      for(unsigned x=r.x;x<r.X;++x)*p++|=value;
+    }
+  }
+};
+inline thread_local Stream active;
+
+struct CtuScope
+{
+  bool complete=false;
+  CtuScope(CodingStructure &cs,unsigned address){active.enter(cs,address);}
+  ~CtuScope(){active.leave(complete);}
+};
+template<class F> inline void coefficients(const TransformUnit &tu,CompID c,F emit)
+{
+  if(!active.current || (c==COMP_Cr && tu.jointCbCr==3)){emit();return;}
+  active.beginCoefficients(tu,c);
+  emit();
+  active.saveCoefficients(tu,c);
+}
+struct Price : private ProbModelTables
+{
+  static int64_t at(unsigned row,unsigned bit){return m_binFracBits[row].intBits[bit];}
+};
+#if JVET_BJUT_TS_R69
+template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea &area,F emit)
+{
+  const auto region=active.sites(area);
+  const unsigned n=region.size();
+  if(!n)return emit();
+  const auto &model=static_cast<const CtxStore<BinProbModel_Std>&>(ctx)[id];
+  const unsigned raw=model.state_est();
+  unsigned band=5,child=raw,reference=raw;
+  if(active.prior){
+    const unsigned k=active.count(region,0,true).nonzero;
+    band=k==0?0:k==n?4:2*k<n?1:2*k==n?2:3;
+    const unsigned slot=slots[gateShift[0][band]+255];
+    if(slot)child=rows[slot][raw];
+    reference=TsTemporalOnline::combine(raw,child,active.current->evidence[0][band]);
+  }
+  auto &state=*active.current;
+  auto &bank=state.skipBanks[band][std::min(10,floorLog2(n))];
+  const auto &t=TsTemporalOnline::Prices::at(raw);
+  const unsigned learned=TsTemporalOnline::forecast(bank,t);
+  gateOverride=TsTemporalOnline::combine(reference,learned,state.skipOuter)+1;
+  unsigned value;
+  try{value=emit();}catch(...){gateOverride=0;throw;}
+  gateOverride=0;
+  if(band<5)state.evidence[0][band]=TsTemporalEvidence::advance(state.evidence[0][band],Price::at(raw,value)-Price::at(child,value));
+  TsTemporalOnline::update(bank,t,value);
+  state.skipOuter=TsTemporalEvidence::advance(state.skipOuter,Price::at(reference,value)-Price::at(learned,value));
+  return value;
+}
+#endif
+template<class F> inline unsigned gate(Ctx &ctx,unsigned id,const CompArea &area,unsigned family,F emit)
+{
+#if JVET_BJUT_TS_R69
+  if(family==0 && active.current && active.current->online)return onlineSkip(ctx,id,area,emit);
+#endif
+  if(!active.prior || !(active.mask&4) || unusedGate[family])return emit();
+  const auto region=active.sites(area);const unsigned n=region.size();if(!n)return emit();
+  const unsigned k=active.count(region,unsigned(area.compID),family<2).nonzero;
+  const unsigned band=k==0?0:k==n?4:2*k<n?1:2*k==n?2:3;
+  const unsigned slot=slots[gateShift[family][band]+255];
+  if(!slot)return emit();
+  const auto &model=static_cast<const CtxStore<BinProbModel_Std>&>(ctx)[id];
+  const unsigned raw=model.state_est(),child=rows[slot][raw];
+  if(raw==child)return emit();
+  auto &s=active.current->evidence[family][band];const uint64_t w=TsTemporalEvidence::weight(s);
+  constexpr uint64_t W=uint64_t(1)<<24;
+  const uint64_t mixture=(W-w)*(raw*64+32)+w*(child*64+32);
+  const unsigned row=unsigned((mixture+W/2)/W)>>6;
+  gateOverride=row+1;
+  unsigned value;
+  try{value=emit();}catch(...){gateOverride=0;throw;}
+  gateOverride=0;
+  s=TsTemporalEvidence::advance(s,Price::at(raw,value)-Price::at(child,value));
+  return value;
+}
+}

@@ -1,0 +1,28 @@
+# R69 · 直接保护面积专家并与幅度、符号合用
+
+R68 的实际留出费用显示，以当前 CU 面积和前图非零比例分别学习的七专家在 15 窗都超过 R65 的 skip 费用。额外运行一个不细分面积的七专家组，其相对单个细分组的变化为个位至十余个等效位。为降低解码上的固定工作量，去掉并行父组，直接在细分预测和 R65 之间累积一份真实费用证据。完整预测保有两个候选中最佳路径的理想一位界，细分组仍有其七专家代价。特定工况的实际定点开销和迁移需独立核对。每个空间类最多 7 个整数，零修正的相对证据恒为零。联合 CBF、块内幅度和延迟符号均置于原有算术入口，差分可单独识别 skip 的贡献。先算实发，后核验正常双端。
+
+原生七种偏移的 512 个概率行及两种实际结果的费用差预计算。指数只在当前最高或距其 25 bit 以内的专家上形成非零定点质量，若仅一个质量非零则直接取其概率行。保留每个专家的累计费用，包括暂时输出零权重者。每个显式 skip 的所有更新在读取该 bit 之后。第一次使用和参考中断时按等权初始化，在编码端的量化试探中不更新。三位 SPS 作用面沿用 R66，版本号 69 标记新的 skip 概率。[有限专家聚合](../../lean/TSPred/OnlineOdds.lean) · [直接保护与单非零权重](../../lean/TSPred/ProtectedSkip.lean)
+
+## 可重复构建与首次独立观察
+
+常规 Release 构建使用独立输出目录。运行时 TS_R69_MODE=7 启用三个工具，省略或 0 使用 Current。活动 DecoderApp 直接读取 SPS，环境不提供工具版本、表或时间上下文。
+
+```bash
+cmake -S . -B build/r69-native -DCMAKE_BUILD_TYPE=Release -DNX2_TOPLEVEL_OUTPUT_DIRS=OFF -DNX2_ENABLE_LINK_TIME_OPT=OFF -DNX2_ENABLE_TRACING=FALSE '-DCMAKE_CXX_FLAGS=-DJVET_BJUT_TS_R48=1 -DJVET_BJUT_TS_R56=1 -DJVET_BJUT_TS_R66=1 -DJVET_BJUT_TS_R69=1'
+cmake --build build/r69-native --target EncoderApp DecoderApp -j3
+```
+
+工作模式 1 对符号启用 R48，2 对块内幅度启用 R61，4 对零残差门控启用 R65 CBF 与 R69 skip，组合取位或。三个工具共享一个版本和作用面字段。注册的 LBeu 4:2:0 使用单 slice、单 tile、关闭 WPP。历史依附于实际完整的同层参考图；只在可用的前一 POC 上取数。当前量化和模式估价保持 Current，以排除参考反馈。低延迟窗口已核对，其余编码顺序的收益和同步仍需独立验证。
+
+四开发及 11 既有复核点的三个工具联合后，实际文件相对原版均减少，额外两个 FourPeople QP 端点也减少。BQMall 第一窗口 QP37 从 R66 的 +32 位变为 −56 位。两个分开的时段和新增的 BasketballDrill QP37 上分别为 BQMall 第二时段 −592 位、FourPeople 另一时段 −200 位、BasketballDrill −248 位。连续 64 帧 BQMall 减少 392 位。其中首次尝试 R66 时已经见过两个第二时段的该版数据，BasketballDrill QP37 则是在 R67 冻结前仅登记原始编码，之后才读取候选费用。这些均为固定重建的实际位数。正规 v1 程序封存在 runs/ts_r69/native_v1/，编码器 SHA256 为 0ca02435b7f0f3dce15ad12860f962e2e144519d68f85bc372ba0449ca4ec0a9，解码器为 d05d4eea6285cf62ac0d961c8cc47771ba6ab6733599620c58a61380ef51b4fb。[八臂实发](results/r69_joint/panel/contrast.csv) · [跨时段和连续 64 帧](results/r69_joint/prospective64/contrast.csv)
+
+## 给脚本窗口的交接单
+
+1. ts_r69，重训练 Current 和已冻结的 R48、R61、R65 表。编码参数 TS_R69_MODE 取 0 到 7。
+2. 三种解码工具共八臂、同一时间窗直接对比 R66 和 R68 的门控贡献。
+3. 真实发出概率与 Lean 以及正常独立解码器核对，每个分量逐帧 MD5 一致。
+4. 四开发、十一历史窗口、冻结后新内容/QP、两个独立时段和连续 64 帧参考。
+5. 保存单臂和组合整流、每图分项与可恢复的运行回执。
+6. 分别比较正规 EncoderApp、DecoderApp 的 CPU 和波动，使用无诊断构建。
+7. 在全帧门槛、跨时段校验和复杂度达到可信条件后进入大范围实际编码验证。

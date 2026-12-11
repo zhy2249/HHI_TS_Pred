@@ -1,0 +1,2 @@
+name,mask,frames,anchor_bits,actual_delta_bits,J_pct,matched_pictures,encode_cpu,encode_wall,decode_cpu,decode_wall
+FourPeople_s352_q27,7,32,506976,-672,-0.1325506532853626,32,1422.285808,1423.6095963339976,1.9805679999999484,2.0232256759991287

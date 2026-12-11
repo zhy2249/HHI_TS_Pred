@@ -1683,6 +1683,9 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
 #endif
 #if JVET_BJUT_TS_R48
   sps_extension_flags[SPS_EXT__TS_SIGN_MARGIN] = pcSPS->m_tsSignMarginMask!=0;
+#if JVET_BJUT_TS_R66
+  sps_extension_flags[SPS_EXT__TS_SIGN_MARGIN] |= pcSPS->m_tsTemporalMask!=0;
+#endif
 #endif
 #if JVET_BJUT_TS_R24_MODE
   sps_extension_flags[SPS_EXT__TS_GROUP_SUPPORT] = (pcSPS->m_tsSupportMask&1)!=0;
@@ -1722,6 +1725,17 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
         {
 #if JVET_BJUT_TS_R48
         case SPS_EXT__TS_SIGN_MARGIN:
+#if JVET_BJUT_TS_R66
+          if(pcSPS->m_tsTemporalMask){
+#if JVET_BJUT_TS_R69
+            xWriteCode(pcSPS->m_tsOnlineSkip?69:66,8,"ts_temporal_version");
+#else
+            xWriteCode(66,8,"ts_temporal_version");
+#endif
+            xWriteCode(pcSPS->m_tsTemporalMask,3,"ts_temporal_tools");
+            break;
+          }
+#endif
           xWriteCode(48,8,"ts_sign_margin_version");
           xWriteCode(pcSPS->m_tsSignMarginMask,2,"ts_sign_margin_components");
           break;

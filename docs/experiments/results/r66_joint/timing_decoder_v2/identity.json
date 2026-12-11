@@ -1,0 +1,37 @@
+{
+  "cpu": [
+    4
+  ],
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "sources": [
+    {
+      "name": "BQMall_s256_q32",
+      "official": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+      "active": "19d859a608b094b90bcf805af718c6630123c48f7b900de4089684e2a7815228",
+      "reference_stream": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+      "tested_stream": "e5c438f9fd634f61db3c7bd29a82a0e09bac45b2e82ef4efa9e7de490e83370c"
+    },
+    {
+      "name": "FourPeople_s352_q27",
+      "official": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+      "active": "19d859a608b094b90bcf805af718c6630123c48f7b900de4089684e2a7815228",
+      "reference_stream": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+      "tested_stream": "8514735e7796a0146630bfa98c6a13ee346db18bfd1c7c2d81b6f51fce775e26"
+    },
+    {
+      "name": "RaceHorsesC_s128_q27",
+      "official": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+      "active": "19d859a608b094b90bcf805af718c6630123c48f7b900de4089684e2a7815228",
+      "reference_stream": "334ddaf2f02274e92938fc5e3cc5b3e5d620f13249dd2908ae8f292684f4a76c",
+      "tested_stream": "fb4743db35a92112e19c33cfb19768e187c1c34436ff78834062bb4e4bcc5724"
+    },
+    {
+      "name": "Johnny_s560_q22",
+      "official": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+      "active": "19d859a608b094b90bcf805af718c6630123c48f7b900de4089684e2a7815228",
+      "reference_stream": "3f9cb57fdde6db95abcc6e8910062a8f4e68c3ac600584fa4c49c20ae2c3b81b",
+      "tested_stream": "6240d4e6937a3be945da7bdea0b0d2598023f878e9c6a3aba74d43d38b488231"
+    }
+  ],
+  "scope": "32-picture diagnostic decode only, six balanced permutations after warmup"
+}

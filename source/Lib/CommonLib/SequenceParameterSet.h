@@ -257,6 +257,12 @@ struct SPS
 #if JVET_BJUT_TS_R52
   bool m_tsTerminalSign {false};
 #endif
+#if JVET_BJUT_TS_R66
+  uint8_t                     m_tsTemporalMask { 0 };
+#if JVET_BJUT_TS_R69
+  bool                        m_tsOnlineSkip { false };
+#endif
+#endif
 #if JVET_BJUT_TS_R48
   uint8_t                     m_tsSignMarginMask { 0 };
 #endif

@@ -1,0 +1,5 @@
+name,frames,anchor_bits,sign_bits,coefficient_bits,gate_bits,sign_coeff_interaction,sign_gate_interaction,coeff_gate_interaction,three_way,all_bits,J_pct
+BQMall_s560_q32,32,515920,-120,-128,-336,-8,-16,24,-8,-592,-0.11474647232129012
+FourPeople_s0_q37,32,159880,0,8,-152,-40,-40,8,16,-200,-0.12509382036527394
+BasketballDrill_s192_q37,32,217304,-64,24,-160,-40,-24,-16,32,-248,-0.1141258329345065
+BQMall_s256_q32_f64,64,414160,-64,-72,-224,0,-16,-56,40,-392,-0.09464941085570794

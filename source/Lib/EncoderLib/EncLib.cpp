@@ -35,6 +35,9 @@
     \brief    encoder class
 */
 #include "EncLib.h"
+#if JVET_BJUT_TS_R66
+#include "CommonLib/TsTemporal.h"
+#endif
 #if JVET_BJUT_TS_R52
 #include "CommonLib/TsTerminalSignSyntax.h"
 #endif
@@ -1824,6 +1827,19 @@ void EncLib::xInitSPS(SPS &sps)
 #endif
 #if JVET_BJUT_TS_R48
   sps.m_tsSignMarginMask=TsSignMargin::encodeMask();
+#if JVET_BJUT_TS_R66
+  sps.m_tsTemporalMask=TsTemporal::encodeMask("TS_R66_MODE");
+#if JVET_BJUT_TS_R69
+  const unsigned onlineMask=TsTemporal::encodeMask("TS_R69_MODE");
+  CHECK(onlineMask && sps.m_tsTemporalMask,"select one temporal SPS version");
+  sps.m_tsOnlineSkip=onlineMask!=0;
+  if(onlineMask)sps.m_tsTemporalMask=onlineMask;
+#endif
+  if(sps.m_tsTemporalMask){
+    CHECK(sps.m_tsSignMarginMask,"select R66 signs through TS_R66_MODE");
+    sps.m_tsSignMarginMask=(sps.m_tsTemporalMask&1)?3:0;
+  }
+#endif
 #endif
 #if JVET_BJUT_TS_R24_MODE
   sps.m_tsSupportMask = sps.m_transformSkipEnabledFlag ? uint8_t(TsFixedPrediction::r24Mode()) : 0;

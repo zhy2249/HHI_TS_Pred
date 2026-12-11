@@ -114,7 +114,7 @@ struct Research
     const auto &m=static_cast<const CtxStore<BinProbModel_Std>&>(dec.getCtx())[id];
     const auto pre=m;
 #ifdef TS_R48_WIRE
-    TsWire::trace.defer(c==COMP_Y?4:8,id,m.state());
+    TsWire::trace.defer(TsWire::signScope(c==COMP_Y),id,m.state());
 #endif
     unsigned bit=dec.decodeBin(id);
     Event ev{};ev.native=pre;ev.poc=tu.cu->slice->m_poc;ev.c=int(c);ev.intra=(tu.cu->predMode==MODE_INTRA);

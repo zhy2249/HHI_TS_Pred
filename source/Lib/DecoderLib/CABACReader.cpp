@@ -36,6 +36,9 @@
  */
 
 #include "CABACReader.h"
+#if JVET_BJUT_TS_R66
+#include "CommonLib/TsTemporal.h"
+#endif
 #if JVET_BJUT_TS_R52
 #include "CommonLib/TsTerminalSignSyntax.h"
 #endif
@@ -1264,7 +1267,11 @@ void CABACReader::cu_skip_flag(CodingUnit &cu)
     if (cu.lwidth() <= IBC_MAX_CU_SIZE && cu.lheight() <= IBC_MAX_CU_SIZE)   // disable IBC mode larger than 64x64
     {
       unsigned ctxId = DeriveCtx::CtxSkipFlag(cu);
+#if JVET_BJUT_TS_R66
+      unsigned skip  = TsTemporal::gate(getCtx(),Ctx::SkipFlag(ctxId),cu.Y(),0,[&](){return m_binDecoder.decodeBin(Ctx::SkipFlag(ctxId));});
+#else
       unsigned skip  = m_binDecoder.decodeBin(Ctx::SkipFlag(ctxId));
+#endif
       DTRACE(g_trace_ctx, D_SYNTAX, "cu_skip_flag() ctx=%d skip=%d\n", ctxId, skip ? 1 : 0);
       if (skip)
       {
@@ -1282,7 +1289,11 @@ void CABACReader::cu_skip_flag(CodingUnit &cu)
   }
 
   unsigned ctxId = DeriveCtx::CtxSkipFlag(cu);
+#if JVET_BJUT_TS_R66
+  unsigned skip  = TsTemporal::gate(getCtx(),Ctx::SkipFlag(ctxId),cu.Y(),0,[&](){return m_binDecoder.decodeBin(Ctx::SkipFlag(ctxId));});
+#else
   unsigned skip  = m_binDecoder.decodeBin(Ctx::SkipFlag(ctxId));
+#endif
 
   DTRACE(g_trace_ctx, D_SYNTAX, "cu_skip_flag() ctx=%d skip=%d\n", ctxId, skip ? 1 : 0);
 
@@ -2157,7 +2168,11 @@ void CABACReader::rqt_root_cbf(CodingUnit &cu)
 {
   RExt__DECODER_DEBUG_BIT_STATISTICS_CREATE_SET(STATS__CABAC_BITS__QT_ROOT_CBF);
 
+#if JVET_BJUT_TS_R66
+  cu.rootCbf = (TsTemporal::gate(getCtx(),Ctx::QtRootCbf(),cu.Y(),1,[&](){return m_binDecoder.decodeBin(Ctx::QtRootCbf());}));
+#else
   cu.rootCbf = (m_binDecoder.decodeBin(Ctx::QtRootCbf()));
+#endif
 
   DTRACE(g_trace_ctx, D_SYNTAX, "rqt_root_cbf() ctx=0 root_cbf=%d pos=(%d,%d)\n", cu.rootCbf ? 1 : 0, cu.lumaPos().x,
          cu.lumaPos().y);
@@ -3512,7 +3527,11 @@ bool CABACReader::cbf_comp(const CompArea &area, unsigned depth, const bool prev
     ctxId = area.compID == COMP_Cr ? 2 : 1;
   }
 
+#if JVET_BJUT_TS_R66
+  const bool cbf = TsTemporal::gate(getCtx(),ctxSet(ctxId),area,2+unsigned(area.compID),[&](){return m_binDecoder.decodeBin(ctxSet(ctxId));}) != 0;
+#else
   const bool cbf = m_binDecoder.decodeBin(ctxSet(ctxId)) != 0;
+#endif
 
   DTRACE(g_trace_ctx, D_SYNTAX, "cbf_comp() etype=%d pos=(%d,%d) ctx=%d cbf=%d\n", area.compID, area.x, area.y, ctxId,
          cbf ? 1 : 0);
@@ -3754,9 +3773,16 @@ void CABACReader::transform_unit_coef(TransformUnit &tu, CUCtx &cuCtx, Partition
          tu.block(tu.chType).x, tu.block(tu.chType).y, tu.block(tu.chType).width, tu.block(tu.chType).height,
          tu.cu->depth, partitioner.currTrDepth);
 
+  auto emitCoefficient=[&](CompID c){
+#if JVET_BJUT_TS_R66
+    TsTemporal::coefficients(tu,c,[&](){residual_coding_coef(tu,c,cuCtx);});
+#else
+    residual_coding_coef(tu,c,cuCtx);
+#endif
+  };
   if (tu.cbf[COMP_Y])
   {
-    residual_coding_coef(tu, COMP_Y, cuCtx);
+    emitCoefficient(COMP_Y);
   }
   if (!(tu.cu->chromaFormat == ChromaFormat::_400 || !tu.blocks[COMP_Cb].valid()))
   {
@@ -3764,7 +3790,7 @@ void CABACReader::transform_unit_coef(TransformUnit &tu, CUCtx &cuCtx, Partition
     {
       if (tu.cbf[compID])
       {
-        residual_coding_coef(tu, compID, cuCtx);
+        emitCoefficient(compID);
       }
     }
   }

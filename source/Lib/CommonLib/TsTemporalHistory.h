@@ -1,0 +1,21 @@
+#pragma once
+#include <array>
+#include <cstdint>
+#include <vector>
+namespace TsTemporal
+{
+struct History
+{
+  int poc=-1;
+  unsigned width=0,height=0,stride=0,nextCtu=0;
+  bool complete=false;
+  // One byte per 4x4 luma site. The three 2-bit fields hold the component peaks.
+  std::vector<uint8_t> level;
+  std::array<std::array<int64_t,5>,5> evidence{};
+#if JVET_BJUT_TS_R69
+  bool online=false;
+  std::array<std::array<std::array<int64_t,7>,11>,6> skipBanks{};
+  int64_t skipOuter=0;
+#endif
+};
+}

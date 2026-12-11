@@ -1,5 +1,8 @@
 #pragma once
 #include "ts_residual_families.h"
+#ifdef TS_R61_WIRE
+#include "ts_wire_trace.h"
+#endif
 #include "CommonLib/CodingStructure.h"
 #include "CommonLib/Picture.h"
 #include <array>
@@ -27,6 +30,9 @@ inline unsigned partition(unsigned raw,int shift)
 #ifdef TS_R61_ACTIVE
 #include "ts_r61_frozen.h"
 inline thread_local std::array<unsigned,16> spsMasks{};
+#ifdef TS_R67_ACTIVE
+inline thread_local std::array<unsigned,16> areaModels{};
+#endif
 #endif
 struct Observation
 {
@@ -53,6 +59,9 @@ struct Observation
 #endif
 #ifdef TS_R61_ACTIVE
   unsigned activeMask=0;
+#ifdef TS_R67_ACTIVE
+  unsigned areaModel=0;
+#endif
   void split(unsigned id,const BinProbModel_Std &native,unsigned range,unsigned &mps,uint32_t &lps) const
   {
     if(!inside || !activeMask || condition>=3)return;
@@ -79,6 +88,9 @@ struct Observation
     const auto &s=*cs.slice;const auto &pic=*cs.picture;
 #ifdef TS_R61_ACTIVE
     activeMask=spsMasks.at(cs.sps->m_spsId);
+#ifdef TS_R67_ACTIVE
+    areaModel=areaModels.at(cs.sps->m_spsId);
+#endif
 #endif
     if(poc!=s.m_poc || layer!=pic.m_layerId){
       CHECK(inside,"previous TU still active");flush();
@@ -147,7 +159,11 @@ struct Observation
 #ifdef TS_R61_WIRE
     if(condition<3){
       unsigned q=partition(raw,shifts[f][condition]);
+#ifdef TS_WIRE_R66
+      if(q!=raw)TsWire::trace.offer(8,id,raw,q);
+#else
       if(q!=raw)TsWire::trace.offer(f<6?4:8,id,raw,q);
+#endif
     }
 #else
     ++counts[poc!=0][f][condition][row][bit];
