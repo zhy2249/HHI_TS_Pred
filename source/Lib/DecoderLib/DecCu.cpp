@@ -975,7 +975,11 @@ void DecCu::xDeriveCuMvs(CodingUnit &cu)
           MotionBuf subPuMiBuf(m_SubPuMiBuf, bufSize);
           affineMergeCtx.subPuMvpMiBuf = subPuMiBuf;
         }
+#if JVET_TRANSSION_ZZH_FAST_TM
+        PU::getAffineMergeCand(cu, affineMergeCtx, cu.mergeIdx, cu.mmvdMergeFlag, m_pcInterPred);
+#else
         PU::getAffineMergeCand(cu, affineMergeCtx, cu.mergeIdx, cu.mmvdMergeFlag);
+#endif
 
         if (cu.mmvdMergeFlag)
         {

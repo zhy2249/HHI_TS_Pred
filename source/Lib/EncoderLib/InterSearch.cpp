@@ -6378,6 +6378,17 @@ void InterSearch::xAffineMotionEstimation(CodingUnit &cu, PelUnitBuf &origBuf, R
     }
   }
 
+#if JVET_TRANSSION_AFFINE_ME_MVP_STATE_FIX
+  if (cu.imv == 2 && m_encCfg->m_AffineAmvrEncOpt)
+  {
+    // A rejected gradient trial may leave its MVP in acMvPred. Refine the saved best tuple.
+    acMvPred[0] = aamvpi.mvCandLT[mvpIdx];
+    acMvPred[1] = aamvpi.mvCandRT[mvpIdx];
+    acMvPred[2] = aamvpi.mvCandLB[mvpIdx];
+    ruiBits = dirBits + m_auiMVPIdxCost[mvpIdx][aamvpi.numCand];
+  }
+#endif
+
   auto checkCPMVRdCost = [&](Mv ctrlPtMv[3])
   {
     xPredAffineBlk(COMP_Y, cu, refPic, ctrlPtMv, predBuf, false, cu.slice->clpRng(COMP_Y), eRefPicList);
@@ -7495,7 +7506,11 @@ double InterSearch::PreCost::estTransBits(const MtsType tr)
   const CompID cid = (compId == CompID::JOINT_CbCr ? CompID::COMP_Cb : compId);
   const auto   cbf = tu.cbf[cid];
   tu.mtsIdx[cid]   = tr;
+#if JVET_TRANSSION_BUGFIX
+  TU::setCbfAtDepth(tu, cid, tu.depth, true); // Temporary leaf CBF for MTS bit estimation.
+#else
   tu.cbf[cid]      = 1;   // for mts_idx coding
+#endif
   const bool upd   = bitEst->countWithUpdate(false);
   bitEst->resetBits();
   bitEst->ts_flag(tu, cid);
@@ -8755,6 +8770,10 @@ bool InterSearch::xReadBufferedAffineUniMv(CodingUnit &cu, RefPicList eRefPicLis
     acMvPred[1] = aamvpi.mvCandRT[mvpIdx];
     acMvPred[2] = aamvpi.mvCandLB[mvpIdx];
 
+#if JVET_TRANSSION_AFFINE_BCW_AMVR_RATE_FIX
+    // Cached CPMVs use the current affine AMVR precision, just like uncached ME.
+    const uint32_t mvBits = xCalcAffineMVBits(cu, acMv, acMvPred);
+#else
     uint32_t mvBits = 0;
     for (int verIdx = 0; verIdx < cu.getNumAffineMvs(); verIdx++)
     {
@@ -8765,6 +8784,7 @@ bool InterSearch::xReadBufferedAffineUniMv(CodingUnit &cu, RefPicList eRefPicLis
       mv.changePrecision(MvPrecision::INTERNAL, MvPrecision::QUARTER);
       mvBits += m_pcRdCost->getBitsOfVectorWithPredictor(mv.getHor(), mv.getVer(), 0);
     }
+#endif
     ruiBits += mvBits;
     ruiCost += m_pcRdCost->getCost(ruiBits);
     return true;

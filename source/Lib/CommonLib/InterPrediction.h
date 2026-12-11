@@ -93,6 +93,10 @@ class AffineMergeCtx
 public:
   AffineMergeCtx() : numValidMergeCand(0)
   {
+#if JVET_TRANSSION_ZZH_FAST_TM
+    numCtmv = 0;
+    ctmvIdx = 0;
+#endif
     for (int i = 0; i < RMVF_AFFINE_MRG_MAX_CAND_LIST_SIZE; i++)
     {
       affineType[i] = AffineModel::_4_PARAMS;
@@ -110,6 +114,11 @@ public:
   int                                       numValidMergeCand;
   int                                       maxNumMergeCand;
   int                                       numAffCandToTestEnc;
+#if JVET_TRANSSION_ZZH_FAST_TM
+  Mv  ctmvList[5 + 1 + 16 + MAX_NUM_HMVP_CANDS];
+  int numCtmv;
+  int ctmvIdx;
+#endif
 
   MergeType mergeType[RMVF_AFFINE_MRG_MAX_CAND_LIST_SIZE];
   MotionBuf subPuMvpMiBuf;
@@ -225,6 +234,9 @@ protected:
   PelStorage m_obmcTmp2;
   PelStorage m_obmcTmp3;
   PelUnitBuf m_obmcSubPred[4];
+#if JVET_TRANSSION_ZZH_OBMC_DEC_OPT
+  PelUnitBuf m_obmcRunPred[4];
+#endif
 
   int        m_ibcBufferWidth;
   int        m_ibcBufferHeight;
@@ -347,6 +359,12 @@ private:
   bool xObmcCheckSkip(const CodingUnit &cu, CompID comp, const PelUnitBuf &predBuf, PelUnitBuf &tmpBuf);
   void xObmcFetchPred(const CodingUnit &cu, PelUnitBuf &tmpBuf, const bool skipObmc[3]);
   void xObmcOverlap(const CodingUnit &subCu, int dir, PelUnitBuf &predBuf, PelUnitBuf &tmpBuf, const bool skipObmc[3]);
+#if JVET_TRANSSION_ZZH_OBMC_DEC_OPT
+  bool xObmcIsSame(const CodingUnit &cu, int axis);
+  bool xObmcIsFlat(const CodingUnit &cu, int axis);
+  bool xObmcInternal(const CodingUnit &cu, PelUnitBuf &predBuf, bool luma, bool chroma);
+  void xObmcRunBlend(PelUnitBuf &predBuf, CompID comp, uint8_t mask, int blockX, int blockY);
+#endif
   bool xObmcSubBlock(const CodingUnit &cu, CodingUnit &subCu, PelUnitBuf &predBuf, const bool doVer[2],
                      const bool doHor[2], bool luma, bool chroma);
   void xObmcSubBlockBlend(const CodingUnit &subCu, PelUnitBuf &predBuf, CompID comp, const int weights[4][2][4]);
@@ -392,6 +410,11 @@ private:
   template<bool hPel> Distortion   xBDMVRMvSquareSearch(Mv (&curBestMv)[2], Distortion curBestCost, CodingUnit &cu,
                                                         const Mv (&initialMv)[2], int32_t maxSearchRounds,
                                                         int32_t searchStepShift, bool useMR, int useHadmard);
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  static inline void bdofFillMvRows(Mv *dst, const int rows, const int columns, const Mv &value);
+  static inline void bdofAddAndFillMvRows(Mv *accumulated, Mv *latest, const int rows, const int columns,
+                                        const Mv &value);
+#endif
   template<uint8_t dir> Distortion xBDMVRMvOneTemplateHPelSquareSearch(Mv (&curBestMv)[2], Distortion curBestCost,
                                                                        CodingUnit &cu, const Mv (&initialMv)[2],
                                                                        int32_t maxSearchRounds, int32_t searchStepShift,
@@ -478,6 +501,12 @@ private:
   template<bool TrueA_FalseL> void xGetPredBlkTpl(const CodingUnit &cu, const CompID compID, const CPelBuf &refBuf,
                                                   const Mv &mv, const int posW, const int posH, const int tplSize,
                                                   Pel *predBlkTpl);
+#if JVET_TRANSSION_ZZH_FAST_TM
+  bool addCtmv(const CodingUnit &cu, AffineMergeCtx &affMrgCtx, Mv ctmv);
+  Distortion getCtmvCost(const CodingUnit &cu, const Picture &colPic, const Mv &ctmv,
+                         const bool templateAvailable[2], const Pel *curAbove, const Pel *curLeft,
+                         Distortion bestCost);
+#endif
 
   void xLicRemHighFreq(const CodingUnit &cu, const CompID compID, const int licIdx);
   void xLicCompAdj(CodingUnit &pu, const bool lumaOnly, const bool chromaOnly);
@@ -488,6 +517,9 @@ private:
 
 public:
   void resetFillLicTpl() { m_fillLicTpl[COMP_Y] = m_fillLicTpl[COMP_Cb] = m_fillLicTpl[COMP_Cr] = false; }
+#if JVET_TRANSSION_ZZH_FAST_TM
+  void selectCtmv(const CodingUnit &cu, AffineMergeCtx &affMrgCtx);
+#endif
 
   template<boundaryDirection T> void mcFramePadOneSide(Picture *pcCurPic, Slice &slice, CodingUnit *blkDataTmp,
                                                        PelStorage *pPadYUVContainerDyn, const UnitArea blkUnitAreaBuff,

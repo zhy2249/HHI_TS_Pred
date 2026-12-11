@@ -2172,8 +2172,17 @@ static void simdInterpolateN2_10BIT_M4(const int16_t *src, const ptrdiff_t srcSt
     }
 
     // last 4 samples
+#if JVET_TRANSSION_BUGFIX
+    // Width is a multiple of four; wider loops may already have completed the row.
+    if (col < width)
+    {
+      __m128i mmFiltered = simdInterpolateLuma10Bit2P4(src + col, cStride, mmCoeff, mmOffset, mmShift);
+      _mm_storel_epi64((__m128i *)(dst + col), mmFiltered);
+    }
+#else
     __m128i mmFiltered = simdInterpolateLuma10Bit2P4(src + col, cStride, mmCoeff, mmOffset, mmShift);
     _mm_storel_epi64((__m128i *)(dst + col), mmFiltered);
+#endif
     src += srcStride;
     dst += dstStride;
   }

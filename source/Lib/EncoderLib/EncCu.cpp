@@ -1596,7 +1596,11 @@ void EncCu::xCheckRDCostUnifiedMerge(CodingStructure *&tempCS, CodingStructure *
 
   if (affineMrgAvail)
   {
+#if JVET_TRANSSION_ZZH_FAST_TM
+    PU::getAffineMergeCand(*cu, affineMergeCtx, -1, false, m_pcInterSearch);
+#else
     PU::getAffineMergeCand(*cu, affineMergeCtx);
+#endif
     numMergeSatdCand += std::min(m_encCfg->m_mergeRdCandQuotaSubBlk, affineMergeCtx.numValidMergeCand);
 
     int affMmvdBaseIdxToMergeIdxOffset = (int)PU::getMergeIdxFromAffMmvdBaseIdx(affineMergeCtx, 0);
@@ -2215,12 +2219,18 @@ CodingUnit *EncCu::getPuForInterPrediction(CodingStructure *cs)
   cu->qp          = cs->currQP[ChannelType::LUMA];
   CHECK(cu->licFlag, "LIC flag is set");
 
+
   return cu;
 }
 
 void EncCu::generateMergePrediction(const UnitArea &unitArea, MergeItem *mergeItem, CodingUnit &cu, bool luma,
                                     bool chroma, PelUnitBuf &dstBuf, bool finalRd, bool forceNoResidual,
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+                                    PelUnitBuf *predBuf1, PelUnitBuf *predBuf2, const MergeCtx *mrgCtx, bool obmc,
+                                    bool deferBdmvrMotionSpan)
+#else
                                     PelUnitBuf *predBuf1, PelUnitBuf *predBuf2, const MergeCtx *mrgCtx, bool obmc)
+#endif
 {
   // Disable chroma for when we are in 4:0:0
   chroma = chroma && (isChromaEnabled(cu.chromaFormat));
@@ -2268,11 +2278,19 @@ void EncCu::generateMergePrediction(const UnitArea &unitArea, MergeItem *mergeIt
     m_pcInterSearch->m_predictionBeforeLIC = PelUnitBuf();
     if (luma && cu.bdmvrRefine)
     {
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+      mergeItem->bdmvrRefine = cu.bdmvrRefine;
+      if (!deferBdmvrMotionSpan)
+      {
+        spanBdmvrMotionInfoForMergeItem(unitArea, mergeItem, cu);
+      }
+#else
       mergeItem->bdmvrRefine = cu.bdmvrRefine;
       // now getBdofSubPuMvOffsets is completed
       MotionBuf mb           = mergeItem->getMvBuf(unitArea);
       PU::spanBdmvrMotionInfo(cu, mb, m_mvBufBDMVR[0], m_mvBufBDMVR[1],
                               m_pcInterSearch->isBDOFMvRefined() ? m_pcInterSearch->getBdofSubPuMvOffset() : nullptr);
+#endif
     }
     if (predBuf2 != nullptr)
     {
@@ -2419,6 +2437,17 @@ void EncCu::generateMergePrediction(const UnitArea &unitArea, MergeItem *mergeIt
   }
 }
 
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+void EncCu::spanBdmvrMotionInfoForMergeItem(const UnitArea &unitArea, MergeItem *mergeItem, CodingUnit &cu)
+{
+  CHECK(!mergeItem->bdmvrRefine || !cu.bdmvrRefine, "BDMVR motion state is not available");
+  MotionBuf mb = mergeItem->getMvBuf(unitArea);
+  PU::spanBdmvrMotionInfo(cu, mb, m_mvBufBDMVR[0], m_mvBufBDMVR[1],
+                          m_pcInterSearch->isBDOFMvRefined() ? m_pcInterSearch->getBdofSubPuMvOffset() : nullptr
+  );
+}
+#endif
+
 double EncCu::calcLumaCost4MergePrediction(const TempCtx &ctxStart, const PelUnitBuf &predBuf, double lambda,
                                            CodingUnit &cu, DistParam &distParam)
 {
@@ -2497,9 +2526,20 @@ void EncCu::addRegularCandsToPruningList(MergeItemList &mergeItemList, const Mer
     // mrgPredBufNoCiip will be used directly without performing prediction
     generateMergePrediction(localUnitArea, regularMerge, *cu, true, true, dstBuf, false, false,
                             mrgPredBufNoMvRefine ? (*mrgPredBufNoMvRefine)[uiMergeCand] : nullptr,
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+                            mrgPredBufNoCiip ? (*mrgPredBufNoCiip)[uiMergeCand] : nullptr, &mergeCtx, false, true);
+#else
                             mrgPredBufNoCiip ? (*mrgPredBufNoCiip)[uiMergeCand] : nullptr, &mergeCtx);
+#endif
     regularMerge->cost = calcLumaCost4MergePrediction(ctxStart, dstBuf, sqrtLambdaForFirstPassIntra, *cu, distParam);
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+    if (mergeItemList.insertMergeItemToList(regularMerge) && regularMerge->bdmvrRefine)
+    {
+      spanBdmvrMotionInfoForMergeItem(localUnitArea, regularMerge, *cu);
+    }
+#else
     mergeItemList.insertMergeItemToList(regularMerge);
+#endif
   }
 }
 
@@ -2824,9 +2864,20 @@ void EncCu::addBMCandsToPruningList(MergeItemList &mergeItemList, const MergeCtx
 
       auto dstBuf = regularMerge->getPredBuf(localUnitArea);
       generateMergePrediction(localUnitArea, regularMerge, *cu, true, true, dstBuf, false, false, nullptr, nullptr,
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+                              &mergeCtx, false, true);
+#else
                               &mergeCtx);
+#endif
       regularMerge->cost = calcLumaCost4MergePrediction(ctxStart, dstBuf, sqrtLambdaForFirstPassIntra, *cu, distParam);
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+      if (mergeItemList.insertMergeItemToList(regularMerge) && regularMerge->bdmvrRefine)
+      {
+        spanBdmvrMotionInfoForMergeItem(localUnitArea, regularMerge, *cu);
+      }
+#else
       mergeItemList.insertMergeItemToList(regularMerge);
+#endif
     }
   }
   cu->bmMergeFlag = false;
@@ -4781,7 +4832,11 @@ MergeItem *MergeItemList::allocateNewMergeItem()
   return p;
 }
 
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+bool MergeItemList::insertMergeItemToList(MergeItem *p, const size_t startPos)
+#else
 void MergeItemList::insertMergeItemToList(MergeItem *p, const size_t startPos)
+#endif
 {
   if (m_list.empty())
   {
@@ -4790,6 +4845,9 @@ void MergeItemList::insertMergeItemToList(MergeItem *p, const size_t startPos)
   else if (m_list.size() == m_maxTrackingNum && p->cost >= m_list.back()->cost)
   {
     m_mergeItemPool.giveBack(p);
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+    return false;
+#endif
   }
   else
   {
@@ -4809,6 +4867,9 @@ void MergeItemList::insertMergeItemToList(MergeItem *p, const size_t startPos)
     }
     m_list.insert(it, p);
   }
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  return true;
+#endif
 }
 
 MergeItem *MergeItemList::getMergeItemInList(size_t index)

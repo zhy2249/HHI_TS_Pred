@@ -452,6 +452,46 @@ void calcBIOParameterHighPrecisionCore(const Pel *srcY0Tmp, const Pel *srcY1Tmp,
   return;
 }
 
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+void calcBIOParameterHighPrecisionLiteCore(const Pel *srcY0Tmp, const Pel *srcY1Tmp, Pel *gradX0, Pel *gradX1,
+                                           Pel *gradY0, Pel *gradY1, int width, int height, const int src0Stride,
+                                           const int src1Stride, const int widthG, Pel *dI, Pel *gX, Pel *gY)
+{
+  width -= 2;
+  height -= 2;
+  const int bioParamOffset = widthG + 1;
+  srcY0Tmp += src0Stride + 1;
+  srcY1Tmp += src1Stride + 1;
+  gradX0 += bioParamOffset;
+  gradX1 += bioParamOffset;
+  gradY0 += bioParamOffset;
+  gradY1 += bioParamOffset;
+  dI += bioParamOffset;
+  gX += bioParamOffset;
+  gY += bioParamOffset;
+
+  for (int y = 0; y < height; y++)
+  {
+    for (int x = 0; x < width; x++)
+    {
+      dI[x] = Pel((srcY1Tmp[x] >> 4) - (srcY0Tmp[x] >> 4));
+      gX[x] = Pel(gradX0[x] + gradX1[x]);
+      gY[x] = Pel(gradY0[x] + gradY1[x]);
+    }
+    srcY0Tmp += src0Stride;
+    srcY1Tmp += src1Stride;
+    gradX0 += widthG;
+    gradX1 += widthG;
+    gradY0 += widthG;
+    gradY1 += widthG;
+    dI += widthG;
+    gX += widthG;
+    gY += widthG;
+  }
+}
+#endif
+
+
 void calcBIOParamSum4HighPrecisionCore(int32_t *s1, int32_t *s2, int32_t *s3, int32_t *s5, int32_t *s6, int width,
                                        int height, const int widthG, int32_t *sumS1, int32_t *sumS2, int32_t *sumS3,
                                        int32_t *sumS5, int32_t *sumS6, Pel *dI, Pel *gX, Pel *gY, bool isGPM = false,
@@ -513,6 +553,68 @@ void calcBIOParamSum4HighPrecisionCore(int32_t *s1, int32_t *s2, int32_t *s3, in
     gY += widthG;
   }
 }
+
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+void calcBIOParamSum4HighPrecisionLiteCore(Pel *dI, Pel *gX, Pel *gY, int width, int height, const int widthG,
+                                           int32_t *sumS1, int32_t *sumS2, int32_t *sumS3, int32_t *sumS5,
+                                           int32_t *sumS6, bool isGPM, bool isSub)
+{
+  int meanDiff    = 0;
+  int absmeanDiff = 0;
+  Pel *dIBase = dI;
+  for (int y = 0; y < height; y++)
+  {
+    for (int x = 0; x < width; x++)
+    {
+      meanDiff += dI[x];
+      absmeanDiff += abs(dI[x]);
+    }
+    dI += widthG;
+  }
+  if (isSub)
+  {
+    meanDiff = getMean(meanDiff + (height * width >> 1), height * width);
+  }
+  else
+  {
+    if (isGPM || (absmeanDiff > 2 * abs(meanDiff)))
+    {
+      meanDiff = 0;
+    }
+    meanDiff = getMean(meanDiff + height * width, height * width << 1);
+  }
+
+  dI = dIBase;
+  for (int y = 0; y < height; y++)
+  {
+    for (int x = 0; x < width; x++)
+    {
+      const int w = width == 12 && height == 12
+                      ? g_weight8x8[y * 12 + x]
+                      : (x >= (width / 2) ? width - x : x + 1) *
+                          (y >= (height / 2) ? height - y : y + 1);
+      const int gx = gX[x];
+      const int gy = gY[x];
+      const int di = dI[x];
+      const int32_t p1 = gx * gx;
+      const int32_t p2 = gx * gy;
+      const int32_t p3 = gx * di;
+      const int32_t p5 = gy * gy;
+      const int32_t p6 = gy * di;
+      *sumS1 += w * p1;
+      *sumS2 += w * p2;
+      *sumS3 += w * p3;
+      *sumS5 += w * p5;
+      *sumS6 += w * p6;
+      *sumS3 -= w * gx * meanDiff;
+      *sumS6 -= w * gy * meanDiff;
+    }
+    dI += widthG;
+    gX += widthG;
+    gY += widthG;
+  }
+}
+#endif
 
 void calcBIOParameterCore(const Pel *srcY0Tmp, const Pel *srcY1Tmp, Pel *gradX0, Pel *gradX1, Pel *gradY0, Pel *gradY1,
                           int width, int height, const int src0Stride, const int src1Stride, const int widthG,
@@ -875,6 +977,28 @@ void calAbsSumCore(const Pel *diff, int stride, int width, int height, int *absS
   }
 }
 
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+bool isBIOPredSadBelowCore(const Pel *src0, int src0Stride, const Pel *src1, int src1Stride, int width, int height,
+                           int threshold)
+{
+  int sad = 0;
+  for (int y = 0; y < height; y++)
+  {
+    for (int x = 0; x < width; x++)
+    {
+      sad += std::abs((int(src1[x]) >> 4) - (int(src0[x]) >> 4));
+    }
+    if (sad >= threshold)
+    {
+      return false;
+    }
+    src0 += src0Stride;
+    src1 += src1Stride;
+  }
+  return true;
+}
+#endif
+
 template<typename T> void reconstructCore(const T *src1, ptrdiff_t src1Stride, const T *src2, ptrdiff_t src2Stride,
                                           T *dest, ptrdiff_t dstStride, int width, int height, const ClpRng &clpRng)
 {
@@ -1147,16 +1271,28 @@ PelBufferOps::PelBufferOps()
   copyClip4 = copyClipCore;
   copyClip8 = copyClipCore;
 
+
   bioGradFilter                 = gradFilterCore;
   calcBIOParameter              = calcBIOParameterCore;
   calcBIOParamSum5              = calcBIOParamSum5Core;
   calcBIOParamSum5NOSIM4        = calcBIOParamSum5NOSIMCore;
   calcBIOParamSum5NOSIM8        = calcBIOParamSum5NOSIMCore;
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  calcBIOParamSum5ClippedVxVy4  = nullptr;
+  calcBIOParamSum5ClippedVxVy8  = nullptr;
+#endif
   calcBIOParamSum4              = calcBIOParamSum4Core;
   calcBIOClippedVxVy            = calcBIOClippedVxVyCore;
   addBIOAvgN                    = addBIOAvgNCore;
   calAbsSum                     = calAbsSumCore;
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  isBIOPredSadBelow             = isBIOPredSadBelowCore;
+#endif
   calcBIOParameterHighPrecision = calcBIOParameterHighPrecisionCore;
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  calcBIOParameterHighPrecisionLite = calcBIOParameterHighPrecisionLiteCore;
+  calcBIOParamSum4HighPrecisionLite = calcBIOParamSum4HighPrecisionLiteCore;
+#endif
   calcBIOParamSum4HighPrecision = calcBIOParamSum4HighPrecisionCore;
 
   copyBuffer = copyBufferCore;

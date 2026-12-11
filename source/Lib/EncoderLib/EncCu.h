@@ -252,7 +252,11 @@ public:
 
   void       init(size_t maxSize, ChromaFormat chromaFormat, int ctuWidth, int ctuHeight);
   MergeItem *allocateNewMergeItem();
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  bool       insertMergeItemToList(MergeItem *p, const size_t startPos = 0);
+#else
   void       insertMergeItemToList(MergeItem *p, const size_t startPos = 0);
+#endif
   void       resetList(size_t maxTrackingNum);
   size_t     getListSize() const { return m_maxTrackingNum; }
   void       setListSize(size_t s)
@@ -434,12 +438,21 @@ protected:
   void xCheckPLT(CodingStructure *&tempCS, CodingStructure *&bestCS, Partitioner &partitioner,
                  const EncTestMode &encTestMode);
 
+
   CodingUnit  *getPuForInterPrediction(CodingStructure *cs);
   unsigned int updateRdCheckingNum(MergeItemList &mergeItemList, double threshold, unsigned int numMergeSatdCand);
 
   void   generateMergePrediction(const UnitArea &unitArea, MergeItem *mergeItem, CodingUnit &cu, bool luma, bool chroma,
                                  PelUnitBuf &dstBuf, bool finalRd, bool forceNoResidual, PelUnitBuf *predBuf1,
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+                                 PelUnitBuf *predBuf2, const MergeCtx *mrgCtx, bool obmc = false,
+                                 bool deferBdmvrMotionSpan = false);
+#else
                                  PelUnitBuf *predBuf2, const MergeCtx *mrgCtx, bool obmc = false);
+#endif
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  void   spanBdmvrMotionInfoForMergeItem(const UnitArea &unitArea, MergeItem *mergeItem, CodingUnit &cu);
+#endif
   double calcLumaCost4MergePrediction(const TempCtx &ctxStart, const PelUnitBuf &predBuf, double lambda, CodingUnit &cu,
                                       DistParam &distParam);
   double calcRate4MergePrediction(const TempCtx &ctxStart, const PelUnitBuf &predBuf, double lambda, CodingUnit &cu,

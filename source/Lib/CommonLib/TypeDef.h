@@ -39,6 +39,8 @@
 #ifndef __TYPEDEF__
 #define __TYPEDEF__
 
+#define CABAC_RETRAINED_INIT 1
+
 #ifndef __COMMONDEF__
 #error Include CommonDef.h not TypeDef.h
 #endif
@@ -462,6 +464,24 @@
 #define JVET_TRANSSION_VALGRIND                           1
 #define JVET_TRANSSION_BUGFIX                             1
 #define JVET_TRANSSION_IMPROVE                            1
+#define JVET_TRANSSION_ZZH_TRMVF                          0
+#define JVET_TRANSSION_ZZH_FAST_TM                        0
+#define JVET_TRANSSION_ZZH_OBMC_DEC_OPT                   0
+
+#ifndef JVET_TRANSSION_AFFINE_ME_MVP_STATE_FIX
+#define JVET_TRANSSION_AFFINE_ME_MVP_STATE_FIX             1
+#endif
+#ifndef JVET_TRANSSION_AFFINE_BCW_AMVR_RATE_FIX
+#define JVET_TRANSSION_AFFINE_BCW_AMVR_RATE_FIX            1
+#endif
+#ifndef JVET_TRANSSION_DQ_REG_BIN_BUDGET_FIX
+#define JVET_TRANSSION_DQ_REG_BIN_BUDGET_FIX               1
+#endif
+
+// Bit-exact BDOF implementation optimizations; does not enable asymmetric BDOF.
+#ifndef JVET_TRANSSION_BDOF_SHARED_OPT
+#define JVET_TRANSSION_BDOF_SHARED_OPT                     1
+#endif
 
 //########### place macros to be removed in next cycle below this line ###############
 #define JVET_Z0117_CHROMA_IF                              1 // 6-tap Chroma IF

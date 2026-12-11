@@ -1566,7 +1566,11 @@ double IntraSearch::PreCostLuma::estTransBits(const MtsType tr)
 {
   const auto cbf    = tu.cbf[COMP_Y];
   tu.mtsIdx[COMP_Y] = tr;
+#if JVET_TRANSSION_BUGFIX
+  TU::setCbfAtDepth(tu, COMP_Y, tu.depth, true); // Temporary leaf CBF for MTS bit estimation.
+#else
   tu.cbf[COMP_Y]    = 1;   // for mts_idx coding
+#endif
   const bool upd    = bitEst->countWithUpdate(false);
   bitEst->resetBits();
   bitEst->ts_flag(tu, CompID::COMP_Y);

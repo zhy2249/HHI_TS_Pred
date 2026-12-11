@@ -6106,7 +6106,12 @@ const int getAvailableAffineNeighboursForAbovePredictor(const CodingUnit &cu, co
   return num;
 }
 
+#if JVET_TRANSSION_ZZH_FAST_TM
+void PU::getAffineMergeCand(const CodingUnit &cu, AffineMergeCtx &affMrgCtx, const int mrgCandIdx, bool isAffMmvd,
+                            InterPrediction *interPred)
+#else
 void PU::getAffineMergeCand(const CodingUnit &cu, AffineMergeCtx &affMrgCtx, const int mrgCandIdx, bool isAffMmvd)
+#endif
 {
   const CodingStructure &cs                    = *cu.cs;
   const Slice           &slice                 = *cu.cs->slice;
@@ -6135,12 +6140,22 @@ void PU::getAffineMergeCand(const CodingUnit &cu, AffineMergeCtx &affMrgCtx, con
   bool sbTmvpEnableFlag =
     slice.m_sps->m_sbtmvpEnabledFlag && !(slice.m_poc == slice.getRefPic(RPL0, 0)->m_poc && slice.isIRAP());
   bool isAvailableSubPu = false;
+#if JVET_TRANSSION_ZZH_FAST_TM || JVET_TRANSSION_ZZH_TRMVF
+  Position colOffset;
+#endif
+#if JVET_TRANSSION_ZZH_FAST_TM
+  MotionInfo centerMotion;
+  const bool useFastTmCtmv = slice.m_sps->m_useAffine && slice.m_sps->m_AffineType &&
+    cu.lumaSize().area() >= 128 && cu.lumaSize().width >= 8 && cu.lumaSize().height >= 8;
+#endif
   if (sbTmvpEnableFlag && slice.m_picHeader->m_enableTMVPFlag)
   {
     int pos = 0;
 
     CHECK(affMrgCtx.subPuMvpMiBuf.area() == 0 || !affMrgCtx.subPuMvpMiBuf.buf, "Buffer not initialized");
+#if !JVET_TRANSSION_ZZH_TRMVF
     affMrgCtx.subPuMvpMiBuf.fill(MotionInfo());
+#endif
     // Get spatial MV
     const Position posCurLB = cu.Y().bottomLeft();
     MotionInfo     miLeft;
@@ -6165,7 +6180,53 @@ void PU::getAffineMergeCand(const CodingUnit &cu, AffineMergeCtx &affMrgCtx, con
       pos++;
     }
 
+#if JVET_TRANSSION_ZZH_FAST_TM || JVET_TRANSSION_ZZH_TRMVF
+    Mv             cTMv;
+    const Picture *pColPic =
+      slice.getRefPic(RefPicList(slice.isInterB() ? 1 - slice.m_colFromL0Flag : 0), slice.m_colRefIdx);
+    if (pos)
+    {
+      if ((affMrgCtx.interDirNeighbours[0] & (1 << RPL0)) &&
+          slice.getRefPic(RPL0, affMrgCtx.mvFieldNeighbours[0][0][RPL0].refIdx) == pColPic)
+      {
+        cTMv = affMrgCtx.mvFieldNeighbours[0][0][RPL0].mv;
+      }
+      else if (slice.isInterB() && (affMrgCtx.interDirNeighbours[0] & (1 << RPL1)) &&
+               slice.getRefPic(RPL1, affMrgCtx.mvFieldNeighbours[0][0][RPL1].refIdx) == pColPic)
+      {
+        cTMv = affMrgCtx.mvFieldNeighbours[0][0][RPL1].mv;
+      }
+    }
+#if JVET_TRANSSION_ZZH_FAST_TM
+    bool hasCtmv = !useFastTmCtmv;
+    if (useFastTmCtmv && interPred != nullptr)
+    {
+      interPred->selectCtmv(cu, affMrgCtx);
+      hasCtmv = affMrgCtx.numCtmv > 0;
+      if (hasCtmv)
+      {
+        cTMv = affMrgCtx.ctmvList[affMrgCtx.ctmvIdx];
+      }
+    }
+    if (hasCtmv)
+    {
+      cTMv.changePrecision(MvPrecision::SIXTEENTH, MvPrecision::ONE);
+      colOffset = Position(cTMv.getHor(), cTMv.getVer());
+    }
+#else
+    cTMv.changePrecision(MvPrecision::SIXTEENTH, MvPrecision::ONE);
+    colOffset = Position(cTMv.getHor(), cTMv.getVer());
+#endif
+#endif
+#if JVET_TRANSSION_ZZH_FAST_TM
+    const bool fillSubPu = mrgCandIdx < 0 || (!isAffMmvd && mrgCandIdx == 0);
+    if (hasCtmv)
+    {
+      isAvailableSubPu = getInterMergeSubPuMvpCand(cu, affMrgCtx, colOffset, centerMotion, fillSubPu);
+    }
+#else
     isAvailableSubPu = getInterMergeSubPuMvpCand(cu, affMrgCtx, pos);
+#endif
     if (isAvailableSubPu)
     {
       for (int mvNum = 1; mvNum < 3; mvNum++)
@@ -6311,6 +6372,33 @@ void PU::getAffineMergeCand(const CodingUnit &cu, AffineMergeCtx &affMrgCtx, con
         return;
       }
     }
+#if JVET_TRANSSION_ZZH_TRMVF
+    std::vector<RMVFInfo> mvpInfoVec[2][4];
+    bool                  mvpInfoReady = false;
+    if (isAvailableSubPu && slice.m_sps->m_AffineType && cu.lumaSize().area() >= 128 &&
+        cu.lumaSize().width >= 8 && cu.lumaSize().height >= 8)
+    {
+      if (!mvpInfoReady)
+      {
+        collectNeiMotionInfo(mvpInfoVec, cu);
+        mvpInfoReady = true;
+      }
+#if JVET_TRANSSION_ZZH_FAST_TM
+      getTRMVFAffineGuideCand(cu, affMrgCtx, mvpInfoVec, centerMotion, colOffset, mrgCandIdx);
+#else
+      getTRMVFAffineGuideCand(cu, affMrgCtx, mvpInfoVec, affMrgCtx.subPuMvpMiBuf, colOffset,
+                              mrgCandIdx);
+#endif
+      if (mrgCandIdx >= 0 && affMrgCtx.numValidMergeCand > mrgCandIdx)
+      {
+        return;
+      }
+      if (affMrgCtx.numValidMergeCand == maxNumAffineMergeCand)
+      {
+        return;
+      }
+    }
+#endif
     int numAffNeighExtend2 = getNonAdjAvailableAffineNeighboursByDistance(cu, npu, affMrgCtx, 0, -1);
     if (numAffNeighExtend2 > 0)
     {
@@ -6334,8 +6422,16 @@ void PU::getAffineMergeCand(const CodingUnit &cu, AffineMergeCtx &affMrgCtx, con
       affMrgCtxTemp.maxNumMergeCand = RMVF_AFFINE_MRG_MAX_CAND_LIST_SIZE;
 #endif
 
+#if JVET_TRANSSION_ZZH_TRMVF
+      if (!mvpInfoReady)
+      {
+        collectNeiMotionInfo(mvpInfoVec, cu);
+        mvpInfoReady = true;
+      }
+#else
       std::vector<RMVFInfo> mvpInfoVec[2][4];
       collectNeiMotionInfo(mvpInfoVec, cu);
+#endif
 
       int counter  = 0;
       int numAdded = 0;
@@ -6955,7 +7051,123 @@ void clipColPos(int &posX, int &posY, const CodingUnit &cu)
   posY = std::min(verMax, std::max(verMin, posY));
 }
 
+#if JVET_TRANSSION_ZZH_FAST_TM
+bool PU::deriveCtmvCenterMotion(const CodingUnit &cu, const Position &colOffset, MotionInfo &centerMotion)
+{
+  const Slice   &slice    = *cu.cs->slice;
+  const int      numLists = slice.isInterP() ? 1 : 2;
+  const unsigned scale    = 4 * std::max<int>(1, 4 * AMVP_DECIMATION_FACTOR / 4);
+  const unsigned mask     = ~(scale - 1);
+  const Picture *colPic =
+    slice.getRefPic(RefPicList(slice.isInterB() ? 1 - slice.m_colFromL0Flag : 0), slice.m_colRefIdx);
+  if (colPic == nullptr || colPic->isRefScaled(cu.cs->pps))
+  {
+    return false;
+  }
+
+  Position centerPos =
+    cu.Y().topLeft().offset((cu.lwidth() >> 1) + colOffset.x, (cu.lheight() >> 1) + colOffset.y);
+  clipColPos(centerPos.x, centerPos.y, cu);
+  centerPos = Position { PosType(centerPos.x & mask), PosType(centerPos.y & mask) };
+
+  const MotionInfo &centerMi = colPic->m_cs->getMotionInfo(centerPos);
+  if (!centerMi.isInter || centerMi.isIBCmot)
+  {
+    return false;
+  }
+
+  centerMotion           = MotionInfo();
+  centerMotion.isInter   = true;
+  centerMotion.sliceIdx  = slice.m_independentSliceIdx;
+  centerMotion.isIBCmot  = false;
+  centerMotion.bcwIdx    = BCW_DEFAULT;
+  centerMotion.usesLIC   = false;
+  centerMotion.interDir  = 0;
+  centerMotion.refIdx[0] = NOT_VALID;
+  centerMotion.refIdx[1] = NOT_VALID;
+  for (int list = 0; list < numLists; list++)
+  {
+    Mv  colMv;
+    int refIdx = 0;
+    if (getColocatedMVP(cu, RefPicList(list), centerPos, colMv, refIdx, true))
+    {
+      centerMotion.mv[list]     = colMv;
+      centerMotion.refIdx[list] = 0;
+      centerMotion.interDir |= 1 << list;
+    }
+  }
+
+  return centerMotion.interDir != 0;
+}
+#endif
+
+#if JVET_TRANSSION_ZZH_FAST_TM && JVET_TRANSSION_ZZH_TRMVF
+static MotionInfo getTrmvfSample(const CodingUnit &cu, const Picture &colPic, const Position &colPos,
+                                 const MotionInfo &centerMotion, const int activeLists)
+{
+  const Slice      &slice    = *cu.cs->slice;
+  const int         numLists = slice.isInterP() ? 1 : 2;
+  const MotionInfo &colMi = colPic.m_cs->getMotionInfo(colPos);
+  MotionInfo        motion = MotionInfo();
+  motion.isInter   = true;
+  motion.sliceIdx  = slice.m_independentSliceIdx;
+  motion.isIBCmot  = false;
+  motion.bcwIdx    = BCW_DEFAULT;
+  motion.usesLIC   = false;
+  motion.refIdx[0] = NOT_VALID;
+  motion.refIdx[1] = NOT_VALID;
+
+  bool found = false;
+  if (colMi.isInter && !colMi.isIBCmot)
+  {
+    const int firstList = (activeLists & 1) ? 0 : numLists - 1;
+    for (int listOffset = 0; listOffset < numLists; listOffset++)
+    {
+      const int  list       = (firstList + listOffset) % numLists;
+      const bool activeList = activeLists & (1 << list);
+      if (!activeList && found)
+      {
+        continue;
+      }
+      Mv  colMv;
+      int refIdx = 0;
+      if (PU::getColocatedMVP(cu, RefPicList(list), colPos, colMv, refIdx, true))
+      {
+        if (activeList)
+        {
+          motion.mv[list]     = colMv;
+          motion.refIdx[list] = 0;
+        }
+        found = true;
+      }
+    }
+  }
+  if (!found)
+  {
+    motion.mv[0]     = centerMotion.mv[0];
+    motion.mv[1]     = centerMotion.mv[1];
+    motion.refIdx[0] = centerMotion.refIdx[0];
+    motion.refIdx[1] = centerMotion.refIdx[1];
+  }
+
+  motion.interDir = (motion.refIdx[0] != NOT_VALID ? 1 : 0) + (motion.refIdx[1] != NOT_VALID ? 2 : 0);
+  if (PU::isBipredRestriction(cu) && motion.interDir == 3)
+  {
+    motion.interDir  = 1;
+    motion.mv[1]     = Mv();
+    motion.refIdx[1] = NOT_VALID;
+  }
+  CHECK(motion.usesLIC, "TRMVF motion must not use LIC");
+  return motion;
+}
+#endif
+
+#if JVET_TRANSSION_ZZH_FAST_TM
+bool PU::getInterMergeSubPuMvpCand(const CodingUnit &cu, AffineMergeCtx &mrgCtx, const Position &colOffset,
+                                   MotionInfo &centerMotion, const bool fillSubPu)
+#else
 bool PU::getInterMergeSubPuMvpCand(const CodingUnit &cu, AffineMergeCtx &mrgCtx, const int count)
+#endif
 {
   const Slice   &slice = *cu.cs->slice;
   const unsigned scale = 4 * std::max<int>(1, 4 * AMVP_DECIMATION_FACTOR / 4);
@@ -6967,6 +7179,7 @@ bool PU::getInterMergeSubPuMvpCand(const CodingUnit &cu, AffineMergeCtx &mrgCtx,
   {
     return false;
   }
+#if !JVET_TRANSSION_ZZH_FAST_TM
   Mv cTMv;
 #if JVET_TRANSSION_BUGFIX
   if (count)
@@ -6997,12 +7210,15 @@ bool PU::getInterMergeSubPuMvpCand(const CodingUnit &cu, AffineMergeCtx &mrgCtx,
     }
   }
 #endif   // JVET_TRANSSION_BUGFIX
+#endif
 
   ///////////////////////////////////////////////////////////////////////
   ////////          GET Initial Temporal Vector                  ////////
   ///////////////////////////////////////////////////////////////////////
 
+#if !JVET_TRANSSION_ZZH_FAST_TM
   Mv cTempVector = cTMv;
+#endif
 
   // compute the location of the current PU
   Position puPos       = cu.lumaPos();
@@ -7018,6 +7234,21 @@ bool PU::getInterMergeSubPuMvpCand(const CodingUnit &cu, AffineMergeCtx &mrgCtx,
   const bool isBSlice = slice.isInterB();
 
   bool found = false;
+#if JVET_TRANSSION_ZZH_FAST_TM
+  const int tempX = colOffset.x;
+  const int tempY = colOffset.y;
+  if (!deriveCtmvCenterMotion(cu, colOffset, centerMotion))
+  {
+    return false;
+  }
+  mrgCtx.interDirNeighbours[0] = centerMotion.interDir;
+  for (int list = 0; list < 2; list++)
+  {
+    mrgCtx.mvFieldNeighbours[0][0][list].setMvField(centerMotion.mv[list], centerMotion.refIdx[list]);
+  }
+  mrgCtx.bcwIdx[0]   = BCW_DEFAULT;
+  mrgCtx.LICFlags[0] = false;
+#else
   cTempVector = cTMv;
   cTempVector.changePrecision(MvPrecision::SIXTEENTH, MvPrecision::ONE);
   int tempX = cTempVector.getHor();
@@ -7070,6 +7301,13 @@ bool PU::getInterMergeSubPuMvpCand(const CodingUnit &cu, AffineMergeCtx &mrgCtx,
   {
     return false;
   }
+#endif
+#if JVET_TRANSSION_ZZH_FAST_TM
+  if (!fillSubPu)
+  {
+    return true;
+  }
+#endif
 
   int xOff = (puWidth >> 1) + tempX;
   int yOff = (puHeight >> 1) + tempY;
@@ -7160,10 +7398,91 @@ void PU::spanBdmvrMotionInfo(const CodingUnit &cu, MotionBuf &mb, Mv *bdmvrSubPu
     }
   }
 
+
   const int dx                    = std::min<int>(cu.lwidth(), BDOF_SUBPU_DIM);
   const int dy                    = std::min<int>(cu.lheight(), BDOF_SUBPU_DIM);
   int       subPuIdx              = 0;
   const int bioSubPuIdxStrideIncr = BDOF_SUBPU_STRIDE - std::max(1, (int)(cu.lwidth() >> BDOF_SUBPU_DIM_LOG2));
+
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  if (cu.cs->pcv->isEncoder)
+  {
+    static constexpr int miPerDmvrWidthLog2  = DMVR_SUBCU_WIDTH_LOG2 - MIN_CU_LOG2;
+    static constexpr int miPerDmvrHeightLog2 = DMVR_SUBCU_HEIGHT_LOG2 - MIN_CU_LOG2;
+    static constexpr int miPerDmvrWidth      = 1 << miPerDmvrWidthLog2;
+
+    const int miWidth  = (int) mb.width;
+    const int miHeight = (int) mb.height;
+
+    if (bdofSubPuMvOffset)
+    {
+      for (int miY = 0; miY < miHeight; ++miY)
+      {
+        MotionInfo *dst             = mb.buf + miY * mb.stride;
+        const Mv   *bdofOffsetRow   = bdofSubPuMvOffset + miY * BDOF_SUBPU_STRIDE;
+        const int   bdmvrRowBase    = (miY >> miPerDmvrHeightLog2) * DMVR_SUBPU_STRIDE;
+        int         runStart        = 0;
+        MotionInfo  runMi;
+        bool        runValid        = false;
+
+        for (int miX = 0; miX < miWidth; ++miX)
+        {
+          const int bdmvrSubPuIdx = bdmvrRowBase + (miX >> miPerDmvrWidthLog2);
+          mi.mv[0] = bdmvrSubPuMv0[bdmvrSubPuIdx] + bdofOffsetRow[miX];
+          mi.mv[1] = bdmvrSubPuMv1[bdmvrSubPuIdx] - bdofOffsetRow[miX];
+
+          if (!runValid)
+          {
+            runStart = miX;
+            runMi    = mi;
+            runValid = true;
+          }
+          else if (!(mi == runMi))
+          {
+            std::fill_n(dst + runStart, miX - runStart, runMi);
+            runStart = miX;
+            runMi    = mi;
+          }
+        }
+
+        if (runValid)
+        {
+          std::fill_n(dst + runStart, miWidth - runStart, runMi);
+        }
+      }
+    }
+    else
+    {
+      for (int miY = 0; miY < miHeight; ++miY)
+      {
+        MotionInfo *dst          = mb.buf + miY * mb.stride;
+        const int   bdmvrRowBase = (miY >> miPerDmvrHeightLog2) * DMVR_SUBPU_STRIDE;
+
+        for (int runStart = 0; runStart < miWidth;)
+        {
+          const int bdmvrSubPuIdx = bdmvrRowBase + (runStart >> miPerDmvrWidthLog2);
+          mi.mv[0]                 = bdmvrSubPuMv0[bdmvrSubPuIdx];
+          mi.mv[1]                 = bdmvrSubPuMv1[bdmvrSubPuIdx];
+
+          int runEnd = std::min(miWidth, ((runStart >> miPerDmvrWidthLog2) + 1) * miPerDmvrWidth);
+          while (runEnd < miWidth)
+          {
+            const int nextBdmvrSubPuIdx = bdmvrRowBase + (runEnd >> miPerDmvrWidthLog2);
+            if (bdmvrSubPuMv0[nextBdmvrSubPuIdx] != mi.mv[0] || bdmvrSubPuMv1[nextBdmvrSubPuIdx] != mi.mv[1])
+            {
+              break;
+            }
+            runEnd = std::min(miWidth, runEnd + miPerDmvrWidth);
+          }
+
+          std::fill_n(dst + runStart, runEnd - runStart, mi);
+          runStart = runEnd;
+        }
+      }
+    }
+    return;
+  }
+#endif
 
   if (bdofSubPuMvOffset)
   {
@@ -8755,9 +9074,35 @@ void PU::getRMVFAffineGuideCand(const CodingUnit &pu, const CodingUnit &abovePU,
   mi += (startY >> MIN_CU_LOG2) * mb.stride;
   if (!outsideX && !outsideY)
   {
+#if JVET_TRANSSION_ZZH_TRMVF
+    const bool coarseSampling = abovePU.lumaSize().area() > 4096;
+    const int  passCount      = coarseSampling ? 7 : 1;
+#endif
     if (abovePU.interDir & 1)
     {
       thred[0] = RMVF_NUM_SUBBLK_THRED - mvp[RPL0][abovePU.refIdx[RPL0]].size();
+#if JVET_TRANSSION_ZZH_TRMVF
+      for (int pass = 0; pass < passCount && blkCnt < thred[0]; pass++)
+      {
+        const bool finePass   = pass >= 4;
+        const int  phase      = finePass ? pass - 3 : pass;
+        const int  sampleStep = coarseSampling ? (finePass ? 8 : 16) : stepsize;
+        const int  offset     = finePass ? 4 : 8;
+        const int  offsetX    = (phase == 1 || phase == 2) ? offset : 0;
+        const int  offsetY    = (phase == 1 || phase == 3) ? offset : 0;
+        for (int i = startY + offsetY; i < endY && blkCnt < thred[0]; i += sampleStep)
+        {
+          for (int j = startX + offsetX; j < endX && blkCnt < thred[0]; j += sampleStep)
+          {
+            const MotionInfo &sample =
+              mi[((i - startY) >> MIN_CU_LOG2) * mb.stride + (j >> MIN_CU_LOG2)];
+            neibPos = anchorPosAbove.offset(j + 2, i + 2);
+            mvpInfoVec[RPL0].push_back(RMVFInfo(sample.mv[RPL0], neibPos, -1));
+            blkCnt++;
+          }
+        }
+      }
+#else
       for (int i = startY; i < endY; i += stepsize)
       {
         for (int j = startX; j < endX; j += stepsize)
@@ -8776,6 +9121,7 @@ void PU::getRMVFAffineGuideCand(const CodingUnit &pu, const CodingUnit &abovePU,
         }
         mi += mb.stride;
       }
+#endif
     }
     blkCnt = 0;
     mi     = mb.buf;
@@ -8783,6 +9129,28 @@ void PU::getRMVFAffineGuideCand(const CodingUnit &pu, const CodingUnit &abovePU,
     if (abovePU.interDir & 2)
     {
       thred[1] = RMVF_NUM_SUBBLK_THRED - mvp[RPL1][abovePU.refIdx[RPL1]].size();
+#if JVET_TRANSSION_ZZH_TRMVF
+      for (int pass = 0; pass < passCount && blkCnt < thred[1]; pass++)
+      {
+        const bool finePass   = pass >= 4;
+        const int  phase      = finePass ? pass - 3 : pass;
+        const int  sampleStep = coarseSampling ? (finePass ? 8 : 16) : stepsize;
+        const int  offset     = finePass ? 4 : 8;
+        const int  offsetX    = (phase == 1 || phase == 2) ? offset : 0;
+        const int  offsetY    = (phase == 1 || phase == 3) ? offset : 0;
+        for (int i = startY + offsetY; i < endY && blkCnt < thred[1]; i += sampleStep)
+        {
+          for (int j = startX + offsetX; j < endX && blkCnt < thred[1]; j += sampleStep)
+          {
+            const MotionInfo &sample =
+              mi[((i - startY) >> MIN_CU_LOG2) * mb.stride + (j >> MIN_CU_LOG2)];
+            neibPos = anchorPosAbove.offset(j + 2, i + 2);
+            mvpInfoVec[RPL1].push_back(RMVFInfo(sample.mv[RPL1], neibPos, -1));
+            blkCnt++;
+          }
+        }
+      }
+#else
       for (int i = startY; i < endY; i += stepsize)
       {
         for (int j = startX; j < endX; j += stepsize)
@@ -8801,6 +9169,7 @@ void PU::getRMVFAffineGuideCand(const CodingUnit &pu, const CodingUnit &abovePU,
         }
         mi += mb.stride;
       }
+#endif
     }
   }
   if (mvpInfoVec[RPL0].size() > 3)
@@ -9032,6 +9401,346 @@ void PU::getRMVFAffineGuideCand(const CodingUnit &pu, const CodingUnit &abovePU,
     }
   }
 }
+#if JVET_TRANSSION_ZZH_TRMVF
+#if JVET_TRANSSION_ZZH_FAST_TM
+void PU::getTRMVFAffineGuideCand(const CodingUnit &pu, AffineMergeCtx &affMrgCtx,
+                                 std::vector<RMVFInfo> mvp[2][4], const MotionInfo &centerMotion,
+                                 const Position &colOffset, const int mrgCandIdx)
+#else
+void PU::getTRMVFAffineGuideCand(const CodingUnit &pu, AffineMergeCtx &affMrgCtx,
+                                 std::vector<RMVFInfo> mvp[2][4], const MotionBuf &sbBuf, const Position &colOffset,
+                                 const int mrgCandIdx)
+#endif
+{
+  const Slice   &slice = *pu.cs->slice;
+  const int      numLists = slice.isInterP() ? 1 : 2;
+  const int      step = 1 << ATMVP_SUB_BLOCK_SIZE;
+  const Position posLT = pu.Y().topLeft();
+#if JVET_TRANSSION_ZZH_FAST_TM
+  const Picture *colPic =
+    slice.getRefPic(RefPicList(slice.isInterB() ? 1 - slice.m_colFromL0Flag : 0), slice.m_colRefIdx);
+  const unsigned scale = 4 * std::max<int>(1, 4 * AMVP_DECIMATION_FACTOR / 4);
+  const unsigned mask  = ~(scale - 1);
+#else
+  CMotionBuf     mb = static_cast<CMotionBuf>(sbBuf);
+
+  const unsigned scale = 4 * std::max<int>(1, 4 * AMVP_DECIMATION_FACTOR / 4);
+  const unsigned mask  = ~(scale - 1);
+  Position centerPos = posLT.offset((pu.lwidth() >> 1) + colOffset.x, (pu.lheight() >> 1) + colOffset.y);
+  clipColPos(centerPos.x, centerPos.y, pu);
+  centerPos = Position { PosType(centerPos.x & mask), PosType(centerPos.y & mask) };
+
+  const Picture *colPic =
+    slice.getRefPic(RefPicList(slice.isInterB() ? 1 - slice.m_colFromL0Flag : 0), slice.m_colRefIdx);
+  const MotionInfo &centerMi = colPic->m_cs->getMotionInfo(centerPos);
+  const Slice *colSlicePtr = nullptr;
+  for (const Slice *candidateSlice: colPic->m_slices)
+  {
+    if (candidateSlice->m_independentSliceIdx == centerMi.sliceIdx)
+    {
+      colSlicePtr = candidateSlice;
+      break;
+    }
+  }
+  CHECK(colSlicePtr == nullptr, "Slice segment not found");
+  const Slice &colSlice = *colSlicePtr;
+
+  for (int list = 0; list < numLists; list++)
+  {
+    if (!(affMrgCtx.interDirNeighbours[0] & (1 << list)))
+    {
+      continue;
+    }
+
+    const RefPicList currRefPicList = RefPicList(list);
+    RefPicList       colRefPicList  = currRefPicList;
+    int              colRefIdx      = centerMi.refIdx[colRefPicList];
+    if (slice.m_checkLdc && colRefIdx < 0)
+    {
+      colRefPicList = RefPicList(1 - colRefPicList);
+      colRefIdx     = centerMi.refIdx[colRefPicList];
+    }
+    const bool       currLongTerm   = slice.getRefPic(currRefPicList, 0)->m_longTerm;
+    const bool       colLongTerm    = colSlice.m_isUsedAsLongTerm[colRefPicList][colRefIdx];
+    const int        tb = slice.m_poc - slice.getRefPic(currRefPicList, 0)->m_poc;
+    const int        td = colSlice.m_poc - colSlice.getRefPOC(colRefPicList, colRefIdx);
+    if (currLongTerm || colLongTerm || td == 0 || (tb != td && 2 * tb != td))
+    {
+      return;
+    }
+  }
+#endif
+
+  std::vector<RMVFInfo> samples[2];
+  Mv                    firstMv[2];
+  Mv                    cMv[2][3];
+  Mv                    cMvOri[2][3];
+  int64_t               sumbb[2][2][3][3];
+  int64_t               sumeb[2][2][3];
+  bool                  enough[2] = { false, false };
+  int8_t                refIdx[2] = { NOT_VALID, NOT_VALID };
+  uint8_t               interDir = 0;
+
+#if JVET_TRANSSION_ZZH_FAST_TM
+  size_t sampleLimit[2] = { 0, 0 };
+  size_t sampleCount[2] = { 0, 0 };
+  int    listsRemaining = 0;
+  int    activeLists    = 0;
+  const bool biPredRestricted = isBipredRestriction(pu);
+  for (int list = 0; list < numLists; list++)
+  {
+    if (mvp[list][0].size() < RMVF_NUM_SUBBLK_THRED)
+    {
+      sampleLimit[list] = RMVF_NUM_SUBBLK_THRED - mvp[list][0].size();
+      activeLists |= 1 << list;
+      listsRemaining++;
+    }
+  }
+
+  const bool coarseSampling = pu.lumaSize().area() > 4096;
+  const int  passCount      = coarseSampling ? 7 : 1;
+  for (int pass = 0; pass < passCount && listsRemaining > 0; pass++)
+  {
+    const bool finePass   = pass >= 4;
+    const int  phase      = finePass ? pass - 3 : pass;
+    const int  sampleStep = coarseSampling ? (finePass ? 8 : 16) : step;
+    const int  offset     = finePass ? 4 : 8;
+    const int  offsetX    = (phase == 1 || phase == 2) ? offset : 0;
+    const int  offsetY    = (phase == 1 || phase == 3) ? offset : 0;
+    for (int y = offsetY; y < pu.lheight() && listsRemaining > 0; y += sampleStep)
+    {
+      for (int x = offsetX; x < pu.lwidth() && listsRemaining > 0; x += sampleStep)
+      {
+        Position colPos = posLT.offset(x + 2 + colOffset.x, y + 2 + colOffset.y);
+        clipColPos(colPos.x, colPos.y, pu);
+        colPos = Position { PosType(colPos.x & mask), PosType(colPos.y & mask) };
+        const int sampleLists = biPredRestricted ? (1 << numLists) - 1 : activeLists;
+        const MotionInfo sample = getTrmvfSample(pu, *colPic, colPos, centerMotion, sampleLists);
+        const Position pos = posLT.offset(x + 2 + colOffset.x, y + 2 + colOffset.y);
+        for (int list = 0; list < numLists; list++)
+        {
+          if (sampleCount[list] >= sampleLimit[list] || sample.refIdx[list] < 0)
+          {
+            continue;
+          }
+          samples[list].push_back(RMVFInfo(sample.mv[list], pos, -1));
+          sampleCount[list]++;
+          if (sampleCount[list] == sampleLimit[list])
+          {
+            activeLists &= ~(1 << list);
+            listsRemaining--;
+          }
+        }
+      }
+    }
+  }
+  for (int list = 0; list < numLists; list++)
+  {
+    if (samples[list].size() > 3)
+    {
+      enough[list] = true;
+      refIdx[list] = 0;
+      interDir |= 1 << list;
+    }
+  }
+#else
+  for (int list = 0; list < numLists; list++)
+  {
+    const size_t thred = RMVF_NUM_SUBBLK_THRED - mvp[list][0].size();
+    size_t       count = 0;
+    const bool coarseSampling = pu.lumaSize().area() > 4096;
+    const int  passCount      = coarseSampling ? 7 : 1;
+    for (int pass = 0; pass < passCount && count < thred; pass++)
+    {
+      const bool finePass   = pass >= 4;
+      const int  phase      = finePass ? pass - 3 : pass;
+      const int  sampleStep = coarseSampling ? (finePass ? 8 : 16) : step;
+      const int  offset     = finePass ? 4 : 8;
+      const int  offsetX    = (phase == 1 || phase == 2) ? offset : 0;
+      const int  offsetY    = (phase == 1 || phase == 3) ? offset : 0;
+      for (int y = offsetY; y < pu.lheight() && count < thred; y += sampleStep)
+      {
+        for (int x = offsetX; x < pu.lwidth() && count < thred; x += sampleStep)
+        {
+          const MotionInfo &sample =
+            mb.buf[(y >> MIN_CU_LOG2) * mb.stride + (x >> MIN_CU_LOG2)];
+          if (sample.refIdx[list] < 0)
+          {
+            continue;
+          }
+          const Position pos = posLT.offset(x + 2 + colOffset.x, y + 2 + colOffset.y);
+          samples[list].push_back(RMVFInfo(sample.mv[list], pos, -1));
+          count++;
+        }
+      }
+    }
+    if (samples[list].size() > 3)
+    {
+      enough[list] = true;
+      refIdx[list] = 0;
+      interDir |= 1 << list;
+    }
+  }
+#endif
+
+  for (int list = 0; list < numLists; list++)
+  {
+    if (!enough[list])
+    {
+      continue;
+    }
+
+    firstMv[list] = samples[list][0].mvp;
+    computeDeltaAndShift(posLT, firstMv[list], samples[list]);
+
+    int denumShift = getRMVFMSB(samples[list].size()) - 5;
+    if (denumShift < 0)
+    {
+      denumShift = 0;
+    }
+
+    int64_t parameters[2][4];
+    xCalcRMVFParameters(samples[list], parameters, sumbb[list], sumeb[list], denumShift, 0);
+    for (int i = 0; i < 2; i++)
+    {
+      parameters[0][i] = divideRMVF(parameters[0][i], parameters[0][3], denumShift, false);
+      parameters[1][i] = divideRMVF(parameters[1][i], parameters[1][3], denumShift, false);
+    }
+    parameters[0][2] = divideRMVF(parameters[0][2], parameters[0][3], denumShift, true);
+    parameters[1][2] = divideRMVF(parameters[1][2], parameters[1][3], denumShift, true);
+
+    int64_t mvX = (firstMv[list].getHor() << MAX_CU_DEPTH) + parameters[0][2];
+    int64_t mvY = (firstMv[list].getVer() << MAX_CU_DEPTH) + parameters[1][2];
+    int     roundedX = int(mvX);
+    int     roundedY = int(mvY);
+    roundAffineMv(roundedX, roundedY, MAX_CU_DEPTH);
+    cMvOri[list][0] = Mv(roundedX, roundedY);
+    cMvOri[list][0].clipToStorageBitDepth();
+
+    mvX = (firstMv[list].getHor() << MAX_CU_DEPTH) +
+      parameters[0][0] * pu.lumaSize().width + parameters[0][2];
+    mvY = (firstMv[list].getVer() << MAX_CU_DEPTH) +
+      parameters[1][0] * pu.lumaSize().width + parameters[1][2];
+    roundedX = int(mvX);
+    roundedY = int(mvY);
+    roundAffineMv(roundedX, roundedY, MAX_CU_DEPTH);
+    cMvOri[list][1] = Mv(roundedX, roundedY);
+    cMvOri[list][1].clipToStorageBitDepth();
+
+    mvX = (firstMv[list].getHor() << MAX_CU_DEPTH) +
+      parameters[0][1] * pu.lumaSize().height + parameters[0][2];
+    mvY = (firstMv[list].getVer() << MAX_CU_DEPTH) +
+      parameters[1][1] * pu.lumaSize().height + parameters[1][2];
+    roundedX = int(mvX);
+    roundedY = int(mvY);
+    roundAffineMv(roundedX, roundedY, MAX_CU_DEPTH);
+    cMvOri[list][2] = Mv(roundedX, roundedY);
+    cMvOri[list][2].clipToStorageBitDepth();
+
+    for (int mvNum = 0; mvNum < 3; mvNum++)
+    {
+      cMv[list][mvNum] = cMvOri[list][mvNum];
+    }
+  }
+
+  if (interDir && !xCPMVSimCheck(pu, affMrgCtx, cMvOri, interDir, refIdx, AffineModel::_6_PARAMS, BCW_DEFAULT, false))
+  {
+    const int cand = affMrgCtx.numValidMergeCand;
+    for (int mvNum = 0; mvNum < 3; mvNum++)
+    {
+      affMrgCtx.mvFieldNeighbours[cand][mvNum][RPL0].setMvField(cMvOri[RPL0][mvNum], refIdx[RPL0]);
+      affMrgCtx.mvFieldNeighbours[cand][mvNum][RPL1].setMvField(cMvOri[RPL1][mvNum], refIdx[RPL1]);
+    }
+    affMrgCtx.interDirNeighbours[cand] = interDir;
+    affMrgCtx.affineType[cand]         = AffineModel::_6_PARAMS;
+    affMrgCtx.mergeType[cand]          = MergeType::DEFAULT_N;
+    affMrgCtx.bcwIdx[cand]             = BCW_DEFAULT;
+    affMrgCtx.LICFlags[cand]           = false;
+    affMrgCtx.numValidMergeCand++;
+    if (cand == mrgCandIdx)
+    {
+      return;
+    }
+    if (affMrgCtx.numValidMergeCand == affMrgCtx.maxNumMergeCand)
+    {
+      return;
+    }
+  }
+
+  bool hasSpatial = false;
+  for (int list = 0; list < numLists; list++)
+  {
+    if (!enough[list] || mvp[list][0].size() < 3)
+    {
+      continue;
+    }
+
+    hasSpatial = true;
+    const uint16_t addedSize = uint16_t(mvp[list][0].size());
+    computeDeltaAndShiftAddi(posLT, firstMv[list], mvp[list][0], samples[list]);
+
+    int denumShift = getRMVFMSB(samples[list].size()) - 5;
+    if (denumShift < 0)
+    {
+      denumShift = 0;
+    }
+
+    int64_t parameters[2][4];
+    xCalcRMVFParameters(samples[list], parameters, sumbb[list], sumeb[list], denumShift, addedSize);
+    for (int i = 0; i < 2; i++)
+    {
+      parameters[0][i] = divideRMVF(parameters[0][i], parameters[0][3], denumShift, false);
+      parameters[1][i] = divideRMVF(parameters[1][i], parameters[1][3], denumShift, false);
+    }
+    parameters[0][2] = divideRMVF(parameters[0][2], parameters[0][3], denumShift, true);
+    parameters[1][2] = divideRMVF(parameters[1][2], parameters[1][3], denumShift, true);
+
+    int64_t mvX = (firstMv[list].getHor() << MAX_CU_DEPTH) + parameters[0][2];
+    int64_t mvY = (firstMv[list].getVer() << MAX_CU_DEPTH) + parameters[1][2];
+    int     roundedX = int(mvX);
+    int     roundedY = int(mvY);
+    roundAffineMv(roundedX, roundedY, MAX_CU_DEPTH);
+    cMv[list][0] = Mv(roundedX, roundedY);
+    cMv[list][0].clipToStorageBitDepth();
+
+    mvX = (firstMv[list].getHor() << MAX_CU_DEPTH) +
+      parameters[0][0] * pu.lumaSize().width + parameters[0][2];
+    mvY = (firstMv[list].getVer() << MAX_CU_DEPTH) +
+      parameters[1][0] * pu.lumaSize().width + parameters[1][2];
+    roundedX = int(mvX);
+    roundedY = int(mvY);
+    roundAffineMv(roundedX, roundedY, MAX_CU_DEPTH);
+    cMv[list][1] = Mv(roundedX, roundedY);
+    cMv[list][1].clipToStorageBitDepth();
+
+    mvX = (firstMv[list].getHor() << MAX_CU_DEPTH) +
+      parameters[0][1] * pu.lumaSize().height + parameters[0][2];
+    mvY = (firstMv[list].getVer() << MAX_CU_DEPTH) +
+      parameters[1][1] * pu.lumaSize().height + parameters[1][2];
+    roundedX = int(mvX);
+    roundedY = int(mvY);
+    roundAffineMv(roundedX, roundedY, MAX_CU_DEPTH);
+    cMv[list][2] = Mv(roundedX, roundedY);
+    cMv[list][2].clipToStorageBitDepth();
+  }
+
+  if (hasSpatial && !xCPMVSimCheck(pu, affMrgCtx, cMv, interDir, refIdx, AffineModel::_6_PARAMS, BCW_DEFAULT, false))
+  {
+    const int cand = affMrgCtx.numValidMergeCand;
+    for (int mvNum = 0; mvNum < 3; mvNum++)
+    {
+      affMrgCtx.mvFieldNeighbours[cand][mvNum][RPL0].setMvField(cMv[RPL0][mvNum], refIdx[RPL0]);
+      affMrgCtx.mvFieldNeighbours[cand][mvNum][RPL1].setMvField(cMv[RPL1][mvNum], refIdx[RPL1]);
+    }
+    affMrgCtx.interDirNeighbours[cand] = interDir;
+    affMrgCtx.affineType[cand]         = AffineModel::_6_PARAMS;
+    affMrgCtx.mergeType[cand]          = MergeType::DEFAULT_N;
+    affMrgCtx.bcwIdx[cand]             = BCW_DEFAULT;
+    affMrgCtx.LICFlags[cand]           = false;
+    affMrgCtx.numValidMergeCand++;
+  }
+}
+#endif
 void PU::xReturnMvpVec(std::vector<RMVFInfo> mvp[2][4], const CodingUnit &pu, const Position &pos)
 {
   CodingStructure  &cs      = *pu.cs;

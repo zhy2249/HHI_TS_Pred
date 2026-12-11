@@ -256,15 +256,25 @@ bool addNonAdjCstAffineMVPConstructedCPMV(const CodingUnit &cu, MotionInfo miNew
 void getNonAdjCstMergeCand(const CodingUnit &cu, AffineMergeCtx &affMrgCtx, const int mrgCandIdx = -1,
                            bool isInitialized = false);
 int  getNonAdjAffParaDivFun(int num1, int num2);
+#if JVET_TRANSSION_ZZH_FAST_TM
+void getAffineMergeCand(const CodingUnit &cu, AffineMergeCtx &affMrgCtx, const int mrgCandIdx = -1,
+                        bool isAffMmvd = false, InterPrediction *interPred = nullptr);
+#else
 void getAffineMergeCand(const CodingUnit &cu, AffineMergeCtx &affMrgCtx, const int mrgCandIdx = -1,
                         bool isAffMmvd = false);
+#endif
 void getAffMmvdMvf(const CodingUnit &pu, const AffineMergeCtx &affineMergeCtx,
                    std::array<MvField[2], AFFINE_MAX_NUM_CP> &mvfMmvd, const uint16_t affMmvdBaseIdx,
                    const uint16_t offsetStep, const uint16_t offsetDir);
 uint8_t getMergeIdxFromAffMmvdBaseIdx(const AffineMergeCtx &affMrgCtx, uint16_t affMmvdBaseIdx);
 void    setAllAffineMvField(CodingUnit &cu, std::array<MvField[2], AFFINE_MAX_NUM_CP> &mvField, RefPicList eRefList);
 void    setAllAffineMv(CodingUnit &cu, Mv affLT, Mv affRT, Mv affLB, RefPicList eRefList, bool clipCPMVs = false);
-bool    getInterMergeSubPuMvpCand(const CodingUnit &cu, AffineMergeCtx &mrgCtx, const int count);
+#if JVET_TRANSSION_ZZH_FAST_TM
+bool getInterMergeSubPuMvpCand(const CodingUnit &cu, AffineMergeCtx &mrgCtx, const Position &colOffset,
+                               MotionInfo &centerMotion, const bool fillSubPu);
+#else
+bool getInterMergeSubPuMvpCand(const CodingUnit &cu, AffineMergeCtx &mrgCtx, const int count);
+#endif
 bool    isSimpleSymmetricBiPred(const CodingUnit &cu);
 void    restrictBiPredMergeCandsOne(CodingUnit &cu);
 
@@ -302,6 +312,20 @@ void     xCalcRMVFParameters(std::vector<RMVFInfo> &mvpInfoVec, int64_t dMatrix[
 void     xReturnMvpVec(std::vector<RMVFInfo> mvp[2][4], const CodingUnit &pu, const Position &pos);
 void     getRMVFAffineGuideCand(const CodingUnit &pu, const CodingUnit &abovePU, AffineMergeCtx &affMrgCtx,
                                 std::vector<RMVFInfo> mvp[2][4], int mrgCandIdx = -1);
+#if JVET_TRANSSION_ZZH_FAST_TM
+bool deriveCtmvCenterMotion(const CodingUnit &cu, const Position &colOffset, MotionInfo &centerMotion);
+#endif
+#if JVET_TRANSSION_ZZH_TRMVF
+#if JVET_TRANSSION_ZZH_FAST_TM
+void     getTRMVFAffineGuideCand(const CodingUnit &pu, AffineMergeCtx &affMrgCtx,
+                                 std::vector<RMVFInfo> mvp[2][4], const MotionInfo &centerMotion,
+                                 const Position &colOffset, const int mrgCandIdx);
+#else
+void     getTRMVFAffineGuideCand(const CodingUnit &pu, AffineMergeCtx &affMrgCtx,
+                                 std::vector<RMVFInfo> mvp[2][4], const MotionBuf &sbBuf, const Position &colOffset,
+                                 const int mrgCandIdx);
+#endif
+#endif
 Position convertNonAdjAffineBlkPos(const Position &pos, int curCtuX, int curCtuY);
 void     collectNeiMotionInfo(std::vector<RMVFInfo> mvpInfoVec[2][4], const CodingUnit &pu);
 int      getObicNeighbours(const CodingUnit &cu, std::vector<const CodingUnit *> &cuNeighbours);

@@ -4105,8 +4105,13 @@ void CABACReader::mts_idx(TransformUnit &tu, CUCtx &cuCtx)
   CodingUnit &cu     = *tu.cu;
   MtsType     mtsIdx = tu.mtsIdx[COMP_Y];
 
+#if JVET_TRANSSION_BUGFIX
+  if (TU::isMTSAllowed(tu, COMP_Y) && !cuCtx.violatesMtsCoeffConstraint && cuCtx.mtsLastScanPos &&
+      mtsIdx != MtsType::SKIP && TU::getNstIdx(tu, COMP_Y) == 0 && TU::getCbf(tu, COMP_Y))
+#else
   if (TU::isMTSAllowed(tu, COMP_Y) && !cuCtx.violatesMtsCoeffConstraint && cuCtx.mtsLastScanPos &&
       mtsIdx != MtsType::SKIP && TU::getNstIdx(tu, COMP_Y) == 0 && tu.cbf[COMP_Y] != 0)
+#endif
   {
     RExt__DECODER_DEBUG_BIT_STATISTICS_CREATE_SET_SIZE2(STATS__CABAC_BITS__MTS_FLAGS, tu.blocks[COMP_Y], COMP_Y);
     int ctxIdx = 0;

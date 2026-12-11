@@ -100,14 +100,28 @@ struct PelBufferOps
                                         Pel *gradY1, int width, int height, const int src0Stride, const int src1Stride,
                                         const int widthG, const int bitDepth, int32_t *s1, int32_t *s2, int32_t *s3,
                                         int32_t *s5, int32_t *s6, Pel *dI, Pel *gX, Pel *gY);
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  void (*calcBIOParameterHighPrecisionLite)(const Pel *srcY0Tmp, const Pel *srcY1Tmp, Pel *gradX0, Pel *gradX1,
+                                            Pel *gradY0, Pel *gradY1, int width, int height, const int src0Stride,
+                                            const int src1Stride, const int widthG, Pel *dI, Pel *gX, Pel *gY);
+#endif
   void (*calcBIOParamSum4HighPrecision)(int32_t *s1, int32_t *s2, int32_t *s3, int32_t *s5, int32_t *s6, int width,
                                         int height, const int widthG, int32_t *sumS1, int32_t *sumS2, int32_t *sumS3,
                                         int32_t *sumS5, int32_t *sumS6, Pel *dI, Pel *gX, Pel *gY, bool isGPM,
                                         bool isSub);
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  void (*calcBIOParamSum4HighPrecisionLite)(Pel *dI, Pel *gX, Pel *gY, int width, int height, const int widthG,
+                                            int32_t *sumS1, int32_t *sumS2, int32_t *sumS3, int32_t *sumS5,
+                                            int32_t *sumS6, bool isGPM, bool isSub);
+#endif
   void (*calcBIOParameter)(const Pel *srcY0Tmp, const Pel *srcY1Tmp, Pel *gradX0, Pel *gradX1, Pel *gradY0, Pel *gradY1,
                            int width, int height, const int src0Stride, const int src1Stride, const int widthG,
                            const int bitDepth, Pel *absGX, Pel *absGY, Pel *dIX, Pel *dIY, Pel *signGY_GX, Pel *dI);
   void (*calAbsSum)(const Pel *diff, int stride, int width, int height, int *absDiff);
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  bool (*isBIOPredSadBelow)(const Pel *src0, int src0Stride, const Pel *src1, int src1Stride, int width, int height,
+                            int threshold);
+#endif
   void (*calcBIOParamSum5)(Pel *absGX, Pel *absGY, Pel *dIX, Pel *dIY, Pel *signGY_GX, const int widthG,
                            const int width, const int height, int *sumAbsGX, int *sumAbsGY, int *sumDIX, int *sumDIY,
                            int *sumSignGY_GX);
@@ -117,6 +131,14 @@ struct PelBufferOps
   void (*calcBIOParamSum5NOSIM8)(int32_t *absGX, int32_t *absGY, int32_t *dIX, int32_t *dIY, int32_t *signGyGx,
                                  const int widthG, const int width, const int height, int *sumAbsGX, int *sumAbsGY,
                                  int *sumDIX, int *sumDIY, int *sumSignGyGx, Pel *dI, Pel *gX, Pel *gY);
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  void (*calcBIOParamSum5ClippedVxVy4)(int32_t *absGX, int32_t *absGY, int32_t *dIX, int32_t *dIY,
+                                       int32_t *signGyGx, const int widthG, const int height, Pel *dI, Pel *gX,
+                                       Pel *gY, const int limit, int *tmpx, int *tmpy);
+  void (*calcBIOParamSum5ClippedVxVy8)(int32_t *absGX, int32_t *absGY, int32_t *dIX, int32_t *dIY,
+                                       int32_t *signGyGx, const int widthG, const int height, Pel *dI, Pel *gX,
+                                       Pel *gY, const int limit, int *tmpx, int *tmpy);
+#endif
   void (*calcBIOParamSum4)(Pel *absGX, Pel *absGY, Pel *dIX, Pel *dIY, Pel *signGY_GX, int width, int height,
                            const int widthG, int *sumAbsGX, int *sumAbsGY, int *sumDIX, int *sumDIY, int *sumSignGY_GX);
   void (*addBIOAvgN)(const Pel *src0, int src0Stride, const Pel *src1, int src1Stride, Pel *dst, int dstStride,

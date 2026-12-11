@@ -303,6 +303,23 @@ bool tryDecodePicture(Picture *pcEncPic, const int expectedPoc, const std::strin
 
                   pcDecLib->executeLoopFilters();
                   pcDecLib->m_pic->copyAdaptedLumaClip();
+#if JVET_TRANSSION_BUGFIX
+                  // Frame-level LFCCCM inheritance is resolved during loop filtering.
+                  // Keep the encoder's reference metadata consistent with the copied pixels.
+                  if (pic->m_cs->sps->m_lfCccmEnabledFlag)
+                  {
+                    for (int i = 0; i < pic->m_slices.size(); i++)
+                    {
+                      pcEncPic->m_slices[i]->m_lfCccmEnabledFlag = pic->m_slices[i]->m_lfCccmEnabledFlag;
+                      pcEncPic->m_slices[i]->m_lfCccmEnabled = pic->m_slices[i]->m_lfCccmEnabled;
+                      pcEncPic->m_slices[i]->m_lfCccmWindowSizeIndex = pic->m_slices[i]->m_lfCccmWindowSizeIndex;
+                      pcEncPic->m_slices[i]->m_lfCccmModelType = pic->m_slices[i]->m_lfCccmModelType;
+                      pcEncPic->m_slices[i]->m_lfCccmCTUMerge = pic->m_slices[i]->m_lfCccmCTUMerge;
+                      pcEncPic->m_slices[i]->m_lfCccmFrameLevelInherit =
+                        pic->m_slices[i]->m_lfCccmFrameLevelInherit;
+                    }
+                  }
+#endif
                   if (pic->m_cs->sps->m_saoEnabledFlag || pic->m_cs->pps->m_BIF || pic->m_cs->pps->m_chromaBIF)
                   {
                     pcEncPic->copySAO(*pic, 1);

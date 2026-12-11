@@ -1114,6 +1114,14 @@ public:
     ::memset(&m_sbb, 0, sizeof(m_sbb));
   }
 
+#if JVET_TRANSSION_DQ_REG_BIN_BUDGET_FIX
+  inline void initStartBudget(int budget)
+  {
+    m_remRegBins = budget;
+    m_goRiceZero = g_goRicePosCoeff0(m_stateId, m_goRicePar);
+  }
+#endif
+
   void checkRdCosts(const ScanPosType spt, const PQData &pqDataA, const PQData &pqDataB, Decision &decisionA,
                     Decision &decisionB) const
   {
@@ -1252,6 +1260,15 @@ public:
   inline void checkRdCostStart(int32_t lastOffset, const PQData &pqData, Decision &decision) const
   {
     int64_t rdCost = pqData.deltaDist + lastOffset;
+#if JVET_TRANSSION_DQ_REG_BIN_BUDGET_FIX
+    if (m_remRegBins < MAX_REG_BINS)
+    {
+      // Tiny transforms can start in bypass mode, including their last nonzero coefficient.
+      const TCoeff value = pqData.absLevel <= m_goRiceZero ? pqData.absLevel - 1 : pqData.absLevel;
+      rdCost += (1 << SCALE_BITS) + g_goRiceBits[m_goRicePar][std::min<TCoeff>(value, RICEMAX - 1)];
+    }
+    else
+#endif
     if (pqData.absLevel < GTN_LEVEL)
     {
       rdCost += m_coeffFracBits.bits[pqData.absLevel];
@@ -1334,18 +1351,29 @@ template<bool cpy> inline void State::updateState(const ScanInfo &scanInfo, cons
         m_numSigSbb           = prvState->m_numSigSbb + !!decision.absLevel;
         m_refSbbCtxId         = prvState->m_refSbbCtxId;
         m_sbbFracBits         = prvState->m_sbbFracBits;
+#if JVET_TRANSSION_DQ_REG_BIN_BUDGET_FIX
+        m_remRegBins          = prvState->m_remRegBins;
+#else
         m_remRegBins          = prvState->m_remRegBins - 1;
+#endif
         m_goRicePar           = prvState->m_goRicePar;
         ::memcpy(&m_sbb, &prvState->m_sbb, sizeof(m_sbb));
       }
       else
       {
         m_numSigSbb += !!decision.absLevel;
+#if !JVET_TRANSSION_DQ_REG_BIN_BUDGET_FIX
         m_remRegBins--;
+#endif
       }
       if (m_remRegBins >= MAX_REG_BINS)
       {
+#if JVET_TRANSSION_DQ_REG_BIN_BUDGET_FIX
+        // Select regular coding using the entry budget, then account for all its bins.
+        m_remRegBins -= 1 + std::min<TCoeff>(decision.absLevel, GTN_LEVEL - 1);
+#else
         m_remRegBins -= decision.absLevel <= (GTN_LEVEL - 1) ? (int)decision.absLevel : (GTN_LEVEL - 1);
+#endif
       }
     }
     else
@@ -1355,6 +1383,9 @@ template<bool cpy> inline void State::updateState(const ScanInfo &scanInfo, cons
       int ctxBinSampleRatio = isLuma(scanInfo.chType) ? MAX_TU_LEVEL_CTX_CODED_BIN_CONSTRAINT_LUMA
                                                       : MAX_TU_LEVEL_CTX_CODED_BIN_CONSTRAINT_CHROMA;
       m_remRegBins          = (effWidth * effHeight * ctxBinSampleRatio) / 16;
+#if JVET_TRANSSION_DQ_REG_BIN_BUDGET_FIX
+      if (m_remRegBins >= MAX_REG_BINS)
+#endif
       m_remRegBins -= decision.absLevel <= (GTN_LEVEL - 1) ? (int)decision.absLevel : (GTN_LEVEL - 1);
 
       ::memset(&m_sbb, 0, sizeof(m_sbb));
@@ -1458,12 +1489,24 @@ template<bool cpy> inline void State::updateStateEOS(const ScanInfo &scanInfo, c
     else if (decision.prevId >= 0)
     {
       prvState     = prevStates + decision.prevId;
+#if JVET_TRANSSION_DQ_REG_BIN_BUDGET_FIX
+      // Read the predecessor count before an in-place single-state update changes it.
+      const bool inferSig = scanInfo.spt == SCAN_EOCSBB && !prvState->m_numSigSbb;
+#endif
       m_numSigSbb  = prvState->m_numSigSbb + !!decision.absLevel;
+#if JVET_TRANSSION_DQ_REG_BIN_BUDGET_FIX
+      m_remRegBins = prvState->m_remRegBins;
+      if (m_remRegBins >= MAX_REG_BINS)
+      {
+        m_remRegBins -= int(!inferSig) + std::min<TCoeff>(decision.absLevel, GTN_LEVEL - 1);
+      }
+#else
       m_remRegBins = prvState->m_remRegBins - 1;
       if (m_remRegBins >= MAX_REG_BINS)
       {
         m_remRegBins -= decision.absLevel <= (GTN_LEVEL - 1) ? (int)decision.absLevel : (GTN_LEVEL - 1);
       }
+#endif
       if (cpy)
       {
         ::memcpy(m_sbb.absLevels, prvState->m_sbb.absLevels, sizeof(m_sbb.absLevels));
@@ -1475,6 +1518,9 @@ template<bool cpy> inline void State::updateStateEOS(const ScanInfo &scanInfo, c
                                                       : MAX_TU_LEVEL_CTX_CODED_BIN_CONSTRAINT_CHROMA;
       m_numSigSbb           = 1;
       m_remRegBins          = (effWidth * effHeight * ctxBinSampleRatio) / 16;
+#if JVET_TRANSSION_DQ_REG_BIN_BUDGET_FIX
+      if (m_remRegBins >= MAX_REG_BINS)
+#endif
       m_remRegBins -= decision.absLevel <= (GTN_LEVEL - 1) ? (int)decision.absLevel : (GTN_LEVEL - 1);
       ::memset(m_sbb.absLevels, 0, sizeof(m_sbb.absLevels));
     }
@@ -1992,6 +2038,11 @@ void DepQuant::quant(TransformUnit &tu, const CCoeffBuf &srcCoeff, const CompID 
     m_allStates[k + 16].init(effectWidth, effectHeight);
   }
   m_startState.init(effectWidth, effectHeight);
+#if JVET_TRANSSION_DQ_REG_BIN_BUDGET_FIX
+  const int ctxBinSampleRatio = isLuma(compID) ? MAX_TU_LEVEL_CTX_CODED_BIN_CONSTRAINT_LUMA
+                                              : MAX_TU_LEVEL_CTX_CODED_BIN_CONSTRAINT_CHROMA;
+  m_startState.initStartBudget((tu.getTbAreaAfterCoefZeroOut(compID) * ctxBinSampleRatio) >> 4);
+#endif
 
   //===== populate trellis =====
   void (DepQuant::*fdecide)(const TCoeff, const ScanInfo &, TCoeff, bool) = nullptr;

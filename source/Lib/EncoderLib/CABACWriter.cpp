@@ -3692,8 +3692,13 @@ void CABACWriter::mts_idx(const TransformUnit &tu, CUCtx &cuCtx)
   CodingUnit &cu     = *tu.cu;
   MtsType     mtsIdx = tu.mtsIdx[COMP_Y];
 
+#if JVET_TRANSSION_BUGFIX
+  if (TU::isMTSAllowed(tu, COMP_Y) && !cuCtx.violatesMtsCoeffConstraint && cuCtx.mtsLastScanPos &&
+      mtsIdx != MtsType::SKIP && TU::getNstIdx(tu, COMP_Y) == 0 && TU::getCbf(tu, COMP_Y))
+#else
   if (TU::isMTSAllowed(tu, COMP_Y) && !cuCtx.violatesMtsCoeffConstraint && cuCtx.mtsLastScanPos &&
       mtsIdx != MtsType::SKIP && TU::getNstIdx(tu, COMP_Y) == 0 && tu.cbf[COMP_Y] != 0)
+#endif
   {
     int symbol = mtsIdx != MtsType::DCT2_DCT2 ? 1 : 0;
     int ctxIdx = 0;

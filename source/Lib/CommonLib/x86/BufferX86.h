@@ -1228,6 +1228,111 @@ template<X86_VEXT vext> void calcBIOParameter_SSE(const Pel *srcY0Tmp, const Pel
 #endif
 }
 
+#if (JVET_TRANSSION_BDOF_SHARED_OPT && defined(USE_AVX2))
+// Same results as calcBIOParamSum5NOSIMCore_SSE. The 5x5 weights are separable ((1,2,4,2,1) x (1,2,4,2,1)): the
+// vertical sums are formed exactly as there (int32 for the int32 arrays, wrapping int16 for gX, gY, dI and |dI|), and
+// the horizontal 5-tap is evaluated for 4 outputs at once instead of one dot product per output. All horizontal sums
+// are int32 (mod 2^32), so the order of the additions does not matter.
+template<X86_VEXT vext>
+static void calcBIOParamSum5NOSIM_AVX2(int32_t *absGX, int32_t *absGY, int32_t *dIX, int32_t *dIY, int32_t *signGyGx,
+                                       const int widthG, const int width, const int height, int *sumAbsGX,
+                                       int *sumAbsGY, int *sumDIX, int *sumDIY, int *sumSignGyGx, Pel *dI, Pel *gX,
+                                       Pel *gY)
+{
+  const __m256i shift1Idx = _mm256_setr_epi32(1, 2, 3, 4, 5, 6, 7, 7);
+  const __m256i shift2Idx = _mm256_setr_epi32(2, 3, 4, 5, 6, 7, 7, 7);
+  const __m256i shift3Idx = _mm256_setr_epi32(3, 4, 5, 6, 7, 7, 7, 7);
+  const __m256i shift4Idx = _mm256_setr_epi32(4, 5, 6, 7, 7, 7, 7, 7);
+  const __m128i vReg      = _mm_set1_epi32(2528);   // regVxVy of calcBIOParamSum5NOSIMCore
+  const __m128i vTwo      = _mm_set1_epi32(2);
+  const __m128i v32       = _mm_set1_epi32(32);
+
+  // low 4 lanes: v[j] + 2 v[j+1] + 4 v[j+2] + 2 v[j+3] + v[j+4]   (weighted) or plain 5-sum
+  auto hor5 = [&](const __m256i v, const bool weighted) -> __m128i
+  {
+    const __m256i v1 = _mm256_permutevar8x32_epi32(v, shift1Idx);
+    const __m256i v2 = _mm256_permutevar8x32_epi32(v, shift2Idx);
+    const __m256i v3 = _mm256_permutevar8x32_epi32(v, shift3Idx);
+    const __m256i v4 = _mm256_permutevar8x32_epi32(v, shift4Idx);
+    __m256i       r;
+    if (weighted)
+    {
+      r = _mm256_add_epi32(_mm256_add_epi32(v, v4), _mm256_slli_epi32(_mm256_add_epi32(v1, v3), 1));
+      r = _mm256_add_epi32(r, _mm256_slli_epi32(v2, 2));
+    }
+    else
+    {
+      r = _mm256_add_epi32(_mm256_add_epi32(_mm256_add_epi32(v, v1), _mm256_add_epi32(v2, v3)), v4);
+    }
+    return _mm256_castsi256_si128(r);
+  };
+  auto ver32 = [&](const int32_t *src) -> __m256i
+  {
+    __m256i r = _mm256_add_epi32(_mm256_loadu_si256((const __m256i *) src),
+                                 _mm256_slli_epi32(_mm256_loadu_si256((const __m256i *) (src + widthG)), 1));
+    r = _mm256_add_epi32(r, _mm256_slli_epi32(_mm256_loadu_si256((const __m256i *) (src + 2 * widthG)), 2));
+    r = _mm256_add_epi32(r, _mm256_slli_epi32(_mm256_loadu_si256((const __m256i *) (src + 3 * widthG)), 1));
+    return _mm256_add_epi32(r, _mm256_loadu_si256((const __m256i *) (src + 4 * widthG)));
+  };
+  auto ver16 = [&](const Pel *src) -> __m256i
+  {
+    __m128i r = _mm_add_epi16(_mm_loadu_si128((const __m128i *) src),
+                              _mm_slli_epi16(_mm_loadu_si128((const __m128i *) (src + widthG)), 1));
+    r = _mm_add_epi16(r, _mm_slli_epi16(_mm_loadu_si128((const __m128i *) (src + 2 * widthG)), 2));
+    r = _mm_add_epi16(r, _mm_slli_epi16(_mm_loadu_si128((const __m128i *) (src + 3 * widthG)), 1));
+    r = _mm_add_epi16(r, _mm_loadu_si128((const __m128i *) (src + 4 * widthG)));
+    return _mm256_cvtepi16_epi32(r);
+  };
+  auto ver16Plain = [&](const Pel *src, const bool absVal) -> __m256i
+  {
+    auto ld = [&](const Pel *p)
+    {
+      const __m128i v = _mm_loadu_si128((const __m128i *) p);
+      return absVal ? _mm_abs_epi16(v) : v;
+    };
+    __m128i r = _mm_add_epi16(ld(src), ld(src + widthG));
+    r         = _mm_add_epi16(r, ld(src + 2 * widthG));
+    r         = _mm_add_epi16(r, ld(src + 3 * widthG));
+    r         = _mm_add_epi16(r, ld(src + 4 * widthG));
+    return _mm256_cvtepi16_epi32(r);
+  };
+
+  for (int y = 0; y < height; y++)
+  {
+    for (int x = 0; x < width; x += 4)
+    {
+      const int off       = y * widthG + x;
+      const int sampleIdx = y * width + x;
+
+      const __m128i sAbsGX    = hor5(ver32(absGX + off), true);
+      const __m128i sAbsGY    = hor5(ver32(absGY + off), true);
+      const __m128i sSignGyGx = hor5(ver32(signGyGx + off), true);
+      __m128i       sDIX      = hor5(ver32(dIX + off), true);
+      __m128i       sDIY      = hor5(ver32(dIY + off), true);
+      const __m128i sX0       = hor5(ver16(gX + off), true);
+      const __m128i sX1       = hor5(ver16(gY + off), true);
+      const __m128i mean      = hor5(ver16Plain(dI + off, false), false);
+      const __m128i absMean   = hor5(ver16Plain(dI + off, true), false);
+
+      // meanDiff = (absMean > 2 * |mean|) ? 0 : (mean + 32) >> 6
+      const __m128i zeroMask = _mm_cmpgt_epi32(absMean, _mm_slli_epi32(_mm_abs_epi32(mean), 1));
+      const __m128i meanDiff = _mm_andnot_si128(zeroMask, _mm_srai_epi32(_mm_add_epi32(mean, v32), 6));
+      sDIX = _mm_sub_epi32(sDIX, _mm_mullo_epi32(sX0, meanDiff));
+      sDIY = _mm_sub_epi32(sDIY, _mm_mullo_epi32(sX1, meanDiff));
+      sDIX = _mm_add_epi32(sDIX, _mm_srai_epi32(_mm_add_epi32(sDIX, vTwo), 2));
+      sDIY = _mm_add_epi32(sDIY, _mm_srai_epi32(_mm_add_epi32(sDIY, vTwo), 2));
+
+      _mm_storeu_si128((__m128i *) (sumAbsGX + sampleIdx), _mm_add_epi32(sAbsGX, vReg));
+      _mm_storeu_si128((__m128i *) (sumAbsGY + sampleIdx), _mm_add_epi32(sAbsGY, vReg));
+      _mm_storeu_si128((__m128i *) (sumSignGyGx + sampleIdx), sSignGyGx);
+      _mm_storeu_si128((__m128i *) (sumDIX + sampleIdx), sDIX);
+      _mm_storeu_si128((__m128i *) (sumDIY + sampleIdx), sDIY);
+    }
+  }
+  _mm256_zeroupper();
+}
+#endif
+
 template<X86_VEXT vext, int ww>
 void calcBIOParamSum5NOSIMCore_SSE(int32_t *absGX, int32_t *absGY, int32_t *dIX, int32_t *dIY, int32_t *signGyGx,
                                    const int widthG, const int width, const int height, int *sumAbsGX, int *sumAbsGY,
@@ -2410,12 +2515,567 @@ void calcBIOParameterHighPrecision_SSE(const Pel *srcY0Tmp, const Pel *srcY1Tmp,
 #endif
 }
 
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+template<X86_VEXT vext>
+void calcBIOParameterHighPrecisionBatch_SSE(
+  const Pel *srcY0Tmp, const Pel *srcY1Tmp, Pel *gradX0, Pel *gradX1, Pel *gradY0, Pel *gradY1, int width, int height,
+  const int src0Stride, const int src1Stride, const int widthG, const int bitDepth, int32_t *s1, int32_t *s2,
+  int32_t *s3, int32_t *s5, int32_t *s6, Pel *dI, Pel *gX, Pel *gY)
+{
+#if (JVET_TRANSSION_BDOF_SHARED_OPT && defined(USE_AVX2))
+  if (vext >= AVX2)
+  {
+    width -= 2;
+    height -= 2;
+    const int bioParamOffset = widthG + 1;
+    srcY0Tmp += src0Stride + 1;
+    srcY1Tmp += src1Stride + 1;
+    gradX0 += bioParamOffset;
+    gradX1 += bioParamOffset;
+    gradY0 += bioParamOffset;
+    gradY1 += bioParamOffset;
+    s1 += bioParamOffset;
+    s2 += bioParamOffset;
+    s3 += bioParamOffset;
+    s5 += bioParamOffset;
+    s6 += bioParamOffset;
+    dI += bioParamOffset;
+    gX += bioParamOffset;
+    gY += bioParamOffset;
+
+    assert((width & 3) == 0);
+    for (int y = 0; y < height; y++)
+    {
+      int x = 0;
+      for (; x + 8 <= width; x += 8)
+      {
+        const __m128i gx16 =
+          _mm_add_epi16(_mm_loadu_si128((const __m128i *)(gradX0 + x)),
+                        _mm_loadu_si128((const __m128i *)(gradX1 + x)));
+        const __m128i gy16 =
+          _mm_add_epi16(_mm_loadu_si128((const __m128i *)(gradY0 + x)),
+                        _mm_loadu_si128((const __m128i *)(gradY1 + x)));
+        const __m128i di16 =
+          _mm_sub_epi16(_mm_srai_epi16(_mm_loadu_si128((const __m128i *)(srcY1Tmp + x)), 4),
+                        _mm_srai_epi16(_mm_loadu_si128((const __m128i *)(srcY0Tmp + x)), 4));
+        const __m256i gx32 = _mm256_cvtepi16_epi32(gx16);
+        const __m256i gy32 = _mm256_cvtepi16_epi32(gy16);
+        const __m256i di32 = _mm256_cvtepi16_epi32(di16);
+
+        _mm_storeu_si128((__m128i *)(gX + x), gx16);
+        _mm_storeu_si128((__m128i *)(gY + x), gy16);
+        _mm_storeu_si128((__m128i *)(dI + x), di16);
+        _mm256_storeu_si256((__m256i *)(s1 + x), _mm256_mullo_epi32(gx32, gx32));
+        _mm256_storeu_si256((__m256i *)(s2 + x), _mm256_mullo_epi32(gx32, gy32));
+        _mm256_storeu_si256((__m256i *)(s3 + x), _mm256_mullo_epi32(gx32, di32));
+        _mm256_storeu_si256((__m256i *)(s5 + x), _mm256_mullo_epi32(gy32, gy32));
+        _mm256_storeu_si256((__m256i *)(s6 + x), _mm256_mullo_epi32(gy32, di32));
+      }
+      if (x < width)
+      {
+        assert(x + 4 == width);
+        const __m128i gx16 = _mm_add_epi16(_mm_loadl_epi64((const __m128i *)(gradX0 + x)),
+                                            _mm_loadl_epi64((const __m128i *)(gradX1 + x)));
+        const __m128i gy16 = _mm_add_epi16(_mm_loadl_epi64((const __m128i *)(gradY0 + x)),
+                                            _mm_loadl_epi64((const __m128i *)(gradY1 + x)));
+        const __m128i di16 =
+          _mm_sub_epi16(_mm_srai_epi16(_mm_loadl_epi64((const __m128i *)(srcY1Tmp + x)), 4),
+                        _mm_srai_epi16(_mm_loadl_epi64((const __m128i *)(srcY0Tmp + x)), 4));
+        const __m128i gx32 = _mm_cvtepi16_epi32(gx16);
+        const __m128i gy32 = _mm_cvtepi16_epi32(gy16);
+        const __m128i di32 = _mm_cvtepi16_epi32(di16);
+
+        _mm_storel_epi64((__m128i *)(gX + x), gx16);
+        _mm_storel_epi64((__m128i *)(gY + x), gy16);
+        _mm_storel_epi64((__m128i *)(dI + x), di16);
+        _mm_storeu_si128((__m128i *)(s1 + x), _mm_mullo_epi32(gx32, gx32));
+        _mm_storeu_si128((__m128i *)(s2 + x), _mm_mullo_epi32(gx32, gy32));
+        _mm_storeu_si128((__m128i *)(s3 + x), _mm_mullo_epi32(gx32, di32));
+        _mm_storeu_si128((__m128i *)(s5 + x), _mm_mullo_epi32(gy32, gy32));
+        _mm_storeu_si128((__m128i *)(s6 + x), _mm_mullo_epi32(gy32, di32));
+      }
+
+      srcY0Tmp += src0Stride;
+      srcY1Tmp += src1Stride;
+      gradX0 += widthG;
+      gradX1 += widthG;
+      gradY0 += widthG;
+      gradY1 += widthG;
+      s1 += widthG;
+      s2 += widthG;
+      s3 += widthG;
+      s5 += widthG;
+      s6 += widthG;
+      dI += widthG;
+      gX += widthG;
+      gY += widthG;
+    }
+    return;
+  }
+#endif
+  calcBIOParameterHighPrecision_SSE<vext>(srcY0Tmp, srcY1Tmp, gradX0, gradX1, gradY0, gradY1, width, height,
+                                           src0Stride, src1Stride, widthG, bitDepth, s1, s2, s3, s5, s6, dI, gX, gY);
+}
+#endif
+
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+
+
+
+
+
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+template<X86_VEXT vext>
+void calcBIOParameterHighPrecisionLite_SSEImpl(
+  const Pel *srcY0Tmp, const Pel *srcY1Tmp, Pel *gradX0, Pel *gradX1, Pel *gradY0, Pel *gradY1, int width, int height,
+  const int src0Stride, const int src1Stride, const int widthG, Pel *dI, Pel *gX, Pel *gY)
+{
+  width -= 2;
+  height -= 2;
+  const int bioParamOffset = widthG + 1;
+  srcY0Tmp += src0Stride + 1;
+  srcY1Tmp += src1Stride + 1;
+  gradX0 += bioParamOffset;
+  gradX1 += bioParamOffset;
+  gradY0 += bioParamOffset;
+  gradY1 += bioParamOffset;
+  dI += bioParamOffset;
+  gX += bioParamOffset;
+  gY += bioParamOffset;
+
+  for (int y = 0; y < height; y++)
+  {
+    int x = 0;
+#if defined(USE_AVX2)
+    if (vext >= AVX2)
+    {
+      for (; x + 8 <= width; x += 8)
+      {
+        const __m128i gx0 = _mm_loadu_si128((const __m128i *)(gradX0 + x));
+        const __m128i gx1 = _mm_loadu_si128((const __m128i *)(gradX1 + x));
+        const __m128i gy0 = _mm_loadu_si128((const __m128i *)(gradY0 + x));
+        const __m128i gy1 = _mm_loadu_si128((const __m128i *)(gradY1 + x));
+        __m128i gx;
+        __m128i gy;
+        gx = _mm_add_epi16(gx0, gx1);
+        gy = _mm_add_epi16(gy0, gy1);
+        const __m128i di =
+          _mm_sub_epi16(_mm_srai_epi16(_mm_loadu_si128((const __m128i *)(srcY1Tmp + x)), 4),
+                        _mm_srai_epi16(_mm_loadu_si128((const __m128i *)(srcY0Tmp + x)), 4));
+        _mm_storeu_si128((__m128i *)(dI + x), di);
+        _mm_storeu_si128((__m128i *)(gX + x), gx);
+        _mm_storeu_si128((__m128i *)(gY + x), gy);
+      }
+    }
+#endif
+    for (; x + 4 <= width; x += 4)
+    {
+      const __m128i gx0 = _mm_loadl_epi64((const __m128i *)(gradX0 + x));
+      const __m128i gx1 = _mm_loadl_epi64((const __m128i *)(gradX1 + x));
+      const __m128i gy0 = _mm_loadl_epi64((const __m128i *)(gradY0 + x));
+      const __m128i gy1 = _mm_loadl_epi64((const __m128i *)(gradY1 + x));
+      const __m128i gx = _mm_add_epi16(gx0, gx1);
+      const __m128i gy = _mm_add_epi16(gy0, gy1);
+      const __m128i di = _mm_sub_epi16(_mm_srai_epi16(_mm_loadl_epi64((const __m128i *)(srcY1Tmp + x)), 4),
+                                       _mm_srai_epi16(_mm_loadl_epi64((const __m128i *)(srcY0Tmp + x)), 4));
+      _mm_storel_epi64((__m128i *)(dI + x), di);
+      _mm_storel_epi64((__m128i *)(gX + x), gx);
+      _mm_storel_epi64((__m128i *)(gY + x), gy);
+    }
+    for (; x < width; x++)
+    {
+      dI[x] = Pel((srcY1Tmp[x] >> 4) - (srcY0Tmp[x] >> 4));
+      gX[x] = Pel(gradX0[x] + gradX1[x]);
+      gY[x] = Pel(gradY0[x] + gradY1[x]);
+    }
+    srcY0Tmp += src0Stride;
+    srcY1Tmp += src1Stride;
+    gradX0 += widthG;
+    gradX1 += widthG;
+    gradY0 += widthG;
+    gradY1 += widthG;
+    dI += widthG;
+    gX += widthG;
+    gY += widthG;
+  }
+}
+
+template<X86_VEXT vext>
+void calcBIOParameterHighPrecisionLite_SSE(const Pel *srcY0Tmp, const Pel *srcY1Tmp, Pel *gradX0, Pel *gradX1,
+                                           Pel *gradY0, Pel *gradY1, int width, int height, const int src0Stride,
+                                           const int src1Stride, const int widthG, Pel *dI, Pel *gX, Pel *gY)
+{
+  calcBIOParameterHighPrecisionLite_SSEImpl<vext>(srcY0Tmp, srcY1Tmp, gradX0, gradX1, gradY0, gradY1, width,
+                                                         height, src0Stride, src1Stride, widthG, dI, gX, gY);
+}
+
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+template<X86_VEXT vext>
+void calcBIOParameterHighPrecisionLiteBatch_SSE(
+  const Pel *srcY0Tmp, const Pel *srcY1Tmp, Pel *gradX0, Pel *gradX1, Pel *gradY0, Pel *gradY1, int width, int height,
+  const int src0Stride, const int src1Stride, const int widthG, Pel *dI, Pel *gX, Pel *gY)
+{
+#if defined(USE_AVX2)
+  if (vext >= AVX2)
+  {
+    width -= 2;
+    height -= 2;
+    const int bioParamOffset = widthG + 1;
+    srcY0Tmp += src0Stride + 1;
+    srcY1Tmp += src1Stride + 1;
+    gradX0 += bioParamOffset;
+    gradX1 += bioParamOffset;
+    gradY0 += bioParamOffset;
+    gradY1 += bioParamOffset;
+    dI += bioParamOffset;
+    gX += bioParamOffset;
+    gY += bioParamOffset;
+
+    assert((width & 3) == 0);
+    for (int y = 0; y < height; y++)
+    {
+      int x = 0;
+      for (; x + 16 <= width; x += 16)
+      {
+        const __m256i gx =
+          _mm256_add_epi16(_mm256_loadu_si256((const __m256i *)(gradX0 + x)),
+                           _mm256_loadu_si256((const __m256i *)(gradX1 + x)));
+        const __m256i gy =
+          _mm256_add_epi16(_mm256_loadu_si256((const __m256i *)(gradY0 + x)),
+                           _mm256_loadu_si256((const __m256i *)(gradY1 + x)));
+        const __m256i di =
+          _mm256_sub_epi16(_mm256_srai_epi16(_mm256_loadu_si256((const __m256i *)(srcY1Tmp + x)), 4),
+                           _mm256_srai_epi16(_mm256_loadu_si256((const __m256i *)(srcY0Tmp + x)), 4));
+        _mm256_storeu_si256((__m256i *)(gX + x), gx);
+        _mm256_storeu_si256((__m256i *)(gY + x), gy);
+        _mm256_storeu_si256((__m256i *)(dI + x), di);
+      }
+      if (x + 8 <= width)
+      {
+        const __m128i gx = _mm_add_epi16(_mm_loadu_si128((const __m128i *)(gradX0 + x)),
+                                          _mm_loadu_si128((const __m128i *)(gradX1 + x)));
+        const __m128i gy = _mm_add_epi16(_mm_loadu_si128((const __m128i *)(gradY0 + x)),
+                                          _mm_loadu_si128((const __m128i *)(gradY1 + x)));
+        const __m128i di =
+          _mm_sub_epi16(_mm_srai_epi16(_mm_loadu_si128((const __m128i *)(srcY1Tmp + x)), 4),
+                        _mm_srai_epi16(_mm_loadu_si128((const __m128i *)(srcY0Tmp + x)), 4));
+        _mm_storeu_si128((__m128i *)(gX + x), gx);
+        _mm_storeu_si128((__m128i *)(gY + x), gy);
+        _mm_storeu_si128((__m128i *)(dI + x), di);
+        x += 8;
+      }
+      if (x < width)
+      {
+        assert(x + 4 == width);
+        const __m128i gx = _mm_add_epi16(_mm_loadl_epi64((const __m128i *)(gradX0 + x)),
+                                          _mm_loadl_epi64((const __m128i *)(gradX1 + x)));
+        const __m128i gy = _mm_add_epi16(_mm_loadl_epi64((const __m128i *)(gradY0 + x)),
+                                          _mm_loadl_epi64((const __m128i *)(gradY1 + x)));
+        const __m128i di =
+          _mm_sub_epi16(_mm_srai_epi16(_mm_loadl_epi64((const __m128i *)(srcY1Tmp + x)), 4),
+                        _mm_srai_epi16(_mm_loadl_epi64((const __m128i *)(srcY0Tmp + x)), 4));
+        _mm_storel_epi64((__m128i *)(gX + x), gx);
+        _mm_storel_epi64((__m128i *)(gY + x), gy);
+        _mm_storel_epi64((__m128i *)(dI + x), di);
+      }
+
+      srcY0Tmp += src0Stride;
+      srcY1Tmp += src1Stride;
+      gradX0 += widthG;
+      gradX1 += widthG;
+      gradY0 += widthG;
+      gradY1 += widthG;
+      dI += widthG;
+      gX += widthG;
+      gY += widthG;
+    }
+    return;
+  }
+#endif
+  calcBIOParameterHighPrecisionLite_SSE<vext>(srcY0Tmp, srcY1Tmp, gradX0, gradX1, gradY0, gradY1, width, height,
+                                               src0Stride, src1Stride, widthG, dI, gX, gY);
+}
+#endif
+
+
+#endif
+
+
+#endif
+
 template<X86_VEXT vext> void calcBIOParamSumHighPrecision_SSE(int32_t *s1, int32_t *s2, int32_t *s3, int32_t *s5,
                                                               int32_t *s6, int width, int height, const int widthG,
                                                               int32_t *sumS1, int32_t *sumS2, int32_t *sumS3,
                                                               int32_t *sumS5, int32_t *sumS6, Pel *dI, Pel *gX, Pel *gY,
                                                               bool isGPM = false, bool isSub = false)
 {
+#if (JVET_TRANSSION_BDOF_SHARED_OPT && defined(USE_AVX2))
+  if (vext >= AVX2)
+  {
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+    // The 12x12 table is replaced by the non-separable g_weight8x8 mask
+    // during ROM initialization, so retain the established 32-bit path for
+    // that one shape.
+    if (width != 12 || height != 12)
+    {
+    const auto horizontalSum128 = [](__m128i value)
+    {
+      value = _mm_add_epi32(value, _mm_shuffle_epi32(value, 0x4e));
+      value = _mm_add_epi32(value, _mm_shuffle_epi32(value, 0xb1));
+      return _mm_cvtsi128_si32(value);
+    };
+    const auto merge256 = [](__m256i value)
+    {
+      return _mm_add_epi32(_mm256_castsi256_si128(value), _mm256_extracti128_si256(value, 1));
+    };
+
+    Pel          *dIBase = dI;
+    int           meanDiff = 0;
+    int           absmeanDiff = 0;
+    const __m256i ones256 = _mm256_set1_epi16(1);
+    const __m128i ones128 = _mm_set1_epi16(1);
+    if (!isGPM)
+    {
+      __m256i sum256    = _mm256_setzero_si256();
+      __m256i absSum256 = _mm256_setzero_si256();
+      __m128i sum128    = _mm_setzero_si128();
+      __m128i absSum128 = _mm_setzero_si128();
+      for (int y = 0; y < height; y++)
+      {
+        int x = 0;
+        for (; x + 16 <= width; x += 16)
+        {
+          const __m256i values = _mm256_loadu_si256((const __m256i *)(dI + x));
+          sum256 = _mm256_add_epi32(sum256, _mm256_madd_epi16(values, ones256));
+          absSum256 = _mm256_add_epi32(absSum256, _mm256_madd_epi16(_mm256_abs_epi16(values), ones256));
+        }
+        for (; x + 8 <= width; x += 8)
+        {
+          const __m128i values = _mm_loadu_si128((const __m128i *)(dI + x));
+          sum128 = _mm_add_epi32(sum128, _mm_madd_epi16(values, ones128));
+          absSum128 = _mm_add_epi32(absSum128, _mm_madd_epi16(_mm_abs_epi16(values), ones128));
+        }
+        if (x < width)
+        {
+          const __m128i values = _mm_loadl_epi64((const __m128i *)(dI + x));
+          sum128 = _mm_add_epi32(sum128, _mm_madd_epi16(values, ones128));
+          absSum128 = _mm_add_epi32(absSum128, _mm_madd_epi16(_mm_abs_epi16(values), ones128));
+        }
+        dI += widthG;
+      }
+      meanDiff    = horizontalSum128(_mm_add_epi32(sum128, merge256(sum256)));
+      absmeanDiff = horizontalSum128(_mm_add_epi32(absSum128, merge256(absSum256)));
+      if (isSub)
+      {
+        meanDiff = getMean(meanDiff + (height * width >> 1), height * width);
+      }
+      else
+      {
+        if (absmeanDiff > 2 * abs(meanDiff))
+        {
+          meanDiff = 0;
+        }
+        meanDiff = getMean(meanDiff + height * width, height * width << 1);
+      }
+    }
+
+    // The BDOF tent weights are separable.  Applying the horizontal factor
+    // in 16 bits and the vertical factor after vpmaddwd is exactly equivalent
+    // modulo 2^32 for the bounded BDOF gradient/difference ranges.
+    alignas(32) static constexpr int16_t weightX[3][32] = {
+      { 1, 2, 3, 4, 4, 3, 2, 1 },
+      { 1, 2, 3, 4, 5, 6, 6, 5, 4, 3, 2, 1 },
+      { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1 }
+    };
+    const int widthClass = width == 8 ? 0 : (width == 12 ? 1 : 2);
+    const int16_t *wx    = weightX[widthClass];
+    const __m256i mean256 = _mm256_set1_epi16((short)meanDiff);
+    const __m128i mean128 = _mm_set1_epi16((short)meanDiff);
+
+    __m256i sum1_256 = _mm256_setzero_si256();
+    __m256i sum2_256 = _mm256_setzero_si256();
+    __m256i sum3_256 = _mm256_setzero_si256();
+    __m256i sum5_256 = _mm256_setzero_si256();
+    __m256i sum6_256 = _mm256_setzero_si256();
+    __m128i sum1_128 = _mm_setzero_si128();
+    __m128i sum2_128 = _mm_setzero_si128();
+    __m128i sum3_128 = _mm_setzero_si128();
+    __m128i sum5_128 = _mm_setzero_si128();
+    __m128i sum6_128 = _mm_setzero_si128();
+
+    dI = dIBase;
+    for (int y = 0; y < height; y++)
+    {
+      const int wy = y >= (height >> 1) ? height - y : y + 1;
+      const __m256i wy256 = _mm256_set1_epi32(wy);
+      const __m128i wy128 = _mm_set1_epi32(wy);
+      int x = 0;
+      for (; x + 16 <= width; x += 16)
+      {
+        const __m256i gx = _mm256_loadu_si256((const __m256i *)(gX + x));
+        const __m256i gy = _mm256_loadu_si256((const __m256i *)(gY + x));
+        const __m256i di = _mm256_sub_epi16(_mm256_loadu_si256((const __m256i *)(dI + x)), mean256);
+        const __m256i xWeight = _mm256_load_si256((const __m256i *)(wx + x));
+        const __m256i weightedGx = _mm256_mullo_epi16(gx, xWeight);
+        const __m256i weightedGy = _mm256_mullo_epi16(gy, xWeight);
+        sum1_256 = _mm256_add_epi32(sum1_256, _mm256_mullo_epi32(_mm256_madd_epi16(weightedGx, gx), wy256));
+        sum2_256 = _mm256_add_epi32(sum2_256, _mm256_mullo_epi32(_mm256_madd_epi16(weightedGx, gy), wy256));
+        sum3_256 = _mm256_add_epi32(sum3_256, _mm256_mullo_epi32(_mm256_madd_epi16(weightedGx, di), wy256));
+        sum5_256 = _mm256_add_epi32(sum5_256, _mm256_mullo_epi32(_mm256_madd_epi16(weightedGy, gy), wy256));
+        sum6_256 = _mm256_add_epi32(sum6_256, _mm256_mullo_epi32(_mm256_madd_epi16(weightedGy, di), wy256));
+      }
+      for (; x + 8 <= width; x += 8)
+      {
+        const __m128i gx = _mm_loadu_si128((const __m128i *)(gX + x));
+        const __m128i gy = _mm_loadu_si128((const __m128i *)(gY + x));
+        const __m128i di = _mm_sub_epi16(_mm_loadu_si128((const __m128i *)(dI + x)), mean128);
+        const __m128i xWeight = _mm_load_si128((const __m128i *)(wx + x));
+        const __m128i weightedGx = _mm_mullo_epi16(gx, xWeight);
+        const __m128i weightedGy = _mm_mullo_epi16(gy, xWeight);
+        sum1_128 = _mm_add_epi32(sum1_128, _mm_mullo_epi32(_mm_madd_epi16(weightedGx, gx), wy128));
+        sum2_128 = _mm_add_epi32(sum2_128, _mm_mullo_epi32(_mm_madd_epi16(weightedGx, gy), wy128));
+        sum3_128 = _mm_add_epi32(sum3_128, _mm_mullo_epi32(_mm_madd_epi16(weightedGx, di), wy128));
+        sum5_128 = _mm_add_epi32(sum5_128, _mm_mullo_epi32(_mm_madd_epi16(weightedGy, gy), wy128));
+        sum6_128 = _mm_add_epi32(sum6_128, _mm_mullo_epi32(_mm_madd_epi16(weightedGy, di), wy128));
+      }
+      if (x < width)
+      {
+        const __m128i gx = _mm_loadl_epi64((const __m128i *)(gX + x));
+        const __m128i gy = _mm_loadl_epi64((const __m128i *)(gY + x));
+        const __m128i di = _mm_sub_epi16(_mm_loadl_epi64((const __m128i *)(dI + x)), mean128);
+        const __m128i xWeight = _mm_loadl_epi64((const __m128i *)(wx + x));
+        const __m128i weightedGx = _mm_mullo_epi16(gx, xWeight);
+        const __m128i weightedGy = _mm_mullo_epi16(gy, xWeight);
+        sum1_128 = _mm_add_epi32(sum1_128, _mm_mullo_epi32(_mm_madd_epi16(weightedGx, gx), wy128));
+        sum2_128 = _mm_add_epi32(sum2_128, _mm_mullo_epi32(_mm_madd_epi16(weightedGx, gy), wy128));
+        sum3_128 = _mm_add_epi32(sum3_128, _mm_mullo_epi32(_mm_madd_epi16(weightedGx, di), wy128));
+        sum5_128 = _mm_add_epi32(sum5_128, _mm_mullo_epi32(_mm_madd_epi16(weightedGy, gy), wy128));
+        sum6_128 = _mm_add_epi32(sum6_128, _mm_mullo_epi32(_mm_madd_epi16(weightedGy, di), wy128));
+      }
+      dI += widthG;
+      gX += widthG;
+      gY += widthG;
+    }
+
+    *sumS1 = horizontalSum128(_mm_add_epi32(sum1_128, merge256(sum1_256)));
+    *sumS2 = horizontalSum128(_mm_add_epi32(sum2_128, merge256(sum2_256)));
+    *sumS3 = horizontalSum128(_mm_add_epi32(sum3_128, merge256(sum3_256)));
+    *sumS5 = horizontalSum128(_mm_add_epi32(sum5_128, merge256(sum5_256)));
+    *sumS6 = horizontalSum128(_mm_add_epi32(sum6_128, merge256(sum6_256)));
+    return;
+    }
+#endif
+    const __m256i tailMask = _mm256_setr_epi32(-1, -1, -1, -1, 0, 0, 0, 0);
+    const auto horizontalSum = [](__m256i value)
+    {
+      __m128i sum = _mm_add_epi32(_mm256_castsi256_si128(value), _mm256_extracti128_si256(value, 1));
+      sum         = _mm_add_epi32(sum, _mm_shuffle_epi32(sum, 0x4e));
+      sum         = _mm_add_epi32(sum, _mm_shuffle_epi32(sum, 0xb1));
+      return _mm_cvtsi128_si32(sum);
+    };
+
+    int meanDiff    = 0;
+    int absmeanDiff = 0;
+    if (!isGPM)
+    {
+      __m256i sum     = _mm256_setzero_si256();
+      __m256i absSum  = _mm256_setzero_si256();
+      for (int y = 0; y < height; y++)
+      {
+        int x = 0;
+        for (; x + 8 <= width; x += 8)
+        {
+          const __m256i values = _mm256_cvtepi16_epi32(_mm_loadu_si128((const __m128i *)(dI + x)));
+          sum                   = _mm256_add_epi32(sum, values);
+          absSum                = _mm256_add_epi32(absSum, _mm256_abs_epi32(values));
+        }
+        if (x < width)
+        {
+          const __m256i values = _mm256_cvtepi16_epi32(_mm_loadl_epi64((const __m128i *)(dI + x)));
+          sum                   = _mm256_add_epi32(sum, values);
+          absSum                = _mm256_add_epi32(absSum, _mm256_abs_epi32(values));
+        }
+        dI += widthG;
+      }
+      meanDiff    = horizontalSum(sum);
+      absmeanDiff = horizontalSum(absSum);
+
+      if (isSub)
+      {
+        meanDiff = getMean(meanDiff + (height * width >> 1), height * width);
+      }
+      else
+      {
+        if (absmeanDiff > 2 * abs(meanDiff))
+        {
+          meanDiff = 0;
+        }
+        meanDiff = getMean(meanDiff + height * width, height * width << 1);
+      }
+    }
+
+    static constexpr int weightOffset[] = { 0, 64, 160, 320, 416, 560, 800, 960, 1200 };
+    const int widthClass  = width == 8 ? 0 : (width == 12 ? 1 : 2);
+    const int heightClass = height == 8 ? 0 : (height == 12 ? 1 : 2);
+    const int *weight     = g_bdofWeight + weightOffset[widthClass * 3 + heightClass];
+    const __m256i mean    = _mm256_set1_epi32(-meanDiff);
+    __m256i sum1          = _mm256_setzero_si256();
+    __m256i sum2          = _mm256_setzero_si256();
+    __m256i sum3          = _mm256_setzero_si256();
+    __m256i sum5          = _mm256_setzero_si256();
+    __m256i sum6          = _mm256_setzero_si256();
+
+    for (int y = 0; y < height; y++)
+    {
+      int x = 0;
+      for (; x + 8 <= width; x += 8)
+      {
+        const __m256i w  = _mm256_loadu_si256((const __m256i *)(weight + x));
+        const __m256i gx = _mm256_cvtepi16_epi32(_mm_loadu_si128((const __m128i *)(gX + x)));
+        const __m256i gy = _mm256_cvtepi16_epi32(_mm_loadu_si128((const __m128i *)(gY + x)));
+        sum1 = _mm256_add_epi32(sum1, _mm256_mullo_epi32(_mm256_loadu_si256((const __m256i *)(s1 + x)), w));
+        sum2 = _mm256_add_epi32(sum2, _mm256_mullo_epi32(_mm256_loadu_si256((const __m256i *)(s2 + x)), w));
+        sum5 = _mm256_add_epi32(sum5, _mm256_mullo_epi32(_mm256_loadu_si256((const __m256i *)(s5 + x)), w));
+        const __m256i adjustedS3 =
+          _mm256_add_epi32(_mm256_loadu_si256((const __m256i *)(s3 + x)), _mm256_mullo_epi32(gx, mean));
+        const __m256i adjustedS6 =
+          _mm256_add_epi32(_mm256_loadu_si256((const __m256i *)(s6 + x)), _mm256_mullo_epi32(gy, mean));
+        sum3 = _mm256_add_epi32(sum3, _mm256_mullo_epi32(adjustedS3, w));
+        sum6 = _mm256_add_epi32(sum6, _mm256_mullo_epi32(adjustedS6, w));
+      }
+      if (x < width)
+      {
+        const __m256i w  = _mm256_maskload_epi32(weight + x, tailMask);
+        const __m256i gx = _mm256_cvtepi16_epi32(_mm_loadl_epi64((const __m128i *)(gX + x)));
+        const __m256i gy = _mm256_cvtepi16_epi32(_mm_loadl_epi64((const __m128i *)(gY + x)));
+        sum1 = _mm256_add_epi32(sum1, _mm256_mullo_epi32(_mm256_maskload_epi32(s1 + x, tailMask), w));
+        sum2 = _mm256_add_epi32(sum2, _mm256_mullo_epi32(_mm256_maskload_epi32(s2 + x, tailMask), w));
+        sum5 = _mm256_add_epi32(sum5, _mm256_mullo_epi32(_mm256_maskload_epi32(s5 + x, tailMask), w));
+        const __m256i adjustedS3 = _mm256_add_epi32(_mm256_maskload_epi32(s3 + x, tailMask),
+                                                    _mm256_mullo_epi32(gx, mean));
+        const __m256i adjustedS6 = _mm256_add_epi32(_mm256_maskload_epi32(s6 + x, tailMask),
+                                                    _mm256_mullo_epi32(gy, mean));
+        sum3 = _mm256_add_epi32(sum3, _mm256_mullo_epi32(adjustedS3, w));
+        sum6 = _mm256_add_epi32(sum6, _mm256_mullo_epi32(adjustedS6, w));
+      }
+      s1 += widthG;
+      s2 += widthG;
+      s3 += widthG;
+      s5 += widthG;
+      s6 += widthG;
+      gX += widthG;
+      gY += widthG;
+      weight += width;
+    }
+
+    *sumS1 = horizontalSum(sum1);
+    *sumS2 = horizontalSum(sum2);
+    *sumS3 = horizontalSum(sum3);
+    *sumS5 = horizontalSum(sum5);
+    *sumS6 = horizontalSum(sum6);
+    return;
+  }
+#endif
   int meanDiff    = 0;
   int absmeanDiff = 0;
   if (!isGPM)
@@ -2783,6 +3443,194 @@ inline __m128i mm_sllv_epi32_sse2(__m128i a, __m128i count)
   return result;
 }
 
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+template<X86_VEXT vext>
+void calcBIOParamSumHighPrecisionLite_SSE(Pel *dI, Pel *gX, Pel *gY, int width, int height, const int widthG,
+                                          int32_t *sumS1, int32_t *sumS2, int32_t *sumS3, int32_t *sumS5,
+                                          int32_t *sumS6, bool isGPM = false, bool isSub = false)
+{
+#if defined(USE_AVX2)
+  if (vext >= AVX2)
+  {
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+    if (width != 12 || height != 12)
+    {
+      calcBIOParamSumHighPrecision_SSE<vext>(nullptr, nullptr, nullptr, nullptr, nullptr, width, height, widthG, sumS1,
+                                             sumS2, sumS3, sumS5, sumS6, dI, gX, gY, isGPM, isSub);
+      return;
+    }
+#endif
+    const __m256i tailMask = _mm256_setr_epi32(-1, -1, -1, -1, 0, 0, 0, 0);
+    const auto horizontalSum = [](__m256i value)
+    {
+      __m128i sum = _mm_add_epi32(_mm256_castsi256_si128(value), _mm256_extracti128_si256(value, 1));
+      sum         = _mm_add_epi32(sum, _mm_shuffle_epi32(sum, 0x4e));
+      sum         = _mm_add_epi32(sum, _mm_shuffle_epi32(sum, 0xb1));
+      return _mm_cvtsi128_si32(sum);
+    };
+
+    Pel *dIBase = dI;
+    int meanDiff = 0;
+    int absmeanDiff = 0;
+    if (!isGPM)
+    {
+      __m256i sum = _mm256_setzero_si256();
+      __m256i absSum = _mm256_setzero_si256();
+      for (int y = 0; y < height; y++)
+      {
+        int x = 0;
+        for (; x + 8 <= width; x += 8)
+        {
+          const __m256i values = _mm256_cvtepi16_epi32(_mm_loadu_si128((const __m128i *)(dI + x)));
+          sum = _mm256_add_epi32(sum, values);
+          absSum = _mm256_add_epi32(absSum, _mm256_abs_epi32(values));
+        }
+        if (x < width)
+        {
+          const __m256i values = _mm256_cvtepi16_epi32(_mm_loadl_epi64((const __m128i *)(dI + x)));
+          sum = _mm256_add_epi32(sum, values);
+          absSum = _mm256_add_epi32(absSum, _mm256_abs_epi32(values));
+        }
+        dI += widthG;
+      }
+      meanDiff = horizontalSum(sum);
+      absmeanDiff = horizontalSum(absSum);
+      if (isSub)
+      {
+        meanDiff = getMean(meanDiff + (height * width >> 1), height * width);
+      }
+      else
+      {
+        if (absmeanDiff > 2 * abs(meanDiff))
+        {
+          meanDiff = 0;
+        }
+        meanDiff = getMean(meanDiff + height * width, height * width << 1);
+      }
+    }
+
+    dI = dIBase;
+    static constexpr int weightOffset[] = { 0, 64, 160, 320, 416, 560, 800, 960, 1200 };
+    const int widthClass  = width == 8 ? 0 : (width == 12 ? 1 : 2);
+    const int heightClass = height == 8 ? 0 : (height == 12 ? 1 : 2);
+    const int *weight = g_bdofWeight + weightOffset[widthClass * 3 + heightClass];
+    const __m256i mean = _mm256_set1_epi32(-meanDiff);
+    __m256i sum1 = _mm256_setzero_si256();
+    __m256i sum2 = _mm256_setzero_si256();
+    __m256i sum3 = _mm256_setzero_si256();
+    __m256i sum5 = _mm256_setzero_si256();
+    __m256i sum6 = _mm256_setzero_si256();
+
+    for (int y = 0; y < height; y++)
+    {
+      int x = 0;
+      for (; x + 8 <= width; x += 8)
+      {
+        const __m256i w  = _mm256_loadu_si256((const __m256i *)(weight + x));
+        const __m256i gx = _mm256_cvtepi16_epi32(_mm_loadu_si128((const __m128i *)(gX + x)));
+        const __m256i gy = _mm256_cvtepi16_epi32(_mm_loadu_si128((const __m128i *)(gY + x)));
+        const __m256i di = _mm256_cvtepi16_epi32(_mm_loadu_si128((const __m128i *)(dI + x)));
+        const __m256i p1 = _mm256_mullo_epi32(gx, gx);
+        const __m256i p2 = _mm256_mullo_epi32(gx, gy);
+        const __m256i p3 = _mm256_mullo_epi32(gx, di);
+        const __m256i p5 = _mm256_mullo_epi32(gy, gy);
+        const __m256i p6 = _mm256_mullo_epi32(gy, di);
+        sum1 = _mm256_add_epi32(sum1, _mm256_mullo_epi32(p1, w));
+        sum2 = _mm256_add_epi32(sum2, _mm256_mullo_epi32(p2, w));
+        sum5 = _mm256_add_epi32(sum5, _mm256_mullo_epi32(p5, w));
+        sum3 = _mm256_add_epi32(sum3, _mm256_mullo_epi32(_mm256_add_epi32(p3, _mm256_mullo_epi32(gx, mean)), w));
+        sum6 = _mm256_add_epi32(sum6, _mm256_mullo_epi32(_mm256_add_epi32(p6, _mm256_mullo_epi32(gy, mean)), w));
+      }
+      if (x < width)
+      {
+        const __m256i w  = _mm256_maskload_epi32(weight + x, tailMask);
+        const __m256i gx = _mm256_cvtepi16_epi32(_mm_loadl_epi64((const __m128i *)(gX + x)));
+        const __m256i gy = _mm256_cvtepi16_epi32(_mm_loadl_epi64((const __m128i *)(gY + x)));
+        const __m256i di = _mm256_cvtepi16_epi32(_mm_loadl_epi64((const __m128i *)(dI + x)));
+        const __m256i p1 = _mm256_mullo_epi32(gx, gx);
+        const __m256i p2 = _mm256_mullo_epi32(gx, gy);
+        const __m256i p3 = _mm256_mullo_epi32(gx, di);
+        const __m256i p5 = _mm256_mullo_epi32(gy, gy);
+        const __m256i p6 = _mm256_mullo_epi32(gy, di);
+        sum1 = _mm256_add_epi32(sum1, _mm256_mullo_epi32(p1, w));
+        sum2 = _mm256_add_epi32(sum2, _mm256_mullo_epi32(p2, w));
+        sum5 = _mm256_add_epi32(sum5, _mm256_mullo_epi32(p5, w));
+        sum3 = _mm256_add_epi32(sum3, _mm256_mullo_epi32(_mm256_add_epi32(p3, _mm256_mullo_epi32(gx, mean)), w));
+        sum6 = _mm256_add_epi32(sum6, _mm256_mullo_epi32(_mm256_add_epi32(p6, _mm256_mullo_epi32(gy, mean)), w));
+      }
+      dI += widthG;
+      gX += widthG;
+      gY += widthG;
+      weight += width;
+    }
+    *sumS1 = horizontalSum(sum1);
+    *sumS2 = horizontalSum(sum2);
+    *sumS3 = horizontalSum(sum3);
+    *sumS5 = horizontalSum(sum5);
+    *sumS6 = horizontalSum(sum6);
+    return;
+  }
+#endif
+
+  int meanDiff = 0;
+  int absmeanDiff = 0;
+  Pel *dIBase = dI;
+  for (int y = 0; y < height; y++)
+  {
+    for (int x = 0; x < width; x++)
+    {
+      meanDiff += dI[x];
+      absmeanDiff += abs(dI[x]);
+    }
+    dI += widthG;
+  }
+  // Match the full SSE kernel: GPM does not subtract a mean, including sub-PU calls.
+  if (isGPM)
+  {
+    meanDiff = 0;
+  }
+  else if (isSub)
+  {
+    meanDiff = getMean(meanDiff + (height * width >> 1), height * width);
+  }
+  else
+  {
+    if (isGPM || absmeanDiff > 2 * abs(meanDiff))
+    {
+      meanDiff = 0;
+    }
+    meanDiff = getMean(meanDiff + height * width, height * width << 1);
+  }
+  dI = dIBase;
+  for (int y = 0; y < height; y++)
+  {
+    for (int x = 0; x < width; x++)
+    {
+      const int w = width == 12 && height == 12
+                      ? g_weight8x8[y * 12 + x]
+                      : (x >= width / 2 ? width - x : x + 1) * (y >= height / 2 ? height - y : y + 1);
+      const int gx = gX[x];
+      const int gy = gY[x];
+      const int di = dI[x];
+      const int32_t p1 = gx * gx;
+      const int32_t p2 = gx * gy;
+      const int32_t p3 = gx * di;
+      const int32_t p5 = gy * gy;
+      const int32_t p6 = gy * di;
+      *sumS1 += w * p1;
+      *sumS2 += w * p2;
+      *sumS3 += w * p3;
+      *sumS3 -= w * gx * meanDiff;
+      *sumS5 += w * p5;
+      *sumS6 += w * p6;
+      *sumS6 -= w * gy * meanDiff;
+    }
+    dI += widthG;
+    gX += widthG;
+    gY += widthG;
+  }
+}
+#endif
 template<X86_VEXT vext>
 void calcBIOClippedVxVy_SSE(int *sumDIXSample32bit, int *sumAbsGxSample32bit, int *sumDIYSample32bit,
                             int *sumAbsGySample32bit, int *sumSignGyGxSample32bit, const int limit,
@@ -2790,8 +3638,13 @@ void calcBIOClippedVxVy_SSE(int *sumDIXSample32bit, int *sumAbsGxSample32bit, in
 {
 #ifdef USE_AVX2
   // Lookup table for division approximation
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  alignas(32) static constexpr int divTable[32] = { 32, 31, 30, 29, 28, 28, 27, 26, 26, 25, 24, 24, 23, 23, 22, 22,
+                                   21, 21, 20, 20, 20, 19, 19, 19, 18, 18, 18, 17, 17, 17, 17, 16 };
+#else
   alignas(32) int divTable[32] = { 32, 31, 30, 29, 28, 28, 27, 26, 26, 25, 24, 24, 23, 23, 22, 22,
                                    21, 21, 20, 20, 20, 19, 19, 19, 18, 18, 18, 17, 17, 17, 17, 16 };
+#endif
 
   __m256i vLimit    = _mm256_set1_epi32(limit);
   __m256i vNegLimit = _mm256_set1_epi32(-limit);
@@ -2859,13 +3712,22 @@ void calcBIOClippedVxVy_SSE(int *sumDIXSample32bit, int *sumAbsGxSample32bit, in
     vTmpY =
       _mm256_blendv_epi8(vZero, vTmpY, _mm256_cmpgt_epi32(vSumAbsGy, vZero));   // Apply condition (if sumAbsGy > 0)
 
+
     // Store results
     _mm256_storeu_si256((__m256i *)&tmpxSample32bit[idx], vTmpX);
     _mm256_storeu_si256((__m256i *)&tmpySample32bit[idx], vTmpY);
   }
 #else
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  alignas(16) static constexpr int divTable[32] = {
+
+    32, 31, 30, 29, 28, 28, 27, 26, 26, 25, 24, 24, 23, 23, 22, 22,
+    21, 21, 20, 20, 20, 19, 19, 19, 18, 18, 18, 17, 17, 17, 17, 16
+  };
+#else
   alignas(16) int divTable[32] = { 32, 31, 30, 29, 28, 28, 27, 26, 26, 25, 24, 24, 23, 23, 22, 22,
                                    21, 21, 20, 20, 20, 19, 19, 19, 18, 18, 18, 17, 17, 17, 17, 16 };
+#endif
 
   __m128i vLimit    = _mm_set1_epi32(limit);
   __m128i vNegLimit = _mm_set1_epi32(-limit);
@@ -2938,6 +3800,384 @@ void calcBIOClippedVxVy_SSE(int *sumDIXSample32bit, int *sumAbsGxSample32bit, in
   }
 #endif
 }
+
+#if (JVET_TRANSSION_BDOF_SHARED_OPT && defined(USE_AVX2))
+static inline __m256i bdofVerticalWeighted5Int32(const int32_t *src, int stride)
+{
+  const __m256i row0 = _mm256_loadu_si256((const __m256i *)src);
+  const __m256i row1 = _mm256_loadu_si256((const __m256i *)(src + stride));
+  const __m256i row2 = _mm256_loadu_si256((const __m256i *)(src + 2 * stride));
+  const __m256i row3 = _mm256_loadu_si256((const __m256i *)(src + 3 * stride));
+  const __m256i row4 = _mm256_loadu_si256((const __m256i *)(src + 4 * stride));
+  return _mm256_add_epi32(
+    _mm256_add_epi32(row0, row4),
+    _mm256_add_epi32(_mm256_slli_epi32(_mm256_add_epi32(row1, row3), 1), _mm256_slli_epi32(row2, 2)));
+}
+
+static inline __m128i bdofVerticalWeighted5Int32Tail(const int32_t *src, int stride)
+{
+  const __m128i row0 = _mm_loadu_si128((const __m128i *)src);
+  const __m128i row1 = _mm_loadu_si128((const __m128i *)(src + stride));
+  const __m128i row2 = _mm_loadu_si128((const __m128i *)(src + 2 * stride));
+  const __m128i row3 = _mm_loadu_si128((const __m128i *)(src + 3 * stride));
+  const __m128i row4 = _mm_loadu_si128((const __m128i *)(src + 4 * stride));
+  return _mm_add_epi32(_mm_add_epi32(row0, row4),
+                       _mm_add_epi32(_mm_slli_epi32(_mm_add_epi32(row1, row3), 1), _mm_slli_epi32(row2, 2)));
+}
+
+template<int width>
+static inline __m256i bdofWeightedSum5Int32(const int32_t *src, int stride)
+{
+  const __m256i lo = bdofVerticalWeighted5Int32(src, stride);
+  __m256i next     = _mm256_setzero_si256();
+  if (width == 8)
+  {
+    next = _mm256_inserti128_si256(next, bdofVerticalWeighted5Int32Tail(src + 8, stride), 0);
+  }
+  const __m256i bridge = _mm256_permute2x128_si256(lo, next, 0x21);
+  const __m256i s1     = _mm256_alignr_epi8(bridge, lo, 4);
+  const __m256i s2     = _mm256_alignr_epi8(bridge, lo, 8);
+  const __m256i s3     = _mm256_alignr_epi8(bridge, lo, 12);
+  return _mm256_add_epi32(
+    _mm256_add_epi32(lo, bridge),
+    _mm256_add_epi32(_mm256_slli_epi32(_mm256_add_epi32(s1, s3), 1), _mm256_slli_epi32(s2, 2)));
+}
+
+static inline __m128i bdofVerticalWeighted5Pel(const Pel *src, int stride)
+{
+  const __m128i row0 = _mm_loadu_si128((const __m128i *)src);
+  const __m128i row1 = _mm_loadu_si128((const __m128i *)(src + stride));
+  const __m128i row2 = _mm_loadu_si128((const __m128i *)(src + 2 * stride));
+  const __m128i row3 = _mm_loadu_si128((const __m128i *)(src + 3 * stride));
+  const __m128i row4 = _mm_loadu_si128((const __m128i *)(src + 4 * stride));
+  return _mm_add_epi16(
+    _mm_add_epi16(row0, row4),
+    _mm_add_epi16(_mm_slli_epi16(_mm_add_epi16(row1, row3), 1), _mm_slli_epi16(row2, 2)));
+}
+
+static inline __m128i bdofVerticalWeighted5PelTail(const Pel *src, int stride)
+{
+  const __m128i row0 = _mm_loadl_epi64((const __m128i *)src);
+  const __m128i row1 = _mm_loadl_epi64((const __m128i *)(src + stride));
+  const __m128i row2 = _mm_loadl_epi64((const __m128i *)(src + 2 * stride));
+  const __m128i row3 = _mm_loadl_epi64((const __m128i *)(src + 3 * stride));
+  const __m128i row4 = _mm_loadl_epi64((const __m128i *)(src + 4 * stride));
+  return _mm_add_epi16(
+    _mm_add_epi16(row0, row4),
+    _mm_add_epi16(_mm_slli_epi16(_mm_add_epi16(row1, row3), 1), _mm_slli_epi16(row2, 2)));
+}
+
+static inline __m128i bdofVerticalSum5Pel(const Pel *src, int stride)
+{
+  __m128i sum = _mm_add_epi16(_mm_loadu_si128((const __m128i *)src),
+                              _mm_loadu_si128((const __m128i *)(src + stride)));
+  sum = _mm_add_epi16(sum, _mm_loadu_si128((const __m128i *)(src + 2 * stride)));
+  sum = _mm_add_epi16(sum, _mm_loadu_si128((const __m128i *)(src + 3 * stride)));
+  return _mm_add_epi16(sum, _mm_loadu_si128((const __m128i *)(src + 4 * stride)));
+}
+
+static inline __m128i bdofVerticalSum5PelTail(const Pel *src, int stride)
+{
+  __m128i sum = _mm_add_epi16(_mm_loadl_epi64((const __m128i *)src),
+                              _mm_loadl_epi64((const __m128i *)(src + stride)));
+  sum = _mm_add_epi16(sum, _mm_loadl_epi64((const __m128i *)(src + 2 * stride)));
+  sum = _mm_add_epi16(sum, _mm_loadl_epi64((const __m128i *)(src + 3 * stride)));
+  return _mm_add_epi16(sum, _mm_loadl_epi64((const __m128i *)(src + 4 * stride)));
+}
+
+static inline __m128i bdofVerticalAbsSum5Pel(const Pel *src, int stride)
+{
+  __m128i sum = _mm_add_epi16(_mm_abs_epi16(_mm_loadu_si128((const __m128i *)src)),
+                              _mm_abs_epi16(_mm_loadu_si128((const __m128i *)(src + stride))));
+  sum = _mm_add_epi16(sum, _mm_abs_epi16(_mm_loadu_si128((const __m128i *)(src + 2 * stride))));
+  sum = _mm_add_epi16(sum, _mm_abs_epi16(_mm_loadu_si128((const __m128i *)(src + 3 * stride))));
+  return _mm_add_epi16(sum, _mm_abs_epi16(_mm_loadu_si128((const __m128i *)(src + 4 * stride))));
+}
+
+static inline __m128i bdofVerticalAbsSum5PelTail(const Pel *src, int stride)
+{
+  __m128i sum = _mm_add_epi16(_mm_abs_epi16(_mm_loadl_epi64((const __m128i *)src)),
+                              _mm_abs_epi16(_mm_loadl_epi64((const __m128i *)(src + stride))));
+  sum = _mm_add_epi16(sum, _mm_abs_epi16(_mm_loadl_epi64((const __m128i *)(src + 2 * stride))));
+  sum = _mm_add_epi16(sum, _mm_abs_epi16(_mm_loadl_epi64((const __m128i *)(src + 3 * stride))));
+  return _mm_add_epi16(sum, _mm_abs_epi16(_mm_loadl_epi64((const __m128i *)(src + 4 * stride))));
+}
+
+template<int width, bool weighted>
+static inline __m256i bdofHorizontalSum5Pel(__m128i lo, __m128i tail)
+{
+  if (width == 4)
+  {
+    tail = _mm_setzero_si128();
+  }
+  const __m256i s0 = _mm256_cvtepi16_epi32(lo);
+  const __m256i s1 = _mm256_cvtepi16_epi32(_mm_alignr_epi8(tail, lo, 2));
+  const __m256i s2 = _mm256_cvtepi16_epi32(_mm_alignr_epi8(tail, lo, 4));
+  const __m256i s3 = _mm256_cvtepi16_epi32(_mm_alignr_epi8(tail, lo, 6));
+  const __m256i s4 = _mm256_cvtepi16_epi32(_mm_alignr_epi8(tail, lo, 8));
+  if (weighted)
+  {
+    return _mm256_add_epi32(
+      _mm256_add_epi32(s0, s4),
+      _mm256_add_epi32(_mm256_slli_epi32(_mm256_add_epi32(s1, s3), 1), _mm256_slli_epi32(s2, 2)));
+  }
+  return _mm256_add_epi32(_mm256_add_epi32(s0, s1),
+                          _mm256_add_epi32(_mm256_add_epi32(s2, s3), s4));
+}
+
+template<int width>
+void calcBIOParamSum5ClippedVxVy_AVX2(int32_t *absGX, int32_t *absGY, int32_t *dIX, int32_t *dIY,
+                                      int32_t *signGyGx, const int widthG, const int height, Pel *dI, Pel *gX,
+                                      Pel *gY, const int limit, int *tmpx, int *tmpy)
+{
+  static_assert(width == 4 || width == 8, "Unsupported fused BDOF width");
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  alignas(32) static constexpr int divTable[32] = {
+#else
+  alignas(32) int divTable[32] = {
+#endif
+    32, 31, 30, 29, 28, 28, 27, 26, 26, 25, 24, 24, 23, 23, 22, 22,
+    21, 21, 20, 20, 20, 19, 19, 19, 18, 18, 18, 17, 17, 17, 17, 16
+  };
+  const __m256i vLimit    = _mm256_set1_epi32(limit);
+  const __m256i vNegLimit = _mm256_set1_epi32(-limit);
+  const __m256i vConst1   = _mm256_set1_epi32(1);
+  const __m256i vConst2   = _mm256_set1_epi32(2);
+  const __m256i vConst5   = _mm256_set1_epi32(5);
+  const __m256i vConst31  = _mm256_set1_epi32(31);
+  const __m256i vConst32  = _mm256_set1_epi32(32);
+  const __m256i vConst158 = _mm256_set1_epi32(158);
+  const __m256i vReg      = _mm256_set1_epi32(2528);
+  const __m256i vZero     = _mm256_setzero_si256();
+
+  for (int y = 0; y < height; y++)
+  {
+    __m256i sumAbsGX    = bdofWeightedSum5Int32<width>(absGX, widthG);
+    __m256i sumAbsGY    = bdofWeightedSum5Int32<width>(absGY, widthG);
+    __m256i sumDIX      = bdofWeightedSum5Int32<width>(dIX, widthG);
+    __m256i sumDIY      = bdofWeightedSum5Int32<width>(dIY, widthG);
+    const __m256i sumSignGyGx = bdofWeightedSum5Int32<width>(signGyGx, widthG);
+
+    const __m128i dILo      = bdofVerticalSum5Pel(dI, widthG);
+    const __m128i dITail    = width == 8 ? bdofVerticalSum5PelTail(dI + 8, widthG) : _mm_setzero_si128();
+    const __m128i absDILo   = bdofVerticalAbsSum5Pel(dI, widthG);
+    const __m128i absDITail = width == 8 ? bdofVerticalAbsSum5PelTail(dI + 8, widthG) : _mm_setzero_si128();
+    __m256i meanDiff        = bdofHorizontalSum5Pel<width, false>(dILo, dITail);
+    const __m256i absMeanDiff = bdofHorizontalSum5Pel<width, false>(absDILo, absDITail);
+    const __m256i rejectMean =
+      _mm256_cmpgt_epi32(absMeanDiff, _mm256_slli_epi32(_mm256_abs_epi32(meanDiff), 1));
+    meanDiff = _mm256_andnot_si256(rejectMean, meanDiff);
+    meanDiff = _mm256_srai_epi32(_mm256_add_epi32(meanDiff, vConst32), 6);
+
+    const __m128i gxLo   = bdofVerticalWeighted5Pel(gX, widthG);
+    const __m128i gxTail = width == 8 ? bdofVerticalWeighted5PelTail(gX + 8, widthG) : _mm_setzero_si128();
+    const __m128i gyLo   = bdofVerticalWeighted5Pel(gY, widthG);
+    const __m128i gyTail = width == 8 ? bdofVerticalWeighted5PelTail(gY + 8, widthG) : _mm_setzero_si128();
+    const __m256i sumGX  = bdofHorizontalSum5Pel<width, true>(gxLo, gxTail);
+    const __m256i sumGY  = bdofHorizontalSum5Pel<width, true>(gyLo, gyTail);
+
+    sumDIX = _mm256_sub_epi32(sumDIX, _mm256_mullo_epi32(sumGX, meanDiff));
+    sumDIY = _mm256_sub_epi32(sumDIY, _mm256_mullo_epi32(sumGY, meanDiff));
+    sumDIX = _mm256_add_epi32(sumDIX, _mm256_srai_epi32(_mm256_add_epi32(sumDIX, vConst2), 2));
+    sumDIY = _mm256_add_epi32(sumDIY, _mm256_srai_epi32(_mm256_add_epi32(sumDIY, vConst2), 2));
+    sumAbsGX = _mm256_add_epi32(sumAbsGX, vReg);
+    sumAbsGY = _mm256_add_epi32(sumAbsGY, vReg);
+
+    __m256i v = _mm256_andnot_si256(_mm256_srli_epi32(sumAbsGX, 8), sumAbsGX);
+    v         = _mm256_castps_si256(_mm256_cvtepi32_ps(v));
+    v         = _mm256_srli_epi32(v, 23);
+    v         = _mm256_subs_epu16(vConst158, v);
+    v         = _mm256_min_epi16(v, vConst32);
+    const __m256i log2DGx = _mm256_sub_epi32(vConst31, v);
+    v                      = _mm256_andnot_si256(_mm256_srli_epi32(sumAbsGY, 8), sumAbsGY);
+    v                      = _mm256_castps_si256(_mm256_cvtepi32_ps(v));
+    v                      = _mm256_srli_epi32(v, 23);
+    v                      = _mm256_subs_epu16(vConst158, v);
+    v                      = _mm256_min_epi16(v, vConst32);
+    const __m256i log2DGy  = _mm256_sub_epi32(vConst31, v);
+
+    const __m256i msbDGx =
+      _mm256_and_si256(_mm256_srav_epi32(_mm256_slli_epi32(sumAbsGX, 5), log2DGx), vConst31);
+    const __m256i msbDGy =
+      _mm256_and_si256(_mm256_srav_epi32(_mm256_slli_epi32(sumAbsGY, 5), log2DGy), vConst31);
+    const __m256i invDGx    = _mm256_i32gather_epi32(divTable, msbDGx, 4);
+    const __m256i shiftDGx  = _mm256_add_epi32(log2DGx, vConst5);
+    const __m256i offsetDGx = _mm256_sllv_epi32(vConst1, _mm256_sub_epi32(shiftDGx, vConst1));
+    __m256i flowX = _mm256_srav_epi32(
+      _mm256_add_epi32(_mm256_mullo_epi32(_mm256_slli_epi32(sumDIX, 3), invDGx), offsetDGx), shiftDGx);
+    flowX = _mm256_min_epi32(_mm256_max_epi32(flowX, vNegLimit), vLimit);
+    flowX = _mm256_blendv_epi8(vZero, flowX, _mm256_cmpgt_epi32(sumAbsGX, vZero));
+
+    const __m256i invDGy    = _mm256_i32gather_epi32(divTable, msbDGy, 4);
+    const __m256i shiftDGy  = _mm256_add_epi32(log2DGy, vConst5);
+    const __m256i offsetDGy = _mm256_sllv_epi32(vConst1, _mm256_sub_epi32(shiftDGy, vConst1));
+    __m256i flowY = _mm256_srav_epi32(
+      _mm256_add_epi32(
+        _mm256_mullo_epi32(
+          _mm256_sub_epi32(_mm256_slli_epi32(sumDIY, 3),
+                           _mm256_srai_epi32(_mm256_mullo_epi32(flowX, sumSignGyGx), 1)),
+          invDGy),
+        offsetDGy),
+      shiftDGy);
+    flowY = _mm256_min_epi32(_mm256_max_epi32(flowY, vNegLimit), vLimit);
+    flowY = _mm256_blendv_epi8(vZero, flowY, _mm256_cmpgt_epi32(sumAbsGY, vZero));
+
+    if (width == 4)
+    {
+      _mm_storeu_si128((__m128i *)tmpx, _mm256_castsi256_si128(flowX));
+      _mm_storeu_si128((__m128i *)tmpy, _mm256_castsi256_si128(flowY));
+    }
+    else
+    {
+      _mm256_storeu_si256((__m256i *)tmpx, flowX);
+      _mm256_storeu_si256((__m256i *)tmpy, flowY);
+    }
+
+    absGX += widthG;
+    absGY += widthG;
+    dIX += widthG;
+    dIY += widthG;
+    signGyGx += widthG;
+    dI += widthG;
+    gX += widthG;
+    gY += widthG;
+    tmpx += width;
+    tmpy += width;
+  }
+}
+
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+static inline __m128i bdofWeightedSum5Int32Width4(const int32_t *src, int stride)
+{
+  const __m128i lo = bdofVerticalWeighted5Int32Tail(src, stride);
+  const __m128i hi = bdofVerticalWeighted5Int32Tail(src + 4, stride);
+  const __m128i s1 = _mm_alignr_epi8(hi, lo, 4);
+  const __m128i s2 = _mm_alignr_epi8(hi, lo, 8);
+  const __m128i s3 = _mm_alignr_epi8(hi, lo, 12);
+  return _mm_add_epi32(_mm_add_epi32(lo, hi),
+                       _mm_add_epi32(_mm_slli_epi32(_mm_add_epi32(s1, s3), 1), _mm_slli_epi32(s2, 2)));
+}
+
+template<bool weighted>
+static inline __m128i bdofHorizontalSum5PelWidth4(__m128i values)
+{
+  const __m128i s0 = _mm_cvtepi16_epi32(values);
+  const __m128i s1 = _mm_cvtepi16_epi32(_mm_srli_si128(values, 2));
+  const __m128i s2 = _mm_cvtepi16_epi32(_mm_srli_si128(values, 4));
+  const __m128i s3 = _mm_cvtepi16_epi32(_mm_srli_si128(values, 6));
+  const __m128i s4 = _mm_cvtepi16_epi32(_mm_srli_si128(values, 8));
+  if (weighted)
+  {
+    return _mm_add_epi32(_mm_add_epi32(s0, s4),
+                         _mm_add_epi32(_mm_slli_epi32(_mm_add_epi32(s1, s3), 1), _mm_slli_epi32(s2, 2)));
+  }
+  return _mm_add_epi32(_mm_add_epi32(s0, s1), _mm_add_epi32(_mm_add_epi32(s2, s3), s4));
+}
+
+void calcBIOParamSum5ClippedVxVyWidth4_AVX2(int32_t *absGX, int32_t *absGY, int32_t *dIX, int32_t *dIY,
+                                            int32_t *signGyGx, const int widthG, const int height, Pel *dI, Pel *gX,
+                                            Pel *gY, const int limit, int *tmpx, int *tmpy)
+{
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  alignas(16) static constexpr int divTable[32] = {
+#else
+  alignas(16) int divTable[32] = {
+#endif
+    32, 31, 30, 29, 28, 28, 27, 26, 26, 25, 24, 24, 23, 23, 22, 22,
+    21, 21, 20, 20, 20, 19, 19, 19, 18, 18, 18, 17, 17, 17, 17, 16
+  };
+  const __m128i vLimit    = _mm_set1_epi32(limit);
+  const __m128i vNegLimit = _mm_set1_epi32(-limit);
+  const __m128i vConst1   = _mm_set1_epi32(1);
+  const __m128i vConst2   = _mm_set1_epi32(2);
+  const __m128i vConst5   = _mm_set1_epi32(5);
+  const __m128i vConst31  = _mm_set1_epi32(31);
+  const __m128i vConst32  = _mm_set1_epi32(32);
+  const __m128i vConst158 = _mm_set1_epi32(158);
+  const __m128i vReg      = _mm_set1_epi32(2528);
+  const __m128i vZero     = _mm_setzero_si128();
+
+  for (int y = 0; y < height; y++)
+  {
+    __m128i sumAbsGX          = bdofWeightedSum5Int32Width4(absGX, widthG);
+    __m128i sumAbsGY          = bdofWeightedSum5Int32Width4(absGY, widthG);
+    __m128i sumDIX            = bdofWeightedSum5Int32Width4(dIX, widthG);
+    __m128i sumDIY            = bdofWeightedSum5Int32Width4(dIY, widthG);
+    const __m128i sumSignGyGx = bdofWeightedSum5Int32Width4(signGyGx, widthG);
+
+    __m128i meanDiff = bdofHorizontalSum5PelWidth4<false>(bdofVerticalSum5Pel(dI, widthG));
+    const __m128i absMeanDiff =
+      bdofHorizontalSum5PelWidth4<false>(bdofVerticalAbsSum5Pel(dI, widthG));
+    const __m128i rejectMean = _mm_cmpgt_epi32(absMeanDiff, _mm_slli_epi32(_mm_abs_epi32(meanDiff), 1));
+    meanDiff                 = _mm_andnot_si128(rejectMean, meanDiff);
+    meanDiff                 = _mm_srai_epi32(_mm_add_epi32(meanDiff, vConst32), 6);
+
+    const __m128i sumGX =
+      bdofHorizontalSum5PelWidth4<true>(bdofVerticalWeighted5Pel(gX, widthG));
+    const __m128i sumGY =
+      bdofHorizontalSum5PelWidth4<true>(bdofVerticalWeighted5Pel(gY, widthG));
+
+    sumDIX   = _mm_sub_epi32(sumDIX, _mm_mullo_epi32(sumGX, meanDiff));
+    sumDIY   = _mm_sub_epi32(sumDIY, _mm_mullo_epi32(sumGY, meanDiff));
+    sumDIX   = _mm_add_epi32(sumDIX, _mm_srai_epi32(_mm_add_epi32(sumDIX, vConst2), 2));
+    sumDIY   = _mm_add_epi32(sumDIY, _mm_srai_epi32(_mm_add_epi32(sumDIY, vConst2), 2));
+    sumAbsGX = _mm_add_epi32(sumAbsGX, vReg);
+    sumAbsGY = _mm_add_epi32(sumAbsGY, vReg);
+
+    __m128i v = _mm_andnot_si128(_mm_srli_epi32(sumAbsGX, 8), sumAbsGX);
+    v         = _mm_castps_si128(_mm_cvtepi32_ps(v));
+    v         = _mm_srli_epi32(v, 23);
+    v         = _mm_subs_epu16(vConst158, v);
+    v         = _mm_min_epi16(v, vConst32);
+    const __m128i log2DGx = _mm_sub_epi32(vConst31, v);
+    v                      = _mm_andnot_si128(_mm_srli_epi32(sumAbsGY, 8), sumAbsGY);
+    v                      = _mm_castps_si128(_mm_cvtepi32_ps(v));
+    v                      = _mm_srli_epi32(v, 23);
+    v                      = _mm_subs_epu16(vConst158, v);
+    v                      = _mm_min_epi16(v, vConst32);
+    const __m128i log2DGy  = _mm_sub_epi32(vConst31, v);
+
+    const __m128i msbDGx = _mm_and_si128(_mm_srav_epi32(_mm_slli_epi32(sumAbsGX, 5), log2DGx), vConst31);
+    const __m128i msbDGy = _mm_and_si128(_mm_srav_epi32(_mm_slli_epi32(sumAbsGY, 5), log2DGy), vConst31);
+    const __m128i invDGx = _mm_i32gather_epi32(divTable, msbDGx, 4);
+    const __m128i shiftDGx  = _mm_add_epi32(log2DGx, vConst5);
+    const __m128i offsetDGx = _mm_sllv_epi32(vConst1, _mm_sub_epi32(shiftDGx, vConst1));
+    __m128i flowX = _mm_srav_epi32(
+      _mm_add_epi32(_mm_mullo_epi32(_mm_slli_epi32(sumDIX, 3), invDGx), offsetDGx), shiftDGx);
+    flowX = _mm_min_epi32(_mm_max_epi32(flowX, vNegLimit), vLimit);
+    flowX = _mm_blendv_epi8(vZero, flowX, _mm_cmpgt_epi32(sumAbsGX, vZero));
+
+    const __m128i invDGy    = _mm_i32gather_epi32(divTable, msbDGy, 4);
+    const __m128i shiftDGy  = _mm_add_epi32(log2DGy, vConst5);
+    const __m128i offsetDGy = _mm_sllv_epi32(vConst1, _mm_sub_epi32(shiftDGy, vConst1));
+    __m128i flowY = _mm_srav_epi32(
+      _mm_add_epi32(
+        _mm_mullo_epi32(
+          _mm_sub_epi32(_mm_slli_epi32(sumDIY, 3),
+                        _mm_srai_epi32(_mm_mullo_epi32(flowX, sumSignGyGx), 1)),
+          invDGy),
+        offsetDGy),
+      shiftDGy);
+    flowY = _mm_min_epi32(_mm_max_epi32(flowY, vNegLimit), vLimit);
+    flowY = _mm_blendv_epi8(vZero, flowY, _mm_cmpgt_epi32(sumAbsGY, vZero));
+
+    _mm_storeu_si128((__m128i *)tmpx, flowX);
+    _mm_storeu_si128((__m128i *)tmpy, flowY);
+
+    absGX += widthG;
+    absGY += widthG;
+    dIX += widthG;
+    dIY += widthG;
+    signGyGx += widthG;
+    dI += widthG;
+    gX += widthG;
+    gY += widthG;
+    tmpx += 4;
+    tmpy += 4;
+  }
+}
+#endif
+#endif
 
 template<X86_VEXT vext> void addBIOAvgN_SSE(const Pel *src0, int src0Stride, const Pel *src1, int src1Stride, Pel *dst,
                                             int dstStride, const Pel *gradX0, const Pel *gradX1, const Pel *gradY0,
@@ -3201,6 +4441,71 @@ template<X86_VEXT vext> void calAbsSum_SSE(const Pel *diff, int stride, int widt
   vsum32  = _mm_add_epi32(vsum32, _mm_shuffle_epi32(vsum32, 0xb1));   // 10110001
   *absSum = _mm_cvtsi128_si32(vsum32);
 }
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+template<X86_VEXT vext>
+bool isBIOPredSadBelow_SSE(const Pel *src0, int src0Stride, const Pel *src1, int src1Stride, int width, int height,
+                           int threshold)
+{
+  const __m128i vzero = _mm_setzero_si128();
+  const __m128i vone  = _mm_set1_epi16(1);
+  int           sad   = 0;
+
+  const auto horizontalSum = [](__m128i value)
+  {
+    value = _mm_add_epi32(value, _mm_shuffle_epi32(value, 0x4e));
+    value = _mm_add_epi32(value, _mm_shuffle_epi32(value, 0xb1));
+    return _mm_cvtsi128_si32(value);
+  };
+
+  for (int y = 0; y < height; y++)
+  {
+    int     x       = 0;
+    __m128i rowSum  = vzero;
+#if defined(USE_AVX2)
+    if (vext >= AVX2)
+    {
+      __m256i rowSum256 = _mm256_setzero_si256();
+      const __m256i vone256 = _mm256_set1_epi16(1);
+      for (; x + 16 <= width; x += 16)
+      {
+        const __m256i pred0 = _mm256_srai_epi16(_mm256_loadu_si256((const __m256i *)(src0 + x)), 4);
+        const __m256i pred1 = _mm256_srai_epi16(_mm256_loadu_si256((const __m256i *)(src1 + x)), 4);
+        const __m256i diff  = _mm256_abs_epi16(_mm256_sub_epi16(pred1, pred0));
+        rowSum256 = _mm256_add_epi32(rowSum256, _mm256_madd_epi16(diff, vone256));
+      }
+      rowSum = _mm_add_epi32(_mm256_castsi256_si128(rowSum256), _mm256_extracti128_si256(rowSum256, 1));
+    }
+#endif
+    for (; x + 8 <= width; x += 8)
+    {
+      const __m128i pred0 = _mm_srai_epi16(_mm_loadu_si128((const __m128i *)(src0 + x)), 4);
+      const __m128i pred1 = _mm_srai_epi16(_mm_loadu_si128((const __m128i *)(src1 + x)), 4);
+      const __m128i diff  = _mm_abs_epi16(_mm_sub_epi16(pred1, pred0));
+      rowSum = _mm_add_epi32(rowSum, _mm_madd_epi16(diff, vone));
+    }
+    if (x + 4 <= width)
+    {
+      const __m128i pred0 = _mm_srai_epi16(_mm_loadl_epi64((const __m128i *)(src0 + x)), 4);
+      const __m128i pred1 = _mm_srai_epi16(_mm_loadl_epi64((const __m128i *)(src1 + x)), 4);
+      const __m128i diff  = _mm_abs_epi16(_mm_sub_epi16(pred1, pred0));
+      rowSum = _mm_add_epi32(rowSum, _mm_madd_epi16(diff, vone));
+      x += 4;
+    }
+    sad += horizontalSum(rowSum);
+    for (; x < width; x++)
+    {
+      sad += std::abs((int(src1[x]) >> 4) - (int(src0[x]) >> 4));
+    }
+    if (sad >= threshold)
+    {
+      return false;
+    }
+    src0 += src0Stride;
+    src1 += src1Stride;
+  }
+  return true;
+}
+#endif
 template<X86_VEXT vext> void applyPROF_SSE(Pel *dstPel, ptrdiff_t dstStride, const Pel *srcPel, ptrdiff_t srcStride,
                                            int width, int height, const Pel *gradX, const Pel *gradY,
                                            ptrdiff_t gradStride, const int *dMvX, const int *dMvY, ptrdiff_t dMvStride,
@@ -3412,6 +4717,25 @@ template<X86_VEXT vext> void gradFilter_SSE(Pel *src, ptrdiff_t srcStride, int w
     for (int y = 0; y < heightInside; y++)
     {
       int x = 0;
+#if (JVET_TRANSSION_BDOF_SHARED_OPT && defined(USE_AVX2))
+      if (vext >= AVX2)
+      {
+        for (; x + 16 <= widthInside; x += 16)
+        {
+          const __m256i mmPixTop =
+            _mm256_srai_epi16(_mm256_loadu_si256((const __m256i *)(srcTmp + x - srcStride)), 6);
+          const __m256i mmPixBottom =
+            _mm256_srai_epi16(_mm256_loadu_si256((const __m256i *)(srcTmp + x + srcStride)), 6);
+          const __m256i mmPixLeft =
+            _mm256_srai_epi16(_mm256_loadu_si256((const __m256i *)(srcTmp + x - 1)), 6);
+          const __m256i mmPixRight =
+            _mm256_srai_epi16(_mm256_loadu_si256((const __m256i *)(srcTmp + x + 1)), 6);
+
+          _mm256_storeu_si256((__m256i *)(gradYTmp + x), _mm256_sub_epi16(mmPixBottom, mmPixTop));
+          _mm256_storeu_si256((__m256i *)(gradXTmp + x), _mm256_sub_epi16(mmPixRight, mmPixLeft));
+        }
+      }
+#endif
       for (; x < widthInside; x += 8)
       {
         __m128i mmPixTop    = _mm_sra_epi16(_mm_loadu_si128((__m128i *)(srcTmp + x - srcStride)), mmShift1);
@@ -4591,15 +5915,45 @@ template<X86_VEXT vext> void PelBufferOps::_initPelBufOpsX86()
 
   bioGradFilter                 = gradFilter_SSE<vext>;
   calcBIOParameter              = calcBIOParameter_SSE<vext>;
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  calcBIOParameterHighPrecision = calcBIOParameterHighPrecisionBatch_SSE<vext>;
+#else
   calcBIOParameterHighPrecision = calcBIOParameterHighPrecision_SSE<vext>;
+#endif
   calcBIOParamSum4HighPrecision = calcBIOParamSumHighPrecision_SSE<vext>;
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  calcBIOParameterHighPrecisionLite = calcBIOParameterHighPrecisionLiteBatch_SSE<vext>;
+#else
+  calcBIOParameterHighPrecisionLite = calcBIOParameterHighPrecisionLite_SSE<vext>;
+#endif
+  calcBIOParamSum4HighPrecisionLite = calcBIOParamSumHighPrecisionLite_SSE<vext>;
+#endif
   calcBIOParamSum5NOSIM4        = calcBIOParamSum5NOSIMCore_SSE<vext, 4>;
   calcBIOParamSum5NOSIM8        = calcBIOParamSum5NOSIMCore_SSE<vext, 8>;
+#if (JVET_TRANSSION_BDOF_SHARED_OPT && defined(USE_AVX2))
+  if (vext >= AVX2)
+  {
+    calcBIOParamSum5NOSIM4 = calcBIOParamSum5NOSIM_AVX2<vext>;
+    calcBIOParamSum5NOSIM8 = calcBIOParamSum5NOSIM_AVX2<vext>;
+  }
+#endif
+#if (JVET_TRANSSION_BDOF_SHARED_OPT && defined(USE_AVX2))
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  calcBIOParamSum5ClippedVxVy4  = calcBIOParamSum5ClippedVxVyWidth4_AVX2;
+#else
+  calcBIOParamSum5ClippedVxVy4  = calcBIOParamSum5ClippedVxVy_AVX2<4>;
+#endif
+  calcBIOParamSum5ClippedVxVy8  = calcBIOParamSum5ClippedVxVy_AVX2<8>;
+#endif
   calcBIOParamSum5              = calcBIOParamSum5_SSE<vext>;
   calcBIOParamSum4              = calcBIOParamSum4_SSE<vext>;
   calcBIOClippedVxVy            = calcBIOClippedVxVy_SSE<vext>;
   addBIOAvgN                    = addBIOAvgN_SSE<vext>;
   calAbsSum                     = calAbsSum_SSE<vext>;
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  isBIOPredSadBelow             = isBIOPredSadBelow_SSE<vext>;
+#endif
 
   copyBuffer = copyBufferSimd<vext>;
   reco8      = reco_SSE<vext, 8>;

@@ -447,6 +447,22 @@ void InterPrediction::init(RdCost *pcRdCost, Reshape *pcReshape, ChromaFormat ch
 
     m_obmcTmp1.create(UnitArea(chromaFormatIdc, Area(0, 0, MAX_CU_SIZE, MAX_CU_SIZE)));
     m_obmcTmp2.create(UnitArea(chromaFormatIdc, Area(0, 0, MAX_CU_SIZE, MAX_CU_SIZE)));
+#if JVET_TRANSSION_ZZH_OBMC_DEC_OPT
+    m_obmcTmp1.fill(0);
+    m_obmcTmp2.fill(0);
+    m_obmcTmp3.create(UnitArea(chromaFormatIdc, Area(0, 0, MAX_CU_SIZE, 2 * MAX_CU_SIZE)));
+    m_obmcTmp3.fill(0);
+    m_obmcRunPred[0] = m_obmcTmp1.getBuf(UnitArea(chromaFormatIdc, Area(0, 0, MAX_CU_SIZE, MAX_CU_SIZE)));
+    m_obmcRunPred[1] = m_obmcTmp2.getBuf(UnitArea(chromaFormatIdc, Area(0, 0, MAX_CU_SIZE, MAX_CU_SIZE)));
+    m_obmcRunPred[2] = m_obmcTmp3.getBuf(UnitArea(chromaFormatIdc, Area(0, 0, MAX_CU_SIZE, MAX_CU_SIZE)));
+    m_obmcRunPred[3] =
+      m_obmcTmp3.getBuf(UnitArea(chromaFormatIdc, Area(0, MAX_CU_SIZE, MAX_CU_SIZE, MAX_CU_SIZE)));
+    for (int i = 0; i < 4; i++)
+    {
+      m_obmcSubPred[i] =
+        m_obmcTmp3.subBuf(UnitArea(chromaFormatIdc, Area(i * MIN_PU_SIZE, 0, MIN_PU_SIZE, MIN_PU_SIZE)));
+    }
+#else
     m_obmcTmp3.create(UnitArea(chromaFormatIdc, Area(0, 0, 4 * MIN_PU_SIZE, MIN_PU_SIZE)));
     m_obmcTmp3.fill(0);
     for (int i = 0; i < 4; i++)
@@ -454,6 +470,7 @@ void InterPrediction::init(RdCost *pcRdCost, Reshape *pcReshape, ChromaFormat ch
       m_obmcSubPred[i] =
         m_obmcTmp3.subBuf(UnitArea(chromaFormatIdc, Area(i * MIN_PU_SIZE, 0, MIN_PU_SIZE, MIN_PU_SIZE)));
     }
+#endif
   }
 
   if (m_yuvPredTempDmvr[RPL0] == nullptr)
@@ -2060,8 +2077,14 @@ void InterPrediction::xPredAffineBlk(const CompID &compID, const CodingUnit &cu,
                           tmpBuf.stride, sbWidth, sbHeight + vFilterSize - 1, xFrac, false, cu.slice->clpRng(compID),
                           filterIdx);
           JVET_J0090_SET_CACHE_ENABLE(false);
+#if JVET_TRANSSION_BUGFIX
+          // Narrow chroma blocks must use the same output precision as the other affine interpolation paths.
+          m_if->filterVer(compID, tmpBuf.buf + ((vFilterSize >> 1) - 1) * tmpBuf.stride, tmpBuf.stride, dst, dstStride,
+                          sbWidth, sbHeight, yFrac, false, isLast, cu.slice->clpRng(compID), filterIdx);
+#else
           m_if->filterVer(compID, tmpBuf.buf + ((vFilterSize >> 1) - 1) * tmpBuf.stride, tmpBuf.stride, dst, dstStride,
                           sbWidth, sbHeight, yFrac, false, false /*rndRes=!bi*/, cu.slice->clpRng(compID), filterIdx);
+#endif
         }
         else if (yFrac == 0)
         {
@@ -2135,10 +2158,39 @@ void InterPrediction::xPredAffineBlk(const CompID &compID, const CodingUnit &cu,
   xLicPredBlk(cu, compID, refPic, nullptr, bi, dstPic.bufs[compID], eRefPicList);
 }
 
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+inline void InterPrediction::bdofFillMvRows(Mv *dst, const int rows, const int columns, const Mv &value)
+{
+  for (int row = 0; row < rows; row++, dst += BDOF_SUBPU_STRIDE)
+  {
+    std::fill_n(dst, columns, value);
+  }
+}
+
+inline void InterPrediction::bdofAddAndFillMvRows(Mv *accumulated, Mv *latest, const int rows, const int columns,
+                                        const Mv &value)
+{
+  for (int row = 0; row < rows;
+       row++, accumulated += BDOF_SUBPU_STRIDE, latest += BDOF_SUBPU_STRIDE)
+  {
+    for (int column = 0; column < columns; column++)
+    {
+      accumulated[column] += value;
+    }
+    std::fill_n(latest, columns, value);
+  }
+}
+#endif
+
 template<bool dmvdBDOFExt>
 void InterPrediction::xStoreBDOFMvDataExt(Mv &bioMv, const int bdofBlockOffset, const int bioSubPuMvIndex,
                                           const int bioDx, const int bioDy, const bool scaleMvBDOF, const int iter)
 {
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  const int rows       = bioDy >> BDOF_SUBPU_DIM_LOG2;
+  const int columns    = bioDx >> BDOF_SUBPU_DIM_LOG2;
+  const int baseOffset = bdofBlockOffset + bioSubPuMvIndex;
+#endif
   if (dmvdBDOFExt)
   {
     if (iter == 0)
@@ -2147,6 +2199,10 @@ void InterPrediction::xStoreBDOFMvDataExt(Mv &bioMv, const int bdofBlockOffset, 
       {
         bioMv >>= 1;
       }
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+      bdofFillMvRows(m_bdofSubPuMvOffset + baseOffset, rows, columns, bioMv);
+      bdofFillMvRows(m_bdofSubPuMvOffse2 + baseOffset, rows, columns, bioMv);
+#else
       for (int i = 0; i < (bioDy >> BDOF_SUBPU_DIM_LOG2); i++)
       {
         for (int j = 0; j < (bioDx >> BDOF_SUBPU_DIM_LOG2); j++)
@@ -2155,6 +2211,7 @@ void InterPrediction::xStoreBDOFMvDataExt(Mv &bioMv, const int bdofBlockOffset, 
           m_bdofSubPuMvOffse2[bdofBlockOffset + bioSubPuMvIndex + i * BDOF_SUBPU_STRIDE + j] = bioMv;
         }
       }
+#endif
     }
     else
     {
@@ -2162,6 +2219,9 @@ void InterPrediction::xStoreBDOFMvDataExt(Mv &bioMv, const int bdofBlockOffset, 
       {
         bioMv >>= 1;
       }
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+      bdofAddAndFillMvRows(m_bdofSubPuMvOffset + baseOffset, m_bdofSubPuMvOffse2 + baseOffset, rows, columns, bioMv);
+#else
       for (int i = 0; i < (bioDy >> BDOF_SUBPU_DIM_LOG2); i++)
       {
         for (int j = 0; j < (bioDx >> BDOF_SUBPU_DIM_LOG2); j++)
@@ -2170,10 +2230,14 @@ void InterPrediction::xStoreBDOFMvDataExt(Mv &bioMv, const int bdofBlockOffset, 
           m_bdofSubPuMvOffse2[bdofBlockOffset + bioSubPuMvIndex + i * BDOF_SUBPU_STRIDE + j] = bioMv;
         }
       }
+#endif
     }
   }
   else
   {
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+    bdofFillMvRows(m_bdofSubPuMvOffset + baseOffset, rows, columns, bioMv);
+#else
     for (int i = 0; i < (bioDy >> BDOF_SUBPU_DIM_LOG2); i++)
     {
       for (int j = 0; j < (bioDx >> BDOF_SUBPU_DIM_LOG2); j++)
@@ -2181,12 +2245,28 @@ void InterPrediction::xStoreBDOFMvDataExt(Mv &bioMv, const int bdofBlockOffset, 
         m_bdofSubPuMvOffset[bdofBlockOffset + bioSubPuMvIndex + i * BDOF_SUBPU_STRIDE + j] = bioMv;
       }
     }
+#endif
   }
+
 }
 
 template<bool dmvdBDOFExt> void InterPrediction::xResetBDOFMvData(const int bdofBlockOffset, const int bioSubPuMvIndex,
                                                                   const int bioDx, const int bioDy, int iter)
 {
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  const int rows       = bioDy >> BDOF_SUBPU_DIM_LOG2;
+  const int columns    = bioDx >> BDOF_SUBPU_DIM_LOG2;
+  const int baseOffset = bdofBlockOffset + bioSubPuMvIndex;
+  const Mv zeroMv;
+  if (!dmvdBDOFExt || iter == 0)
+  {
+    bdofFillMvRows(m_bdofSubPuMvOffset + baseOffset, rows, columns, zeroMv);
+  }
+  if (dmvdBDOFExt)
+  {
+    bdofFillMvRows(m_bdofSubPuMvOffse2 + baseOffset, rows, columns, zeroMv);
+  }
+#else
   if (dmvdBDOFExt)
   {
     if (iter == 0)
@@ -2221,6 +2301,7 @@ template<bool dmvdBDOFExt> void InterPrediction::xResetBDOFMvData(const int bdof
       }
     }
   }
+#endif
 }
 
 inline void oobSubMcMask(const int bioDx, const int bioDy, const int width, bool *pSubMcMask[NUM_RPL01], bool *isOOB,
@@ -2316,6 +2397,18 @@ void InterPrediction::applyBiOptFlow(const CodingUnit &cu, const bool isBdofMvRe
   if (isBdofMvRefine)
   {
     bool simBIOParameter = true;
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+    // The block solver can consume dI/gX/gY directly. Build dot products
+    // only if a zero block correction needs the final per-pixel BDOF pass.
+    const bool useLiteParameters = dmvdBDOFExt && cu.bdmvrRefine && !m_subPuMC;
+    bool fullDotProductsAvailable = !useLiteParameters;
+    if (useLiteParameters)
+    {
+      g_pelBufOP.calcBIOParameterHighPrecisionLite(srcY0, srcY1, gradX0, gradX1, gradY0, gradY1, widthG, heightG,
+                                                  src0Stride, src1Stride, widthG, m_dI, m_Gx, m_Gy);
+    }
+    else
+#endif
     if (true)
     {
       g_pelBufOP.calcBIOParameterHighPrecision(srcY0, srcY1, gradX0, gradX1, gradY0, gradY1, widthG, heightG,
@@ -2396,12 +2489,25 @@ void InterPrediction::applyBiOptFlow(const CodingUnit &cu, const bool isBdofMvRe
           sumS[i] = 0;
         }
 
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+        if (useLiteParameters)
+        {
+          g_pelBufOP.calcBIOParamSum4HighPrecisionLite(
+            m_dI + bioBlockParamOffset, m_Gx + bioBlockParamOffset, m_Gy + bioBlockParamOffset, bioDx + 4, bioDy + 4,
+            widthG, &sumS[0], &sumS[1], &sumS[2], &sumS[3], &sumS[4], cu.geoFlag, m_subPuMC);
+        }
+        else
+        {
+#endif
         g_pelBufOP.calcBIOParamSum4HighPrecision(
           m_piDotProduct[0] + bioBlockParamOffset, m_piDotProduct[1] + bioBlockParamOffset,
           m_piDotProduct[2] + bioBlockParamOffset, m_piDotProduct[3] + bioBlockParamOffset,
           m_piDotProduct[4] + bioBlockParamOffset, bioDx + 4, bioDy + 4, widthG, &sumS[0], &sumS[1], &sumS[2], &sumS[3],
           &sumS[4], m_dI + bioBlockParamOffset, m_Gx + bioBlockParamOffset, m_Gy + bioBlockParamOffset, cu.geoFlag,
           m_subPuMC);
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+        }
+#endif
 
         int regVxVy = (1 << 10);
         regVxVy <<= 1;
@@ -2427,7 +2533,11 @@ void InterPrediction::applyBiOptFlow(const CodingUnit &cu, const bool isBdofMvRe
         yD <<= 4;
         int tmpxBlock    = 0;
         int tmpyBlock    = 0;
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+        static constexpr int divTable[16] = { 0, 7, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 1, 1, 0 };
+#else
         int divTable[16] = { 0, 7, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 1, 1, 0 };
+#endif
         int signD        = dD > 0 ? 1 : -1;
         dD               = abs(dD);
         if (dD > 9)
@@ -2473,6 +2583,16 @@ void InterPrediction::applyBiOptFlow(const CodingUnit &cu, const bool isBdofMvRe
             bool  isOOBTmp[2]   = { false, false };
             oobSubMcMask(bioDx, bioDy, width, pSubMcMask, isOOB, isOOBTmp);
 
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+            if (!fullDotProductsAvailable)
+            {
+              g_pelBufOP.calcBIOParameterHighPrecision(
+                srcY0, srcY1, gradX0, gradX1, gradY0, gradY1, widthG, heightG, src0Stride, src1Stride, widthG,
+                bitDepth, m_piDotProduct[0], m_piDotProduct[1], m_piDotProduct[2], m_piDotProduct[3],
+                m_piDotProduct[4], m_dI, m_Gx, m_Gy);
+              fullDotProductsAvailable = true;
+            }
+#endif
             if (!simBIOParameter)
             {
               g_pelBufOP.calcBIOParameter(srcY0, srcY1, gradX0, gradX1, gradY0, gradY1, widthG, heightG, src0Stride,
@@ -2532,6 +2652,29 @@ void InterPrediction::subBlockBiOptFlow(Pel *dstY, const int dstStride, const Pe
                                         const int shiftNum, const int offset, const int limit, bool *mcMask[2],
                                         int mcStride, bool *isOOB)
 {
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  bool fusedSumSolver = false;
+  if (width == 4 && g_pelBufOP.calcBIOParamSum5ClippedVxVy4 != nullptr)
+  {
+    g_pelBufOP.calcBIOParamSum5ClippedVxVy4(
+      m_piDotProduct[0] + bioParamOffset, m_piDotProduct[3] + bioParamOffset,
+      m_piDotProduct[2] + bioParamOffset, m_piDotProduct[4] + bioParamOffset,
+      m_piDotProduct[1] + bioParamOffset, bioParamStride, height, m_dI + bioParamOffset, m_Gx + bioParamOffset,
+      m_Gy + bioParamOffset, limit, m_tmpxSample32bit, m_tmpySample32bit);
+    fusedSumSolver = true;
+  }
+  else if (width == 8 && g_pelBufOP.calcBIOParamSum5ClippedVxVy8 != nullptr)
+  {
+    g_pelBufOP.calcBIOParamSum5ClippedVxVy8(
+      m_piDotProduct[0] + bioParamOffset, m_piDotProduct[3] + bioParamOffset,
+      m_piDotProduct[2] + bioParamOffset, m_piDotProduct[4] + bioParamOffset,
+      m_piDotProduct[1] + bioParamOffset, bioParamStride, height, m_dI + bioParamOffset, m_Gx + bioParamOffset,
+      m_Gy + bioParamOffset, limit, m_tmpxSample32bit, m_tmpySample32bit);
+    fusedSumSolver = true;
+  }
+  if (!fusedSumSolver)
+  {
+#endif
   if (width == 4)
   {
     g_pelBufOP.calcBIOParamSum5NOSIM4(
@@ -2551,6 +2694,9 @@ void InterPrediction::subBlockBiOptFlow(Pel *dstY, const int dstStride, const Pe
   const int bioSubblockSize = width * height;
   g_pelBufOP.calcBIOClippedVxVy(m_sumDIXSample32bit, m_sumAbsGxSample32bit, m_sumDIYSample32bit, m_sumAbsGySample32bit,
                                 m_sumSignGyGxSample32bit, limit, bioSubblockSize, m_tmpxSample32bit, m_tmpySample32bit);
+#if JVET_TRANSSION_BDOF_SHARED_OPT
+  }
+#endif
   bioParamOffset += ((bioParamStride + 1) << 1);
   g_pelBufOP.addBIOAvgN(src0, src0Stride, src1, src1Stride, dstY, dstStride, m_gradX0 + bioParamOffset,
                         m_gradX1 + bioParamOffset, m_gradY0 + bioParamOffset, m_gradY1 + bioParamOffset, bioParamStride,
@@ -5292,6 +5438,13 @@ bool InterPrediction::obmcFilter(const CodingUnit &cu, PelUnitBuf &predBuf, bool
   // do obmc within CU
   if (cu.affine || cu.bdmvrRefine)
   {
+#if JVET_TRANSSION_ZZH_OBMC_DEC_OPT
+    if (!(cu.chromaFormat == ChromaFormat::_422 && chroma && cu.interDir == 3))
+    {
+      predChanged |= xObmcInternal(cu, predBuf, luma, chroma);
+      return predChanged;
+    }
+#endif
     for (int by = 0; by < numBlks[1]; by++)
     {
       const bool doHor[2] = { by > 0, by < numBlks[1] - 1 };
@@ -5529,6 +5682,291 @@ bool InterPrediction::xObmcSubBlock(const CodingUnit &cu, CodingUnit &subCu, Pel
 
   return doBlend;
 }
+
+#if JVET_TRANSSION_ZZH_OBMC_DEC_OPT
+bool InterPrediction::xObmcIsSame(const CodingUnit &cu, int axis)
+{
+  if (!cu.isAffineBlock())
+  {
+    return false;
+  }
+
+  const int point  = axis == 1 && cu.affineType == AffineModel::_6_PARAMS ? 2 : 1;
+  bool      active = false;
+  for (int list = 0; list < NUM_RPL01; list++)
+  {
+    if ((cu.interDir & (1 << list)) == 0)
+    {
+      continue;
+    }
+    active = true;
+
+    const Mv delta = cu.mvAffi[list][point] - cu.mvAffi[list][0];
+    if (delta.getHor() != 0 || delta.getVer() != 0)
+    {
+      return false;
+    }
+  }
+  return active;
+}
+
+bool InterPrediction::xObmcIsFlat(const CodingUnit &cu, int axis)
+{
+  const CMotionBuf motionBuf = cu.getMotionBuf();
+  for (int y = 0; y < int(motionBuf.height); y++)
+  {
+    for (int x = 0; x < int(motionBuf.width); x++)
+    {
+      if ((axis == 0 && x == 0) || (axis == 1 && y == 0))
+      {
+        continue;
+      }
+
+      const MotionInfo &cur   = motionBuf.at(x, y);
+      const MotionInfo &neigh = motionBuf.at(x - (axis == 0), y - (axis == 1));
+      if (!cur.isInter || cur.isInter != neigh.isInter || cur.isIBCmot != neigh.isIBCmot ||
+          cur.sliceIdx != neigh.sliceIdx || cur.interDir != neigh.interDir ||
+          (cur.interDir == 3 && cur.bcwIdx != neigh.bcwIdx))
+      {
+        return false;
+      }
+
+      for (int list = 0; list < NUM_RPL01; list++)
+      {
+        if ((cur.interDir & (1 << list)) == 0)
+        {
+          continue;
+        }
+
+        const int refIdx = cur.refIdx[list];
+        if (refIdx < 0 || refIdx >= MAX_NUM_REF || refIdx != neigh.refIdx[list])
+        {
+          return false;
+        }
+
+        const Picture *listed = cu.slice->getRefPic(RefPicList(list), refIdx);
+        const Mv       delta  = cur.mv[list] - neigh.mv[list];
+        if (listed->isRefScaled(cu.cs->pps) || std::abs(delta.getHor()) > 1 || std::abs(delta.getVer()) > 1)
+        {
+          return false;
+        }
+      }
+    }
+  }
+  return true;
+}
+
+bool InterPrediction::xObmcInternal(const CodingUnit &cu, PelUnitBuf &predBuf, bool luma, bool chroma)
+{
+  const CMotionBuf motionBuf   = cu.getMotionBuf();
+  const int        numBlks[2]  = { int(motionBuf.width), int(motionBuf.height) };
+  const int        offsetX[4]  = { -1, 1, 0, 0 };
+  const int        offsetY[4]  = { 0, 0, -1, 1 };
+  const Size       blockSize(MIN_PU_SIZE, MIN_PU_SIZE);
+  const bool       skipObmc[3] = { !luma, !chroma, !chroma };
+
+  bool skipAxis[2];
+  for (int axis = 0; axis < 2; axis++)
+  {
+    skipAxis[axis] = xObmcIsSame(cu, axis);
+    if (!cu.cs->pps->m_wrapAroundEnabledFlag && !skipAxis[axis])
+    {
+      skipAxis[axis] = xObmcIsFlat(cu, axis);
+    }
+  }
+
+  if (skipAxis[0] && skipAxis[1])
+  {
+    return false;
+  }
+
+  uint8_t          mask[MAX_NUM_PARTS_IN_CTU];
+  std::memset(mask, 0, numBlks[0] * numBlks[1] * sizeof(uint8_t));
+  CodingUnit       runCu = cu;
+  runCu.bdmvrRefine      = false;
+
+  for (int dir = 0; dir < 4; dir++)
+  {
+    const int axis = dir < 2 ? 0 : 1;
+    if (skipAxis[axis])
+    {
+      continue;
+    }
+    const bool vertical  = dir < 2;
+    const int  outerCount = vertical ? numBlks[0] : numBlks[1];
+    const int  innerCount = vertical ? numBlks[1] : numBlks[0];
+    for (int outer = 0; outer < outerCount; outer++)
+    {
+      if ((dir == 0 && outer == 0) || (dir == 1 && outer == outerCount - 1) ||
+          (dir == 2 && outer == 0) || (dir == 3 && outer == outerCount - 1))
+      {
+        continue;
+      }
+
+      int inner = 0;
+      while (inner < innerCount)
+      {
+        int        runEnd = inner;
+        MotionInfo runMi;
+        while (runEnd < innerCount)
+        {
+          const int         bx      = vertical ? outer : runEnd;
+          const int         by      = vertical ? runEnd : outer;
+          const MotionInfo &curMi   = motionBuf.at(bx, by);
+          const MotionInfo &neighMi = motionBuf.at(bx + offsetX[dir], by + offsetY[dir]);
+          if (curMi.isSameMiObmc(neighMi))
+          {
+            break;
+          }
+          if (runEnd == inner)
+          {
+            runMi = neighMi;
+          }
+          else
+          {
+            bool canMerge = runMi.isSameMiObmc(neighMi);
+            const int      firstBx = vertical ? outer : inner;
+            const int      firstBy = vertical ? inner : outer;
+            const Position firstPos = cu.lumaPos().offset(firstBx * MIN_PU_SIZE, firstBy * MIN_PU_SIZE);
+            const Position cellPos  = cu.lumaPos().offset(bx * MIN_PU_SIZE, by * MIN_PU_SIZE);
+            const int      candLength = runEnd - inner + 1;
+            const Size     candSize(vertical ? MIN_PU_SIZE : candLength * MIN_PU_SIZE,
+                                    vertical ? candLength * MIN_PU_SIZE : MIN_PU_SIZE);
+            const Area     firstArea(firstPos, blockSize);
+            const Area     cellArea(cellPos, blockSize);
+            const Area     candArea(firstPos, candSize);
+            const PPS     &pps = *cu.cs->pps;
+            const SPS     &sps = *cu.cs->sps;
+            for (int list = 0; canMerge && list < NUM_RPL01; list++)
+            {
+              if ((runMi.interDir & (1 << list)) == 0)
+              {
+                continue;
+              }
+
+              const RefPicList refList = RefPicList(list);
+              const int        refIdx  = runMi.refIdx[list];
+              const Picture   *listed  = cu.slice->getRefPic(refList, refIdx);
+              if (listed->isRefScaled(&pps) || pps.m_wrapAroundEnabledFlag)
+              {
+                canMerge = false;
+                break;
+              }
+
+              Mv firstMv = runMi.mv[list];
+              Mv cellMv  = neighMi.mv[list];
+              Mv runMv   = runMi.mv[list];
+              clipMv(firstMv, firstArea.pos(), firstArea.size(), sps, pps);
+              clipMv(cellMv, cellArea.pos(), cellArea.size(), sps, pps);
+              clipMv(runMv, candArea.pos(), candArea.size(), sps, pps);
+              if (firstMv != cellMv || firstMv != runMv)
+              {
+                canMerge = false;
+              }
+            }
+            if (!canMerge)
+            {
+              break;
+            }
+          }
+          mask[by * numBlks[0] + bx] |= uint8_t(1 << dir);
+          runEnd++;
+        }
+
+        if (runEnd == inner)
+        {
+          inner++;
+          continue;
+        }
+
+        const int  runLength = runEnd - inner;
+        const int  runBx     = vertical ? outer : inner;
+        const int  runBy     = vertical ? inner : outer;
+        const Size runSize(vertical ? MIN_PU_SIZE : runLength * MIN_PU_SIZE,
+                           vertical ? runLength * MIN_PU_SIZE : MIN_PU_SIZE);
+        const Area runArea(cu.lumaPos().offset(runBx * MIN_PU_SIZE, runBy * MIN_PU_SIZE), runSize);
+        runCu.UnitArea::operator=(UnitArea(cu.chromaFormat, runArea));
+        runCu = runMi;
+        const UnitArea predArea = UnitAreaRelative(cu, runCu);
+        PelUnitBuf     runPred  = m_obmcRunPred[dir].subBuf(predArea);
+        xObmcFetchPred(runCu, runPred, skipObmc);
+        inner = runEnd;
+      }
+    }
+  }
+
+  bool predChanged = false;
+  for (int by = 0; by < numBlks[1]; by++)
+  {
+    for (int bx = 0; bx < numBlks[0]; bx++)
+    {
+      const uint8_t blockMask = mask[by * numBlks[0] + bx];
+      if (blockMask == 0)
+      {
+        continue;
+      }
+      for (const CompID comp: { COMP_Y, COMP_Cb, COMP_Cr })
+      {
+        if (!skipObmc[comp])
+        {
+          xObmcRunBlend(predBuf, comp, blockMask, bx, by);
+        }
+      }
+      predChanged = true;
+    }
+  }
+  return predChanged;
+}
+
+void InterPrediction::xObmcRunBlend(PelUnitBuf &predBuf, CompID comp, uint8_t mask, int blockX, int blockY)
+{
+  static constexpr int obmcWeights[2][4] = { { 27, 16, 6, 0 }, { 27, 0, 0, 0 } };
+  static constexpr int shift             = 7;
+  static constexpr int add               = 1 << (shift - 1);
+  static constexpr int maxWeight         = 1 << shift;
+
+  const int scaleX = int(getComponentScaleX(comp, predBuf.chromaFormat));
+  const int scaleY = int(getComponentScaleY(comp, predBuf.chromaFormat));
+  const int chan    = int(toChannelType(comp));
+  const int width   = MIN_PU_SIZE >> scaleX;
+  const int height  = MIN_PU_SIZE >> scaleY;
+  const int offsetX = (blockX * MIN_PU_SIZE) >> scaleX;
+  const int offsetY = (blockY * MIN_PU_SIZE) >> scaleY;
+  Pel      *dst     = predBuf.bufs[comp].bufAt(offsetX, offsetY);
+  Pel *src[4] = { m_obmcRunPred[0].bufs[comp].bufAt(offsetX, offsetY),
+                  m_obmcRunPred[1].bufs[comp].bufAt(offsetX, offsetY),
+                  m_obmcRunPred[2].bufs[comp].bufAt(offsetX, offsetY),
+                  m_obmcRunPred[3].bufs[comp].bufAt(offsetX, offsetY) };
+  const ptrdiff_t dstStride = predBuf.bufs[comp].stride;
+  const ptrdiff_t srcStride = m_obmcRunPred[0].bufs[comp].stride;
+  for (int y = 0; y < height; y++)
+  {
+    const int invY = height - (y + 1);
+    for (int x = 0; x < width; x++)
+    {
+      const int invX = width - (x + 1);
+      const int weights[4] = { (mask & 1) ? obmcWeights[chan][x] : 0,
+                               (mask & 2) ? obmcWeights[chan][invX] : 0,
+                               (mask & 4) ? obmcWeights[chan][y] : 0,
+                               (mask & 8) ? obmcWeights[chan][invY] : 0 };
+      const int sumWeight = weights[0] + weights[1] + weights[2] + weights[3];
+      if (sumWeight == 0)
+      {
+        continue;
+      }
+      const int remWeight = maxWeight - sumWeight;
+      dst[x] = Pel((remWeight * int(dst[x]) + weights[0] * int(src[0][x]) + weights[1] * int(src[1][x]) +
+                    weights[2] * int(src[2][x]) + weights[3] * int(src[3][x]) + add) >>
+                   shift);
+    }
+    dst += dstStride;
+    src[0] += srcStride;
+    src[1] += srcStride;
+    src[2] += srcStride;
+    src[3] += srcStride;
+  }
+}
+#endif
 
 void InterPrediction::xObmcSubBlockBlend(const CodingUnit &subCu, PelUnitBuf &predBuf, CompID comp,
                                          const int weights[4][2][4])
@@ -6810,6 +7248,387 @@ template<bool TrueA_FalseL> void InterPrediction::xGetPredBlkTpl(const CodingUni
     JVET_J0090_SET_CACHE_ENABLE(true);
   }
 }
+
+#if JVET_TRANSSION_ZZH_FAST_TM
+Distortion InterPrediction::getCtmvCost(const CodingUnit &cu, const Picture &colPic, const Mv &ctmv,
+                                        const bool templateAvailable[2], const Pel *curAbove, const Pel *curLeft,
+                                        Distortion bestCost)
+{
+  Mv mv = ctmv;
+
+  bool wrapRef = false;
+  if (colPic.isWrapAroundEnabled(cu.cs->pps))
+  {
+    wrapRef = wrapClipMv(mv, cu.lumaPos(), cu.lumaSize(), cu.cs->sps, cu.cs->pps);
+  }
+  else
+  {
+    clipMv(mv, cu.lumaPos(), cu.lumaSize(), *cu.cs->sps, *cu.cs->pps);
+  }
+
+  const CPelBuf refBuf = colPic.getRecoBuf(colPic.blocks[COMP_Y], wrapRef);
+  const ClpRng &clpRng = cu.cs->slice->clpRng(COMP_Y);
+  const int     mvShift = 2 + MV_FRACTIONAL_BITS_DIFF;
+  const int     xInt    = mv.getHor() >> mvShift;
+  const int     yInt    = mv.getVer() >> mvShift;
+  DistParam     distParam;
+  Distortion    cost = 0;
+
+  if (templateAvailable[0])
+  {
+    const Pel *refAbove = refBuf.bufAt(cu.blocks[COMP_Y].pos().offset(xInt, yInt - 1));
+    m_pcRdCost->setDistParam(distParam, CPelBuf(curAbove, Size(cu.lwidth(), 1)),
+                             CPelBuf(refAbove, refBuf.stride, cu.lwidth(), 1), clpRng.bd, COMP_Y, false);
+    if (bestCost != std::numeric_limits<Distortion>::max())
+    {
+      distParam.maximumDistortionForEarlyExit = bestCost - 1;
+    }
+    cost = distParam.distFunc(distParam);
+    if (cost >= bestCost)
+    {
+      return cost;
+    }
+  }
+
+  if (templateAvailable[1])
+  {
+    const Pel *refLeft = refBuf.bufAt(cu.blocks[COMP_Y].pos().offset(xInt - 1, yInt));
+    m_pcRdCost->setDistParam(distParam, CPelBuf(curLeft, Size(1, cu.lheight())),
+                             CPelBuf(refLeft, refBuf.stride, 1, cu.lheight()), clpRng.bd, COMP_Y, false);
+    distParam.maximumDistortionForEarlyExit = bestCost - cost - 1;
+    cost += distParam.distFunc(distParam);
+  }
+  return cost;
+}
+
+bool InterPrediction::addCtmv(const CodingUnit &cu, AffineMergeCtx &affMrgCtx, Mv ctmv)
+{
+  if (affMrgCtx.numCtmv >= 5 + 1 + 16 + MAX_NUM_HMVP_CANDS)
+  {
+    return false;
+  }
+
+  ctmv.roundToPrecision(MvPrecision::SIXTEENTH, MvPrecision::ONE);
+  for (int listIdx = 0; listIdx < affMrgCtx.numCtmv; listIdx++)
+  {
+    if (affMrgCtx.ctmvList[listIdx] == ctmv)
+    {
+      return false;
+    }
+  }
+
+  Mv offsetMv = ctmv;
+  offsetMv.changePrecision(MvPrecision::SIXTEENTH, MvPrecision::ONE);
+  const Position colOffset(offsetMv.getHor(), offsetMv.getVer());
+  MotionInfo     centerMotion;
+  if (!PU::deriveCtmvCenterMotion(cu, colOffset, centerMotion))
+  {
+    return false;
+  }
+
+  affMrgCtx.ctmvList[affMrgCtx.numCtmv++] = ctmv;
+  return true;
+}
+
+void InterPrediction::selectCtmv(const CodingUnit &cu, AffineMergeCtx &affMrgCtx)
+{
+  const CodingUnit *cuAbove =
+    cu.cs->getCURestricted(cu.Y().topRight().offset(0, -1), cu, ChannelType::LUMA);
+  const CodingUnit *cuLeft =
+    cu.cs->getCURestricted(cu.Y().bottomLeft().offset(-1, 0), cu, ChannelType::LUMA);
+  const bool templateAvailable[2] = { cuAbove != nullptr && cuAbove != &cu, cuLeft != nullptr && cuLeft != &cu };
+  const bool fullList = templateAvailable[0] || templateAvailable[1];
+
+  affMrgCtx.numCtmv = 0;
+  affMrgCtx.ctmvIdx = 0;
+
+  const Slice &slice = *cu.cs->slice;
+  const bool sbTmvpEnabled = slice.m_sps->m_sbtmvpEnabledFlag && slice.m_picHeader->m_enableTMVPFlag &&
+    !(slice.m_poc == slice.getRefPic(RPL0, 0)->m_poc && slice.isIRAP());
+  if (!sbTmvpEnabled || !slice.m_sps->m_useAffine || !slice.m_sps->m_AffineType || cu.lumaSize().area() < 128 ||
+      cu.lwidth() < 8 || cu.lheight() < 8)
+  {
+    return;
+  }
+
+  const Picture *pColPic =
+    slice.getRefPic(RefPicList(slice.isInterB() ? 1 - slice.m_colFromL0Flag : 0), slice.m_colRefIdx);
+  if (pColPic == nullptr || pColPic->isRefScaled(cu.cs->pps))
+  {
+    return;
+  }
+
+  const unsigned plevel     = cu.cs->sps->m_log2ParallelMergeLevelMinus2 + 2;
+  const Position leftBottom = cu.Y().bottomLeft();
+  const Position rightTop   = cu.Y().topRight();
+  const Position leftTop    = cu.Y().topLeft();
+  const Position spatialPos[5] = {
+    rightTop.offset(0, -1), leftBottom.offset(-1, 0), rightTop.offset(1, -1),
+    leftBottom.offset(-1, 1), leftTop.offset(-1, -1)
+  };
+  const int numLists = slice.isInterB() ? 2 : 1;
+  for (int spatialIdx = 0; spatialIdx < 5; spatialIdx++)
+  {
+    const CodingUnit *neighbor = cu.cs->getCURestricted(spatialPos[spatialIdx], cu, cu.chType);
+    if (neighbor == nullptr || neighbor == &cu ||
+        !PU::isDiffMER(cu.lumaPos(), spatialPos[spatialIdx], plevel) || !CU::isInter(*neighbor))
+    {
+      continue;
+    }
+
+    const MotionInfo &motion = neighbor->getMotionInfo(spatialPos[spatialIdx]);
+    if (!motion.isInter || motion.isIBCmot)
+    {
+      continue;
+    }
+
+    for (int refListIdx = 0; refListIdx < numLists; refListIdx++)
+    {
+      const int refIdx = motion.refIdx[refListIdx];
+      if ((motion.interDir & (1 << refListIdx)) == 0 || refIdx < 0 ||
+          refIdx >= slice.m_numRefIdx[refListIdx] ||
+          slice.getRefPic(RefPicList(refListIdx), refIdx) != pColPic)
+      {
+        continue;
+      }
+
+      if (addCtmv(cu, affMrgCtx, motion.mv[refListIdx]))
+      {
+        if (!fullList && affMrgCtx.numCtmv >= 1)
+        {
+          return;
+        }
+      }
+      break;
+    }
+  }
+
+  if (addCtmv(cu, affMrgCtx, Mv()) && !fullList && affMrgCtx.numCtmv >= 1)
+  {
+    return;
+  }
+
+  const int width     = cu.lwidth();
+  const int height    = cu.lheight();
+  {
+    const int halfWidth  = width >> 1;
+    const int halfHeight = height >> 1;
+    int       accepted   = 0;
+    int       offsetX0   = 0;
+    int       offsetX1   = 0;
+    int       offsetY0   = 0;
+    int       offsetY1   = 0;
+
+    for (int pass = 0; pass < 2 && accepted < 16; pass++)
+    {
+      for (int distanceIdx = 0; distanceIdx < 7 && accepted < 16; distanceIdx++)
+      {
+        const int distanceX      = width * (distanceIdx + 1);
+        const int distanceY      = height * (distanceIdx + 1);
+        const int firstPassCount = distanceIdx == 0 ? 5 : 9;
+        const int positionCount  = pass == 0 ? firstPassCount : 4;
+
+        for (int posCode = 0; posCode < positionCount && accepted < 16; posCode++)
+        {
+          int offsetX = 0;
+          int offsetY = 0;
+          if (pass == 0)
+          {
+            switch (posCode)
+            {
+            case 0:
+              offsetX = offsetX0 = -distanceX - 1;
+              offsetY = offsetY0 = height + distanceY - 1;
+              break;
+            case 1:
+              offsetX = offsetX1 = width + distanceX - 1;
+              offsetY = offsetY1 = -distanceY - 1;
+              break;
+            case 2:
+              offsetX = halfWidth;
+              offsetY = offsetY1;
+              break;
+            case 3:
+              offsetX = offsetX0;
+              offsetY = halfHeight;
+              break;
+            case 4:
+              offsetX = offsetX0;
+              offsetY = offsetY1;
+              break;
+            case 5:
+              offsetX = -1;
+              offsetY = offsetY0;
+              break;
+            case 6:
+              offsetX = offsetX1;
+              offsetY = -1;
+              break;
+            case 7:
+              offsetX = offsetX0 >> 1;
+              offsetY = offsetY0;
+              break;
+            case 8:
+              offsetX = offsetX1;
+              offsetY = offsetY1 >> 1;
+              break;
+            default:
+              THROW("Invalid FAST TM first-pass position");
+              break;
+            }
+          }
+          else
+          {
+            switch (posCode)
+            {
+            case 0:
+              offsetX = offsetX0 = -distanceX - 1;
+              offsetY = halfHeight + ((height + distanceY - 1 - halfHeight) >> 1);
+              break;
+            case 1:
+              offsetX = halfWidth + ((width + distanceX - 1 - halfWidth) >> 1);
+              offsetY = offsetY0 = -distanceY - 1;
+              break;
+            case 2:
+              offsetX = offsetX0;
+              offsetY = offsetY0 + ((halfHeight - offsetY0) >> 1);
+              break;
+            case 3:
+              offsetX = offsetX0 + ((halfWidth - offsetX0) >> 1);
+              offsetY = offsetY0;
+              break;
+            default:
+              THROW("Invalid FAST TM second-pass position");
+              break;
+            }
+          }
+
+          const Position candidatePos = leftTop.offset(offsetX, offsetY);
+          if (candidatePos.x < 0 || candidatePos.y < 0 ||
+              candidatePos.x >= (int)cu.cs->pps->m_picWidthInLumaSamples ||
+              candidatePos.y >= (int)cu.cs->pps->m_picHeightInLumaSamples)
+          {
+            continue;
+          }
+
+          const CodingUnit *neighbor = cu.cs->getCURestricted(candidatePos, cu, cu.chType);
+          if (neighbor == nullptr || neighbor == &cu || !PU::isDiffMER(cu.lumaPos(), candidatePos, plevel) ||
+              !CU::isInter(*neighbor))
+          {
+            continue;
+          }
+
+          const MotionInfo &motion = neighbor->getMotionInfo(candidatePos);
+          if (!motion.isInter || motion.isIBCmot)
+          {
+            continue;
+          }
+
+          for (int refListIdx = 0; refListIdx < numLists; refListIdx++)
+          {
+            const int refIdx = motion.refIdx[refListIdx];
+            if ((motion.interDir & (1 << refListIdx)) == 0 || refIdx < 0 ||
+                refIdx >= slice.m_numRefIdx[refListIdx] ||
+                slice.getRefPic(RefPicList(refListIdx), refIdx) != pColPic)
+            {
+              continue;
+            }
+
+            if (addCtmv(cu, affMrgCtx, motion.mv[refListIdx]))
+            {
+              accepted++;
+              if (!fullList && affMrgCtx.numCtmv >= 1)
+              {
+                return;
+              }
+            }
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  const static_vector<MotionInfo, MAX_NUM_HMVP_CANDS> &lut = cu.cs->motionLut.lut;
+  const int availableCount = (int)lut.size();
+  for (int hmvpIdx = 0; hmvpIdx < availableCount; hmvpIdx++)
+  {
+    const MotionInfo &motion = lut[availableCount - 1 - hmvpIdx];
+    if (!motion.isInter || motion.isIBCmot)
+    {
+      continue;
+    }
+
+    for (int refListIdx = 0; refListIdx < numLists; refListIdx++)
+    {
+      const int refIdx = motion.refIdx[refListIdx];
+      if ((motion.interDir & (1 << refListIdx)) == 0 || refIdx < 0 ||
+          refIdx >= slice.m_numRefIdx[refListIdx] ||
+          slice.getRefPic(RefPicList(refListIdx), refIdx) != pColPic)
+      {
+        continue;
+      }
+
+      if (addCtmv(cu, affMrgCtx, motion.mv[refListIdx]) && !fullList && affMrgCtx.numCtmv >= 1)
+      {
+        return;
+      }
+      break;
+    }
+  }
+
+  if (!templateAvailable[0] && !templateAvailable[1])
+  {
+    return;
+  }
+  if (affMrgCtx.numCtmv < 2)
+  {
+    return;
+  }
+
+  Pel            curAbove[MAX_CU_SIZE];
+  Pel            curLeft[MAX_CU_SIZE];
+  const CPelBuf  recBuf = cu.cs->picture->getRecoBuf(cu.cs->picture->blocks[COMP_Y]);
+  const bool inverseLmcs =
+    cu.cs->picHeader->m_lmcsEnabledFlag && m_reshape != nullptr && m_reshape->m_ctuFlag;
+  if (templateAvailable[0])
+  {
+    const Pel *rec = recBuf.bufAt(cu.Y().pos().offset(0, -1));
+    for (int x = 0; x < cu.lwidth(); x++)
+    {
+      curAbove[x] = inverseLmcs ? m_reshape->m_invLUT[rec[x]] : rec[x];
+    }
+  }
+  if (templateAvailable[1])
+  {
+    const Pel *rec = recBuf.bufAt(cu.Y().pos().offset(-1, 0));
+    for (int y = 0; y < cu.lheight(); y++)
+    {
+      const Pel recSample = rec[y * recBuf.stride];
+      curLeft[y] = inverseLmcs ? m_reshape->m_invLUT[recSample] : recSample;
+    }
+  }
+
+  Distortion bestCost = std::numeric_limits<Distortion>::max();
+  for (int candIdx = 0; candIdx < affMrgCtx.numCtmv; candIdx++)
+  {
+    const Distortion cost = getCtmvCost(cu, *pColPic, affMrgCtx.ctmvList[candIdx], templateAvailable, curAbove,
+                                        curLeft, bestCost);
+    if (cost < bestCost)
+    {
+      bestCost           = cost;
+      affMrgCtx.ctmvIdx = candIdx;
+    }
+    if (bestCost == 0)
+    {
+      break;
+    }
+  }
+}
+#endif
+
+
+
 
 void InterPrediction::xLicRemHighFreq(const CodingUnit &cu, const CompID compID, const int licIdx)
 {
