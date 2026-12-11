@@ -1,0 +1,2 @@
+name,frames,anchor_bits,sign_bits,coefficient_bits,gate_bits,sign_coeff_interaction,sign_gate_interaction,coeff_gate_interaction,three_way,all_bits,J_pct
+PartyScene_s96_q32,32,945552,-216,-136,-1040,-40,-80,-48,64,-1496,-0.15821446097094607

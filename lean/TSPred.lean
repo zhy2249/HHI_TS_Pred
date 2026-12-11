@@ -67,3 +67,4 @@ public import TSPred.NativeMagnitudeGate
 public import TSPred.ArithmeticCost
 public import TSPred.PictureSelector
 public import TSPred.TemporalRank
+public import TSPred.SupportTransition

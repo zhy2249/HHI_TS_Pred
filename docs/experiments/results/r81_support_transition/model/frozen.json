@@ -1,0 +1,51 @@
+{
+  "method": "affine pooled Bayesian next-occupancy drift times association, zero gives original R69; conditioned estimates only in the nonneutral subset",
+  "fitted": [
+    "pooled",
+    "raw drift sign",
+    "posterior direction sign"
+  ],
+  "training": [
+    "BasketballPass_s96_q27",
+    "BQSquare_s96_q27",
+    "PartyScene_s96_q27",
+    "Johnny_s192_q32"
+  ],
+  "source": "744e5795d05c27bc1f9c75c1894de8f5d665cca859df454a0f589c23f544a360",
+  "collector": "1ce1126942cc4200928e3b1afcd3c6a223d30afeda81d57321e2b8a13c3dd449",
+  "order": "0, -1, 1, ..., -64, 64",
+  "winners": [
+    [
+      0,
+      0,
+      -13,
+      647042420
+    ],
+    [
+      1,
+      0,
+      -29,
+      424505759
+    ],
+    [
+      1,
+      1,
+      12,
+      216567645
+    ],
+    [
+      2,
+      0,
+      0,
+      236714602
+    ],
+    [
+      2,
+      1,
+      -25,
+      407602461
+    ]
+  ],
+  "proof": "exact_native_regular_price_fits=5 histogram_cells=3386 admissible_shifts=129",
+  "certificate": "564fecb1dcd4c8a2bfbcdc24e35535d895a9c9b5099ca2e293dbf43e63152e6a"
+}

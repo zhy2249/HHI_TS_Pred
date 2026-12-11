@@ -11,6 +11,8 @@ python3 scripts/ts_wsl_job.py --job runs/ts_recovery_20261212_boot/resume_bq37_r
 
 R80 观测 28 条 32 帧 TS 码流。前图同位置 TS 的秩与真实水平很少给出不同阈值，冻结两种预测在 C/E 的增量很小。下一轮考察前两幅实际参考图的零与非零转换。[R80 推导与覆盖](TS_Predictor_R80_Temporal_Rank.md)
 
+R81 已完成 4 个开发窗和 26 个复核窗。在同一批 R69 实际 skip bin 上，两图转移公式为 −0.00711%，只保留面积增减作对照为 −0.01148%。两者都是相对原生总图像位数的分数费用增量。下一轮检查原假设所预测的下一图实际量化支撑。PartyScene 新独立 QP32 窗的 R69 活动文件少 1,496 位。现已分阶段启动 BQMall 的四个全帧 QP 参考和 QP37 正常候选。[R81 原生费用与证明](TS_Predictor_R81_Support_Transition.md) · [PartyScene 新点的八臂费用](results/r69_joint/prospective_party32/contrast.csv)
+
 研究持续进行。正式目标为重训练 Current 上 LBeu 全帧 C/E 的 6:1:1 ≤ −0.10%，编码、解码时间通常分别 <101%。分量先各算 BD 再加权。当前记录没有经过该轮完整验收的候选。上级 `codex/ts-predictor-retrained-cabac@0b22a341c7b58a517e5e0b04b990b9e24abf59ad` 的编解码源码为 `e25ebd6`。工作树为 `/home/zhy/HHI/HHI_TS_decoder_r20`，本地研究分支为 `codex/ts-decoder-r20`。R19 及其旧基线独立归档。
 
 ## 正式验证与恢复

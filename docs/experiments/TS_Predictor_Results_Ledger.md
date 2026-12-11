@@ -2,6 +2,8 @@
 
 最后更新于 2026-12-12。修复版 Current 的复测单独登记。历史 LB 数值各自保留修复前 Current 参考。
 
+新增 PartyScene 起点 96 的 QP32、32 帧 R69 正常接收点，实际少 1,496 位。R81 的 4 个开发窗及 26 个复核窗保留分数价格与全部正负结果，全帧 BD 尚待正常双端验收。[PartyScene 组分](results/r69_joint/prospective_party32/contrast.csv) · [R81 复核窗](results/r81_support_transition/heldout_fit/points.csv)
+
 R69 正常全帧计划的 BQMall QP37 前 32 图减少 152 位，Y/U/V 每图重建完全相同。R79 正常接收完成 960 图。R80 的 26 个 C/E 固定历史窗口记录了原生分数价格和覆盖，未新增正式全帧 BD 或普通时间点。[R69 配对](results/r69_joint/normal_prefixes/bq37_p32/pair.json) · [R79 逐文件](results/r79_selector/received/received.csv) · [R80 逐窗口](results/r80_temporal_rank/frozen_pair/points.csv)
 
 本文件仅记录实验标识、测试范围、数值结果和数据状态，不记录算法分析或后续建议。

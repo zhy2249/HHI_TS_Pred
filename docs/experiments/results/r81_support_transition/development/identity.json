@@ -1,0 +1,25 @@
+{
+  "collector": "1ce1126942cc4200928e3b1afcd3c6a223d30afeda81d57321e2b8a13c3dd449",
+  "observations": [
+    {
+      "name": "BasketballPass_s96_q27",
+      "receipt": "14a654a532e8fcdbc99da4b1fe1751a89468ea419f70f0dca047c8234a6dfebc",
+      "lean": "two_reference_native_gate_events=9667"
+    },
+    {
+      "name": "BQSquare_s96_q27",
+      "receipt": "63306c9a67b46aa19da54c6d5cc9809e712d72434a7dc034565c36408763c8f1",
+      "lean": "two_reference_native_gate_events=7758"
+    },
+    {
+      "name": "PartyScene_s96_q27",
+      "receipt": "c41af6a6b36455b766c18c18d386e10960e6e32886f1fc6beb0bf2eadabb2ca9",
+      "lean": "two_reference_native_gate_events=43779"
+    },
+    {
+      "name": "Johnny_s192_q32",
+      "receipt": "b3ff8a03f6dc51795dbfa84ea630baa477db477df5ceab44e5c9bae3a5034cf8",
+      "lean": "two_reference_native_gate_events=6531"
+    }
+  ]
+}
