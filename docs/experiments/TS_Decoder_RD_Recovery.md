@@ -11,6 +11,7 @@
 | R34–R37 | [分解滤波修正](TS_Predictor_R34_Innovation.md)、[对向预测与幅度树](TS_Predictor_R35_Directional_Amplitude.md)、[多尺度区域 DC](TS_Predictor_R36_Region_DC.md)、[有限格双向判断](TS_Predictor_R37_Source_Lattice.md)。各设计末尾列出实际覆盖、手段和留存的反例。 |
 | R38 | [利用已传输的最后非零跨度](TS_Predictor_R38_Support_Extent.md)。四开发、四次留一及 11 项留出均已核验。BQMall 在 QP22/27 与 QP32/37 上有相反方向，不作为正式候选。 |
 | R39–R41 | [原生首级逆量化](TS_Predictor_R39_Inverse_Level.md)、[DQ 状态的 gt1 条件率](TS_Predictor_R40_DQ_Hazard.md)、[奇偶格及真实滤波传递](TS_Predictor_R41_Coset_Centroid.md)。后者逐图恢复 Current 参考，七窗偶格内移全部退化。 |
+| R42–R43 | [双窗条件赔率](TS_Predictor_R42_Conditional_Odds.md)与[有限 Rice 余数双射及熵界](TS_Predictor_R43_Rice_Amplitude.md)。四开发加 11 留出，未达到全帧验证门槛。 |
 
 编解码器给出的 Y/U/V PSNR 在本配置以内部 10 位原始 SSE、峰值 1020 计算；序列 PSNR 是逐图 PSNR 平均。固定重建时，质量结点相同，PCHIP 的对数率差必须包含导数项。R24 在 BQMall 某一窗口实编码率变化的[四点积分与只按 GOP 重加权的投影](results/r24_odds/quality_bridge/integral.csv)专作公式核验。32 帧自身和外推两组均不代表正式全帧曲线。在后续预测中必须另外核对时间变化、参考启动和分量质量位移。
 
@@ -19,7 +20,9 @@
 从工作树根目录执行主要的本地验证。
 
 ```bash
-(cd lean && lake build && lake env leanchecker TSPred)
+(cd lean && lake build && for f in TSPred/*.lean; do m=${f%.lean}; lake env leanchecker "${m/\//.}" || exit 1; done)
 (cd lean && lake build tsGridAudit && .lake/build/bin/tsGridAudit ../runs/ts_r29/train/cert.txt)
 python3 scripts/ts_grid_transfer.py --frozen docs/experiments/results/r29_calibration/train/frozen.json --data docs/experiments/results/r28_template/heldout --folder runs/ts_r28/heldout --out runs/ts_r29/recheck_heldout
 ```
+
+本机 Lean 4.36 的整命名空间并发 leanchecker 曾以状态 139 退出。上面按模块依次调用同一内核检查器，已实际通过各模块，包括 R39–R43。

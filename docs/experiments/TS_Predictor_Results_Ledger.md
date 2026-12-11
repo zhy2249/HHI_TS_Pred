@@ -22,6 +22,9 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-11 · 局部熵费、实发长度与余数映射
+R42 的 11 个留出窗口全模型实发差为 −0.0183% 至 +0.0323% 整图比特。R43 冻结重排在四开发和 11 留出均改变 0 个 EP 位。各方法的完整 C/E BD 和正式时间未测。[R42](results/r42_conditional/heldout/wire.csv) · [R43](results/r43_rice/heldout/points.csv)
+
 ## 2026-12-11 · 重训练 Current 的首级系数和实际环路滤波
 R40 四窗固定 q 的分数位代价均为正。R41 真滤波下，七窗偶格内移的归一化 J 为 +0.0666% 至 +0.1745%，奇格外移为 −0.0168% 至 +0.0192%。各分量 SSE、原图码量及真实 λ 有逐图记录。全帧 BD 和正式编解码时间待测。[R39](results/r39_inverse/first/points.csv) · [R40](results/r40_hazard/development/points.csv) · [R41](results/r41_coset/actual_filters/points.csv)
 

@@ -1,0 +1,46 @@
+[
+  {
+    "name": "BasketballPass_s96_q27",
+    "lean": "native_odds_rows=80",
+    "reference": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "decoder": "9808bce3e0fcdf3830846b9c41149046fbfbe5147d8dccc22327709ebed0f254",
+    "program_inputs": [
+      "54fe3b1a22d371d4c2d2572db804753b7ad92e27bfe888930c537ef0e7cb0da5",
+      "9d447c95578bd2255042503833a2ec7b813f0b08ea242bd9e97f60f84938e2ae"
+    ],
+    "table": "2c4597faff5080da48c69d70dbbd4ea93f52f576825ba182c674c8da93e79347"
+  },
+  {
+    "name": "BQSquare_s96_q27",
+    "lean": "native_odds_rows=80",
+    "reference": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "decoder": "9808bce3e0fcdf3830846b9c41149046fbfbe5147d8dccc22327709ebed0f254",
+    "program_inputs": [
+      "54fe3b1a22d371d4c2d2572db804753b7ad92e27bfe888930c537ef0e7cb0da5",
+      "9d447c95578bd2255042503833a2ec7b813f0b08ea242bd9e97f60f84938e2ae"
+    ],
+    "table": "2c4597faff5080da48c69d70dbbd4ea93f52f576825ba182c674c8da93e79347"
+  },
+  {
+    "name": "PartyScene_s96_q27",
+    "lean": "native_odds_rows=80",
+    "reference": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "decoder": "9808bce3e0fcdf3830846b9c41149046fbfbe5147d8dccc22327709ebed0f254",
+    "program_inputs": [
+      "54fe3b1a22d371d4c2d2572db804753b7ad92e27bfe888930c537ef0e7cb0da5",
+      "9d447c95578bd2255042503833a2ec7b813f0b08ea242bd9e97f60f84938e2ae"
+    ],
+    "table": "2c4597faff5080da48c69d70dbbd4ea93f52f576825ba182c674c8da93e79347"
+  },
+  {
+    "name": "Johnny_s192_q32",
+    "lean": "native_odds_rows=80",
+    "reference": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "decoder": "9808bce3e0fcdf3830846b9c41149046fbfbe5147d8dccc22327709ebed0f254",
+    "program_inputs": [
+      "54fe3b1a22d371d4c2d2572db804753b7ad92e27bfe888930c537ef0e7cb0da5",
+      "9d447c95578bd2255042503833a2ec7b813f0b08ea242bd9e97f60f84938e2ae"
+    ],
+    "table": "2c4597faff5080da48c69d70dbbd4ea93f52f576825ba182c674c8da93e79347"
+  }
+]

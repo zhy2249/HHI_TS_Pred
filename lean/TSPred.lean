@@ -25,3 +25,5 @@ public import TSPred.SupportExtent
 public import TSPred.QuantCentroid
 public import TSPred.DQHazard
 public import TSPred.CosetCentroid
+public import TSPred.ConditionalOdds
+public import TSPred.RiceHead
