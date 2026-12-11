@@ -33,13 +33,21 @@ def build_probe(build,work,ordinary=False):
     src=src[:a]+src[a:b].replace('return 1;','TsWire::trace.term(1); return 1;').replace('return 0;','TsWire::trace.term(0); return 0;')+src[b:]
     at('void BinDecoderBase::align()\n{','void BinDecoderBase::align()\n{\n  TsWire::trace.align();')
     at('  if (tsAudit) { tsAudit->bin(ctxId,bin,probModel.estFracBits(bin)); }','  TsWire::trace.regular(ctxId,probModel.state(),bin);\n  if (tsAudit) { tsAudit->bin(ctxId,bin,probModel.estFracBits(bin)); }')
-    if ordinary=='conditional':
+    if ordinary=='signamplitude':
+        from ts_r45_sign import instrument
+        reader='#define TS_WIRE_R45 1\n#define TS_R45_WIRE 1\n'+instrument((lib/'CABACReader.cpp').read_text(),True)
+        src='#define TS_WIRE_R45 1\n'+src
+    elif ordinary=='axes':
+        from ts_r44_axes import instrument
+        reader='#define TS_WIRE_R44 1\n#define TS_R44_WIRE 1\n'+instrument((lib/'CABACReader.cpp').read_text(),True)
+        src='#define TS_WIRE_R44 1\n'+src
+    elif ordinary=='conditional':
         from ts_r42_odds import instrument_bins
         reader=(lib/'CABACReader.cpp').read_text()
         src='#define TS_WIRE_R42 1\n#define TS_R42_WIRE 1\n'+instrument_bins(src,True)
     else:
         reader=source_text(True,wire=True)
-    if ordinary and ordinary!='conditional':
+    if ordinary and ordinary not in ('conditional','axes','signamplitude'):
         if ordinary=='dqhazard':
             from ts_r40_hazard import instrument_reader
             flag,header,namespace='TS_WIRE_R40','ts_r40_probe.h','TsR40'
@@ -95,9 +103,9 @@ def add_flags(rbsp,mask,profile):
     if stop<1 or bits[stop-1]!='0':raise ValueError('unexpected reference SPS extension')
     flags=(0x20 if mask&1 else 0)+(0x10 if mask&2 else 0)
     payload=''
-    if profile in ('hurdle','endpoint','dqhazard','conditional') and mask&12:
+    if profile in ('hurdle','endpoint','dqhazard','conditional','axes','signamplitude') and mask&12:
         flags|=1
-        version={'hurdle':28,'endpoint':30,'dqhazard':40,'conditional':42}[profile]
+        version={'hurdle':28,'endpoint':30,'dqhazard':40,'conditional':42,'axes':44,'signamplitude':45}[profile]
         payload=f'{version:08b}{(mask>>2)&3:02b}'
     elif profile=='scale':flags+=(0x04 if mask&4 else 0)+(0x02 if mask&8 else 0)
     elif mask&4:flags+=0x08

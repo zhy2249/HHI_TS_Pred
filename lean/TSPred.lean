@@ -27,3 +27,6 @@ public import TSPred.DQHazard
 public import TSPred.CosetCentroid
 public import TSPred.ConditionalOdds
 public import TSPred.RiceHead
+public import TSPred.AxisSupport
+public import TSPred.SignAmplitude
+public import TSPred.BoundarySlope

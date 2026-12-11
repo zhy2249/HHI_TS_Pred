@@ -12,6 +12,9 @@
 | R38 | [利用已传输的最后非零跨度](TS_Predictor_R38_Support_Extent.md)。四开发、四次留一及 11 项留出均已核验。BQMall 在 QP22/27 与 QP32/37 上有相反方向，不作为正式候选。 |
 | R39–R41 | [原生首级逆量化](TS_Predictor_R39_Inverse_Level.md)、[DQ 状态的 gt1 条件率](TS_Predictor_R40_DQ_Hazard.md)、[奇偶格及真实滤波传递](TS_Predictor_R41_Coset_Centroid.md)。后者逐图恢复 Current 参考，七窗偶格内移全部退化。 |
 | R42–R43 | [双窗条件赔率](TS_Predictor_R42_Conditional_Odds.md)与[有限 Rice 余数双射及熵界](TS_Predictor_R43_Rice_Amplitude.md)。四开发加 11 留出，未达到全帧验证门槛。 |
+| R44 | [实际幅度坐标轴支持及已付信令的 11 个窗口](TS_Predictor_R44_Axis_Support.md)。原生分数位下降在实发中接近零。 |
+| R45 | [已排序的量化幅度与符号错误概率](TS_Predictor_R45_Sign_Amplitude.md)。逐 TU 核对排序，四次留一的额外可靠性信息接近零。 |
+| R46 | [实际幅度符号、边界拟合与上下文反馈](TS_Predictor_R46_Boundary_Slope.md)。15 个窗口拟合均比原版差，全部原生组合和最终符号逐项匹配。 |
 
 编解码器给出的 Y/U/V PSNR 在本配置以内部 10 位原始 SSE、峰值 1020 计算；序列 PSNR 是逐图 PSNR 平均。固定重建时，质量结点相同，PCHIP 的对数率差必须包含导数项。R24 在 BQMall 某一窗口实编码率变化的[四点积分与只按 GOP 重加权的投影](results/r24_odds/quality_bridge/integral.csv)专作公式核验。32 帧自身和外推两组均不代表正式全帧曲线。在后续预测中必须另外核对时间变化、参考启动和分量质量位移。
 

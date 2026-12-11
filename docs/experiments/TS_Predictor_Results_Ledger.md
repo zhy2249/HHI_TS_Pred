@@ -22,6 +22,14 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-11 · 原生符号组合与局部边界回归
+
+R46 斜率拟合的条件 J 在 15 个窗口均增加，增长约 +0.0706% 至 +0.3152%。原生、零斜率、拟合斜率、分图分量及图内状态重置分开登记。[开发](results/r46_boundary/development/points.csv) · [留出](results/r46_boundary/heldout/points.csv)
+
+## 2026-12-11 · 变换幅度坐标与预测符号
+
+R44 组合在 11 个留出窗口的实发码率变化均值为 −0.0008%；R45 组合为 +0.0052%（-0.0005% 至 +0.0129%）。 统计采用冻结的已编码系数。全帧 C/E 分量 BD 与正式时耗未测。[R44](results/r44_axes/heldout/wire.csv) · [R45](results/r45_sign/heldout/wire.csv)
+
 ## 2026-12-11 · 局部熵费、实发长度与余数映射
 R42 的 11 个留出窗口全模型实发差为 −0.0183% 至 +0.0323% 整图比特。R43 冻结重排在四开发和 11 留出均改变 0 个 EP 位。各方法的完整 C/E BD 和正式时间未测。[R42](results/r42_conditional/heldout/wire.csv) · [R43](results/r43_rice/heldout/points.csv)
 

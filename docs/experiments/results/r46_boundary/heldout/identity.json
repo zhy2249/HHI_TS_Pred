@@ -1,0 +1,134 @@
+[
+  {
+    "name": "BQMall_s256_q22",
+    "stream": "03dff4eadc53cbd943117bbada34824dfb66c19d51c70fdca9b1ad2080882b1b",
+    "decoder": "22f0304e7a69fd58586d1dc1342b1d533a978f44dd49636c054f376792fd0991",
+    "sources": {
+      "TrQuant.cpp": "202bf0d94592f1dd860451fc78b3dfa184172e24813eec5eb2a2ce1b7206cf0b",
+      "CABACReader.cpp": "ee536925b52eb5d386803fc7cf9f92b824e0f6b87ac3873aeefbce53065fe4cf"
+    },
+    "trace": "b9c184f23d620afc36f8d2ece7aea0dc06fa3aff6265ed70c7bb3d2f7c138e20",
+    "lean": "native_boundary_pairs=48",
+    "md5": 32
+  },
+  {
+    "name": "BQMall_s256_q27",
+    "stream": "52a8b8f7b4679fbc490105e53b38d337a4c95e2cd8d7aedc2e2acc4421e7b173",
+    "decoder": "22f0304e7a69fd58586d1dc1342b1d533a978f44dd49636c054f376792fd0991",
+    "sources": {
+      "TrQuant.cpp": "202bf0d94592f1dd860451fc78b3dfa184172e24813eec5eb2a2ce1b7206cf0b",
+      "CABACReader.cpp": "ee536925b52eb5d386803fc7cf9f92b824e0f6b87ac3873aeefbce53065fe4cf"
+    },
+    "trace": "80de9687a5e4c38564dc4801098107ff812db151f8996b859ee85fe409eb03a9",
+    "lean": "native_boundary_pairs=48",
+    "md5": 32
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "stream": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "decoder": "22f0304e7a69fd58586d1dc1342b1d533a978f44dd49636c054f376792fd0991",
+    "sources": {
+      "TrQuant.cpp": "202bf0d94592f1dd860451fc78b3dfa184172e24813eec5eb2a2ce1b7206cf0b",
+      "CABACReader.cpp": "ee536925b52eb5d386803fc7cf9f92b824e0f6b87ac3873aeefbce53065fe4cf"
+    },
+    "trace": "f112010970349b21047df2a8485cbd915057a583cc1660676fd5304a929d7376",
+    "lean": "native_boundary_pairs=48",
+    "md5": 32
+  },
+  {
+    "name": "BQMall_s256_q37",
+    "stream": "992a92ddaad22cc9bc06311d8104d42f0f5af69a3a062b8ca3a7a720a7c010a0",
+    "decoder": "22f0304e7a69fd58586d1dc1342b1d533a978f44dd49636c054f376792fd0991",
+    "sources": {
+      "TrQuant.cpp": "202bf0d94592f1dd860451fc78b3dfa184172e24813eec5eb2a2ce1b7206cf0b",
+      "CABACReader.cpp": "ee536925b52eb5d386803fc7cf9f92b824e0f6b87ac3873aeefbce53065fe4cf"
+    },
+    "trace": "b86f7d433cd6342d4d9fd50eb9342bf25485340e7d5eaf4292507f8b2a57c7a0",
+    "lean": "native_boundary_pairs=48",
+    "md5": 32
+  },
+  {
+    "name": "FourPeople_s352_q27",
+    "stream": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "decoder": "22f0304e7a69fd58586d1dc1342b1d533a978f44dd49636c054f376792fd0991",
+    "sources": {
+      "TrQuant.cpp": "202bf0d94592f1dd860451fc78b3dfa184172e24813eec5eb2a2ce1b7206cf0b",
+      "CABACReader.cpp": "ee536925b52eb5d386803fc7cf9f92b824e0f6b87ac3873aeefbce53065fe4cf"
+    },
+    "trace": "80b010c27b0d0a673e492416a192d942aacfbeec850d1d1bcecc61e0102bcc85",
+    "lean": "native_boundary_pairs=48",
+    "md5": 32
+  },
+  {
+    "name": "FourPeople_s352_q32",
+    "stream": "e92e0ee205a917f2c05e273b31b72d2e08afa2d43a7c1defddb909004d540b5b",
+    "decoder": "22f0304e7a69fd58586d1dc1342b1d533a978f44dd49636c054f376792fd0991",
+    "sources": {
+      "TrQuant.cpp": "202bf0d94592f1dd860451fc78b3dfa184172e24813eec5eb2a2ce1b7206cf0b",
+      "CABACReader.cpp": "ee536925b52eb5d386803fc7cf9f92b824e0f6b87ac3873aeefbce53065fe4cf"
+    },
+    "trace": "13b5c11ff10d89445eeb00bb7a4e6f7ab8fdbbf0a4a0a28eb006fbf815bd988e",
+    "lean": "native_boundary_pairs=48",
+    "md5": 32
+  },
+  {
+    "name": "BasketballDrill_s192_q22",
+    "stream": "6bf198d4acf8d4bff1a44fff5280335b99dac60c979db827bb34eaed7af943c5",
+    "decoder": "22f0304e7a69fd58586d1dc1342b1d533a978f44dd49636c054f376792fd0991",
+    "sources": {
+      "TrQuant.cpp": "202bf0d94592f1dd860451fc78b3dfa184172e24813eec5eb2a2ce1b7206cf0b",
+      "CABACReader.cpp": "ee536925b52eb5d386803fc7cf9f92b824e0f6b87ac3873aeefbce53065fe4cf"
+    },
+    "trace": "e0ca9a8ea613fad46fdf0cf6f11fbc85e227f4cefebfe754cbbd82f76b90da3d",
+    "lean": "native_boundary_pairs=48",
+    "md5": 32
+  },
+  {
+    "name": "RaceHorsesC_s128_q27",
+    "stream": "334ddaf2f02274e92938fc5e3cc5b3e5d620f13249dd2908ae8f292684f4a76c",
+    "decoder": "22f0304e7a69fd58586d1dc1342b1d533a978f44dd49636c054f376792fd0991",
+    "sources": {
+      "TrQuant.cpp": "202bf0d94592f1dd860451fc78b3dfa184172e24813eec5eb2a2ce1b7206cf0b",
+      "CABACReader.cpp": "ee536925b52eb5d386803fc7cf9f92b824e0f6b87ac3873aeefbce53065fe4cf"
+    },
+    "trace": "8cb4edc81d657191c3136661341ba5fc43b34f784a8ef9f1f6d6014dd5e340eb",
+    "lean": "native_boundary_pairs=48",
+    "md5": 32
+  },
+  {
+    "name": "KristenAndSara_s256_q37",
+    "stream": "edc9d1acc2ee702c4dc1568e5d1a3557ed2d12bad70bf611a96d523ae359e259",
+    "decoder": "22f0304e7a69fd58586d1dc1342b1d533a978f44dd49636c054f376792fd0991",
+    "sources": {
+      "TrQuant.cpp": "202bf0d94592f1dd860451fc78b3dfa184172e24813eec5eb2a2ce1b7206cf0b",
+      "CABACReader.cpp": "ee536925b52eb5d386803fc7cf9f92b824e0f6b87ac3873aeefbce53065fe4cf"
+    },
+    "trace": "67af7a642081f967eb2d8231f7ea0ec48ef1aff24cb858c5564fdb1610eb2dcb",
+    "lean": "native_boundary_pairs=48",
+    "md5": 32
+  },
+  {
+    "name": "PartyScene_s464_q37",
+    "stream": "2c688e414603116158fd31ce428b8e2c99dddc95bd3a900c4be60ce1dc0a3079",
+    "decoder": "22f0304e7a69fd58586d1dc1342b1d533a978f44dd49636c054f376792fd0991",
+    "sources": {
+      "TrQuant.cpp": "202bf0d94592f1dd860451fc78b3dfa184172e24813eec5eb2a2ce1b7206cf0b",
+      "CABACReader.cpp": "ee536925b52eb5d386803fc7cf9f92b824e0f6b87ac3873aeefbce53065fe4cf"
+    },
+    "trace": "3d929242394591454dbc827f5a71ba4515a2f5f1d7b6c74852db1f5685cdd3f6",
+    "lean": "native_boundary_pairs=48",
+    "md5": 32
+  },
+  {
+    "name": "Johnny_s560_q22",
+    "stream": "3f9cb57fdde6db95abcc6e8910062a8f4e68c3ac600584fa4c49c20ae2c3b81b",
+    "decoder": "22f0304e7a69fd58586d1dc1342b1d533a978f44dd49636c054f376792fd0991",
+    "sources": {
+      "TrQuant.cpp": "202bf0d94592f1dd860451fc78b3dfa184172e24813eec5eb2a2ce1b7206cf0b",
+      "CABACReader.cpp": "ee536925b52eb5d386803fc7cf9f92b824e0f6b87ac3873aeefbce53065fe4cf"
+    },
+    "trace": "e80ad6541fcff81952a918c0002cd93b3cc36f8e175f3f312f15c75ce79bffc0",
+    "lean": "native_boundary_pairs=24",
+    "md5": 32
+  }
+]

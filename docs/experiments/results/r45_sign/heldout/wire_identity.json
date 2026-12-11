@@ -1,0 +1,79 @@
+[
+  {
+    "name": "BQMall_s256_q22",
+    "stream": "03dff4eadc53cbd943117bbada34824dfb66c19d51c70fdca9b1ad2080882b1b",
+    "table": "dff35afcc9d62048fd72c4b184cf2727c4b58d607a65b39e971aa028f1016ef4",
+    "decoder": "4845094f1679d9f23b9530c368fb670b10ac465ad14657939a8a36ba1d0bbef5",
+    "states": "native_sign_amplitudes=183"
+  },
+  {
+    "name": "BQMall_s256_q27",
+    "stream": "52a8b8f7b4679fbc490105e53b38d337a4c95e2cd8d7aedc2e2acc4421e7b173",
+    "table": "dff35afcc9d62048fd72c4b184cf2727c4b58d607a65b39e971aa028f1016ef4",
+    "decoder": "4845094f1679d9f23b9530c368fb670b10ac465ad14657939a8a36ba1d0bbef5",
+    "states": "native_sign_amplitudes=175"
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "stream": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "table": "dff35afcc9d62048fd72c4b184cf2727c4b58d607a65b39e971aa028f1016ef4",
+    "decoder": "4845094f1679d9f23b9530c368fb670b10ac465ad14657939a8a36ba1d0bbef5",
+    "states": "native_sign_amplitudes=160"
+  },
+  {
+    "name": "BQMall_s256_q37",
+    "stream": "992a92ddaad22cc9bc06311d8104d42f0f5af69a3a062b8ca3a7a720a7c010a0",
+    "table": "dff35afcc9d62048fd72c4b184cf2727c4b58d607a65b39e971aa028f1016ef4",
+    "decoder": "4845094f1679d9f23b9530c368fb670b10ac465ad14657939a8a36ba1d0bbef5",
+    "states": "native_sign_amplitudes=169"
+  },
+  {
+    "name": "FourPeople_s352_q27",
+    "stream": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "table": "dff35afcc9d62048fd72c4b184cf2727c4b58d607a65b39e971aa028f1016ef4",
+    "decoder": "4845094f1679d9f23b9530c368fb670b10ac465ad14657939a8a36ba1d0bbef5",
+    "states": "native_sign_amplitudes=173"
+  },
+  {
+    "name": "FourPeople_s352_q32",
+    "stream": "e92e0ee205a917f2c05e273b31b72d2e08afa2d43a7c1defddb909004d540b5b",
+    "table": "dff35afcc9d62048fd72c4b184cf2727c4b58d607a65b39e971aa028f1016ef4",
+    "decoder": "4845094f1679d9f23b9530c368fb670b10ac465ad14657939a8a36ba1d0bbef5",
+    "states": "native_sign_amplitudes=160"
+  },
+  {
+    "name": "BasketballDrill_s192_q22",
+    "stream": "6bf198d4acf8d4bff1a44fff5280335b99dac60c979db827bb34eaed7af943c5",
+    "table": "dff35afcc9d62048fd72c4b184cf2727c4b58d607a65b39e971aa028f1016ef4",
+    "decoder": "4845094f1679d9f23b9530c368fb670b10ac465ad14657939a8a36ba1d0bbef5",
+    "states": "native_sign_amplitudes=188"
+  },
+  {
+    "name": "RaceHorsesC_s128_q27",
+    "stream": "334ddaf2f02274e92938fc5e3cc5b3e5d620f13249dd2908ae8f292684f4a76c",
+    "table": "dff35afcc9d62048fd72c4b184cf2727c4b58d607a65b39e971aa028f1016ef4",
+    "decoder": "4845094f1679d9f23b9530c368fb670b10ac465ad14657939a8a36ba1d0bbef5",
+    "states": "native_sign_amplitudes=162"
+  },
+  {
+    "name": "KristenAndSara_s256_q37",
+    "stream": "edc9d1acc2ee702c4dc1568e5d1a3557ed2d12bad70bf611a96d523ae359e259",
+    "table": "dff35afcc9d62048fd72c4b184cf2727c4b58d607a65b39e971aa028f1016ef4",
+    "decoder": "4845094f1679d9f23b9530c368fb670b10ac465ad14657939a8a36ba1d0bbef5",
+    "states": "native_sign_amplitudes=133"
+  },
+  {
+    "name": "PartyScene_s464_q37",
+    "stream": "2c688e414603116158fd31ce428b8e2c99dddc95bd3a900c4be60ce1dc0a3079",
+    "table": "dff35afcc9d62048fd72c4b184cf2727c4b58d607a65b39e971aa028f1016ef4",
+    "decoder": "4845094f1679d9f23b9530c368fb670b10ac465ad14657939a8a36ba1d0bbef5",
+    "states": "native_sign_amplitudes=187"
+  },
+  {
+    "name": "Johnny_s560_q22",
+    "stream": "3f9cb57fdde6db95abcc6e8910062a8f4e68c3ac600584fa4c49c20ae2c3b81b",
+    "table": "dff35afcc9d62048fd72c4b184cf2727c4b58d607a65b39e971aa028f1016ef4",
+    "decoder": "4845094f1679d9f23b9530c368fb670b10ac465ad14657939a8a36ba1d0bbef5",
+    "states": "native_sign_amplitudes=155"
+  }
+]
