@@ -1,0 +1,788 @@
+{
+  "branch": "codex/ts-predictor-retrained-cabac",
+  "parent": "0770d014ab8a86322d9021fbba8858441701eb43",
+  "codec_commit": "e25ebd60e3df3680aa1dcb394b9f1078ea0d84da",
+  "source_git_tree": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "standalone_build_framework_commit": "57cff82d05657681e6ea644447fcb8a72bef791d",
+  "reference_archive": {
+    "archive": "source_HHI_Next10_BugFix_retrainCABAC.zip",
+    "sha256": "e2fdb49ae52aca75b1f9973ef2ff2758db78ad2bc65959243887a55dd9986f36",
+    "source_files": 323,
+    "changed_vs_57cff82": [
+      "Lib/CommonLib/Buffer.cpp",
+      "Lib/CommonLib/Buffer.h",
+      "Lib/CommonLib/Contexts.inl",
+      "Lib/CommonLib/DepQuant.cpp",
+      "Lib/CommonLib/InterPrediction.cpp",
+      "Lib/CommonLib/InterPrediction.h",
+      "Lib/CommonLib/TypeDef.h",
+      "Lib/CommonLib/UnitTools.cpp",
+      "Lib/CommonLib/UnitTools.h",
+      "Lib/CommonLib/x86/BufferX86.h",
+      "Lib/CommonLib/x86/InterpolationFilterX86.h",
+      "Lib/DecoderLib/CABACReader.cpp",
+      "Lib/DecoderLib/DecCu.cpp",
+      "Lib/DecoderLib/DecLib.cpp",
+      "Lib/EncoderLib/CABACWriter.cpp",
+      "Lib/EncoderLib/EncCu.cpp",
+      "Lib/EncoderLib/EncCu.h",
+      "Lib/EncoderLib/InterSearch.cpp",
+      "Lib/EncoderLib/IntraSearch.cpp"
+    ],
+    "recovered_files": {
+      "Lib/CommonLib/AlfFixedFilters.h": {
+        "bytes": 3950402,
+        "sha256": "2ef7b45f5c11a5e689dd4d63ac2ff7961aa4dfe3facff4b6b8dadd55f38706c7"
+      },
+      "Lib/CommonLib/RomLFNST.cpp": {
+        "bytes": 2913796,
+        "sha256": "3b128c8407bb2215433b790cdd6131be1fbd0dfbbb8d801f9ef119532645b218"
+      },
+      "Lib/CommonLib/RomMIPFilters.h": {
+        "bytes": 10795527,
+        "sha256": "8136daf000af0748db34d6cadbd39e7931bd1ae3f8ef95ce2eda44b3aae81493"
+      },
+      "Lib/CommonLib/RomNSPT.h": {
+        "bytes": 30151349,
+        "sha256": "858011335a007d73a32f522d4decc5fe7904674d63bf0598e92a69eb362a93e9"
+      },
+      "Lib/CommonLib/RomPDPFilters.h": {
+        "bytes": 10449468,
+        "sha256": "c9f0946f32e63d0b25aff8ea0b46fa85d0093e2218f7fb9ae7bed07be174fe71"
+      }
+    }
+  },
+  "build": {
+    "binaries": {
+      "reference": {
+        "EncoderApp": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+        "DecoderApp": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603"
+      },
+      "current": {
+        "EncoderApp": "5083587eaa7c92fd7c044f918de841d41f2be1c83c78b02dabac31795fd0cded",
+        "DecoderApp": "4ec83536271be6b70b7c5b5bbd16b62a6a32f454b001ee517b82be1c5eb2cf75"
+      },
+      "off": {
+        "EncoderApp": "3e5f7cceec2cbf179bf062e3f42d2ebb9285940102fa7444411215a8b3420a9d",
+        "DecoderApp": "df2f5ad9e806e6d8ac29e7bd4b22a5708fe6757e329e48f2445063bcb8d6b4ba"
+      }
+    },
+    "cmake": "cmake version 3.22.1",
+    "compiler": "c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0"
+  },
+  "preprocessor": {
+    "raw_table_sha256": "5727217405b10f60cbd792cdbe1bdef73a370f13c627bd708062b0f12a715f93",
+    "preprocessed_table_sha256": "12f53bfb77c483bf6f04ddc436f49f8ae7b759cbf5c295af731df318cd830f9c",
+    "table_registrations": 176,
+    "retrained_conditional_blocks": 170,
+    "retrained_rows": 3400,
+    "common_defines": {
+      "CABAC_RETRAINED_INIT": "1",
+      "JVET_TRANSSION_BUGFIX": "1",
+      "JVET_TRANSSION_AFFINE_ME_MVP_STATE_FIX": "1",
+      "JVET_TRANSSION_AFFINE_BCW_AMVR_RATE_FIX": "1",
+      "JVET_TRANSSION_DQ_REG_BIN_BUDGET_FIX": "1",
+      "JVET_TRANSSION_BDOF_SHARED_OPT": "1",
+      "JVET_TRANSSION_ZZH_TRMVF": "0",
+      "JVET_TRANSSION_ZZH_FAST_TM": "0",
+      "JVET_TRANSSION_ZZH_OBMC_DEC_OPT": "0",
+      "NNLF_USE_FLOAT": "0",
+      "ENABLE_POST_CFE_CHANGES": "0",
+      "ENABLE_CABAC_DUMP": "0",
+      "ENABLE_TRACING": "0"
+    },
+    "ts_build_modes": {
+      "reference": {
+        "master": null,
+        "disabled_selection_and_observation_macros": {}
+      },
+      "current": {
+        "master": "1",
+        "disabled_selection_and_observation_macros": {
+          "JVET_BJUT_TS_CONDITIONAL_MODE": "0",
+          "JVET_BJUT_TS_FIXED_DIRECTIONAL": "0",
+          "JVET_BJUT_TS_FIXED_GRADIENT": "0",
+          "JVET_BJUT_TS_FIXED_NOPRED": "0",
+          "JVET_BJUT_TS_R10_CACHE": "0",
+          "JVET_BJUT_TS_R10_MODE": "0",
+          "JVET_BJUT_TS_R11_MODE": "0",
+          "JVET_BJUT_TS_R12_MODE": "0",
+          "JVET_BJUT_TS_R13_MODE": "0",
+          "JVET_BJUT_TS_R14_MODE": "0",
+          "JVET_BJUT_TS_R15_ANALYSIS": "0",
+          "JVET_BJUT_TS_R15_MODE": "0",
+          "JVET_BJUT_TS_R15_STATS": "0",
+          "JVET_BJUT_TS_R2_MODE": "0",
+          "JVET_BJUT_TS_R3_MODE": "0",
+          "JVET_BJUT_TS_R4_MODE": "0",
+          "JVET_BJUT_TS_R5_MODE": "0",
+          "JVET_BJUT_TS_R6_MODE": "0",
+          "JVET_BJUT_TS_R7_MODE": "0",
+          "JVET_BJUT_TS_R7_SHADOW": "0",
+          "JVET_BJUT_TS_R8_MODE": "0",
+          "JVET_BJUT_TS_R9_MODE": "0",
+          "JVET_BJUT_TS_RATE_MODE": "0",
+          "JVET_BJUT_TS_RATE_SHADOW": "0",
+          "fgpmintraa1_2v0": "0",
+          "fgpmintraa1_2v2": "0",
+          "mod3_v2": "0",
+          "mod3_v2_sgpm": "0",
+          "mod3va": "0"
+        }
+      },
+      "off": {
+        "master": "0",
+        "disabled_selection_and_observation_macros": {
+          "JVET_BJUT_TS_CONDITIONAL_MODE": "0",
+          "JVET_BJUT_TS_FIXED_DIRECTIONAL": "0",
+          "JVET_BJUT_TS_FIXED_GRADIENT": "0",
+          "JVET_BJUT_TS_FIXED_NOPRED": "0",
+          "JVET_BJUT_TS_R10_CACHE": "0",
+          "JVET_BJUT_TS_R10_MODE": "0",
+          "JVET_BJUT_TS_R11_MODE": "0",
+          "JVET_BJUT_TS_R12_MODE": "0",
+          "JVET_BJUT_TS_R13_MODE": "0",
+          "JVET_BJUT_TS_R14_MODE": "0",
+          "JVET_BJUT_TS_R15_ANALYSIS": "0",
+          "JVET_BJUT_TS_R15_MODE": "0",
+          "JVET_BJUT_TS_R15_STATS": "0",
+          "JVET_BJUT_TS_R2_MODE": "0",
+          "JVET_BJUT_TS_R3_MODE": "0",
+          "JVET_BJUT_TS_R4_MODE": "0",
+          "JVET_BJUT_TS_R5_MODE": "0",
+          "JVET_BJUT_TS_R6_MODE": "0",
+          "JVET_BJUT_TS_R7_MODE": "0",
+          "JVET_BJUT_TS_R7_SHADOW": "0",
+          "JVET_BJUT_TS_R8_MODE": "0",
+          "JVET_BJUT_TS_R9_MODE": "0",
+          "JVET_BJUT_TS_RATE_MODE": "0",
+          "JVET_BJUT_TS_RATE_SHADOW": "0",
+          "fgpmintraa1_2v0": "0",
+          "fgpmintraa1_2v2": "0",
+          "mod3_v2": "0",
+          "mod3_v2_sgpm": "0",
+          "mod3va": "0"
+        }
+      }
+    }
+  },
+  "role_names": {
+    "ref": "unmodified uploaded source",
+    "ts": "branch default Current",
+    "off": "branch with only TS master macro set to zero"
+  },
+  "input_bit_depth": 8,
+  "internal_bit_depth": 10,
+  "temporal_subsample_ratio": 1,
+  "sei_decoded_picture_hash": 1,
+  "cases": [
+    {
+      "configuration": "AI",
+      "sequence": "BasketballDrill",
+      "nominal_qp": 22,
+      "frames": 1,
+      "input_file": "classC/BasketballDrill_832x480_50.yuv",
+      "input_sha256": "4fe5d4974c442a3da5387c4083b9bec08302413d0774e01c419b4f3850f64803",
+      "config_sha256": {
+        "cfg/encoder_intra_nx2High.cfg": "b8ddfadfc3ab93006c68de1f8f44b2d9a02cee3ca44794d1206e406f2c92c16a",
+        "cfg/per-sequence/BasketballDrill.cfg": "c313e281a30014399f73af268515f5e23516b62fd805cc30db674a19785aa79e"
+      },
+      "stream_bytes": 40468,
+      "stream_sha256": {
+        "ref": "d9312ee79417f9352fb6363e9b2506cc8da51e86a0752589ae3fbd2703d21c78",
+        "ts": "d9312ee79417f9352fb6363e9b2506cc8da51e86a0752589ae3fbd2703d21c78",
+        "off": "d9312ee79417f9352fb6363e9b2506cc8da51e86a0752589ae3fbd2703d21c78"
+      },
+      "dec01_anchor_bytes": 40679,
+      "dec01_anchor_sha256": "b5c6aef96ee3342431825bf8f4175d3fd5c74166c0ba9305d5e3ac30a8c00a9f",
+      "encoded_frames": [
+        {
+          "poc": 0,
+          "slice_type": "I",
+          "actual_qp": 22,
+          "bits": 323280,
+          "hex_psnr_yuv": [
+            "40459ffd663b3dba",
+            "4046aaad75386bca",
+            "40477d771024bc38"
+          ],
+          "md5_yuv": [
+            "9df729377fa4fc19a7225d2272da6300",
+            "9a11f1f7bb3edafbab2d1a624f1d7966",
+            "54c16df12cb0c291b198532d2e1810d2"
+          ]
+        }
+      ],
+      "decode_checks": [
+        {
+          "decoder": "ts",
+          "stream_from": "ref",
+          "exit_code": 0,
+          "sei_ok_pocs": [
+            0
+          ],
+          "error": null
+        },
+        {
+          "decoder": "ref",
+          "stream_from": "ts",
+          "exit_code": 0,
+          "sei_ok_pocs": [
+            0
+          ],
+          "error": null
+        },
+        {
+          "decoder": "off",
+          "stream_from": "ref",
+          "exit_code": 0,
+          "sei_ok_pocs": [
+            0
+          ],
+          "error": null
+        },
+        {
+          "decoder": "ref",
+          "stream_from": "off",
+          "exit_code": 0,
+          "sei_ok_pocs": [
+            0
+          ],
+          "error": null
+        }
+      ],
+      "config_git_lf_sha256": {
+        "cfg/encoder_intra_nx2High.cfg": "b8ddfadfc3ab93006c68de1f8f44b2d9a02cee3ca44794d1206e406f2c92c16a",
+        "cfg/per-sequence/BasketballDrill.cfg": "f5692f4421014fc918c66649be6c2d51b0c3b0aba50b7e3597554396a354c3c9"
+      },
+      "repeat_encoding_identical": true
+    },
+    {
+      "configuration": "LB",
+      "sequence": "BasketballPass",
+      "nominal_qp": 27,
+      "frames": 5,
+      "input_file": "classD/BasketballPass_416x240_50.yuv",
+      "input_sha256": "629671d615902dcca0632c3bbdbd7be6f1c339f80b30834dc325904e0da628ba",
+      "config_sha256": {
+        "cfg/encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+        "cfg/per-sequence/BasketballPass.cfg": "4313cf81b0c57b4cc4915d7535cee2fabf0c4cfbdc26bb7e0cc8c47e117faf38"
+      },
+      "stream_bytes": 10094,
+      "stream_sha256": {
+        "ref": "1d37a72e65c8b0485adad0fbd0b7447d8cde858322dd84a16530e18c3e8cd279",
+        "ts": "1d37a72e65c8b0485adad0fbd0b7447d8cde858322dd84a16530e18c3e8cd279",
+        "off": "1d37a72e65c8b0485adad0fbd0b7447d8cde858322dd84a16530e18c3e8cd279"
+      },
+      "dec01_anchor_bytes": 10053,
+      "dec01_anchor_sha256": "65ae9c64e7eb1e0a92fbfdc86f2bb99ca6823f948a4cd66b41fcfd52fdcec35a",
+      "encoded_frames": [
+        {
+          "poc": 0,
+          "slice_type": "I",
+          "actual_qp": 26,
+          "bits": 62800,
+          "hex_psnr_yuv": [
+            "40448f27c3f07c06",
+            "404601d5589f2b55",
+            "40462e47cf57b7dc"
+          ],
+          "md5_yuv": [
+            "bac2d103032148093d24d4cc49d80f46",
+            "43c7f426b35908d0ae7bd4dfc6d1f1f4",
+            "3758d8c4935b6f7a4146712e1bfdd187"
+          ]
+        },
+        {
+          "poc": 1,
+          "slice_type": "B",
+          "actual_qp": 35,
+          "bits": 2608,
+          "hex_psnr_yuv": [
+            "404374a07018af19",
+            "4045c6862fa41822",
+            "4045b50b896c7e7a"
+          ],
+          "md5_yuv": [
+            "e74945a50a7b04b2d1702d7481315aeb",
+            "f300c8a949159edd0f5cfaa6b609add2",
+            "e9b09e00ad759e01815c7a7453f285b0"
+          ]
+        },
+        {
+          "poc": 2,
+          "slice_type": "B",
+          "actual_qp": 33,
+          "bits": 4816,
+          "hex_psnr_yuv": [
+            "404377cec7d01038",
+            "404590f95e4a91a7",
+            "40454afc3e0e7d56"
+          ],
+          "md5_yuv": [
+            "c77bbcec26ea3e8f9ccc3a74b758b4c7",
+            "e5a270194c369f32a0abd0e4843fce93",
+            "d087d11919f28296443f5f7daff9d792"
+          ]
+        },
+        {
+          "poc": 3,
+          "slice_type": "B",
+          "actual_qp": 35,
+          "bits": 2864,
+          "hex_psnr_yuv": [
+            "4042fb2f914a7a3a",
+            "40454d95dd8d74aa",
+            "4044fbf38e9119b6"
+          ],
+          "md5_yuv": [
+            "45fe3d3c8af236f2787e1b6d29a16b2b",
+            "038e057866fe6d9a70a363c9adaef379",
+            "68a32803be244dab88aa125fc4c16c12"
+          ]
+        },
+        {
+          "poc": 4,
+          "slice_type": "B",
+          "actual_qp": 33,
+          "bits": 5344,
+          "hex_psnr_yuv": [
+            "40434321adaa379a",
+            "40454ab6fad5c341",
+            "4044eff37093a3e0"
+          ],
+          "md5_yuv": [
+            "43d20995ca3ca132a87650c6b0bc20b5",
+            "a654deb007392e231220a0b9f1d75f17",
+            "75fe3df14272852f87b6b00c5990fcfc"
+          ]
+        }
+      ],
+      "decode_checks": [
+        {
+          "decoder": "ts",
+          "stream_from": "ref",
+          "exit_code": 0,
+          "sei_ok_pocs": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "error": null
+        },
+        {
+          "decoder": "ref",
+          "stream_from": "ts",
+          "exit_code": 0,
+          "sei_ok_pocs": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "error": null
+        },
+        {
+          "decoder": "off",
+          "stream_from": "ref",
+          "exit_code": 0,
+          "sei_ok_pocs": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "error": null
+        },
+        {
+          "decoder": "ref",
+          "stream_from": "off",
+          "exit_code": 0,
+          "sei_ok_pocs": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "error": null
+        }
+      ],
+      "config_git_lf_sha256": {
+        "cfg/encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+        "cfg/per-sequence/BasketballPass.cfg": "ed617993566583cecc7462e72f4bc2c3d3866bbbd8431e3b7da577ebe5d8c182"
+      },
+      "repeat_encoding_identical": true
+    },
+    {
+      "configuration": "RA",
+      "sequence": "RaceHorses",
+      "nominal_qp": 32,
+      "frames": 5,
+      "input_file": "classD/RaceHorses_416x240_30.yuv",
+      "input_sha256": "7acc40cf8de083b465035eb2b2baf1dd4ee3ae49fbe4b143eeaf2e9677f054bb",
+      "config_sha256": {
+        "cfg/encoder_randomaccess_nx2High.cfg": "405400d758d6b5c5022beb9638f6510b663cb7bccc80949861c0684eb8adf5f4",
+        "cfg/per-class/classD_randomaccess.cfg": "88dbfe2dc51bc941be0eade3a83a99b659379ba0aee107fd18145af11a0941b4",
+        "cfg/per-sequence/RaceHorses.cfg": "198b1eaee408ec1fea1251f924cd4892756147fad250f087bee8472a662bbb0d"
+      },
+      "stream_bytes": 12179,
+      "stream_sha256": {
+        "ref": "fead525607287d4575cfa0a689aeb6d476ccc210103726c116111034b37d08e8",
+        "ts": "fead525607287d4575cfa0a689aeb6d476ccc210103726c116111034b37d08e8",
+        "off": "fead525607287d4575cfa0a689aeb6d476ccc210103726c116111034b37d08e8"
+      },
+      "dec01_anchor_bytes": 12228,
+      "dec01_anchor_sha256": "57e93d55dc4378920904cfe6d5e6c28e42008a3e1aea622c3fb4a4b0fc20ac7d",
+      "encoded_frames": [
+        {
+          "poc": 0,
+          "slice_type": "I",
+          "actual_qp": 29,
+          "bits": 73120,
+          "hex_psnr_yuv": [
+            "40425c9e1025b84e",
+            "404366c9fc478ac6",
+            "4043cfcdc9fd7b42"
+          ],
+          "md5_yuv": [
+            "94dd81fb4a87f792b5b7175b20ed4964",
+            "bea2d47f0e2d581c2ee917d2fa0c2660",
+            "344dccb4c905c41a9950dcfa98c30b98"
+          ]
+        },
+        {
+          "poc": 4,
+          "slice_type": "B",
+          "actual_qp": 38,
+          "bits": 12488,
+          "hex_psnr_yuv": [
+            "4040653ab3a92f35",
+            "40426618b02b9a61",
+            "4042c995f2c7b792"
+          ],
+          "md5_yuv": [
+            "0d51256c4bdc3b9b3d4b02977cd9ceb3",
+            "04551525f4b2698e768f59f8a265b623",
+            "63ce39d0931e0ef2800d7922585757ff"
+          ]
+        },
+        {
+          "poc": 2,
+          "slice_type": "B",
+          "actual_qp": 40,
+          "bits": 4688,
+          "hex_psnr_yuv": [
+            "40404e14c7099844",
+            "4042b8badec3cea2",
+            "40431d14e5bf39ad"
+          ],
+          "md5_yuv": [
+            "a785523077f196c549864e7e37ceb5fe",
+            "76872dd4be03f9de21021b28baec5320",
+            "8f465a270783cb28458b9ac3e8e60a61"
+          ]
+        },
+        {
+          "poc": 1,
+          "slice_type": "B",
+          "actual_qp": 41,
+          "bits": 2488,
+          "hex_psnr_yuv": [
+            "4040983571968e45",
+            "4042e686779d7aa9",
+            "404360783d683121"
+          ],
+          "md5_yuv": [
+            "8d1fb836e5c0749868dec41e8e096333",
+            "5dfeca560f2c22b4028b63c7b029e3a3",
+            "902ad755fdebfe5e591cca62df42d95f"
+          ]
+        },
+        {
+          "poc": 3,
+          "slice_type": "B",
+          "actual_qp": 41,
+          "bits": 2328,
+          "hex_psnr_yuv": [
+            "404013448e0929d6",
+            "4042868b7179f16d",
+            "4042e18b95f31022"
+          ],
+          "md5_yuv": [
+            "3cc7404d1ca60c29ee8237f7e74b662b",
+            "246a0d23c10beb5913f144a9752798ea",
+            "5e7676b1ecaab213924cd5bde4f18178"
+          ]
+        }
+      ],
+      "decode_checks": [
+        {
+          "decoder": "ts",
+          "stream_from": "ref",
+          "exit_code": 0,
+          "sei_ok_pocs": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "error": null
+        },
+        {
+          "decoder": "ref",
+          "stream_from": "ts",
+          "exit_code": 0,
+          "sei_ok_pocs": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "error": null
+        },
+        {
+          "decoder": "off",
+          "stream_from": "ref",
+          "exit_code": 0,
+          "sei_ok_pocs": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "error": null
+        },
+        {
+          "decoder": "ref",
+          "stream_from": "off",
+          "exit_code": 0,
+          "sei_ok_pocs": [
+            0,
+            4,
+            2,
+            1,
+            3
+          ],
+          "error": null
+        }
+      ],
+      "config_git_lf_sha256": {
+        "cfg/encoder_randomaccess_nx2High.cfg": "405400d758d6b5c5022beb9638f6510b663cb7bccc80949861c0684eb8adf5f4",
+        "cfg/per-class/classD_randomaccess.cfg": "a622484b22a6af24c5b9623cd482393a0c46b1cb60224f3a88ca06465451cf2e",
+        "cfg/per-sequence/RaceHorses.cfg": "965ce3c85629ca0ee85d494ea0db8ce566cafc410ea3fc4b6efa27c4b82a491e"
+      },
+      "repeat_encoding_identical": true
+    },
+    {
+      "configuration": "LP",
+      "sequence": "BlowingBubbles",
+      "nominal_qp": 37,
+      "frames": 3,
+      "input_file": "classD/BlowingBubbles_416x240_50.yuv",
+      "input_sha256": "752d490a975dfa16e1c96fd9116f56a7d109410b66df192a57124227c846d83d",
+      "config_sha256": {
+        "cfg/encoder_lowdelay_P_nx2High.cfg": "83c828a1c5d2e59fe20aed3187aab1e6f849f1dbfeb255f79ef677392eb6ea5c",
+        "cfg/per-sequence/BlowingBubbles.cfg": "c551f01a39ced027da0bc6dc661119137168ad4071737d4c4130c71b9d57dcc6"
+      },
+      "stream_bytes": 4819,
+      "stream_sha256": {
+        "ref": "97f746d2606ca1b323c0d7dc49c8da6c0430336e6e32e66514c9ddea56986f7a",
+        "ts": "97f746d2606ca1b323c0d7dc49c8da6c0430336e6e32e66514c9ddea56986f7a",
+        "off": "97f746d2606ca1b323c0d7dc49c8da6c0430336e6e32e66514c9ddea56986f7a"
+      },
+      "dec01_anchor_bytes": 4824,
+      "dec01_anchor_sha256": "ee14cff322f5efcebed10c9331045bb1180b424ec106495383b259327986a4ec",
+      "encoded_frames": [
+        {
+          "poc": 0,
+          "slice_type": "I",
+          "actual_qp": 36,
+          "bits": 34904,
+          "hex_psnr_yuv": [
+            "404010e8087dec0d",
+            "40419ceaa122f25b",
+            "40429f58719b55ad"
+          ],
+          "md5_yuv": [
+            "f0c4349903ac70b3522602097128d016",
+            "e28e34bf707fbd3c74a78dabf659ab95",
+            "594836c2322b30728fa9d644c72f6a8c"
+          ]
+        },
+        {
+          "poc": 1,
+          "slice_type": "P",
+          "actual_qp": 45,
+          "bits": 968,
+          "hex_psnr_yuv": [
+            "403f0307afc250ce",
+            "40417dde6fd78b72",
+            "404285bcf0ad9d72"
+          ],
+          "md5_yuv": [
+            "ab4d4e4f862ae371b4d93db3e5078040",
+            "a749767b61dfb9edc3c7107a91ffe253",
+            "5c87b4373ab54ac9f02cba6e3587c54f"
+          ]
+        },
+        {
+          "poc": 2,
+          "slice_type": "P",
+          "actual_qp": 44,
+          "bits": 1288,
+          "hex_psnr_yuv": [
+            "403e7313162df477",
+            "40417d81ef7f9fcb",
+            "4042730ef4e10b99"
+          ],
+          "md5_yuv": [
+            "125822e0852b072a5c51afa13f821573",
+            "81d14f27a08923489c41727b75d27364",
+            "5f5d5830ab10686f18771e2df5e159ff"
+          ]
+        }
+      ],
+      "decode_checks": [
+        {
+          "decoder": "ref",
+          "stream_from": "ref",
+          "exit_code": 1,
+          "sei_ok_pocs": [
+            0
+          ],
+          "error": "coding_tree: Got an invalid split!"
+        },
+        {
+          "decoder": "ref",
+          "stream_from": "ts",
+          "exit_code": 1,
+          "sei_ok_pocs": [
+            0
+          ],
+          "error": "coding_tree: Got an invalid split!"
+        },
+        {
+          "decoder": "ref",
+          "stream_from": "off",
+          "exit_code": 1,
+          "sei_ok_pocs": [
+            0
+          ],
+          "error": "coding_tree: Got an invalid split!"
+        },
+        {
+          "decoder": "ts",
+          "stream_from": "ref",
+          "exit_code": 1,
+          "sei_ok_pocs": [
+            0
+          ],
+          "error": "coding_tree: Got an invalid split!"
+        },
+        {
+          "decoder": "ts",
+          "stream_from": "ts",
+          "exit_code": 1,
+          "sei_ok_pocs": [
+            0
+          ],
+          "error": "coding_tree: Got an invalid split!"
+        },
+        {
+          "decoder": "ts",
+          "stream_from": "off",
+          "exit_code": 1,
+          "sei_ok_pocs": [
+            0
+          ],
+          "error": "coding_tree: Got an invalid split!"
+        },
+        {
+          "decoder": "off",
+          "stream_from": "ref",
+          "exit_code": 1,
+          "sei_ok_pocs": [
+            0
+          ],
+          "error": "coding_tree: Got an invalid split!"
+        },
+        {
+          "decoder": "off",
+          "stream_from": "ts",
+          "exit_code": 1,
+          "sei_ok_pocs": [
+            0
+          ],
+          "error": "coding_tree: Got an invalid split!"
+        },
+        {
+          "decoder": "off",
+          "stream_from": "off",
+          "exit_code": 1,
+          "sei_ok_pocs": [
+            0
+          ],
+          "error": "coding_tree: Got an invalid split!"
+        }
+      ],
+      "config_git_lf_sha256": {
+        "cfg/encoder_lowdelay_P_nx2High.cfg": "83c828a1c5d2e59fe20aed3187aab1e6f849f1dbfeb255f79ef677392eb6ea5c",
+        "cfg/per-sequence/BlowingBubbles.cfg": "49afabfa74df4d35c289d16a92efe793cf9fdd8c50047341891b26e4fd0b33d4"
+      },
+      "repeat_encoding_identical": true
+    }
+  ],
+  "lp_controls": [
+    {
+      "side": "ref",
+      "temp_cabac": 0,
+      "bytes": 4819,
+      "sha256": "6cd0df1aee47ca828439dc93d10243fe7bad466e83b06974c6412d435f20c43e",
+      "decoded_rc": 1,
+      "oks": 1,
+      "error": "Got an invalid split!"
+    },
+    {
+      "side": "ts",
+      "temp_cabac": 0,
+      "bytes": 4819,
+      "sha256": "6cd0df1aee47ca828439dc93d10243fe7bad466e83b06974c6412d435f20c43e",
+      "decoded_rc": 1,
+      "oks": 1,
+      "error": "Got an invalid split!"
+    },
+    {
+      "side": "off",
+      "temp_cabac": 0,
+      "bytes": 4819,
+      "sha256": "6cd0df1aee47ca828439dc93d10243fe7bad466e83b06974c6412d435f20c43e",
+      "decoded_rc": 1,
+      "oks": 1,
+      "error": "Got an invalid split!"
+    },
+    {
+      "side": "dec01",
+      "temp_cabac": 1,
+      "bytes": 4824,
+      "sha256": "ee14cff322f5efcebed10c9331045bb1180b424ec106495383b259327986a4ec",
+      "decoded_rc": 1,
+      "oks": 1,
+      "error": "Got an invalid split!"
+    }
+  ],
+  "standalone_checks": {
+    "original_error_in_early_archive": "5 truncated tables, superseded by complete archive",
+    "AI_LB_RA_roundtrip_exit": 0,
+    "LP_encoding_only_exit": 0,
+    "LP_strict_roundtrip_exit": 1,
+    "LP_reference_self_decode": "POC 0 passed SEI, invalid split on the first P picture"
+  }
+}

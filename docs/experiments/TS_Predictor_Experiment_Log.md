@@ -1,12 +1,16 @@
 # TS predictor 实验记录
 
-最后更新于 2026-12-09。这是本项目 TS predictor 研究的统一实验台账。
+最后更新于 2026-12-11。这是本项目 TS predictor 研究的统一实验台账。
 后续实验在本文件追加和更新，不另建互相冲突的总记录。
 
 仅数值查询见 [实验结果台账](TS_Predictor_Results_Ledger.md) 和 [逐序列/逐 QP 明细](results/README.md)：记录码率、PSNR 与 BD-rate，不含分析。
 本文件继续记录实验过程、来源核验、分析与决策；收到新结果时同步更新结果台账。
 
 
+
+## 2026-12-11 · 重训练 CABAC 基线
+
+从 `0770d01` 建立分支 `codex/ts-predictor-retrained-cabac`，19 个上游改动文件合入 `e25ebd6`。先从正确 ZIP 的 323 个文件独立编译，再在项目默认 Current 和 TS 总开关为 0 的两种构建上复验。三个编码器在 AI、低延迟 B、RA、低延迟 P 合计 14 帧的完整码流和逐帧 RD 均一致。前三组四个交叉解码方向的 SEI 校验共 44/44 通过。低延迟 P 的 BlowingBubbles QP37 在上传版自解及所有交叉组合中均于首个 P 图像报 invalid split，12 月 1 日基线也可复现。后续重训练版本使用自身 Current 对照。[验收记录](TS_Predictor_Retrained_CABAC_Anchor_20261211.md) · [逐 POC 证据](results/retrained_cabac_anchor_20261211.json)
 
 ## 2026-12-09 · RE3 首次回传与原七组 B 更新
 
