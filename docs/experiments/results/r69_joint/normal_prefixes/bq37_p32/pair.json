@@ -1,0 +1,23 @@
+{
+  "scope": "prefix of two normal full encoders, each independently decoded",
+  "frames": 32,
+  "plan": "696ddaa47b2a8f4e1b2e228a42f60435727cfd2f5d5fe7adb0b934274b33af64",
+  "name": "BQMall",
+  "qp": 37,
+  "anchor_capture": "13fb06eb5706685ec3ca1b475eae39b28ff928712505263b9d08408d19e13893",
+  "candidate": {
+    "stage_plan": "a90c8a030edc4bbc84a89006c47d5e9f832308ebe8e080bd25695f32e8150f58",
+    "observed_pid": 3915,
+    "boot": "3fc72e58-7674-430f-8816-407de762543d"
+  },
+  "candidate_decoder": "d05d4eea6285cf62ac0d961c8cc47771ba6ab6733599620c58a61380ef51b4fb",
+  "normal_stream": "04d2592d0dd2c0ff8248b65d4fd1343fd2416a4533a2dd881144cd0d7de0a85e",
+  "mirror_stream": "04d2592d0dd2c0ff8248b65d4fd1343fd2416a4533a2dd881144cd0d7de0a85e",
+  "native_qualities_and_md5_identical": 32,
+  "native_rate_delta_bits": -152,
+  "native_anchor_bits": 234496,
+  "native_rate_delta_pct": -0.06481986899563319,
+  "file_delta_bits": -152,
+  "raw_outputs": "/home/zhy/HHI/HHI_TS_decoder_r20/runs/ts_full_prefix_pairs/full_BQMall_q37_p32/pair_8kqsjxxn",
+  "formal_full_points": 0
+}

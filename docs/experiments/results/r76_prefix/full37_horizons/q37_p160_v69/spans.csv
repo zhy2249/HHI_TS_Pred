@@ -1,0 +1,7 @@
+source_kind,sequence,qp,native_start,native_horizon,prefix_frames,first_poc,exclusive_end,actual_anchor_bits,wire_delta_bits,fixed_q_J_pct,independently_decoded,formal_full_points
+prefix_of_full_normal_reference,BQMall,37,0,600,160,0,160,960512,-920,-0.09578224946695096,160,0
+prefix_of_full_normal_reference,BQMall,37,0,600,160,0,32,234496,-152,-0.06481986899563319,160,0
+prefix_of_full_normal_reference,BQMall,37,0,600,160,32,64,198904,-120,-0.06033061175240317,160,0
+prefix_of_full_normal_reference,BQMall,37,0,600,160,64,96,189576,-232,-0.12237836012997426,160,0
+prefix_of_full_normal_reference,BQMall,37,0,600,160,96,128,177216,-224,-0.12639942217407008,160,0
+prefix_of_full_normal_reference,BQMall,37,0,600,160,128,160,160320,-192,-0.11976047904191617,160,0

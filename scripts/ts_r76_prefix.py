@@ -99,7 +99,34 @@ def source(args):
     job=next(j for j in plan['planned_commands'] if (j['name'],j['qp'],j['role'])==key);arm=root/key[0]/f'qp{key[1]}'/key[2]
     active=actual_processes(root,plan).get(key);sealed=False
     completed=list(arm.glob('attempt_*/encode_done.json'))
-    if completed:
+    if getattr(args,'interrupted_stage',None):
+        step=args.interrupted_stage.resolve();stream=step/'stream.bin';log=step/'encode.log'
+        if step.parent.parent!=arm or not step.name.startswith('encode_') or not step.parent.name.startswith('attempt_'):
+            raise ValueError('stage is outside the registered reference arm')
+        manifest=sha(planfile)
+        identity=json.loads((step.parent/'identity.json').read_text())
+        if identity!=dict(plan_sha=manifest,name=key[0],qp=key[1],role=key[2]):
+            raise ValueError('interrupted attempt does not match this full plan')
+        actual=json.loads((step/'plan.json').read_text());cmd=list(job['encode']);cmd[cmd.index('-b')+1]=str(stream)
+        if cmd!=actual['command'] or actual['environment']!=job['tool_environment'] or actual['cwd']!=job['cwd']:
+            raise ValueError('interrupted official command or environment changed')
+        seq=plan['sequences'][key[0]]
+        inputs=[(cmd[0],plan['programs']['reference']['EncoderApp']),(seq['source'],seq['source_sha']),
+                (seq['sequence_cfg'],seq['cfg_sha']),(plan['common_cfg'],plan['common_sha'])]
+        if any(sha(Path(path))!=digest for path,digest in inputs):
+            raise ValueError('interrupted source, binary or configuration identity changed')
+        old_boot=actual.get('boot_id');proof=dict(stage_plan=sha(step/'plan.json'),attempt=sha(step.parent/'identity.json'))
+        if args.observation:
+            observed=json.loads(args.observation.read_text())
+            witnesses=[v for v in observed['observed'] if v.get('stream')==str(stream) and v.get('stage')=='encode'
+                       and v.get('source_binary')==inputs[0][1] and (v['name'],v['qp'],v['role'])==key]
+            if len(witnesses)!=1 or observed['plan']!=manifest or old_boot not in (None,observed['boot_id']):
+                raise ValueError('saved live observation does not identify this encoding')
+            old_boot=observed['boot_id'];proof['live_observation']=sha(args.observation)
+        if not old_boot or old_boot==Path('/proc/sys/kernel/random/boot_id').read_text().strip() or (active and active['stream']==str(stream)):
+            raise ValueError('archival prefix requires an identified, ended kernel session')
+        proof.update(interrupted_boot=old_boot,archived_stream=sha(stream),archived_log=sha(log))
+    elif completed:
         if len(completed)!=1:raise ValueError('ambiguous signed full encoding')
         record=json.loads(completed[0].read_text());base=completed[0].parent;stream=base/record['stream'];log=base/record['log'];sealed=True
         if sha(stream)!=record['files'][record['stream']] or sha(log)!=record['files'][record['log']]:raise ValueError('signed native full source changed')
@@ -199,11 +226,15 @@ def measure(a,label):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--window',help='registered independent 32/64-picture reference instead of a formal job')
+    p.add_argument('--interrupted-stage',type=Path,help='recover only hash-closed pictures from an identified prior-boot formal stage')
+    p.add_argument('--observation',type=Path,help='saved live process observation when the prior stage predates boot-ID registration')
     p.add_argument('--from-capture',help='reuse a previously signed original snapshot after the encoder exits')
     p.add_argument('--name');p.add_argument('--qp',type=int);p.add_argument('--frames',type=int);p.add_argument('--version',type=int,choices=(69,72),default=69)
     p.add_argument('--work',type=Path,default=ROOT/'runs/ts_r76');p.add_argument('--root',type=Path,default=ROOT/'runs/ts_r69_full_validation')
     p.add_argument('--keep-segments',action='store_true',help='keep temporary substreams even for long compact captures')
     p.add_argument('--compare');p.add_argument('--compact',type=Path);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
+    if a.interrupted_stage and (a.window or a.from_capture) or a.observation and not a.interrupted_stage:
+        p.error('archival source and observation must identify one formal stage')
     if a.from_capture:
         if Path(a.from_capture).name!=a.from_capture:raise ValueError('invalid capture name')
         measure(a,a.from_capture);return

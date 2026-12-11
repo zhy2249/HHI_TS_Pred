@@ -8,6 +8,10 @@ Lean 规格在已验证的 NAL token 上计数。已找到的第 k 个闭合哈�
 
 BQMall 完整编码起点的 QP37，R69 在 POC 0–31 与 32–63 各少 152 和 120 位；64 帧合计少 272 位，J −0.06276%。R72 的同两个区间少 176 和 184 位。QP32 的首 32 帧 R69 少 592 位，J −0.13531%。三者均经对应正常 DecoderApp 逐图验证相同重建。后续以真实完整候选 EncoderApp 的同前缀进行独立复核。[R69 连续 QP37](results/r76_prefix/full37_p64/spans.csv) · [R72 同输入](results/r76_prefix/compact72_37_p64/spans.csv) · [R69 连续 QP32](results/r76_prefix/full32_p32/spans.csv)
 
+## 正常双端与恢复的前缀
+
+第二次主机重启后，回到带正式计划指纹的旧阶段，对其物理字节、已闭合的图片哈希、原生编码日志及独立 DecoderApp 重做检查。BQMall QP37 前 160 帧少 920 位，五段连续 32 帧分别少 152、120、232、224、192 位。QP32 前 96 帧少 1,448 位，QP27 首 32 帧少 1,560 位。另取正在正常运行、从第 0 帧开始的 R69 EncoderApp，首 32 帧 QP37 的完整字节与独立算术重放一致，逐分量十六进制 PSNR 及两个正常解码器的重建一致。归档表原列名 fixed_q_J_pct 的分母是原生图像位数，公式为 100×ΣΔR/ΣR₀。固定重建时单图 ΔJ/λ=ΔR；该百分数没有以 ΣJ₀ 为分母。[QP37 连续 160 帧](results/r76_prefix/full37_horizons/q37_p160_v69/spans.csv) · [QP32 连续 96 帧](results/r76_prefix/full32_horizons/q32_p96_v69/spans.csv) · [QP27 首 32 帧](results/r76_prefix/full27_horizons/q27_p32_v69/spans.csv) · [两个正常编码器的首段](results/r69_joint/normal_prefixes/bq37_p32/pair.json)
+
 ## 给脚本窗口的交接单
 
 1. ts_r76，原始正式输入来自固定 R69 全帧计划，J 数据独立保存在 runs/ts_r76。

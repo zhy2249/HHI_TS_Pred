@@ -1,0 +1,46 @@
+{
+  "training": [
+    "BasketballPass_s96_q27",
+    "BQSquare_s96_q27"
+  ],
+  "parameter_domain": "0, -1, +1, ... -64, +64; fixed decoder table; native row preserved on unknown",
+  "objectives": [
+    {
+      "kind": 0,
+      "side": 0,
+      "shift": 3,
+      "penalized_frac": 229417273
+    },
+    {
+      "kind": 1,
+      "side": 0,
+      "shift": -7,
+      "penalized_frac": 183288508
+    },
+    {
+      "kind": 1,
+      "side": 1,
+      "shift": 63,
+      "penalized_frac": 39809158
+    },
+    {
+      "kind": 2,
+      "side": 0,
+      "shift": -7,
+      "penalized_frac": 184051314
+    },
+    {
+      "kind": 2,
+      "side": 1,
+      "shift": 63,
+      "penalized_frac": 39208606
+    }
+  ],
+  "proof": "exact_native_regular_price_fits=5 histogram_cells=924 admissible_shifts=129",
+  "certificate": "5fbce64ba38e0de72f438360ad2ac3b4b316292020927a7f70e8aa1a942a20ce",
+  "sources": {
+    "docs/experiments/results/r80_temporal_rank/coverage": "d32b4ea3461fd6cc33c89726b610381075dde2f865c862c2cd46d890c981e6d6",
+    "docs/experiments/results/r80_temporal_rank/additional": "f9a53bdb1b2371d73c2f829074abae4e6e0cff0db6976e2193feb609c9db9dbe"
+  },
+  "conclusion_scope": "fixed-history integer fractional price, per-picture true rank checked; transport and full BD separate"
+}

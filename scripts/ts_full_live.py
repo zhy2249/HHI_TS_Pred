@@ -15,16 +15,29 @@ def actual_processes(root,plan):
         if not proc.name.isdecimal():continue
         try:
             args=[os.fsdecode(s) for s in (proc/'cmdline').read_bytes().split(b'\0') if s]
-            if not args or Path(args[0]).name not in ('EncoderApp','DecoderApp') or '-b' not in args:continue
-            stream=Path(args[args.index('-b')+1])
+            loader=(proc/'exe').resolve()
+            if args and Path(args[0]).name in ('EncoderApp','DecoderApp') and '-b' in args:
+                stream=Path(args[args.index('-b')+1]);prog=loader;app=Path(args[0]).name
+            elif loader.name=='mtcp_restart' and (proc/'comm').read_text().startswith('DMTCP:Encoder'):
+                descriptors=[p.resolve() for p in (proc/'fd').iterdir()]
+                streams=[p for p in descriptors if p.name=='stream.bin' and p.is_relative_to(root)]
+                if not streams:continue
+                if len(streams)!=1:raise ValueError('ambiguous restored encoder output')
+                stream=streams[0];app='EncoderApp';recipe=stream.parent/'checkpoints/recipe.json'
+                meta=json.loads(recipe.read_text());prog=Path(meta['command'][0])
+                mappings=[l.split(maxsplit=5) for l in (proc/'maps').read_text().splitlines()]
+                if (sha(loader)!=meta['toolchain']['bin/mtcp_restart'] or
+                        not any(len(m)==6 and 'x' in m[1] and m[5]==str(prog) and int(m[4])==prog.stat().st_ino for m in mappings) or
+                        stream.parent/'encode.log' not in descriptors):
+                    raise ValueError('restored process lacks its registered executable mapping or output descriptors')
+            else:continue
             if not stream.is_absolute():stream=(proc/'cwd').resolve()/stream
             try:relative=stream.relative_to(root)
             except ValueError:continue
             if len(relative.parts)<5:continue
             name,qp,role=relative.parts[:3]
             if role not in plan['programs'] or name not in plan['sequences']:continue
-            key=(name,int(qp.removeprefix('qp')),role);app=Path(args[0]).name
-            prog=(proc/'exe').resolve()
+            key=(name,int(qp.removeprefix('qp')),role)
             if prog not in program_hash:program_hash[prog]=sha(prog)
             if program_hash[prog]!=plan['programs'][role][app]:raise ValueError('live full worker has the wrong program')
             if key in found:raise ValueError('multiple live workers for one formal arm')

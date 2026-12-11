@@ -1,0 +1,13 @@
+{
+  "capture": "24d02f3d48f3d77ea4bd50aa38fecfb86c1e7974e195db9420fcf123a4807261",
+  "mirror": "b8cf001eddb028b1bad42a918157d1785638128881eb43bef151530bf455e15b",
+  "normal_decoder": "f05e2b8527c72714414925f3a248e83d1f4cfa816818233f84a50dcccbcfd114",
+  "model_tables": [
+    "c9e69471a3a1556299b0a6dc9b0bce4035efaaf8e113807f67c884b53403cbcc",
+    "7180f6917b7c06eed3b8deabee3fe0958939b8103483a21b450422080edb3e98"
+  ],
+  "matched_earlier_substreams": 0,
+  "active_stream": "2077a43fdfd0460a85388209ba5d31401f2a12ea5625a27d7908350ce96c6ca1",
+  "original": "6f7a7895ce257b5c2c27546c837b7f353d646024fb4255385abb9692008f6c63",
+  "formal_full_points": 0
+}

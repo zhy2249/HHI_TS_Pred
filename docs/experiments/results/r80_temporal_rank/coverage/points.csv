@@ -1,0 +1,9 @@
+name,native_picture_bits,ts_bins,known,raw_rank_disagree,eligible_cost,min_row_reduction,optimistic_frac_saving_pct
+BQSquare_s96_q27,326936,44800,11558,54,228097257,227565589,2.124192698530948
+BQMall_s256_q32,249056,830,0,0,0,0,0.0
+BasketballDrill_s192_q32,420352,4176,0,0,0,0,0.0
+FourPeople_s352_q27,506976,756,0,0,0,0,0.0
+PartyScene_s96_q27,1950496,74756,6571,43,140366038,140063772,0.21914462293140757
+RaceHorsesC_s128_q37,363552,2880,0,0,0,0,0.0
+Johnny_s192_q32,190784,158,0,0,0,0,0.0
+KristenAndSara_s256_q32,209168,2533,0,0,0,0,0.0

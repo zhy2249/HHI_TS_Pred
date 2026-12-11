@@ -10,6 +10,8 @@
 
 ## 连续正式前缀及原生状态
 
+R69 正常双端在 BQMall 全帧计划的 QP37 首 32 图逐字节复现算术预测，减少 152 位。R79 在正常接收器核验 28 项、960 图，正规写端另复现 BQSquare 32 帧。R80 在两条 D 训练流冻结概率表，26 个 C/E 复核窗测得整数分数位变化平均 −0.000572%，量化决策及重建相同。[R69 正常对照](results/r69_joint/normal_prefixes/bq37_p32/pair.json) · [R79 接收](results/r79_selector/received/identity.json) · [R80 成对费用](TS_Predictor_R80_Temporal_Rank.md)
+
 主机重启时没有完成的正式点已保存部分日志并恢复。四个完整短窗曲线现已核对，原生时间 CABAC 的真实入口/末态完全匹配，另建立已付信令的逐图价格分解。随包的源码/程序身份、真实长参考闭合前缀及完整作业回执分开。R69 仍为本地 600 帧正式验证版本。[状态与恢复](TS_Decoder_RD_Recovery.md) · [原生状态](TS_Predictor_R75_Context_History.md) · [长参考已闭合前缀](TS_Predictor_R76_Continuous_Prefix.md) · [字节帐目](TS_Predictor_R78_Arithmetic_Account.md)
 
 ## 直接保护的实发与时耗

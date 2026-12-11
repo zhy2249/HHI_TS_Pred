@@ -1,0 +1,9 @@
+{
+  "signed_source": "ef1c1571922074fcfa6b27fc641a4ad2694366bf204cbb12f6d66e4bcde229fc",
+  "seal": "dff103d63495965c1360fba254b6cfad8534057a55a73c42526b866bc803e7a7",
+  "coded_files": 28,
+  "normal_decoded_pictures": 960,
+  "normal_encoder_cases": [
+    "BQSquare_s96_q27"
+  ]
+}

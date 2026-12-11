@@ -99,22 +99,46 @@ def measure(encode_log,decode_log,frames,fps,project):
     return dict(frames=frames,bitrate=rate,Y=summary[0],U=summary[1],V=summary[2]),fingerprint,pictures
 
 
-def stage(attempt,job,title,stream,env):
+def stage(attempt,job,title,stream,env,checkpoint_bin=None,checkpoint_seconds=900):
     receipt=attempt/(title+'_done.json')
     if receipt.exists():
         sealed=read_meta(receipt)
         if any(sha(attempt/k)!=v for k,v in sealed['files'].items()):raise ValueError('sealed stage output changed')
         return sealed
-    step=Path(tempfile.mkdtemp(prefix=title+'_',dir=attempt));cmd=list(job[title])
+    resumable=[]
+    if title=='encode' and checkpoint_bin is None:
+        recipes=[p for p in attempt.glob('encode_*/checkpoints/session_*/plan.json')
+                 if (p.parent.parent/'native_done.json').is_file() or any(p.parent.parent.glob('save_*/ok.json'))]
+        if recipes:
+            bins={Path(read_meta(p)['argv'][0]).parent for p in recipes}
+            if len(bins)!=1:raise ValueError('native recovery tools differ for this point')
+            checkpoint_bin=bins.pop()
+    if checkpoint_bin and title=='encode':
+        from ts_native_checkpoint import saves
+        resumable=[p for p in attempt.glob('encode_*') if p.is_dir() and
+                   (saves(p) or (p/'checkpoints/native_done.json').is_file())]
+        if len(resumable)>1:raise ValueError('multiple checkpointed stages for this native encoder')
+    step=resumable[0] if resumable else Path(tempfile.mkdtemp(prefix=title+'_',dir=attempt))
+    cmd=list(job[title])
     stream=step/'stream.bin' if title=='encode' else stream
     cmd[cmd.index('-b')+1]=str(stream);log=step/(title+'.log');err=step/(title+'.stderr')
     meta=dict(command=cmd,environment=job['tool_environment'],cwd=job['cwd'],host=socket.gethostname(),affinity=sorted(os.sched_getaffinity(0)),
               boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip())
-    publish(step/'plan.json',json.dumps(meta,indent=2)+'\n')
+    if resumable:
+        prior=read_meta(step/'plan.json')
+        if any(prior[k]!=meta[k] for k in ('command','environment','cwd')):raise ValueError('native recovery plan changed')
+        meta=prior
+    else:
+        publish(step/'plan.json',json.dumps(meta,indent=2)+'\n')
     sync_directory(attempt)
-    with log.open('xb') as fp,err.open('xb') as ep:
-        t=cpu();stamp=time.monotonic();subprocess.run(cmd,env=env,cwd=job['cwd'],stdout=fp,stderr=ep,check=True)
-        meta['cpu']=cpu()-t;meta['wall']=time.monotonic()-stamp
+    if checkpoint_bin and title=='encode':
+        from ts_native_checkpoint import run
+        native=run(step,cmd,env,job['cwd'],checkpoint_bin,checkpoint_seconds)
+        meta.update({k:native[k] for k in ('cpu','wall','timing_class','native_sessions','ordinary_timing_eligible')})
+    else:
+        with log.open('xb') as fp,err.open('xb') as ep:
+            t=cpu();stamp=time.monotonic();subprocess.run(cmd,env=env,cwd=job['cwd'],stdout=fp,stderr=ep,check=True)
+            meta['cpu']=cpu()-t;meta['wall']=time.monotonic()-stamp
     check_log(log,job['frames'],title=='decode',job['role']=='candidate')
     paths=[log,err,step/'plan.json']+([stream] if title=='encode' else [])
     sync_files(paths)
@@ -145,7 +169,7 @@ def point(args,plan):
         sub=attempts[0] if attempts else Path(tempfile.mkdtemp(prefix='attempt_',dir=dest))
         publish(sub/'identity.json',json.dumps(identity,indent=2)+'\n')
         env={k:v for k,v in os.environ.items() if not k.startswith(('TS_','HHI_R'))};env.update(job['tool_environment'])
-        enc=stage(sub,job,'encode',None,env)
+        enc=stage(sub,job,'encode',None,env,args.checkpoint_bin,args.checkpoint_seconds)
         # A recovered encode is immutable even if the decoder is interrupted or validation must be repeated.
         stream=sub/enc['stream'];dec=stage(sub,job,'decode',stream,env)
         metrics,checksum,pictures=measure(sub/enc['log'],sub/dec['log'],job['frames'],source['frame_rate'],role=='candidate')
@@ -154,7 +178,8 @@ def point(args,plan):
         outputs={**enc['files'],**dec['files'],**{k:sha(sub/k) for k in ('pictures.csv','identity.json','encode_done.json','decode_done.json')}}
         receipt=dict(plan_sha=plan_sha,attempt=sub.name,outputs=outputs,commands=dict(encode=enc['command'],decode=dec['command']),
                      env=job['tool_environment'],host=enc['host'],affinity=enc['affinity'],decoded_hash=checksum,metrics=metrics,
-                     timing_environment={k:{f:v.get(f) for f in ('host','affinity','boot_id')} for k,v in [('encode',enc),('decode',dec)]})
+                     timing_environment={k:{f:v.get(f) for f in ('host','affinity','boot_id')} for k,v in [('encode',enc),('decode',dec)]},
+                     timing_class={k:v.get('timing_class','normal') for k,v in [('encode',enc),('decode',dec)]})
         file=sub/'receipt.json';publish(file,json.dumps(receipt,indent=2)+'\n');os.link(file,ok);sync_directory(dest)
 
 
@@ -169,13 +194,14 @@ def report(args,plan):
                 if not f.is_file():continue
                 m=read_meta(f);d=f.parent/m['attempt']
                 if m['plan_sha']!=manifest or m['metrics']['frames']!=s['frames'] or any(sha(d/k)!=v for k,v in m['outputs'].items()):raise ValueError('invalid completed full point')
-                arms[q][role]=m;points.append(dict(name=n,group=s['group'],qp=q,role=role,receipt=sha(f),**m['metrics']))
+                arms[q][role]=m;points.append(dict(name=n,group=s['group'],qp=q,role=role,receipt=sha(f),**m['metrics'],
+                    encode_timing_class=m.get('timing_class',{}).get('encode','normal'),decode_timing_class=m.get('timing_class',{}).get('decode','normal')))
             if len(arms[q])==2:
                 old,new=(arms[q][role] for role in ('reference','candidate'))
-                if old['decoded_hash']!=new['decoded_hash']:raise ValueError('full reconstruction feedback differs from the frozen-RD model')
                 b,c=old['metrics'],new['metrics']
-                pairs.append(dict(name=n,qp=q,delta_rate_pct=100*(c['bitrate']/b['bitrate']-1),encode_ratio=100*c['encode_cpu']/b['encode_cpu'],
-                           decode_ratio=100*c['decode_cpu']/b['decode_cpu'],identical_reconstruction=True,
+                normal=all(v.get('timing_class',{}).get('encode','normal')=='normal' for v in (old,new))
+                pairs.append(dict(name=n,qp=q,delta_rate_pct=100*(c['bitrate']/b['bitrate']-1),encode_ratio=100*c['encode_cpu']/b['encode_cpu'] if normal else None,
+                           decode_ratio=100*c['decode_cpu']/b['decode_cpu'],identical_reconstruction=old['decoded_hash']==new['decoded_hash'],
                            matched_host_cpu=old.get('host')==new.get('host') and old.get('affinity')==new.get('affinity'),
                            matched_recorded_boot=bool(old.get('timing_environment',{}).get('encode',{}).get('boot_id')) and
                              old.get('timing_environment')==new.get('timing_environment')))
@@ -187,12 +213,14 @@ def report(args,plan):
                 values[k]=bd_rate(aa,bb)[0]
             values['weighted']=(6*values['Y']+values['U']+values['V'])/8
             seq_pairs=[v for v in pairs if v['name']==n]
-            sequences.append(dict(name=n,group=s['group'],**values,**{k:statistics.mean(v[k] for v in seq_pairs) for k in ('encode_ratio','decode_ratio')}))
+            sequences.append(dict(name=n,group=s['group'],**values,**{k:statistics.mean(v[k] for v in seq_pairs) if all(v[k] is not None for v in seq_pairs) else None for k in ('encode_ratio','decode_ratio')}))
     stamp=dict(plan=manifest,full_normal_points=sum(complete.values()),expected=56,complete_by_sequence=complete)
     if len(sequences)==7:
         stamp['seven_sequence_BD']={k:statistics.mean(v[k] for v in sequences) for k in ('Y','U','V','weighted')}
-        stamp['aggregate_cpu_ratio']={kind:100*sum(p[kind+'_cpu'] for p in points if p['role']=='candidate')/sum(p[kind+'_cpu'] for p in points if p['role']=='reference') for kind in ('encode','decode')}
-        stamp['mean_point_time_ratio']={k:statistics.mean(p[k] for p in pairs) for k in ('encode_ratio','decode_ratio')}
+        stamp['aggregate_cpu_ratio']={kind:100*sum(p[kind+'_cpu'] for p in points if p['role']=='candidate')/sum(p[kind+'_cpu'] for p in points if p['role']=='reference') if all(p[kind+'_timing_class']=='normal' for p in points) else None for kind in ('encode','decode')}
+        stamp['mean_point_time_ratio']={k:statistics.mean(p[k] for p in pairs) if all(p[k] is not None for p in pairs) else None for k in ('encode_ratio','decode_ratio')}
+    stamp['ordinary_encode_timing_pairs']=sum(p['encode_ratio'] is not None for p in pairs)
+    stamp['pairs_with_reconstruction_feedback']=[dict(name=p['name'],qp=p['qp']) for p in pairs if not p['identical_reconstruction']]
     if points:write_csv(out/'points.csv',points)
     if pairs:write_csv(out/'pairs.csv',pairs)
     if sequences:write_csv(out/'sequence_BD.csv',sequences)
@@ -206,7 +234,12 @@ def main():
     p.add_argument('--archived-identity',type=Path,help='verified registration accompanying a portable Git source archive')
     p.add_argument('--candidate',type=Path,default=ROOT/'runs/ts_r69/native_v1')
     p.add_argument('--name',choices=sum(PANEL.values(),[]));p.add_argument('--qp',type=int,choices=QPS);p.add_argument('--role',choices=('reference','candidate'))
+    p.add_argument('--checkpoint-bin',type=Path,help='verified local DMTCP bin directory for a recoverable native encoder; its timing is separate')
+    p.add_argument('--checkpoint-seconds',type=int,default=900)
     p.add_argument('--out',type=Path);a=p.parse_args();a.root=a.root.resolve()
+    if a.checkpoint_bin:
+        if a.action!='point' or a.checkpoint_seconds<60:p.error('native checkpoint stages require a point and an interval of at least 60 seconds')
+        a.checkpoint_bin=a.checkpoint_bin.resolve()
     if a.action=='plan':prepare(a);return
     plan=read_meta(a.root/'plan.json')
     if a.action=='point':point(a,plan)

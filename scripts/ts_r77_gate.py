@@ -29,8 +29,8 @@ def patch(src):
     return src.replace(k,'tcoeff = TsR77::observed.inverse(cctx,rightPixel,belowPixel,tcoeff,prediction,protect,scanPos);')
 
 
-def build(source,base,w):
-    w.mkdir(parents=True,exist_ok=True);lib=source/'source/Lib/DecoderLib';file=w/'CABACReader.cpp';file.write_text(patch((lib/'CABACReader.cpp').read_text()))
+def build(source,base,w,patch_reader=patch):
+    w.mkdir(parents=True,exist_ok=True);lib=source/'source/Lib/DecoderLib';file=w/'CABACReader.cpp';file.write_text(patch_reader((lib/'CABACReader.cpp').read_text()))
     flags=(base/'source/Lib/DecoderLib/CMakeFiles/DecoderLib.dir/flags.make').read_text().splitlines();cc=['c++']
     for key in ('CXX_DEFINES','CXX_INCLUDES','CXX_FLAGS'):
         for v in shlex.split(next(l.split('=',1)[1] for l in flags if l.startswith(key+' ='))):
