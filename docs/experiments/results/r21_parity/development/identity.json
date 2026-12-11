@@ -1,0 +1,26 @@
+[
+  {
+    "sequence": "BasketballPass",
+    "qp": 27,
+    "stream": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "decoder": "8f3683c4bef6caa2c3a7e41afd88df91d38c139d0a0965675c8f4c2a365cfc04",
+    "trace": "445f13144c57d9a13739ba6f520d63759f9c4c0470eef8f01005658ecdf5a2b8",
+    "lean": "TUs=14 events=39 flips=2",
+    "log": "f3b3e993a9eb19e3a250d5883b056141b076c1fec7424c9b893f040b733c4b6a",
+    "events_log": "f01c6bd91c80b09a6ebea8622114073f334c9e6f3fae12344f2eefa8e39334f2",
+    "source": "3758eb53390660ea81a5cc3451801543a428aa4fae909c9f1a8c9246a181e412",
+    "probe": "a76a1e7de1e69816a61d10f2ba6104c28b90b7c41f513dd57e6e6636d593a390"
+  },
+  {
+    "sequence": "BQSquare",
+    "qp": 27,
+    "stream": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "decoder": "8f3683c4bef6caa2c3a7e41afd88df91d38c139d0a0965675c8f4c2a365cfc04",
+    "trace": "fdd7d55476dbe1ec2924c00ff99c0f50729911d0f6b73f37123565e504faee86",
+    "lean": "TUs=24 events=121 flips=12",
+    "log": "7ebf0456d1d20e89d60e2a977f86336e769b1af27b8cedaedc495eec23fd76c5",
+    "events_log": "3dfb0baf8b1a073a93687e76d95a6a1ae62d5507e54461e982792df3e0cfabb6",
+    "source": "3758eb53390660ea81a5cc3451801543a428aa4fae909c9f1a8c9246a181e412",
+    "probe": "a76a1e7de1e69816a61d10f2ba6104c28b90b7c41f513dd57e6e6636d593a390"
+  }
+]

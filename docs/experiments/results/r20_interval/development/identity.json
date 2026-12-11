@@ -1,0 +1,69 @@
+[
+  {
+    "sequence": "BasketballPass",
+    "start": 96,
+    "qp": 27,
+    "stream_sha256": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "file_bits": 343272,
+    "signal_ebsp_bits": 8,
+    "sps_count": 1,
+    "reference": {
+      "/home/zhy/videos/classD/BasketballPass_416x240_50.yuv": "629671d615902dcca0632c3bbdbd7be6f1c339f80b30834dc325904e0da628ba",
+      "/home/zhy/HHI/HHI_TS_decoder_r20/scripts/HHI测试cfg/LBeu/cfg/encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+      "/home/zhy/HHI/HHI_TS_decoder_r20/scripts/HHI测试cfg/LBeu/cfg/per-sequence/BasketballPass.cfg": "ed617993566583cecc7462e72f4bc2c3d3866bbbd8431e3b7da577ebe5d8c182",
+      "/home/zhy/HHI/HHI_TS_pred/build/retrained-cabac-20261211-verified/reference-bin/EncoderApp": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+      "/home/zhy/HHI/HHI_TS_pred/build/retrained-cabac-20261211-verified/reference-bin/DecoderApp": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603"
+    },
+    "shadow": {
+      "/home/zhy/videos/classD/BasketballPass_416x240_50.yuv": "629671d615902dcca0632c3bbdbd7be6f1c339f80b30834dc325904e0da628ba",
+      "/home/zhy/HHI/HHI_TS_decoder_r20/scripts/HHI测试cfg/LBeu/cfg/encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+      "/home/zhy/HHI/HHI_TS_decoder_r20/scripts/HHI测试cfg/LBeu/cfg/per-sequence/BasketballPass.cfg": "ed617993566583cecc7462e72f4bc2c3d3866bbbd8431e3b7da577ebe5d8c182",
+      "/home/zhy/HHI/HHI_TS_decoder_r20/build/r20/bin/EncoderApp": "274173dd3cdf5b2d4b41ad724751a6101ba4df593eaab210796be26fdf4d6f51",
+      "/home/zhy/HHI/HHI_TS_decoder_r20/build/r20/bin/DecoderApp": "7685e52aed0bd428b5b00b2b7ebe2f15291e126cbdc52e78bb248c0b2400ba33"
+    },
+    "lean": "checked=95 changed-ranks=19",
+    "lean_vectors_sha256": "12272502f8ee774d59b98ec72c34a2ea9370d1692f7d6d69610ff364df4a7aa7",
+    "raw": "/home/zhy/HHI/HHI_TS_decoder_r20/runs/ts_r20/windows/BasketballPass_s96_q27",
+    "upstream": {
+      "codex/ts-predictor-retrained-cabac": "0b22a341c7b58a517e5e0b04b990b9e24abf59ad",
+      "origin/codex/ts-predictor-retrained-cabac": "0b22a341c7b58a517e5e0b04b990b9e24abf59ad",
+      "tested_anchor": "0b22a341c7b58a517e5e0b04b990b9e24abf59ad",
+      "source_tree": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93"
+    }
+  },
+  {
+    "sequence": "BQSquare",
+    "start": 96,
+    "qp": 27,
+    "stream_sha256": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "file_bits": 341784,
+    "signal_ebsp_bits": 8,
+    "sps_count": 1,
+    "reference": {
+      "/home/zhy/videos/classD/BQSquare_416x240_60.yuv": "ede0e25f083b4b779c589d7f3ed7a1e6fce7eed4b19569be9c171608ba621a81",
+      "/home/zhy/HHI/HHI_TS_decoder_r20/scripts/HHI测试cfg/LBeu/cfg/encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+      "/home/zhy/HHI/HHI_TS_decoder_r20/scripts/HHI测试cfg/LBeu/cfg/per-sequence/BQSquare.cfg": "793d237692ef480ffe8ee83b101a4ccd2ae39802d62e4975016821a5c39fe2ae",
+      "/home/zhy/HHI/HHI_TS_pred/build/retrained-cabac-20261211-verified/reference-bin/EncoderApp": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+      "/home/zhy/HHI/HHI_TS_pred/build/retrained-cabac-20261211-verified/reference-bin/DecoderApp": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603"
+    },
+    "shadow": {
+      "/home/zhy/videos/classD/BQSquare_416x240_60.yuv": "ede0e25f083b4b779c589d7f3ed7a1e6fce7eed4b19569be9c171608ba621a81",
+      "/home/zhy/HHI/HHI_TS_decoder_r20/scripts/HHI测试cfg/LBeu/cfg/encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+      "/home/zhy/HHI/HHI_TS_decoder_r20/scripts/HHI测试cfg/LBeu/cfg/per-sequence/BQSquare.cfg": "793d237692ef480ffe8ee83b101a4ccd2ae39802d62e4975016821a5c39fe2ae",
+      "/home/zhy/HHI/HHI_TS_decoder_r20/build/r20/bin/EncoderApp": "274173dd3cdf5b2d4b41ad724751a6101ba4df593eaab210796be26fdf4d6f51",
+      "/home/zhy/HHI/HHI_TS_decoder_r20/build/r20/bin/DecoderApp": "7685e52aed0bd428b5b00b2b7ebe2f15291e126cbdc52e78bb248c0b2400ba33"
+    },
+    "lean": "checked=128 changed-ranks=32",
+    "lean_vectors_sha256": "42e700d6a87be850695015a6a48bc294699ae5e6c0ab6e8963ec94c0f11327fd",
+    "raw": "/home/zhy/HHI/HHI_TS_decoder_r20/runs/ts_r20/windows/BQSquare_s96_q27",
+    "upstream": {
+      "codex/ts-predictor-retrained-cabac": "0b22a341c7b58a517e5e0b04b990b9e24abf59ad",
+      "origin/codex/ts-predictor-retrained-cabac": "0b22a341c7b58a517e5e0b04b990b9e24abf59ad",
+      "tested_anchor": "0b22a341c7b58a517e5e0b04b990b9e24abf59ad",
+      "source_tree": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93"
+    },
+    "apply_sha256": "02b7150e3aee381a5312543ac1762dcb8fab66257675ec2f57fff665fa94dc54",
+    "apply_verified_pictures": 32,
+    "apply_sps_matched": true
+  }
+]

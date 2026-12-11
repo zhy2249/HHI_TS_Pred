@@ -1,6 +1,6 @@
 # TS predictor 实验结果台账
 
-最后更新于 2026-12-09。修复版 Current 的复测单独登记。历史 LB 数值各自保留修复前 Current 参考。
+最后更新于 2026-12-11。修复版 Current 的复测单独登记。历史 LB 数值各自保留修复前 Current 参考。
 
 本文件仅记录实验标识、测试范围、数值结果和数据状态，不记录算法分析或后续建议。
 历史库已登记固定 predictor、条件/历史选择及 R2～R15 的 117 组方法。修复版复测按收件批次单列。
@@ -21,6 +21,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 复制指纹全部一致；原件保留。三对300帧文件及既有17帧前缀共1834帧/观察状态，on/off均通过，
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
+
+## 2026-12-11 · 重训练 Current 上的 R20 / R21 局部诊断
+
+LBeu，BasketballPass 和 BQSquare，96–127 帧、QP27。R20 固定 q 的 ΔJ/λ 分别为 +19.7422 和 +15.1636 个等效比特。R21 的奇偶后缀费用节省上界分别为 4.8813 和 40.9106 个比特。R20 另有一个 32 帧启用码流的功能点。两轮的全帧 Y/U/V、6:1:1 BD-Rate 和正式复杂度均未测。[逐图 J 及分量](results/r20_interval/development/grouped.csv) · [上界及原始分母](results/r21_parity/development/points.csv)
 
 ## 2026-12-09 · RE3 首批及原 Class B 更新
 

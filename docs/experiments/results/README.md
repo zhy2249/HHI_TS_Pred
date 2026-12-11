@@ -1,5 +1,9 @@
 # 实验结果明细
 
+- [重训练 Current 上的 R20 固定 q 同入口 J](r20_interval/development/grouped.csv) · [原生程序与模型核验](r20_interval/verification.json)
+- [R21 逐点奇偶预算上界](r21_parity/development/points.csv) · [有限差分与来源](r21_parity/development/identity.json)
+
+
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
 [返回总结果台账](../TS_Predictor_Results_Ledger.md)

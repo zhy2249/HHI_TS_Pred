@@ -1,6 +1,6 @@
 # 实验文档索引
 
-- [R20 解码端幅度秩、重训练锚点及 J 验收](TS_Predictor_R20_Interval_Rank.md)
+- [R20 解码端幅度秩、重训练锚点及 J 验收](TS_Predictor_R20_Interval_Rank.md) · [R21 奇偶重排可达上界](TS_Predictor_R21_Parity_Bound.md)
 
 这里存放项目维护的 TS predictor 实验文档。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。

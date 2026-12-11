@@ -1,0 +1,107 @@
+{
+  "base_ref": "codex/ts-predictor-retrained-cabac",
+  "parent_checkout": "0b22a341c7b58a517e5e0b04b990b9e24abf59ad",
+  "fetched_ref": "0b22a341c7b58a517e5e0b04b990b9e24abf59ad",
+  "reference_source": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "candidate_commit": "f98ec7a04c97fa158cf9d873765f960091e2a1f6",
+  "candidate_source_tree": "e08406d184cdec8673e6d942f1c323ef9305d90f",
+  "build": "CMake Release, NX2_ENABLE_LINK_TIME_OPT=OFF, NX2_TOPLEVEL_OUTPUT_DIRS=OFF, JVET_BJUT_TS_R20=1",
+  "tools": {
+    "compiler": "c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "lean": "leanprover/lean4:v4.36.0"
+  },
+  "verified_programs": {
+    "reference": {
+      "EncoderApp": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+      "DecoderApp": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603"
+    },
+    "current": {
+      "EncoderApp": "5083587eaa7c92fd7c044f918de841d41f2be1c83c78b02dabac31795fd0cded",
+      "DecoderApp": "4ec83536271be6b70b7c5b5bbd16b62a6a32f454b001ee517b82be1c5eb2cf75"
+    },
+    "interval": {
+      "EncoderApp": "274173dd3cdf5b2d4b41ad724751a6101ba4df593eaab210796be26fdf4d6f51",
+      "DecoderApp": "7685e52aed0bd428b5b00b2b7ebe2f15291e126cbdc52e78bb248c0b2400ba33"
+    },
+    "compiled_out_decoder": "df5fd949e7dc38f7c26d83bcfc1a090c139bdd9d1df06600d187739eb6fa82c1"
+  },
+  "lean": {
+    "command": "lake build && lake env leanchecker TSPred",
+    "status": "passed",
+    "modules": {
+      "IntervalRank.lean": "1ebf8eb186f3cfc966840f1b3b16f25126a0771788054ec9cc871c9d227ec9fb",
+      "IntervalSyntax.lean": "fb29d019279b65a5ea4fb8f2491c44efd54a606d267ae55442e554b1887bf34d",
+      "PairParity.lean": "375fd71913409e9f043d957a1c463799563be08d144e0331336d60a84e7cf308",
+      "Remap.lean": "a76fc3c3c56e82cf7bf15a6528a8961e9d344a52615e124f01dff2a843f15ab8"
+    },
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "assurance": "Checked the declarations with #print axioms; only standard Lean axioms."
+  },
+  "pure_cpp": {
+    "neighborhoods": 100,
+    "full_amplitudes_per_neighborhood": 32769,
+    "checks": 3276900,
+    "lean_rows": 8800,
+    "changed_ranks_in_lean_rows": 1732,
+    "rank_witness_sha256": "d87fb15b0f3188789c86919599ccd64aecc649363dc129559f5832b65dc95120",
+    "corrupt_rank_rejected": true,
+    "runtime_option_tests": 12
+  },
+  "paired": {
+    "windows": 2,
+    "pictures": 64,
+    "issued_tus": 1476,
+    "separate_decoder_equal_poc_component_counts": 59,
+    "controlled_quantity": "fixed q and TU-entry CABAC, deltaJ/lambda in equivalent bits"
+  },
+  "functional": {
+    "reference": {
+      "cpu_encode_s": 453.683,
+      "cpu_decode_s": 0.671,
+      "pictures_with_matching_md5": 32,
+      "stream": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+      "sps_ebsp_bytes": [
+        144
+      ]
+    },
+    "apply": {
+      "cpu_encode_s": 453.136,
+      "cpu_decode_s": 0.614,
+      "pictures_with_matching_md5": 32,
+      "stream": "02b7150e3aee381a5312543ac1762dcb8fab66257675ec2f57fff665fa94dc54",
+      "sps_ebsp_bytes": [
+        145
+      ]
+    }
+  },
+  "native_reader_groups": {
+    "groups": 61,
+    "positions": 976,
+    "cuts": {
+      "2": 348,
+      "0": 131,
+      "10": 497
+    },
+    "witness": "74604323df2522cba6cf8aad1923694a5b968a1d3e37e4e4b8099e11738b8733",
+    "corrupt_budget_rejected": true,
+    "all_md5": 32,
+    "diagnostic_source": "90491c75d31c5f87849173a6af1ab50581f2ab428ae1e92ba4cc4a6b47503e2b"
+  },
+  "unsupported_rejects_stream_at_sps": true,
+  "compiled_out_reads_current_md5": 32,
+  "corrupt_parity_trace_rejected": true,
+  "formal_full_frame_runs": 0,
+  "full_sequence_bd_and_complexity": null,
+  "affinity_by_arm": {
+    "reference BasketballPass": 0,
+    "reference BQSquare": 2,
+    "shadow BasketballPass": 4,
+    "shadow BQSquare": 6,
+    "apply BQSquare": 8
+  },
+  "functional_timing_caveat": "Single 32-frame point on separate pinned cores; not a timing acceptance test."
+}
