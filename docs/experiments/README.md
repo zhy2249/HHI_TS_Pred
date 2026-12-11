@@ -1,6 +1,7 @@
 # 实验文档索引
 
 - [持续研究、重训练锚点与恢复入口](TS_Decoder_RD_Recovery.md)
+- [R74 参考支撑字与单 bin 状态恢复](TS_Predictor_R74_Reference_Words.md)
 - [R70 学习传递](TS_Predictor_R70_Learning_Transfer.md) · [R71 曲线包络](TS_Predictor_R71_Curve_Envelope.md) · [R72 轻量符号](TS_Predictor_R72_Reduced_Sign.md) · [R73 符号存储](TS_Predictor_R73_Sign_Storage.md)
 - [R65 累计费用](TS_Predictor_R65_Price_Evidence.md) · [R66 联合整流](TS_Predictor_R66_Joint_Syntax.md) · [R67 面积](TS_Predictor_R67_Area_Evidence.md) · [R68 在线更新](TS_Predictor_R68_Online_Skip.md) · [R69 直接保护](TS_Predictor_R69_Protected_Area.md)
 - [R61 时间幅度](TS_Predictor_R61_Temporal_Amplitude.md) · [R62 残差零质量](TS_Predictor_R62_Temporal_Zero.md) · [R63 按带更新](TS_Predictor_R63_Adaptive_Gate.md) · [R64 区分历史 skip](TS_Predictor_R64_Ternary_Reference.md)

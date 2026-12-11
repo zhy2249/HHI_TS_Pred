@@ -1,5 +1,8 @@
 #pragma once
 #include "ts_r61_reference.h"
+#ifdef TS_R74_AUDIT
+#include "ts_r74_words.h"
+#endif
 #ifdef TS_R68
 #include "ts_r68_online.h"
 #endif
@@ -131,6 +134,9 @@ struct Research : private ProbModelTables
       const auto &p=prefix[plane];const unsigned s=stride+1;
       A=p.at(Y*s+X);B=p.at(y*s+x);C=p.at(Y*s+x);D=p.at(y*s+X);k=A+B-C-D;
       CHECK(k>n,"invalid prior rectangle sum");kind=band(k,n);
+#ifdef TS_R74_AUDIT
+      if(f<2)TsR74::audit.query(f,x,y,X,Y,k);
+#endif
 #ifndef TS_R62_WIRE
       unsigned brute=0;for(unsigned j=y;j<Y;++j)for(unsigned i=x;i<X;++i)brute+=rawSite(plane,j*stride+i);
       CHECK(k!=brute,"different reference support counts");

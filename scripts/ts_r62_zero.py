@@ -27,7 +27,7 @@ def instrument(name,src,wire=False):
     if name=='CABACReader':
         src=amplitude(name,src)
         k="  TsR61::observed.begin(cs);"
-        src=replace(src,k,k+"\n#ifdef TS_R63\n  TsR62::observed.nextPicture();\n#endif\n#ifdef TS_R64\n  TsR64::observed.begin();\n#endif")
+        src=replace(src,k,k+"\n#ifdef TS_R63\n  TsR62::observed.nextPicture();\n#endif\n#ifdef TS_R64\n  TsR64::observed.begin();\n#endif\n#ifdef TS_R74_AUDIT\n  TsR74::audit.begin();\n#endif")
         k='void CABACReader::coding_tree_unit(';src=replace(src,k,inc+k)
         for call,area,f in [('Ctx::SkipFlag(ctxId)','cu.Y()','0'),('Ctx::QtRootCbf()','cu.Y()','1')]:
             expected=2 if f=='0' else 1

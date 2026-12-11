@@ -1,0 +1,20 @@
+{
+  "scope": "conditional on the stated anchor and quality knots and a log error cap at every QP; sampled errors are not population confidence limits",
+  "transfer": "d499e594a3c72e866dfc8e170bd73d4a0b4317e2f2b662a463ad7d9fccb55fe7",
+  "registered_sources": {
+    "BQMall": {
+      "knots": "b56df93f39aa658c596283cb65e41ce55a4f281fd8e652e48eaf2401f9b753e4",
+      "curve": "d9df6ebecbf764ea1c5c90bf83470e3a2e6a5e5051b313e992c6b5293d6b9415"
+    },
+    "FourPeople": {
+      "knots": "9f41bcda1957c8b5153d2bf52b0b460bb790b59c48838bae369695b901b8f101",
+      "curve": "f876332c4d4d9bb0a82e09099c807c63131e7561aa8872fd2987979a373f1421"
+    },
+    "BasketballDrill": {
+      "knots": "9dcea1f9a0e2294cf86abf35fefd9d15d3104163e0fff9c172e749f4bb520e61",
+      "curve": "9e6baa2d2f64fd1b3ba9ae2765f25eecb0281224451e02f41066d035a610caaf"
+    }
+  },
+  "inputs": "648afb6d1f8df5cce90dc3923cf999c5f5f787444b3bb37fea481df1b177a77b",
+  "checked_boxes": 9216
+}

@@ -1,0 +1,27 @@
+{
+  "scope": "numeric transfer check on 32-frame fixed-decision entropy streams; not a full-frame BD result",
+  "lean": "shared_quality_PCHIP_curves=6",
+  "program": "f05e2b8527c72714414925f3a248e83d1f4cfa816818233f84a50dcccbcfd114",
+  "source": [
+    {
+      "case": "BasketballDrill_s192_q22",
+      "stream": "6bf198d4acf8d4bff1a44fff5280335b99dac60c979db827bb34eaed7af943c5",
+      "decoded_recode": "c4e89301cdcd955a1ae101d41eab17b077c80bbe3be9429dca9141c6921d00a7"
+    },
+    {
+      "case": "BasketballDrill_s192_q27",
+      "stream": "671f49c0c0dfbaf30a3210ae5ef773dd41587c4f94c1f1069359660429c4fcae",
+      "decoded_recode": "fbbbdc88c18a473e3e60fae72bcfe5d7e2e2e7d266000573fcd8254ee4ca5e17"
+    },
+    {
+      "case": "BasketballDrill_s192_q32",
+      "stream": "cebe5439818cf2ea2f03e680d6196fc3fa11e8b07b83a82e3af839812cb104f2",
+      "decoded_recode": "217ddf11fa5c4de500781253ff6cf3a308704085c984003bbbb37c9e4e2fd8a1"
+    },
+    {
+      "case": "BasketballDrill_s192_q37",
+      "stream": "71360bc5120d0fea2cdaa0ff07fc046332a1c35e103eb04ab094a265e15667e8",
+      "decoded_recode": "3d65826a692bd1769f31d5899c09db7bf4fa2b3b90069dc312ccdc7b21ade8d4"
+    }
+  ]
+}

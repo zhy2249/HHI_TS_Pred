@@ -23,6 +23,19 @@ cmake --build build/r69-native --target EncoderApp DecoderApp -j3
 
 规范的正式方案目录为 test_ts_r69_LB_CE_full，下分 retrained_current 与 r69_joint7。原始指令与文件 SHA 已由 scripts/ts_r69_full.py plan 固定在本地 runs/ts_r69_full_validation/plan.json。七序列从配置第 0 帧开始，BasketballDrill / PartyScene 各 500、BQMall / FourPeople / Johnny / KristenAndSara 各 600、RaceHorsesC 300，QP 为 22、27、32、37。两臂相同的 LBeu CFG、时域采样、十六进制 PSNR 和 MD5 SEI。真实报告需源端与接收端逐图校验、按分量积分并七序列等权平均。作业使用独立目录、编码与解码阶段均可从完成回执恢复。生成计划和用真实窗口演练报表不计为全帧结果。[正式清单预检](results/r69_joint/full_inventory_preflight/status.json) · [报表核对](results/r69_joint/full_report_check/checked.json)
 
+## 进入首个正式操作点的依据
+
+在同一 R69 门控下，BasketballDrill 补齐四个 QP，32 帧加权为 −0.17394%，频率重权为 −0.21102%。与 BQMall 和 FourPeople 三条完整短窗曲线等权平均分别为 −0.14372% 与 −0.20617%；这三个序列不是正式七序列结果。完整 C/E 各有真实点，新验证的 QP 与时段均有减码。两个正常编码单核点 FourPeople QP37 和 BasketballDrill QP37 的配对 CPU 分别为官方的 101.74%、99.62%，两个实际 CPU 之和相对官方为 100.61%。部分序列和单次测量超过 101%，复杂度资格仍需正式分项测量。综合 QP 曲线、独立输入、64 帧误差及时间，在一个物理核顺序启动 BQMall QP37 的 600 帧 Current 与 R69 正常程序。这是高 QP 收益相对较弱的检验点。两者完成后本地入口才登记一个全帧配对。当前无七序列完整 BD。新工程布局的测时不覆盖此冻结程序。[第三条曲线](results/r69_joint/drill_curve/integral.csv) · [E 类编码配对](results/r69_joint/encoding_fourpeople_AR/summary.csv) · [C 类编码配对](results/r69_joint/encoding_drill_RA/summary.csv)
+
+本地正式运行以算法源码 ce7ae78、测评脚本 ea60e53 及其后兼容的报表修订为依据。
+
+```bash
+python3 scripts/ts_r69_full.py plan
+taskset -c 0 python3 scripts/ts_r69_full.py point --name BQMall --qp 37 --role reference
+taskset -c 0 python3 scripts/ts_r69_full.py point --name BQMall --qp 37 --role candidate
+python3 scripts/ts_r69_full.py report --out docs/experiments/results/r69_joint/full_bqmall_q37_pair
+```
+
 ## 给脚本窗口的交接单
 
 1. ts_r69，重训练 Current 和已冻结的 R48、R61、R65 表。编码参数 TS_R69_MODE 取 0 到 7。

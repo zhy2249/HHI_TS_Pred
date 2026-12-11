@@ -4,6 +4,10 @@ R48 起每个 TransformUnit 为符号概率多保存最多 3×8 个单独字节�
 
 把编码器预测错误位放最低位，四位置信类放从第二位起的四个二进制位，保留第二低位给 R52 解码端的特殊值。每字节小于 64，独立读取错误与类均无碰撞。解码器收到的原生 correction flag 及旁路符号保持原值。终态重选若编入，已有的整份活跃符号备份可同时恢复类。第二项改变只复制 min(area, numPredAreaSigns mod 65536) 个符号字节。符号生产者在扩大有效前缀时会写入新位置；两侧的真实读取均须限制在已初始化的范围内。实验保留原布局、前缀复制和打包两项的开关。诊断可以用非零值污染未复制的尾部，检查实际编解码是否误读。[打包与恢复、活跃前缀及扩张](../../lean/TSPred/SignStorage.lean)
 
+## 首次布局核验
+
+原 TU 对象为 320 字节，打包后为 296 字节。头文件的所有 32 种有效 correction/class 组合及 49 个表示边缘的实际 C++ 长度均经 Lean 核对。对象缩小 7.5% 并不确定整程序的加速。正常联合布局由 a23dcc3 的完整 Git 归档构建，原始输入、归档、CMake 参数和 ELF 签名留在 runs/ts_r73/sealed_both/ok.json。毒化程序另编译一个同 ABI 的 Unit.cpp，保留完整正式程序作为对照。[实测对象大小](results/r73_storage/headers/object_sizes.csv) · [字节整数核验](results/r73_storage/headers/identity.json)
+
 ## 给脚本窗口的交接单
 
 1. ts_r73，沿用 R69/R72 的源码和 SPS 身份，使用 JVET_BJUT_TS_R73_LAYOUT 的低二位登记实现。

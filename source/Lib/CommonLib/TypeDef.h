@@ -70,6 +70,12 @@
 #define JVET_BJUT_TS_FIXED_PREDICTOR                       1
 #endif
 // R24 entropy-only TS correction. Group / coefficient bits are independently signalled in the SPS.
+#ifndef JVET_BJUT_TS_R74_IMPL
+#define JVET_BJUT_TS_R74_IMPL 0
+#endif
+#if JVET_BJUT_TS_R74_IMPL < 0 || JVET_BJUT_TS_R74_IMPL > 3
+#error "R74 temporal implementation must be in 0..3"
+#endif
 #ifndef JVET_BJUT_TS_R73_LAYOUT
 #define JVET_BJUT_TS_R73_LAYOUT 0
 #endif

@@ -59,3 +59,5 @@ public import TSPred.HistoryTransfer
 public import TSPred.CurveEnvelope
 public import TSPred.ReducedSignCost
 public import TSPred.SignStorage
+public import TSPred.SupportWords
+public import TSPred.SupportWordCount

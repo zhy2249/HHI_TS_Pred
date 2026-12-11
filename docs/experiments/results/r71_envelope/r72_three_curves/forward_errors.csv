@@ -1,0 +1,5 @@
+calibration,test,group,absolute_log_error
+BQMall_s256_q32,BQMall_s560_q32,C,0.00040619954737241746
+BQMall_s256_q32,BQMall_s256_q32_f64,C,0.0003583520196274797
+FourPeople_s352_q37,FourPeople_s0_q37,E,0.0001953916900371837
+FourPeople_s352_q37,FourPeople_s352_q37_f64,E,0.0006470581564520213

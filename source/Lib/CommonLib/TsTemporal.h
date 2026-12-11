@@ -7,6 +7,9 @@
 #include "TsTemporalOnline.h"
 #endif
 #include "TsTemporalPartition.h"
+#if (JVET_BJUT_TS_R74_IMPL & 1)
+#include "TsSupportWords.h"
+#endif
 #include <cstdlib>
 
 namespace TsTemporal
@@ -55,6 +58,10 @@ struct Stream
     if(!address){
       current->poc=pic.m_poc;current->width=pic.Y().width;current->height=pic.Y().height;
       current->stride=cell(current->width,4);current->level.assign(current->stride*cell(current->height,4),0);
+#if (JVET_BJUT_TS_R74_IMPL & 1)
+      current->wordStride=(current->stride+63)/64;
+      current->occupied.assign(current->wordStride*cell(current->height,4),0);
+#endif
       current->evidence=prior?prior->evidence:decltype(current->evidence){};
 #if JVET_BJUT_TS_R69
       current->online=structure.sps->m_tsOnlineSkip && (mask&4);
@@ -71,7 +78,10 @@ struct Stream
   {
     if(current && completeCtu){++current->nextCtu;current->complete=current->nextCtu==cs->pcv->sizeInCtus;}
     else if(current)current->complete=false;
-    current=nullptr;cs=nullptr;prior=nullptr;mask=0;coefficientSlots=nullptr;gateOverride=0;
+    current=nullptr;cs=nullptr;prior=nullptr;mask=0;coefficientSlots=nullptr;
+#if !(JVET_BJUT_TS_R74_IMPL & 2)
+    gateOverride=0;
+#endif
   }
   Sites sites(const CompArea &a) const
   {
@@ -85,6 +95,12 @@ struct Stream
   Counts count(const Sites &r,unsigned component,bool united=false) const
   {
     Counts v;
+#if (JVET_BJUT_TS_R74_IMPL & 1)
+    if(united){
+      v.nonzero=TsSupportWords::count(prior->occupied,prior->wordStride,r.x,r.y,r.X,r.Y);
+      return v;
+    }
+#endif
     for(unsigned y=r.y;y<r.Y;++y){
       const uint8_t *p=prior->level.data()+y*prior->stride+r.x;
       for(unsigned x=r.x;x<r.X;++x){
@@ -122,12 +138,26 @@ struct Stream
     const auto r=sites(tu.blocks[c]);if(!r.size())return;
     // A reference coded with the gate alone may later be used by a stream
     // that also enables coefficient conditioning. Keep its complete peaks.
+#if (JVET_BJUT_TS_R74_IMPL & 1)
+    unsigned peak=0;
+    const auto q=tu.getCoeffs(c);
+    for(unsigned y=0;y<q.height && peak<2;++y){
+      const auto *p=q.buf+y*q.stride;
+      for(unsigned x=0;x<q.width;++x){
+        if(p[x]>1 || p[x]<-1){peak=2;break;}
+        peak|=unsigned(p[x]!=0);
+      }
+    }
+    if(!peak)return;
+    TsSupportWords::mark(current->occupied,current->wordStride,r.x,r.y,r.X,r.Y);
+#else
     unsigned peak=1;
     const auto q=tu.getCoeffs(c);
     for(unsigned y=0;y<q.height && peak==1;++y){
       const auto *p=q.buf+y*q.stride;
       for(unsigned x=0;x<q.width;++x)if(p[x]>1 || p[x]<-1){peak=2;break;}
     }
+#endif
     const uint8_t value=uint8_t(peak<<(2*unsigned(c)));
     for(unsigned y=r.y;y<r.Y;++y){
       auto *p=current->level.data()+y*current->stride+r.x;
@@ -154,6 +184,29 @@ struct Price : private ProbModelTables
 {
   static int64_t at(unsigned row,unsigned bit){return m_binFracBits[row].intBits[bit];}
 };
+template<class F> inline unsigned emitRow(Ctx &ctx,unsigned id,unsigned native,unsigned row,F emit)
+{
+  if(native==row)return emit();
+#if (JVET_BJUT_TS_R74_IMPL & 2)
+  auto &model=static_cast<CtxStore<BinProbModel_Std>&>(ctx)[id];
+  const auto originalWeight=model.getAdaptRateWeight();
+  const auto originalStates=model.getStateUsed();
+  const uint16_t p=uint16_t(64*row+32);
+  model.setAdaptRateWeight(18);model.setStateUsed({p,p});
+  try{
+    const unsigned value=emit();
+    model.setAdaptRateWeight(originalWeight);
+    return value;
+  }catch(...){
+    model.setAdaptRateWeight(originalWeight);model.setStateUsed(originalStates);throw;
+  }
+#else
+  (void)ctx;(void)id;
+  gateOverride=row+1;
+  try{const unsigned value=emit();gateOverride=0;return value;}
+  catch(...){gateOverride=0;throw;}
+#endif
+}
 #if JVET_BJUT_TS_R69
 template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea &area,F emit)
 {
@@ -174,10 +227,8 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
   auto &bank=state.skipBanks[band][std::min(10,floorLog2(n))];
   const auto &t=TsTemporalOnline::Prices::at(raw);
   const unsigned learned=TsTemporalOnline::forecast(bank,t);
-  gateOverride=TsTemporalOnline::combine(reference,learned,state.skipOuter)+1;
-  unsigned value;
-  try{value=emit();}catch(...){gateOverride=0;throw;}
-  gateOverride=0;
+  const unsigned row=TsTemporalOnline::combine(reference,learned,state.skipOuter);
+  const unsigned value=emitRow(ctx,id,raw,row,emit);
   if(band<5)state.evidence[0][band]=TsTemporalEvidence::advance(state.evidence[0][band],Price::at(raw,value)-Price::at(child,value));
   TsTemporalOnline::update(bank,t,value);
   state.skipOuter=TsTemporalEvidence::advance(state.skipOuter,Price::at(reference,value)-Price::at(learned,value));
@@ -202,10 +253,7 @@ template<class F> inline unsigned gate(Ctx &ctx,unsigned id,const CompArea &area
   constexpr uint64_t W=uint64_t(1)<<24;
   const uint64_t mixture=(W-w)*(raw*64+32)+w*(child*64+32);
   const unsigned row=unsigned((mixture+W/2)/W)>>6;
-  gateOverride=row+1;
-  unsigned value;
-  try{value=emit();}catch(...){gateOverride=0;throw;}
-  gateOverride=0;
+  const unsigned value=emitRow(ctx,id,raw,row,emit);
   s=TsTemporalEvidence::advance(s,Price::at(raw,value)-Price::at(child,value));
   return value;
 }

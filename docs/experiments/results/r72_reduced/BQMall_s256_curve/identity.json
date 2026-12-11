@@ -1,0 +1,27 @@
+{
+  "scope": "numeric transfer check on 32-frame fixed-decision entropy streams; not a full-frame BD result",
+  "lean": "shared_quality_PCHIP_curves=6",
+  "program": "f05e2b8527c72714414925f3a248e83d1f4cfa816818233f84a50dcccbcfd114",
+  "source": [
+    {
+      "case": "BQMall_s256_q22",
+      "stream": "03dff4eadc53cbd943117bbada34824dfb66c19d51c70fdca9b1ad2080882b1b",
+      "decoded_recode": "91ebcd1be19b8d3b19a9694ce725c66680219d820ea39301b0537cfaccbd14b4"
+    },
+    {
+      "case": "BQMall_s256_q27",
+      "stream": "52a8b8f7b4679fbc490105e53b38d337a4c95e2cd8d7aedc2e2acc4421e7b173",
+      "decoded_recode": "293d468e21ef415121c510ab23cd2356b367a3d6fe9c2cc5fa1b5433267314be"
+    },
+    {
+      "case": "BQMall_s256_q32",
+      "stream": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+      "decoded_recode": "fc97403ed61fc202d0fbf917d062d93c6f125578cbae450fe97f2609656d55bb"
+    },
+    {
+      "case": "BQMall_s256_q37",
+      "stream": "992a92ddaad22cc9bc06311d8104d42f0f5af69a3a062b8ca3a7a720a7c010a0",
+      "decoded_recode": "95f92b0ae447ec559fd0feeb1c95bbe0d08543d669b3d909eeb29d3aa3e5b94b"
+    }
+  ]
+}

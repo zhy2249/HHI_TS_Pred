@@ -11,6 +11,10 @@ struct History
   bool complete=false;
   // One byte per 4x4 luma site. The three 2-bit fields hold the component peaks.
   std::vector<uint8_t> level;
+#if (JVET_BJUT_TS_R74_IMPL & 1)
+  unsigned wordStride=0;
+  std::vector<uint64_t> occupied;
+#endif
   std::array<std::array<int64_t,5>,5> evidence{};
 #if JVET_BJUT_TS_R69
   bool online=false;

@@ -6,6 +6,10 @@ R66 在 BQMall QP32 的本机同核 RA 顺序普通编码时间为官方的 103.
 
 两端改用 SPS 版本 72，三位相同作用面。只替换 R69 的延迟符号概率，块内幅度及显式零门控仍分别为 R61 与 R69。启用时没有新的量化、逆变换、模板计算或逐 TU 信令。独立算术回放始终按两侧完整最小、直接整除计算；生产实现走稀疏比较，TS_R56_CHECK=1 可以逐个实际判定与全扫描核对。需保留新的完整文件与分项时耗，不能由少算若干次操作直接推出低于 1%。
 
+## 实际正常接收与曲线
+
+R72 常规 v1 源在 ea60e53，编码器 SHA256 为 88d01f200416dca3c38660e22a0255a770f89089af1ecc2ff084229821365eb3，解码器为 f05e2b8527c72714414925f3a248e83d1f4cfa816818233f84a50dcccbcfd114。正常接收 BQMall 32 帧时启用 TS_R56_CHECK=1，确认同一实际前缀的获胜模式与全区间最小一致。独立重编码器使用原始整除分类，生产接收器按门限判断。四 QP 的完整 32 帧曲线中，BQMall、FourPeople、BasketballDrill 的加权 BD 分别为 −0.09987%、−0.15083%、−0.15081%。按 GOP 频率外推分别为 −0.15431%、−0.28639%、−0.19595%。直接五臂解码配对中，R72 全开对官方在 BQMall、FourPeople 分别为 99.71%、99.91%。单窗口 CPU 仍有波动。相同底层概率的布局测试可以复用这些已核验的同质量曲线，但只能在重新逐图接收并对齐正常编码文件后采用。[独立接收](results/r72_reduced/decoded/checked.csv) · [C 类 BQMall](results/r72_reduced/BQMall_s256_curve/integral.csv) · [E 类 FourPeople](results/r72_reduced/FourPeople_s352_curve/integral.csv) · [C 类 BasketballDrill](results/r72_reduced/BasketballDrill_s192_curve/integral.csv) · [平衡计时](results/r72_reduced/decoder_marginals/summary.csv)
+
 ## 给脚本窗口的交接单
 
 1. ts_r72，验收基线为 0b22a34 的已验证原版，R69 为机制对照。正常编译增加 JVET_BJUT_TS_R72=1，依赖 R48、R56、R66、R69 同时编入。
