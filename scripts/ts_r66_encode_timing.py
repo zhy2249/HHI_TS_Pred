@@ -22,7 +22,7 @@ def cpu():
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('name');p.add_argument('--order',choices=('RA','AR','RAAR','ARRA'),required=True)
     p.add_argument('--active',required=True,type=Path);p.add_argument('--wire',type=Path,default=ROOT/'runs/ts_r66/wire')
-    p.add_argument('--version',type=int,choices=(66,69),default=66)
+    p.add_argument('--version',type=int,choices=(66,69,72),default=66)
     p.add_argument('--mode',type=int,default=7);p.add_argument('--work',required=True,type=Path);p.add_argument('--out',required=True,type=Path)
     a=p.parse_args();w=a.work.resolve();w.mkdir(parents=True,exist_ok=True);out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     affinity=sorted(os.sched_getaffinity(0))

@@ -8,6 +8,10 @@
 
 
 
+## 直接保护的实发与时耗
+
+R69 完成两个独立时段、两个连续 64 帧和两条四 QP 曲线，后 32 帧在线历史分别贡献约 31 和 30 个等效位。R69 两个 32 帧曲线的加权 BD 为 −0.09418%、−0.16305%。计入实测跨时段误差后 BQMall 仍有跨过 −0.10% 的可能。复杂度上 BQMall 的单个配对与部分解码组超过 101%，继续比较关闭符号、轻量符号和等价 TU 状态复制。[R69](TS_Predictor_R69_Protected_Area.md) · [时段归因](TS_Predictor_R70_Learning_Transfer.md) · [公式核对](TS_Predictor_R71_Curve_Envelope.md) · [复杂度对照](TS_Predictor_R72_Reduced_Sign.md)
+
 ## 费用证据的数值偏差、三臂联合和前向验证
 
 R65 保留实际费用差后复现了此前丢失的信号。R66 八臂完整，正常解码的 32、64 帧三分量哈希已逐图核对。32 帧稳定期对连续后续 32 帧的预测出现 0.0647 个百分点误差。R67 修正树的停止位后仍有跨内容退化，R68 的在线面积组在所有先前窗口改善 skip 费用。R69 使用精简的受保护细分组重新核验实际整流与时耗。[R65](TS_Predictor_R65_Price_Evidence.md) · [R66](TS_Predictor_R66_Joint_Syntax.md) · [R67](TS_Predictor_R67_Area_Evidence.md) · [R68](TS_Predictor_R68_Online_Skip.md) · [R69](TS_Predictor_R69_Protected_Area.md)

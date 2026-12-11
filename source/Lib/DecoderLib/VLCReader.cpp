@@ -2795,6 +2795,9 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
   pcSPS->m_tsTemporalMask=0;
 #if JVET_BJUT_TS_R69
   pcSPS->m_tsOnlineSkip=false;
+#if JVET_BJUT_TS_R72
+  pcSPS->m_tsRelativeSign=false;
+#endif
 #endif
 #endif
 #if JVET_BJUT_TS_R52
@@ -2850,8 +2853,14 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
           xReadCode(8,uiCode,"ts_sign_margin_version");
 #if JVET_BJUT_TS_R66
 #if JVET_BJUT_TS_R69
+#if JVET_BJUT_TS_R72
+          pcSPS->m_tsRelativeSign=uiCode==72;
+          pcSPS->m_tsOnlineSkip=uiCode==69 || uiCode==72;
+          if(uiCode==66 || pcSPS->m_tsOnlineSkip){
+#else
           pcSPS->m_tsOnlineSkip=uiCode==69;
           if(uiCode==66 || uiCode==69){
+#endif
 #else
           if(uiCode==66){
 #endif

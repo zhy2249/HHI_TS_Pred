@@ -16,7 +16,7 @@ from ts_wire_replay import build_probe,run_case
 def compile_probe(build,w,ordinary='deferred'):
     lib=ROOT/'source/Lib/CommonLib'
     flags=(build/'source/Lib/CommonLib/CMakeFiles/CommonLib.dir/flags.make').read_text().splitlines()
-    src=w/'TrQuant.cpp';src.write_text(('#define TS_WIRE_R66 1\n' if ordinary in ('joint_temporal','joint_online') else '')+'#define TS_R48_WIRE 1\n#define TS_WIRE_R48 1\n#define TS_R48_PAIRED 1\n'+instrument('TrQuant',(lib/'TrQuant.cpp').read_text()))
+    src=w/'TrQuant.cpp';src.write_text(('#define TS_WIRE_R66 1\n' if ordinary in ('joint_temporal','joint_online','joint_reduced') else '')+('#define TS_R72_RELATIVE 1\n' if ordinary=='joint_reduced' else '')+'#define TS_R48_WIRE 1\n#define TS_WIRE_R48 1\n#define TS_R48_PAIRED 1\n'+instrument('TrQuant',(lib/'TrQuant.cpp').read_text()))
     cmd=['c++']
     for k in ('CXX_DEFINES','CXX_INCLUDES','CXX_FLAGS'):cmd.extend(shlex.split(next(l.split('=',1)[1] for l in flags if l.startswith(k+' ='))))
     obj=w/'TrQuant.o';subprocess.run([*cmd,'-I',str(lib),'-c',str(src),'-o',str(obj)],cwd=build,check=True)

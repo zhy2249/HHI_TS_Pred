@@ -55,3 +55,7 @@ public import TSPred.TemporalHorizon
 public import TSPred.AreaEvidence
 public import TSPred.OnlineOdds
 public import TSPred.ProtectedSkip
+public import TSPred.HistoryTransfer
+public import TSPred.CurveEnvelope
+public import TSPred.ReducedSignCost
+public import TSPred.SignStorage

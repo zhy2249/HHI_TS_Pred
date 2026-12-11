@@ -74,7 +74,7 @@ struct Research : private ProbModelTables
 #endif
   Research()
   {
-#if defined(TS_R62_WIRE) && !defined(TS_R67_WIRE)
+#if (defined(TS_R62_WIRE) || defined(TS_R62_FROZEN)) && !defined(TS_R67_WIRE)
     const auto file=std::getenv("HHI_R62_TABLE");CHECK(!file,"missing temporal zero table");
     std::ifstream in(file);int tail;
     for(auto &f:shifts)for(int &s:f){CHECK(!(in>>s)||std::abs(s)>255,"invalid temporal zero table");}

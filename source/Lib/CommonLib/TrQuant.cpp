@@ -2081,9 +2081,10 @@ static_vector<uint32_t, 1 << SIGN_PRED_MAX_NUM> TrQuant::xCalcSignPredCosts(Tran
   SignPred::sprd_brd_t *pred = predResiBorder + first;
   SignPred::sprd_brd_t *resi = resiBorder + first;
 #if JVET_BJUT_TS_R48
-  bool keepLoss=TsSignMargin::enabled(tu,compID);
+  const bool relativeSign=TsSignMargin::relative(tu);
+  bool keepLoss=TsSignMargin::enabled(tu,compID) && !relativeSign;
 #if JVET_BJUT_TS_R56
-  TsSignMargin::scratch.first=first;TsSignMargin::scratch.last=last;
+  if(!relativeSign){TsSignMargin::scratch.first=first;TsSignMargin::scratch.last=last;}
   if(keepLoss && !TsSignMarginFast::checking()){
     const auto q=tu.getCoeffs(compID);keepLoss=false;
     for(size_t k=0;k<sprdPos.size();++k){
@@ -2236,7 +2237,7 @@ bool TrQuant::prdCoeffSigns(TransformUnit &tu, const CompID compID, const std::v
     resiSign                 = predSign ^ realSign;
 #if JVET_BJUT_TS_R48
     if(TsSignMargin::enabled(tu,resCompID))
-      tu.signMarginClass[resCompID][signIdx]=uint8_t(TsSignMargin::scratch.confidence(sgnPrdCosts,base,signMask*2,TsSignMargin::family(tu,resCompID,std::abs(int(qIndex))>1)));
+      tu.signMarginClass[resCompID][signIdx]=uint8_t(TsSignMargin::scratch.confidence(sgnPrdCosts,base,signMask*2,TsSignMargin::family(tu,resCompID,std::abs(int(qIndex))>1),TsSignMargin::relative(tu),bestPattern));
 #endif
     signsPredArea[signIdx++] = resiSign;
     numGt1 += abs(qIndex) > 1;
@@ -2328,7 +2329,7 @@ bool TrQuant::recCoeffSigns(TransformUnit &tu, const CompID compID, const std::v
     {
       const auto &reader=TsSignMargin::reader;
       CHECK(!reader.consume,"Missing CTU entropy reader for residual signs");
-      const unsigned cls=TsSignMargin::scratch.confidence(sgnPrdCosts,base,signMask*2,TsSignMargin::family(tu,resCompID,std::abs(int(qIndexes.at(signPos)))>1));
+      const unsigned cls=TsSignMargin::scratch.confidence(sgnPrdCosts,base,signMask*2,TsSignMargin::family(tu,resCompID,std::abs(int(qIndexes.at(signPos)))>1),TsSignMargin::relative(tu),bestPattern);
       resiSign=reader.consume(reader.context,tu,resCompID,signIdx,signMask*2,cls);
       tu.getSignsPredArea(resCompID)[signIdx++]=resiSign;
     }

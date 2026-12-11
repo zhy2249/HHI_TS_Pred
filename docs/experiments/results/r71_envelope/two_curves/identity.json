@@ -1,0 +1,16 @@
+{
+  "scope": "conditional on the stated anchor and quality knots and a log error cap at every QP; sampled errors are not population confidence limits",
+  "transfer": "2c149a7bcf2e92bc9e5d4aba3aecefb6a6090178ccf8a9c5f2d883477a05943c",
+  "registered_sources": {
+    "BQMall": {
+      "knots": "b56df93f39aa658c596283cb65e41ce55a4f281fd8e652e48eaf2401f9b753e4",
+      "curve": "d9df6ebecbf764ea1c5c90bf83470e3a2e6a5e5051b313e992c6b5293d6b9415"
+    },
+    "FourPeople": {
+      "knots": "9f41bcda1957c8b5153d2bf52b0b460bb790b59c48838bae369695b901b8f101",
+      "curve": "f876332c4d4d9bb0a82e09099c807c63131e7561aa8872fd2987979a373f1421"
+    }
+  },
+  "inputs": "8e3b8b36c9866a8e48248a0b79fca4735332fa4391611a0fa7d337932b163c0a",
+  "checked_boxes": 6144
+}

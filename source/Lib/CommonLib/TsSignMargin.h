@@ -11,6 +11,14 @@
 
 namespace TsSignMargin
 {
+inline bool relative(const TransformUnit &tu)
+{
+#if JVET_BJUT_TS_R72
+  return tu.cs->sps->m_tsRelativeSign;
+#else
+  (void)tu;return false;
+#endif
+}
 inline unsigned encodeMask()
 {
   const char *s=std::getenv("TS_R48_MODE");
@@ -37,8 +45,13 @@ struct PatternLoss
   static constexpr int maxSamples=2*SIGN_PRED_MAX_BUF_SIZE;
   std::array<std::array<uint16_t,maxSamples>,1<<SIGN_PRED_MAX_NUM> samples;
   int first=0,last=0;
-  template<class Costs> unsigned confidence(const Costs &cost,unsigned start,unsigned length,unsigned f) const
+  template<class Costs> unsigned confidence(const Costs &cost,unsigned start,unsigned length,unsigned f,bool useRelative,unsigned bestPattern) const
   {
+#if JVET_BJUT_TS_R72
+    if(useRelative)return TsRelativeSign::classify(cost,start,length,f,std::min(2,floorLog2(length)-1),bestPattern,TsSignMarginFast::checking());
+#else
+    (void)useRelative;(void)bestPattern;
+#endif
 #if JVET_BJUT_TS_R56
     const auto &shape=TsSignMarginFast::shapes[f][std::min(2,floorLog2(length)-1)];
     if(shape.uniform && !TsSignMarginFast::checking())return 0;
@@ -106,8 +119,13 @@ template<class F> inline auto partition(Ctx &ctx,unsigned id,int h,F operation)
     m.setAdaptRateWeight(weight);return result;
   }catch(...){m.setAdaptRateWeight(weight);m.setStateUsed(before);throw;}
 }
-inline int shift(unsigned f,unsigned length,unsigned cls)
+inline int shift(unsigned f,unsigned length,unsigned cls,bool useRelative)
 {
+#if JVET_BJUT_TS_R72
+  if(useRelative)return TsRelativeSign::offsets[f][std::min(2,floorLog2(length)-1)][cls];
+#else
+  (void)useRelative;
+#endif
   return offsets[f][std::min(2,floorLog2(length)-1)][cls];
 }
 struct Reader

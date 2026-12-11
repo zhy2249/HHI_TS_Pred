@@ -1,0 +1,2 @@
+name,frames,anchor_bits,sign_bits,coefficient_bits,gate_bits,sign_coeff_interaction,sign_gate_interaction,coeff_gate_interaction,three_way,all_bits,J_pct
+KristenAndSara_s256_q22,32,919120,-368,-288,-728,8,0,16,-24,-1384,-0.15057881451823482

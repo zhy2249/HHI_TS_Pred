@@ -1,0 +1,14 @@
+[
+  {
+    "name": "KristenAndSara_s256_q22",
+    "lean": "direct_protection_trials=100",
+    "source": "bc6d4d67c74fcf22aa83f84748aa75dc7569445e14d18a64e2da5b47c313a7c3",
+    "probe": "c67bbb2c657a4c613a9cf6ebcfbae3c52f37ba38b94615c97d9452af8604a0a3",
+    "tables": {
+      "HHI_R61_TABLE": "c9e69471a3a1556299b0a6dc9b0bce4035efaaf8e113807f67c884b53403cbcc",
+      "HHI_R62_TABLE": "7180f6917b7c06eed3b8deabee3fe0958939b8103483a21b450422080edb3e98"
+    },
+    "decoder": null,
+    "identical_independent_single_tool_substreams": []
+  }
+]

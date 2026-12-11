@@ -1,0 +1,14 @@
+{
+  "plan": "696ddaa47b2a8f4e1b2e228a42f60435727cfd2f5d5fe7adb0b934274b33af64",
+  "full_normal_points": 0,
+  "expected": 56,
+  "complete_by_sequence": {
+    "BasketballDrill": 0,
+    "BQMall": 0,
+    "PartyScene": 0,
+    "RaceHorsesC": 0,
+    "FourPeople": 0,
+    "Johnny": 0,
+    "KristenAndSara": 0
+  }
+}

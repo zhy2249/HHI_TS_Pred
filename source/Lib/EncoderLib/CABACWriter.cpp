@@ -3644,7 +3644,7 @@ void CABACWriter::deferredCtuSigns(CodingStructure &cs,const UnitArea &area)
 #endif
       const bool larger=k<(tu.numPredAreaSigns[c]>>16);
       const unsigned id=TsSignMargin::ctxId(tu,c,larger);
-      const int h=TsSignMargin::shift(TsSignMargin::family(tu,c,larger),1u<<(n-k),tu.signMarginClass[c][k]);
+      const int h=TsSignMargin::shift(TsSignMargin::family(tu,c,larger),1u<<(n-k),tu.signMarginClass[c][k],TsSignMargin::relative(tu));
       TsSignMargin::partition(getCtx(),id,h,[&](){m_binEncoder.encodeBin(flags[k],id);return flags[k];});
     }
   };

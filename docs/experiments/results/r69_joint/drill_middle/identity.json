@@ -1,0 +1,26 @@
+[
+  {
+    "name": "BasketballDrill_s192_q27",
+    "lean": "direct_protection_trials=93",
+    "source": "671f49c0c0dfbaf30a3210ae5ef773dd41587c4f94c1f1069359660429c4fcae",
+    "probe": "c67bbb2c657a4c613a9cf6ebcfbae3c52f37ba38b94615c97d9452af8604a0a3",
+    "tables": {
+      "HHI_R61_TABLE": "c9e69471a3a1556299b0a6dc9b0bce4035efaaf8e113807f67c884b53403cbcc",
+      "HHI_R62_TABLE": "7180f6917b7c06eed3b8deabee3fe0958939b8103483a21b450422080edb3e98"
+    },
+    "decoder": null,
+    "identical_independent_single_tool_substreams": []
+  },
+  {
+    "name": "BasketballDrill_s192_q32",
+    "lean": "direct_protection_trials=100",
+    "source": "cebe5439818cf2ea2f03e680d6196fc3fa11e8b07b83a82e3af839812cb104f2",
+    "probe": "c67bbb2c657a4c613a9cf6ebcfbae3c52f37ba38b94615c97d9452af8604a0a3",
+    "tables": {
+      "HHI_R61_TABLE": "c9e69471a3a1556299b0a6dc9b0bce4035efaaf8e113807f67c884b53403cbcc",
+      "HHI_R62_TABLE": "7180f6917b7c06eed3b8deabee3fe0958939b8103483a21b450422080edb3e98"
+    },
+    "decoder": null,
+    "identical_independent_single_tool_substreams": []
+  }
+]

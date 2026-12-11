@@ -1,0 +1,7 @@
+{
+  "decoder": "d05d4eea6285cf62ac0d961c8cc47771ba6ab6733599620c58a61380ef51b4fb",
+  "logs": "/home/zhy/HHI/HHI_TS_decoder_r20/runs/ts_r69/receiving",
+  "inputs": {
+    "docs/experiments/results/r69_joint/fourpeople64": "c1fbc0f11eab381c5ff7948200f5fa1b5dd598cc68bd2cf7005bca6d2d31cf9d"
+  }
+}

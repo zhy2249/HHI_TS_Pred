@@ -1,6 +1,9 @@
 #pragma once
 #include "CommonLib/TsLastMagnitude.h"
 #include "CommonLib/TsTemporalEvidence.h"
+#ifdef TS_R70
+#include "ts_r70_learning.h"
+#endif
 #include <array>
 #include <map>
 
@@ -47,7 +50,13 @@ struct Online : private ProbModelTables
     }
     return result;
   }
-  void reset(){coarse={};fine={};splitEvidence={};outerEvidence=0;}
+  void reset()
+  {
+    coarse={};fine={};splitEvidence={};outerEvidence=0;
+#ifdef TS_R70
+    TsR70::audit.reset();
+#endif
+  }
   struct Trial {unsigned raw=0,reference=0,cls=0,area=0,pooled=0,indexed=0,nested=0,output=0;Rows alternatives{};};
   Trial before(unsigned raw,unsigned reference,unsigned cls,unsigned sites) const
   {
@@ -64,6 +73,9 @@ struct Online : private ProbModelTables
   }
   void after(const Trial &t,int poc,unsigned bit)
   {
+#ifdef TS_R70
+    TsR70::audit.observe(t,poc,bit);
+#endif
     const auto &r=t.alternatives;auto &c=coarse[t.cls];auto &f=fine[t.cls][t.area];auto &joint=splitEvidence[t.cls];
     if(sampled[11*t.cls+t.area]++<2){
       std::fprintf(stderr,"R68_V %u %u %u %lld %lld %u %u %u",t.raw,t.pooled,t.indexed,(long long)joint,(long long)outerEvidence,t.nested,t.reference,t.output);

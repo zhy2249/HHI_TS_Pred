@@ -55,7 +55,7 @@ def run(n,tool,args):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('names',nargs='+');p.add_argument('--mode',nargs='+',type=int,choices=range(8),default=[7])
-    p.add_argument('--version',type=int,choices=(66,69),default=66)
+    p.add_argument('--version',type=int,choices=(66,69,72),default=66)
     p.add_argument('--bin',type=Path,required=True);p.add_argument('--wire',type=Path,default=ROOT/'runs/ts_r66/wire')
     p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True);args=p.parse_args()
     out=args.out.resolve();out.mkdir(parents=True,exist_ok=True);rows=[];ids=[]

@@ -261,6 +261,9 @@ struct SPS
   uint8_t                     m_tsTemporalMask { 0 };
 #if JVET_BJUT_TS_R69
   bool                        m_tsOnlineSkip { false };
+#if JVET_BJUT_TS_R72
+  bool                        m_tsRelativeSign { false };
+#endif
 #endif
 #endif
 #if JVET_BJUT_TS_R48

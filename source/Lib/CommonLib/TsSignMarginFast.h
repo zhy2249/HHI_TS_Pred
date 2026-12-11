@@ -1,5 +1,8 @@
 #pragma once
 #include "TsSignMarginTable.h"
+#if JVET_BJUT_TS_R72
+#include "TsRelativeSign.h"
+#endif
 #include <array>
 #include <cstdlib>
 namespace TsSignMarginFast
@@ -32,6 +35,10 @@ constexpr auto makeSlots()
   std::array<uint16_t,511> slots{};unsigned next=1;
   for(const auto &f:TsSignMargin::offsets)for(const auto &r:f)for(int h:r)
     if(!slots[h+255])slots[h+255]=next++;
+#if JVET_BJUT_TS_R72
+  for(const auto &f:TsRelativeSign::offsets)for(const auto &r:f)for(int h:r)
+    if(!slots[h+255])slots[h+255]=next++;
+#endif
   return slots;
 }
 inline constexpr auto slots=makeSlots();

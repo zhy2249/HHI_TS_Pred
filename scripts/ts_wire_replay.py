@@ -34,11 +34,12 @@ def build_probe(build,work,ordinary=False,extra_objects=()):
     src=src[:a]+src[a:b].replace('return 1;','TsWire::trace.term(1); return 1;').replace('return 0;','TsWire::trace.term(0); return 0;')+src[b:]
     at('void BinDecoderBase::align()\n{','void BinDecoderBase::align()\n{\n  TsWire::trace.align();')
     at('  if (tsAudit) { tsAudit->bin(ctxId,bin,probModel.estFracBits(bin)); }','  TsWire::trace.regular(ctxId,probModel.state(),bin);\n  if (tsAudit) { tsAudit->bin(ctxId,bin,probModel.estFracBits(bin)); }')
-    if ordinary in ('joint_temporal','joint_online'):
+    if ordinary in ('joint_temporal','joint_online','joint_reduced'):
         from ts_r62_zero import instrument as gates
         from ts_r46_boundary import instrument as signs
         defines='#define TS_WIRE_R66 1\n#define TS_R61_WIRE 1\n#define TS_R62_WIRE 1\n#define TS_R65 1\n#define TS_R63 1\n#define TS_R48_WIRE 1\n#define TS_R48_PAIRED 1\n'
-        if ordinary=='joint_online':defines+='#define TS_R68 1\n#define TS_R69_DIRECT 1\n'
+        if ordinary in ('joint_online','joint_reduced'):defines+='#define TS_R68 1\n#define TS_R69_DIRECT 1\n'
+        if ordinary=='joint_reduced':defines+='#define TS_R72_RELATIVE 1\n'
         reader=defines+signs('CABACReader',gates('CABACReader',current_cpp((lib/'CABACReader.cpp').read_text()),True))
         src=defines+gates('BinDecoder',src,True)
         k='  TsWire::trace.regular('
@@ -77,7 +78,7 @@ def build_probe(build,work,ordinary=False,extra_objects=()):
         src='#define TS_WIRE_R42 1\n#define TS_R42_WIRE 1\n'+instrument_bins(src,True)
     else:
         reader=source_text(True,wire=True)
-    if ordinary and ordinary not in ('conditional','axes','signamplitude','deferred','temporal','zero_reference','adaptive_zero','ternary_skip','log_gate','area_gate','online_gate','joint_temporal','joint_online'):
+    if ordinary and ordinary not in ('conditional','axes','signamplitude','deferred','temporal','zero_reference','adaptive_zero','ternary_skip','log_gate','area_gate','online_gate','joint_temporal','joint_online','joint_reduced'):
         if ordinary=='dqhazard':
             from ts_r40_hazard import instrument_reader
             flag,header,namespace='TS_WIRE_R40','ts_r40_probe.h','TsR40'
@@ -136,9 +137,9 @@ def add_flags(rbsp,mask,profile):
     if profile.startswith('area_gate_'):
         model={'prior':0,'area':1,'joint':2}[profile[len('area_gate_'):]]
         flags=1;payload=f'{67:08b}{model:02b}{(mask>>2)&3:02b}'
-    elif profile in ('joint_temporal','joint_online'):
+    elif profile in ('joint_temporal','joint_online','joint_reduced'):
         if mask&3 or not 0<mask//4<8:raise ValueError('invalid joint temporal encoder mask')
-        flags=1;version=69 if profile=='joint_online' else 66;payload=f'{version:08b}{mask//4:03b}'
+        flags=1;version=72 if profile=='joint_reduced' else 69 if profile=='joint_online' else 66;payload=f'{version:08b}{mask//4:03b}'
     elif profile in ('hurdle','endpoint','dqhazard','conditional','axes','signamplitude','deferred','temporal','zero_reference','adaptive_zero','ternary_skip','log_gate','area_gate','online_gate') and mask&12:
         flags|=1
         version={'hurdle':28,'endpoint':30,'dqhazard':40,'conditional':42,'axes':44,'signamplitude':45,'deferred':48,'temporal':61,'zero_reference':62,'adaptive_zero':63,'ternary_skip':64,'log_gate':65,'area_gate':67,'online_gate':68}[profile]

@@ -17,6 +17,12 @@ cmake --build build/r69-native --target EncoderApp DecoderApp -j3
 
 四开发及 11 既有复核点的三个工具联合后，实际文件相对原版均减少，额外两个 FourPeople QP 端点也减少。BQMall 第一窗口 QP37 从 R66 的 +32 位变为 −56 位。两个分开的时段和新增的 BasketballDrill QP37 上分别为 BQMall 第二时段 −592 位、FourPeople 另一时段 −200 位、BasketballDrill −248 位。连续 64 帧 BQMall 减少 392 位。其中首次尝试 R66 时已经见过两个第二时段的该版数据，BasketballDrill QP37 则是在 R67 冻结前仅登记原始编码，之后才读取候选费用。这些均为固定重建的实际位数。正规 v1 程序封存在 runs/ts_r69/native_v1/，编码器 SHA256 为 0ca02435b7f0f3dce15ad12860f962e2e144519d68f85bc372ba0449ca4ec0a9，解码器为 d05d4eea6285cf62ac0d961c8cc47771ba6ab6733599620c58a61380ef51b4fb。[八臂实发](results/r69_joint/panel/contrast.csv) · [跨时段和连续 64 帧](results/r69_joint/prospective64/contrast.csv)
 
+## 曲线、复杂度和完整验证入口
+
+普通 DecoderApp 对首批 21 个窗口的 168 个输出逐一核对，其中一个窗口长 64 帧。FourPeople QP37 的第二个连续 64 帧窗口另减 408 位，新补的 KristenAndSara QP22 减 1,384 位。常规 EncoderApp 在 FourPeople 不同起点 QP37 输出与独立重编码器完全相同，正常 DecoderApp 对 32 图均与 Current 一致。32 帧四点加权 BD 分别为 BQMall −0.09418%、FourPeople −0.16305%；GOP 频率重权投影约 −0.13541%、−0.27206%。六次均衡排列解码对官方在 BQMall、FourPeople、RaceHorsesC、Johnny 各为 103.11%、98.82%、101.09%、99.15%，不同测量有离散性。[正常接收](results/r69_joint/decoded_first/checked.csv) · [C 曲线](results/r69_joint/bqmall_curve/integral.csv) · [E 曲线](results/r69_joint/fourpeople_curve/integral.csv) · [解码计时](results/r69_joint/timing_decoder_v1/points.csv)
+
+规范的正式方案目录为 test_ts_r69_LB_CE_full，下分 retrained_current 与 r69_joint7。原始指令与文件 SHA 已由 scripts/ts_r69_full.py plan 固定在本地 runs/ts_r69_full_validation/plan.json。七序列从配置第 0 帧开始，BasketballDrill / PartyScene 各 500、BQMall / FourPeople / Johnny / KristenAndSara 各 600、RaceHorsesC 300，QP 为 22、27、32、37。两臂相同的 LBeu CFG、时域采样、十六进制 PSNR 和 MD5 SEI。真实报告需源端与接收端逐图校验、按分量积分并七序列等权平均。作业使用独立目录、编码与解码阶段均可从完成回执恢复。生成计划和用真实窗口演练报表不计为全帧结果。[正式清单预检](results/r69_joint/full_inventory_preflight/status.json) · [报表核对](results/r69_joint/full_report_check/checked.json)
+
 ## 给脚本窗口的交接单
 
 1. ts_r69，重训练 Current 和已冻结的 R48、R61、R65 表。编码参数 TS_R69_MODE 取 0 到 7。

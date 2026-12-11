@@ -4009,7 +4009,7 @@ unsigned CABACReader::readDeferredSign(const TransformUnit &tu,CompID c,unsigned
 {
   const bool larger=k<(tu.numPredAreaSigns[c]>>16);
   const unsigned id=TsSignMargin::ctxId(tu,c,larger);
-  const int h=TsSignMargin::shift(TsSignMargin::family(tu,c,larger),length,cls);
+  const int h=TsSignMargin::shift(TsSignMargin::family(tu,c,larger),length,cls,TsSignMargin::relative(tu));
   const unsigned value=TsSignMargin::partition(getCtx(),id,h,[&](){return m_binDecoder.decodeBin(id);});
   if(!m_deferredSigns.empty() && CU::isOnCtuBottom(*tu.cu))
   {

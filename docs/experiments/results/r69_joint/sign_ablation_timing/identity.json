@@ -1,0 +1,8 @@
+{
+  "affinity": [
+    4
+  ],
+  "host": "XSZ-20240912CFT",
+  "cycles": 3,
+  "design": "position and directed predecessor balanced; one warmup excluded"
+}

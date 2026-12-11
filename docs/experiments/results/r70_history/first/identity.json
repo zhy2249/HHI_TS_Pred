@@ -1,0 +1,29 @@
+[
+  {
+    "name": "BQMall_s256_q32_f64",
+    "anchor": "51ac4b70ea514361a16e0c8cf5f24a663c6fddc31f4afc51c354eeb02eb1fe2a",
+    "production_stream": "d6ecff2c9e10fa2d71b64598a9700036c3aecd87e3830c6e54e0fc96c4c624b0",
+    "actual_gates": "f9517bc9abeba4135dec5dacd6af5b243a4b9a1b139445690c8af5439a522474",
+    "shadow": "26c3fc7ae0bde906d9ad569ee570e9e854314bcd4fd8f7cc1f029227e9221b69",
+    "raw_trace": "a9e19c9cc4580abd7cd6f64928819b7375c7b3ef380519ccb1165f35d13c837c",
+    "unchanged_md5": 64
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "anchor": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "production_stream": "26d5f800adbe0e46e86fcbb7592c4d98601432333f116684d91f20ea50857af9",
+    "actual_gates": "726f95b6cd1220563235c48ad0fe04752ecf48afc210c71d8067ea4c082e8258",
+    "shadow": "26c3fc7ae0bde906d9ad569ee570e9e854314bcd4fd8f7cc1f029227e9221b69",
+    "raw_trace": "db9141c92361c3cc3d5bd29dec922ea6efa60d8e4ad77ca26547e821c5a41f3f",
+    "unchanged_md5": 32
+  },
+  {
+    "name": "FourPeople_s352_q37",
+    "anchor": "03dd2f911af6f8dc543ae86b23894ca39c0bdacda57bcf5675bc7a46845163c5",
+    "production_stream": "dfb20d7053d44735af14f6eb6c40fd5feaba082dba6be8db72381e73400cd9f2",
+    "actual_gates": "c500ae0c6f9cd887d9d61f4c5a37b43c2cc83dc36b9a4d4cde8017fefc3b79c5",
+    "shadow": "26c3fc7ae0bde906d9ad569ee570e9e854314bcd4fd8f7cc1f029227e9221b69",
+    "raw_trace": "8090605b7b9b451a6030809ed5f86ce05a55cb66e6238782a2b40d5aadd1a2df",
+    "unchanged_md5": 32
+  }
+]

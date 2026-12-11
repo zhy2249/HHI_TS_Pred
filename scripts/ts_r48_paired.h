@@ -6,6 +6,9 @@
 #include <map>
 #ifdef TS_R48_WIRE
 #include "CommonLib/TsSignMarginTable.h"
+#ifdef TS_R72_RELATIVE
+#include "CommonLib/TsRelativeSign.h"
+#endif
 #endif
 namespace TsR48
 {
@@ -42,7 +45,19 @@ struct Research
     const int simple=int(16*gap/(hi+lo+2)),scale=bucket(2*obs*gap,hi+lo+2),paired=bucket(gap*gap,power);
     const int joint=scale/4+4*(paired/4);
 #ifdef TS_R48_WIRE
+#ifdef TS_R72_RELATIVE
+    const auto &row=TsRelativeSign::offsets[f][rem];const int h=row[simple];
+    const auto effective=TsRelativeSign::representative(lo,hi,TsRelativeSign::breaks[f][rem]);
+    CHECK(row[effective]!=h,"relative sign transition changed native odds");
+    static thread_local std::array<unsigned,24> priceSamples{};
+    if(priceSamples[f*3+rem]++<5){
+      std::fprintf(stderr,"R72_V %u %u %d %u %d",lo,hi,simple,effective,h);
+      for(int v:row)std::fprintf(stderr," %d",v);
+      std::fputc('\n',stderr);
+    }
+#else
     const int h=TsSignMargin::offsets[f][rem][joint];
+#endif
     const unsigned one=2*(raw>>6)+1,num=one*(256+h),den=num+(1024-one)*(256-h);
     const unsigned q=std::clamp(unsigned((uint64_t(32768)*num+den/2)/den),1u,32767u);
     TsWire::trace.insert(TsWire::signScope(c==COMP_Y),((q>>6)==(raw>>6))?raw:q,bit);

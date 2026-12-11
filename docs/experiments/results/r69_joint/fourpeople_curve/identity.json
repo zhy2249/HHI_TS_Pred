@@ -1,0 +1,27 @@
+{
+  "scope": "numeric transfer check on 32-frame fixed-decision entropy streams; not a full-frame BD result",
+  "lean": "shared_quality_PCHIP_curves=6",
+  "program": "d05d4eea6285cf62ac0d961c8cc47771ba6ab6733599620c58a61380ef51b4fb",
+  "source": [
+    {
+      "case": "FourPeople_s352_q22",
+      "stream": "5a706c9456928b001d94f46d75a6ac1de6ca0d4983bf5e86e905f07df4505c03",
+      "decoded_recode": "9efb3a7de446cd2411ce41af99d4b5371b4df9ad5e9647feb22ecdf1793c478b"
+    },
+    {
+      "case": "FourPeople_s352_q27",
+      "stream": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+      "decoded_recode": "891d0eeaf6a058b1e634267bfd00554b73b0efb3e2bd9b5d537b8f463d21408d"
+    },
+    {
+      "case": "FourPeople_s352_q32",
+      "stream": "e92e0ee205a917f2c05e273b31b72d2e08afa2d43a7c1defddb909004d540b5b",
+      "decoded_recode": "5ed7c479073a77f62712371756b12548d71f62c82e9847e4eb675934aa3e747b"
+    },
+    {
+      "case": "FourPeople_s352_q37",
+      "stream": "03dd2f911af6f8dc543ae86b23894ca39c0bdacda57bcf5675bc7a46845163c5",
+      "decoded_recode": "dfb20d7053d44735af14f6eb6c40fd5feaba082dba6be8db72381e73400cd9f2"
+    }
+  ]
+}

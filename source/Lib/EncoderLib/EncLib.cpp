@@ -1834,6 +1834,12 @@ void EncLib::xInitSPS(SPS &sps)
   CHECK(onlineMask && sps.m_tsTemporalMask,"select one temporal SPS version");
   sps.m_tsOnlineSkip=onlineMask!=0;
   if(onlineMask)sps.m_tsTemporalMask=onlineMask;
+#if JVET_BJUT_TS_R72
+  const unsigned relativeMask=TsTemporal::encodeMask("TS_R72_MODE");
+  CHECK(relativeMask && sps.m_tsTemporalMask,"select one temporal syntax version");
+  sps.m_tsRelativeSign=relativeMask!=0;
+  if(relativeMask){sps.m_tsOnlineSkip=true;sps.m_tsTemporalMask=relativeMask;}
+#endif
 #endif
   if(sps.m_tsTemporalMask){
     CHECK(sps.m_tsSignMarginMask,"select R66 signs through TS_R66_MODE");

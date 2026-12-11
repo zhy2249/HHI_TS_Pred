@@ -1,0 +1,3 @@
+name,frames,anchor_bits,sign_bits,coefficient_bits,gate_bits,sign_coeff_interaction,sign_gate_interaction,coeff_gate_interaction,three_way,all_bits,J_pct
+BasketballDrill_s192_q27,32,845416,-552,-48,-768,-40,-16,-16,40,-1400,-0.1655989477369721
+BasketballDrill_s192_q32,32,420352,-240,32,-320,-24,-16,-32,24,-576,-0.13702801461632155

@@ -1,0 +1,11 @@
+[
+  {
+    "name": "BasketballDrill_s192_q37",
+    "input": "71360bc5120d0fea2cdaa0ff07fc046332a1c35e103eb04ab094a265e15667e8",
+    "probe": "badcb4d4eefb39225f66bcdae3e52c4fbdcab60539db00ee0a36cf89ccaf8a8e",
+    "basis": "72fef2595eb0161958940ea342a615839a00a6a5d980ef721f1364ea63bc77d9",
+    "checked_prior": false,
+    "lean": "native_seven_expert_paths=94",
+    "trace": "04e52fccbf95a240af1c534aa95da7a1a9144987c1febd5abb50c39c86a18203"
+  }
+]
