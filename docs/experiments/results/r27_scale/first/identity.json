@@ -1,0 +1,79 @@
+[
+  {
+    "sequence": "BasketballPass",
+    "start": 96,
+    "qp": 27,
+    "lean": "verified_two_level_states=144 changed=48",
+    "anchor": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "decoder": "9255da32e71c0412ecda9a848bbd1d4130f725c2cf3d99aed1710b1d46a38f95",
+    "reader": "f8531de51f7e984eab6c11e0775c34c868876f3dfa987c93195715c0f00627fa",
+    "bin": "c9feb72b1110ea480b468d3c61f94bb13b7df7638a172f206c2811522bf0b20a",
+    "trace": "7b38e6a4b52823570f49f84f27024ee26244d2c33cd431cef57b0dcf032f8572"
+  },
+  {
+    "sequence": "BQSquare",
+    "start": 96,
+    "qp": 27,
+    "lean": "verified_two_level_states=144 changed=48",
+    "anchor": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "decoder": "9255da32e71c0412ecda9a848bbd1d4130f725c2cf3d99aed1710b1d46a38f95",
+    "reader": "f8531de51f7e984eab6c11e0775c34c868876f3dfa987c93195715c0f00627fa",
+    "bin": "c9feb72b1110ea480b468d3c61f94bb13b7df7638a172f206c2811522bf0b20a",
+    "trace": "0b89eb93cdce743416b2fd81dca2cd8f280cb6d293d131d96212b44953cfcf84"
+  },
+  {
+    "sequence": "Johnny",
+    "start": 192,
+    "qp": 32,
+    "lean": "verified_two_level_states=144 changed=48",
+    "anchor": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "decoder": "9255da32e71c0412ecda9a848bbd1d4130f725c2cf3d99aed1710b1d46a38f95",
+    "reader": "f8531de51f7e984eab6c11e0775c34c868876f3dfa987c93195715c0f00627fa",
+    "bin": "c9feb72b1110ea480b468d3c61f94bb13b7df7638a172f206c2811522bf0b20a",
+    "trace": "11627ddddbd99f5b210d48b7894a806cd32e8bbb7dbb6d702f4eb3c19a57f7a2"
+  },
+  {
+    "sequence": "PartyScene",
+    "start": 96,
+    "qp": 27,
+    "lean": "verified_two_level_states=144 changed=48",
+    "anchor": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "decoder": "9255da32e71c0412ecda9a848bbd1d4130f725c2cf3d99aed1710b1d46a38f95",
+    "reader": "f8531de51f7e984eab6c11e0775c34c868876f3dfa987c93195715c0f00627fa",
+    "bin": "c9feb72b1110ea480b468d3c61f94bb13b7df7638a172f206c2811522bf0b20a",
+    "trace": "a3c6a56bdba03c7b295e41d07951e48b4016717bd382e1122003526f8a1ac2a4"
+  },
+  {
+    "sequence": "BQMall",
+    "start": 256,
+    "qp": 32,
+    "lean": "verified_two_level_states=144 changed=48",
+    "anchor": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "decoder": "9255da32e71c0412ecda9a848bbd1d4130f725c2cf3d99aed1710b1d46a38f95",
+    "reader": "f8531de51f7e984eab6c11e0775c34c868876f3dfa987c93195715c0f00627fa",
+    "bin": "c9feb72b1110ea480b468d3c61f94bb13b7df7638a172f206c2811522bf0b20a",
+    "trace": "a5080681b37f62472611c2afd8c74ae68e3dc4e52009e5aa5d3b9f7ec87e3f69"
+  },
+  {
+    "sequence": "FourPeople",
+    "start": 352,
+    "qp": 27,
+    "lean": "verified_two_level_states=144 changed=48",
+    "anchor": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "decoder": "9255da32e71c0412ecda9a848bbd1d4130f725c2cf3d99aed1710b1d46a38f95",
+    "reader": "f8531de51f7e984eab6c11e0775c34c868876f3dfa987c93195715c0f00627fa",
+    "bin": "c9feb72b1110ea480b468d3c61f94bb13b7df7638a172f206c2811522bf0b20a",
+    "trace": "03fab3d0d24bec684bde71210a3a2a6c916294ed099c0b71eca0cb914e96cd3a"
+  },
+  {
+    "sequence": "KristenAndSara",
+    "start": 256,
+    "qp": 37,
+    "lean": "verified_two_level_states=144 changed=48",
+    "anchor": "edc9d1acc2ee702c4dc1568e5d1a3557ed2d12bad70bf611a96d523ae359e259",
+    "decoder": "9255da32e71c0412ecda9a848bbd1d4130f725c2cf3d99aed1710b1d46a38f95",
+    "reader": "f8531de51f7e984eab6c11e0775c34c868876f3dfa987c93195715c0f00627fa",
+    "bin": "c9feb72b1110ea480b468d3c61f94bb13b7df7638a172f206c2811522bf0b20a",
+    "trace": "b5503539b1a82739b17111da387014b0171549460406ceba84c15d245d4852fa"
+  }
+]

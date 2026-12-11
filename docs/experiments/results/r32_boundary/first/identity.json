@@ -1,0 +1,86 @@
+[
+  {
+    "sequence": "BasketballPass",
+    "qp": 27,
+    "start": 96,
+    "checks": [
+      "verified_native_edges=72",
+      "exact_original_reconstructed_samples=54"
+    ],
+    "anchor": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "decoder": "b1682a93fb3ef0cc1a11d7ea9569e58d9a3693e0e10eb51ba2f5cb96278e7f03",
+    "trace": "fb0f4b1ecccea17f54fbe2c0e8f5dc07df4246043e03bde9c301d2fea524111b"
+  },
+  {
+    "sequence": "BQSquare",
+    "qp": 27,
+    "start": 96,
+    "checks": [
+      "verified_native_edges=72",
+      "exact_original_reconstructed_samples=54"
+    ],
+    "anchor": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "decoder": "b1682a93fb3ef0cc1a11d7ea9569e58d9a3693e0e10eb51ba2f5cb96278e7f03",
+    "trace": "4922292487ac743fdf4375bc1db94c410aa4d40e9cb63458e0402f8736e6f98c"
+  },
+  {
+    "sequence": "PartyScene",
+    "qp": 27,
+    "start": 96,
+    "checks": [
+      "verified_native_edges=72",
+      "exact_original_reconstructed_samples=54"
+    ],
+    "anchor": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "decoder": "b1682a93fb3ef0cc1a11d7ea9569e58d9a3693e0e10eb51ba2f5cb96278e7f03",
+    "trace": "3474663f8dc4e0c89d4de7de89a99a23193e149a5e23c65ac66ed926a6c67b5b"
+  },
+  {
+    "sequence": "Johnny",
+    "qp": 32,
+    "start": 192,
+    "checks": [
+      "verified_native_edges=72",
+      "exact_original_reconstructed_samples=54"
+    ],
+    "anchor": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "decoder": "b1682a93fb3ef0cc1a11d7ea9569e58d9a3693e0e10eb51ba2f5cb96278e7f03",
+    "trace": "51315fa13882c7e06ef884379d6476a3443214410d8e3374e65fdca036cfd197"
+  },
+  {
+    "sequence": "BQMall",
+    "qp": 32,
+    "start": 256,
+    "checks": [
+      "verified_native_edges=72",
+      "exact_original_reconstructed_samples=54"
+    ],
+    "anchor": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "decoder": "b1682a93fb3ef0cc1a11d7ea9569e58d9a3693e0e10eb51ba2f5cb96278e7f03",
+    "trace": "50754b3cf4a1ea2b113f7f8c61af6c343fc2f46550a4eff3f28862ba0ace74df"
+  },
+  {
+    "sequence": "FourPeople",
+    "qp": 27,
+    "start": 352,
+    "checks": [
+      "verified_native_edges=72",
+      "exact_original_reconstructed_samples=54"
+    ],
+    "anchor": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "decoder": "b1682a93fb3ef0cc1a11d7ea9569e58d9a3693e0e10eb51ba2f5cb96278e7f03",
+    "trace": "997220f7109fbe3e3360b3a46d717e2da6774fb1ff7610d1d6b3e8b23e5cb7e7"
+  },
+  {
+    "sequence": "KristenAndSara",
+    "qp": 37,
+    "start": 256,
+    "checks": [
+      "verified_native_edges=72",
+      "exact_original_reconstructed_samples=54"
+    ],
+    "anchor": "edc9d1acc2ee702c4dc1568e5d1a3557ed2d12bad70bf611a96d523ae359e259",
+    "decoder": "b1682a93fb3ef0cc1a11d7ea9569e58d9a3693e0e10eb51ba2f5cb96278e7f03",
+    "trace": "27dc76bb968a74fe393069de8227c966ce91b7fad17d8f2ff3d440f74d584fe0"
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "sequence": "BasketballPass",
+    "start": 96,
+    "qp": 27,
+    "lean": "native_directional_samples=144",
+    "anchor": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "decoder": "c66055ff6594c88d603b183cc9807001e570ae7ad14dac93fa10136849e47dc3",
+    "trace": "be1f2f4b0f4983c51a34dd47ee11c36e8b36d7cde794a02543fea9796715eafb",
+    "lambda_receipt": "d8631b38cae1766930fc182ff0d9f51844f92b6ca4860073c1884d88050a6d9a"
+  },
+  {
+    "sequence": "BQSquare",
+    "start": 96,
+    "qp": 27,
+    "lean": "native_directional_samples=144",
+    "anchor": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "decoder": "c66055ff6594c88d603b183cc9807001e570ae7ad14dac93fa10136849e47dc3",
+    "trace": "e84cbb5780cf7246bf67d059f083adb28a51eb4653700e34e0862074eb74269a",
+    "lambda_receipt": "b25f1566fac5ef474f5a44bc7950a391bb04e028424a0b1668a57ec15a4a9ff9"
+  },
+  {
+    "sequence": "BQMall",
+    "start": 256,
+    "qp": 32,
+    "lean": "native_directional_samples=144",
+    "anchor": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "decoder": "c66055ff6594c88d603b183cc9807001e570ae7ad14dac93fa10136849e47dc3",
+    "trace": "57ef4845d6813fa6c327644a5de898bc2d9866d74b03ab0ef2ddb140509f0d2a",
+    "lambda_receipt": "7f7b465d60cbd960eb0a3d974e7ed2cd7794a3d34beda923a1fa78dc1227339a"
+  },
+  {
+    "sequence": "FourPeople",
+    "start": 352,
+    "qp": 27,
+    "lean": "native_directional_samples=144",
+    "anchor": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "decoder": "c66055ff6594c88d603b183cc9807001e570ae7ad14dac93fa10136849e47dc3",
+    "trace": "94d26922d144ee8fbc0cc1bf575784c89f454b8eb4f47cf2dc2ebf7edbf5e242",
+    "lambda_receipt": "71861b6feff6c2682d70069de75f8b470e1fae963d312ade1046b6347448f0a3"
+  },
+  {
+    "sequence": "KristenAndSara",
+    "start": 256,
+    "qp": 37,
+    "lean": "native_directional_samples=144",
+    "anchor": "edc9d1acc2ee702c4dc1568e5d1a3557ed2d12bad70bf611a96d523ae359e259",
+    "decoder": "c66055ff6594c88d603b183cc9807001e570ae7ad14dac93fa10136849e47dc3",
+    "trace": "545fab30bdca5896b8672d7ab11c667648f270b7a38a5ddad40c6011156277a3",
+    "lambda_receipt": null
+  },
+  {
+    "sequence": "Johnny",
+    "start": 192,
+    "qp": 32,
+    "lean": "native_directional_samples=144",
+    "anchor": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "decoder": "c66055ff6594c88d603b183cc9807001e570ae7ad14dac93fa10136849e47dc3",
+    "trace": "ed813a27a78e0de17b69d1b48d3ad01744fab13c9264014cbea7492b7d5473d1",
+    "lambda_receipt": null
+  },
+  {
+    "sequence": "PartyScene",
+    "start": 96,
+    "qp": 27,
+    "lean": "native_directional_samples=144",
+    "anchor": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "decoder": "c66055ff6594c88d603b183cc9807001e570ae7ad14dac93fa10136849e47dc3",
+    "trace": "1635abf4cd0698504f4925db7963f2e748cf6774e95adb59a1ff259184ef83f0",
+    "lambda_receipt": null
+  },
+  {
+    "sequence": "BasketballDrill",
+    "start": 192,
+    "qp": 22,
+    "lean": "native_directional_samples=144",
+    "anchor": "6bf198d4acf8d4bff1a44fff5280335b99dac60c979db827bb34eaed7af943c5",
+    "decoder": "c66055ff6594c88d603b183cc9807001e570ae7ad14dac93fa10136849e47dc3",
+    "trace": "9c7eb9e556c8ddad7f6c73bf70a08db0b881bdc6a2016089e25b2a555c4a3e97",
+    "lambda_receipt": null
+  },
+  {
+    "sequence": "RaceHorsesC",
+    "start": 128,
+    "qp": 27,
+    "lean": "native_directional_samples=144",
+    "anchor": "334ddaf2f02274e92938fc5e3cc5b3e5d620f13249dd2908ae8f292684f4a76c",
+    "decoder": "c66055ff6594c88d603b183cc9807001e570ae7ad14dac93fa10136849e47dc3",
+    "trace": "7c807bce4c6fa7f36d80405447c20cf7eba324aab46fe6fd715ee65cd1812ab4",
+    "lambda_receipt": null
+  },
+  {
+    "sequence": "Johnny",
+    "start": 560,
+    "qp": 22,
+    "lean": "native_directional_samples=138",
+    "anchor": "3f9cb57fdde6db95abcc6e8910062a8f4e68c3ac600584fa4c49c20ae2c3b81b",
+    "decoder": "c66055ff6594c88d603b183cc9807001e570ae7ad14dac93fa10136849e47dc3",
+    "trace": "512661a31d865f6d0f7207ad0c1c2a86075d5d897ee800b87b26601b8b64983c",
+    "lambda_receipt": null
+  },
+  {
+    "sequence": "PartyScene",
+    "start": 464,
+    "qp": 37,
+    "lean": "native_directional_samples=144",
+    "anchor": "2c688e414603116158fd31ce428b8e2c99dddc95bd3a900c4be60ce1dc0a3079",
+    "decoder": "c66055ff6594c88d603b183cc9807001e570ae7ad14dac93fa10136849e47dc3",
+    "trace": "ee01e23b524c62de5a633209ac8135cdb93821c1a50c7105e945981946e02bec",
+    "lambda_receipt": null
+  }
+]

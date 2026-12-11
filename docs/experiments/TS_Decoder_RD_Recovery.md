@@ -1,0 +1,24 @@
+# 解码端率失真研究 · 当前状态及复现
+
+研究持续进行。正式目标为重训练 Current 上 LBeu 全帧 C/E 的 6:1:1 ≤ −0.10%，编码、解码时间通常分别 <101%。分量先各算 BD 再加权。当前记录没有经过该轮完整验收的候选。上级 `codex/ts-predictor-retrained-cabac@0b22a341c7b58a517e5e0b04b990b9e24abf59ad` 的编解码源码为 `e25ebd6`。工作树为 `/home/zhy/HHI/HHI_TS_decoder_r20`，本地研究分支为 `codex/ts-decoder-r20`。R19 及其旧基线独立归档。
+
+| 范围 | 实验、结果和恢复依据 |
+|---|---|
+| R20–R23 | [整数幅度秩](TS_Predictor_R20_Interval_Rank.md)、[奇偶机会界](TS_Predictor_R21_Parity_Bound.md)、[J 的映射/遍界/适应分解](TS_Predictor_R22_J_Attribution.md)、[非空条件](TS_Predictor_R23_Nonempty.md) |
+| R24–R26 | [赔率、主动码流和独立算术重编码](TS_Predictor_R24_Odds_Center.md)、[DQ 原生末两位](TS_Predictor_R25_DQ_Support.md)、[末幅度的在线概率](TS_Predictor_R26_Last_Magnitude.md)。R24 的两条生成流逐字节等于主动编解码，另有五组独立作用面对照。 |
+| R27–R30 | [TU 尺度估价](TS_Predictor_R27_TU_Scale.md)、[空间支持计数与裁剪尾部](TS_Predictor_R28_Hurdle_Template.md)、[原生 512 行有限最坏问题](TS_Predictor_R29_Grid_Calibration.md)、[坐标组号相关](TS_Predictor_R30_Endpoint.md)。R29 的全量有限证书可由 `lean/.lake/build/bin/tsGridAudit runs/ts_r29/train/cert.txt` 复算。 |
+| R31–R33 | [后滤波的源均值](TS_Predictor_R31_Amplitude_Centroid.md)、[几何边界的同时整数修正](TS_Predictor_R32_Boundary_DC.md)、[支付地址和符号的 DC 最短路径](TS_Predictor_R33_Sparse_DC.md)。`runs/ts_r31/windows/<case>/{encode,decode}/ok.json` 固定原始源、原程序签名及实际 λ。 |
+| R34–R37 | [分解滤波修正](TS_Predictor_R34_Innovation.md)、[对向预测与幅度树](TS_Predictor_R35_Directional_Amplitude.md)、[多尺度区域 DC](TS_Predictor_R36_Region_DC.md)、[有限格双向判断](TS_Predictor_R37_Source_Lattice.md)。各设计末尾列出实际覆盖、手段和留存的反例。 |
+| R38 | [利用已传输的最后非零跨度](TS_Predictor_R38_Support_Extent.md)。四开发、四次留一及 11 项留出均已核验。BQMall 在 QP22/27 与 QP32/37 上有相反方向，不作为正式候选。 |
+
+编解码器给出的 Y/U/V PSNR 在本配置以内部 10 位原始 SSE、峰值 1020 计算；序列 PSNR 是逐图 PSNR 平均。固定重建时，质量结点相同，PCHIP 的对数率差必须包含导数项。R24 在 BQMall 某一窗口实编码率变化的[四点积分与只按 GOP 重加权的投影](results/r24_odds/quality_bridge/integral.csv)专作公式核验。32 帧自身和外推两组均不代表正式全帧曲线。在后续预测中必须另外核对时间变化、参考启动和分量质量位移。
+
+基线程序、输入和窗口配置由 `scripts/ts_rd_panel.py`、`scripts/ts_r20_window.py` 和各回执固定。所有新实验前刷新并记录上级分支及源码树。原始视频只读；诊断数据、二进制及码流均在独立 `runs/` 或 `build/` 中。额外原版窗口如果未取到经同一流核验的 λ，只报告 D 或固定重建下的 ΔR，不用名义 QP 替代。增加的原生 λ 补点为 Johnny QP32、KristenAndSara QP37、PartyScene QP27。BQMall 的 4 点原版及 FourPeople 一对 QP 用于曲线斜率校验。
+
+从工作树根目录执行主要的本地验证。
+
+```bash
+(cd lean && lake build && lake env leanchecker TSPred)
+(cd lean && lake build tsGridAudit && .lake/build/bin/tsGridAudit ../runs/ts_r29/train/cert.txt)
+python3 scripts/ts_grid_transfer.py --frozen docs/experiments/results/r29_calibration/train/frozen.json --data docs/experiments/results/r28_template/heldout --folder runs/ts_r28/heldout --out runs/ts_r29/recheck_heldout
+```

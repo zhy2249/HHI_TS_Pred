@@ -1,0 +1,12 @@
+{
+  "sources": "88c9a2c7d18bc8964aecbbd0f00e3886b67d3f9bc4fca5d23ace3d0c54c46bfa",
+  "model": "3628724561a679d35b68efc27b39d57d126964f8c402c0967504d4f65361ac8f",
+  "cases": [
+    "BasketballPass_s96_q27",
+    "BQSquare_s96_q27",
+    "PartyScene_s96_q27",
+    "Johnny_s192_q32"
+  ],
+  "grid": 511,
+  "compiler_table": "192a0ffce30d7036acab35e4303a6bfd5eeabd85004a31ad079d8b0ffe90ec75"
+}

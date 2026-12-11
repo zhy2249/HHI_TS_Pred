@@ -1,0 +1,19 @@
+{
+  "sources": "6cc0a010feb060f3366ffe86d27ad98683bf95596e1e3e8abf8996f2b1b74c34",
+  "model": "3628724561a679d35b68efc27b39d57d126964f8c402c0967504d4f65361ac8f",
+  "cases": [
+    "BQMall_s256_q22",
+    "BQMall_s256_q27",
+    "BQMall_s256_q32",
+    "BQMall_s256_q37",
+    "FourPeople_s352_q27",
+    "FourPeople_s352_q32",
+    "BasketballDrill_s192_q22",
+    "RaceHorsesC_s128_q27",
+    "KristenAndSara_s256_q37",
+    "Johnny_s560_q22",
+    "PartyScene_s464_q37"
+  ],
+  "grid": 511,
+  "compiler_table": "192a0ffce30d7036acab35e4303a6bfd5eeabd85004a31ad079d8b0ffe90ec75"
+}

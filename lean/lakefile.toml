@@ -4,3 +4,7 @@ defaultTargets = ["TSPred"]
 
 [[lean_lib]]
 name = "TSPred"
+
+[[lean_exe]]
+name = "tsGridAudit"
+root = "CheckGridFit"

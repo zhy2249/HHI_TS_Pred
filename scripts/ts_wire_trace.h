@@ -10,7 +10,9 @@
 
 namespace TsWire
 {
-#ifdef TS_WIRE_R26
+#if defined(TS_WIRE_R27) || defined(TS_WIRE_R28)
+inline constexpr std::array<unsigned,6> policies={0,3,4,8,12,15};
+#elif defined(TS_WIRE_R26) || defined(TS_WIRE_R30)
 inline constexpr std::array<unsigned,4> policies={0,3,4,7};
 #else
 inline constexpr std::array<unsigned,4> policies={0,1,2,3};
@@ -33,7 +35,7 @@ struct Arm
 };
 struct Trace
 {
-  std::array<Arm,4> arms;
+  std::array<Arm,policies.size()> arms;
   bool active=false;
   unsigned offset=0,count=0,expectedId=0,expectedState=0,nextState=0,scope=0;
   uint64_t regs=0,eps=0,terms=0,changed=0;

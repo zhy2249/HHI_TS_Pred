@@ -8,3 +8,17 @@ public import TSPred.OddsCenter
 public import TSPred.NativePartition
 public import TSPred.DependentSupport
 public import TSPred.LastMagnitude
+public import TSPred.TUScale
+public import TSPred.HurdleTemplate
+public import TSPred.FixedQuality
+public import TSPred.GridCalibration
+public import TSPred.Endpoint
+public import TSPred.AmplitudeCentroid
+public import TSPred.BoundaryDC
+public import TSPred.SparseDC
+public import TSPred.InnovationGain
+public import TSPred.DirectionalInnovation
+public import TSPred.RateTree
+public import TSPred.RegionDC
+public import TSPred.LatticeConsensus
+public import TSPred.SupportExtent

@@ -1,0 +1,62 @@
+[
+  {
+    "sequence": "BasketballPass",
+    "start": 96,
+    "qp": 27,
+    "case": "BasketballPass_s96_q27",
+    "stream": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "native_bins": 131182,
+    "anchor_frac": 2252275414,
+    "picture_bits": 328416,
+    "bins_sha": "640b87399cdf7be3d30049f3e8e086f1fc83a258f1531fc82afd04ee957c46eb",
+    "compressed_bytes": 74934,
+    "lean": "native_span_witnesses=69",
+    "probe": "ce1480b9dc359497b5745fd88174abc2d57978f1b64a79cc0086a0e1c9d796ae",
+    "trace": "469936e5eeac7242d5877b9ca7f8ae39cbaf037e2b393d94659a41c44b64c555"
+  },
+  {
+    "sequence": "BQSquare",
+    "start": 96,
+    "qp": 27,
+    "case": "BQSquare_s96_q27",
+    "stream": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "native_bins": 123581,
+    "anchor_frac": 2283093855,
+    "picture_bits": 326936,
+    "bins_sha": "735c1a26d6d7bbf0a0c77aa2a78c1ec5fd53b59e13f0e8b57e86938a769dc992",
+    "compressed_bytes": 48671,
+    "lean": "native_span_witnesses=68",
+    "probe": "ce1480b9dc359497b5745fd88174abc2d57978f1b64a79cc0086a0e1c9d796ae",
+    "trace": "9aeb1eec72c6afdaf5c8d151b27dc446b5469e43f02edfd3047b9caf18ac6bf0"
+  },
+  {
+    "sequence": "PartyScene",
+    "start": 96,
+    "qp": 27,
+    "case": "PartyScene_s96_q27",
+    "stream": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "native_bins": 985786,
+    "anchor_frac": 17606152570,
+    "picture_bits": 1950496,
+    "bins_sha": "739938dff6539d3360ed372352e3c61226bef030c8314a6bd8aada008d5a5423",
+    "compressed_bytes": 140049,
+    "lean": "native_span_witnesses=72",
+    "probe": "ce1480b9dc359497b5745fd88174abc2d57978f1b64a79cc0086a0e1c9d796ae",
+    "trace": "e649536cc7776e78524e1a91d25baf7c216c85f83995012b5269240f6b6d89fd"
+  },
+  {
+    "sequence": "Johnny",
+    "start": 192,
+    "qp": 32,
+    "case": "Johnny_s192_q32",
+    "stream": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "native_bins": 70201,
+    "anchor_frac": 1278702265,
+    "picture_bits": 190784,
+    "bins_sha": "37ed7a1ebe764800fd9be031818486ea13144aa918d9e6ab9a3759e9031b1ba1",
+    "compressed_bytes": 69691,
+    "lean": "native_span_witnesses=68",
+    "probe": "ce1480b9dc359497b5745fd88174abc2d57978f1b64a79cc0086a0e1c9d796ae",
+    "trace": "55825b8f51d7f34d2225809b78bb2dac78b0fbeb41f4297be70ec8fe2eb38262"
+  }
+]

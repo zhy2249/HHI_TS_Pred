@@ -1,0 +1,11 @@
+{
+  "frozen": "1be1fb521a04eaae0fb185aecb91e20ba4eec163df8348ff53dc0445f6e19826",
+  "source": "83432933d19b71b77eea525fb8e19582a6f52863da643b350a2dd6203119ad1d",
+  "cases": [
+    "BQMall_s256_q32",
+    "FourPeople_s352_q27",
+    "KristenAndSara_s256_q37",
+    "BasketballDrill_s192_q22",
+    "PartyScene_s464_q37"
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "sequence": "BasketballPass",
+    "start": 96,
+    "qp": 27,
+    "lean": "decoded_prefix_and_probability=144",
+    "anchor": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "decoder": "721ad7d16b7cb28e2f6d7e28058374f71f79f2e465aefd5a153b0b8069c797a9",
+    "hist": "f7a40c4691452fdf6b1490b107406251e3a5377753b66cef40a370654194b5af",
+    "trace": "35930adc3e33cc1e0149900f6a4883818ce3df5c2b0c9510c6250fac6af3f0b4",
+    "reader": "d5adebe655c399dfa0b998110daa51cc830b9e83ebd2934573a185b95dab394f",
+    "bin": "3c0adb282887f39202e9aaf7569ad5661703fb38f74515873b5e1a18e130d00f"
+  },
+  {
+    "sequence": "BQSquare",
+    "start": 96,
+    "qp": 27,
+    "lean": "decoded_prefix_and_probability=144",
+    "anchor": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "decoder": "721ad7d16b7cb28e2f6d7e28058374f71f79f2e465aefd5a153b0b8069c797a9",
+    "hist": "6a450e00e5be76a4f78c9e62fac170bd0f0b7a0858c8114b076b6b4cdaba8778",
+    "trace": "948571dec888fa559e53e782614f814ace9a00845e2ddd0cf2d9c4fb1b578121",
+    "reader": "d5adebe655c399dfa0b998110daa51cc830b9e83ebd2934573a185b95dab394f",
+    "bin": "3c0adb282887f39202e9aaf7569ad5661703fb38f74515873b5e1a18e130d00f"
+  },
+  {
+    "sequence": "PartyScene",
+    "start": 96,
+    "qp": 27,
+    "lean": "decoded_prefix_and_probability=144",
+    "anchor": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "decoder": "721ad7d16b7cb28e2f6d7e28058374f71f79f2e465aefd5a153b0b8069c797a9",
+    "hist": "6773bc2c26048b5241e27b73f8c439b6d82ddb153faecf900e7358e86ac752ac",
+    "trace": "70e705ae984b1662775cc1187ff18166225ab95085d7d2402519dd3d328958e7",
+    "reader": "d5adebe655c399dfa0b998110daa51cc830b9e83ebd2934573a185b95dab394f",
+    "bin": "3c0adb282887f39202e9aaf7569ad5661703fb38f74515873b5e1a18e130d00f"
+  },
+  {
+    "sequence": "Johnny",
+    "start": 192,
+    "qp": 32,
+    "lean": "decoded_prefix_and_probability=144",
+    "anchor": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "decoder": "721ad7d16b7cb28e2f6d7e28058374f71f79f2e465aefd5a153b0b8069c797a9",
+    "hist": "dc65a4660c36c89e564a4bec9e7045a06cab565cd506e58f9908916aa2792dbd",
+    "trace": "1acb91d9f0949b171fee5c9b3bbd0ef84dff85b8b4c655d283da21e0115d85cf",
+    "reader": "d5adebe655c399dfa0b998110daa51cc830b9e83ebd2934573a185b95dab394f",
+    "bin": "3c0adb282887f39202e9aaf7569ad5661703fb38f74515873b5e1a18e130d00f"
+  }
+]

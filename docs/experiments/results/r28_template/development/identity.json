@@ -1,0 +1,58 @@
+[
+  {
+    "sequence": "BasketballPass",
+    "start": 96,
+    "qp": 27,
+    "lean": "native_templates_and_updates=192",
+    "anchor": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "decoder": "d3d0c43211b88b9b5ac1d8d0858e0bd452c2882625e943d193da2506e2671970",
+    "template_hist": "33626a70677582951165328b038ea9b136582f8c96305e73a757e45840209cb9",
+    "histogram_bytes": 32034,
+    "events": 121533,
+    "trace": "451cc364a42b0b4bb857bb04e12e9b5a9c68d3a04f300563b98dd0b27f81e955",
+    "reader": "0f2f32cd19fa7f358b285fd56ffa9b2a12a280b7f97b2502abaf65ca97b8a7f9",
+    "bin": "967d430a4d3c6051ce876a0af8902be81ffce8793ab612c3c99c541d1ca91107"
+  },
+  {
+    "sequence": "BQSquare",
+    "start": 96,
+    "qp": 27,
+    "lean": "native_templates_and_updates=192",
+    "anchor": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "decoder": "d3d0c43211b88b9b5ac1d8d0858e0bd452c2882625e943d193da2506e2671970",
+    "template_hist": "71e4252f010386db91c34bc4238ec84eadf0378b0ca25034c4e7771b9c58b7fa",
+    "histogram_bytes": 35702,
+    "events": 115103,
+    "trace": "5d3a828c9c81d3d74f11dcb2d9d32a643a86069d234ecb90a73124b3021500db",
+    "reader": "0f2f32cd19fa7f358b285fd56ffa9b2a12a280b7f97b2502abaf65ca97b8a7f9",
+    "bin": "967d430a4d3c6051ce876a0af8902be81ffce8793ab612c3c99c541d1ca91107"
+  },
+  {
+    "sequence": "PartyScene",
+    "start": 96,
+    "qp": 27,
+    "lean": "native_templates_and_updates=192",
+    "anchor": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "decoder": "d3d0c43211b88b9b5ac1d8d0858e0bd452c2882625e943d193da2506e2671970",
+    "template_hist": "bb22dc476cf1ff3510834108576c35bd42c7a786142d93a83b9fc0fee5d255e8",
+    "histogram_bytes": 59149,
+    "events": 917301,
+    "trace": "655753e4bba8924be2ede1d3303a37c1b08f9f10848e21d31d112dea51d338cf",
+    "reader": "0f2f32cd19fa7f358b285fd56ffa9b2a12a280b7f97b2502abaf65ca97b8a7f9",
+    "bin": "967d430a4d3c6051ce876a0af8902be81ffce8793ab612c3c99c541d1ca91107"
+  },
+  {
+    "sequence": "Johnny",
+    "start": 192,
+    "qp": 32,
+    "lean": "native_templates_and_updates=192",
+    "anchor": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "decoder": "d3d0c43211b88b9b5ac1d8d0858e0bd452c2882625e943d193da2506e2671970",
+    "template_hist": "c7a4c7131e7d417b56d44c14960e30258e8ae7e97e5308b96e2cef082d398494",
+    "histogram_bytes": 28496,
+    "events": 63769,
+    "trace": "a52205b7cef089b82a4da442878b7a09fa52f2494dd86d8d9fec217a18187518",
+    "reader": "0f2f32cd19fa7f358b285fd56ffa9b2a12a280b7f97b2502abaf65ca97b8a7f9",
+    "bin": "967d430a4d3c6051ce876a0af8902be81ffce8793ab612c3c99c541d1ca91107"
+  }
+]

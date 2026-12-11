@@ -23,7 +23,7 @@ inline unsigned posterior(uint64_t w,unsigned a,unsigned c,unsigned b)
 }
 struct Child { BinProbModel_Std state; unsigned epoch=0; };
 struct Trial { unsigned parent,child,mixed,before; Child *slot; };
-class Model
+template<unsigned Classes> class PartitionModel
 {
 public:
   void reset()
@@ -31,10 +31,11 @@ public:
     if(++m_epoch==0) { m_rows.clear();m_epoch=1; }
     m_w=weights/2;
   }
-  Trial enter(const Ctx &ctx,unsigned id,bool singleton)
+  Trial enter(const Ctx &ctx,unsigned id,unsigned category)
   {
     if(m_rows.empty()) { m_rows.resize(ContextSetCfg::NumberOfContexts); }
-    auto &slot=m_rows[id][int(singleton)];
+    CHECK(category>=Classes,"Amplitude subclass outside registered range");
+    auto &slot=m_rows[id][category];
     const auto &parent=static_cast<const CtxStore<BinProbModel_Std>&>(ctx)[id];
     if(slot.epoch!=m_epoch) { slot.state=parent;slot.epoch=m_epoch; }
     const unsigned a=parent.state(),c=slot.state.state();
@@ -45,7 +46,8 @@ public:
     t.slot->state.update(b);m_w=posterior(t.before,t.parent,t.child,b);return m_w;
   }
 private:
-  std::vector<std::array<Child,2>> m_rows;
+  std::vector<std::array<Child,Classes>> m_rows;
   unsigned m_epoch=1,m_w=weights/2;
 };
+using Model=PartitionModel<2>;
 } // namespace TsLastMagnitude

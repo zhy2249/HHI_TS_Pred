@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-11 · R27–R37 局部测量
+
+R29 五个留出点归一化 ΔJ 为 −0.00210% 至 −0.00405%。R33 四个真实 λ 窗口中三个不发送任何块。R36 六个含地址、参数、量化 λ 的局部结果分别为 −0.0414%、+0.0098%、−0.0417%、+0.0009%、+0.0094%、+0.0241%。R37 六个有 λ 的窗口未启用分组权重。完整 C/E 各分量 BD 与正式时间均未测。[R29](results/r29_calibration/heldout/points.csv) · [R33](results/r33_sparse/first/points.csv) · [R36](results/r36_region/first/points.csv) · [R37](results/r37_lattice/first/points.csv)。
+
 ## 2026-12-11 · 重训练 Current 的固定重建实发与普通系数幅度
 
 R24 实际 32 帧 QP27 在 BasketballPass 和 BQSquare 分别少 8、376 位，原始重建逐图相同。R25 六个窗口各有 15–88 个触发。R26 七个窗口实际 J 已登记。三者全帧分量 BD-Rate 与正式复杂度待测。[R24](TS_Predictor_R24_Odds_Center.md) · [R25](TS_Predictor_R25_DQ_Support.md) · [R26](TS_Predictor_R26_Last_Magnitude.md)

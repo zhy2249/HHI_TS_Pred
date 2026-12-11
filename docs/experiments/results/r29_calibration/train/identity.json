@@ -1,0 +1,20 @@
+{
+  "train": [
+    "BasketballPass_s96_q27",
+    "BQSquare_s96_q27",
+    "PartyScene_s96_q27",
+    "Johnny_s192_q32"
+  ],
+  "picture_bits": [
+    328416,
+    326936,
+    1950496,
+    190784
+  ],
+  "certificate": "10fa7fed24733ba2bc7fe26246fe712ce806af9e237cdb7ed233397493e08e2f",
+  "data": "cc04957da6e8336da0c2155777a1c7407dfeed62cb9c05b2407d0a1d82bd2ca5",
+  "price_table_source": "192a0ffce30d7036acab35e4303a6bfd5eeabd85004a31ad079d8b0ffe90ec75",
+  "frozen": "1be1fb521a04eaae0fb185aecb91e20ba4eec163df8348ff53dc0445f6e19826",
+  "nodes": 93,
+  "offsets": 1023
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "case": "BQMall_s256_q32",
+    "decode_receipt": "b518573ca94ae972d068599df143c47a50a7a900966fa81809ce1f0a3a06f041",
+    "encode_receipt": "7f7b465d60cbd960eb0a3d974e7ed2cd7794a3d34beda923a1fa78dc1227339a",
+    "lean": "exact_original_reconstructed_samples=44",
+    "early_late_mismatch": 0
+  },
+  {
+    "case": "BQSquare_s96_q27",
+    "decode_receipt": "63ffa672742ddac640d6cce82c3c56a170e319419db54b4f71bd1a32e4fb407e",
+    "encode_receipt": "b25f1566fac5ef474f5a44bc7950a391bb04e028424a0b1668a57ec15a4a9ff9",
+    "lean": "exact_original_reconstructed_samples=56",
+    "early_late_mismatch": 0
+  },
+  {
+    "case": "BasketballDrill_s192_q22",
+    "decode_receipt": "1aba77d6c8b2293041221e141a90e86c9920fc1629768b539509af52a61b2c71",
+    "encode_receipt": null,
+    "lean": "exact_original_reconstructed_samples=66",
+    "early_late_mismatch": 0
+  },
+  {
+    "case": "BasketballPass_s96_q27",
+    "decode_receipt": "17985b8a719bcd16580b43469071d695e8ed7fbff786a0a00283ab6975857f12",
+    "encode_receipt": "d8631b38cae1766930fc182ff0d9f51844f92b6ca4860073c1884d88050a6d9a",
+    "lean": "exact_original_reconstructed_samples=56",
+    "early_late_mismatch": 0
+  },
+  {
+    "case": "FourPeople_s352_q27",
+    "decode_receipt": "b1f21ba44988a28129e231066f4113e1cb7af654ef1a704b15e2fd9822d33826",
+    "encode_receipt": "71861b6feff6c2682d70069de75f8b470e1fae963d312ade1046b6347448f0a3",
+    "lean": "exact_original_reconstructed_samples=44",
+    "early_late_mismatch": 0
+  },
+  {
+    "case": "Johnny_s192_q32",
+    "decode_receipt": "6999a462c4f8cb381d6678418351135098dad8336f168074b2d6a4c1c0f1dafc",
+    "encode_receipt": null,
+    "lean": "exact_original_reconstructed_samples=32",
+    "early_late_mismatch": 0
+  },
+  {
+    "case": "Johnny_s560_q22",
+    "decode_receipt": "0a1481c8800cc6b81321efe0b5d7f436ca420cbc10a47d59f3b37e5cc49692d9",
+    "encode_receipt": null,
+    "lean": "exact_original_reconstructed_samples=41",
+    "early_late_mismatch": 0
+  },
+  {
+    "case": "KristenAndSara_s256_q37",
+    "decode_receipt": "2a3eca3405f798e3e8d97c4ff2f1c50015716a2f6da19c969d96c206dba4c54a",
+    "encode_receipt": null,
+    "lean": "exact_original_reconstructed_samples=42",
+    "early_late_mismatch": 0
+  },
+  {
+    "case": "PartyScene_s464_q37",
+    "decode_receipt": "72a87ca10dc80f947ff2b5d79bc4b3e9f80b49ebb79197a47832d765deee3e89",
+    "encode_receipt": null,
+    "lean": "exact_original_reconstructed_samples=53",
+    "early_late_mismatch": 0
+  },
+  {
+    "case": "PartyScene_s96_q27",
+    "decode_receipt": "7365cea28016ca685309fb45b0dace187734c9d94bcf2b88677b74038fc71065",
+    "encode_receipt": null,
+    "lean": "exact_original_reconstructed_samples=72",
+    "early_late_mismatch": 0
+  },
+  {
+    "case": "RaceHorsesC_s128_q27",
+    "decode_receipt": "569e16cd3cf537b36e1517b05f1056d1c11ab2e87edea8bcb16b6062da6c95fc",
+    "encode_receipt": null,
+    "lean": "exact_original_reconstructed_samples=60",
+    "early_late_mismatch": 0
+  }
+]

@@ -35,11 +35,22 @@ def build_probe(build,work,ordinary=False):
     at('  if (tsAudit) { tsAudit->bin(ctxId,bin,probModel.estFracBits(bin)); }','  TsWire::trace.regular(ctxId,probModel.state(),bin);\n  if (tsAudit) { tsAudit->bin(ctxId,bin,probModel.estFracBits(bin)); }')
     reader=source_text(True,wire=True)
     if ordinary:
-        from ts_r26_last import instrument_reader
-        reader='#define TS_WIRE_R26 1\n'+instrument_reader(reader)
-        src='#define TS_WIRE_R26 1\n#define TS_RD_RECODE 1\n'+src
+        if ordinary=='endpoint':
+            from ts_r30_endpoint import instrument_reader
+            flag,header,namespace='TS_WIRE_R30','ts_r30_endpoint_probe.h','TsR30'
+        elif ordinary=='hurdle':
+            from ts_r28_template import instrument_reader
+            flag,header,namespace='TS_WIRE_R28','ts_r28_probe.h','TsR28'
+        elif ordinary=='scale':
+            from ts_r27_scale import instrument_reader
+            flag,header,namespace='TS_WIRE_R27','ts_r27_probe.h','TsR27'
+        else:
+            from ts_r26_last import instrument_reader
+            flag,header,namespace='TS_WIRE_R26','ts_r26_last_probe.h','TsR26'
+        reader=f'#define {flag} 1\n'+instrument_reader(reader)
+        src=f'#define {flag} 1\n#define TS_RD_RECODE 1\n'+src
         needle='void BinDecoderBase::start()\n{'
-        src=src.replace(needle,f'#include "{ROOT}/scripts/ts_r26_last_probe.h"\n'+needle+'\n  TsR26::observed.reset();')
+        src=src.replace(needle,f'#include "{ROOT}/scripts/{header}"\n'+needle+f'\n  {namespace}::observed.reset();')
     flags=(build/'source/Lib/DecoderLib/CMakeFiles/DecoderLib.dir/flags.make').read_text().splitlines()
     compile=['c++']
     for key in ('CXX_DEFINES','CXX_INCLUDES','CXX_FLAGS'):
@@ -69,37 +80,50 @@ def escape(rbsp):
     return bytes(result)
 
 
-def add_flags(rbsp,mask):
+def add_flags(rbsp,mask,profile):
     if not mask:return rbsp
     bits=''.join(f'{v:08b}' for v in rbsp)
     stop=bits.rfind('1')
     if stop<1 or bits[stop-1]!='0':raise ValueError('unexpected reference SPS extension')
-    flags=(0x20 if mask&1 else 0)+(0x10 if mask&2 else 0)+(0x08 if mask&4 else 0)
-    bits=bits[:stop-1]+'1'+f'{flags:08b}'+bits[stop:]
+    flags=(0x20 if mask&1 else 0)+(0x10 if mask&2 else 0)
+    payload=''
+    if profile in ('hurdle','endpoint') and mask&12:
+        flags|=1
+        version={'hurdle':28,'endpoint':30}[profile]
+        payload=f'{version:08b}{(mask>>2)&3:02b}'
+    elif profile=='scale':flags+=(0x04 if mask&4 else 0)+(0x02 if mask&8 else 0)
+    elif mask&4:flags+=0x08
+    bits=bits[:stop-1]+'1'+f'{flags:08b}'+payload+'1'
+    bits+='0'*(-len(bits)%8)
     return int(bits,2).to_bytes(len(bits)//8,'big')
 
 
-def repack(raw,segments,mask):
+def repack(raw,segments,mask,profile='last',picture_detail=None):
     # Preserve every original start code and non-VCL NAL. Each studied LBeu slice has one substream.
-    parts=re.split(b'(\x00\x00(?:\x00)?\x01)',raw);count=sps=0
+    parts=re.split(b'(\x00\x00(?:\x00)?\x01)',raw);count=sps=pending=0
     for i in range(2,len(parts),2):
         n=parts[i];h=n[0];nh=1+(h&1)
         typ=((h>>7)<<4)+(h&8)+(((n[1]>>1)&1)<<2 if h&1 else 0)+((h>>1)&3)
         if typ!=17 and typ not in (8,9,10,11,24,25,26,27):continue
         rbsp=unescape(n[nh:])
         if typ==17:
-            payload=add_flags(rbsp,mask);sps+=1
+            payload=add_flags(rbsp,mask,profile);sps+=1
         else:
             a,b=segments[count];count+=1
             if not rbsp.endswith(a):raise ValueError(f'slice {count} lacks verified tail; requires entry-point rewriting')
             payload=rbsp[:-len(a)]+b
         if escape(rbsp)!=n[nh:]:raise ValueError('noncanonical NAL escape layout')
         parts[i]=n[:nh]+escape(payload)
+        delta=8*(len(parts[i])-len(n))
+        if typ==17:pending+=delta
+        else:
+            if picture_detail is not None:picture_detail.append((delta,pending))
+            pending=0
     if count!=len(segments) or not sps:raise ValueError('slice/SPS count mismatch')
     return b''.join(parts)
 
 
-def run_case(work,out,case,decoder,policies=(0,1,2,3)):
+def run_case(work,out,case,decoder,policies=(0,1,2,3),profile='last'):
     ref,anchor=read_arm(case.resolve(),'reference');sig=ref['signature']
     env={k:v for k,v in os.environ.items() if not k.startswith('TS_')}
     outputs=work/case.name;outputs.mkdir(exist_ok=True)
@@ -118,7 +142,12 @@ def run_case(work,out,case,decoder,policies=(0,1,2,3)):
             a=(outputs/f'segment_{i:06}_m0.bin').read_bytes();b=(outputs/f'segment_{i:06}_m{mask}.bin').read_bytes()
             if i!=count or len(a)!=n or len(b)!=lengths[arm]:raise ValueError('stale substream')
             segs.append((a,b))
-        stream=repack(raw,segs,mask)
+        detail=[]
+        stream=repack(raw,segs,mask,profile,detail)
+        if sum(a+b for a,b in detail)!=8*(len(stream)-len(raw)) or len(detail)!=len(rd):
+            raise ValueError('access-unit accounting mismatch')
+        write_csv(outputs/f'm{mask}_picture_bits.csv',[dict(poc=i,anchor_bits=int(rd[i][0]),vcl_delta=v,sps_delta=h,
+                  test_bits=int(rd[i][0])+v+h) for i,(v,h) in zip(rd,detail)])
         if mask==0 and stream!=raw:raise ValueError('whole anchor failed bit-exact replay')
         streamfile=outputs/f'wire_m{mask}.bin';streamfile.write_bytes(stream)
         decoded=False
