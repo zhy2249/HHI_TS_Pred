@@ -2,6 +2,9 @@
 #include "CodingStructure.h"
 #include "Contexts.h"
 #include "TsSignMarginTable.h"
+#if JVET_BJUT_TS_R56
+#include "TsSignMarginFast.h"
+#endif
 #include <algorithm>
 #include <array>
 #include <cstdlib>
@@ -34,18 +37,36 @@ struct PatternLoss
   static constexpr int maxSamples=2*SIGN_PRED_MAX_BUF_SIZE;
   std::array<std::array<uint16_t,maxSamples>,1<<SIGN_PRED_MAX_NUM> samples;
   int first=0,last=0;
-  template<class Costs> unsigned confidence(const Costs &cost,unsigned start,unsigned length) const
+  template<class Costs> unsigned confidence(const Costs &cost,unsigned start,unsigned length,unsigned f) const
   {
+#if JVET_BJUT_TS_R56
+    const auto &shape=TsSignMarginFast::shapes[f][std::min(2,floorLog2(length)-1)];
+    if(shape.uniform && !TsSignMarginFast::checking())return 0;
+#else
+    (void)f;
+#endif
     const auto lo=cost.begin()+start,mid=lo+length/2,end=lo+length;
     const unsigned a=*std::min_element(lo,mid),b=*std::min_element(mid,end);
     const unsigned lower=std::min(a,b),higher=std::max(a,b);
-    const unsigned mask=(1<<SIGN_PRED_MAX_NUM)-1;
-    const auto &u=samples[lower&mask],&v=samples[higher&mask];
-    uint64_t power=0;
-    for(int j=first;j<last;++j){int64_t delta=int(v[j])-int(u[j]);power+=delta*delta;}
     const unsigned l=lower>>SIGN_PRED_MAX_NUM,h=higher>>SIGN_PRED_MAX_NUM;
     const uint64_t gap=h-l;
-    return bucket(2*(last-first)*gap,h+l+2)/4 + 4*(bucket(gap*gap,power)/4);
+    const unsigned scaled=bucket(2*(last-first)*gap,h+l+2)/4;
+#if JVET_BJUT_TS_R56
+    if(!shape.pair[scaled] && !TsSignMarginFast::checking())return scaled;
+#endif
+    const unsigned mask=(1<<SIGN_PRED_MAX_NUM)-1;
+    const auto &u=samples[lower&mask],&v=samples[higher&mask];uint64_t power=0;
+    for(int j=first;j<last;++j){int64_t delta=int(v[j])-int(u[j]);power+=delta*delta;}
+    const unsigned full=scaled+4*(bucket(gap*gap,power)/4);
+#if JVET_BJUT_TS_R56
+    if(TsSignMarginFast::checking()){
+      const unsigned fast=shape.uniform?0:!shape.pair[scaled]?scaled:full;
+      const auto &row=offsets[f][std::min(2,floorLog2(length)-1)];
+      CHECK(row[fast]!=row[full],"short-circuited residual sign probability differs");
+      return fast;
+    }
+#endif
+    return full;
   }
 };
 // Used consecutively by the native cost computation and the sign interpreter
@@ -54,6 +75,15 @@ inline thread_local PatternLoss scratch;
 
 inline unsigned raw(unsigned p,int h)
 {
+#if JVET_BJUT_TS_R56
+  if(h>=-255 && h<=255 && TsSignMarginFast::slots[h+255]){
+    const unsigned q=TsSignMarginFast::states[TsSignMarginFast::slots[h+255]][p>>6];
+    if(!TsSignMarginFast::checking())return (q>>6)==(p>>6)?p:q;
+    const unsigned n=2*(p>>6)+1,a=n*(256+h),den=a+(1024-n)*(256-h);
+    CHECK(q!=std::clamp(unsigned((uint64_t(32768)*a+den/2)/den),1u,32767u),"precomputed sign partition differs");
+    return (q>>6)==(p>>6)?p:q;
+  }
+#endif
   const unsigned n=2*(p>>6)+1;
   const unsigned a=n*(256+h),den=a+(1024-n)*(256-h);
   const unsigned q=std::clamp(unsigned((uint64_t(32768)*a+den/2)/den),1u,32767u);

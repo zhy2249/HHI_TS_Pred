@@ -1,0 +1,34 @@
+[
+  {
+    "name": "BasketballPass_s96_q27",
+    "stream": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "decoder": "8695548ecf5bcdbecc382fea804d2bcd5744c9b608a56540570e9d09c22f2fcc",
+    "sample": "666ff8d1e176de3eeea3a67a242dca03b5d95f676839382e4f35c23e7000e5e1",
+    "sample_tus": 390,
+    "lean": "native_state_neutral_CGs=60"
+  },
+  {
+    "name": "BQSquare_s96_q27",
+    "stream": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "decoder": "8695548ecf5bcdbecc382fea804d2bcd5744c9b608a56540570e9d09c22f2fcc",
+    "sample": "86bbe7520e9dc4eb3828bef965e72940f4b016c35e94831a0f1a9de9fefb7554",
+    "sample_tus": 254,
+    "lean": "native_state_neutral_CGs=60"
+  },
+  {
+    "name": "PartyScene_s96_q27",
+    "stream": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "decoder": "8695548ecf5bcdbecc382fea804d2bcd5744c9b608a56540570e9d09c22f2fcc",
+    "sample": "7b49624bd3547b3d2d3e6a15065cb60fedfb20024fe7e6bf5fd4c29764c54d9e",
+    "sample_tus": 2470,
+    "lean": "native_state_neutral_CGs=60"
+  },
+  {
+    "name": "Johnny_s192_q32",
+    "stream": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "decoder": "8695548ecf5bcdbecc382fea804d2bcd5744c9b608a56540570e9d09c22f2fcc",
+    "sample": "069c83f5adacd95640d87020f58993d28c43eccbba7e0afac773ee571a822c5a",
+    "sample_tus": 197,
+    "lean": "native_state_neutral_CGs=60"
+  }
+]

@@ -1,0 +1,4 @@
+name,poc,status,tus,delta_frac,delta_local_sse
+BQSquare_s96_q27,0,0,1291,0,0
+BQSquare_s96_q27,0,1,701,20927662,694999
+BQSquare_s96_q27,0,2,76,-403732,-49274

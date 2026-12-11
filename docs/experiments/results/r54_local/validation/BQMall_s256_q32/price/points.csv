@@ -1,0 +1,3 @@
+name,first_poc,anchor_bits,altered_tus,new_zero,transform_check,delta_residual_payload_bits,equivalent_filtered_D_bits,partial_J_pct
+BQMall_s256_q32,0,249056,1999,53,36,-1401.5267944335938,-210.57238045561306,-0.6472838136359721
+BQMall_s256_q32,1,129712,809,31,9,-261.61279296875,511.69069558231064,0.19279473187797633

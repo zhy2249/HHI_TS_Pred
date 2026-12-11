@@ -22,6 +22,14 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-12 · R48 与亮度路径重选的主动 32 帧 J
+
+组合的 BQMall32 −1.8452%、FourPeople27 +1.3222%、Johnny32 +1.3191%、PartyScene 第二时段 37 +0.9991%、KristenAndSara37 −3.8069%。D 类 BQSquare27 为 −1.6546%。BQMall 的 6:1:1 单工作点等质量码率差 −0.7991%。全帧尚未验证。[实际回执及分量](TS_Predictor_R54_Paired_Terminal_RD.md)
+
+## 2026-12-12 · 终态方案实际 J 与保持历史的原生滤波
+
+R52 纯硬约束 BQSquare QP27 +0.1672%、Johnny QP32 +1.4378% 实际整窗 J。R54 的冻结、固定历史联合 J 在 BQMall QP32 和 FourPeople QP27 为 −0.1514%、−0.1891%；全帧各分量 BD 与正式时耗尚空缺。[硬约束闭环](results/r52_terminal/active_h1_bqsquare/points.csv) · [R54 BQMall](results/r54_local/validation/BQMall_s256_q32/comparison/points.csv) · [R54 FourPeople](results/r54_local/validation/FourPeople_s352_q27/comparison/points.csv)
+
 ## 2026-12-12 · 重训练 Current 的 CTU 幅度符号及其余数约束
 
 R48 的 15 个窗口各四条真实码流通过重建校验。正常 BQSquare QP27、BQMall QP32 分别少 48、16 位，同质量 32 帧 BQMall 四点 6:1:1 为 −0.012949%。五窗相对官方解码累计 CPU 比为 99.27%–100.82%。全帧仍空缺。R49/R50 冻结方案的固定 q 分数位变化为零。[正常编码](results/r48_paired/native_first/points.csv) · [积分](results/r48_paired/quality_bridge/integral.csv) · [计时](results/r48_paired/timing_first/points.csv)

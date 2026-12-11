@@ -1,0 +1,20 @@
+[
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "A",
+    "receipt": "1a34da216a68452d69757780206c1a4a971ac7db6e3d76470bb7f4161210e049",
+    "encoded": "de55fb75d778d533eff8fd895dc9d14ae38870ad66cf7e2a63e9882ef9d9df85"
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "I",
+    "receipt": "7372fe540157356d822a9b88d9caed8f6f46063658cdde16c8ffcf272d73caa9",
+    "encoded": "f4f8d4b4ca1484fee3d376a57bfe256dfdf6034f7eaedf07b486fa04464bcc9a"
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "B",
+    "receipt": "01a0c646ae8d76838b6b98d501cec1d6a685b2610473576dfc0739b27c6d4f33",
+    "encoded": "866c9a7dcc56ffccfd05dd49d94075e670e00658d4f3872c0cd3c7bcf928b0bd"
+  }
+]

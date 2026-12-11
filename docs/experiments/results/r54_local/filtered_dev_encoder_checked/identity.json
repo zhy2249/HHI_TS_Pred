@@ -1,0 +1,42 @@
+[
+  {
+    "name": "BasketballPass_s96_q27",
+    "source": "629671d615902dcca0632c3bbdbd7be6f1c339f80b30834dc325904e0da628ba",
+    "edits": "5a7e592619a75f7c947bb466928dc9e457033c4bbcb05a76c31fb4bc77c661dc",
+    "trace": "050b818702b96cd7e1ec49c8a9b48003684a3a40745995676c049bd2eea3d056",
+    "stamps": "f339c5f052822689023cb7f67571f418d7ca135bf8891f328a9ea2a9378152b8",
+    "tus": 110,
+    "restored_md5": 32,
+    "decoder": "a8ecbe42db04b21c9cfaf8d6e26c896d4bfc3485a80da591f3143e7e00eb7acb"
+  },
+  {
+    "name": "BQSquare_s96_q27",
+    "source": "ede0e25f083b4b779c589d7f3ed7a1e6fce7eed4b19569be9c171608ba621a81",
+    "edits": "576365ee80941f5e9cc6098edb87536841ed757a9afe45feee74c715f29c5576",
+    "trace": "5f66d25352805f45e37dd6d59a4147cdb3f68c4b68133e4c06529fcb74c87f00",
+    "stamps": "52bdd471ef7426f6ddf5823cfb487af37fe5bcd609154c82a18c09d3904e8aad",
+    "tus": 95,
+    "restored_md5": 32,
+    "decoder": "a8ecbe42db04b21c9cfaf8d6e26c896d4bfc3485a80da591f3143e7e00eb7acb"
+  },
+  {
+    "name": "PartyScene_s96_q27",
+    "source": "bcafc28d06a833b4ee360b609fbe999845add90cbc40776988aead08154de452",
+    "edits": "4187cb2799bb3c3d6719d31dc4899de4ef27a2f09ccb2f5b332925982ebe8d7c",
+    "trace": "6659e34ff0bfbef3b4a27c090b699a3134d7191c0de413c03ec83366dee88524",
+    "stamps": "cae52444e78171fe90d534f3e0c28c43e02ec9853b273e1756a8146385c4e872",
+    "tus": 677,
+    "restored_md5": 32,
+    "decoder": "a8ecbe42db04b21c9cfaf8d6e26c896d4bfc3485a80da591f3143e7e00eb7acb"
+  },
+  {
+    "name": "Johnny_s192_q32",
+    "source": "69e56cc75d40ed9e88ce39dd7662d2cde4eab33989242894ca7dd46f24b04acb",
+    "edits": "61aae312c6a88dfa50607880ee580b9d905462593ae4402b2bbfcec80e0b9685",
+    "trace": "31c05d61317fc2747640fc59e05c7eda05687e2ffa49c2df8b5b89124b21fd60",
+    "stamps": "03687199e47925f1e2a20d8826c5f48b554c687240429ea0a1e7fa1cd5f4136b",
+    "tus": 69,
+    "restored_md5": 32,
+    "decoder": "a8ecbe42db04b21c9cfaf8d6e26c896d4bfc3485a80da591f3143e7e00eb7acb"
+  }
+]

@@ -1,0 +1,7 @@
+name,role,strategy,first_poc,sampled_tus,swapped,hidden,anchor_bits,sample_R_bits,sample_D_bits,sample_J_pct,eightfold_sampling_projection_pct
+BQSquare_s96_q27,in_sample,encoder_only,0,254,0,0,326936,0.0,0.0,0.0,0.0
+BQSquare_s96_q27,in_sample,hard,0,254,142,254,326936,557.2158508300781,1971.2911513829004,0.773395099411805,6.18716079529444
+BQSquare_s96_q27,in_sample,joint,0,254,0,1,326936,-1.6033935546875,0.0,-0.0004904304067730381,-0.003923443254184305
+BQSquare_s96_q27,in_sample,encoder_only,1,82,0,0,184416,0.0,0.0,0.0,0.0
+BQSquare_s96_q27,in_sample,hard,1,82,47,82,184416,317.7633972167969,486.78708870331144,0.436269350772226,3.490154806177808
+BQSquare_s96_q27,in_sample,joint,1,82,0,0,184416,0.0,0.0,0.0,0.0

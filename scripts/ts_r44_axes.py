@@ -58,7 +58,7 @@ def witness(lines,dest,tag="R44",checker="CheckAxisSupport.lean"):
     return subprocess.check_output(['lake','env','lean','--run',checker,str(path)],cwd=ROOT/'lean',text=True).strip()
 
 
-def collect(work,name,tag="R44",checker="CheckAxisSupport.lean",family_count=8,cell_count=9,has_ones=False):
+def collect(work,name,tag="R44",checker="CheckAxisSupport.lean",family_count=8,cell_count=9,has_ones=False,last_name="changed"):
     _,ref=read_arm(folder(name),'reference');dest=work/name;dest.mkdir(exist_ok=True)
     rec=dest/'identity.json';hp=dest/'hist.npz'
     if rec.exists():
@@ -75,7 +75,7 @@ def collect(work,name,tag="R44",checker="CheckAxisSupport.lean",family_count=8,c
             period,f,g,j,z,o=map(int,l[6:].split());hist[period,f,g,j]=z,o
         if l.startswith(tag+'_P '):
             poc,f,n,*tail=map(int,l[6:].split());cost,changed=tail[-2:]
-            row=dict(poc=poc,family=f,bins=n,native_frac=cost,changed=changed)
+            row=dict(poc=poc,family=f,bins=n,native_frac=cost);row[last_name]=changed
             if has_ones:row['ones']=tail[0]
             pics.append(row)
     table=native_table()

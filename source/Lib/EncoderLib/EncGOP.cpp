@@ -5733,6 +5733,25 @@ void EncGOP::xCalculateAddPSNR(Picture *pic, PelUnitBuf cPicD, const AccessUnit 
     const uint32_t size      = width * height;
     const double   fRefValue = (double)maxval * maxval * size;
     dPSNR[comp]              = ssdTemp ? 10.0 * log10(fRefValue / (double)ssdTemp) : 999.99;
+#if JVET_BJUT_TS_R52
+    static const bool recordTerminalRD=[](){const char *v=std::getenv("TS_R52_PICTURE_J");return v && v[0]=='1' && !v[1];}();
+    if(recordTerminalRD)
+      std::fprintf(stderr,"R52_RD %d %d %u %u %llu %a\n",pic->m_poc,comp,width,height,
+                   (unsigned long long)ssdTemp,pic->m_cs->slice->getLambdas()[comp]);
+#if JVET_BJUT_TS_R58
+    if(recordTerminalRD && comp==0 && m_encCfg->m_gopBasedTemporalFilterEnabled && std::getenv("TS_R58_SOURCE_STATS"))
+    {
+      const auto filtered=pic->getFilteredOrigBuf(COMP_Y),raw=pic->getTrueOrigBuf(COMP_Y);
+      uint64_t fo=14695981039346656037ULL,oo=fo,sse=0,changed=0;
+      for(unsigned yy=0;yy<height;++yy)for(unsigned xx=0;xx<width;++xx){
+        unsigned a=filtered.at(xx,yy),b=raw.at(xx,yy);int64_t diff=int(a)-int(b);
+        fo=(fo^a)*1099511628211ULL;oo=(oo^b)*1099511628211ULL;sse+=diff*diff;changed+=diff!=0;
+      }
+      std::fprintf(stderr,"R58_SOURCE %d %u %u %llu %llu %llu %llu\n",pic->m_poc,width,height,
+        (unsigned long long)oo,(unsigned long long)fo,(unsigned long long)sse,(unsigned long long)changed);
+    }
+#endif
+#endif
     mseYuvFrame[comp]        = (double)ssdTemp / size;
     if (printMSSSIM)
     {

@@ -1,0 +1,14 @@
+{
+  "selection": "fe98cb3a37ccb21d6ec7eb6c9e7a2dfcc4e9f96f00ff547a13b2f1b5c03b4644",
+  "models": "a81bcbb884ae5a0b9e37fede4c164082466c0c1ea47cfb0aa2185dfdf6f819b4",
+  "filters": [
+    {
+      "strategy": "encoder_only",
+      "filtered": "5e76e83a726c0e1ac19cf7d39e5f059bb53fd1f307a0a47f22be601866203e21"
+    },
+    {
+      "strategy": "joint",
+      "filtered": "02cfb98131a19b0ba56b0d6098f92d4c8fad44d194a7a4f1cb7e19674d26c3c1"
+    }
+  ]
+}

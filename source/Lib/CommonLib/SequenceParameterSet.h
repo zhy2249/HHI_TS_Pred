@@ -254,6 +254,9 @@ struct SPS
   // Tool list
   bool                        m_transformSkipEnabledFlag { false };
   bool                        m_tsIntervalRank { false };
+#if JVET_BJUT_TS_R52
+  bool m_tsTerminalSign {false};
+#endif
 #if JVET_BJUT_TS_R48
   uint8_t                     m_tsSignMarginMask { 0 };
 #endif

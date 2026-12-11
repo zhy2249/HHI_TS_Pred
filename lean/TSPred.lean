@@ -34,3 +34,12 @@ public import TSPred.SignMargin
 public import TSPred.PairedMargin
 public import TSPred.SupportSwap
 public import TSPred.EmptySuffix
+public import TSPred.ComponentSupport
+public import TSPred.TerminalSign
+public import TSPred.SoftSyndrome
+public import TSPred.PairedTerminalRD
+public import TSPred.PairedParityRepair
+public import TSPred.OperatingPoint
+public import TSPred.ContextProjection
+public import TSPred.ReferenceFeedback
+public import TSPred.ReferenceTarget

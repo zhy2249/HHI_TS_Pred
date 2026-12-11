@@ -32,6 +32,12 @@
  */
 
 #include "DepQuant.h"
+#if JVET_BJUT_TS_R54
+#include "TsTerminalRefine.h"
+#endif
+#if JVET_BJUT_TS_R52
+#include "TsTerminalSignSyntax.h"
+#endif
 #include "TrQuant.h"
 #include "CodingStructure.h"
 #include "UnitTools.h"
@@ -2089,6 +2095,83 @@ void DepQuant::quant(TransformUnit &tu, const CCoeffBuf &srcCoeff, const CompID 
     }
   }
 
+#if JVET_BJUT_TS_R52_AUDIT
+  auto &t52=tu.terminalTrial[compID];
+  const int dq52=tu.cu->slice->m_depQuantEnabledIdc;
+  if(TsTerminalSign::observing() && dq52 && !tu.jointCbCr && !tu.cu->slice->m_signDataHidingEnabledFlag &&
+     TU::getDelayedSignCoding(tu,compID))
+  {
+    const bool neg=tCoeff[0]<0;
+    const auto chosen=TsTerminalSign::choose(dq52,numStates,neg,m_trellis);
+    t52.valid=true;t52.mode=dq52;t52.anchor=decision.prevId;t52.test=chosen.state;t52.sourceNegative=neg;
+    t52.anchorCost=minPathCost;t52.testCost=chosen.price;t52.testHidden=chosen.hidden;
+    if(t52.anchor>=0){const auto &a=m_trellis[t52.anchor];t52.anchorDC=a.absLevel;t52.anchorHidden=a.absLevel>0 && a.prevId>=0;}
+    if(chosen.state>=0)t52.testDC=m_trellis[chosen.state].absLevel;
+#if JVET_BJUT_TS_R53_AUDIT
+    const auto signArea=TU::getSignPredArea(tu,compID);
+    const int limit=tu.maxNumPredSigns(compID);
+    t52.silence=int32_t(std::min<int64_t>(TsTerminalSign::Trial::clip,-minPathCost));
+    t52.relative.fill(TsTerminalSign::Trial::clip);t52.maskAll=0;t52.maskBypass=0;
+    for(int id=0;id<numStates;++id)
+    {
+      const auto &terminal=m_trellis[id];
+      if(terminal.rdCost>=minPathCost+TsTerminalSign::Trial::clip || terminal.prevId < -1)continue;
+      CHECK(terminal.rdCost<minPathCost,"negative native survivor regret");
+      t52.relative[id]=int32_t(terminal.rdCost-minPathCost);
+      if(terminal.absLevel<=0 || terminal.prevId<0)continue;
+      t52.maskAll|=uint8_t(1u<<id);
+      int idx=terminal.prevId,count=0;
+      for(int scan=1;idx>=0 && count<limit;++scan)
+      {
+        CHECK(scan>firstTestPos,"rank tracing beyond selected coefficient support");
+        const Decision &v=m_trellis[scan*(numStates<<1)+idx];const auto pos=tuPars.m_scanId2BlkPos[scan];
+        count+=v.absLevel>=terminal.absLevel && pos.x<signArea.width && pos.y<signArea.height;idx=v.prevId;
+      }
+      if(count>=limit)t52.maskBypass|=uint8_t(1u<<id);
+    }
+#endif
+    static thread_local std::array<unsigned,32> samples{};
+    unsigned key=unsigned(dq52==2)+2*unsigned(t52.anchorHidden)+4*unsigned(neg)+8*unsigned(chosen.state!=t52.anchor)+16*unsigned(compID!=COMP_Y);
+    if(samples[key]++<3)
+    {
+      std::fprintf(stderr,"R52_T %d %d %d %lld %d %lld",dq52,int(neg),int(t52.anchor),(long long)t52.anchorCost,
+                   int(t52.test),(long long)t52.testCost);
+      for(int id=0;id<numStates;++id)
+      {
+        const auto &terminal=m_trellis[id];
+        if(terminal.rdCost>=TsTerminalSign::oneBit || terminal.prevId < -1)continue;
+        std::fprintf(stderr," %d %lld %d %d",id,(long long)terminal.rdCost,int(terminal.absLevel),int(terminal.prevId>=0));
+      }
+      std::fputc('\n',stderr);
+      for(int id=0;id<numStates;++id)
+      {
+        if(m_trellis[id].rdCost>=TsTerminalSign::oneBit || m_trellis[id].prevId < -1)continue;
+        std::vector<int> levels;int state=id;
+        for(const Decision *stage=m_trellis;state>=0;stage+=(numStates<<1)){
+          const auto &d=stage[state];CHECK(d.absLevel<0 || int(levels.size())>firstTestPos,"invalid terminal survivor");
+          levels.push_back(d.absLevel);state=d.prevId;
+        }
+        CHECK(state!=-1 || levels.empty() || !levels.back(),"no nonzero starting edge");
+        std::fprintf(stderr,"R52_A %d %d %d %d",dq52,id,levels.front(),int(m_trellis[id].prevId>=0));
+        int replay=0;for(auto it=levels.rbegin();it!=levels.rend();++it){
+          std::fprintf(stderr," %d",*it);replay=(g_stateTransTab[dq52]>>((replay<<3)+((*it&1)<<2)))&15;}
+        std::fputc('\n',stderr);CHECK(replay!=id,"native terminal index differs from decoder reconstruction");
+      }
+    }
+  }
+#endif
+#if JVET_BJUT_TS_R52
+  if(TsTerminalSign::active(tu,compID))
+  {
+    const int mode=tu.cu->slice->m_depQuantEnabledIdc;
+    const auto chosen=TsTerminalSign::choose(mode,numStates,tCoeff[0]<0,m_trellis);
+    decision.prevId=chosen.state;
+    tu.terminalSignBits[compID]=chosen.state<0?0:TsTerminalSign::signBit(mode,unsigned(chosen.state));
+  }
+#endif
+#if JVET_BJUT_TS_R54
+  const int originalTerminal54=decision.prevId;
+#endif
   //===== backward scanning =====
   int scanIdx = 0;
   for (const Decision *trellisStage = m_trellis; decision.prevId >= 0; scanIdx++, trellisStage += (numStates << 1))
@@ -2100,6 +2183,28 @@ void DepQuant::quant(TransformUnit &tu, const CCoeffBuf &srcCoeff, const CompID 
   }
 
   tu.lastPos[compID] = scanIdx - 1;
+#if JVET_BJUT_TS_R54
+  TsTerminalRefine::retain(tu,compID,originalTerminal54,numStates,m_trellis,tuPars.m_scanId2BlkPos,tCoeff,
+                           qCoeff,absSum,tu.lastPos[compID],firstTestPos);
+#endif
+#if JVET_BJUT_TS_R52_AUDIT
+  if(t52.valid)
+  {
+    t52.last=tu.lastPos[compID];
+    for(int i=0;i<=t52.last;++i)t52.signature=TsTerminalSign::mix(t52.signature,qCoeff[tuPars.m_scanId2BlkPos[i].idx]);
+    if(t52.test!=t52.anchor)
+    {
+      int si=t52.test,idx=0;
+      for(const Decision *stage=m_trellis;si>=0 || idx<=t52.last;++idx,stage+=(numStates<<1))
+      {
+        CHECK(idx>firstTestPos,"altered terminal exceeded searched coefficients");
+        int raster=tuPars.m_scanId2BlkPos[idx].idx,level=0;
+        if(si>=0){const Decision &v=stage[si];level=tCoeff[raster]<0?-v.absLevel:v.absLevel;si=v.prevId;}
+        if(level!=qCoeff[raster])t52.edits.emplace_back(raster,level);
+      }
+    }
+  }
+#endif
 }
 
 };   // namespace DQIntern
@@ -2122,6 +2227,9 @@ void DepQuant::quant(TransformUnit &tu, const CompID &compID, const CCoeffBuf &p
                      const Ctx &ctx)
 {
   tu.lastPos[compID] = -1;
+#if JVET_BJUT_TS_R52_AUDIT
+  tu.terminalTrial[compID]={};
+#endif
 
   const bool preferDQ = true;   // set to false if normal RDOQ should be used
   const bool useRegularResidualCoding =

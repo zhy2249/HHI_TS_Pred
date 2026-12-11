@@ -1,0 +1,38 @@
+[
+  {
+    "name": "FourPeople_s352_q27",
+    "arm": "A",
+    "receipt": "d96aea0b3fa6beacd7921a22be305b4339751d76180079d7ba74e4418db56a07",
+    "encoded": "2427197ef8024db79c8955cbbe54e0f21abcf21d89e27df4329357803bf89c75"
+  },
+  {
+    "name": "FourPeople_s352_q27",
+    "arm": "I",
+    "receipt": "e26bce57f5b2f558d2205362b31705f1d4f582df15069b3fe86ad0bb44ad7f88",
+    "encoded": "82159d1bd4d67405b440edb85e849039008807466482b79357974bf3a450ecbe"
+  },
+  {
+    "name": "FourPeople_s352_q27",
+    "arm": "B",
+    "receipt": "35a9c73e954e877b32c4d3b0210ae44196ed47f75a9c66d4366a021a77a1d43b",
+    "encoded": "854317b061617b832f84bf33f2d56ea750e6c02ba603d0094a175ba73a13f9ef"
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "A",
+    "receipt": "1a34da216a68452d69757780206c1a4a971ac7db6e3d76470bb7f4161210e049",
+    "encoded": "de55fb75d778d533eff8fd895dc9d14ae38870ad66cf7e2a63e9882ef9d9df85"
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "I",
+    "receipt": "7372fe540157356d822a9b88d9caed8f6f46063658cdde16c8ffcf272d73caa9",
+    "encoded": "f4f8d4b4ca1484fee3d376a57bfe256dfdf6034f7eaedf07b486fa04464bcc9a"
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "B",
+    "receipt": "01a0c646ae8d76838b6b98d501cec1d6a685b2610473576dfc0739b27c6d4f33",
+    "encoded": "866c9a7dcc56ffccfd05dd49d94075e670e00658d4f3872c0cd3c7bcf928b0bd"
+  }
+]

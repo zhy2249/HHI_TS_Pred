@@ -2791,6 +2791,9 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
   }
 
   pcSPS->m_tsIntervalRank = false;
+#if JVET_BJUT_TS_R52
+  pcSPS->m_tsTerminalSign=false;
+#endif
 #if JVET_BJUT_TS_R48
   pcSPS->m_tsSignMarginMask=0;
 #endif
@@ -2827,6 +2830,15 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
       {
         switch (SPSExtensionFlagIndex(i))
         {
+        case SPS_EXT__TS_TERMINAL_SIGN:
+#if JVET_BJUT_TS_R52
+          xReadCode(8,uiCode,"ts_terminal_sign_version");
+          CHECK(uiCode!=52,"Unsupported DQ terminal-sign SPS version");
+          pcSPS->m_tsTerminalSign=true;
+#else
+          THROW("Unsupported experimental DQ terminal sign in SPS");
+#endif
+          break;
         case SPS_EXT__TS_SIGN_MARGIN:
 #if JVET_BJUT_TS_R48
           xReadCode(8,uiCode,"ts_sign_margin_version");

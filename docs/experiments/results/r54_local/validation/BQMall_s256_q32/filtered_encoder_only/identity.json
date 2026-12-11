@@ -1,0 +1,12 @@
+[
+  {
+    "name": "BQMall_s256_q32",
+    "source": "d29d4305be0e1a08387bba1877cb670301de23f5b1116ab3e91a899bba8744c7",
+    "edits": "6020280c9474d2691690a2e5a08e2dfe777bb8740edc6295bd075505b1aebeca",
+    "trace": "64974273407aec2e537fc7e7666a0b97a1c7a9922e206b2f0b6de95e7b28abf2",
+    "stamps": "b75230dbd9db3b72dda25dbdf08527d2925fce52daf9d555bffc2adfcbf706d6",
+    "tus": 101,
+    "restored_md5": 32,
+    "decoder": "a8ecbe42db04b21c9cfaf8d6e26c896d4bfc3485a80da591f3143e7e00eb7acb"
+  }
+]

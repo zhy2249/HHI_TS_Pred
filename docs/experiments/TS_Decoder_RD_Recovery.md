@@ -18,6 +18,11 @@
 | R47–R48 | [符号分支评分差](TS_Predictor_R47_Sign_Margin.md)、[成对损失及真正的 CTU 算术流](TS_Predictor_R48_Paired_Margin.md)。60 条固定 q 试验流各解码 32 图，含 SPS 实发计价。正常 EncoderApp 的关闭/开启核对见独立 runs/ts_r48/native/。 |
 | R49 | [有符号零/预测值双射](TS_Predictor_R49_Signed_Support.md)。真实 CG 前缀与三遍预算回放，16 种组合的训练最优保留原生。 |
 | R50 | [普通组已有非零后的全零尾](TS_Predictor_R50_Empty_Suffix.md)。原生 DQ 零路径已逐项匹配；四窗和留一冻结为零修正。 |
+| R51–R52 | [跨分量幅度](TS_Predictor_R51_Component_Support.md)、[终态隐藏 DC 符号](TS_Predictor_R52_DQ_Terminal_Sign.md)。R52 的天然匹配率约一半，真实符号、已选 trellis、替换后的整数重建及闭环反馈分别有独立回执。 |
+| R53–R54 | [可编码的符号例外](TS_Predictor_R53_Soft_Syndrome.md)、[用实际源、整数语法和滤波的重选](TS_Predictor_R54_Paired_Terminal_RD.md)。R54 冻结规则后已验证两个独立 C/E 窗；正常 R48+亮度重选的编解码正在核对。 |
+| R55 | [终态不变的局部交换](TS_Predictor_R55_State_Neutral_Swap.md)。已证明两个 DQ 表的周期性质；优先完成 R54 正常闭环，不计入当前收益。 |
+| R56–R57 | [等价估价加速](TS_Predictor_R56_Exact_Cost.md)和[参考反馈](TS_Predictor_R57_Reference_Feedback.md)。R54 已获得 6 个真实窗口，C/E 方向混合。R56 的空干预 32 帧与官方字节一致。R57 的 I/非 I 因子实验正在运行，源/预测/残差逐像素核对已完成。 |
+| R58 | [显示源与 temporal-filter 参考目标](TS_Predictor_R58_Reference_Target.md)。R57 独立改变 I/B 两阶段，FourPeople 与 BQMall 的整窗交互分别 +1.2153%、+0.8442%。冻结 B-only 控制，R58 对已有过滤源复核。 |
 
 编解码器给出的 Y/U/V PSNR 在本配置以内部 10 位原始 SSE、峰值 1020 计算；序列 PSNR 是逐图 PSNR 平均。固定重建时，质量结点相同，PCHIP 的对数率差必须包含导数项。R24 在 BQMall 某一窗口实编码率变化的[四点积分与只按 GOP 重加权的投影](results/r24_odds/quality_bridge/integral.csv)专作公式核验。32 帧自身和外推两组均不代表正式全帧曲线。在后续预测中必须另外核对时间变化、参考启动和分量质量位移。
 

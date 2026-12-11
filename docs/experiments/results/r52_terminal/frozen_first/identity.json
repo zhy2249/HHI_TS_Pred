@@ -1,0 +1,32 @@
+[
+  {
+    "name": "BQSquare_s96_q27",
+    "source": "ede0e25f083b4b779c589d7f3ed7a1e6fce7eed4b19569be9c171608ba621a81",
+    "edits": "c747011235ea18743c014b32f81a6694354ec014c08f165f378cca793cbe90e9",
+    "trace": "82dc7e44f46fd8bcdd6f43c24874c4ae61b3ae27f25620ac68ede98c4d9f7297",
+    "stamps": "52bdd471ef7426f6ddf5823cfb487af37fe5bcd609154c82a18c09d3904e8aad",
+    "tus": 1338,
+    "restored_md5": 32,
+    "decoder": "1c0f78fce24b172c458be588ec9aef67c74dfa3d0777c774714b1fb12ce09698"
+  },
+  {
+    "name": "BasketballPass_s96_q27",
+    "source": "629671d615902dcca0632c3bbdbd7be6f1c339f80b30834dc325904e0da628ba",
+    "edits": "9c57ecf121b0a70199cd2d7f6e17b19c816bc5f0087b32d26fa2290bce12c5b9",
+    "trace": "751a17dee9ededfd61442df10f5d40e30ef4651363426dc2e90b810dfeafdd9a",
+    "stamps": "f339c5f052822689023cb7f67571f418d7ca135bf8891f328a9ea2a9378152b8",
+    "tus": 2690,
+    "restored_md5": 32,
+    "decoder": "1c0f78fce24b172c458be588ec9aef67c74dfa3d0777c774714b1fb12ce09698"
+  },
+  {
+    "name": "Johnny_s192_q32",
+    "source": "69e56cc75d40ed9e88ce39dd7662d2cde4eab33989242894ca7dd46f24b04acb",
+    "edits": "4c3bb78f437037f40b42e94494532e6c2e305aa2703c74d72e2bed6f6c88587b",
+    "trace": "7f45604965f593033764cbeb08e9830691bf11d7609d103e97e8fd8ca3da1c64",
+    "stamps": "03687199e47925f1e2a20d8826c5f48b554c687240429ea0a1e7fa1cd5f4136b",
+    "tus": 1527,
+    "restored_md5": 32,
+    "decoder": "1c0f78fce24b172c458be588ec9aef67c74dfa3d0777c774714b1fb12ce09698"
+  }
+]

@@ -1,0 +1,2 @@
+name,R48,R52,frames,period,anchor_bits,delta_R,delta_D_equivalent_bits,J_pct,delta_SSE_Y,delta_SSE_U,delta_SSE_V,same_anchor_md5,encoder_user
+BQSquare_s96_q27,3,1,1,all,142520,-520,524.8153844551273,0.003378742951955716,178137,-99901,39152,0,42.432

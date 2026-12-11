@@ -1,0 +1,12 @@
+{
+  "scope": "local equal-quality rate at observed QP; no four-point candidate BD",
+  "references": {
+    "22": "03dff4eadc53cbd943117bbada34824dfb66c19d51c70fdca9b1ad2080882b1b",
+    "27": "52a8b8f7b4679fbc490105e53b38d337a4c95e2cd8d7aedc2e2acc4421e7b173",
+    "32": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "37": "992a92ddaad22cc9bc06311d8104d42f0f5af69a3a062b8ca3a7a720a7c010a0"
+  },
+  "active": [
+    "1a34da216a68452d69757780206c1a4a971ac7db6e3d76470bb7f4161210e049"
+  ]
+}

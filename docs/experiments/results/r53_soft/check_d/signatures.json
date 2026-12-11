@@ -1,0 +1,12 @@
+[
+  {
+    "name": "BQSquare_s96_q27",
+    "sha": "bf04a79865b09963f1d9628455192f9b39d6c3fd56ea8e51c92e70deced456f2",
+    "checked": "native_soft_grid_witnesses=32768"
+  },
+  {
+    "name": "BasketballPass_s96_q27",
+    "sha": "58933515835da53a336731a088289ce710b0e7c82eff1a5c2b6fff29775d2cd6",
+    "checked": "native_soft_grid_witnesses=32768"
+  }
+]

@@ -1,0 +1,9 @@
+[
+  {
+    "name": "BQMall_s256_q32",
+    "receipt": "4d784e8f86de14abf605e4354f736897fc8b313173cd5d21822a555494d41800",
+    "lean": "native_exact_RD_pairs=72",
+    "all_RDO_tested": 3378360,
+    "all_RDO_switched": 590355
+  }
+]

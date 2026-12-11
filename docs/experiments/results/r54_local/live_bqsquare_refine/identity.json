@@ -1,0 +1,9 @@
+[
+  {
+    "name": "BQSquare_s96_q27",
+    "receipt": "72e8fcd02c4b26a27d52bab4c67ad2eaecb47506366d1e02eee814ca1b022a13",
+    "lean": "native_exact_RD_pairs=72",
+    "all_RDO_tested": 1340143,
+    "all_RDO_switched": 263953
+  }
+]

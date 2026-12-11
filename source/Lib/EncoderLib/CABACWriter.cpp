@@ -37,6 +37,9 @@
 
 #include "CommonLib/Contexts.h"
 #include "CABACWriter.h"
+#if JVET_BJUT_TS_R52
+#include "CommonLib/TsTerminalSignSyntax.h"
+#endif
 #if JVET_BJUT_TS_FIXED_PREDICTOR
 #include "CommonLib/TsR15CodecStats.h"
 #endif
@@ -3605,8 +3608,14 @@ void CABACWriter::deferredCtuSigns(CodingStructure &cs,const UnitArea &area)
     if(!TsSignMargin::enabled(tu,c) || !TU::getUseSignPred(tu,c) || (!TU::getCbf(tu,requested) && !joint))return;
     const unsigned n=std::min<unsigned>(tu.maxNumPredSigns(c),tu.numPredAreaSigns[c]&65535u);
     const uint8_t *flags=tu.getSignsPredArea(c);
+#if JVET_BJUT_TS_R52
+    const int hidden=TsTerminalSign::rank(tu,c);
+#endif
     for(unsigned k=0;k<n;++k)
     {
+#if JVET_BJUT_TS_R52
+      if(int(k)==hidden)continue;
+#endif
       const bool larger=k<(tu.numPredAreaSigns[c]>>16);
       const unsigned id=TsSignMargin::ctxId(tu,c,larger);
       const int h=TsSignMargin::shift(TsSignMargin::family(tu,c,larger),1u<<(n-k),tu.signMarginClass[c][k]);
@@ -3635,12 +3644,52 @@ void CABACWriter::deferredCtuSigns(CodingStructure &cs,const UnitArea &area)
   }
 }
 #endif
+#if JVET_BJUT_TS_R52_AUDIT
+#include "../../../scripts/ts_r52_final.h"
+#endif
+#if JVET_BJUT_TS_R54
+#include <map>
+namespace
+{
+void recordTerminalRefine(const TransformUnit &tu)
+{
+  static const bool on=[](){const char *s=std::getenv("TS_R54_STATS");return s && s[0]=='1' && !s[1];}();
+  if(!on)return;
+  struct Totals
+  {
+    std::map<std::pair<int,int>,std::array<int64_t,3>> byPicture;
+    ~Totals(){for(const auto &kv:byPicture){
+      std::fprintf(stderr,"R54_COMMIT %d %d %lld %lld %lld\n",kv.first.first,kv.first.second,
+        (long long)kv.second[0],(long long)kv.second[1],(long long)kv.second[2]);}}
+  };
+#if JVET_BJUT_TS_R58
+  struct TargetTotals {
+    std::map<std::array<int,3>,std::array<int64_t,4>> rows;
+    ~TargetTotals(){for(const auto &e:rows){const auto &k=e.first;const auto &v=e.second;
+      std::fprintf(stderr,"R58_COMMIT %d %d %d %lld %lld %lld %lld\n",k[0],k[1],k[2],
+        (long long)v[0],(long long)v[1],(long long)v[2],(long long)v[3]);}}
+  };
+  static thread_local TargetTotals target;
+  if(tu.terminalRefineStatus){
+    auto &r=target.rows[{tu.cu->slice->m_poc,int(tu.terminalRefineGoals),int(tu.terminalSourceNoise>0)}];
+    ++r[0];r[1]+=tu.terminalRefineSse;r[2]+=tu.terminalFilteredDelta;r[3]+=tu.terminalSourceNoise;
+  }
+#endif
+  static thread_local Totals stats;
+  auto &v=stats.byPicture[{tu.cu->slice->m_poc,int(tu.terminalRefineStatus)}];++v[0];
+  if(tu.terminalRefineStatus){v[1]+=tu.terminalRefineRate;v[2]+=tu.terminalRefineSse;}
+}
+}
+#endif
 void CABACWriter::residual_coding_sign(const TransformUnit &tu, CompID compID)
 {
   if (!TU::getDelayedSignCoding(tu, compID) || (compID == COMP_Cr && tu.jointCbCr == 3))
   {
     return;
   }
+#if JVET_BJUT_TS_R54
+  if(isEncoding() && compID==COMP_Y)recordTerminalRefine(tu);
+#endif
   const CtxSet  &ctx              = Ctx::SignPredFlag[to_underlying(toChannelType(compID))];
   const uint16_t ctxIdxGt1        = ctx(CU::isIntra(*tu.cu) ? 1 : 3);
   const uint16_t ctxIdxEq1        = ctx(CU::isIntra(*tu.cu) ? 0 : 2);
@@ -3651,10 +3700,18 @@ void CABACWriter::residual_coding_sign(const TransformUnit &tu, CompID compID)
   const Size signPredArea = TU::getSignPredArea(tu, compID);
 #endif
 
+#if JVET_BJUT_TS_R52
+  const int hidden=TsTerminalSign::rank(tu,compID);
+  if(hidden>=0 && isEncoding())
+    CHECK(tu.terminalSignBits[compID]!=unsigned(tu.getCoeffs(compID).at(0,0)<0),"Nonrepresentable DC sign");
+#endif
   //----- signs inside pred area -----
   const int numPredSignsGt1 = std::min<int>(maxNumPredSigns, tu.numPredAreaSigns[compID] >> 16);
   const int numPredSigns    = std::min<int>(maxNumPredSigns, numSignsPredArea);
 
+#if JVET_BJUT_TS_R52_AUDIT
+  if(isEncoding())TsR52Final::data.commit(tu,compID,getCtx(),numPredSigns,numPredSignsGt1);
+#endif
   DTRACE(g_trace_ctx, D_SYNTAX, "residual_coding_sign() size=%dx%d signsGt1=%d signsEq1=%d signsMax=%d\n",
          signPredArea.width, signPredArea.height, numPredSignsGt1, maxNumPredSigns, maxNumPredSigns);
 
@@ -3662,22 +3719,36 @@ void CABACWriter::residual_coding_sign(const TransformUnit &tu, CompID compID)
   if(isEncoding() && TsSignMargin::enabled(tu,compID))
   {
     for(int k=0;k<numPredSigns;++k)
+    {
+#if JVET_BJUT_TS_R52
+      if(k==hidden)continue;
+#endif
       m_binEncoder.reserveSignBuffer(k<numPredSignsGt1?ctxIdxGt1:ctxIdxEq1).fill(signsPredArea[k]);
+    }
   }
   else
 #endif
   {
   for (int k = 0; k < numPredSignsGt1; k++)
   {
+#if JVET_BJUT_TS_R52
+    if(k==hidden)continue;
+#endif
     m_binEncoder.encodeBin(signsPredArea[k], ctxIdxGt1);
   }
   for (int k = numPredSignsGt1; k < numPredSigns; k++)
   {
+#if JVET_BJUT_TS_R52
+    if(k==hidden)continue;
+#endif
     m_binEncoder.encodeBin(signsPredArea[k], ctxIdxEq1);
   }
   }
   for (int k = numPredSigns; k < numSignsPredArea; k++)
   {
+#if JVET_BJUT_TS_R52
+    if(k==hidden)continue;
+#endif
     m_binEncoder.encodeBinEP(signsPredArea[k]);
   }
 }

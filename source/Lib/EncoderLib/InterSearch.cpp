@@ -36,6 +36,9 @@
  */
 
 #include "InterSearch.h"
+#if JVET_BJUT_TS_R54
+#include "TsTerminalRefineEncoder.h"
+#endif
 #include "TsR8Search.h"
 #include "TsR13SearchDiagnostic.h"
 #include "CommonLib/TsR13PredDetail.h"
@@ -7705,6 +7708,11 @@ void InterSearch::xEstimateInterResidualQT(CodingStructure &cs, Partitioner &par
               R13SearchDiagnostic::contextHash(m_CABACEstimator->getCtx()) == 5773553372657782758ULL;
             currAbsSum                = 0;
             m_pcTrQuant->quantNxN(tu, compID, cQP, currAbsSum, m_CABACEstimator->getCtx(), tl.trCoeffs);
+#if JVET_BJUT_TS_R54
+            const bool ready54=compID==COMP_Y && TsTerminalRefine::proposal.owner==&tu &&
+              TsTerminalRefine::worker().choose(*m_pcTrQuant,tu,compID,cQP,currAbsSum,m_CABACEstimator->getCtx(),
+                csFull->getPredBuf(compArea),lumaReshaping,*m_pcReshape,sps.m_lmcsEnabled || m_encCfg->m_gopBasedTemporalFilterEnabled,m_encCfg->m_gopBasedTemporalFilterEnabled);
+#endif
 
             //----- calculate rd-costs -----
             m_CABACEstimator->resetBits();
@@ -7766,7 +7774,11 @@ void InterSearch::xEstimateInterResidualQT(CodingStructure &cs, Partitioner &par
 
               if (!invalidTrans)
               {
-                hasSignPred = m_pcTrQuant->prdCoeffSigns(tu, compID, lumaReshaping ? &m_pcReshape->m_fwdLUT : nullptr);
+                hasSignPred =
+#if JVET_BJUT_TS_R54
+                  ready54?TsTerminalRefine::worker().selected->hasSigns:
+#endif
+                  m_pcTrQuant->prdCoeffSigns(tu, compID, lumaReshaping ? &m_pcReshape->m_fwdLUT : nullptr);
 
                 CUCtx cuCtx;
                 cuCtx.isDQPCoded         = true;
@@ -7809,6 +7821,9 @@ void InterSearch::xEstimateInterResidualQT(CodingStructure &cs, Partitioner &par
                 PelBuf  resiBuf    = csFull->getResiBuf(compArea);
                 CPelBuf orgResiBuf = csFull->getOrgResiBuf(compArea);
 
+#if JVET_BJUT_TS_R54
+                if(ready54)TsTerminalRefine::worker().copyResidual(resiBuf);else
+#endif
                 m_pcTrQuant->invTransformNxN(tu, compID, resiBuf, cQP, hasSignPred);
                 if (slice.m_lmcsEnabledFlag && isChroma(compID) && slice.m_picHeader->m_lmcsChromaResidualScaleFlag &&
                     tu.blocks[compID].area() > 4)

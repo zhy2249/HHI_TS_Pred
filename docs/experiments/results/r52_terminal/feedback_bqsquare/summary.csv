@@ -1,0 +1,16 @@
+component,region,pixels,changed_pixels,anchor_sse,test_sse,delta_sse
+Y,different_geometry,2160688,2025815,674165076,675855772,1690696
+Y,same_geometry_same_q_and_labels,862096,797608,193853534,195375415,1521881
+Y,same_geometry_same_q_changed_labels,67840,62051,18939962,18821514,-118448
+Y,same_geometry_changed_q,104256,99813,40495367,40449596,-45771
+Y,missing_leaf,0,0,0,0,0
+U,different_geometry,539036,461431,36753508,34440719,-2312789
+U,same_geometry_same_q_and_labels,232412,190619,11258047,10706120,-551927
+U,same_geometry_same_q_changed_labels,23912,20315,1768212,1713968,-54244
+U,same_geometry_changed_q,3360,2713,238939,229713,-9226
+U,missing_leaf,0,0,0,0,0
+V,different_geometry,539036,466546,29206144,29344493,138349
+V,same_geometry_same_q_and_labels,232564,196545,8827106,8865876,38770
+V,same_geometry_same_q_changed_labels,24312,21634,1385805,1439440,53635
+V,same_geometry_changed_q,2808,2512,201509,185565,-15944
+V,missing_leaf,0,0,0,0,0

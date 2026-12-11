@@ -35,6 +35,9 @@
     \brief    encoder class
 */
 #include "EncLib.h"
+#if JVET_BJUT_TS_R52
+#include "CommonLib/TsTerminalSignSyntax.h"
+#endif
 #if JVET_BJUT_TS_R48
 #include "CommonLib/TsSignMargin.h"
 #endif
@@ -1816,6 +1819,9 @@ void EncLib::xInitSPS(SPS &sps)
 
   sps.m_transformSkipEnabledFlag      = m_encCfg.m_useTransformSkip;
   sps.m_tsIntervalRank = sps.m_transformSkipEnabledFlag && TsFixedPrediction::r20Encode();
+#if JVET_BJUT_TS_R52
+  sps.m_tsTerminalSign=TsTerminalSign::encoderEnabled();
+#endif
 #if JVET_BJUT_TS_R48
   sps.m_tsSignMarginMask=TsSignMargin::encodeMask();
 #endif

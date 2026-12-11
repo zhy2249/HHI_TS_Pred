@@ -1,0 +1,12 @@
+[
+  {
+    "name": "BQMall_s256_q32",
+    "receipt": "ca786c17a296d26f09e07d57ec0836c4c4d5272f516fed74d32ef8c40931d64f",
+    "table": "5820241d5a6163648863ce61f111f7b255af618fdae9c58e7eb9b2c3e999fadc"
+  },
+  {
+    "name": "FourPeople_s352_q27",
+    "receipt": "924bcb49d40293def2df1411f06c1f040c505c41b64b320dffaa57ffcb3f929a",
+    "table": "932db4ec8387852ef49cdce4b3e63dd45833d98d668844aefb800c40d9867db9"
+  }
+]

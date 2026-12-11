@@ -583,6 +583,9 @@ struct CodingUnit : public UnitArea, public IntraPredictionData, public InterPre
 // transform unit
 // ---------------------------------------------------------------------------
 
+#if JVET_BJUT_TS_R52_AUDIT
+#include "TsTerminalSign.h"
+#endif
 struct TransformUnit : public UnitArea
 {
   CodingUnit      *cu;
@@ -607,6 +610,20 @@ struct TransformUnit : public UnitArea
   uint8_t                   cbf[MAX_NUM_TBLOCKS];
   int                       lastPos[MAX_NUM_TBLOCKS];
   uint32_t                  numPredAreaSigns[MAX_NUM_TBLOCKS];
+#if JVET_BJUT_TS_R54
+  uint8_t terminalRefineStatus=0;
+  int64_t terminalRefineRate=0,terminalRefineSse=0;
+#if JVET_BJUT_TS_R58
+  int64_t terminalFilteredDelta=0,terminalSourceNoise=0;
+  uint8_t terminalRefineGoals=0;
+#endif
+#endif
+#if JVET_BJUT_TS_R52
+  std::array<uint8_t,MAX_NUM_TBLOCKS> terminalSignBits{};
+#endif
+#if JVET_BJUT_TS_R52_AUDIT
+  std::array<TsTerminalSign::Trial,MAX_NUM_TBLOCKS> terminalTrial;
+#endif
 #if JVET_BJUT_TS_R48
   std::array<std::array<uint8_t,SIGN_PRED_MAX_NUM>,MAX_NUM_TBLOCKS> signMarginClass{};
 #endif

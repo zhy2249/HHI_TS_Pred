@@ -1,0 +1,20 @@
+{
+  "name": "BQSquare_s96_q27",
+  "source": "ede0e25f083b4b779c589d7f3ed7a1e6fce7eed4b19569be9c171608ba621a81",
+  "data": [
+    {
+      "role": "anchor",
+      "stream": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+      "raw": "d0a3a4d10151bed9ca6fcf5d285133abf056d6fb830bcaa6156e0760a355fa41",
+      "yuv": "ec24dae3e8bf858d74cc4a0b9caa81d465dfd2440d8d008329057446900085e0",
+      "decoder": "d159bd63a6a6878f493f4331a82b8cae7b48e6c2b5fca462461074b606147533"
+    },
+    {
+      "role": "active",
+      "stream": "c61cd0ef6c1ccd0fcf5aee468a54c830f4eb296c7dbab5580812e6e59bc10c75",
+      "raw": "d2bbd2e5f89a1f99940b0ec3fe0c760c7307f0b53f0c39b56c99a8c3fa3f63a1",
+      "yuv": "5d20b632fa2bcd0c34bc7f0c3c57b5b470f9a82c918fd0630bb1331d07bebf3d",
+      "decoder": "d159bd63a6a6878f493f4331a82b8cae7b48e6c2b5fca462461074b606147533"
+    }
+  ]
+}

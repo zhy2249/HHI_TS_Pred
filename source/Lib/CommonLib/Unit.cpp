@@ -902,12 +902,24 @@ TransformUnit::TransformUnit(const ChromaFormat _chromaFormat, const Area &_area
 
 void TransformUnit::initData()
 {
+#if JVET_BJUT_TS_R54
+  terminalRefineStatus=0;terminalRefineRate=0;terminalRefineSse=0;
+#if JVET_BJUT_TS_R58
+  terminalFilteredDelta=0;terminalSourceNoise=0;terminalRefineGoals=0;
+#endif
+#endif
   for (unsigned i = 0; i < MAX_NUM_TBLOCKS; i++)
   {
     cbf[i]              = 0;
     mtsIdx[i]           = MtsType::DCT2_DCT2;
     lastPos[i]          = -1;
     numPredAreaSigns[i] = 0;
+#if JVET_BJUT_TS_R52
+    terminalSignBits[i]=0;
+#endif
+#if JVET_BJUT_TS_R52_AUDIT
+    terminalTrial[i]={};
+#endif
   }
   depth                 = 0;
   noResidual            = false;
@@ -966,6 +978,18 @@ TransformUnit &TransformUnit::operator=(const TransformUnit &other)
     mtsIdx[i]           = other.mtsIdx[i];
     lastPos[i]          = other.lastPos[i];
     numPredAreaSigns[i] = other.numPredAreaSigns[i];
+#if JVET_BJUT_TS_R54
+    if(i==COMP_Y){terminalRefineStatus=other.terminalRefineStatus;terminalRefineRate=other.terminalRefineRate;terminalRefineSse=other.terminalRefineSse;}
+#if JVET_BJUT_TS_R58
+  if(i==COMP_Y){terminalFilteredDelta=other.terminalFilteredDelta;terminalSourceNoise=other.terminalSourceNoise;terminalRefineGoals=other.terminalRefineGoals;}
+#endif
+#endif
+#if JVET_BJUT_TS_R52
+    terminalSignBits[i]=other.terminalSignBits[i];
+#endif
+#if JVET_BJUT_TS_R52_AUDIT
+    terminalTrial[i]=other.terminalTrial[i];
+#endif
 #if JVET_BJUT_TS_R48
     signMarginClass[i]=other.signMarginClass[i];
 #endif
@@ -1036,6 +1060,18 @@ void TransformUnit::copyComponentFrom(const TransformUnit &other, const CompID i
   mtsIdx[i]             = other.mtsIdx[i];
   lastPos[i]            = other.lastPos[i];
   numPredAreaSigns[i]   = other.numPredAreaSigns[i];
+#if JVET_BJUT_TS_R54
+  if(i==COMP_Y){terminalRefineStatus=other.terminalRefineStatus;terminalRefineRate=other.terminalRefineRate;terminalRefineSse=other.terminalRefineSse;}
+#if JVET_BJUT_TS_R58
+  if(i==COMP_Y){terminalFilteredDelta=other.terminalFilteredDelta;terminalSourceNoise=other.terminalSourceNoise;terminalRefineGoals=other.terminalRefineGoals;}
+#endif
+#endif
+#if JVET_BJUT_TS_R52
+    terminalSignBits[i]=other.terminalSignBits[i];
+#endif
+#if JVET_BJUT_TS_R52_AUDIT
+    terminalTrial[i]=other.terminalTrial[i];
+#endif
 #if JVET_BJUT_TS_R48
     signMarginClass[i]=other.signMarginClass[i];
 #endif

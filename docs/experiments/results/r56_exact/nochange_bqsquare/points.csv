@@ -1,0 +1,4 @@
+name,R48,R54,frames,first_poc,anchor_bits,delta_R,actual_D_equivalent_bits,J_pct,delta_SSE_Y,delta_SSE_U,delta_SSE_V,matched_md5,committed_tested,committed_switched,encoder_user
+BQSquare_s96_q27,0,2,32,0,326936,0,0.0,0.0,0,0,0,32,1094,0,431.137
+BQSquare_s96_q27,0,2,32,1,184416,0,0.0,0.0,0,0,0,31,363,0,431.137
+BQSquare_s96_q27,0,2,32,9,134544,0,0.0,0.0,0,0,0,23,276,0,431.137

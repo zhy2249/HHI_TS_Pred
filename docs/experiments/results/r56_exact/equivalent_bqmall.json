@@ -1,0 +1,14 @@
+{
+  "source_program": "eb055c5399af449fec6e4f45082986050cf079b0861ba6ee90ddf0f70f88c5c8",
+  "accelerated_program": "c3a80d146d82346afcc33f8c09534f4fe248d2b9da817f314a42c244c4e1ea43",
+  "source_receipt": "1a34da216a68452d69757780206c1a4a971ac7db6e3d76470bb7f4161210e049",
+  "accelerated_receipt": "4d784e8f86de14abf605e4354f736897fc8b313173cd5d21822a555494d41800",
+  "same_stream": "de55fb75d778d533eff8fd895dc9d14ae38870ad66cf7e2a63e9882ef9d9df85",
+  "source_cpu": 847.249,
+  "accelerated_cpu": 834.885,
+  "same_native_quality": true,
+  "table_checker": "43cbff0c1f66d7c9c820068fedf21687d9af4506af563f485dae85081a925410",
+  "tables_log": "distinct_odds=16 native_rows=8192 equivalent_feature_cells=384",
+  "lean": "formal_odds_rows=8192",
+  "table_input": "07b52c4080f5dd146923a9177e8be6681283b4d2a8a073408a15d1f11abf0b13"
+}

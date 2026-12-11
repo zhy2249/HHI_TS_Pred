@@ -36,6 +36,9 @@
 */
 
 #include "TrQuant.h"
+#if JVET_BJUT_TS_R54
+#include "TsTerminalRefine.h"
+#endif
 #include "TrQuant_EMT.h"
 
 #include "UnitTools.h"
@@ -1494,6 +1497,10 @@ void TrQuant::preCalcTrans(TransformUnit &tu, const CompID &compID, const CPelBu
 void TrQuant::quantNxN(TransformUnit &tu, const CompID &compID, const QpParam &cQP, TCoeff &absSum, const Ctx &ctx,
                        TransBuffer &tcoeff)
 {
+#if JVET_BJUT_TS_R54
+  TsTerminalRefine::proposal.owner=nullptr;
+  if(compID==COMP_Y)tu.terminalRefineStatus=0;
+#endif
   absSum = 0;
   if (tu.noResidual)
   {
@@ -1723,7 +1730,11 @@ void _predLeft(const CPelBuf &recoBuf, const CPelBuf &predBuf, const std::vector
   sprd_brd_t avg, sgn;
   if (fwdLUT)
   {
+#if JVET_BJUT_TS_R56
+    const auto &lut = *fwdLUT;
+#else
     const auto lut = *fwdLUT;
+#endif
     for (int32_t y = 0; y < predBuf.height; y += 2, reco += 2 * recoBuf.stride, pred += 2 * predBuf.stride)
     {
       avg = (reco[0 - 1] << 1) - reco[0 - 2] - lut[pred[0]];
@@ -1752,7 +1763,11 @@ void _predLeft(const Pel defaultVal, const CPelBuf &predBuf, const std::vector<P
   sprd_brd_t avg, sgn;
   if (fwdLUT)
   {
+#if JVET_BJUT_TS_R56
+    const auto &lut = *fwdLUT;
+#else
     const auto lut = *fwdLUT;
+#endif
     for (int32_t y = 0; y < predBuf.height; y += 2, pred += 2 * predBuf.stride)
     {
       avg = defaultVal - lut[pred[0]];
@@ -1783,7 +1798,11 @@ void _predTop(const CPelBuf &recoBuf, const CPelBuf &predBuf, const std::vector<
   sprd_brd_t avg, sgn;
   if (fwdLUT)
   {
+#if JVET_BJUT_TS_R56
+    const auto &lut = *fwdLUT;
+#else
     const auto lut = *fwdLUT;
+#endif
     for (int32_t x = 0; x < predBuf.width; x += 2)
     {
       avg = (reco1[x + 0] << 1) - reco2[x + 0] - lut[pred[x + 0]];
@@ -1812,7 +1831,11 @@ void _predTop(const Pel defaultVal, const CPelBuf &predBuf, const std::vector<Pe
   sprd_brd_t avg, sgn;
   if (fwdLUT)
   {
+#if JVET_BJUT_TS_R56
+    const auto &lut = *fwdLUT;
+#else
     const auto lut = *fwdLUT;
+#endif
     for (int32_t x = 0; x < predBuf.width; x += 2)
     {
       avg = defaultVal - lut[pred[x + 0]];
@@ -2058,7 +2081,17 @@ static_vector<uint32_t, 1 << SIGN_PRED_MAX_NUM> TrQuant::xCalcSignPredCosts(Tran
   SignPred::sprd_brd_t *pred = predResiBorder + first;
   SignPred::sprd_brd_t *resi = resiBorder + first;
 #if JVET_BJUT_TS_R48
-  const bool keepLoss=TsSignMargin::enabled(tu,compID);
+  bool keepLoss=TsSignMargin::enabled(tu,compID);
+#if JVET_BJUT_TS_R56
+  TsSignMargin::scratch.first=first;TsSignMargin::scratch.last=last;
+  if(keepLoss && !TsSignMarginFast::checking()){
+    const auto q=tu.getCoeffs(compID);keepLoss=false;
+    for(size_t k=0;k<sprdPos.size();++k){
+      const unsigned f=TsSignMargin::family(tu,compID,std::abs(int(q.at(sprdPos[k])))>1);
+      if(TsSignMarginFast::shapes[f][std::min<size_t>(2,sprdPos.size()-k-1)].anyPair){keepLoss=true;break;}
+    }
+  }
+#endif
   auto scoredBorder=[&](unsigned pattern)
   {
     auto &scratch=TsSignMargin::scratch;
@@ -2203,7 +2236,7 @@ bool TrQuant::prdCoeffSigns(TransformUnit &tu, const CompID compID, const std::v
     resiSign                 = predSign ^ realSign;
 #if JVET_BJUT_TS_R48
     if(TsSignMargin::enabled(tu,resCompID))
-      tu.signMarginClass[resCompID][signIdx]=uint8_t(TsSignMargin::scratch.confidence(sgnPrdCosts,base,signMask*2));
+      tu.signMarginClass[resCompID][signIdx]=uint8_t(TsSignMargin::scratch.confidence(sgnPrdCosts,base,signMask*2,TsSignMargin::family(tu,resCompID,std::abs(int(qIndex))>1)));
 #endif
     signsPredArea[signIdx++] = resiSign;
     numGt1 += abs(qIndex) > 1;
@@ -2281,12 +2314,21 @@ bool TrQuant::recCoeffSigns(TransformUnit &tu, const CompID compID, const std::v
       bestPattern = SignPred::getBestPattern(sgnPrdCosts, base, base + signMask);
     }
     signMask >>= 1;
+    const bool predSign = (bestPattern & signMask)!=0;
+#if JVET_BJUT_TS_R52
+    if(!tu.cs->pcv->isEncoder && tu.cs->sps->m_tsTerminalSign && signsPredArea[signIdx]>=2)
+    {
+      resiSign=predSign^bool(signsPredArea[signIdx]&1);
+      tu.getSignsPredArea(resCompID)[signIdx++]=resiSign;
+    }
+    else
+#endif
 #if JVET_BJUT_TS_R48
     if(!tu.cs->pcv->isEncoder && TsSignMargin::enabled(tu,resCompID))
     {
       const auto &reader=TsSignMargin::reader;
       CHECK(!reader.consume,"Missing CTU entropy reader for residual signs");
-      const unsigned cls=TsSignMargin::scratch.confidence(sgnPrdCosts,base,signMask*2);
+      const unsigned cls=TsSignMargin::scratch.confidence(sgnPrdCosts,base,signMask*2,TsSignMargin::family(tu,resCompID,std::abs(int(qIndexes.at(signPos)))>1));
       resiSign=reader.consume(reader.context,tu,resCompID,signIdx,signMask*2,cls);
       tu.getSignsPredArea(resCompID)[signIdx++]=resiSign;
     }
@@ -2295,7 +2337,6 @@ bool TrQuant::recCoeffSigns(TransformUnit &tu, const CompID compID, const std::v
     {
       resiSign=signsPredArea[signIdx++];
     }
-    const bool predSign = bestPattern & signMask;
     const bool realSign = predSign ^ resiSign;
     if (realSign)
     {

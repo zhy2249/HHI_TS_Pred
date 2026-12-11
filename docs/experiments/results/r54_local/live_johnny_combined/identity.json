@@ -1,0 +1,9 @@
+[
+  {
+    "name": "Johnny_s192_q32",
+    "receipt": "0232e2d6eec7aba53de8988ee8c3f7a8d5bbfd3dcc7cfbbf5b11f13ec04fd586",
+    "lean": "native_exact_RD_pairs=72",
+    "all_RDO_tested": 2327919,
+    "all_RDO_switched": 409823
+  }
+]

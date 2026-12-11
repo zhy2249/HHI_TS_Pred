@@ -1,0 +1,11 @@
+[
+  {
+    "name": "FourPeople_s352_q27",
+    "codec": "785e27e777b2174444d0c874f79f4b9da473423a4003b36d5fdfb27e4c3b047e",
+    "trace": "f2cd993cd1be04d41cad1c3b83b8e2f6c44fad5d0046b2f0a3f1966e23ab765c",
+    "input": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "edits": "0c7ac56019c0553d087cee1505890a06e8db07068e9e344345f41f28c394ba69",
+    "restored": 32,
+    "altered": 4332
+  }
+]

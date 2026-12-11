@@ -36,6 +36,9 @@
  */
 
 #include "IntraSearch.h"
+#if JVET_BJUT_TS_R54
+#include "TsTerminalRefineEncoder.h"
+#endif
 #include "EncModeCtrl.h"
 #include "EncCfg.h"
 #include "TsR8Search.h"
@@ -3712,6 +3715,10 @@ bool IntraSearch::xIntraCodingTUBlockLuma(TransformUnit &tu, Distortion &dist, P
   //===== quantization =====
   const QpParam qp(tu, COMP_Y);
   m_pcTrQuant->quantNxN(tu, COMP_Y, qp, absSum, m_CABACEstimator->getCtx(), ptList.trCoeffs);
+#if JVET_BJUT_TS_R54
+  const bool ready54=TsTerminalRefine::proposal.owner==&tu && TsTerminalRefine::worker().choose(*m_pcTrQuant,tu,COMP_Y,qp,absSum,
+    m_CABACEstimator->getCtx(),prd,false,*m_pcReshape,sps.m_lmcsEnabled || m_encCfg->m_gopBasedTemporalFilterEnabled,m_encCfg->m_gopBasedTemporalFilterEnabled);
+#endif
   DTRACE(g_trace_ctx, D_TU_ABS_SUM, "%d: comp=%d, abssum=%d\n", DTRACE_GET_COUNTER(g_trace_ctx, D_TU_ABS_SUM), COMP_Y,
          absSum);
 
@@ -3741,9 +3748,16 @@ bool IntraSearch::xIntraCodingTUBlockLuma(TransformUnit &tu, Distortion &dist, P
   //===== reconstruction (incl. inverse transform) =====
   if (absSum > 0)
   {
-    bool hasSignPred = m_pcTrQuant->prdCoeffSigns(tu, COMP_Y);
+    bool hasSignPred =
+#if JVET_BJUT_TS_R54
+      ready54?TsTerminalRefine::worker().selected->hasSigns:
+#endif
+      m_pcTrQuant->prdCoeffSigns(tu, COMP_Y);
 
     PelBuf res = cs.getResiBuf(area);
+#if JVET_BJUT_TS_R54
+    if(ready54)TsTerminalRefine::worker().copyResidual(res);else
+#endif
     m_pcTrQuant->invTransformNxN(tu, COMP_Y, res, qp, hasSignPred);
     rec.reconstruct(prd, res, clpRng);
   }

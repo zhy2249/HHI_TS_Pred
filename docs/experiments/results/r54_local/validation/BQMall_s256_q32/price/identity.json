@@ -1,0 +1,11 @@
+[
+  {
+    "name": "BQMall_s256_q32",
+    "codec": "785e27e777b2174444d0c874f79f4b9da473423a4003b36d5fdfb27e4c3b047e",
+    "trace": "63e664364c57fdc53a23fa9725acee5825aac3c0aa860fc356877a93e4a7e00d",
+    "input": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "edits": "73b0c112c39338a8467f30bf2618501e712b0b130a1c3d5463647fa59a2a7a6f",
+    "restored": 32,
+    "altered": 1999
+  }
+]

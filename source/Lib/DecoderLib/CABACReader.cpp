@@ -36,6 +36,9 @@
  */
 
 #include "CABACReader.h"
+#if JVET_BJUT_TS_R52
+#include "CommonLib/TsTerminalSignSyntax.h"
+#endif
 #include "tsaudit/Manager.h"
 
 #include "CommonLib/AlfParameters.h"
@@ -3963,6 +3966,10 @@ void CABACReader::residual_coding_coef(TransformUnit &tu, CompID compID, CUCtx &
 
     residual_coding_subblock(cctx, coeff, stateTransTab, state);
   }
+#if JVET_BJUT_TS_R52
+  if(tu.cs->sps->m_tsTerminalSign)
+    tu.terminalSignBits[compID]=TsTerminalSign::signBit(tu.cu->slice->m_depQuantEnabledIdc,unsigned(state));
+#endif
   tu.numPredAreaSigns[compID] = cctx.numSignsPredArea();
   if (isLuma(compID) && tu.mtsIdx[compID] != MtsType::SKIP)
   {
@@ -4001,6 +4008,15 @@ void CABACReader::residual_coding_sign(TransformUnit &tu, CompID compID)
   const Size signPredArea = TU::getSignPredArea(tu, compID);
 #endif
 
+#if JVET_BJUT_TS_R52
+  const int hidden=TsTerminalSign::rank(tu,compID);
+  if(hidden>=0)
+  {
+    CHECK(hidden>=numSignsPredArea,"Invalid hidden DC rank");
+    const bool predicted=hidden<maxNumPredSigns;
+    signsPredArea[hidden]=uint8_t((predicted?2:0)|tu.terminalSignBits[compID]);
+  }
+#endif
   //----- signs inside pred area -----
   const int numPredSignsGt1 = std::min<int>(maxNumPredSigns, tu.numPredAreaSigns[compID] >> 16);
   const int numPredSigns    = std::min<int>(maxNumPredSigns, numSignsPredArea);
@@ -4013,6 +4029,9 @@ void CABACReader::residual_coding_sign(TransformUnit &tu, CompID compID)
   {
     for(int k=0;k<numPredSigns;++k)
     {
+#if JVET_BJUT_TS_R52
+      if(k==hidden)continue;
+#endif
       const unsigned id=k<numPredSignsGt1?ctxIdxGt1:ctxIdxEq1;
       const auto slot=m_binDecoder.reserveSignBuffer(id);
       if(slot.buffer)m_deferredSigns.push_back({&tu,compID,unsigned(k),slot});
@@ -4024,15 +4043,24 @@ void CABACReader::residual_coding_sign(TransformUnit &tu, CompID compID)
   {
   for (int k = 0; k < numPredSignsGt1; k++)
   {
+#if JVET_BJUT_TS_R52
+    if(k==hidden)continue;
+#endif
     signsPredArea[k] = m_binDecoder.decodeBin(ctxIdxGt1);
   }
   for (int k = numPredSignsGt1; k < numPredSigns; k++)
   {
+#if JVET_BJUT_TS_R52
+    if(k==hidden)continue;
+#endif
     signsPredArea[k] = m_binDecoder.decodeBin(ctxIdxEq1);
   }
   }
   for (int k = numPredSigns; k < numSignsPredArea; k++)
   {
+#if JVET_BJUT_TS_R52
+    if(k==hidden)continue;
+#endif
     signsPredArea[k] = m_binDecoder.decodeBinEP();
   }
 }

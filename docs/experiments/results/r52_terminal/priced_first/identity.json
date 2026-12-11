@@ -1,0 +1,29 @@
+[
+  {
+    "name": "BQSquare_s96_q27",
+    "codec": "03eeb269249b42acb55015cb17d44dbc8912f5baab611b0d728f03a5d4c3d59a",
+    "trace": "713b415d805e31b5527c9c7096851443d441fd9c73044a9f9fc357446e5ada48",
+    "input": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "edits": "c747011235ea18743c014b32f81a6694354ec014c08f165f378cca793cbe90e9",
+    "restored": 32,
+    "altered": 1338
+  },
+  {
+    "name": "BasketballPass_s96_q27",
+    "codec": "03eeb269249b42acb55015cb17d44dbc8912f5baab611b0d728f03a5d4c3d59a",
+    "trace": "76a52c740145aefa521108b2fc6930d25c5a0b2824b0b87bb6d3a5601a679841",
+    "input": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "edits": "9c57ecf121b0a70199cd2d7f6e17b19c816bc5f0087b32d26fa2290bce12c5b9",
+    "restored": 32,
+    "altered": 2690
+  },
+  {
+    "name": "Johnny_s192_q32",
+    "codec": "03eeb269249b42acb55015cb17d44dbc8912f5baab611b0d728f03a5d4c3d59a",
+    "trace": "d4c1c13188b28dac2eab1c7ef7ee025db3e183e934ac0173181e2e79b710d35f",
+    "input": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "edits": "4c3bb78f437037f40b42e94494532e6c2e305aa2703c74d72e2bed6f6c88587b",
+    "restored": 32,
+    "altered": 1527
+  }
+]

@@ -7,6 +7,12 @@
 #include <cstdio>
 #include <map>
 #include <vector>
+#ifdef TS_R55_DONORS
+#include "ts_r55_donors.h"
+#endif
+#ifdef TS_R52_CENSUS
+#include "ts_r52_census.h"
+#endif
 #ifdef TS_R48_WIRE
 #include "ts_wire_trace.h"
 #endif
@@ -142,6 +148,12 @@ struct Research
       CHECK(e.flags[0]!=flags[k] || e.bin!=flags[k],"reconstructed true coefficient disagrees with native sign symbol");
       if(real)start+=mask;
     }
+#ifdef TS_R52_CENSUS
+    TsR52Census::observed.observe(tu,c,pos,it->second,events);
+#endif
+#ifdef TS_R55_DONORS
+    TsR55::observed.note(tu,c,pos,it->second,events);
+#endif
     pending.erase(it);
   }
   static bool same(const BinProbModel_Std &a,const BinProbModel_Std &b)
