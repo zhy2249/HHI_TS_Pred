@@ -18,7 +18,7 @@ from ts_r31_report import arm
 from ts_r42_odds import folder
 
 
-def build_probe(build,w,choices=False,sources_only=False):
+def build_probe(build,w,choices=False,sources_only=False,reference_target=False):
     objs=[]
     for name,lib in [('TrQuant','CommonLib'),('DecCu','DecoderLib'),('DecLib','DecoderLib')]:
         srcdir=ROOT/'source/Lib'/lib;src=(srcdir/(name+'.cpp')).read_text()
@@ -47,7 +47,7 @@ def build_probe(build,w,choices=False,sources_only=False):
             k='  m_deblockingFilter.deblockingFilterPic(cs);';hook(k,'  TsR52Replay::probe.before(*m_pic);\n'+k)
             st=src.index('void DecLib::finishPicture(int &poc');i=src.index('  TsAudit::picture(*m_pic);',st)
             src=src[:i]+'  TsR41Filter::finish(*m_pic);\n'+src[i:]
-        file=w/(name+'.cpp');file.write_text(('#define TS_R54_COLLECT 1\n' if choices else '')+src);obj=w/(name+'.o');cmd=['c++']
+        file=w/(name+'.cpp');file.write_text(('#define TS_R58_TARGET 1\n' if reference_target else '')+('#define TS_R54_COLLECT 1\n' if choices else '')+src);obj=w/(name+'.o');cmd=['c++']
         if sources_only:continue
         flags=(build/f'source/Lib/{lib}/CMakeFiles/{lib}.dir/flags.make').read_text().splitlines()
         for k in ('CXX_DEFINES','CXX_INCLUDES','CXX_FLAGS'):cmd+=shlex.split(next(l.split('=',1)[1] for l in flags if l.startswith(k+' =')))
@@ -60,10 +60,10 @@ def build_probe(build,w,choices=False,sources_only=False):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('names',nargs='+');p.add_argument('--work',required=True,type=Path)
     p.add_argument('--out',required=True,type=Path);p.add_argument('--build',type=Path,default=ROOT/'build/r20')
-    p.add_argument('--shadow',type=Path,default=ROOT/'runs/ts_r52/shadow');p.add_argument('--choices',action='store_true');p.add_argument('--selection',type=Path);p.add_argument('--strategy',choices=['joint','encoder_only'],default='joint');p.add_argument('--program',type=Path);a=p.parse_args()
+    p.add_argument('--shadow',type=Path,default=ROOT/'runs/ts_r52/shadow');p.add_argument('--choices',action='store_true');p.add_argument('--selection',type=Path);p.add_argument('--strategy',choices=['joint','encoder_only'],default='joint');p.add_argument('--program',type=Path);p.add_argument('--linear-target',type=Path);a=p.parse_args()
     w=a.work.resolve();w.mkdir(parents=True,exist_ok=True);out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     program=a.program.resolve() if a.program else w/'DecoderApp'
-    if not a.program and not program.exists():build_probe(a.build.resolve(),w,a.choices)
+    if not a.program and not program.exists():build_probe(a.build.resolve(),w,a.choices or bool(a.linear_target),reference_target=bool(a.linear_target))
     points=[];pictures=[];ids=[]
     for name in a.names:
         sr=a.shadow/name/'ok.json';m=json.loads(sr.read_text());sd=sr.parent/m['attempt'];edits=sd/'edits.txt.gz'
@@ -92,6 +92,19 @@ def main():
         with tempfile.TemporaryDirectory(dir=dest) as t:
             t=Path(t);source_edits=t/'edits.txt';source_edits.write_bytes(gzip.decompress(edits.read_bytes()));yuv=t/'control.yuv';stamps=dest/'stamps.txt'
             env.update(TS_R41_ANCHOR_YUV=str(yuv),TS_R41_STAMPS=str(stamps),HHI_R52_EDITS=str(source_edits))
+            if a.linear_target:
+                import numpy as np
+                tp=a.linear_target/name;tm=json.loads((tp/'identity.json').read_text())
+                if tm['reference']!=m['anchor'] or sha(tp/'linear_source_delta.npz')!=tm['delta'] or tm['original']!=sha(src):raise ValueError('wrong native temporal input')
+                rows=list(csv.DictReader((tp/'source.csv').open()));pack=np.load(tp/'linear_source_delta.npz');ix={int(v):i for i,v in enumerate(pack['pocs'])}
+                delta=pack['changes'];raw=np.memmap(src,dtype=np.uint8,mode='r');linear=t/'filtered_luma.yuv'
+                with linear.open('wb') as fw:
+                    for row in rows:
+                        i=int(row['poc']);size=int(row['width'])*int(row['height']);at=(i+sig['start'])*size*3//2
+                        plane=raw[at:at+size].astype(np.int16)*4
+                        if i in ix:plane+=delta[ix[i]]
+                        fw.write(plane.astype('<i2',copy=False).tobytes())
+                env['HHI_R58_FILTERED_ORG']=str(linear)
             for role in (0,1):
                 log=dest/f'decode_{role}.log';trace=dest/f'events_{role}.txt';cmd=[str(program),'-b',str(rp/'stream.bin')]
                 if not role:cmd+=['-o',str(yuv),'--OutputBitDepth=10','--OutputBitDepthC=10']
@@ -112,6 +125,8 @@ def main():
                         n0,n1,missing=map(int,l.split()[1:])
                         if missing:raise ValueError('unseen alternate TU')
                 if (selected_count is not None and n0!=selected_count) or n0!=n1 or n0<0 or len(pre)!=96 or len(final)!=96:raise ValueError('incomplete paired inverse response')
+                if a.linear_target and sum(l.startswith('R58_D ') for l in lines)!=sum(v[0] for k,v in pre.items() if k[1]==0):
+                    raise ValueError('temporal objective did not cover every luma change')
                 cur=[]
                 for (i,c),(tu,n,d) in sorted(pre.items()):
                     baseline,alt,fc=final[i,c]

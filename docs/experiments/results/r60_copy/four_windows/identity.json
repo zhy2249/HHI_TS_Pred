@@ -1,0 +1,66 @@
+[
+  {
+    "name": "FourPeople_s352_q27",
+    "arm": "anchor",
+    "stream": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "log": "9c583b017a3bd0ac57c7363c4f759e50c4e073aa338d16f389e27ca3a02bd06a",
+    "trace": "360057a27f240a67ff77edf34c40b97d3eeb2910008a1d298c1e19ecb8c53550",
+    "decoder": "af8f82a190bdebf706162e25716233a7c699a0d2ab9cd59ca278f0a6cb43c5ea"
+  },
+  {
+    "name": "FourPeople_s352_q27",
+    "arm": "candidate",
+    "stream": "2427197ef8024db79c8955cbbe54e0f21abcf21d89e27df4329357803bf89c75",
+    "log": "cf353f97ae59531313bd889748b2c847458fae8d05ea1654667d4a0e952359cc",
+    "trace": "03dd71450e80b66c28ba02607f5f59eafcb7964b6ff6106bc445f5b8c30f703d",
+    "decoder": "af8f82a190bdebf706162e25716233a7c699a0d2ab9cd59ca278f0a6cb43c5ea"
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "anchor",
+    "stream": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "log": "dd711b185b122b1a39865447e416f40c220ba77fc52eef2436bab49522b0546c",
+    "trace": "1b113df79377e8255003a0ab3ef45f8ad69dd401935a7b6f433110d6485257ed",
+    "decoder": "af8f82a190bdebf706162e25716233a7c699a0d2ab9cd59ca278f0a6cb43c5ea"
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "arm": "candidate",
+    "stream": "de55fb75d778d533eff8fd895dc9d14ae38870ad66cf7e2a63e9882ef9d9df85",
+    "log": "dc8daf30d558de99c5b5b28f79546008652ed57f1b75983739c5fc5a695cfd48",
+    "trace": "5c5df7676ac3ad06c5dd110f606fd27af434e918a9959f62d98080eae096cfe7",
+    "decoder": "af8f82a190bdebf706162e25716233a7c699a0d2ab9cd59ca278f0a6cb43c5ea"
+  },
+  {
+    "name": "Johnny_s192_q32",
+    "arm": "anchor",
+    "stream": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "log": "906f9919c54afaad85c77258477d478d06de488c379a9bb67e1af0e283f2c1a0",
+    "trace": "3f3196691a0628f71d6acbebbf39cf6694ec6a798a035caea23f6711d9d270c9",
+    "decoder": "af8f82a190bdebf706162e25716233a7c699a0d2ab9cd59ca278f0a6cb43c5ea"
+  },
+  {
+    "name": "Johnny_s192_q32",
+    "arm": "candidate",
+    "stream": "585a127ef1158908c392cfb0ed38c1fc34cfbd2581aca9c41acfd727d1fdda5a",
+    "log": "2376a066e42d820d2ed1123ca67dfc9c0731073046592470efcb06a01eb9aa31",
+    "trace": "3e8a83394d7e0accab54d4c350cff069d019e877ac8114b4eb0aaabd187bbd3a",
+    "decoder": "af8f82a190bdebf706162e25716233a7c699a0d2ab9cd59ca278f0a6cb43c5ea"
+  },
+  {
+    "name": "KristenAndSara_s256_q37",
+    "arm": "anchor",
+    "stream": "edc9d1acc2ee702c4dc1568e5d1a3557ed2d12bad70bf611a96d523ae359e259",
+    "log": "950260bcd958140283baa6636b046635e083c48b3e5c8530143f5a799d433372",
+    "trace": "49298c223af1ae279289a3ef5e142170855407840c84eed01a75ab886742bd70",
+    "decoder": "af8f82a190bdebf706162e25716233a7c699a0d2ab9cd59ca278f0a6cb43c5ea"
+  },
+  {
+    "name": "KristenAndSara_s256_q37",
+    "arm": "candidate",
+    "stream": "ffd27ad318a92028dfc215753ef2efb55d09adf1c28d5847328f1d21fc1b89d3",
+    "log": "a7f7da4ecd7842eecf3962fb0f6485c3a8774ef741f424399536a7040146f225",
+    "trace": "7b7b5ca69452e0ebbff57b694ffb899148d6beebd938bb11ed953e20e7d7da6a",
+    "decoder": "af8f82a190bdebf706162e25716233a7c699a0d2ab9cd59ca278f0a6cb43c5ea"
+  }
+]

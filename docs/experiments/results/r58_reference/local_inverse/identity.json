@@ -1,0 +1,22 @@
+[
+  {
+    "name": "BQMall_s256_q32",
+    "source": "d29d4305be0e1a08387bba1877cb670301de23f5b1116ab3e91a899bba8744c7",
+    "edits": "73b0c112c39338a8467f30bf2618501e712b0b130a1c3d5463647fa59a2a7a6f",
+    "trace": "95d481b07a78e6a50275ca4a68514126dfbcaa8f96aa88b0408dee5dc4d3f2aa",
+    "stamps": "b75230dbd9db3b72dda25dbdf08527d2925fce52daf9d555bffc2adfcbf706d6",
+    "tus": 1999,
+    "restored_md5": 32,
+    "decoder": "aa475069b216a7b9eafd09e287cbdf741be63e57ea1d43c30f905bda52926e46"
+  },
+  {
+    "name": "FourPeople_s352_q27",
+    "source": "f2b3f865a1cb9c2a903abfc0c46a356a7528793ed7090530c9b0b7cea29e3b3a",
+    "edits": "0c7ac56019c0553d087cee1505890a06e8db07068e9e344345f41f28c394ba69",
+    "trace": "5c6db429db66b27e7f637908b15b4be70ffbda5314ddec1abb2340f066e2439b",
+    "stamps": "14b107503441810b31dfc46f55fdc41215693c820a4e248a27dff24a86d2c895",
+    "tus": 4332,
+    "restored_md5": 32,
+    "decoder": "aa475069b216a7b9eafd09e287cbdf741be63e57ea1d43c30f905bda52926e46"
+  }
+]

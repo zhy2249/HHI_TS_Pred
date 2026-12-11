@@ -1,0 +1,9 @@
+[
+  {
+    "name": "RaceHorsesC_s128_q27",
+    "receipt": "0e3dd5aed338165e183f478a5eb911fca2c60a253187ca0d17a77302acfd29fe",
+    "lean": "native_exact_RD_pairs=72",
+    "all_RDO_tested": 12212462,
+    "all_RDO_switched": 1868099
+  }
+]

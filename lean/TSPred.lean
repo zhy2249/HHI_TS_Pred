@@ -43,3 +43,10 @@ public import TSPred.OperatingPoint
 public import TSPred.ContextProjection
 public import TSPred.ReferenceFeedback
 public import TSPred.ReferenceTarget
+public import TSPred.TerminalBudget
+public import TSPred.ReferenceTransport
+public import TSPred.TemporalAmplitude
+public import TSPred.TemporalZero
+public import TSPred.TemporalMixture
+public import TSPred.TemporalSkip
+public import TSPred.TemporalEvidence

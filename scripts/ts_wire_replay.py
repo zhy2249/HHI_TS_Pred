@@ -45,13 +45,25 @@ def build_probe(build,work,ordinary=False,extra_objects=()):
         from ts_r44_axes import instrument
         reader='#define TS_WIRE_R44 1\n#define TS_R44_WIRE 1\n'+instrument((lib/'CABACReader.cpp').read_text(),True)
         src='#define TS_WIRE_R44 1\n'+src
+    elif ordinary in ('zero_reference','adaptive_zero','ternary_skip'):
+        from ts_r62_zero import instrument
+        defines='#define TS_WIRE_R62 1\n#define TS_R62_WIRE 1\n'
+        if ordinary=='adaptive_zero':defines+='#define TS_R63 1\n'
+        if ordinary=='ternary_skip':defines+='#define TS_R64 1\n#define TS_R64_WIRE 1\n'
+        reader=defines+instrument('CABACReader',(lib/'CABACReader.cpp').read_text(),True)
+        src=defines+instrument('BinDecoder',src,True)
+    elif ordinary=='temporal':
+        from ts_r61_reference import instrument
+        defines='#define TS_WIRE_R61 1\n#define TS_R61_WIRE 1\n'
+        reader=defines+instrument('CABACReader',(lib/'CABACReader.cpp').read_text(),True)
+        src=defines+instrument('BinDecoder',src,True)
     elif ordinary=='conditional':
         from ts_r42_odds import instrument_bins
         reader=(lib/'CABACReader.cpp').read_text()
         src='#define TS_WIRE_R42 1\n#define TS_R42_WIRE 1\n'+instrument_bins(src,True)
     else:
         reader=source_text(True,wire=True)
-    if ordinary and ordinary not in ('conditional','axes','signamplitude','deferred'):
+    if ordinary and ordinary not in ('conditional','axes','signamplitude','deferred','temporal','zero_reference','adaptive_zero','ternary_skip'):
         if ordinary=='dqhazard':
             from ts_r40_hazard import instrument_reader
             flag,header,namespace='TS_WIRE_R40','ts_r40_probe.h','TsR40'
@@ -107,9 +119,9 @@ def add_flags(rbsp,mask,profile):
     if stop<1 or bits[stop-1]!='0':raise ValueError('unexpected reference SPS extension')
     flags=(0x20 if mask&1 else 0)+(0x10 if mask&2 else 0)
     payload=''
-    if profile in ('hurdle','endpoint','dqhazard','conditional','axes','signamplitude','deferred') and mask&12:
+    if profile in ('hurdle','endpoint','dqhazard','conditional','axes','signamplitude','deferred','temporal','zero_reference','adaptive_zero','ternary_skip') and mask&12:
         flags|=1
-        version={'hurdle':28,'endpoint':30,'dqhazard':40,'conditional':42,'axes':44,'signamplitude':45,'deferred':48}[profile]
+        version={'hurdle':28,'endpoint':30,'dqhazard':40,'conditional':42,'axes':44,'signamplitude':45,'deferred':48,'temporal':61,'zero_reference':62,'adaptive_zero':63,'ternary_skip':64}[profile]
         payload=f'{version:08b}{(mask>>2)&3:02b}'
     elif profile=='scale':flags+=(0x04 if mask&4 else 0)+(0x02 if mask&8 else 0)
     elif mask&4:flags+=0x08
@@ -151,10 +163,11 @@ def run_case(work,out,case,decoder,policies=(0,1,2,3),profile='last'):
     with log.open('w') as f,events.open('w') as e:
         subprocess.run([str(work/'DecoderApp'),'-b',str(anchor/'stream.bin')],env=dict(env,TS_WIRE_DIR=str(outputs)),
                        stdout=f,stderr=e,check=True)
-    pics,rd=check_log(anchor/'encode.log',32,False,False)
-    if pics!=check_log(log,32,True,True)[0]:raise ValueError('anchor readback')
+    frames=int(sig['frames'])
+    pics,rd=check_log(anchor/'encode.log',frames,False,False)
+    if pics!=check_log(log,frames,True,True)[0]:raise ValueError('anchor readback')
     records=[list(map(int,l.split()[1:])) for l in events.read_text().splitlines() if l.startswith('WIRE_SEG ')]
-    if len(records)!=32:raise ValueError(f'{len(records)} entropy segments for 32 frames')
+    if len(records)!=frames:raise ValueError(f'{len(records)} entropy segments for {frames} frames')
     raw=(anchor/'stream.bin').read_bytes();rows=[]
     for arm,mask in enumerate(policies):
         segs=[]
@@ -175,14 +188,14 @@ def run_case(work,out,case,decoder,policies=(0,1,2,3),profile='last'):
             dst=outputs/f'm{mask}.decode.log'
             with dst.open('w') as f:
                 subprocess.run([str(decoder),'-b',str(streamfile)],env=env,stdout=f,stderr=subprocess.STDOUT,check=True)
-            if pics!=check_log(dst,32,True,True)[0]:raise ValueError(f'mask {mask}: reconstruction changed')
+            if pics!=check_log(dst,frames,True,True)[0]:raise ValueError(f'mask {mask}: reconstruction changed')
             decoded=True
         picture_bits=sum(int(x[0]) for x in rd.values())
         delta=8*(len(stream)-len(raw))
         rows.append(dict(sequence=sig['sequence'],start=sig['start'],qp=sig['qp'],mask=mask,
                     segments=len(records),changed_offers=sum(r[5] for r in records),raw_cabac_delta=8*sum(len(b)-len(a) for a,b in segs),
                     file_delta_bits=delta,anchor_picture_bits=picture_bits,pct_of_picture_bits=100*delta/picture_bits,
-                    stream_sha=hashlib.sha256(stream).hexdigest(),decoded_pics=32 if decoded else 0))
+                    stream_sha=hashlib.sha256(stream).hexdigest(),decoded_pics=frames if decoded else 0))
     return rows
 
 

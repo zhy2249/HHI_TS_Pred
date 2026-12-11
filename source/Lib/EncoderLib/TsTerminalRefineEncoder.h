@@ -158,7 +158,7 @@ struct Evaluator
     const bool referenceSafe=preferred && tu.terminalFilteredDelta<=0;
     const bool pareto=preferred && tu.terminalRefineRate<=0 && tu.terminalRefineSse<=0;
     tu.terminalRefineGoals=uint8_t(preferred+2*usingFiltered+4*referenceSafe+8*pareto);
-    const bool policySelect=policy==1?usingFiltered:policy==2?referenceSafe:policy==3?pareto:preferred;
+    const bool policySelect=policy==1?usingFiltered:policy==2?referenceSafe:policy==3?pareto:policy==4?(preferred && tu.terminalRefineSse<=0):preferred;
     if(sampleMoment){
       CHECK(tu.terminalFilteredDelta-tu.terminalRefineSse!=second.moment-first.moment,"reference target cross-term differs");
       std::fprintf(stderr,"R58_CHECK %lld %lld %lld %lld %a %u %u %u\n",(long long)tu.terminalRefineRate,

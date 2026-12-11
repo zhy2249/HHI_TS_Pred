@@ -1,0 +1,91 @@
+{
+  "model": {
+    "pooled": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        -12,
+        -12,
+        -12,
+        -12,
+        -12
+      ],
+      [
+        -15,
+        -15,
+        -15,
+        -15,
+        -15
+      ]
+    ],
+    "support": [
+      [
+        58,
+        -30,
+        -45,
+        -56,
+        -56
+      ],
+      [
+        -54,
+        0,
+        0,
+        0,
+        43
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        -12,
+        114,
+        114,
+        114,
+        114
+      ],
+      [
+        -15,
+        -15,
+        -15,
+        -15,
+        -15
+      ]
+    ]
+  },
+  "training": [
+    "BasketballPass_s96_q27",
+    "BQSquare_s96_q27",
+    "PartyScene_s96_q27",
+    "Johnny_s192_q32"
+  ],
+  "receipts": {
+    "BasketballPass_s96_q27": "ff52177d0d587c70e6d380da98682772cbd0d3409c7e9dbfd733a25ffb829a19",
+    "BQSquare_s96_q27": "c5c605881dfb438159e0304ca04b2cfa364378d6eb0039620a2caeb16044b07a",
+    "PartyScene_s96_q27": "68ab969328a13967a71bd94dbdb27acdfd2c59e8386b62dff36dc69f4c1d4ee3",
+    "Johnny_s192_q32": "b6ac0ad14e6ae54b627abcec986d6f0f2aee38be3bdd7d126812fe3b0306020b"
+  },
+  "table": "7180f6917b7c06eed3b8deabee3fe0958939b8103483a21b450422080edb3e98"
+}

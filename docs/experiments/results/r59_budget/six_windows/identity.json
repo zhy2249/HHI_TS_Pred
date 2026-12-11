@@ -1,0 +1,38 @@
+[
+  {
+    "name": "BasketballPass_s96_q27",
+    "survivor_receipt": "758db6eb4673b6a7af57e5b469b6f662bc46099230a2c0d31f3166db1430b58d",
+    "actual_price": "9369422da0f5577da7b1f482b0bd2df1186bbc768bfa94a7c80418b39f414922",
+    "actual_inverse": "bc7f5ef89e7b57bd6625683dec990203a30054f1879011c5bd4628ab631d2aec"
+  },
+  {
+    "name": "BQSquare_s96_q27",
+    "survivor_receipt": "111c9790db4d9bc8df36a7355b158fd07a8624e4c8b669bc6c692bfbbaca6208",
+    "actual_price": "62db4f8fc6c638481a733ed6ba62b63477b05e9d1c38cd754e59ef5d7ff00708",
+    "actual_inverse": "52da53f1ec33311d9b2227ef7bd3a29a6f7a826e4913f84bdef6fe6353cf4618"
+  },
+  {
+    "name": "PartyScene_s96_q27",
+    "survivor_receipt": "19e5bb1cc8b1fd311fd58d15fa616a227710d96c022325f9086bd67d3cdecc98",
+    "actual_price": "4fe3348304064dfbadcc89c6f27ab53af64d5e40cf8bbcadfa5e3e588ea694d3",
+    "actual_inverse": "368053fbed808ad60fcaf2bc05e294ba533ac43d8a6364cb8c0d09a96994f96f"
+  },
+  {
+    "name": "Johnny_s192_q32",
+    "survivor_receipt": "612b818aecedf75d5f0b750aa1ca404fa18ed4365e41ede07f161a26f9e3d4a8",
+    "actual_price": "a14b1bd46fb263fa07f9c99a2ee208130e4ce191f896ae76cbab51cb3d87c068",
+    "actual_inverse": "ab73521f5a2c5ed87af6ce801cf88fd1de9b6bbaf971adefd14ce6c6269bc83a"
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "survivor_receipt": "ca786c17a296d26f09e07d57ec0836c4c4d5272f516fed74d32ef8c40931d64f",
+    "actual_price": "63e664364c57fdc53a23fa9725acee5825aac3c0aa860fc356877a93e4a7e00d",
+    "actual_inverse": "54873809352fa0234dff2162779b118eaaed3964dbf5b80ed70129882c99a2b9"
+  },
+  {
+    "name": "FourPeople_s352_q27",
+    "survivor_receipt": "924bcb49d40293def2df1411f06c1f040c505c41b64b320dffaa57ffcb3f929a",
+    "actual_price": "f2cd993cd1be04d41cad1c3b83b8e2f6c44fad5d0046b2f0a3f1966e23ab765c",
+    "actual_inverse": "1d26c4e83254ba1a7d74d5359c64ab9c74e443c164cc0ee3bffe6b3e382571a9"
+  }
+]

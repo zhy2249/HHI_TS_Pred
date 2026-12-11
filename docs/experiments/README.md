@@ -1,6 +1,7 @@
 # 实验文档索引
 
 - [持续研究、重训练锚点与恢复入口](TS_Decoder_RD_Recovery.md)
+- [R61 时间幅度](TS_Predictor_R61_Temporal_Amplitude.md) · [R62 残差零质量](TS_Predictor_R62_Temporal_Zero.md) · [R63 按带更新](TS_Predictor_R63_Adaptive_Gate.md) · [R64 区分历史 skip](TS_Predictor_R64_Ternary_Reference.md)
 
 - [R24 赔率中心、固定重建和实际码流](TS_Predictor_R24_Odds_Center.md) · [R25 DQ 虚拟零状态](TS_Predictor_R25_DQ_Support.md) · [R26 末位幅度的因果混合](TS_Predictor_R26_Last_Magnitude.md)
 

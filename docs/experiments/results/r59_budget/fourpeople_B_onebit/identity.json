@@ -1,0 +1,9 @@
+[
+  {
+    "name": "FourPeople_s352_q27",
+    "receipt": "d446ffd5d03cb7d77770ab27510ac608b8ed20da0601d284fb98e1afce82f75d",
+    "lean": "native_exact_RD_pairs=72",
+    "all_RDO_tested": 584766,
+    "all_RDO_switched": 223150
+  }
+]

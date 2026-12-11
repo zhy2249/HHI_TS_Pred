@@ -3,6 +3,10 @@
 最后更新于 2026-12-11。修复版 Current 的复测单独登记。历史 LB 数值各自保留修复前 Current 参考。
 
 本文件仅记录实验标识、测试范围、数值结果和数据状态，不记录算法分析或后续建议。
+R61 的 BQMall 32 帧四点曲线 Y/U/V 为 −0.02258%、−0.02310%、−0.02366%，6:1:1 为 −0.02278%。R62 的 11 个留出窗口中 9 个整流减少，R63 的逐点数据独立登记；各方法均未做正式全帧。[R61 曲线](results/r61_temporal/quality_bqmall/integral.csv) · [R62](results/r62_zero/wire/wire.csv) · [R63](results/r63_mixture/wire/wire.csv)
+
+R57–R61 期间新增的校验均为 32 帧，尚无新的正式全帧分量及 6:1:1 BD-Rate。各点的 J、失真、原生 λ 和真实码率随各实验登记。[窗口及计量索引](TS_Decoder_RD_Recovery.md)
+
 历史库已登记固定 predictor、条件/历史选择及 R2～R15 的 117 组方法。修复版复测按收件批次单列。
 逐点与逐序列查询见 [详细数据索引](results/README.md)：每组按配置、序列、QP 记录码率、Y/U/V PSNR，
 并列 Current 参考点，提供逐序列分量 BD-rate 和 6:1:1 加权 BD-rate。

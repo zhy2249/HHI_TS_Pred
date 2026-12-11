@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one reusable 32-picture reference window from the retrained LBeu panel."""
+"""Run one reusable fixed-duration reference window from the retrained LBeu panel."""
 import argparse
 import fcntl
 from pathlib import Path
@@ -19,6 +19,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('sequence', choices=PANEL)
     p.add_argument('--qp', type=int, required=True, choices=(22,27,32,37))
+    p.add_argument('--frames',type=int,choices=(32,64,96),default=32)
     p.add_argument('--interval',type=int,choices=(1,2),default=1,help='fixed first or disjoint second interval')
     p.add_argument('--videos', type=Path, required=True, help='parent of classC and classE')
     p.add_argument('--bin', type=Path, required=True, help='verified, independent retrained reference pair')
@@ -31,17 +32,18 @@ def main():
     if args.interval==2:
         length=int(settings['FramesToBeEncoded'])
         # Use the opposite end of the sequence, independent of costs or content.
-        start=16*((length-32)//16) if start<length//2 else 0
+        start=16*((length-args.frames)//16) if start<length//2 else 0
     src = (args.videos/('class'+cls)/settings['InputFile'].strip()).resolve()
     width,height = int(settings['SourceWidth']),int(settings['SourceHeight'])
-    if int(settings['InputBitDepth']) != 8 or int(settings['InputChromaFormat']) != 420 or start+32>int(settings['FramesToBeEncoded']):
+    if int(settings['InputBitDepth']) != 8 or int(settings['InputChromaFormat']) != 420 or start+args.frames>int(settings['FramesToBeEncoded']):
         raise ValueError('unexpected input format or interval')
     enc,dec = [(args.bin/name).resolve() for name in ('EncoderApp','DecoderApp')]
-    case = args.out.resolve()/f'{args.sequence}_s{start}_q{args.qp}'/'reference'
+    span='' if args.frames==32 else f'_f{args.frames}'
+    case = args.out.resolve()/f'{args.sequence}_s{start}_q{args.qp}{span}'/'reference'
     case.mkdir(parents=True,exist_ok=True)
     with (case/'.running').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        run_arm(args,start,src,configs,enc,dec,case,width=width,height=height,timeout=7200)
+        run_arm(args,start,src,configs,enc,dec,case,width=width,height=height,timeout=7200*args.frames//32,frame_count=args.frames)
 
 
 if __name__ == '__main__':

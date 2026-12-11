@@ -1,0 +1,14 @@
+[
+  {
+    "name": "BQMall_s256_q32",
+    "source": "27ee3af90ecde16e989bb86cceec35e32e3bf2296768f56baf6fe4a2786661be",
+    "trace": "95d481b07a78e6a50275ca4a68514126dfbcaa8f96aa88b0408dee5dc4d3f2aa",
+    "judged": 1968
+  },
+  {
+    "name": "FourPeople_s352_q27",
+    "source": "e8c72d2de191b68847bafabcb5a470490cd8ee99bc1317eca0b451df902888c7",
+    "trace": "5c6db429db66b27e7f637908b15b4be70ffbda5314ddec1abb2340f066e2439b",
+    "judged": 4138
+  }
+]

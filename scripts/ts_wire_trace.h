@@ -10,7 +10,7 @@
 
 namespace TsWire
 {
-#if defined(TS_WIRE_R42) || defined(TS_WIRE_R44) || defined(TS_WIRE_R45) || defined(TS_WIRE_R48)
+#if defined(TS_WIRE_R42) || defined(TS_WIRE_R44) || defined(TS_WIRE_R45) || defined(TS_WIRE_R48) || defined(TS_WIRE_R61) || defined(TS_WIRE_R62)
 inline constexpr std::array<unsigned,4> policies={0,4,8,12};
 #elif defined(TS_WIRE_R27) || defined(TS_WIRE_R28)
 inline constexpr std::array<unsigned,6> policies={0,3,4,8,12,15};

@@ -16,7 +16,7 @@ from ts_r20_window import sha
 from ts_r42_odds import folder
 
 
-def build(base,w):
+def build(base,w,transport=False):
     objs=[];inc=f'#include "{ROOT}/scripts/ts_r57_feedback.h"\n'
     for name in ('DecCu','DecLib'):
         lib=ROOT/'source/Lib/DecoderLib';src=(lib/(name+'.cpp')).read_text()
@@ -38,7 +38,7 @@ def build(base,w):
         else:
             k='void DecLib::executeLoopFilters()';at(k,inc+k)
             k='  m_deblockingFilter.deblockingFilterPic(cs);';at(k,'  TsR57::observed.before(*m_pic);\n'+k)
-        f=w/(name+'.cpp');f.write_text(src);obj=w/(name+'.o')
+        f=w/(name+'.cpp');f.write_text(('#define TS_R60_COPY 1\n' if transport else '')+src);obj=w/(name+'.o')
         flags=(base/'source/Lib/DecoderLib/CMakeFiles/DecoderLib.dir/flags.make').read_text().splitlines();cmd=['c++']
         for key in ('CXX_DEFINES','CXX_INCLUDES','CXX_FLAGS'):cmd+=shlex.split(next(l.split('=',1)[1] for l in flags if l.startswith(key+' =')))
         subprocess.run([*cmd,'-I',str(lib),'-c',str(f),'-o',str(obj)],cwd=base,check=True);objs.append(str(obj))
@@ -49,10 +49,10 @@ def build(base,w):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('names',nargs='+');p.add_argument('--work',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True);p.add_argument('--active',type=Path,default=ROOT/'runs/ts_r54/active')
-    p.add_argument('--tag',default='r1_h0_m3_f32');p.add_argument('--build',type=Path,default=ROOT/'build/r54-native');a=p.parse_args()
+    p.add_argument('--transport',action='store_true');p.add_argument('--sources',type=Path,default=ROOT/'runs/ts_r58/sources');p.add_argument('--tag',default='r1_h0_m3_f32');p.add_argument('--build',type=Path,default=ROOT/'build/r54-native');a=p.parse_args()
     w=a.work.resolve();w.mkdir(parents=True,exist_ok=True);out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
-    if not (w/'DecoderApp').is_file():build(a.build.resolve(),w)
-    detail=[];motion=[];ids=[];totals=[]
+    if not (w/'DecoderApp').is_file():build(a.build.resolve(),w,a.transport)
+    detail=[];motion=[];ids=[];totals=[];transport=[]
     for name in a.names:
         m,ref=read_arm(folder(name),'reference');ap=a.active/name/a.tag/'ok.json';ac=json.loads(ap.read_text());alt=ap.parent/ac['attempt']
         if sha(alt/'stream.bin')!=ac['outputs']['stream.bin'] or sha(ref/'stream.bin')!=ac['identity']['anchor']:raise ValueError('wrong reality pair')
@@ -63,6 +63,19 @@ def main():
             TS_R13_DECODE_ORIGINAL=str(src),TS_R13_DECODE_ORIGINAL_BITS='8',TS_R13_DECODE_ORIGINAL_FRAME_SKIP=str(sig['start']))
         cur=[];dest=w/name;dest.mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir=dest) as tmp:
+            if a.transport:
+                import numpy as np
+                pd=a.sources/name;meta=json.loads((pd/'identity.json').read_text());f=pd/'linear_source_delta.npz'
+                if meta['reference']!=sha(ref/'stream.bin') or sha(f)!=meta['delta'] or sha(src)!=meta['original']:raise ValueError('wrong reference MCTF input')
+                sz=list(csv.DictReader((pd/'source.csv').open()));pack=np.load(f);delta=pack['changes'];indices={int(v):i for i,v in enumerate(pack['pocs'])}
+                source=np.memmap(src,dtype=np.uint8,mode='r');target=Path(tmp)/'filtered.yuv'
+                with target.open('wb') as of:
+                    for row in sz:
+                        i=int(row['poc']);length=int(row['width'])*int(row['height']);offset=(sig['start']+i)*length*3//2
+                        active=source[offset:offset+length].astype(np.int16)*4
+                        if i in indices:active+=delta[indices[i]]
+                        of.write(active.astype('<i2',copy=False).tobytes())
+                env['HHI_R60_SOURCE']=str(target)
             for idx,(label,armdir,ts) in enumerate([('anchor',ref,False),('candidate',alt,True)]):
                 log=dest/(label+'.log')
                 with log.open('w') as dst:rr=subprocess.run([str(w/'DecoderApp'),'-b',str(armdir/'stream.bin')],env={**env,'HHI_R57_FRAMES':tmp,
@@ -74,6 +87,11 @@ def main():
                         if valid and d1-d0!=dp+dr+cross:raise ValueError('hybrid SSE does not sum')
                         cur.append(dict(name=name,poc=poc,source_kind=old,test_kind=new,valid=valid,changed_inputs=changed,pixels=n,
                             changed_prefilter=npix,anchor_sse=d0,test_sse=d1,prediction_only=dp,residual_only=dr,interaction=cross))
+                    elif ln.startswith('R60_E '):
+                        poc,prev,strict,fd,nc,ch,real,old,fil,energy,oe,fe,osign,fsign=map(int,ln.split()[1:])
+                        transport.append(dict(name=name,poc=poc,reference=prev,strict=strict,source_changed=fd,matched_pixels=nc,
+                            changed_pixels=ch,present_delta=real,reference_target=old,filtered_target=fil,energy=energy,
+                            abs_error_original=oe,abs_error_filtered=fe,same_sign_original=osign,same_sign_filtered=fsign))
                     elif ln.startswith('R57_MOTION '):
                         poc,refp,bi,n,zero_mv,blocks=map(int,ln.split()[1:])
                         motion.append(dict(name=name,arm=label,poc=poc,ref_poc=refp,other_reference_also_used=bi,pixels=n,zero_mv_pixels=zero_mv,cells=blocks))
@@ -88,6 +106,9 @@ def main():
                 sums={k:sum(x[k] for x in select) for k in ('pixels','changed_prefilter','anchor_sse','test_sse','prediction_only','residual_only','interaction')}
                 totals.append(dict(name=name,first_poc=first,mask=mask,**sums,actual_delta=sums['test_sse']-sums['anchor_sse']))
     write_csv(out/'pictures.csv',detail);write_csv(out/'motion.csv',motion);write_csv(out/'summary.csv',totals)
+    if a.transport:
+        if not transport:raise ValueError('empty certified copies')
+        write_csv(out/'transport.csv',transport)
     publish(out/'identity.json',json.dumps(ids,indent=2)+'\n')
 
 

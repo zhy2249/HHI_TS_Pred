@@ -10,6 +10,14 @@ R54 在锚点图像和分块保持时，独立 FourPeople QP27 计算得到 −0
 ## 两序列因子结果
 FourPeople QP27 的 N、I、B、A 整窗 J 分别为 −0.0521%、+0.2433%、−0.1886%、+1.3222%，交互项 +1.2153%。BQMall QP32 相应为 −0.0064%、−1.0880%、−1.6079%、−1.8452%，交互项 +0.8442%。首图按预注册的相同历史要求核对了真实 MD5、分量质量、码量。输入依赖很强的 I 图与后续改选不能独立相加。按该证据冻结 B-only 控制，继续测试独立内容及另一个时间区间。[逐期 R/D 与完整交互](results/r57_feedback/two_sequences/points.csv) · [逐 POC](results/r57_feedback/two_sequences/pictures.csv)
 
+## 冻结 B-only 的额外时段
+
+在先前未用于选择 I/B 规则的 Johnny QP32，B-only 仍为 +0.6858%，低于全图干预的 +1.3191%。PartyScene 的另一区间 QP37 从 +0.9991% 变为 −0.3359%。结合原两个窗口，保留 I 图路径减小了当前观察到的三条退化，但不能保证每个序列改善，尚无正式全帧判断。[Johnny](results/r57_feedback/johnny_B/points.csv) · [第二时段 PartyScene](results/r57_feedback/partyscene_second_B/points.csv)
+
+## 扩展的冻结规则复核
+
+RaceHorsesC QP27 非 I 重选实发减少 3,432 位，整窗加权失真增加 4,713.40 等效位，净 J +0.07825%。KristenAndSara QP37 仅 4 个最终 TU 改变终态，闭环 J +0.93247%，全图干预曾为 −3.8069%。这两次均已独立解码。仅限制到非 I 图还不能消除反馈，故不依靠该规则单独启动全帧测试。[RaceHorsesC](results/r57_feedback/race_B/points.csv) · [KristenAndSara](results/r57_feedback/kristen_B/points.csv)
+
 ## 给脚本窗口的交接单
 
 1. 本地 ts_r57，与 R54/R56 同一算法、同一重训练 Current。

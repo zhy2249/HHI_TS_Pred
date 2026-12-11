@@ -8,6 +8,14 @@
 
 
 
+## 时间幅度与零残差的真实条件费用
+
+R61、R62、R63 的每种四臂 15 窗均经第二个解码程序逐幅核验。R61 跨内容有同方向的实发收益。零质量预测在 BQMall 高 QP 出现方向逆转，已有按空间类别的偏差计价。已预留 BQMall 与 FourPeople 的相反时段作为新验证，并开始 BQMall 64 帧连续锚点以核对正常参考启动后的传递幅度。[R61](TS_Predictor_R61_Temporal_Amplitude.md) · [R62](TS_Predictor_R62_Temporal_Zero.md) · [R63](TS_Predictor_R63_Adaptive_Gate.md)
+
+## 滤波源、参考复制与时间幅度
+
+R58 在两个 32 帧闭环均退化，其显示/滤波源、原生逆变换及选块费用已经逐项核对。R59 的一位门限可显著减少候选检查，BQMall 的非 I 闭环收益也降至 −0.01937%。R60 的真实同坐标跨帧观测支持测试 R61 的参考幅度信息，R61 以保持原始 q 的常规幅度概率为起点。[R58](TS_Predictor_R58_Reference_Target.md) · [R59](TS_Predictor_R59_Terminal_Budget.md) · [R60](TS_Predictor_R60_Observed_Copy.md) · [R61](TS_Predictor_R61_Temporal_Amplitude.md)
+
 ## 2026-12-12 · 实际重选的分量曲线和跨画面预测
 
 同一规则在真实 BQMall 与 FourPeople 出现相反方向。已测出预滤波差主要出现于残差相同而预测改变的区域，验证未提交候选的空干预与官方 Current 完全相同，转入 I/非 I 对照。[R54](TS_Predictor_R54_Paired_Terminal_RD.md) · [R57](TS_Predictor_R57_Reference_Feedback.md)

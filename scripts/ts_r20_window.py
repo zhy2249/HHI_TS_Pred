@@ -58,8 +58,8 @@ def main():
         run_arm(args, start, src, configs, enc, dec, case)
 
 
-def run_arm(args, start, src, configs, enc, dec, case, *, width=416, height=240, timeout=2100):
-    if src.stat().st_size < (start+32)*width*height*3//2:
+def run_arm(args, start, src, configs, enc, dec, case, *, width=416, height=240, timeout=2100, frame_count=32):
+    if src.stat().st_size < (start+frame_count)*width*height*3//2:
         raise ValueError(f'truncated input {src}')
     identity = {str(path): sha(path) for path in (src, *configs, enc, dec)}
     upstream = {ref: git('rev-parse', ref) for ref in (RETRAINED, 'origin/'+RETRAINED)}
@@ -77,7 +77,7 @@ def run_arm(args, start, src, configs, enc, dec, case, *, width=416, height=240,
     env = {k:v for k,v in os.environ.items() if not k.startswith('TS_')}
     if args.role != 'reference':
         env.update(TS_R20='0' if args.role=='shadow' else '1', TS_R20_SHADOW='1' if args.role=='shadow' else '0')
-    signature = dict(role=args.role, sequence=args.sequence, start=start, frames=32, qp=args.qp,
+    signature = dict(role=args.role, sequence=args.sequence, start=start, frames=frame_count, qp=args.qp,
                      anchor=SOURCE, identity=identity, env={k:v for k,v in env.items() if k.startswith('TS_')})
     ok = case/'ok.json'
     if ok.exists():
@@ -92,7 +92,7 @@ def run_arm(args, start, src, configs, enc, dec, case, *, width=416, height=240,
     out = Path(tempfile.mkdtemp(prefix='attempt_',dir=case))
     stream = out/'stream.bin'
     encode = [str(enc), '-c', str(configs[0]), '-c', str(configs[1]), '-i', str(src),
-              '-q', str(args.qp), '-b', str(stream), '-f','32','--PrintHexPSNR=1','--SEIDecodedPictureHash=1',
+              '-q', str(args.qp), '-b', str(stream), '-f',str(frame_count),'--PrintHexPSNR=1','--SEIDecodedPictureHash=1',
               f'--FrameSkip={start}', '-o','']
     decode = [str(dec), '-b', str(stream)]
     record = dict(signature=signature, upstream=upstream, cpu_affinity=sorted(os.sched_getaffinity(0)), attempt=out.name, cwd=str(SITE), encode=encode, decode=decode)
@@ -100,8 +100,8 @@ def run_arm(args, start, src, configs, enc, dec, case, *, width=416, height=240,
     for cmd, name in ((encode,'encode'),(decode,'decode')):
         with (out/f'{name}.log').open('xb') as f, (out/f'{name}.stderr').open('xb') as err:
             subprocess.run(cmd,cwd=SITE,env=env,stdout=f,stderr=err,timeout=timeout,check=True)
-    frames, _ = check_log(out/'encode.log',32,False,args.role!='reference')
-    read, _ = check_log(out/'decode.log',32,True,args.role!='reference')
+    frames, _ = check_log(out/'encode.log',frame_count,False,args.role!='reference')
+    read, _ = check_log(out/'decode.log',frame_count,True,args.role!='reference')
     if frames != read:
         raise ValueError('encoder and decoder disagree')
     if args.role != 'reference':

@@ -9,7 +9,11 @@
 #include <map>
 namespace TsR57
 {
-struct Pixel { int16_t pred=0,res=0,pre=0;uint8_t kind=0; };
+struct Pixel { int16_t pred=0,res=0,pre=0;uint8_t kind=0;
+#ifdef TS_R60_COPY
+  int16_t refPoc=-1,refValue=0;uint8_t strict=0;
+#endif
+};
 struct Trace
 {
   bool candidate=false,ready=false,differentRange=false;
@@ -17,11 +21,18 @@ struct Trace
   std::string dir;
   std::vector<int16_t> lut;
   std::vector<Pixel> pixels;
+#ifdef TS_R60_COPY
+  std::array<std::vector<int16_t>,32> originalHistory,filteredHistory;
+  std::ifstream filteredFile;
+#endif
   std::map<std::array<int,3>,std::array<uint64_t,3>> motion;
   Trace()
   {
     const char *path=std::getenv("HHI_R57_FRAMES");CHECK(!path,"missing private reference data directory");dir=path;
     const char *m=std::getenv("HHI_R57_CANDIDATE");candidate=m && m[0]=='1';
+#ifdef TS_R60_COPY
+    if(candidate){const char *f=std::getenv("HHI_R60_SOURCE");CHECK(!f,"missing actual MCTF inputs");filteredFile.open(f,std::ios::binary);CHECK(!filteredFile,"invalid MCTF inputs");}
+#endif
   }
   void begin(const Picture &pic)
   {
@@ -49,6 +60,7 @@ struct Trace
   void collectMotion(const CodingUnit &cu)
   {
     const auto &area=cu.Y();if(!area.valid() || CU::isIntra(cu) || !CU::isInter(cu))return;
+    begin(*cu.cs->picture);
     auto m=cu.getMotionBuf();if(!m.width || !m.height)return;
     const int pitchX=area.width/m.width,pitchY=area.height/m.height;
     auto image=cu.cs->picture->getRecoBuf().Y();
@@ -60,6 +72,21 @@ struct Trace
         used[l]=cu.slice->getRefPic(RefPicList(l),mi.refIdx[l])->m_poc;
         still[l]=mi.mv[l].getHor()==0 && mi.mv[l].getVer()==0;
       }
+#ifdef TS_R60_COPY
+      const int l0=used[0]>=0?0:1,other=1-l0;
+      if(used[l0]>=0 && used[l0]<poc && still[l0] && (used[other]<0 || (used[other]==used[l0] && still[other])))
+      {
+        const auto ref=cu.slice->getRefPic(RefPicList(l0),mi.refIdx[l0])->getRecoBuf().Y();
+        const bool strict=used[other]<0 && !cu.affine && !cu.geoFlag && !cu.ciipFlag && !cu.gpmIntraFlag &&
+          !cu.obmcFlag && !cu.licFlag && !cu.cs->pps->m_useWP && !cu.cs->pps->m_useBiWP;
+        if(int(ref.width)==width && int(ref.height)==height){
+          int ox=area.x+x*pitchX,oy=area.y+y*pitchY;
+          for(int yy=oy;yy<oy+hh;++yy)for(int xx=ox;xx<ox+ww;++xx){
+            auto &point=pixels[yy*width+xx];point.refPoc=int16_t(used[l0]);point.refValue=ref.at(xx,yy);point.strict=uint8_t(strict);
+          }
+        }
+      }
+#endif
       for(unsigned l=0;l<2;++l){
         if(used[l]<0 || (l && used[0]==used[1]))continue;
         bool bi=used[1-l]>=0 && used[1-l]!=used[l];auto &v=motion[{cu.slice->m_poc,used[l],int(bi)}];
@@ -94,6 +121,31 @@ struct Trace
     CHECK(base[0]!=poc || base[1]!=width || base[2]!=height || base[5]!=bd,"different picture coordinates");
     std::vector<int16_t> oldLut(lut.size());transfer(s,oldLut.data(),lut.size(),false);
     std::vector<Pixel> old(pixels.size());transfer(s,old.data(),old.size(),false);
+#ifdef TS_R60_COPY
+    CHECK(poc<0 || poc>=32,"unregistered temporal transport horizon");
+    originalHistory[poc].assign(org->plane[0].begin(),org->plane[0].end());
+    auto &ff=filteredHistory[poc];ff.resize(pixels.size());std::vector<unsigned char> raw(2*ff.size());
+    filteredFile.seekg(std::streamoff(2*ff.size()*poc));filteredFile.read(reinterpret_cast<char*>(raw.data()),raw.size());
+    CHECK(!filteredFile,"truncated earlier filtered source");
+    for(size_t j=0;j<ff.size();++j)ff[j]=int16_t(unsigned(raw[2*j])+(unsigned(raw[2*j+1])<<8));
+    std::map<std::array<int,3>,std::array<int64_t,10>> transport;
+    auto sign=[](int64_t v){return (v>0)-(v<0);};
+    for(size_t j=0;j<old.size();++j){
+      const auto &a=old[j],&b=pixels[j];
+      if(!a.kind || !b.kind || a.res || b.res || a.refPoc<0 || a.refPoc!=b.refPoc || a.pre!=a.refValue || b.pre!=b.refValue)continue;
+      const int r=a.refPoc;CHECK(originalHistory[r].size()!=old.size(),"source of a true reference is unavailable");
+      const int64_t o=org->plane[0][j],prior=originalHistory[r][j],f=filteredHistory[r][j],dl=int(b.pre)-int(a.pre);
+      auto &v=transport[{r,int(a.strict&&b.strict),int(prior!=f)}];++v[0];if(!dl)continue;++v[1];
+      const int64_t prev=dl*(2*(int(a.pre)-prior)+dl),filtered=dl*(2*(int(a.pre)-f)+dl),now=dl*(2*(int(a.pre)-o)+dl);
+      CHECK(now-prev!=2*dl*(prior-o) || now-filtered!=2*dl*(f-o),"measured reference error cross term");
+      v[2]+=now;v[3]+=prev;v[4]+=filtered;v[5]+=dl*dl;v[6]+=std::abs(now-prev);v[7]+=std::abs(now-filtered);
+      v[8]+=sign(now)==sign(prev);v[9]+=sign(now)==sign(filtered);
+    }
+    for(const auto &it:transport){
+      std::fprintf(stderr,"R60_E %d %d %d %d",poc,it.first[0],it.first[1],it.first[2]);
+      for(auto v:it.second){std::fprintf(stderr," %lld",(long long)v);}std::fputc('\n',stderr);
+    }
+#endif
     const bool comparable=base[3]==lo && base[4]==hi && !differentRange && !base[6] && lut==oldLut;
     std::map<std::array<int,4>,std::array<int64_t,7>> sum;
     for(size_t i=0;i<old.size();++i){

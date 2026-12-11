@@ -5741,7 +5741,7 @@ void EncGOP::xCalculateAddPSNR(Picture *pic, PelUnitBuf cPicD, const AccessUnit 
 #if JVET_BJUT_TS_R58
     if(recordTerminalRD && comp==0 && m_encCfg->m_gopBasedTemporalFilterEnabled && std::getenv("TS_R58_SOURCE_STATS"))
     {
-      const auto filtered=pic->getFilteredOrigBuf(COMP_Y),raw=pic->getTrueOrigBuf(COMP_Y);
+      const CPelBuf filtered=pic->getFilteredOrigBuf().Y(),raw=pic->getTrueOrigBuf(COMP_Y);
       uint64_t fo=14695981039346656037ULL,oo=fo,sse=0,changed=0;
       for(unsigned yy=0;yy<height;++yy)for(unsigned xx=0;xx<width;++xx){
         unsigned a=filtered.at(xx,yy),b=raw.at(xx,yy);int64_t diff=int(a)-int(b);

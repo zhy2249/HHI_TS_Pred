@@ -1,0 +1,16 @@
+{
+  "frozen": "06c596dee6a5103b6405524743ddcc79f364946cd4384eee37c6b1dd17ea5ef6",
+  "receipts": {
+    "BQMall_s256_q22": "2c2fca9518bea49e3e3cfa89a781963f7f56176ffef1e89b9fa860b3dcf4acd3",
+    "BQMall_s256_q27": "e7a7307a6cdf2746573ba1fb2067a03c82cf91ee59d57a27e29b8b94fa5dbf8c",
+    "BQMall_s256_q32": "c6c0bd94c4d8f8025331f9bb58d1d9b20cdbc0277a4b908b4a94bec80f8a6e8f",
+    "BQMall_s256_q37": "23f6c6facda2b6a5103c6ac0903c06dad948c62f9700b2036e9bca960e9cb144",
+    "FourPeople_s352_q27": "1d23b7dd30c287d2424ba514d848ac3d3d345248d66a78879aced64ab43808c7",
+    "FourPeople_s352_q32": "a7ef632f91760fadf2ee85f4a308cb772a08cebccabab5831de3765da31c3509",
+    "BasketballDrill_s192_q22": "649eb7bb4bec6be0788be60b982171201668446030e358ab89afd0ff24149986",
+    "RaceHorsesC_s128_q27": "64bce618a81064c8e8419fc6107525b6792237df059e5f0fe309e5cd3f7c9ac3",
+    "KristenAndSara_s256_q37": "80f1c862a3f128d7167612879cdb12bef988213b0a326652038eca5a3c40d4dc",
+    "PartyScene_s464_q37": "9d842c25db6eefb150b664cb5f345a9c341cff8d582f2b944b4c435e2af0e856",
+    "Johnny_s560_q22": "78ea454ef672ecded6f1edff480aca3fbfee8a9d662c506a08bd01868cf4dca4"
+  }
+}

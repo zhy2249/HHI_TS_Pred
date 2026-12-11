@@ -31,11 +31,21 @@ inline unsigned referencePolicy()
 {
   static const unsigned mode=[](){
     const char *s=std::getenv("TS_R58_POLICY");if(!s)return 0u;
-    CHECK(s[0]<'0' || s[0]>'3' || s[1],"TS_R58_POLICY expects 0 display, 1 temporally filtered, 2 reference-robust, or 3 Pareto");
+    CHECK(s[0]<'0' || s[0]>'4' || s[1],"TS_R58_POLICY expects 0 display, 1 filtered, 2 reference-safe, 3 Pareto, or 4 display-safe");
     return unsigned(s[0]-'0');
   }();return mode;
 }
 #endif
+inline bool limitToSignBit()
+{
+  static const bool on=[](){
+    const char *s=std::getenv("TS_R59_BUDGET");
+    if(!s)return false;
+    CHECK((s[0]!='0' && s[0]!='1') || s[1],"TS_R59_BUDGET expects 0 or 1");
+    return s[0]=='1';
+  }();
+  return on;
+}
 struct Proposal
 {
   const TransformUnit *owner=nullptr;
@@ -57,6 +67,7 @@ template<class Terminal,class Scan> void retain(const TransformUnit &tu,CompID c
   if(phase && (phase==1)!=tu.cu->slice->isIntra())return;
   const auto alt=TsTerminalSign::choose(tu.cu->slice->m_depQuantEnabledIdc,count,source[0]<0,states);
   if(alt.state<0 || alt.state==anchor)return;
+  if(limitToSignBit() && states[alt.state].rdCost>states[anchor].rdCost+TsTerminalSign::oneBit)return;
   proposal.edits.clear();int id=alt.state,altLast=-1;TCoeff altSum=0;
   for(int i=0;id>=0 || i<=last;++i)
   {

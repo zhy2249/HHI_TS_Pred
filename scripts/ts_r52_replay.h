@@ -14,10 +14,18 @@ struct Replay
   const TransformUnit *owner=nullptr;int component=-1,poc=-1;
   std::array<Plane,3> planes{};
   std::vector<Pel> alternate;
+#ifdef TS_R58_TARGET
+  std::ifstream filteredFile;
+  std::vector<int16_t> filteredPlane;
+#endif
   Replay()
   {
     if(!TsR41Filter::selection())return;
     const char *path=std::getenv("HHI_R52_EDITS");CHECK(!path,"missing sparse terminal edits");
+#ifdef TS_R58_TARGET
+    const char *fpath=std::getenv("HHI_R58_FILTERED_ORG");CHECK(!fpath,"missing verified preprocessed source");
+    filteredFile.open(fpath,std::ios::binary);CHECK(!filteredFile,"cannot read filter target");
+#endif
     std::ifstream in(path);Key k;
     while(in>>k[0]>>k[1]>>k[2]>>k[3]>>k[4]>>k[5]){
       Edit e;unsigned n;in>>e.from>>e.to>>e.hidden>>e.hash>>n;
@@ -30,6 +38,13 @@ struct Replay
   {
     if(poc==p.m_poc)return;
     poc=p.m_poc;
+#ifdef TS_R58_TARGET
+    if(TsR41Filter::selection()){
+      const auto y=p.getRecoBuf().Y();size_t n=size_t(y.width)*y.height;std::vector<unsigned char> bytes(2*n);
+      filteredFile.seekg(std::streamoff(2*n*poc));filteredFile.read(reinterpret_cast<char*>(bytes.data()),bytes.size());CHECK(!filteredFile,"truncated linear target");
+      filteredPlane.resize(n);for(size_t j=0;j<n;++j)filteredPlane[j]=int16_t(unsigned(bytes[2*j])+(unsigned(bytes[2*j+1])<<8));
+    }
+#endif
     for(unsigned c=0;c<3;++c){
       const auto a=p.getRecoBuf().get(CompID(c));Plane &v=planes[c];v.width=a.width;v.height=a.height;
       v.seen.assign(v.width*v.height,0);v.base.resize(v.seen.size());v.delta.resize(v.seen.size());v.preDelta=0;v.tus=0;
@@ -82,6 +97,9 @@ struct Replay
   {
     if(owner!=&tu || component!=int(c))return;
     auto &pl=planes[c];const auto a=tu.blocks[c];const bool reshape=c==COMP_Y && tu.cu->slice->m_lmcsEnabledFlag;
+#ifdef TS_R58_TARGET
+    int64_t targetDiff=0,moment=0,noise=0,energy=0;
+#endif
     const auto *org=TsR13DecodeObservation::originalFrame(*tu.cs->picture);CHECK(!org,"missing native source");
 #ifdef TS_R54_COLLECT
     const int64_t saved=pl.preDelta;
@@ -94,9 +112,22 @@ struct Replay
       if(reshape){cur=lut[cur];alt=lut[alt];}
       CHECK(pl.seen[i],"overlapping terminal geometry");pl.seen[i]=1;pl.base[i]=cur;pl.delta[i]=alt-cur;
       const int64_t e=cur-org->plane[c][i],d=alt-cur;pl.preDelta+=d*(2*e+d);
+#ifdef TS_R58_TARGET
+      if(c==COMP_Y){
+        const int64_t raw=org->plane[c][i],fv=filteredPlane[i],ef=cur-fv;
+        targetDiff+=d*(2*ef+d);moment+=2*d*(raw-fv);noise+=(raw-fv)*(raw-fv);energy+=d*d;
+      }
+#endif
     }
 #ifdef TS_R54_COLLECT
     std::fprintf(stderr,"R54_D %d %d %d %d %u %u %lld\n",poc,int(c),a.x,a.y,a.width,a.height,(long long)(pl.preDelta-saved));
+#endif
+#ifdef TS_R58_TARGET
+    if(c==COMP_Y){
+      CHECK(targetDiff-(pl.preDelta-saved)!=moment,"actual temporal-source identity mismatch");
+      std::fprintf(stderr,"R58_D %d %d %d %d %u %u %lld %lld %lld %lld %lld\n",poc,int(c),a.x,a.y,a.width,a.height,
+        (long long)(pl.preDelta-saved),(long long)targetDiff,(long long)moment,(long long)energy,(long long)noise);
+    }
 #endif
     ++pl.tus;owner=nullptr;
   }

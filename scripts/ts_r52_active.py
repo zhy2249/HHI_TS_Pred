@@ -22,11 +22,12 @@ from ts_r48_native_report import time_used
 def hexfp(s):return struct.unpack('>d',int(s,16).to_bytes(8,'big'))[0]
 
 
-def run(name,mask48,hide,frames,binfolder,work,refine=0,verify_fast=False,phase=0,reference_policy=0):
+def run(name,mask48,hide,frames,binfolder,work,refine=0,verify_fast=False,phase=0,reference_policy=0,sign_budget=0):
     reference,ref=read_arm(folder(name),'reference');arm_name=f'h{hide}_m{mask48}_f{frames}'
     arm_name=f'r{refine}_'+arm_name if refine else arm_name
     arm_name=f'p{phase}_'+arm_name if phase else arm_name
     arm_name=f't{reference_policy}_'+arm_name if reference_policy else arm_name
+    arm_name=f'b{sign_budget}_'+arm_name if sign_budget else arm_name
     parent=work/name/(('check_'+arm_name) if verify_fast else arm_name)
     parent.mkdir(parents=True,exist_ok=True);ok=parent/'ok.json';enc=binfolder/'EncoderApp';dec=binfolder/'DecoderApp'
     identity=dict(name=name,frames=frames,R48=mask48,R52=hide,base=reference['signature']['anchor'],
@@ -35,6 +36,7 @@ def run(name,mask48,hide,frames,binfolder,work,refine=0,verify_fast=False,phase=
     if verify_fast:identity['R56_full_check']=True
     if phase:identity['R57_phase']=phase
     if reference_policy:identity['R58_policy']=reference_policy
+    if sign_budget:identity['R59_sign_budget']=sign_budget
     for k,v in reference['signature']['identity'].items():
         if k.endswith(('.yuv','.cfg')) and sha(Path(k))!=v:raise ValueError('changed input')
     with (parent/'.lock').open('a') as lock:
@@ -48,7 +50,7 @@ def run(name,mask48,hide,frames,binfolder,work,refine=0,verify_fast=False,phase=
         decode=[str(dec),'-b',str(stream)];env={k:v for k,v in os.environ.items() if not k.startswith('TS_')}
         info=dict(identity=identity,attempt=dst.name,encode=encode,decode=decode,cpu=sorted(os.sched_getaffinity(0)),cwd=reference['cwd'])
         (dst/'plan.json').write_text(json.dumps(info,indent=2)+'\n')
-        for label,cmd,extra in [('encode',encode,dict(TS_R52_PICTURE_J='1',TS_R52_MODE=str(hide),TS_R48_MODE=str(mask48),TS_R54_REFINE=str(refine),TS_R54_STATS='1' if refine else '0',TS_R56_CHECK=str(int(verify_fast)),TS_R57_PHASE=str(phase),TS_R58_POLICY=str(reference_policy),**({'TS_R58_SOURCE_STATS':'1'} if reference_policy else {}))),('decode',decode,{})]:
+        for label,cmd,extra in [('encode',encode,dict(TS_R52_PICTURE_J='1',TS_R52_MODE=str(hide),TS_R48_MODE=str(mask48),TS_R54_REFINE=str(refine),TS_R54_STATS='1' if refine else '0',TS_R56_CHECK=str(int(verify_fast)),TS_R57_PHASE=str(phase),TS_R58_POLICY=str(reference_policy),TS_R59_BUDGET=str(sign_budget),**({'TS_R58_SOURCE_STATS':'1'} if reference_policy else {}))),('decode',decode,{})]:
             with (dst/(label+'.log')).open('xb') as o,(dst/(label+'.stderr')).open('xb') as e:
                 subprocess.run(cmd,cwd=reference['cwd'],env={**env,**extra},stdout=o,stderr=e,check=True,timeout=10800)
         em,rr=check_log(dst/'encode.log',frames,False,True);dm,_=check_log(dst/'decode.log',frames,True,True)

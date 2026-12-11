@@ -21,12 +21,15 @@
 | R51–R52 | [跨分量幅度](TS_Predictor_R51_Component_Support.md)、[终态隐藏 DC 符号](TS_Predictor_R52_DQ_Terminal_Sign.md)。R52 的天然匹配率约一半，真实符号、已选 trellis、替换后的整数重建及闭环反馈分别有独立回执。 |
 | R53–R54 | [可编码的符号例外](TS_Predictor_R53_Soft_Syndrome.md)、[用实际源、整数语法和滤波的重选](TS_Predictor_R54_Paired_Terminal_RD.md)。R54 冻结规则后已验证两个独立 C/E 窗；正常 R48+亮度重选的编解码正在核对。 |
 | R55 | [终态不变的局部交换](TS_Predictor_R55_State_Neutral_Swap.md)。已证明两个 DQ 表的周期性质；优先完成 R54 正常闭环，不计入当前收益。 |
-| R56–R57 | [等价估价加速](TS_Predictor_R56_Exact_Cost.md)和[参考反馈](TS_Predictor_R57_Reference_Feedback.md)。R54 已获得 6 个真实窗口，C/E 方向混合。R56 的空干预 32 帧与官方字节一致。R57 的 I/非 I 因子实验正在运行，源/预测/残差逐像素核对已完成。 |
-| R58 | [显示源与 temporal-filter 参考目标](TS_Predictor_R58_Reference_Target.md)。R57 独立改变 I/B 两阶段，FourPeople 与 BQMall 的整窗交互分别 +1.2153%、+0.8442%。冻结 B-only 控制，R58 对已有过滤源复核。 |
+| R56–R57 | [等价估价加速](TS_Predictor_R56_Exact_Cost.md)和[参考反馈](TS_Predictor_R57_Reference_Feedback.md)。R54 已获得 6 个真实窗口，C/E 方向混合。R56 的空干预 32 帧与官方字节一致。R57 的两组 I/非 I 因子实验均已完成；非 I 规则在独立 Johnny 第一窗和 PartyScene 第二窗的 J 分别为 +0.6858%、−0.3359%。 |
+| R58 | [显示源与 temporal-filter 参考目标](TS_Predictor_R58_Reference_Target.md)。R57 独立改变 I/B 两阶段，FourPeople 与 BQMall 的整窗交互分别 +1.2153%、+0.8442%。冻结非 I 对照。R58 的全图参考保护在 BQMall32、FourPeople27 分别为 +0.1890%、+1.4662%；两窗原始图与实际滤波输入均已逐帧核验。 |
+| R59–R60 | [一位原生代价门限](TS_Predictor_R59_Terminal_Budget.md)可免去六窗约 87%–91% 的额外候选复核；[真实同坐标参考传递](TS_Predictor_R60_Observed_Copy.md)区分可核验的复制面积、源变化和整图反馈。 |
+| R61 | [前一已解参考图的量化幅度](TS_Predictor_R61_Temporal_Amplitude.md)，固定原生 q，比较已有常规上下文上的时间幅度条件赔率。 |
+| R62–R65 | [参考零幅度](TS_Predictor_R62_Temporal_Zero.md)、[有界权重](TS_Predictor_R63_Adaptive_Gate.md)、[历史 skip 与零残差的分离](TS_Predictor_R64_Ternary_Reference.md)。R61/R62/R63 各有 15×4 条码流经独立解码。R65 核查整数权重的历史证据损失。 |
 
 编解码器给出的 Y/U/V PSNR 在本配置以内部 10 位原始 SSE、峰值 1020 计算；序列 PSNR 是逐图 PSNR 平均。固定重建时，质量结点相同，PCHIP 的对数率差必须包含导数项。R24 在 BQMall 某一窗口实编码率变化的[四点积分与只按 GOP 重加权的投影](results/r24_odds/quality_bridge/integral.csv)专作公式核验。32 帧自身和外推两组均不代表正式全帧曲线。在后续预测中必须另外核对时间变化、参考启动和分量质量位移。
 
-基线程序、输入和窗口配置由 `scripts/ts_rd_panel.py`、`scripts/ts_r20_window.py` 和各回执固定。所有新实验前刷新并记录上级分支及源码树。原始视频只读；诊断数据、二进制及码流均在独立 `runs/` 或 `build/` 中。额外原版窗口如果未取到经同一流核验的 λ，只报告 D 或固定重建下的 ΔR，不用名义 QP 替代。增加的原生 λ 补点为 Johnny QP32、KristenAndSara QP37、PartyScene QP27。BQMall 的 4 点原版及 FourPeople 一对 QP 用于曲线斜率校验。
+基线程序、输入和窗口配置由 `scripts/ts_rd_panel.py`、`scripts/ts_r20_window.py` 和各回执固定。所有新实验前刷新并记录上级分支及源码树。原始视频只读；诊断数据、二进制及码流均在独立 `runs/` 或 `build/` 中。额外原版窗口如果未取到经同一流核验的 λ，只报告 D 或固定重建下的 ΔR，不用名义 QP 替代。新增已完成、与官方逐字节相同的实际 λ 补点包括 Johnny 两区间 QP32/22、KristenAndSara QP37、PartyScene 两区间 QP27/37 及 RaceHorsesC QP27。BQMall 的 4 点原版及 FourPeople 一对 QP 用于曲线斜率校验。
 
 从工作树根目录执行主要的本地验证。
 
