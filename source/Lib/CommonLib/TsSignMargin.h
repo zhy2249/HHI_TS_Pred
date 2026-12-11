@@ -1,0 +1,89 @@
+#pragma once
+#include "CodingStructure.h"
+#include "Contexts.h"
+#include "TsSignMarginTable.h"
+#include <algorithm>
+#include <array>
+#include <cstdlib>
+
+namespace TsSignMargin
+{
+inline unsigned encodeMask()
+{
+  const char *s=std::getenv("TS_R48_MODE");
+  if(!s)return 0;
+  CHECK(s[0]<'0' || s[0]>'3' || s[1],"TS_R48_MODE expects 0, 1, 2 or 3");
+  return unsigned(s[0]-'0');
+}
+inline bool enabled(const TransformUnit &tu,CompID c)
+{
+  return (tu.cs->sps->m_tsSignMarginMask & (c==COMP_Y?1:2))!=0 && tu.cs->sps->m_bitDepths[toChannelType(c)]<=12;
+}
+inline unsigned family(const TransformUnit &tu,CompID c,bool larger)
+{
+  return unsigned(larger)+2*unsigned(tu.cu->predMode==MODE_INTRA)+4*unsigned(c!=COMP_Y);
+}
+inline unsigned ctxId(const TransformUnit &tu,CompID c,bool larger)
+{
+  return Ctx::SignPredFlag[to_underlying(toChannelType(c))]((tu.cu->predMode==MODE_INTRA?0:2)+unsigned(larger));
+}
+inline unsigned bucket(uint64_t a,uint64_t b){return a?1+unsigned(15*a/(a+b)):0;}
+
+struct PatternLoss
+{
+  static constexpr int maxSamples=2*SIGN_PRED_MAX_BUF_SIZE;
+  std::array<std::array<uint16_t,maxSamples>,1<<SIGN_PRED_MAX_NUM> samples;
+  int first=0,last=0;
+  template<class Costs> unsigned confidence(const Costs &cost,unsigned start,unsigned length) const
+  {
+    const auto lo=cost.begin()+start,mid=lo+length/2,end=lo+length;
+    const unsigned a=*std::min_element(lo,mid),b=*std::min_element(mid,end);
+    const unsigned lower=std::min(a,b),higher=std::max(a,b);
+    const unsigned mask=(1<<SIGN_PRED_MAX_NUM)-1;
+    const auto &u=samples[lower&mask],&v=samples[higher&mask];
+    uint64_t power=0;
+    for(int j=first;j<last;++j){int64_t delta=int(v[j])-int(u[j]);power+=delta*delta;}
+    const unsigned l=lower>>SIGN_PRED_MAX_NUM,h=higher>>SIGN_PRED_MAX_NUM;
+    const uint64_t gap=h-l;
+    return bucket(2*(last-first)*gap,h+l+2)/4 + 4*(bucket(gap*gap,power)/4);
+  }
+};
+// Used consecutively by the native cost computation and the sign interpreter
+// on the same worker. No probabilities or picture history live in this buffer.
+inline thread_local PatternLoss scratch;
+
+inline unsigned raw(unsigned p,int h)
+{
+  const unsigned n=2*(p>>6)+1;
+  const unsigned a=n*(256+h),den=a+(1024-n)*(256-h);
+  const unsigned q=std::clamp(unsigned((uint64_t(32768)*a+den/2)/den),1u,32767u);
+  return (q>>6)==(p>>6)?p:q;
+}
+template<class F> inline auto partition(Ctx &ctx,unsigned id,int h,F operation)
+{
+  if(!h)return operation();
+  auto &m=const_cast<BinProbModel_Std&>(static_cast<const CtxStore<BinProbModel_Std>&>(ctx)[id]);
+  const unsigned p=m.state(),q=raw(p,h);
+  if(q==p)return operation();
+  const uint8_t weight=m.getAdaptRateWeight();
+  const auto before=m.getStateUsed();
+  m.setAdaptRateWeight(18);m.setStateUsed({uint16_t(q),uint16_t(q)});
+  // Core decoder and final writer always advance once. The caller that uses
+  // a frozen bit estimator must use an unmodified estimate or restore the
+  // effective state from its snapshot as well.
+  try{
+    auto result=operation();
+    m.setAdaptRateWeight(weight);return result;
+  }catch(...){m.setAdaptRateWeight(weight);m.setStateUsed(before);throw;}
+}
+inline int shift(unsigned f,unsigned length,unsigned cls)
+{
+  return offsets[f][std::min(2,floorLog2(length)-1)][cls];
+}
+struct Reader
+{
+  void *context=nullptr;
+  unsigned (*consume)(void*,const TransformUnit&,CompID,unsigned,unsigned,unsigned)=nullptr;
+};
+inline thread_local Reader reader;
+}

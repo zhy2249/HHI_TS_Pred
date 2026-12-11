@@ -16,14 +16,30 @@ def groups(poc):return ('initial',poc) if poc<9 else ('steady',(poc-1)%8)
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('cases',nargs=4,type=Path)
     p.add_argument('--probe',required=True,type=Path);p.add_argument('--decoder',required=True,type=Path);p.add_argument('--out',required=True,type=Path)
+    p.add_argument('--verified-r48',type=Path,help='directory of checked R48 wire/decoder receipts for these four QPs')
     args=p.parse_args();w=args.probe.resolve();out=args.out;out.mkdir(parents=True,exist_ok=True)
+    mask=12 if args.verified_r48 else 3
+    if args.verified_r48:
+        receipts=list(csv.DictReader((args.verified_r48/'wire.csv').open()))
+        signed=json.loads((args.verified_r48/'wire_identity.json').read_text())
     data=[];identities=[];checks=[];curves={}
     starts=set();names=set()
     for case in args.cases:
         ref,rp=read_arm(case.resolve(),'reference');s=ref['signature'];starts.add(s['start']);names.add(s['sequence'])
-        run_case(w,out,case,args.decoder.resolve())
+        if args.verified_r48:
+            src=next(x for x in signed if x['name']==case.name)
+            trial=next(x for x in receipts if int(x['mask'])==mask and x['sequence']==s['sequence'] and
+                       int(x['qp'])==s['qp'] and int(x['start'])==s['start'])
+            if (src['active_decoder']!=sha(args.decoder) or src['input']!=sha(rp/'stream.bin') or int(trial['decoded_pics'])!=32 or
+                trial['stream_sha']!=sha(w/case.name/f'wire_m{mask}.bin')):raise ValueError('unverified active R48 stream')
+        else:
+            run_case(w,out,case,args.decoder.resolve())
         _,rd=check_log(rp/'encode.log',32,False,False)
-        table=list(csv.DictReader((w/case.name/'m3_picture_bits.csv').open()))
+        table=list(csv.DictReader((w/case.name/f'm{mask}_picture_bits.csv').open()))
+        if any(int(r['anchor_bits'])!=int(rd[int(r['poc'])][0]) for r in table) or len(table)!=32:
+            raise ValueError('per-picture Current bits differ')
+        if args.verified_r48 and sum(int(r['test_bits'])-int(r['anchor_bits']) for r in table)!=int(trial['file_delta_bits']):
+            raise ValueError('picture and whole-stream rates differ')
         cfg=next(Path(n) for n in s['identity'] if n.endswith('/'+s['sequence']+'.cfg'))
         frames=int(next(z.split(':',1)[1].split('#')[0] for z in cfg.read_text().splitlines() if z.startswith('FramesToBeEncoded')))
         for horizon,n in [('observed',32),('stratified_projection',frames)]:
@@ -39,7 +55,7 @@ def main():
             data.append(dict(horizon=horizon,qp=s['qp'],frames=n,anchor_bits=a,test_bits=b,delta_pct=100*(b/a-1),
                              Y=q[0],U=q[1],V=q[2]))
             curves.setdefault(horizon,[]).append((q,a,b))
-        identities.append(dict(case=case.name,stream=sha(rp/'stream.bin'),decoded_recode=sha(w/case.name/'wire_m3.bin')))
+        identities.append(dict(case=case.name,stream=sha(rp/'stream.bin'),decoded_recode=sha(w/case.name/f'wire_m{mask}.bin')))
     if len(starts)!=1 or len(names)!=1 or {r['qp'] for r in data}!={22,27,32,37}:raise ValueError('unmatched sequence/interval/QP')
     summary=[]
     for label,knots in curves.items():

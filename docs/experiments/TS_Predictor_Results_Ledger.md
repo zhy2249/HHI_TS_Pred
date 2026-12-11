@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-12 · 重训练 Current 的 CTU 幅度符号及其余数约束
+
+R48 的 15 个窗口各四条真实码流通过重建校验。正常 BQSquare QP27、BQMall QP32 分别少 48、16 位，同质量 32 帧 BQMall 四点 6:1:1 为 −0.012949%。五窗相对官方解码累计 CPU 比为 99.27%–100.82%。全帧仍空缺。R49/R50 冻结方案的固定 q 分数位变化为零。[正常编码](results/r48_paired/native_first/points.csv) · [积分](results/r48_paired/quality_bridge/integral.csv) · [计时](results/r48_paired/timing_first/points.csv)
+
 ## 2026-12-11 · 原生符号组合与局部边界回归
 
 R46 斜率拟合的条件 J 在 15 个窗口均增加，增长约 +0.0706% 至 +0.3152%。原生、零斜率、拟合斜率、分图分量及图内状态重置分开登记。[开发](results/r46_boundary/development/points.csv) · [留出](results/r46_boundary/heldout/points.csv)

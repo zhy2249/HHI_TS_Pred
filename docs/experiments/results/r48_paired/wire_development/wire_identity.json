@@ -1,0 +1,35 @@
+[
+  {
+    "name": "BasketballPass_s96_q27",
+    "active_decoder": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+    "control_decoder": "3bcb678c5c157737cff338bb4590dead92749e9aa8d06d8516c535f28d55a96e",
+    "input": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "signed_sources": {
+      "TrQuant.cpp": "e58fefc5c6d42d2f6bdd14130a3d6f68062d8bf5939dde3ea048ec3cc3b8393f",
+      "Reader.cpp": "12283bb0093e175d78486d1661b03080d6586d8cd1f84b24fdfcacae35a251d9",
+      "Bin.cpp": "6834259d576e0acda9d772d0a50905c46d550121a208942ee0356e282c47aa70"
+    }
+  },
+  {
+    "name": "PartyScene_s96_q27",
+    "active_decoder": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+    "control_decoder": "3bcb678c5c157737cff338bb4590dead92749e9aa8d06d8516c535f28d55a96e",
+    "input": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "signed_sources": {
+      "TrQuant.cpp": "e58fefc5c6d42d2f6bdd14130a3d6f68062d8bf5939dde3ea048ec3cc3b8393f",
+      "Reader.cpp": "12283bb0093e175d78486d1661b03080d6586d8cd1f84b24fdfcacae35a251d9",
+      "Bin.cpp": "6834259d576e0acda9d772d0a50905c46d550121a208942ee0356e282c47aa70"
+    }
+  },
+  {
+    "name": "Johnny_s192_q32",
+    "active_decoder": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+    "control_decoder": "3bcb678c5c157737cff338bb4590dead92749e9aa8d06d8516c535f28d55a96e",
+    "input": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "signed_sources": {
+      "TrQuant.cpp": "e58fefc5c6d42d2f6bdd14130a3d6f68062d8bf5939dde3ea048ec3cc3b8393f",
+      "Reader.cpp": "12283bb0093e175d78486d1661b03080d6586d8cd1f84b24fdfcacae35a251d9",
+      "Bin.cpp": "6834259d576e0acda9d772d0a50905c46d550121a208942ee0356e282c47aa70"
+    }
+  }
+]

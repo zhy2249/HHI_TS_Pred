@@ -2094,6 +2094,9 @@ void EncSlice::encodeSlice(Picture *pic, OutputBitstream *pcSubstreams, uint32_t
       getBinVector(ctuXPosInCtus));   // clear the bin counters and prepare for collecting new data for this CTU
     m_CABACWriter->coding_tree_unit(cs, ctuArea, pic->m_prevQP, ctuRsAddr);
     m_CABACWriter->setBinBuffer(nullptr);   // done with data collection for this CTU
+#if JVET_BJUT_TS_R48
+    m_CABACWriter->deferredCtuSigns(cs,ctuArea);
+#endif
 
     if (storeContexts(pcSlice, ctuXPosInCtus, ctuYPosInCtus))   // store CABAC context to be used in next frames
     {

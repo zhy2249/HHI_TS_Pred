@@ -2791,6 +2791,9 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
   }
 
   pcSPS->m_tsIntervalRank = false;
+#if JVET_BJUT_TS_R48
+  pcSPS->m_tsSignMarginMask=0;
+#endif
 #if JVET_BJUT_TS_R24_MODE
   pcSPS->m_tsSupportMask = 0;
 #endif
@@ -2824,6 +2827,17 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
       {
         switch (SPSExtensionFlagIndex(i))
         {
+        case SPS_EXT__TS_SIGN_MARGIN:
+#if JVET_BJUT_TS_R48
+          xReadCode(8,uiCode,"ts_sign_margin_version");
+          CHECK(uiCode!=48,"Unsupported residual-sign SPS version");
+          xReadCode(2,uiCode,"ts_sign_margin_components");
+          CHECK(!uiCode,"Empty residual-sign component mask");
+          pcSPS->m_tsSignMarginMask=uiCode;
+#else
+          THROW("Unsupported experimental residual-sign SPS");
+#endif
+          break;
         case SPS_EXT__TS_GROUP_SUPPORT:
         case SPS_EXT__TS_COEFF_SUPPORT:
 #if JVET_BJUT_TS_R24_MODE

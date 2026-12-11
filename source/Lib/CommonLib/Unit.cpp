@@ -966,6 +966,9 @@ TransformUnit &TransformUnit::operator=(const TransformUnit &other)
     mtsIdx[i]           = other.mtsIdx[i];
     lastPos[i]          = other.lastPos[i];
     numPredAreaSigns[i] = other.numPredAreaSigns[i];
+#if JVET_BJUT_TS_R48
+    signMarginClass[i]=other.signMarginClass[i];
+#endif
 #if JVET_BJUT_TS_FIXED_PREDICTOR
     tsR9EditKind[i]=other.tsR9EditKind[i]; tsR9EditPos[i]=other.tsR9EditPos[i];
 #endif
@@ -1033,6 +1036,9 @@ void TransformUnit::copyComponentFrom(const TransformUnit &other, const CompID i
   mtsIdx[i]             = other.mtsIdx[i];
   lastPos[i]            = other.lastPos[i];
   numPredAreaSigns[i]   = other.numPredAreaSigns[i];
+#if JVET_BJUT_TS_R48
+    signMarginClass[i]=other.signMarginClass[i];
+#endif
 #if JVET_BJUT_TS_FIXED_PREDICTOR
   tsR9EditKind[i]=other.tsR9EditKind[i]; tsR9EditPos[i]=other.tsR9EditPos[i];
 #endif

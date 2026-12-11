@@ -10,7 +10,7 @@
 
 namespace TsWire
 {
-#if defined(TS_WIRE_R42) || defined(TS_WIRE_R44) || defined(TS_WIRE_R45)
+#if defined(TS_WIRE_R42) || defined(TS_WIRE_R44) || defined(TS_WIRE_R45) || defined(TS_WIRE_R48)
 inline constexpr std::array<unsigned,4> policies={0,4,8,12};
 #elif defined(TS_WIRE_R27) || defined(TS_WIRE_R28)
 inline constexpr std::array<unsigned,6> policies={0,3,4,8,12,15};
@@ -38,7 +38,7 @@ struct Arm
 struct Trace
 {
   std::array<Arm,policies.size()> arms;
-  bool active=false;
+  bool active=false,withheld=false;
   unsigned offset=0,count=0,expectedId=0,expectedState=0,nextState=0,scope=0;
   uint64_t regs=0,eps=0,terms=0,changed=0;
   std::string root;
@@ -47,7 +47,7 @@ struct Trace
     CHECK(active && (regs || eps || terms),"Arithmetic mirror restarted before termination");
     const char *dir=std::getenv("TS_WIRE_DIR");
     CHECK(!dir,"Missing private entropy output directory");
-    root=dir;active=true;offset=input.getByteLocation();scope=0;
+    root=dir;active=true;offset=input.getByteLocation();scope=0;withheld=false;
     regs=eps=terms=changed=0;
     for(auto &a:arms) { a.start(); }
   }
@@ -56,13 +56,22 @@ struct Trace
     CHECK(scope || !active || mask==0,"Overlapping arithmetic override");
     scope=mask;expectedId=id;expectedState=base;nextState=replacement;
   }
+  void defer(unsigned mask,unsigned id,unsigned base)
+  {
+    offer(mask,id,base,base);withheld=true;
+  }
+  void insert(unsigned mask,unsigned state,unsigned bit)
+  {
+    CHECK(!active || scope,"Delayed sign outside CTU arithmetic interval");
+    for(unsigned i=0;i<arms.size();++i)if(policies[i]&mask)arms[i].regular(state,bit);
+  }
   void regular(unsigned id,unsigned p,unsigned value)
   {
     CHECK(!active || (scope && (id!=expectedId || p!=expectedState)),"Mirror context did not match the real decoder");
     ++regs;changed+=scope!=0;
     for(unsigned mask=0;mask<arms.size();++mask)
-      arms[mask].regular((policies[mask]&scope)?nextState:p,value);
-    scope=0;
+      if(!withheld || !(policies[mask]&scope))arms[mask].regular((policies[mask]&scope)?nextState:p,value);
+    scope=0;withheld=false;
   }
   void ep(unsigned value,unsigned n)
   {

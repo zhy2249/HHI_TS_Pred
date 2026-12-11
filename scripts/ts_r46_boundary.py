@@ -37,12 +37,12 @@ def instrument(name,src):
     return src[:a]+body+src[e:]
 
 
-def build_decoder(build,work):
+def build_decoder(build,work,definitions=()):
     objects=[]
     for name,library in [('CABACReader','DecoderLib'),('TrQuant','CommonLib')]:
         src=ROOT/'source/Lib'/library
         source=instrument(name,(src/(name+'.cpp')).read_text())
-        path=work/(name+'.cpp');path.write_text(source)
+        path=work/(name+'.cpp');path.write_text(''.join(f'#define {k} 1\n' for k in definitions)+source)
         flags=(build/f'source/Lib/{library}/CMakeFiles/{library}.dir/flags.make').read_text().splitlines()
         cmd=['c++']
         for k in ('CXX_DEFINES','CXX_INCLUDES','CXX_FLAGS'):

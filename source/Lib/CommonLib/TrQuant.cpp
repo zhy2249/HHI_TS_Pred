@@ -1709,6 +1709,9 @@ template<typename T> DSums PreCostBase::sumTrnZO(const T *p, const ZeroOut &zo)
 }
 }   // namespace TrEst
 
+#if JVET_BJUT_TS_R48
+#include "TsSignMargin.h"
+#endif
 namespace SignPred
 {
 typedef Pel sprd_brd_t;
@@ -2054,6 +2057,25 @@ static_vector<uint32_t, 1 << SIGN_PRED_MAX_NUM> TrQuant::xCalcSignPredCosts(Tran
 
   SignPred::sprd_brd_t *pred = predResiBorder + first;
   SignPred::sprd_brd_t *resi = resiBorder + first;
+#if JVET_BJUT_TS_R48
+  const bool keepLoss=TsSignMargin::enabled(tu,compID);
+  auto scoredBorder=[&](unsigned pattern)
+  {
+    auto &scratch=TsSignMargin::scratch;
+    scratch.first=first;scratch.last=last;
+    uint32_t sum=0;
+    for(int j=first;j<last;++j)
+    {
+      const int sample=reshapeChroma ? Reshape::scalePel(resiBorder[j],chromaScale,maxVal) : resiBorder[j];
+      const int error=std::abs(int(predResiBorder[j])-sample);
+      scratch.samples[pattern][j]=uint16_t(error);
+      sum+=error;
+    }
+    return sum;
+  };
+  if(keepLoss) allPosCost=scoredBorder(0);
+  else
+#endif
   if (reshapeChroma)
   {
     for (int k = 0; k < numel; k++)
@@ -2101,6 +2123,10 @@ static_vector<uint32_t, 1 << SIGN_PRED_MAX_NUM> TrQuant::xCalcSignPredCosts(Tran
     pred = predResiBorder + first;
     resi = resiBorder + first;
 
+#if JVET_BJUT_TS_R48
+    if(keepLoss) cost=scoredBorder(curSigns);
+    else
+#endif
     if (reshapeChroma)
     {
       for (int k = 0; k < numel; k++)
@@ -2175,6 +2201,10 @@ bool TrQuant::prdCoeffSigns(TransformUnit &tu, const CompID compID, const std::v
     const bool   realSign    = qIndex < 0;
     const bool   predSign    = bestPattern & signMask;
     resiSign                 = predSign ^ realSign;
+#if JVET_BJUT_TS_R48
+    if(TsSignMargin::enabled(tu,resCompID))
+      tu.signMarginClass[resCompID][signIdx]=uint8_t(TsSignMargin::scratch.confidence(sgnPrdCosts,base,signMask*2));
+#endif
     signsPredArea[signIdx++] = resiSign;
     numGt1 += abs(qIndex) > 1;
     if (realSign)
@@ -2251,7 +2281,20 @@ bool TrQuant::recCoeffSigns(TransformUnit &tu, const CompID compID, const std::v
       bestPattern = SignPred::getBestPattern(sgnPrdCosts, base, base + signMask);
     }
     signMask >>= 1;
-    resiSign            = signsPredArea[signIdx++];
+#if JVET_BJUT_TS_R48
+    if(!tu.cs->pcv->isEncoder && TsSignMargin::enabled(tu,resCompID))
+    {
+      const auto &reader=TsSignMargin::reader;
+      CHECK(!reader.consume,"Missing CTU entropy reader for residual signs");
+      const unsigned cls=TsSignMargin::scratch.confidence(sgnPrdCosts,base,signMask*2);
+      resiSign=reader.consume(reader.context,tu,resCompID,signIdx,signMask*2,cls);
+      tu.getSignsPredArea(resCompID)[signIdx++]=resiSign;
+    }
+    else
+#endif
+    {
+      resiSign=signsPredArea[signIdx++];
+    }
     const bool predSign = bestPattern & signMask;
     const bool realSign = predSign ^ resiSign;
     if (realSign)

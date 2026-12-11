@@ -70,6 +70,9 @@
 #define JVET_BJUT_TS_FIXED_PREDICTOR                       1
 #endif
 // R24 entropy-only TS correction. Group / coefficient bits are independently signalled in the SPS.
+#ifndef JVET_BJUT_TS_R48
+#define JVET_BJUT_TS_R48 0
+#endif
 #ifndef JVET_BJUT_TS_R24_MODE
 #define JVET_BJUT_TS_R24_MODE                               0
 #endif
@@ -1508,6 +1511,7 @@ enum SPSExtensionFlagIndex
   SPS_EXT__TS_INTERVAL    = 1,
   SPS_EXT__TS_GROUP_SUPPORT = 2,
   SPS_EXT__TS_COEFF_SUPPORT = 3,
+  SPS_EXT__TS_SIGN_MARGIN = 7,
   NUM_SPS_EXTENSION_FLAGS = 8
 };
 

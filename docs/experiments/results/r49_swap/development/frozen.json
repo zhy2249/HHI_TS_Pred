@@ -1,0 +1,9 @@
+{
+  "mask": 0,
+  "training": [
+    "BasketballPass_s96_q27",
+    "BQSquare_s96_q27",
+    "PartyScene_s96_q27",
+    "Johnny_s192_q32"
+  ]
+}

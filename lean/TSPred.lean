@@ -30,3 +30,7 @@ public import TSPred.RiceHead
 public import TSPred.AxisSupport
 public import TSPred.SignAmplitude
 public import TSPred.BoundarySlope
+public import TSPred.SignMargin
+public import TSPred.PairedMargin
+public import TSPred.SupportSwap
+public import TSPred.EmptySuffix

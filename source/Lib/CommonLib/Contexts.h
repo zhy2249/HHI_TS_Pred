@@ -81,6 +81,18 @@ struct BinStoreElem
 
 typedef std::vector<BinStoreElem> BinStoreVector;
 
+#if JVET_BJUT_TS_R48
+struct DeferredBinSlot
+{
+  BinStoreVector *buffer=nullptr;
+  unsigned index=0,bit=0;
+  void fill(unsigned value) const
+  {
+    if(buffer){(*buffer)[index].bins|=uint8_t(value<<bit);}
+  }
+};
+#endif
+
 class BinBuffer
 {
 public:
@@ -130,6 +142,18 @@ public:
     m_buffer->clear();
     std::fill(m_indOfCtxInBuffer.begin(), m_indOfCtxInBuffer.end(), -1);
   }
+#if JVET_BJUT_TS_R48
+  DeferredBinSlot reserve(unsigned ctxId)
+  {
+    if(!m_active)return {};
+    const int old=m_indOfCtxInBuffer[ctxId];
+    const unsigned count=old<0?0:(*m_buffer)[old].count;
+    addBin(0,ctxId);
+    const int index=m_indOfCtxInBuffer[ctxId];
+    if(index<0 || (*m_buffer)[index].count==count)return {};
+    return {m_buffer,unsigned(index),count};
+  }
+#endif
   void setActive(bool b) { m_active = b; }
 
   const BinStoreVector *getBinStoreVector() const { return m_buffer; }
@@ -156,6 +180,9 @@ class BinBufferer
 public:
   BinBufferer() : m_binBuffer() {}
 
+#if JVET_BJUT_TS_R48
+  DeferredBinSlot reserveSignBuffer(unsigned id) {return m_binBuffer.reserve(id);}
+#endif
   void                  setBinBufferActive(bool b) { m_binBuffer.setActive(b); }
   void                  setBinBuffer(BinStoreVector *bb) { m_binBuffer.setBinStoreVector(bb); }
   const BinStoreVector *getBinBuffer() const { return m_binBuffer.getBinStoreVector(); }

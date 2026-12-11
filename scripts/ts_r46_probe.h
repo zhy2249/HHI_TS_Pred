@@ -7,6 +7,15 @@
 #include <cstdio>
 #include <map>
 #include <vector>
+#ifdef TS_R48_WIRE
+#include "ts_wire_trace.h"
+#endif
+#ifdef TS_R48_PAIRED
+#include "ts_r48_paired.h"
+#endif
+#ifdef TS_R47_CONFIDENCE
+#include "ts_r47_confidence.h"
+#endif
 namespace TsR46
 {
 inline int rounded(int z,int d){return z<0?-((-z+d/2)/d):(z+d/2)/d;}
@@ -88,13 +97,20 @@ struct Research
       int r=scaled?Reshape::scalePel(resi[j],scale,maxVal):resi[j];
       for(int m=0;m<3;++m)e[m]+=std::abs(border[m][j]-r);
     }
+#ifdef TS_R48_PAIRED
+    TsR48::observed.score(pattern,first,last,border[0],resi,scaled,scale,maxVal);
+#endif
     CHECK(e[0]!=original,"native sign pattern L1 cost differs");
     for(int m=0;m<3;++m)costs[m][pattern]=(e[m]<<SIGN_PRED_MAX_NUM)|pattern;
   }
   template<class Decoder> unsigned read(Decoder &dec,const TransformUnit &tu,CompID c,unsigned id,unsigned k,unsigned count)
   {
     const auto &m=static_cast<const CtxStore<BinProbModel_Std>&>(dec.getCtx())[id];
-    const auto pre=m;unsigned bit=dec.decodeBin(id);
+    const auto pre=m;
+#ifdef TS_R48_WIRE
+    TsWire::trace.defer(c==COMP_Y?4:8,id,m.state());
+#endif
+    unsigned bit=dec.decodeBin(id);
     Event ev{};ev.native=pre;ev.poc=tu.cu->slice->m_poc;ev.c=int(c);ev.intra=(tu.cu->predMode==MODE_INTRA);
     ev.k=k;ev.ones=int(count);ev.id=id;ev.bin=bit;
     auto &indices=pending[key(tu,c)];CHECK(indices.size()!=k,"unexpected sign payload order");
@@ -116,6 +132,13 @@ struct Research
         unsigned best=(*std::min_element(begin,begin+len))&(combinations-1);
         e.flags[m]=int(real^unsigned((best&mask)!=0));
       }
+#ifdef TS_R47_CONFIDENCE
+      TsR47::observed.observe(tu,c,std::abs(int(q.at(pos[k]))),start,len,native,e.native.state(),e.bin,e.native.estFracBits(e.bin));
+#endif
+#ifdef TS_R48_PAIRED
+      TsR48::observed.observe(tu,c,std::abs(int(q.at(pos[k]))),start,len,native,e.native.state(),e.bin,
+                              e.native.estFracBits(e.bin),e.id,it->second[k]);
+#endif
       CHECK(e.flags[0]!=flags[k] || e.bin!=flags[k],"reconstructed true coefficient disagrees with native sign symbol");
       if(real)start+=mask;
     }

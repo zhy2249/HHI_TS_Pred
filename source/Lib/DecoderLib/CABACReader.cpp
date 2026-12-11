@@ -3970,6 +3970,23 @@ void CABACReader::residual_coding_coef(TransformUnit &tu, CompID compID, CUCtx &
   }
 }
 
+#if JVET_BJUT_TS_R48
+#include "CommonLib/TsSignMargin.h"
+unsigned CABACReader::readDeferredSign(const TransformUnit &tu,CompID c,unsigned k,unsigned length,unsigned cls)
+{
+  const bool larger=k<(tu.numPredAreaSigns[c]>>16);
+  const unsigned id=TsSignMargin::ctxId(tu,c,larger);
+  const int h=TsSignMargin::shift(TsSignMargin::family(tu,c,larger),length,cls);
+  const unsigned value=TsSignMargin::partition(getCtx(),id,h,[&](){return m_binDecoder.decodeBin(id);});
+  if(!m_deferredSigns.empty() && CU::isOnCtuBottom(*tu.cu))
+  {
+    const auto it=std::find_if(m_deferredSigns.begin(),m_deferredSigns.end(),[&](const auto &e){
+      return e.tu==&tu && e.component==c && e.rank==k;});
+    if(it!=m_deferredSigns.end()){it->slot.fill(value);*it=m_deferredSigns.back();m_deferredSigns.pop_back();}
+  }
+  return value;
+}
+#endif
 void CABACReader::residual_coding_sign(TransformUnit &tu, CompID compID)
 {
   RExt__DECODER_DEBUG_BIT_STATISTICS_CREATE_SET_SIZE2(STATS__CABAC_BITS__SIGN_BIT, tu.cu->block(compID).lumaSize(),
@@ -3991,6 +4008,20 @@ void CABACReader::residual_coding_sign(TransformUnit &tu, CompID compID)
   DTRACE(g_trace_ctx, D_SYNTAX, "residual_coding_sign() size=%dx%d signsGt1=%d signsEq1=%d signsMax=%d\n",
          signPredArea.width, signPredArea.height, numPredSignsGt1, maxNumPredSigns, maxNumPredSigns);
 
+#if JVET_BJUT_TS_R48
+  if(TsSignMargin::enabled(tu,compID))
+  {
+    for(int k=0;k<numPredSigns;++k)
+    {
+      const unsigned id=k<numPredSignsGt1?ctxIdxGt1:ctxIdxEq1;
+      const auto slot=m_binDecoder.reserveSignBuffer(id);
+      if(slot.buffer)m_deferredSigns.push_back({&tu,compID,unsigned(k),slot});
+      signsPredArea[k]=0;
+    }
+  }
+  else
+#endif
+  {
   for (int k = 0; k < numPredSignsGt1; k++)
   {
     signsPredArea[k] = m_binDecoder.decodeBin(ctxIdxGt1);
@@ -3998,6 +4029,7 @@ void CABACReader::residual_coding_sign(TransformUnit &tu, CompID compID)
   for (int k = numPredSignsGt1; k < numPredSigns; k++)
   {
     signsPredArea[k] = m_binDecoder.decodeBin(ctxIdxEq1);
+  }
   }
   for (int k = numPredSigns; k < numSignsPredArea; k++)
   {

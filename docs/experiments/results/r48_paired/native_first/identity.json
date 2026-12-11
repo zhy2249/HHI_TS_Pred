@@ -1,0 +1,58 @@
+[
+  {
+    "name": "BQMall_s256_q32",
+    "frames": 32,
+    "mask": 3,
+    "receipt": "09eb49a4b2ce9ab6ea324ccda402293e4f31ae2c416ba9adb3ac9bc4409e9231",
+    "sources": {
+      "/home/zhy/HHI/HHI_TS_decoder_r20/build/r48-native/bin/EncoderApp": "9e478d409f982920803b16f3f768b8c1e6a2006de0fd8b16926d6c428369df77",
+      "/home/zhy/HHI/HHI_TS_decoder_r20/build/r48-native/bin/DecoderApp": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e"
+    },
+    "cpu": [
+      4
+    ],
+    "attempt": "attempt_orm57m29"
+  },
+  {
+    "name": "BQSquare_s96_q27",
+    "frames": 32,
+    "mask": 0,
+    "receipt": "18fe19cf6987475490741d3b588f936b768d8c8951734f3197fd1a9faef3aae6",
+    "sources": {
+      "/home/zhy/HHI/HHI_TS_decoder_r20/build/r48-native/bin/EncoderApp": "9e478d409f982920803b16f3f768b8c1e6a2006de0fd8b16926d6c428369df77",
+      "/home/zhy/HHI/HHI_TS_decoder_r20/build/r48-native/bin/DecoderApp": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e"
+    },
+    "cpu": [
+      5
+    ],
+    "attempt": "attempt_1bkzyllx"
+  },
+  {
+    "name": "BQSquare_s96_q27",
+    "frames": 1,
+    "mask": 3,
+    "receipt": "a3abf7d1ab658880097b8170fe854f6d7c322429a0f2782b534cf46abee8d0a4",
+    "sources": {
+      "/home/zhy/HHI/HHI_TS_decoder_r20/build/r48-native/bin/EncoderApp": "9e478d409f982920803b16f3f768b8c1e6a2006de0fd8b16926d6c428369df77",
+      "/home/zhy/HHI/HHI_TS_decoder_r20/build/r48-native/bin/DecoderApp": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e"
+    },
+    "cpu": [
+      3
+    ],
+    "attempt": "attempt_9wne8zaa"
+  },
+  {
+    "name": "BQSquare_s96_q27",
+    "frames": 32,
+    "mask": 3,
+    "receipt": "b22d04425e83ad9d13143ef392f313f74f0c106a1768b5e97f3fd201dfa2d7ee",
+    "sources": {
+      "/home/zhy/HHI/HHI_TS_decoder_r20/build/r48-native/bin/EncoderApp": "9e478d409f982920803b16f3f768b8c1e6a2006de0fd8b16926d6c428369df77",
+      "/home/zhy/HHI/HHI_TS_decoder_r20/build/r48-native/bin/DecoderApp": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e"
+    },
+    "cpu": [
+      3
+    ],
+    "attempt": "attempt_lq_1qfql"
+  }
+]

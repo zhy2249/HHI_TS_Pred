@@ -55,6 +55,10 @@ public:
   virtual ~CABACReader() {}
 
 public:
+#if JVET_BJUT_TS_R48
+  unsigned readDeferredSign(const TransformUnit &tu,CompID c,unsigned k,unsigned length,unsigned cls);
+  void checkDeferredSigns() const {CHECK(!m_deferredSigns.empty(),"Unfilled spatial sign slots at end of CTU");}
+#endif
   void initCtxModels(Slice &slice);
   void initBitstream(InputBitstream *bitstream)
   {
@@ -208,6 +212,10 @@ public:
   CABACDataStore *m_CABACDataStore;
 
 private:
+#if JVET_BJUT_TS_R48
+  struct DeferredSign { const TransformUnit *tu; CompID component; unsigned rank; DeferredBinSlot slot; };
+  std::vector<DeferredSign> m_deferredSigns;
+#endif
   BinDecoderBase &m_binDecoder;
   InputBitstream *m_bitstream;
   ScanElement    *m_scanOrder;

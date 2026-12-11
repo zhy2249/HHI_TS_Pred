@@ -15,6 +15,9 @@
 | R44 | [实际幅度坐标轴支持及已付信令的 11 个窗口](TS_Predictor_R44_Axis_Support.md)。原生分数位下降在实发中接近零。 |
 | R45 | [已排序的量化幅度与符号错误概率](TS_Predictor_R45_Sign_Amplitude.md)。逐 TU 核对排序，四次留一的额外可靠性信息接近零。 |
 | R46 | [实际幅度符号、边界拟合与上下文反馈](TS_Predictor_R46_Boundary_Slope.md)。15 个窗口拟合均比原版差，全部原生组合和最终符号逐项匹配。 |
+| R47–R48 | [符号分支评分差](TS_Predictor_R47_Sign_Margin.md)、[成对损失及真正的 CTU 算术流](TS_Predictor_R48_Paired_Margin.md)。60 条固定 q 试验流各解码 32 图，含 SPS 实发计价。正常 EncoderApp 的关闭/开启核对见独立 runs/ts_r48/native/。 |
+| R49 | [有符号零/预测值双射](TS_Predictor_R49_Signed_Support.md)。真实 CG 前缀与三遍预算回放，16 种组合的训练最优保留原生。 |
+| R50 | [普通组已有非零后的全零尾](TS_Predictor_R50_Empty_Suffix.md)。原生 DQ 零路径已逐项匹配；四窗和留一冻结为零修正。 |
 
 编解码器给出的 Y/U/V PSNR 在本配置以内部 10 位原始 SSE、峰值 1020 计算；序列 PSNR 是逐图 PSNR 平均。固定重建时，质量结点相同，PCHIP 的对数率差必须包含导数项。R24 在 BQMall 某一窗口实编码率变化的[四点积分与只按 GOP 重加权的投影](results/r24_odds/quality_bridge/integral.csv)专作公式核验。32 帧自身和外推两组均不代表正式全帧曲线。在后续预测中必须另外核对时间变化、参考启动和分量质量位移。
 

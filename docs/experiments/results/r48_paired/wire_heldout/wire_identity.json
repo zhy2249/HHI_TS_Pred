@@ -1,0 +1,123 @@
+[
+  {
+    "name": "BQMall_s256_q22",
+    "active_decoder": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+    "control_decoder": "3bcb678c5c157737cff338bb4590dead92749e9aa8d06d8516c535f28d55a96e",
+    "input": "03dff4eadc53cbd943117bbada34824dfb66c19d51c70fdca9b1ad2080882b1b",
+    "signed_sources": {
+      "TrQuant.cpp": "e58fefc5c6d42d2f6bdd14130a3d6f68062d8bf5939dde3ea048ec3cc3b8393f",
+      "Reader.cpp": "12283bb0093e175d78486d1661b03080d6586d8cd1f84b24fdfcacae35a251d9",
+      "Bin.cpp": "6834259d576e0acda9d772d0a50905c46d550121a208942ee0356e282c47aa70"
+    }
+  },
+  {
+    "name": "BQMall_s256_q27",
+    "active_decoder": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+    "control_decoder": "3bcb678c5c157737cff338bb4590dead92749e9aa8d06d8516c535f28d55a96e",
+    "input": "52a8b8f7b4679fbc490105e53b38d337a4c95e2cd8d7aedc2e2acc4421e7b173",
+    "signed_sources": {
+      "TrQuant.cpp": "e58fefc5c6d42d2f6bdd14130a3d6f68062d8bf5939dde3ea048ec3cc3b8393f",
+      "Reader.cpp": "12283bb0093e175d78486d1661b03080d6586d8cd1f84b24fdfcacae35a251d9",
+      "Bin.cpp": "6834259d576e0acda9d772d0a50905c46d550121a208942ee0356e282c47aa70"
+    }
+  },
+  {
+    "name": "BQMall_s256_q32",
+    "active_decoder": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+    "control_decoder": "3bcb678c5c157737cff338bb4590dead92749e9aa8d06d8516c535f28d55a96e",
+    "input": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "signed_sources": {
+      "TrQuant.cpp": "e58fefc5c6d42d2f6bdd14130a3d6f68062d8bf5939dde3ea048ec3cc3b8393f",
+      "Reader.cpp": "12283bb0093e175d78486d1661b03080d6586d8cd1f84b24fdfcacae35a251d9",
+      "Bin.cpp": "6834259d576e0acda9d772d0a50905c46d550121a208942ee0356e282c47aa70"
+    }
+  },
+  {
+    "name": "BQMall_s256_q37",
+    "active_decoder": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+    "control_decoder": "3bcb678c5c157737cff338bb4590dead92749e9aa8d06d8516c535f28d55a96e",
+    "input": "992a92ddaad22cc9bc06311d8104d42f0f5af69a3a062b8ca3a7a720a7c010a0",
+    "signed_sources": {
+      "TrQuant.cpp": "e58fefc5c6d42d2f6bdd14130a3d6f68062d8bf5939dde3ea048ec3cc3b8393f",
+      "Reader.cpp": "12283bb0093e175d78486d1661b03080d6586d8cd1f84b24fdfcacae35a251d9",
+      "Bin.cpp": "6834259d576e0acda9d772d0a50905c46d550121a208942ee0356e282c47aa70"
+    }
+  },
+  {
+    "name": "FourPeople_s352_q27",
+    "active_decoder": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+    "control_decoder": "3bcb678c5c157737cff338bb4590dead92749e9aa8d06d8516c535f28d55a96e",
+    "input": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "signed_sources": {
+      "TrQuant.cpp": "e58fefc5c6d42d2f6bdd14130a3d6f68062d8bf5939dde3ea048ec3cc3b8393f",
+      "Reader.cpp": "12283bb0093e175d78486d1661b03080d6586d8cd1f84b24fdfcacae35a251d9",
+      "Bin.cpp": "6834259d576e0acda9d772d0a50905c46d550121a208942ee0356e282c47aa70"
+    }
+  },
+  {
+    "name": "FourPeople_s352_q32",
+    "active_decoder": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+    "control_decoder": "3bcb678c5c157737cff338bb4590dead92749e9aa8d06d8516c535f28d55a96e",
+    "input": "e92e0ee205a917f2c05e273b31b72d2e08afa2d43a7c1defddb909004d540b5b",
+    "signed_sources": {
+      "TrQuant.cpp": "e58fefc5c6d42d2f6bdd14130a3d6f68062d8bf5939dde3ea048ec3cc3b8393f",
+      "Reader.cpp": "12283bb0093e175d78486d1661b03080d6586d8cd1f84b24fdfcacae35a251d9",
+      "Bin.cpp": "6834259d576e0acda9d772d0a50905c46d550121a208942ee0356e282c47aa70"
+    }
+  },
+  {
+    "name": "BasketballDrill_s192_q22",
+    "active_decoder": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+    "control_decoder": "3bcb678c5c157737cff338bb4590dead92749e9aa8d06d8516c535f28d55a96e",
+    "input": "6bf198d4acf8d4bff1a44fff5280335b99dac60c979db827bb34eaed7af943c5",
+    "signed_sources": {
+      "TrQuant.cpp": "e58fefc5c6d42d2f6bdd14130a3d6f68062d8bf5939dde3ea048ec3cc3b8393f",
+      "Reader.cpp": "12283bb0093e175d78486d1661b03080d6586d8cd1f84b24fdfcacae35a251d9",
+      "Bin.cpp": "6834259d576e0acda9d772d0a50905c46d550121a208942ee0356e282c47aa70"
+    }
+  },
+  {
+    "name": "RaceHorsesC_s128_q27",
+    "active_decoder": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+    "control_decoder": "3bcb678c5c157737cff338bb4590dead92749e9aa8d06d8516c535f28d55a96e",
+    "input": "334ddaf2f02274e92938fc5e3cc5b3e5d620f13249dd2908ae8f292684f4a76c",
+    "signed_sources": {
+      "TrQuant.cpp": "e58fefc5c6d42d2f6bdd14130a3d6f68062d8bf5939dde3ea048ec3cc3b8393f",
+      "Reader.cpp": "12283bb0093e175d78486d1661b03080d6586d8cd1f84b24fdfcacae35a251d9",
+      "Bin.cpp": "6834259d576e0acda9d772d0a50905c46d550121a208942ee0356e282c47aa70"
+    }
+  },
+  {
+    "name": "KristenAndSara_s256_q37",
+    "active_decoder": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+    "control_decoder": "3bcb678c5c157737cff338bb4590dead92749e9aa8d06d8516c535f28d55a96e",
+    "input": "edc9d1acc2ee702c4dc1568e5d1a3557ed2d12bad70bf611a96d523ae359e259",
+    "signed_sources": {
+      "TrQuant.cpp": "e58fefc5c6d42d2f6bdd14130a3d6f68062d8bf5939dde3ea048ec3cc3b8393f",
+      "Reader.cpp": "12283bb0093e175d78486d1661b03080d6586d8cd1f84b24fdfcacae35a251d9",
+      "Bin.cpp": "6834259d576e0acda9d772d0a50905c46d550121a208942ee0356e282c47aa70"
+    }
+  },
+  {
+    "name": "PartyScene_s464_q37",
+    "active_decoder": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+    "control_decoder": "3bcb678c5c157737cff338bb4590dead92749e9aa8d06d8516c535f28d55a96e",
+    "input": "2c688e414603116158fd31ce428b8e2c99dddc95bd3a900c4be60ce1dc0a3079",
+    "signed_sources": {
+      "TrQuant.cpp": "e58fefc5c6d42d2f6bdd14130a3d6f68062d8bf5939dde3ea048ec3cc3b8393f",
+      "Reader.cpp": "12283bb0093e175d78486d1661b03080d6586d8cd1f84b24fdfcacae35a251d9",
+      "Bin.cpp": "6834259d576e0acda9d772d0a50905c46d550121a208942ee0356e282c47aa70"
+    }
+  },
+  {
+    "name": "Johnny_s560_q22",
+    "active_decoder": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+    "control_decoder": "3bcb678c5c157737cff338bb4590dead92749e9aa8d06d8516c535f28d55a96e",
+    "input": "3f9cb57fdde6db95abcc6e8910062a8f4e68c3ac600584fa4c49c20ae2c3b81b",
+    "signed_sources": {
+      "TrQuant.cpp": "e58fefc5c6d42d2f6bdd14130a3d6f68062d8bf5939dde3ea048ec3cc3b8393f",
+      "Reader.cpp": "12283bb0093e175d78486d1661b03080d6586d8cd1f84b24fdfcacae35a251d9",
+      "Bin.cpp": "6834259d576e0acda9d772d0a50905c46d550121a208942ee0356e282c47aa70"
+    }
+  }
+]

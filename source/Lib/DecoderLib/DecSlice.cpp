@@ -36,6 +36,9 @@
 */
 
 #include "DecSlice.h"
+#if JVET_BJUT_TS_R48
+#include "CommonLib/TsSignMargin.h"
+#endif
 #include "CommonLib/UnitTools.h"
 #include "CommonLib/dtrace_next.h"
 
@@ -280,7 +283,22 @@ void DecSlice::decompressSlice(Slice *slice, InputBitstream *bitstream, int debu
 
     cabacReader.setBinBuffer(nullptr); // done with data collection for this CTU
 
-    m_pcCuDecoder->decompressCtu(cs, ctuArea);
+#if JVET_BJUT_TS_R48
+    if(sps->m_tsSignMarginMask)
+    {
+      const auto saved=TsSignMargin::reader;
+      TsSignMargin::reader={&cabacReader,[](void *r,const TransformUnit &tu,CompID c,unsigned k,unsigned len,unsigned cls)
+      {return static_cast<CABACReader*>(r)->readDeferredSign(tu,c,k,len,cls);}};
+      try {m_pcCuDecoder->decompressCtu(cs,ctuArea);}
+      catch(...){TsSignMargin::reader=saved;throw;}
+      TsSignMargin::reader=saved;
+      cabacReader.checkDeferredSigns();
+    }
+    else
+#endif
+    {
+      m_pcCuDecoder->decompressCtu(cs,ctuArea);
+    }
 
     if (storeContexts(slice, ctuXPosInCtus, ctuYPosInCtus)) // store CABAC context to be used in next frames
     {

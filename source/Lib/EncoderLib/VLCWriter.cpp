@@ -1678,6 +1678,9 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
   sps_extension_flags[SPS_EXT__REXT] = pcSPS->m_spsRangeExtension.settingsDifferFromDefaults();
 
   sps_extension_flags[SPS_EXT__TS_INTERVAL] = pcSPS->m_tsIntervalRank;
+#if JVET_BJUT_TS_R48
+  sps_extension_flags[SPS_EXT__TS_SIGN_MARGIN] = pcSPS->m_tsSignMarginMask!=0;
+#endif
 #if JVET_BJUT_TS_R24_MODE
   sps_extension_flags[SPS_EXT__TS_GROUP_SUPPORT] = (pcSPS->m_tsSupportMask&1)!=0;
   sps_extension_flags[SPS_EXT__TS_COEFF_SUPPORT] = (pcSPS->m_tsSupportMask&2)!=0;
@@ -1714,6 +1717,12 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
       {
         switch (SPSExtensionFlagIndex(i))
         {
+#if JVET_BJUT_TS_R48
+        case SPS_EXT__TS_SIGN_MARGIN:
+          xWriteCode(48,8,"ts_sign_margin_version");
+          xWriteCode(pcSPS->m_tsSignMarginMask,2,"ts_sign_margin_components");
+          break;
+#endif
         case SPS_EXT__TS_GROUP_SUPPORT:
         case SPS_EXT__TS_COEFF_SUPPORT:
         case SPS_EXT__TS_INTERVAL:

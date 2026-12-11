@@ -82,6 +82,9 @@ public:
   uint64_t              getEstFracBits() const { return m_binEncoder.getEstFracBits(); }
   uint32_t              getNumBins() { return m_binEncoder.getNumBins(); }
   bool                  isEncoding() { return m_binEncoder.isEncoding(); }
+#if JVET_BJUT_TS_R48
+  void deferredCtuSigns(CodingStructure &cs,const UnitArea &area);
+#endif
   void                  setBinBufferActive(bool b) { m_binEncoder.setBinBufferActive(b); }
   void                  setBinBuffer(BinStoreVector *bb) { m_binEncoder.setBinBuffer(bb); }
   const BinStoreVector *getBinBuffer() const { return m_binEncoder.getBinBuffer(); }

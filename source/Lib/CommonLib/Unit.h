@@ -607,6 +607,9 @@ struct TransformUnit : public UnitArea
   uint8_t                   cbf[MAX_NUM_TBLOCKS];
   int                       lastPos[MAX_NUM_TBLOCKS];
   uint32_t                  numPredAreaSigns[MAX_NUM_TBLOCKS];
+#if JVET_BJUT_TS_R48
+  std::array<std::array<uint8_t,SIGN_PRED_MAX_NUM>,MAX_NUM_TBLOCKS> signMarginClass{};
+#endif
   std::pair<int8_t, int8_t> derivedIntraDirsLuma;
   int8_t                    derivedIntraDirChroma;
 

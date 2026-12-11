@@ -7,10 +7,10 @@ open TSPred.QuantCentroid
 
 def index (m parity : Nat) := 2*m-parity
 
-theorem first_odd {m e : Nat} (nonzero : 0<m) (valid : e≤1) :
+theorem first_odd {m e : Nat} (_nonzero : 0<m) (valid : e≤1) :
     index m e=1 ↔ m=1 ∧ e=1 := by unfold index;omega
 
-theorem first_even {m e : Nat} (nonzero : 0<m) (valid : e≤1) :
+theorem first_even {m e : Nat} (_nonzero : 0<m) (valid : e≤1) :
     index m e=2 ↔ m=1 ∧ e=0 := by unfold index;omega
 
 /-- Even the nominal zero-rate cells have different centre shifts: the zero

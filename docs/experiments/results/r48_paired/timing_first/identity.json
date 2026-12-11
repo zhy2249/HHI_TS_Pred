@@ -1,0 +1,44 @@
+{
+  "cpu": [
+    0
+  ],
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "sources": [
+    {
+      "name": "BQSquare_s96_q27",
+      "official": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+      "active": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+      "reference_stream": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+      "tested_stream": "9c90d0424f268afbd083d686c183a0da7ed47885d48149bf307057ba7e90ce87"
+    },
+    {
+      "name": "BasketballDrill_s192_q22",
+      "official": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+      "active": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+      "reference_stream": "6bf198d4acf8d4bff1a44fff5280335b99dac60c979db827bb34eaed7af943c5",
+      "tested_stream": "29d8c66bd7552c922aaf1d9d4463ff258712a6ca5bf0fade6224a44ba47209ad"
+    },
+    {
+      "name": "BQMall_s256_q32",
+      "official": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+      "active": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+      "reference_stream": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+      "tested_stream": "70173c5a60ec4248506270f94352c9c1797236ee2a6fea024f33c848cadea68b"
+    },
+    {
+      "name": "FourPeople_s352_q27",
+      "official": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+      "active": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+      "reference_stream": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+      "tested_stream": "513b2e2afa241d1b7d35ed4afebc43e2f46bfaed51f2e1a517956e9a00ce1d94"
+    },
+    {
+      "name": "Johnny_s192_q32",
+      "official": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+      "active": "254f0d962996a33582d93006ea7ec74886cf2d68751fa96ad0a3a586ea08837e",
+      "reference_stream": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+      "tested_stream": "dadebb69f97c02d9f01bee7dea235bc0b366a212063e2374dc85402a13892174"
+    }
+  ],
+  "scope": "32-picture diagnostic decode only, six balanced permutations after warmup"
+}
