@@ -1381,7 +1381,12 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
       const auto action=cctx.magnitudeActionTS(scanPos,dstCoeff);
 #endif
 #if JVET_BJUT_TS_FIXED_PREDICTOR
-      predPixel = multiAction ? TsMultiMapping::map(upAbsLevel,*multiAction) :
+      predPixel =
+#if JVET_BJUT_TS_R20
+        // Keep Current's candidate budget at the same causal quantizer state.
+        cctx.tsIntervalRank() ? TsFixedPrediction::remap(upAbsLevel, std::max(std::abs(rightPixel), std::abs(belowPixel))) :
+#endif
+        multiAction ? TsMultiMapping::map(upAbsLevel,*multiAction) :
 #else
       predPixel =
 #endif

@@ -35,6 +35,7 @@
     \brief    encoder class
 */
 #include "EncLib.h"
+#include "CommonLib/TsFixedPrediction.h"
 
 #include "EncModeCtrl.h"
 #include "AQp.h"
@@ -1811,6 +1812,7 @@ void EncLib::xInitSPS(SPS &sps)
         "sps_max_mtt_hierarchy_depth_intra_slice_chroma shall be in the range 0 to 2*(ctbLog2SizeY - log2MinCUSize)");
 
   sps.m_transformSkipEnabledFlag      = m_encCfg.m_useTransformSkip;
+  sps.m_tsIntervalRank = sps.m_transformSkipEnabledFlag && TsFixedPrediction::r20Encode();
   sps.m_log2MaxTransformSkipBlockSize = m_encCfg.m_log2MaxTransformSkipBlockSize;
   sps.m_bdpcmEnabledFlag              = m_encCfg.m_useBDPCM;
 

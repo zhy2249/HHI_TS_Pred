@@ -53,6 +53,7 @@
 #include "CommonLib/CodingStatistics.h"
 #endif
 #include "CommonLib/ProfileTierLevel.h"
+#include "CommonLib/TsFixedPrediction.h"
 
 // ====================================================================================================================
 // Protected member functions
@@ -2789,6 +2790,7 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
     parseVUI(&pcSPS->m_vuiParameters, pcSPS);
   }
 
+  pcSPS->m_tsIntervalRank = false;
   xReadFlag(uiCode, "sps_extension_present_flag");
 
   if (uiCode)
@@ -2819,6 +2821,11 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
       {
         switch (SPSExtensionFlagIndex(i))
         {
+        case SPS_EXT__TS_INTERVAL:
+          CHECK(!JVET_BJUT_TS_R20 || !pcSPS->m_transformSkipEnabledFlag || TsFixedPrediction::mode() != 1,
+                "Unsupported R20 experimental TS syntax in SPS");
+          pcSPS->m_tsIntervalRank = true;
+          break;
         case SPS_EXT__REXT:
           CHECK(bSkipTrailingExtensionBits, "Skipping trailing extension bits not supported");
           {

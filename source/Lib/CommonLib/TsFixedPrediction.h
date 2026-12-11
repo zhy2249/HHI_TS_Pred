@@ -9,6 +9,24 @@
 
 namespace TsFixedPrediction
 {
+inline bool r20Option(const char *key, bool fallback)
+{
+  const char *s = std::getenv(key);
+  if (!s) { return fallback; }
+  CHECK(std::strcmp(s, "0") && std::strcmp(s, "1"), "R20 options accept 0 or 1");
+  CHECK(!JVET_BJUT_TS_R20 && *s == '1', "R20 was not compiled into this encoder");
+  return *s == '1';
+}
+inline bool r20Encode()
+{
+  static const bool enabled = r20Option("TS_R20", JVET_BJUT_TS_R20);
+  return enabled;
+}
+inline bool r20Observe()
+{
+  static const bool enabled = r20Option("TS_R20_SHADOW", false);
+  return enabled;
+}
 inline const char *r15Name(int m)
 {
   static const char *const names[]={"r15_identity","r15_g_eq_k2","r15_g_eq_k3","r15_g_eq_k4",

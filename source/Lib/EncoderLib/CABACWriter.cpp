@@ -56,6 +56,9 @@
 #if JVET_BJUT_TS_FIXED_PREDICTOR
 #include "CommonLib/TsVirtualCoding.h"
 #include "CommonLib/TsR2Stats.h"
+#if JVET_BJUT_TS_R20
+#include "TsIntervalObservation.h"
+#endif
 #include "CommonLib/TsR9Quant.h"
 #endif
 #if JVET_BJUT_TS_R7_SHADOW
@@ -4034,6 +4037,28 @@ void CABACWriter::residual_codingTS(const TransformUnit &tu, CompID compID)
 
   // init coeff coding context
   CoeffCodingContext cctx(tu, compID, false, tu.cu->bdpcmMode[isLuma(compID) ? 0 : 1]);
+#if JVET_BJUT_TS_R20
+  const Ctx *checkCurrentExit = nullptr;
+  if (m_r20ReplayInterval) { cctx.setTsIntervalRankForReplay(true); }
+  if (isEncoding() && TsFixedPrediction::r20Observe() && cctx.bdpcm() == BdpcmMode::NONE &&
+      cctx.maxLog2TrDRange() == 15)
+  {
+    CHECK(cctx.tsIntervalRank(), "A paired observation must commit Current");
+    static thread_local BitEstimator_Std estimates[2];
+    for (int variant = 0; variant < 2; ++variant)
+    {
+      CABACWriter copy(estimates[variant], nullptr);
+      copy.getCtx() = getCtx();
+      copy.countWithUpdate(true);
+      copy.resetBits();
+      copy.m_r20ReplayInterval = variant != 0;
+      copy.residual_codingTS(tu, compID);
+    }
+    TsIntervalObservation::record(tu.cu->slice->m_poc, int(compID), estimates[0].getEstFracBits(),
+                                  estimates[1].getEstFracBits());
+    checkCurrentExit = &estimates[0].getCtx();
+  }
+#endif
   const TCoeff      *coeff      = tu.getCoeffs(compID).buf;
   int                maxCtxBins = (cctx.maxNumCoeff() * 7) >> 2;
   cctx.remRegBins               = maxCtxBins;
@@ -4106,6 +4131,9 @@ void CABACWriter::residual_codingTS(const TransformUnit &tu, CompID compID)
       }
     }
   }
+#if JVET_BJUT_TS_R20
+  if (checkCurrentExit) { TsIntervalObservation::compareStates(*checkCurrentExit, getCtx()); }
+#endif
 }
 
 void CABACWriter::residual_coding_subblockTS(CoeffCodingContext &cctx, const TCoeff *coeff, unsigned (&RiceBit)[8],
@@ -4204,7 +4232,12 @@ void CABACWriter::residual_coding_subblockTS(CoeffCodingContext &cctx, const TCo
     }
 #endif
     const auto action=cctx.magnitudeActionTS(scanPos,coeff);
-    return cctx.deriveModCoeff(left, above, level, disabled, action.predictor, action.protect);
+    const int coded = cctx.deriveModCoeff(left, above, level, disabled, action.predictor, action.protect);
+#if JVET_BJUT_TS_R20
+    if (m_r20ReplayInterval && !disabled && level)
+      { TsIntervalObservation::sample(std::abs(left), std::abs(above), int(level), coded); }
+#endif
+    return coded;
   };
   //===== init =====
   const int minSubPos   = cctx.maxSubPos();

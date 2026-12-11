@@ -142,6 +142,11 @@ CoeffCodingContext::CoeffCodingContext(const TransformUnit &tu, CompID component
   , m_numSignsPredArea(0)
 {
 #if JVET_BJUT_TS_FIXED_PREDICTOR
+#if JVET_BJUT_TS_R20
+  m_tsIntervalRank = tu.cu->slice->m_sps->m_tsIntervalRank && m_maxLog2TrDynamicRange == 15 &&
+                     tu.mtsIdx[component] == MtsType::SKIP && !tu.cu->slice->m_tsResidualCodingDisabledFlag &&
+                     bdpcm == BdpcmMode::NONE;
+#endif
   m_tsQp = tu.cu->qp;
   m_tsHistoryBins = (m_maxNumCoeff * 7) >> 2;
   m_tsRice = 1 + (tu.cu->slice->m_sps->m_spsRangeExtension.m_tsrcRicePresentFlag &&

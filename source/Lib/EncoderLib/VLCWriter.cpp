@@ -1677,7 +1677,7 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
 
   sps_extension_flags[SPS_EXT__REXT] = pcSPS->m_spsRangeExtension.settingsDifferFromDefaults();
 
-  // Other SPS extension flags checked here.
+  sps_extension_flags[SPS_EXT__TS_INTERVAL] = pcSPS->m_tsIntervalRank;
 
   for (int i = 0; i < NUM_SPS_EXTENSION_FLAGS; i++)
   {
@@ -1710,6 +1710,8 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
       {
         switch (SPSExtensionFlagIndex(i))
         {
+        case SPS_EXT__TS_INTERVAL:
+          break; // Presence is the entire payload.
         case SPS_EXT__REXT:
           {
             const SPSRExt &spsRangeExtension = pcSPS->m_spsRangeExtension;

@@ -253,6 +253,7 @@ struct SPS
 
   // Tool list
   bool                        m_transformSkipEnabledFlag { false };
+  bool                        m_tsIntervalRank { false };
   int                         m_log2MaxTransformSkipBlockSize { false };
   bool                        m_bdpcmEnabledFlag { false };
   bool                        m_jointCbCrEnabledFlag { false };

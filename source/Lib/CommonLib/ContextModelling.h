@@ -47,6 +47,9 @@
 #include "CodingStructure.h"
 #include "TsFixedPrediction.h"
 #if JVET_BJUT_TS_FIXED_PREDICTOR
+#if JVET_BJUT_TS_R20
+#include "TsIntervalRank.h"
+#endif
 #include "TsR4Prediction.h"
 #include "TsR5Prediction.h"
 #include "TsR6Prediction.h"
@@ -627,6 +630,10 @@ public:
     return unsigned(x>0) | (unsigned(y>0)<<1) | (unsigned(x>0 && y>0)<<2) |
            (unsigned(x>=2)<<3) | (unsigned(y>=2)<<4);
   }
+#if JVET_BJUT_TS_R20
+  bool tsIntervalRank() const { return m_tsIntervalRank; }
+  void setTsIntervalRankForReplay(bool enabled) { m_tsIntervalRank = enabled; }
+#endif
   bool tsR15Active() const { return m_tsR15Mode!=0; }
   // Fix this action BEFORE writing/testing the current RDOQ level. Only
   // finalized causal neighbours are input; the returned action is immutable.
@@ -884,6 +891,9 @@ public:
     }
     int pred1, absBelow = abs(belowPixel), absRight = abs(rightPixel);
 
+#if JVET_BJUT_TS_R20
+    if (m_tsIntervalRank && !bdpcm) { return TsIntervalRank::encode(absRight, absBelow, int(absCoeff)); }
+#endif
     int absCoeffMod = int(absCoeff);
 
     if (!bdpcm)
@@ -913,6 +923,9 @@ public:
     }
 
     int pred1, absBelow = abs(belowPixel), absRight = abs(rightPixel);
+#if JVET_BJUT_TS_R20
+    if (m_tsIntervalRank) { return TsIntervalRank::decode(absRight, absBelow, int(absCoeff)); }
+#endif
     pred1 = prediction < 0 ? std::max(absBelow, absRight) : prediction;
     if (protect) { return TsFixedPrediction::inverseRemap(int(absCoeff),{pred1,protect}); }
 
@@ -951,6 +964,9 @@ private:
   int m_tsR13EntryBins = -1; // Same-CG observation snapshot only; never used to select p.
   TsFixedPrediction::R14Config m_tsR14Config{};
   bool m_tsR14Active=false;
+#if JVET_BJUT_TS_R20
+  bool m_tsIntervalRank = false;
+#endif
   int m_tsR15Mode=0;
   int m_tsR14State=0,m_tsR14EntryState=0;
   int m_tsR14Pass1=-1,m_tsR14Pass2=-1;

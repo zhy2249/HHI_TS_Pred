@@ -69,6 +69,13 @@
 #ifndef JVET_BJUT_TS_FIXED_PREDICTOR
 #define JVET_BJUT_TS_FIXED_PREDICTOR                       1
 #endif
+// R20 experimental SPS extension. A capable decoder follows each active SPS.
+#ifndef JVET_BJUT_TS_R20
+#define JVET_BJUT_TS_R20                                    0
+#endif
+#if (JVET_BJUT_TS_R20 != 0 && JVET_BJUT_TS_R20 != 1) || (JVET_BJUT_TS_R20 && !JVET_BJUT_TS_FIXED_PREDICTOR)
+#error R20 must be zero or one and requires the TS predictor master
+#endif
 // R15 / TS-MG-STATIC-FAST-v1: 0=compile out the new decoder-only observer.
 // 1=allow TS_R15_AUDIT=1 to replay all 18 R15 methods plus existing controls
 // (MG00 Current, MG02 STATIC_EQ, MG03 STATIC_SP). This is NOT a codec MODE:
@@ -1491,6 +1498,7 @@ enum FastInterSearchMode
 enum SPSExtensionFlagIndex
 {
   SPS_EXT__REXT           = 0,
+  SPS_EXT__TS_INTERVAL    = 1,
   NUM_SPS_EXTENSION_FLAGS = 8
 };
 

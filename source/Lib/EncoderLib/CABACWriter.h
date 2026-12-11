@@ -271,6 +271,9 @@ private:
   BinEncIf        &m_binEncoder;
   OutputBitstream *m_bitstream;
   Ctx              m_testCtx;
+#if JVET_BJUT_TS_R20
+  bool m_r20ReplayInterval = false; // Set only on a private fractional estimator.
+#endif
   EncCu           *m_encCu;
   ScanElement     *m_scanOrder;
 };

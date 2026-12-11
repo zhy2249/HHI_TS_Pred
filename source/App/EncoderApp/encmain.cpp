@@ -117,6 +117,12 @@ int getProcStatusValue(const char *key)
 int main(int argc, char *argv[])
 {
   TsFixedPrediction::announce();
+  const bool interval = TsFixedPrediction::r20Encode();
+  const bool observe = TsFixedPrediction::r20Observe();
+  CHECK((interval || observe) && TsFixedPrediction::mode() != 1, "R20 requires the Current predictor profile");
+  CHECK(interval && observe, "R20 shadow must commit Current (set TS_R20=0)");
+  std::printf("TS R20 compiled=%d encoder=%d shadow=%d signal=SPS-extension-1\n",
+              JVET_BJUT_TS_R20, int(interval), int(observe));
   // print information
   fprintf(stdout, "\n");
   fprintf(stdout, "NextSoftware2: Encoder Version %s ", NX2_VERSION);
