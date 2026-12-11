@@ -603,6 +603,15 @@ struct TransformUnit : public UnitArea
   TsFixedPrediction::R9QuantTrial *tsR9Trial = nullptr; // scoped request, NOT copied
   std::array<int,MAX_NUM_TBLOCKS> tsR9EditKind{}; // diagnostic lineage only
   std::array<int,MAX_NUM_TBLOCKS> tsR9EditPos{};
+#if JVET_BJUT_TS_R19_MASK
+  struct LumaOffer
+  {
+    uint64_t key = 0;
+    double incumbent = 0, best = 0;
+    int owner = -1;
+    unsigned winner = 0, alternatives = 0;
+  } tsR19Offer;
+#endif
 #endif
   uint8_t                   cbf[MAX_NUM_TBLOCKS];
   int                       lastPos[MAX_NUM_TBLOCKS];

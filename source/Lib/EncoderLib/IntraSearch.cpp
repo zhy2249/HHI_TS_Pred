@@ -39,6 +39,7 @@
 #include "EncModeCtrl.h"
 #include "EncCfg.h"
 #include "TsR8Search.h"
+#include "TsR19Search.h"
 
 #include "CommonLib/CommonDef.h"
 #include "CommonLib/Rom.h"
@@ -4160,7 +4161,23 @@ bool IntraSearch::xRecurIntraCodingLumaQT(CodingStructure &cs, Partitioner &part
         return singleCostTmp;
       };
 #if JVET_BJUT_TS_FIXED_PREDICTOR
-      TsFixedPrediction::r8OwnerSearch(tu,COMP_Y,false,trType,*m_CABACEstimator,0,evaluate);
+#if JVET_BJUT_TS_R19_MASK
+      if (trType == MtsType::SKIP && TsR19::options().mask)
+      {
+        const auto originalBits = singleTmpFracBits;
+        const double originalLambda = m_pcTrQuant->getLambda();
+        const auto trial = [&]() {
+          singleTmpFracBits = originalBits;
+          m_pcTrQuant->setLambda(originalLambda);
+          return evaluate();
+        };
+        TsR19::search(tu, *m_CABACEstimator, 0, singleCost, m_pcRdCost->calcRdCost(0, 1), trial);
+      }
+      else
+#endif
+      {
+        TsFixedPrediction::r8OwnerSearch(tu,COMP_Y,false,trType,*m_CABACEstimator,0,evaluate);
+      }
 #else
       evaluate();
 #endif

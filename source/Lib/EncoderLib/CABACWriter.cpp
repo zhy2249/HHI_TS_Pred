@@ -38,6 +38,7 @@
 #include "CommonLib/Contexts.h"
 #include "CABACWriter.h"
 #include "CommonLib/TsR17Prefix.h"
+#include "TsR19Audit.h"
 #if JVET_BJUT_TS_FIXED_PREDICTOR
 #include "CommonLib/TsR15CodecStats.h"
 #endif
@@ -4004,6 +4005,13 @@ void CABACWriter::residual_coding_subblock(CoeffCodingContext &cctx, const TCoef
 
 void CABACWriter::residual_codingTS(const TransformUnit &tu, CompID compID)
 {
+#if JVET_BJUT_TS_R19_MASK
+  if (isEncoding() && compID == COMP_Y && tu.cu->getBdpcmMode(compID) == BdpcmMode::NONE &&
+      TsR19::options().report)
+  {
+    TsR19::audit().add(tu, true);
+  }
+#endif
 #if JVET_BJUT_TS_FIXED_PREDICTOR
   if(isEncoding() && TsFixedPrediction::r9Quant(TsFixedPrediction::mode()) && tu.tsR9EditKind[compID])
   {

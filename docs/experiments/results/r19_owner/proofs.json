@@ -1,0 +1,10 @@
+{
+  "module_sha256": "4b6a1547d5ced1e9cb58bffc5b4a6266510ba3f4c8e6112e3f323f1ec22eceed",
+  "theorems": [
+    "'TSPred.R19.same_winner' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R19.initial_cost' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R19.shared_choice' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R19.protects_incumbent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R19.bounded_by_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

@@ -327,6 +327,18 @@
 #error R17 requires the TS predictor master and an exclusive compiled default
 #endif
 
+// R19: encoder-only native-RD selection among luma TS magnitude proposals.
+// Bits 1/2/4 offer identity pricing, own mapped pricing and child-aware pricing.
+#ifndef JVET_BJUT_TS_R19_MASK
+#define JVET_BJUT_TS_R19_MASK 0
+#endif
+#if JVET_BJUT_TS_R19_MASK < 0 || JVET_BJUT_TS_R19_MASK > 7
+#error Invalid TS R19 proposal mask
+#endif
+#if JVET_BJUT_TS_R19_MASK && !JVET_BJUT_TS_FIXED_PREDICTOR
+#error R19 requires the fixed predictor infrastructure
+#endif
+
 // R12 等价复杂度优化，不是新实验模式：1=动作专用评分/相同动作短路/延迟外层CF；
 // 0=原 R12 完整计算路径，供逐字节回归。两者须得到完全相同码流。
 // 不改变 R12_MODE；全部旧实验及 Current 不受影响；统计仍使用完整诊断路径。

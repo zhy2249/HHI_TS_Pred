@@ -115,9 +115,11 @@ int getProcStatusValue(const char *key)
 
 #include "CommonLib/TsFixedPrediction.h"
 #include "CommonLib/TsR16QuantBudget.h"
+#include "CommonLib/TsR19Config.h"
 int main(int argc, char *argv[])
 {
   TsFixedPrediction::announce();
+  TsR19::announce();
 #if JVET_BJUT_TS_R16_RDOQ_CF2
   std::printf("TS R16 RDOQ-CF2=1; profiles=current,r8_minimax; mode-bits=0\n");
 #endif

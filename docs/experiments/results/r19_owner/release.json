@@ -1,0 +1,38 @@
+{
+  "mask": 5,
+  "encoder": "badb2477c049cc1dd43574f00b7cf773900e99e7594994758bfe9cdb799b702d",
+  "decoder": "1f249b8fe778cbbbe797b0986cd5605b570594ad66dfc903b2e83ff923d17336",
+  "test": "f7dd49300550e80e51ca0b013a69dd5a136d7abb9beda033f8f453896e44aa3b",
+  "code": {
+    "source/App/EncoderApp/encmain.cpp": "abf05910f270561b06990b51aa30f45e7e79530fe0b5973fb330ed8374b4d2b6",
+    "source/Lib/CommonLib/QuantRDOQ.cpp": "bf56abaf2659578b8d09ba83c80c374efc5ec26bec8e1c61e69f205aa6964e11",
+    "source/Lib/CommonLib/TrQuant.cpp": "4618293044fb5ee07063b57ce742df9caa057d4a5348d7bb700d0243c94f3b8e",
+    "source/Lib/CommonLib/TsR19Config.h": "6c30bdd22cd193d17d30be6a265a98f8e364c6b6377f13ec91e2cc0db68cfa6d",
+    "source/Lib/CommonLib/TsR19Quant.h": "c9e178a68d160a6dcef294ee8e41f0d1f9d5d0fdd6ef9e0ada9efab5bd7b21fd",
+    "source/Lib/CommonLib/TsR19Trial.h": "5dbf2a4c1757f22f1c20378587263c5cec56ef04be30b8966db703893145408e",
+    "source/Lib/CommonLib/TypeDef.h": "1696b5357d154386abe4e7d2b5d77d6b56d6d3936ae722f9fc36ef1c978f54d8",
+    "source/Lib/CommonLib/Unit.cpp": "f64a2f8faba973cf666d50aa403442759d70b1a60178ac595fc6abacc46ba675",
+    "source/Lib/CommonLib/Unit.h": "dbd40a8621a7e3bd8ff52c48237da2beed83d236602e83b5813b9d98bf84b290",
+    "source/Lib/EncoderLib/BinEncoder.h": "539477e8af693a0442dc242bb63f26572b6e863152baaa65cb6a2cc7e1cba5f7",
+    "source/Lib/EncoderLib/CABACWriter.cpp": "ddad40dc708ea8d175e9fa746cdaf98db379d9dd1552155c4ff4e843d7e89593",
+    "source/Lib/EncoderLib/CABACWriter.h": "41cd29682a175ca23e5904b5cb694ebb9b445df9bba9493a1b8d601014131b89",
+    "source/Lib/EncoderLib/InterSearch.cpp": "d817e729c1fbf190ffa92c69773ec74b22edfb8ea35355f215a8856405308fd0",
+    "source/Lib/EncoderLib/IntraSearch.cpp": "6cd8f2f517dc03b29f0d629252f8fede3af88b4861bff173f9bca6a6900bf3bd",
+    "source/Lib/EncoderLib/TsR19Audit.h": "cfb24c9a3228e82757f64d3d2c70e40083b3008d15ec0a9c699e2405e84aa39f",
+    "source/Lib/EncoderLib/TsR19Search.h": "4e766253def5f60c82acc4d66067265cb3d4e1f12e1695bc47035ea4bad40b67"
+  },
+  "selection": "21f51015b5411d943c22c11cb656859ed44e4e73bc4eadc31fc674e0fbe0a0db",
+  "baseline": "57cff82d05657681e6ea644447fcb8a72bef791d",
+  "base": "d751281ccd0be522139075b43005f03fc07d824d",
+  "build_dir": "build/ts_r19_mask5",
+  "options": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DNX2_ENABLE_LINK_TIME_OPT=OFF",
+    "-DNX2_TOPLEVEL_OUTPUT_DIRS=OFF",
+    "-DNX2_BUILD_TS_TESTS=ON",
+    "-DCMAKE_CXX_FLAGS=-DJVET_BJUT_TS_R19_MASK=5"
+  ],
+  "preflight_help_status": 1,
+  "guard_rejected": "mask7",
+  "frozen_dir": "runs/ts_amp_r19/frozen/badb2477c049cc1dd43574f00b7cf773900e99e7594994758bfe9cdb799b702d"
+}

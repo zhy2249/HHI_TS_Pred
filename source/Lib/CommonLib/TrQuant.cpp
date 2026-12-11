@@ -1446,6 +1446,9 @@ void TrQuant::xQuant(TransformUnit &tu, const CompID &compID, const CCoeffBuf &p
   PROFILER_SCOPE(TP_ENABLE_TRQUANT_STAGES, g_timeProfiler, P_QUANT);
 #if JVET_BJUT_TS_FIXED_PREDICTOR
   tu.tsR9EditKind[compID]=0; tu.tsR9EditPos[compID]=-1;
+#if JVET_BJUT_TS_R19_MASK
+  if (compID == COMP_Y) { tu.tsR19Offer.owner = -1; }
+#endif
 #endif
   m_quant->quant(tu, compID, pSrc, absSum, cQP, ctx);
 }

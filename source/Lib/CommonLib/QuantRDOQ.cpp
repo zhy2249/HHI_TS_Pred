@@ -52,6 +52,9 @@
 #include "TsRateReplay.h"
 #include "TsR9Quant.h"
 #include "TsR13RdoqStats.h"
+#if JVET_BJUT_TS_R19_MASK
+#include "TsR19Quant.h"
+#endif
 #endif
 #if JVET_BJUT_TS_R7_SHADOW
 #include "TsRateRdoqStats.h"
@@ -1946,6 +1949,14 @@ void QuantRDOQ::xRateDistOptQuantTS(TransformUnit &tu, const CompID &compID, con
 #endif
   }
 
+#if JVET_BJUT_TS_R19_MASK
+  if (TsR19::activeTrial && compID == COMP_Y && isTransformSkip && m_bdpcm == BdpcmMode::NONE &&
+      !tu.cu->slice->m_tsResidualCodingDisabledFlag)
+  {
+    TsR19::finishQuantization(tu, ctx, qp, srcCoeff, dstCoeff,
+                              [&](CoeffBuf &plane) { dequant(tu, plane, compID, qp); });
+  }
+#endif
   //===== estimate last position =====
   for (int scanPos = 0; scanPos < maxNumCoeff; scanPos++)
   {

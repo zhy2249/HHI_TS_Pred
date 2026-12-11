@@ -85,6 +85,13 @@ public:
   void                  setBinBufferActive(bool b) { m_binEncoder.setBinBufferActive(b); }
   void                  setBinBuffer(BinStoreVector *bb) { m_binEncoder.setBinBuffer(bb); }
   const BinStoreVector *getBinBuffer() const { return m_binEncoder.getBinBuffer(); }
+#if JVET_BJUT_TS_R19_MASK
+  BitEstimatorBase &trialEstimator()
+  {
+    CHECK(isEncoding() || getBinBuffer(), "R19 requires an unbuffered bit estimator");
+    return static_cast<BitEstimatorBase &>(m_binEncoder);
+  }
+#endif
   void                  updateCtxs(BinStoreVector *bb) { m_binEncoder.updateCtxs(bb); }
 
 public:

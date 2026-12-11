@@ -37,6 +37,7 @@
 
 #include "InterSearch.h"
 #include "TsR8Search.h"
+#include "TsR19Search.h"
 #include "TsR13SearchDiagnostic.h"
 #include "CommonLib/TsR13PredDetail.h"
 
@@ -7883,7 +7884,26 @@ void InterSearch::xEstimateInterResidualQT(CodingStructure &cs, Partitioner &par
             return currCompCost;
           };
 #if JVET_BJUT_TS_FIXED_PREDICTOR
-          TsFixedPrediction::r8OwnerSearch(tu,compID,false,tr,*m_CABACEstimator,4,evaluate);
+#if JVET_BJUT_TS_R19_MASK
+          if (compID == COMP_Y && tr == MtsType::SKIP && TsR19::options().mask)
+          {
+            const double originalLambda = m_pcTrQuant->getLambda();
+            const auto trial = [&]() {
+              m_pcTrQuant->setLambda(originalLambda);
+              return evaluate();
+            };
+#if WCG_EXT
+            const double scale = m_pcRdCost->calcRdCost(0, 1, false);
+#else
+            const double scale = m_pcRdCost->calcRdCost(0, 1);
+#endif
+            TsR19::search(tu, *m_CABACEstimator, 4, minCost[compID], scale, trial);
+          }
+          else
+#endif
+          {
+            TsFixedPrediction::r8OwnerSearch(tu,compID,false,tr,*m_CABACEstimator,4,evaluate);
+          }
 #else
           evaluate();
 #endif

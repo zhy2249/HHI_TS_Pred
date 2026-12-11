@@ -261,6 +261,11 @@ public:
 
 public:
   void resetBits() { m_estFracBits = 0; }
+#if JVET_BJUT_TS_R19_MASK
+  struct TrialState { uint64_t bits; bool update; };
+  TrialState trialState() const { return {m_estFracBits, m_useUpdate}; }
+  void restoreTrialState(TrialState state) { m_estFracBits = state.bits; m_useUpdate = state.update; }
+#endif
 
   uint64_t getEstFracBits() const { return m_estFracBits; }
   unsigned getNumBins(unsigned ctxId) const

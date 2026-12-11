@@ -917,6 +917,9 @@ void TransformUnit::initData()
   tsR8ExtraCandidates = 0;
   tsR9Trial=nullptr;
   tsR9EditKind.fill(0); tsR9EditPos.fill(-1);
+#if JVET_BJUT_TS_R19_MASK
+  tsR19Offer.owner = -1;
+#endif
 #endif
   m_chromaResScaleInv   = 0;
   derivedIntraDirsLuma  = std::make_pair<int8_t, int8_t>(0, 1);
@@ -968,6 +971,9 @@ TransformUnit &TransformUnit::operator=(const TransformUnit &other)
     numPredAreaSigns[i] = other.numPredAreaSigns[i];
 #if JVET_BJUT_TS_FIXED_PREDICTOR
     tsR9EditKind[i]=other.tsR9EditKind[i]; tsR9EditPos[i]=other.tsR9EditPos[i];
+#if JVET_BJUT_TS_R19_MASK
+    if (i == COMP_Y) { tsR19Offer = other.tsR19Offer; }
+#endif
 #endif
   }
 
@@ -1035,6 +1041,9 @@ void TransformUnit::copyComponentFrom(const TransformUnit &other, const CompID i
   numPredAreaSigns[i]   = other.numPredAreaSigns[i];
 #if JVET_BJUT_TS_FIXED_PREDICTOR
   tsR9EditKind[i]=other.tsR9EditKind[i]; tsR9EditPos[i]=other.tsR9EditPos[i];
+#if JVET_BJUT_TS_R19_MASK
+  if (i == COMP_Y) { tsR19Offer = other.tsR19Offer; }
+#endif
 #endif
   depth                 = other.depth;
   noResidual            = other.noResidual;

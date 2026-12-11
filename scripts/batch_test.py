@@ -69,6 +69,9 @@ def _r13_observation_identity() -> dict:
     return {key: os.environ.get(key) for key in keys}
 
 
+_TS_R19_KEYS = ("TS_R19_MASK", "TS_R19_SHADOW", "TS_R19_STATS", "TS_R19_TRACE")
+
+
 def _observation_identity(mode: str | None) -> dict:
     # Preserve existing successful markers when R13 is entirely unused. Explicit
     # R13 observer requests also matter on supported Current/R2/R3/R6 controls.
@@ -79,6 +82,8 @@ def _observation_identity(mode: str | None) -> dict:
         keys = (*keys, *_TS_R14_OBSERVATION_KEYS)
     if mode in R15_MODE_NUMBERS or any(key in os.environ for key in _TS_R15_OBSERVATION_KEYS):
         keys = (*keys, *_TS_R15_OBSERVATION_KEYS)
+    if any(key in os.environ for key in _TS_R19_KEYS):
+        keys = (*keys, *_TS_R19_KEYS)
     return {key: os.environ.get(key) for key in keys}
 
 _PRESET_CFGS = {
@@ -535,6 +540,23 @@ def _r14_startup_matches(text: str, mode: str | None) -> bool:
     return False
 
 
+def _r19_encoder_matches(text: str) -> bool:
+    if not any(k in os.environ for k in _TS_R19_KEYS):
+        return True
+    match = re.search(r"^TS R19 version=owner-lattice-v1 mask=([0-7]) compiled=([0-7]) role=(\w+) stats=([01]) syntax=current signal-bits=0$", text, re.M)
+    mask = os.environ.get("TS_R19_MASK")
+    shadow = os.environ.get("TS_R19_SHADOW", "0")
+    stats = os.environ.get("TS_R19_STATS", "0")
+    trace = os.environ.get("TS_R19_TRACE", "0")
+    if any(value not in ("0", "1") for value in (shadow, stats, trace)) or (trace == "1" and shadow != "1"):
+        return False
+    if not match:
+        return mask in (None, "0") and shadow == stats == trace == "0"
+    expected = mask if mask is not None else match[2]
+    role = "off" if expected == "0" else "shadow" if shadow == "1" else "apply"
+    return match[1] == expected and match[3] == role and match[4] == str(int(shadow == "1" or stats == "1"))
+
+
 def _r17_startup_matches(text: str, mode: str | None) -> bool:
     if mode not in R17_MODE_NUMBERS:
         return True
@@ -885,6 +907,7 @@ def _run_one(job: TestJob) -> dict:
                 or not _r15_startup_matches(enc_text, job.fixed_predictor)
                 or not _r16_startup_matches(enc_text, job.fixed_predictor)
                 or not _r17_startup_matches(enc_text, job.fixed_predictor)
+                or not _r19_encoder_matches(enc_text)
                 or not job.bitstream.is_file() or job.bitstream.stat().st_size == 0
                 or not result.get("encoded_frames")
                 or (job.frames and result.get("encoded_frames") != job.frames)):

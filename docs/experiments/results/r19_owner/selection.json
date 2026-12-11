@@ -1,0 +1,60 @@
+{
+  "rule": "minimum number of extra distinct coefficient planes among masks containing 4 with >=95% of the full-bank saving on both materials and both populations",
+  "chosen": 5,
+  "decision_rows": [
+    {
+      "mask": 4,
+      "extra_planes": 467266,
+      "trials": 3740835,
+      "minimum_fraction": 0.7326688405826625,
+      "passes": false,
+      "fractions": {
+        "BasketballPass_eligible": 0.9186009101720309,
+        "BasketballPass_issued": 0.7326688405826625,
+        "BQSquare_eligible": 0.8955504084263469,
+        "BQSquare_issued": 0.856896489915777
+      }
+    },
+    {
+      "mask": 5,
+      "extra_planes": 750403,
+      "trials": 3740835,
+      "minimum_fraction": 0.9909977442052366,
+      "passes": true,
+      "fractions": {
+        "BasketballPass_eligible": 0.9909977442052366,
+        "BasketballPass_issued": 1.0,
+        "BQSquare_eligible": 0.9926245175269203,
+        "BQSquare_issued": 0.997088997797429
+      }
+    },
+    {
+      "mask": 6,
+      "extra_planes": 600863,
+      "trials": 3740835,
+      "minimum_fraction": 0.7326688405826625,
+      "passes": false,
+      "fractions": {
+        "BasketballPass_eligible": 0.9480720239107889,
+        "BasketballPass_issued": 0.7326688405826625,
+        "BQSquare_eligible": 0.926874868671506,
+        "BQSquare_issued": 0.9207445391469499
+      }
+    },
+    {
+      "mask": 7,
+      "extra_planes": 828649,
+      "trials": 3740835,
+      "minimum_fraction": 1.0,
+      "passes": true,
+      "fractions": {
+        "BasketballPass_eligible": 1.0,
+        "BasketballPass_issued": 1.0,
+        "BQSquare_eligible": 1.0,
+        "BQSquare_issued": 1.0
+      }
+    }
+  ],
+  "panel": "7363032df1eae7573540c627a6a5cf18867bc5c92c0f983fcd1c398e14e4ea3c",
+  "source_table": "31a236a5e94991564b8a812ebe22f7b0cdef33849f692fffee5ffeade3ce8fad"
+}
