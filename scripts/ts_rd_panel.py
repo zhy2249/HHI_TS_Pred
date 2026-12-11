@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Run one reusable 32-picture reference window from the retrained LBeu panel."""
+import argparse
+import fcntl
+from pathlib import Path
+import re
+
+from ts_r20_window import ROOT, SITE, run_arm
+
+# Freeze sequences and offsets before reading any new reference statistics.
+PANEL = {
+    'PartyScene': ('C', 96), 'Johnny': ('E', 192),
+    'BQMall': ('C', 256), 'FourPeople': ('E', 352),
+    'BasketballDrill': ('C', 192), 'RaceHorsesC': ('C', 128), 'KristenAndSara': ('E', 256),
+}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('sequence', choices=PANEL)
+    p.add_argument('--qp', type=int, required=True, choices=(22,27,32,37))
+    p.add_argument('--videos', type=Path, required=True, help='parent of classC and classE')
+    p.add_argument('--bin', type=Path, required=True, help='verified, independent retrained reference pair')
+    p.add_argument('--out', type=Path, default=ROOT/'runs/ts_rd_reference')
+    args = p.parse_args()
+    args.role = 'reference'
+    cls,start = PANEL[args.sequence]
+    configs = [SITE/'cfg/encoder_lowdelay_nx2High.cfg', SITE/'cfg/per-sequence'/f'{args.sequence}.cfg']
+    settings = dict(re.findall(r'^\s*(\w+)\s*:\s*([^#\r\n]+)', configs[1].read_text(), re.M))
+    src = (args.videos/('class'+cls)/settings['InputFile'].strip()).resolve()
+    width,height = int(settings['SourceWidth']),int(settings['SourceHeight'])
+    if int(settings['InputBitDepth']) != 8 or int(settings['InputChromaFormat']) != 420 or start+32>int(settings['FramesToBeEncoded']):
+        raise ValueError('unexpected input format or interval')
+    enc,dec = [(args.bin/name).resolve() for name in ('EncoderApp','DecoderApp')]
+    case = args.out.resolve()/f'{args.sequence}_s{start}_q{args.qp}'/'reference'
+    case.mkdir(parents=True,exist_ok=True)
+    with (case/'.running').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        run_arm(args,start,src,configs,enc,dec,case,width=width,height=height,timeout=7200)
+
+
+if __name__ == '__main__':
+    main()

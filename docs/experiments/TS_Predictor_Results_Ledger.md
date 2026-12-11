@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-11 · R22 分解和 R23 同轨固定 q
+
+BasketballPass、BQSquare，LBeu QP27，96–127 帧。R22 对两个已登记 R20 代价给出完整归因，59 个 POC/分量单元等于先前原生 Writer。R23 的 ΔJ/λ 分别为 +24.366 和 −30.048 等效比特。全帧 BD-Rate、正式复杂度待验证。[整数分解](results/r22_attribution/development/attribution.csv) · [分层 J](results/r23_nonempty/development/points.csv)
+
 ## 2026-12-11 · 重训练 Current 上的 R20 / R21 局部诊断
 
 LBeu，BasketballPass 和 BQSquare，96–127 帧、QP27。R20 固定 q 的 ΔJ/λ 分别为 +19.7422 和 +15.1636 个等效比特。R21 的奇偶后缀费用节省上界分别为 4.8813 和 40.9106 个比特。R20 另有一个 32 帧启用码流的功能点。两轮的全帧 Y/U/V、6:1:1 BD-Rate 和正式复杂度均未测。[逐图 J 及分量](results/r20_interval/development/grouped.csv) · [上界及原始分母](results/r21_parity/development/points.csv)

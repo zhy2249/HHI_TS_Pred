@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R22 整数归因](r22_attribution/development/attribution.csv) · [R23 首占用实测与概率校准](r23_nonempty/development/points.csv)
+
 - [重训练 Current 上的 R20 固定 q 同入口 J](r20_interval/development/grouped.csv) · [原生程序与模型核验](r20_interval/verification.json)
 - [R21 逐点奇偶预算上界](r21_parity/development/points.csv) · [有限差分与来源](r21_parity/development/identity.json)
 

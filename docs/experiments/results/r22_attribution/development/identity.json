@@ -1,0 +1,28 @@
+{
+  "points": [
+    {
+      "sequence": "BasketballPass",
+      "start": 96,
+      "qp": 27,
+      "stream": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+      "decoder": "38ca726ae018f2459a2d29df5881efff446f372958ea5d98f39d4b80a4e8701b",
+      "raw": "5ac54e830106d5ce3b045ca229ece9bfa636c6c7e83d1dbb58fde21f8c11deb7",
+      "decoded": "162fa43bbe86d117d21264b4d3981f8397053df68fbc50f8b1b6b9b92bcaa25d",
+      "pictures": 32
+    },
+    {
+      "sequence": "BQSquare",
+      "start": 96,
+      "qp": 27,
+      "stream": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+      "decoder": "38ca726ae018f2459a2d29df5881efff446f372958ea5d98f39d4b80a4e8701b",
+      "raw": "6cd46d033d59573669a967c27e2586f5f2b9fd5060ee2d3af818fface85dbd21",
+      "decoded": "a46fe28cc4263dc3d025ab0586e457d7acadfd23b425ec66723342ca62757065",
+      "pictures": 32
+    }
+  ],
+  "scale": 32768,
+  "writer_cells_matched": 59,
+  "frozen_parent_price": "actual TU entrance",
+  "crossed_cells": "diagnostic fixed pass boundaries"
+}

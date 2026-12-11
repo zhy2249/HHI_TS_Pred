@@ -58,8 +58,8 @@ def main():
         run_arm(args, start, src, configs, enc, dec, case)
 
 
-def run_arm(args, start, src, configs, enc, dec, case):
-    if src.stat().st_size < (start+32)*416*240*3//2:
+def run_arm(args, start, src, configs, enc, dec, case, *, width=416, height=240, timeout=2100):
+    if src.stat().st_size < (start+32)*width*height*3//2:
         raise ValueError(f'truncated input {src}')
     identity = {str(path): sha(path) for path in (src, *configs, enc, dec)}
     upstream = {ref: git('rev-parse', ref) for ref in (RETRAINED, 'origin/'+RETRAINED)}
@@ -99,7 +99,7 @@ def run_arm(args, start, src, configs, enc, dec, case):
     (out/'plan.json').write_text(json.dumps(record,indent=2,ensure_ascii=False)+'\n')
     for cmd, name in ((encode,'encode'),(decode,'decode')):
         with (out/f'{name}.log').open('xb') as f, (out/f'{name}.stderr').open('xb') as err:
-            subprocess.run(cmd,cwd=SITE,env=env,stdout=f,stderr=err,timeout=2100,check=True)
+            subprocess.run(cmd,cwd=SITE,env=env,stdout=f,stderr=err,timeout=timeout,check=True)
     frames, _ = check_log(out/'encode.log',32,False,args.role!='reference')
     read, _ = check_log(out/'decode.log',32,True,args.role!='reference')
     if frames != read:

@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [R22 从局部 J 到整段的归因](TS_Predictor_R22_J_Attribution.md) · [R23 非空条件概率与末位校准](TS_Predictor_R23_Nonempty.md)
+
 - [R20 解码端幅度秩、重训练锚点及 J 验收](TS_Predictor_R20_Interval_Rank.md) · [R21 奇偶重排可达上界](TS_Predictor_R21_Parity_Bound.md)
 
 这里存放项目维护的 TS predictor 实验文档。文件名和实验编号保持不变，便于沿用历史引用。
