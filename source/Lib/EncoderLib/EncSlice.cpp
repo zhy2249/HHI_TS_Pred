@@ -36,6 +36,9 @@
 */
 
 #include "EncSlice.h"
+#if JVET_BJUT_TS_R79
+#include "CommonLib/TsPictureSignChoice.h"
+#endif
 #if JVET_BJUT_TS_R66
 #include "CommonLib/TsTemporal.h"
 #endif
@@ -371,6 +374,9 @@ void EncSlice::initEncSlice(Picture *pic, const int pocLast, const int pocCurr, 
     picHeader->m_picOutputFlag = true;
   }
   rpcSlice->m_poc = pocCurr;
+#if JVET_BJUT_TS_R79
+  if(pic->m_cs->sps->m_tsPictureSignChoice)rpcSlice->m_tsUseRelativeSign=TsPictureSignChoice::encoderChoice(pocCurr);
+#endif
 
   if (m_encCfg->m_costMode != COST_LOSSLESS_CODING)
   {

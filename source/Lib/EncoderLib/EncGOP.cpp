@@ -4726,6 +4726,9 @@ void EncGOP::compressGOP(int pocLast, int numPicRcvd, PicList &rcListPic, std::l
         // Write current NALU (b) Update an write buffered NALU at approproate location in NALU list.
         bool naluAlignedWrittenToList =
           false;   // used to ensure current NALU is not written more than once to the NALU list.
+#if JVET_BJUT_TS_R79
+        if(pcSlice->m_sps->m_tsPictureSignChoice)nalu.m_bitstream.write(unsigned(pcSlice->m_tsUseRelativeSign),1);
+#endif
         xAttachSliceDataToNalUnit(nalu, pcBitstreamRedirect);
         accessUnit.push_back(new NALUnitEBSP(nalu));
         actualTotalBits += uint32_t(accessUnit.back()->m_nalUnitData.str().size()) * 8;

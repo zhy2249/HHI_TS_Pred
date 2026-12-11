@@ -70,6 +70,9 @@
 #define JVET_BJUT_TS_FIXED_PREDICTOR                       1
 #endif
 // R24 entropy-only TS correction. Group / coefficient bits are independently signalled in the SPS.
+#ifndef JVET_BJUT_TS_R79
+#define JVET_BJUT_TS_R79 0
+#endif
 #ifndef JVET_BJUT_TS_R74_IMPL
 #define JVET_BJUT_TS_R74_IMPL 0
 #endif
@@ -114,6 +117,9 @@
 #endif
 #ifndef JVET_BJUT_TS_R48
 #define JVET_BJUT_TS_R48 0
+#endif
+#if JVET_BJUT_TS_R79 && !JVET_BJUT_TS_R72
+#error "R79 requires both R69 and R72 sign models"
 #endif
 #if JVET_BJUT_TS_R72 && (!JVET_BJUT_TS_R69 || !JVET_BJUT_TS_R56)
 #error "R72 requires R69 temporal syntax and R56 probability tables"

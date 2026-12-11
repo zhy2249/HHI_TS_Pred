@@ -2797,6 +2797,9 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
   pcSPS->m_tsOnlineSkip=false;
 #if JVET_BJUT_TS_R72
   pcSPS->m_tsRelativeSign=false;
+#if JVET_BJUT_TS_R79
+  pcSPS->m_tsPictureSignChoice=false;
+#endif
 #endif
 #endif
 #endif
@@ -2855,7 +2858,12 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
 #if JVET_BJUT_TS_R69
 #if JVET_BJUT_TS_R72
           pcSPS->m_tsRelativeSign=uiCode==72;
+#if JVET_BJUT_TS_R79
+          pcSPS->m_tsPictureSignChoice=uiCode==79;
+          pcSPS->m_tsOnlineSkip=uiCode==69 || uiCode==72 || pcSPS->m_tsPictureSignChoice;
+#else
           pcSPS->m_tsOnlineSkip=uiCode==69 || uiCode==72;
+#endif
           if(uiCode==66 || pcSPS->m_tsOnlineSkip){
 #else
           pcSPS->m_tsOnlineSkip=uiCode==69;
@@ -2866,6 +2874,9 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
 #endif
             xReadCode(3,uiCode,"ts_temporal_tools");
             CHECK(!uiCode,"Empty temporal SPS mask");
+#if JVET_BJUT_TS_R79
+            CHECK(pcSPS->m_tsPictureSignChoice && uiCode!=7,"incomplete R79 SPS mask");
+#endif
             pcSPS->m_tsTemporalMask=uiCode;
             pcSPS->m_tsSignMarginMask=(uiCode&1)?3:0;
             break;
@@ -5436,6 +5447,13 @@ void HLSyntaxReader::parseSliceHeader(Slice *pcSlice, PicHeader *picHeader, Para
     }
   }
 
+#if JVET_BJUT_TS_R79
+  if(sps->m_tsPictureSignChoice){
+    xReadFlag(uiCode,"ts_slice_relative_sign_flag");
+    pcSlice->m_tsUseRelativeSign=uiCode!=0;
+    if(std::getenv("TS_R79_REPORT"))std::fprintf(stderr,"R79_SLICE %d %u\n",pcSlice->m_poc,uiCode);
+  }
+#endif
 #if RExt__DECODER_DEBUG_BIT_STATISTICS
   CodingStatistics::IncrementStatisticEP(STATS__BYTE_ALIGNMENT_BITS, m_pcBitstream->readByteAlignment(), 0);
 #else

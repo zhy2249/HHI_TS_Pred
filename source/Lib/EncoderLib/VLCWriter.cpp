@@ -1729,7 +1729,11 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
           if(pcSPS->m_tsTemporalMask){
 #if JVET_BJUT_TS_R69
 #if JVET_BJUT_TS_R72
+#if JVET_BJUT_TS_R79
+            xWriteCode(pcSPS->m_tsPictureSignChoice?79:pcSPS->m_tsRelativeSign?72:pcSPS->m_tsOnlineSkip?69:66,8,"ts_temporal_version");
+#else
             xWriteCode(pcSPS->m_tsRelativeSign?72:pcSPS->m_tsOnlineSkip?69:66,8,"ts_temporal_version");
+#endif
 #else
             xWriteCode(pcSPS->m_tsOnlineSkip?69:66,8,"ts_temporal_version");
 #endif

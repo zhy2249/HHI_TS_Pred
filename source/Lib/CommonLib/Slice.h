@@ -617,6 +617,9 @@ struct Slice
   bool        m_pictureHeaderInSliceHeader { false };
   uint32_t    m_nuhLayerId { 0 };   ///< Nal unit layer id
   SliceType   m_eSliceType { I_SLICE };
+#if JVET_BJUT_TS_R79
+  bool        m_tsUseRelativeSign { false };
+#endif
   bool        m_noOutputOfPriorPicsFlag { false };   //!< no output of prior pictures flag
   int         m_iSliceQp { 0 };
   int         m_iSliceQpBase { 0 };

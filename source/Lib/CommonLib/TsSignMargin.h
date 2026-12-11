@@ -14,6 +14,9 @@ namespace TsSignMargin
 inline bool relative(const TransformUnit &tu)
 {
 #if JVET_BJUT_TS_R72
+#if JVET_BJUT_TS_R79
+  if(tu.cs->sps->m_tsPictureSignChoice)return tu.cu->slice->m_tsUseRelativeSign;
+#endif
   return tu.cs->sps->m_tsRelativeSign;
 #else
   (void)tu;return false;

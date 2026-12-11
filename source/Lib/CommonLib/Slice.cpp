@@ -223,6 +223,9 @@ Slice::~Slice() { m_sliceMap.initSliceMap(); }
 
 void Slice::initSlice()
 {
+#if JVET_BJUT_TS_R79
+  m_tsUseRelativeSign=false;
+#endif
   for (uint32_t i = 0; i < NUM_RPL01; i++)
   {
     m_numRefIdx[i] = 0;
@@ -1085,6 +1088,9 @@ void Slice::copySliceInfo(Slice *pSrc, bool cpyAlmostAll)
   m_poc                              = pSrc->m_poc;
   m_eNalUnitType                     = pSrc->m_eNalUnitType;
   m_eSliceType                       = pSrc->m_eSliceType;
+#if JVET_BJUT_TS_R79
+  m_tsUseRelativeSign=pSrc->m_tsUseRelativeSign;
+#endif
   m_iSliceQp                         = pSrc->m_iSliceQp;
   m_iSliceQpBase                     = pSrc->m_iSliceQpBase;
   m_chromaQpAdjEnabled               = pSrc->m_chromaQpAdjEnabled;

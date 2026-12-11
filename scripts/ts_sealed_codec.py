@@ -35,12 +35,12 @@ def audit_incomplete_objects(build,work):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--revision',required=True);p.add_argument('--work',required=True,type=Path)
-    p.add_argument('--version',type=int,choices=(66,69,72),required=True);p.add_argument('--layout',type=int,choices=range(4),default=0)
+    p.add_argument('--version',type=int,choices=(66,69,72,79),required=True);p.add_argument('--layout',type=int,choices=range(4),default=0)
     p.add_argument('--historical-off',action='store_true',help='compile out the earlier selectable TS research family; temporal tools remain separately selected')
     p.add_argument('--temporal-impl',type=int,choices=range(4),default=0)
     p.add_argument('--jobs',type=int,choices=range(1,7),default=1);a=p.parse_args();w=a.work.resolve();w.mkdir(parents=True,exist_ok=True)
     rev=git('rev-parse','--verify',a.revision+'^{commit}');src=w/'source-tree';build=w/'build';tar=w/'source.tar'
-    features=[f'-DJVET_BJUT_TS_R{v}=1' for v in (48,56,66,69,72) if v<=a.version]
+    features=[f'-DJVET_BJUT_TS_R{v}=1' for v in (48,56,66,69,72,79) if v<=a.version]
     if a.layout:features.append(f'-DJVET_BJUT_TS_R73_LAYOUT={a.layout}')
     if a.historical_off:features.append('-DJVET_BJUT_TS_FIXED_PREDICTOR=0')
     if a.temporal_impl:features.append(f'-DJVET_BJUT_TS_R74_IMPL={a.temporal_impl}')

@@ -263,6 +263,9 @@ struct SPS
   bool                        m_tsOnlineSkip { false };
 #if JVET_BJUT_TS_R72
   bool                        m_tsRelativeSign { false };
+#if JVET_BJUT_TS_R79
+  bool                        m_tsPictureSignChoice { false };
+#endif
 #endif
 #endif
 #endif

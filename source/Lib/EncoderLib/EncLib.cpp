@@ -1839,6 +1839,12 @@ void EncLib::xInitSPS(SPS &sps)
   CHECK(relativeMask && sps.m_tsTemporalMask,"select one temporal syntax version");
   sps.m_tsRelativeSign=relativeMask!=0;
   if(relativeMask){sps.m_tsOnlineSkip=true;sps.m_tsTemporalMask=relativeMask;}
+#if JVET_BJUT_TS_R79
+  const unsigned pictureMask=TsTemporal::encodeMask("TS_R79_MODE");
+  CHECK(pictureMask && (pictureMask!=7 || sps.m_tsTemporalMask),"R79 selects all three tools and one sign selector");
+  sps.m_tsPictureSignChoice=pictureMask!=0;
+  if(pictureMask){sps.m_tsOnlineSkip=true;sps.m_tsTemporalMask=pictureMask;}
+#endif
 #endif
 #endif
   if(sps.m_tsTemporalMask){

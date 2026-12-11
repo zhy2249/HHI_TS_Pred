@@ -93,6 +93,7 @@ def main():
         n69=sum(1 for r in rows if r['choice']==0)
         f=d/'native_headers.txt';publish(f,'\n'.join(cert)+'\n')
         proof=subprocess.check_output(['lake','env','lean','--run','CheckPictureSelector.lean',str(f)],cwd=ROOT/'lean',text=True).strip()
+        publish(d/'choices.txt','\n'.join(str(x['choice']) for x in rows)+'\n')
         points.append(dict(name=n,frames=frames,picture_bits=den,choose_joint=n69,choose_relative=frames-n69,header_grows=sum(r['alignment_zeros']==0 for r in rows),
             anchor_file_bytes=qsize,R69_bits=8*(costs[0]-qsize),R72_bits=8*(costs[1]-qsize),R69_fixed_paid=8*(len(fixed[0])-qsize),
             R72_fixed_paid=8*(len(fixed[1])-qsize),selected_bits=delta,extra_vs_better_fixed_bits=8*(len(chosen)-min(costs)),
