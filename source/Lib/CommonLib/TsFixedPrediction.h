@@ -17,6 +17,18 @@ inline bool r20Option(const char *key, bool fallback)
   CHECK(!JVET_BJUT_TS_R20 && *s == '1', "R20 was not compiled into this encoder");
   return *s == '1';
 }
+inline int r24Mode()
+{
+  static const int mode=[]{
+    const char *v=std::getenv("TS_R24_MODE");
+    if (!v) { return JVET_BJUT_TS_R24_MODE; }
+    CHECK(v[0]<'0' || v[0]>'3' || v[1], "TS_R24_MODE accepts 0, 1, 2 or 3");
+    const int m=v[0]-'0';
+    CHECK(m && !JVET_BJUT_TS_R24_MODE,"R24 was not compiled into this encoder");
+    return m;
+  }();
+  return mode;
+}
 inline bool r20Encode()
 {
   static const bool enabled = r20Option("TS_R20", JVET_BJUT_TS_R20);

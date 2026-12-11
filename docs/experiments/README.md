@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [R24 赔率中心、固定重建和实际码流](TS_Predictor_R24_Odds_Center.md) · [R25 DQ 虚拟零状态](TS_Predictor_R25_DQ_Support.md) · [R26 末位幅度的因果混合](TS_Predictor_R26_Last_Magnitude.md)
+
 - [R22 从局部 J 到整段的归因](TS_Predictor_R22_J_Attribution.md) · [R23 非空条件概率与末位校准](TS_Predictor_R23_Nonempty.md)
 
 - [R20 解码端幅度秩、重训练锚点及 J 验收](TS_Predictor_R20_Interval_Rank.md) · [R21 奇偶重排可达上界](TS_Predictor_R21_Parity_Bound.md)

@@ -2791,6 +2791,9 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
   }
 
   pcSPS->m_tsIntervalRank = false;
+#if JVET_BJUT_TS_R24_MODE
+  pcSPS->m_tsSupportMask = 0;
+#endif
   xReadFlag(uiCode, "sps_extension_present_flag");
 
   if (uiCode)
@@ -2821,6 +2824,16 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
       {
         switch (SPSExtensionFlagIndex(i))
         {
+        case SPS_EXT__TS_GROUP_SUPPORT:
+        case SPS_EXT__TS_COEFF_SUPPORT:
+#if JVET_BJUT_TS_R24_MODE
+          CHECK(!pcSPS->m_transformSkipEnabledFlag || pcSPS->m_tsIntervalRank || TsFixedPrediction::mode()!=1,
+                "Incompatible R24 experimental SPS");
+          pcSPS->m_tsSupportMask |= i==SPS_EXT__TS_GROUP_SUPPORT ? 1 : 2;
+#else
+          THROW("Unsupported R24 experimental TS syntax in SPS");
+#endif
+          break;
         case SPS_EXT__TS_INTERVAL:
           CHECK(!JVET_BJUT_TS_R20 || !pcSPS->m_transformSkipEnabledFlag || TsFixedPrediction::mode() != 1,
                 "Unsupported R20 experimental TS syntax in SPS");

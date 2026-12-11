@@ -1,4 +1,4 @@
-import TSPred.NonemptySupport
+import TSPred.OddsCenter
 open TSPred.NonemptySupport
 
 structure Row where
@@ -15,16 +15,22 @@ def parse : List Nat → Option (List Row)
   | _ => none
 
 def main (args : List String) : IO Unit := do
-  let [path] := args | throw <| IO.userError "expected native Q15 witnesses"
+  let (path,mode) ← match args with
+    | [p] => pure (p,"legacy")
+    | [p,m] => pure (p,m)
+    | _ => throw <| IO.userError "expected native Q15 witnesses and mode"
+  unless ["legacy","full","center"].contains mode do throw <| IO.userError "unknown mode"
   let mut count := 0
   let mut changes := 0
   for line in (← IO.FS.readFile path).splitOn "\n" do
     if line.isEmpty then continue
     let some (_::n::hit::a::b::rest) := (line.splitOn " ").mapM String.toNat? | throw <| IO.userError "invalid record"
-    let some rows := parse rest | throw <| IO.userError "incomplete state"
+    let (reported,samples) := if mode == "legacy" then (none,rest) else (rest.head?,rest.drop 1)
+    let some rows := parse samples | throw <| IO.userError "incomplete state"
     unless rows.length == n && n >= 2 && hit < n do throw <| IO.userError "length or hit outside group"
     let ps := rows.map (fun r => representative (r.native/64))
-    let alpha := ps.getLast!
+    let alpha := if mode == "center" then TSPred.OddsCenter.center scale ps.getLast! else ps.getLast!
+    unless reported.isNone || reported == some alpha do throw <| IO.userError "wrong terminal tilt"
     let mut ca := 0
     let mut cb := 0
     for (r,i) in rows.zipIdx do

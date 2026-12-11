@@ -1678,6 +1678,10 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
   sps_extension_flags[SPS_EXT__REXT] = pcSPS->m_spsRangeExtension.settingsDifferFromDefaults();
 
   sps_extension_flags[SPS_EXT__TS_INTERVAL] = pcSPS->m_tsIntervalRank;
+#if JVET_BJUT_TS_R24_MODE
+  sps_extension_flags[SPS_EXT__TS_GROUP_SUPPORT] = (pcSPS->m_tsSupportMask&1)!=0;
+  sps_extension_flags[SPS_EXT__TS_COEFF_SUPPORT] = (pcSPS->m_tsSupportMask&2)!=0;
+#endif
 
   for (int i = 0; i < NUM_SPS_EXTENSION_FLAGS; i++)
   {
@@ -1710,6 +1714,8 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
       {
         switch (SPSExtensionFlagIndex(i))
         {
+        case SPS_EXT__TS_GROUP_SUPPORT:
+        case SPS_EXT__TS_COEFF_SUPPORT:
         case SPS_EXT__TS_INTERVAL:
           break; // Presence is the entire payload.
         case SPS_EXT__REXT:

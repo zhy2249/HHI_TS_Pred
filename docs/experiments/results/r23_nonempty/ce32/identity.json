@@ -1,0 +1,24 @@
+[
+  {
+    "sequence": "Johnny",
+    "start": 192,
+    "qp": 32,
+    "method": "R23",
+    "stream": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "binary": "c63f8e9b00e776358b47ea24bce2b315c426e478d8b62f7f13171360aeb8336b",
+    "source": "c645ef23ade7fb2493d2139db7fea8c2c3248799a5d5f9687fb9d64e3b3e557c",
+    "trace": "a366a8aceefc3fca7ff5c51a9bb0e36e35d6b77ec852389f961ce6af86639b27",
+    "lean": "exact_groups=13 changed_emitted_bins=113"
+  },
+  {
+    "sequence": "BQMall",
+    "start": 256,
+    "qp": 32,
+    "method": "R23",
+    "stream": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "binary": "c63f8e9b00e776358b47ea24bce2b315c426e478d8b62f7f13171360aeb8336b",
+    "source": "c645ef23ade7fb2493d2139db7fea8c2c3248799a5d5f9687fb9d64e3b3e557c",
+    "trace": "52051f841f85357ca4f423dffa712dc673a3d914c9d43577c660c3e12e4d01d0",
+    "lean": "exact_groups=42 changed_emitted_bins=252"
+  }
+]

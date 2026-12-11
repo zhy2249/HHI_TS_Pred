@@ -1,0 +1,56 @@
+[
+  {
+    "sequence": "BasketballPass",
+    "start": 96,
+    "qp": 27,
+    "lean": "DQ_witnesses=24 same_context=7",
+    "decoder": "40b174c05cc2def7dd89f77d45af083b6ba8d8e447f0a432f8aa22c88ce2e4a1",
+    "stream": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "trace": "3391d1250b981a761db64865ec02fda31d36da80892234df2e8ed35bcb6d4a1e"
+  },
+  {
+    "sequence": "BQSquare",
+    "start": 96,
+    "qp": 27,
+    "lean": "DQ_witnesses=15 same_context=4",
+    "decoder": "40b174c05cc2def7dd89f77d45af083b6ba8d8e447f0a432f8aa22c88ce2e4a1",
+    "stream": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "trace": "1ee0f9fa1b2b2ab9b2cef864d950465f5f471ce42b0c79f4989ca838b234513e"
+  },
+  {
+    "sequence": "Johnny",
+    "start": 192,
+    "qp": 32,
+    "lean": "DQ_witnesses=20 same_context=6",
+    "decoder": "40b174c05cc2def7dd89f77d45af083b6ba8d8e447f0a432f8aa22c88ce2e4a1",
+    "stream": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "trace": "a24c3daf10afc7e953c131a24afad39aa89b232e31321165b88b4ee264eb859e"
+  },
+  {
+    "sequence": "BQMall",
+    "start": 256,
+    "qp": 32,
+    "lean": "DQ_witnesses=32 same_context=13",
+    "decoder": "40b174c05cc2def7dd89f77d45af083b6ba8d8e447f0a432f8aa22c88ce2e4a1",
+    "stream": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "trace": "6d061edd9c26c0133229001a795c12a6918766aded6d8046215ece65b3de145c"
+  },
+  {
+    "sequence": "FourPeople",
+    "start": 352,
+    "qp": 27,
+    "lean": "DQ_witnesses=37 same_context=14",
+    "decoder": "40b174c05cc2def7dd89f77d45af083b6ba8d8e447f0a432f8aa22c88ce2e4a1",
+    "stream": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "trace": "498cfcadbb3cfba2c16716c86097f7e61b24585a4a0d0e50a0d8d3033781d325"
+  },
+  {
+    "sequence": "KristenAndSara",
+    "start": 256,
+    "qp": 37,
+    "lean": "DQ_witnesses=19 same_context=8",
+    "decoder": "40b174c05cc2def7dd89f77d45af083b6ba8d8e447f0a432f8aa22c88ce2e4a1",
+    "stream": "edc9d1acc2ee702c4dc1568e5d1a3557ed2d12bad70bf611a96d523ae359e259",
+    "trace": "cb48bcce20a94742f7bda36e0b1505cdb86c97248a5b46ef7e1179d4d5188da5"
+  }
+]

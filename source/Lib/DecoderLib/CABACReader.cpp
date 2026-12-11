@@ -4471,6 +4471,15 @@ void CABACReader::residual_codingTS(TransformUnit &tu, CompID compID)
   TCoeff            *coeff      = tu.getCoeffs(compID).buf;
   int                maxCtxBins = (cctx.maxNumCoeff() * 7) >> 2;
   cctx.remRegBins               = maxCtxBins;
+#if JVET_BJUT_TS_R24_MODE
+  TsNonemptySupport::TuState support;
+  if (tu.cs->sps->m_tsSupportMask && cctx.bdpcm()==BdpcmMode::NONE && cctx.maxLog2TrDRange()==15)
+  {
+    support.start(tu.cs->sps->m_tsSupportMask,CoeffCodingContext::getSwitchCondition(*tu.cu,toChannelType(compID)),
+                  cctx.lastSubSet()+1,getCtx());
+    cctx.tsSupport=&support;
+  }
+#endif
 
   for (int subSetId = 0; subSetId <= (cctx.maxNumCoeff() - 1) >> cctx.log2CGSize(); subSetId++)
   {
@@ -4530,12 +4539,20 @@ void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *c
   int       nextSigPos  = firstSigPos;
   unsigned  signPattern = 0;
 
+#if JVET_BJUT_TS_R24_MODE
+  auto *groupSupport=cctx.tsSupport ? &cctx.tsSupport->groups : nullptr;
+  const int groupIndex=cctx.minSubPos()>>cctx.log2CGSize();
+#endif
   //===== decode significant_coeffgroup_flag =====
   RExt__DECODER_DEBUG_BIT_STATISTICS_SET(ctype_group);
   bool sigGroup = cctx.isLastSubSet() && cctx.noneSigGroup();
   if (!sigGroup)
   {
+#if JVET_BJUT_TS_R24_MODE
+    sigGroup = TsNonemptySupport::read(m_binDecoder,groupSupport,groupIndex,cctx.sigGroupCtxId(true));
+#else
     sigGroup = m_binDecoder.decodeBin(cctx.sigGroupCtxId(true));
+#endif
     DTRACE(g_trace_ctx, D_SYNTAX_RESI, "ts_sigGroup() bin=%d ctx=%d\n", sigGroup, cctx.sigGroupCtxId());
   }
   if (sigGroup)
@@ -4548,6 +4565,12 @@ void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *c
   }
 
   //===== decode absolute values =====
+#if JVET_BJUT_TS_R24_MODE
+  TsNonemptySupport::Distribution coeffSupport;
+  if(cctx.tsSupport && (cctx.tsSupport->mask&2))
+    TsNonemptySupport::coefficientPath(coeffSupport,cctx,coeff,cctx.tsSupport->switched,getCtx(),
+                                      cctx.remRegBins,TsNonemptySupport::Strength::OddsCenter);
+#endif
   const int inferSigPos = minSubPos;
   int       numNonZero  = 0;
   int       sigBlkPos[1 << MLS_CG_SIZE];
@@ -4562,7 +4585,11 @@ void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *c
     {
       RExt__DECODER_DEBUG_BIT_STATISTICS_SET(ctype_map);
       const unsigned sigCtxId = cctx.sigCtxIdAbsTS(nextSigPos, coeff);
+#if JVET_BJUT_TS_R24_MODE
+      sigFlag = TsNonemptySupport::read(m_binDecoder,&coeffSupport,nextSigPos-firstSigPos,sigCtxId);
+#else
       sigFlag                 = m_binDecoder.decodeBin(sigCtxId);
+#endif
       DTRACE(g_trace_ctx, D_SYNTAX_RESI, "ts_sig_bin() bin=%d ctx=%d\n", sigFlag, sigCtxId);
       cctx.remRegBins--;
     }

@@ -8,6 +8,11 @@
 namespace TsR23
 {
 using TsNonemptySupport::Distribution;
+#ifdef TS_R24_ODDS_CENTER
+constexpr auto strength=TsNonemptySupport::Strength::OddsCenter;
+#else
+constexpr auto strength=TsNonemptySupport::Strength::Full;
+#endif
 struct Totals
 {
   uint64_t groups=0,last=0,bins=0,changed=0,a=0,b=0;
@@ -37,7 +42,7 @@ struct Prefix
 {
   Distribution path;
   bool done=true;
-  unsigned a=0,b=0,changed=0;
+  unsigned a=0,b=0,changed=0,scope=0;
   void reset() { done=path.size==0; a=b=changed=0; }
   void check(int i,unsigned id,const Ctx &ctx) const
   {
@@ -45,6 +50,10 @@ struct Prefix
     const auto &live=static_cast<const CtxStore<BinProbModel_Std> &>(ctx)[id];
     CHECK(i<0 || i>=path.size || id!=path.base+path.slot[i] || live.state()!=path.nativeState[i] ||
           live.estFracBits(0)!=Distribution::price(path.nativeState[i],false),"R23 all-zero state or slot mismatch");
+#ifdef TS_RD_RECODE
+    if(i+1<path.size && path.nativeState[i]!=path.adjustedState[i])
+      TsWire::trace.offer(scope,id,path.nativeState[i],path.adjustedState[i]);
+#endif
   }
   void accept(int i,bool bit,int level)
   {
@@ -60,7 +69,7 @@ struct Prefix
     done=true;
     double lastMass=1.;
     for(int j=0;j<path.size-1;++j) { lastMass*=1.-double(Distribution::unit(path.nativeState[j]))/32768; }
-    const double alpha=double(Distribution::unit(path.nativeState[path.size-1]))/32768;
+    const double alpha=double(path.terminal)/32768;
     const double z=1.-(1.-alpha)*lastMass;
     auto &v=results.cells[{results.comp,level,path.size}];
     ++v.groups;v.last+=end;v.bins+=end?i:i+1;v.changed+=changed;v.a+=a;v.b+=b;
@@ -70,7 +79,7 @@ struct Prefix
     if(samples<12)
     {
       ++samples;
-      std::fprintf(stderr,"R23_V %d %d %d %u %u",level,path.size,i,a,b);
+      std::fprintf(stderr,"R23_V %d %d %d %u %u %u",level,path.size,i,a,b,path.terminal);
       for(int j=0;j<path.size;++j)
         std::fprintf(stderr," %d %d %u %u %u %u",int(path.nativeState[j]),int(path.adjustedState[j]),
           Distribution::price(path.nativeState[j],false),Distribution::price(path.nativeState[j],true),
@@ -89,14 +98,14 @@ inline void begin(const TransformUnit &tu,CompID comp,CoeffCodingContext &geo,co
   enabled=geo.bdpcm()==BdpcmMode::NONE && geo.maxLog2TrDRange()==15;
   CHECK(tu.cs->sps->m_tsIntervalRank || TsFixedPrediction::mode()!=1,"R23 expects Current semantics");
   switched=CoeffCodingContext::getSwitchCondition(*tu.cu,toChannelType(comp));
-  group.path.size=0;
-  if(enabled) { group.path.prepare(geo.lastSubSet()+1,TsNonemptySupport::contextBase(switched,true),1,ctx,[](int){return 0;}); }
+  group.scope=1;group.path.size=0;
+  if(enabled) { group.path.prepare(geo.lastSubSet()+1,TsNonemptySupport::contextBase(switched,true),1,ctx,[](int){return 0;},strength); }
   group.reset();
 }
 inline void beginCoeffs(CoeffCodingContext &geo,const TCoeff *q,const Ctx &ctx)
 {
-  coeff.path.size=0;
-  if(enabled) { TsNonemptySupport::coefficientPath(coeff.path,geo,q,switched,ctx,geo.remRegBins); }
+  coeff.scope=2;coeff.path.size=0;
+  if(enabled) { TsNonemptySupport::coefficientPath(coeff.path,geo,q,switched,ctx,geo.remRegBins,strength); }
   coeff.reset();
 }
 } // namespace TsR23

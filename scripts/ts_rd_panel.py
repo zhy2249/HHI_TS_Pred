@@ -19,6 +19,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('sequence', choices=PANEL)
     p.add_argument('--qp', type=int, required=True, choices=(22,27,32,37))
+    p.add_argument('--interval',type=int,choices=(1,2),default=1,help='fixed first or disjoint second interval')
     p.add_argument('--videos', type=Path, required=True, help='parent of classC and classE')
     p.add_argument('--bin', type=Path, required=True, help='verified, independent retrained reference pair')
     p.add_argument('--out', type=Path, default=ROOT/'runs/ts_rd_reference')
@@ -27,6 +28,10 @@ def main():
     cls,start = PANEL[args.sequence]
     configs = [SITE/'cfg/encoder_lowdelay_nx2High.cfg', SITE/'cfg/per-sequence'/f'{args.sequence}.cfg']
     settings = dict(re.findall(r'^\s*(\w+)\s*:\s*([^#\r\n]+)', configs[1].read_text(), re.M))
+    if args.interval==2:
+        length=int(settings['FramesToBeEncoded'])
+        # Use the opposite end of the sequence, independent of costs or content.
+        start=16*((length-32)//16) if start<length//2 else 0
     src = (args.videos/('class'+cls)/settings['InputFile'].strip()).resolve()
     width,height = int(settings['SourceWidth']),int(settings['SourceHeight'])
     if int(settings['InputBitDepth']) != 8 or int(settings['InputChromaFormat']) != 420 or start+32>int(settings['FramesToBeEncoded']):

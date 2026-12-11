@@ -1,0 +1,24 @@
+[
+  {
+    "sequence": "Johnny",
+    "start": 192,
+    "qp": 32,
+    "method": "R24",
+    "stream": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "binary": "970666d1173527f1ae6712f006f1c73dd940e3794800156b1ade0057ac8de21b",
+    "source": "f7656919843614863d5da99dad0632e7dbc244da192c36f5ee442350d141f27a",
+    "trace": "f34b51d815b6446bfc3267089ccc2fd59529fc619250aaccbf206a36d2dbcd52",
+    "lean": "exact_groups=13 changed_emitted_bins=113"
+  },
+  {
+    "sequence": "BQMall",
+    "start": 256,
+    "qp": 32,
+    "method": "R24",
+    "stream": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "binary": "970666d1173527f1ae6712f006f1c73dd940e3794800156b1ade0057ac8de21b",
+    "source": "f7656919843614863d5da99dad0632e7dbc244da192c36f5ee442350d141f27a",
+    "trace": "9cf0a2228f98878eeddfd618cdb7ed6c6fa0f9a073e02a12532c26d10c366d9f",
+    "lean": "exact_groups=42 changed_emitted_bins=252"
+  }
+]

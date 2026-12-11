@@ -1,0 +1,99 @@
+// Research-only arithmetic mirror. No second quantization or reconstruction.
+#pragma once
+#include "EncoderLib/BinEncoder.h"
+#include "CommonLib/BitStream.h"
+#include <array>
+#include <cstdio>
+#include <cstdlib>
+#include <fstream>
+#include <string>
+
+namespace TsWire
+{
+#ifdef TS_WIRE_R26
+inline constexpr std::array<unsigned,4> policies={0,3,4,7};
+#else
+inline constexpr std::array<unsigned,4> policies={0,1,2,3};
+#endif
+struct Arm
+{
+  OutputBitstream bits;
+  BinEncoder_Std coder;
+  void start()
+  {
+    bits.clear();coder.init(&bits);coder.reset(26,I_SLICE);
+    static_cast<CtxStore<BinProbModel_Std>&>(static_cast<Ctx&>(coder))[0].setAdaptRateWeight(18);
+  }
+  void regular(unsigned p,unsigned value)
+  {
+    auto &m=static_cast<CtxStore<BinProbModel_Std>&>(static_cast<Ctx&>(coder))[0];
+    m.setStateUsed({uint16_t(p),uint16_t(p)});
+    coder.encodeBin(value,0);
+  }
+};
+struct Trace
+{
+  std::array<Arm,4> arms;
+  bool active=false;
+  unsigned offset=0,count=0,expectedId=0,expectedState=0,nextState=0,scope=0;
+  uint64_t regs=0,eps=0,terms=0,changed=0;
+  std::string root;
+  void start(InputBitstream &input)
+  {
+    CHECK(active && (regs || eps || terms),"Arithmetic mirror restarted before termination");
+    const char *dir=std::getenv("TS_WIRE_DIR");
+    CHECK(!dir,"Missing private entropy output directory");
+    root=dir;active=true;offset=input.getByteLocation();scope=0;
+    regs=eps=terms=changed=0;
+    for(auto &a:arms) { a.start(); }
+  }
+  void offer(unsigned mask,unsigned id,unsigned base,unsigned replacement)
+  {
+    CHECK(scope || !active || mask==0,"Overlapping arithmetic override");
+    scope=mask;expectedId=id;expectedState=base;nextState=replacement;
+  }
+  void regular(unsigned id,unsigned p,unsigned value)
+  {
+    CHECK(!active || (scope && (id!=expectedId || p!=expectedState)),"Mirror context did not match the real decoder");
+    ++regs;changed+=scope!=0;
+    for(unsigned mask=0;mask<arms.size();++mask)
+      arms[mask].regular((policies[mask]&scope)?nextState:p,value);
+    scope=0;
+  }
+  void ep(unsigned value,unsigned n)
+  {
+    CHECK(scope || !active,"Unexpected EP in an offered regular bin");
+    eps+=n;
+    if(n) { for(auto &a:arms) { a.coder.encodeBinsEP(value,n); } }
+  }
+  void term(unsigned bit)
+  {
+    CHECK(scope || !active,"Unexpected termination");
+    ++terms;for(auto &a:arms) { a.coder.encodeBinTrm(bit); }
+  }
+  void align()
+  { CHECK(!active,"Alignment outside entropy segment");for(auto &a:arms) { a.coder.align(); } }
+  void finish(InputBitstream &input)
+  {
+    CHECK(!active || scope || !terms,"Missing entropy termination");
+    for(auto &a:arms) { a.coder.finish();a.bits.writeByteAlignment(); }
+    const auto &native=arms[0].bits.getFifo();
+    const auto &fifo=input.getFifo();
+    CHECK(offset>input.getByteLocation() || input.getByteLocation()>fifo.size() ||
+          native.size()!=input.getByteLocation()-offset ||
+          !std::equal(native.begin(),native.end(),fifo.begin()+offset),"Native CABAC mirror bytes differ");
+    std::fprintf(stderr,"WIRE_SEG %u %u %zu %llu %llu %llu",count,offset,native.size(),
+            (unsigned long long)regs,(unsigned long long)eps,(unsigned long long)changed);
+    for(unsigned mask=0;mask<arms.size();++mask)
+    {
+      const auto &bytes=arms[mask].bits.getFifo();
+      char name[64];std::snprintf(name,sizeof(name),"/segment_%06u_m%u.bin",count,policies[mask]);
+      std::ofstream f(root+name,std::ios::binary);f.write(reinterpret_cast<const char*>(bytes.data()),bytes.size());
+      CHECK(!f,"Cannot write bounded entropy segment");
+      std::fprintf(stderr," %zu",bytes.size());
+    }
+    std::fputc('\n',stderr);++count;active=false;
+  }
+};
+inline thread_local Trace trace;
+} // namespace TsWire

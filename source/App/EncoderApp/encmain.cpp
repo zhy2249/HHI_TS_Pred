@@ -117,6 +117,10 @@ int getProcStatusValue(const char *key)
 int main(int argc, char *argv[])
 {
   TsFixedPrediction::announce();
+  const int support=TsFixedPrediction::r24Mode();
+  CHECK(support && (TsFixedPrediction::mode()!=1 || TsFixedPrediction::r20Encode() || TsFixedPrediction::r20Observe()),
+        "R24 requires native Current quantization and an exclusive syntax mode");
+  std::printf("TS R24 compiled=%d mask=%d quant=Current trajectory=fixed SPS=2,3\n",JVET_BJUT_TS_R24_MODE,support);
   const bool interval = TsFixedPrediction::r20Encode();
   const bool observe = TsFixedPrediction::r20Observe();
   CHECK((interval || observe) && TsFixedPrediction::mode() != 1, "R20 requires the Current predictor profile");

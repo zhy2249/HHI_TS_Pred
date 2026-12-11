@@ -254,6 +254,9 @@ struct SPS
   // Tool list
   bool                        m_transformSkipEnabledFlag { false };
   bool                        m_tsIntervalRank { false };
+#if JVET_BJUT_TS_R24_MODE
+  uint8_t                     m_tsSupportMask { 0 };
+#endif
   int                         m_log2MaxTransformSkipBlockSize { false };
   bool                        m_bdpcmEnabledFlag { false };
   bool                        m_jointCbCrEnabledFlag { false };

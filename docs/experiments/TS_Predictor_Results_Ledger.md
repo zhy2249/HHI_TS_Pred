@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-11 · 重训练 Current 的固定重建实发与普通系数幅度
+
+R24 实际 32 帧 QP27 在 BasketballPass 和 BQSquare 分别少 8、376 位，原始重建逐图相同。R25 六个窗口各有 15–88 个触发。R26 七个窗口实际 J 已登记。三者全帧分量 BD-Rate 与正式复杂度待测。[R24](TS_Predictor_R24_Odds_Center.md) · [R25](TS_Predictor_R25_DQ_Support.md) · [R26](TS_Predictor_R26_Last_Magnitude.md)
+
 ## 2026-12-11 · R22 分解和 R23 同轨固定 q
 
 BasketballPass、BQSquare，LBeu QP27，96–127 帧。R22 对两个已登记 R20 代价给出完整归因，59 个 POC/分量单元等于先前原生 Writer。R23 的 ΔJ/λ 分别为 +24.366 和 −30.048 等效比特。全帧 BD-Rate、正式复杂度待验证。[整数分解](results/r22_attribution/development/attribution.csv) · [分层 J](results/r23_nonempty/development/points.csv)

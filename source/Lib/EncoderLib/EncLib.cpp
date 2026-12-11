@@ -1813,6 +1813,9 @@ void EncLib::xInitSPS(SPS &sps)
 
   sps.m_transformSkipEnabledFlag      = m_encCfg.m_useTransformSkip;
   sps.m_tsIntervalRank = sps.m_transformSkipEnabledFlag && TsFixedPrediction::r20Encode();
+#if JVET_BJUT_TS_R24_MODE
+  sps.m_tsSupportMask = sps.m_transformSkipEnabledFlag ? uint8_t(TsFixedPrediction::r24Mode()) : 0;
+#endif
   sps.m_log2MaxTransformSkipBlockSize = m_encCfg.m_log2MaxTransformSkipBlockSize;
   sps.m_bdpcmEnabledFlag              = m_encCfg.m_useBDPCM;
 

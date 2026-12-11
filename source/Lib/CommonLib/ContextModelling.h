@@ -46,6 +46,9 @@
 #include "UnitPartitioner.h"
 #include "CodingStructure.h"
 #include "TsFixedPrediction.h"
+#if JVET_BJUT_TS_R24_MODE
+#include "TsNonemptySupport.h"
+#endif
 #if JVET_BJUT_TS_FIXED_PREDICTOR
 #if JVET_BJUT_TS_R20
 #include "TsIntervalRank.h"
@@ -944,6 +947,9 @@ public:
 
   unsigned templateAbsSumTS(int scanPos, const TCoeff *coeff) { return 1; }
 
+#if JVET_BJUT_TS_R24_MODE
+  TsNonemptySupport::TuState *tsSupport = nullptr;
+#endif
   int remRegBins;
 
   unsigned getBaseLevel() { return m_cctxBaseLevel; };

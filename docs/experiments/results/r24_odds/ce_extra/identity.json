@@ -1,0 +1,35 @@
+[
+  {
+    "sequence": "PartyScene",
+    "start": 96,
+    "qp": 27,
+    "method": "R24",
+    "stream": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "binary": "d3c8271bf1b16757d9fd22e8a30586c5656d1004f4f1b44cb32d28b1cae2baee",
+    "source": "e601a43c375a4a7db2557a14b0a3df1971d8086803ba1fb0964f1336b9749041",
+    "trace": "0e1d8a44c21d2375804b6a9447d682b3aceae972a2556aa65c75011cdfbd50e1",
+    "lean": "exact_groups=48 changed_emitted_bins=312"
+  },
+  {
+    "sequence": "FourPeople",
+    "start": 352,
+    "qp": 27,
+    "method": "R24",
+    "stream": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "binary": "d3c8271bf1b16757d9fd22e8a30586c5656d1004f4f1b44cb32d28b1cae2baee",
+    "source": "e601a43c375a4a7db2557a14b0a3df1971d8086803ba1fb0964f1336b9749041",
+    "trace": "85d2d3056c090dba68d1baa27adec0fbd64d5f543068061f472ef62c5d8c4f09",
+    "lean": "exact_groups=40 changed_emitted_bins=347"
+  },
+  {
+    "sequence": "KristenAndSara",
+    "start": 256,
+    "qp": 37,
+    "method": "R24",
+    "stream": "edc9d1acc2ee702c4dc1568e5d1a3557ed2d12bad70bf611a96d523ae359e259",
+    "binary": "d3c8271bf1b16757d9fd22e8a30586c5656d1004f4f1b44cb32d28b1cae2baee",
+    "source": "e601a43c375a4a7db2557a14b0a3df1971d8086803ba1fb0964f1336b9749041",
+    "trace": "086e78b9828072fd087b200a9e0fb1005f9d6457e5fcaed50d34d00c2e9c37f9",
+    "lean": "exact_groups=46 changed_emitted_bins=319"
+  }
+]

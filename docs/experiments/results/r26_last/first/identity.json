@@ -1,0 +1,79 @@
+[
+  {
+    "sequence": "BasketballPass",
+    "start": 96,
+    "qp": 27,
+    "lean": "posterior_and_native_states=172 changed=76",
+    "stream": "fa20c2d6c126a59aed7dd7559d8d5da0c2411c1c2f2e7ee8a8e967da67ea60e1",
+    "probe": "d94436049c8863af10706332fbc6dc6c29e330f6528220b45b5533ab5d26a7f7",
+    "reader": "60301f01290e57a08184bbecfdfa03dd3f2beae2e4294e523266c18a871a9c83",
+    "bin": "2dff101f3d2b36010550bf338ba70ca0e29f57340895c8b422b2c1bb30ef53e6",
+    "trace": "edbb3246fd72e47153fd0fb9b8aa96903a98593b217e602bd8bea204d90059c6"
+  },
+  {
+    "sequence": "BQSquare",
+    "start": 96,
+    "qp": 27,
+    "lean": "posterior_and_native_states=134 changed=69",
+    "stream": "c71c42cd0317bec645780ba24c207527d0c1dfd7f30311cef7d0da6d4d917f94",
+    "probe": "d94436049c8863af10706332fbc6dc6c29e330f6528220b45b5533ab5d26a7f7",
+    "reader": "60301f01290e57a08184bbecfdfa03dd3f2beae2e4294e523266c18a871a9c83",
+    "bin": "2dff101f3d2b36010550bf338ba70ca0e29f57340895c8b422b2c1bb30ef53e6",
+    "trace": "5f86012dec8869b48adc597eea69150e657b4b3e699eda84d1fe7c523278723f"
+  },
+  {
+    "sequence": "Johnny",
+    "start": 192,
+    "qp": 32,
+    "lean": "posterior_and_native_states=152 changed=66",
+    "stream": "a525268214c2074e71937ad8a3ff8cc3484afeb9f1d6031f3770abd2f26d38d7",
+    "probe": "d94436049c8863af10706332fbc6dc6c29e330f6528220b45b5533ab5d26a7f7",
+    "reader": "60301f01290e57a08184bbecfdfa03dd3f2beae2e4294e523266c18a871a9c83",
+    "bin": "2dff101f3d2b36010550bf338ba70ca0e29f57340895c8b422b2c1bb30ef53e6",
+    "trace": "395d6e3e737cba6fec5a38b0c2c6da2c49a5c01ec34aa083fcce600207055d65"
+  },
+  {
+    "sequence": "BQMall",
+    "start": 256,
+    "qp": 32,
+    "lean": "posterior_and_native_states=170 changed=81",
+    "stream": "1b29ec71609ec97dbebd1651d8bf25e49778d7e47fedef4948a8e867371ceabb",
+    "probe": "d94436049c8863af10706332fbc6dc6c29e330f6528220b45b5533ab5d26a7f7",
+    "reader": "60301f01290e57a08184bbecfdfa03dd3f2beae2e4294e523266c18a871a9c83",
+    "bin": "2dff101f3d2b36010550bf338ba70ca0e29f57340895c8b422b2c1bb30ef53e6",
+    "trace": "ef4be1926e236605ee43eaba4e7d79df9e4e0d5aaa8f7ce769a0aadc794ee021"
+  },
+  {
+    "sequence": "FourPeople",
+    "start": 352,
+    "qp": 27,
+    "lean": "posterior_and_native_states=182 changed=92",
+    "stream": "0616f9370afe99d97437931d5aa02a1a828efe53159ab3fc5ea16bdb93636e52",
+    "probe": "d94436049c8863af10706332fbc6dc6c29e330f6528220b45b5533ab5d26a7f7",
+    "reader": "60301f01290e57a08184bbecfdfa03dd3f2beae2e4294e523266c18a871a9c83",
+    "bin": "2dff101f3d2b36010550bf338ba70ca0e29f57340895c8b422b2c1bb30ef53e6",
+    "trace": "5e3720c1a9bc25245b7881c02ffb7e2d9e3e1ea73547c8e9158eaf908bb41078"
+  },
+  {
+    "sequence": "PartyScene",
+    "start": 96,
+    "qp": 27,
+    "lean": "posterior_and_native_states=192 changed=96",
+    "stream": "5a25119cf425ed02f63a031bf3471dd65f70a97e035ea43f52fbf8c7273fd730",
+    "probe": "d94436049c8863af10706332fbc6dc6c29e330f6528220b45b5533ab5d26a7f7",
+    "reader": "60301f01290e57a08184bbecfdfa03dd3f2beae2e4294e523266c18a871a9c83",
+    "bin": "2dff101f3d2b36010550bf338ba70ca0e29f57340895c8b422b2c1bb30ef53e6",
+    "trace": "4fc10ab80aca51fb141efd03bf74d87f5336862255898352b157b9356729e010"
+  },
+  {
+    "sequence": "KristenAndSara",
+    "start": 256,
+    "qp": 37,
+    "lean": "posterior_and_native_states=141 changed=68",
+    "stream": "edc9d1acc2ee702c4dc1568e5d1a3557ed2d12bad70bf611a96d523ae359e259",
+    "probe": "d94436049c8863af10706332fbc6dc6c29e330f6528220b45b5533ab5d26a7f7",
+    "reader": "60301f01290e57a08184bbecfdfa03dd3f2beae2e4294e523266c18a871a9c83",
+    "bin": "2dff101f3d2b36010550bf338ba70ca0e29f57340895c8b422b2c1bb30ef53e6",
+    "trace": "4279061cfebfe9b1ae5c7dd4ae36d6924f47aa6936f9af0f878c43088a38f482"
+  }
+]

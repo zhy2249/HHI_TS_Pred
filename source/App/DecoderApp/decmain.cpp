@@ -105,6 +105,7 @@ int main(int argc, char *argv[])
 #endif
 
   TsFixedPrediction::announce();
+  std::printf("TS R24 compiled=%d decoder=follow-SPS-2,3\n",JVET_BJUT_TS_R24_MODE);
   std::printf("TS R20 compiled=%d decoder=follow-SPS-extension-1\n", JVET_BJUT_TS_R20);
   int returnCode = EXIT_SUCCESS;
 

@@ -9,10 +9,33 @@ namespace TsNonemptySupport
 constexpr unsigned scale = 32768;
 constexpr int maxSites = 64;  // LBeu TS <= 32x32; a regular group contains <= 16 positions.
 
+enum class Strength { Full, OddsCenter };
+
+constexpr unsigned center(unsigned alpha)
+{
+  const unsigned product=scale*alpha;
+  unsigned root=0;
+  for(unsigned bit=1u<<14;bit;bit>>=1)
+  {
+    const unsigned q=root|bit;
+    if(q*q<=product) { root=q; }
+  }
+  return root+(root*(root+1)<product);
+}
+
+constexpr std::array<unsigned,512> centerTable()
+{
+  std::array<unsigned,512> table{};
+  for(unsigned i=0;i<table.size();++i) { table[i]=center(i*64+32); }
+  return table;
+}
+inline constexpr auto oddsCenters=centerTable();
+
 struct Distribution : ProbModelTables
 {
   int size = 0;
   unsigned base = 0;
+  unsigned terminal = 0;
   std::array<uint8_t,maxSites> slot;
   std::array<uint16_t,maxSites> nativeState, adjustedState;
 
@@ -20,7 +43,7 @@ struct Distribution : ProbModelTables
   static unsigned price(unsigned state, bool b) { return m_binFracBits[state >> 6].intBits[b]; }
 
   template<class Slot>
-  void prepare(int count,unsigned firstContext,int contextCount,const Ctx &ctx,Slot which)
+  void prepare(int count,unsigned firstContext,int contextCount,const Ctx &ctx,Slot which,Strength strength=Strength::Full)
   {
     size=count>=2 && count<=maxSites ? count : 0;
     if(!size) { return; }
@@ -37,7 +60,8 @@ struct Distribution : ProbModelTables
       model.update(0);
     }
     adjustedState[size-1]=nativeState[size-1]; // The end indicator is inferred.
-    unsigned excluded=scale-unit(nativeState[size-1]);
+    terminal=strength==Strength::OddsCenter ? oddsCenters[nativeState[size-1]>>6] : unit(nativeState[size-1]);
+    unsigned excluded=scale-terminal;
     for(int i=size-2;i>=0;--i)
     {
       const unsigned p=unit(nativeState[i]);
@@ -56,7 +80,7 @@ inline unsigned contextBase(bool switched,bool groups)
 }
 
 template<class Geometry> void coefficientPath(Distribution &path,const Geometry &g,
-                         const TCoeff *q,bool switched,const Ctx &ctx,int budget)
+                         const TCoeff *q,bool switched,const Ctx &ctx,int budget,Strength strength=Strength::Full)
 {
   const int first=g.minSubPos(),n=g.maxSubPos()-first+1;
   if(budget<n+3) { path.size=0; return; }
@@ -66,6 +90,49 @@ template<class Geometry> void coefficientPath(Distribution &path,const Geometry 
     const int s=first+i,x=g.posX(s),y=g.posY(s),pos=g.blockPos(s);
     // The zero-prefix model can consult previously decoded neighbour groups.
     return int(x==x0 && x>0 && q[pos-1]!=0)+int(y==y0 && y>0 && q[pos-int(g.width())]!=0);
-  });
+  },strength);
 }
+// Used only by the true entropy writer/reader; RDOQ and transform/mode estimators keep their native prices.
+struct TuState
+{
+  bool switched=false;
+  unsigned mask=0;
+  Distribution groups;
+  void start(unsigned enable,bool alt,int n,const Ctx &ctx)
+  {
+    mask=enable;switched=alt;
+    if(mask&1) { groups.prepare(n,contextBase(switched,true),1,ctx,[](int){return 0;},Strength::OddsCenter); }
+  }
+};
+
+template<class Operation> inline unsigned code(Distribution *path,int i,unsigned id,Ctx &ctx,Operation operation)
+{
+  if(!path || !path->size) { return operation(); }
+  const auto oldState=path->nativeState[i], newState=path->adjustedState[i];
+  unsigned bit;
+  if(oldState==newState) { bit=operation(); }
+  else
+  {
+    auto &model=static_cast<CtxStore<BinProbModel_Std>&>(ctx)[id];
+    CHECK(path->base+path->slot[i]!=id || model.state()!=oldState,"R24 all-zero path lost synchrony");
+    const uint8_t weight=model.getAdaptRateWeight();
+    model.setAdaptRateWeight(18); // table weights (16,16), sum 32
+    model.setStateUsed({newState,newState});
+    bit=operation();
+    // Native update() rebuilds both effective states from the two stored states
+    // and the decoded bit. Neither input was overwritten. Only the weight remains synthetic.
+    model.setAdaptRateWeight(weight);
+  }
+  if(bit) { path->size=0; }
+  return bit;
+}
+template<class Encoder> inline void write(Encoder &codec,Distribution *p,int i,unsigned id,unsigned bit)
+{
+  code(p,i,id,codec.getCtx(),[&]{codec.encodeBin(bit,id);return bit;});
+}
+template<class Decoder> inline unsigned read(Decoder &codec,Distribution *p,int i,unsigned id)
+{
+  return code(p,i,id,codec.getCtx(),[&]{return codec.decodeBin(id);});
+}
+
 } // namespace TsNonemptySupport

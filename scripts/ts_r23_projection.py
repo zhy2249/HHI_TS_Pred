@@ -12,7 +12,7 @@ from ts_r20_results import read_arm, write_csv, publish
 from ts_r20_window import sha
 
 
-def diagnostic(build,out):
+def source_text(center=False,wire=False):
     path=ROOT/'source/Lib/DecoderLib/CABACReader.cpp'
     s=path.read_text()
     tu=s.index('void CABACReader::residual_codingTS(')
@@ -27,16 +27,23 @@ def diagnostic(build,out):
     body=insert(body,'  const int inferSigPos', '  TsR23::beginCoeffs(cctx,coeff,getCtx());\n')
     body=insert(body,'    if (!sigFlag)\n','    TsR23::coeff.check(nextSigPos-firstSigPos,cctx.sigCtxIdAbsTS(nextSigPos,coeff),getCtx());\n')
     body=insert(body,'    if (sigFlag)\n','    TsR23::coeff.accept(nextSigPos-firstSigPos,sigFlag,1);\n')
-    build_reader(s[:tu]+f'#include "{ROOT}/scripts/ts_r23_projection.h"\n'+outer+body+s[stop:],build,out)
+    prefix='#define TS_R24_ODDS_CENTER 1\n' if center else ''
+    if wire: prefix+=f'#define TS_RD_RECODE 1\n#include "{ROOT}/scripts/ts_wire_trace.h"\n'
+    return s[:tu]+prefix+f'#include "{ROOT}/scripts/ts_r23_projection.h"\n'+outer+body+s[stop:]
+
+
+def diagnostic(build,out,center=False):
+    build_reader(source_text(center),build,out)
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--odds-center',action='store_true',help='frozen R24 minimax terminal tilt')
     p.add_argument('cases',nargs='+',type=Path)
     p.add_argument('--work',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     p.add_argument('--build',type=Path,default=ROOT/'build/r20');args=p.parse_args()
     work=args.work.resolve();work.mkdir(parents=True,exist_ok=True)
-    diagnostic(args.build.resolve(),work)
+    diagnostic(args.build.resolve(),work,args.odds_center)
     rows=[];points=[];ids=[]
     for case in args.cases:
         record,anchor=read_arm(case.resolve(),'reference');sig=record['signature']
@@ -69,8 +76,8 @@ def main():
                 points.append(dict(**base,period=period,scope=scope,**sums,saved_bits=saved,picture_bits=bits,
                                    delta_pct=-100*saved/bits))
         wp=work/f'{case.name}.txt';publish(wp,'\n'.join(witnesses)+'\n')
-        lean=subprocess.check_output(['lake','env','lean','--run','CheckNonempty.lean',str(wp)],cwd=ROOT/'lean',text=True).strip() if witnesses else 'no eligible prefix'
-        ids.append(dict(**base,stream=sha(anchor/'stream.bin'),binary=sha(work/'DecoderApp'),source=sha(work/'Reader.cpp'),trace=sha(trace),lean=lean))
+        lean=subprocess.check_output(['lake','env','lean','--run','CheckNonempty.lean',str(wp),('center' if args.odds_center else 'full')],cwd=ROOT/'lean',text=True).strip() if witnesses else 'no eligible prefix'
+        ids.append(dict(**base,method='R24' if args.odds_center else 'R23',stream=sha(anchor/'stream.bin'),binary=sha(work/'DecoderApp'),source=sha(work/'Reader.cpp'),trace=sha(trace),lean=lean))
     out=args.out;out.mkdir(parents=True,exist_ok=True)
     if rows:write_csv(out/'pictures.csv',rows)
     write_csv(out/'points.csv',points)
