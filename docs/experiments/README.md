@@ -5,6 +5,7 @@
 
 ## 常用入口
 
+- [R19 原生 J 选择和全帧交接](TS_Predictor_R19_J_Handoff.md) · [用户运行入口](R19_Full_Frame_Runbook.md)
 - [R18 邻居映射对 TS 量化的反馈和只提交 Current 的同入口检验](TS_Predictor_R18_20261209.md)
 - [R17 幅度前缀的二元预测、可逆性与跨区间实验](TS_Predictor_R17_20261209.md) · [32 帧窗口身份](results/r17_binary/windows.json)
 

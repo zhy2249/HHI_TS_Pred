@@ -1,0 +1,7 @@
+{
+  "samples": 3221,
+  "uncompressed_sha256": "599132b488735e67300cf66caa79e77b07aafb504944c6eb51292b3773948ae7",
+  "gzip_sha256": "62b7c96c1636f7d8f83a5c580a85295c9f28e131b10679cdd5c056398023d268",
+  "compressed_bytes": 77645,
+  "path": "runs/ts_amp_r17/quant_traces/samples_1210.csv.gz"
+}

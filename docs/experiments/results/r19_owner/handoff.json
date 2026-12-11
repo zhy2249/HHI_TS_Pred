@@ -1,0 +1,10 @@
+{
+  "filename": "R19_full_handoff.tar.gz",
+  "sha256": "43054eacf0afd5f8f688979895d3f5fb9d130f123e73f1858aa342b17211cba0",
+  "bytes": 97382099,
+  "files": 46,
+  "algorithm_commit": "341b7e8302bb4b53d96b0aa27e435c071ef990eb",
+  "selection": 5,
+  "folder": "/home/zhy/HHI/HHI_TS_amp_rd/runs/ts_amp_r19/delivery/HHI_R19",
+  "source_archive": "source_snapshot/R19_source.tar.gz"
+}

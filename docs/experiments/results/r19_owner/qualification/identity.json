@@ -1,0 +1,13 @@
+{
+  "encoder": "badb2477c049cc1dd43574f00b7cf773900e99e7594994758bfe9cdb799b702d",
+  "decoder": "216783953ec5627206196df586cc4cd2e6bda02d85c0cbbb9bdedd9149ccddbe",
+  "mask": 5,
+  "shadow_programs": 8,
+  "shadow_pictures": 256,
+  "full_sequence_runs": 0,
+  "eligible": 10004645,
+  "issued": 3511,
+  "functional_pairs": 2,
+  "independently_passed": true,
+  "formal_bd_status": "user full-frame validation pending"
+}

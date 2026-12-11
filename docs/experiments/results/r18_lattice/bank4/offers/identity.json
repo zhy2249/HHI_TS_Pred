@@ -1,0 +1,21 @@
+{
+  "panel": "f297d5cd982e5f55346526daefa91e3e87b2bb167dabd9f40519e49ee03fdd18",
+  "traces": 148,
+  "proofs": [
+    "'TSPred.R18.OfferSet.first_or_offered' depends on axioms: [propext]",
+    "'TSPred.R18.OfferSet.below_first' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R18.OfferSet.below_offered' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R18.OfferSet.tie_stays' depends on axioms: [propext]",
+    "'TSPred.R18.OfferSet.append_floor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R18.OfferSet.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R18.OfferSet.diminishing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R18.OfferSet.fixed_prior' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R18.OfferSet.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R18.OfferSet.group_floor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "changed_gain": "rejected",
+  "spec": "5e2eae7377ac68b5261268c5fa0f8aa513810fcaf5d9fa3af30d2ed04d3ed701",
+  "checker": "51050de1522045267765891ef488c0dfb492db2eccc977f0d97dad0b7413277c",
+  "observations": "all original trial and final Writer summaries were identical",
+  "unit": "raw local equivalent bits, strictly better than both the prior and Current"
+}

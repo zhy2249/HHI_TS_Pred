@@ -1,0 +1,75 @@
+{
+  "algorithm_commit": "341b7e8302bb4b53d96b0aa27e435c071ef990eb",
+  "tree": "codex/ts-amplitude-rd",
+  "release_validation": "016a3dd15b9445f194977f626168202e858eb1b5978d349e581cf70f942a86ca",
+  "points_per_role": 28,
+  "full_frames_all_roles": 29600,
+  "actual_full_encodes": 0,
+  "real_scheduler_submissions": 0,
+  "startup_mask5": true,
+  "wrong_mask_rejected": true,
+  "program_architecture": "x86_64",
+  "frozen_source": {
+    "algorithm_commit": "341b7e8302bb4b53d96b0aa27e435c071ef990eb",
+    "patch_base": "d751281ccd0be522139075b43005f03fc07d824d",
+    "archive": "R19_source.tar.gz",
+    "source_sha256": "56bc544a9411466875df5c37d883373f5701ceb8cdb9fc9adb145b907ecc1baa",
+    "delta": "R19_delta.patch",
+    "delta_sha256": "bd5d8319693e400ce7386ccb77b50f421d7a33daebbe98b4867a400a84b723af",
+    "cmake_options": [
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DNX2_ENABLE_LINK_TIME_OPT=OFF",
+      "-DNX2_TOPLEVEL_OUTPUT_DIRS=OFF",
+      "-DNX2_BUILD_TS_TESTS=ON",
+      "-DCMAKE_CXX_FLAGS=-DJVET_BJUT_TS_R19_MASK=5"
+    ]
+  },
+  "zero_points_report": {
+    "missing": 56
+  },
+  "pss_matrix": {
+    "Current": "833381bc348aeea464b9f5ff3b971043f0306900940d03911b57560a974eec04",
+    "R19": "f0937b6334036049131cef3b8c53c4dae48d39e6bee70009bca2e6f92361050a"
+  },
+  "local_matrix": {
+    "Current": "fe62957ac60fc7c12b41e70fd608b3110db3bba375b5d140db971d5ebad2fa81",
+    "R19": "505b46bc284d6f310c8d7bc05c5bd825fff6d92ebee91545c7dfdf588a6cee74"
+  },
+  "repeated_run": {
+    "mock_initial_submissions": 56,
+    "mock_repeat_new_submissions": 0,
+    "mock_terminal_retry": 1,
+    "next_retry_count": 0
+  },
+  "rebuilt_candidate": "2091101aa6cd38b6f413c5aeab465b884ca1ec4786978af0f556e8046de2cb13",
+  "rebuilt_original_decoder": "216783953ec5627206196df586cc4cd2e6bda02d85c0cbbb9bdedd9149ccddbe",
+  "platform_preflight": "site native Simulator, Slurm command stubs; no remote submission",
+  "tests": [
+    {
+      "file": "runs/ts_amp_r19/check_packet.log",
+      "sha256": "e0ecb9870d19e0a66053cf4c10ae58118a4eadde26ad9e23cf4f7894b4715a5b",
+      "pass_line": "PASS 56 native PSS plans"
+    },
+    {
+      "file": "runs/ts_amp_r19/offline_rebuild.log",
+      "sha256": "a25b65408d8e21c9e677457e2c54b110f6e16a6e6ca08d075584e1a74334f35f",
+      "pass_line": "1267924 causal neighbour checks"
+    },
+    {
+      "file": "runs/ts_amp_r19/native_test.log",
+      "sha256": "149ac18a637114495a965add0c88d013f3942a8518965b703769dc18e49463bd",
+      "pass_line": "1267924 causal neighbour checks"
+    },
+    {
+      "file": "runs/ts_amp_r19/test_batch.log",
+      "sha256": "593795a5dd285ac900ce96c5ba569c4f11c95155c0adf13b42b50f694468be89",
+      "pass_line": "Ran 21 tests"
+    },
+    {
+      "file": "runs/ts_amp_r19/test_ledger.log",
+      "sha256": "f2c34797fa1f7603ab829e6523073bf27677f0d802b5e1961cc707e4292cd600",
+      "pass_line": "Ran 40 tests"
+    }
+  ],
+  "summary_fixtures": "four unit tests cover fingerprints, partial BD, role and POC validation; additionally two real 32-picture apply streams read using local and ten-copy station fixtures"
+}

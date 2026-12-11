@@ -1,0 +1,92 @@
+{
+  "build": {
+    "source": "d751281ccd0be522139075b43005f03fc07d824d",
+    "files": {
+      "Lib/CommonLib/TsFixedPrediction.h": "92a52f8c1588cf7b6468b4f8f73de7301381c9e9affb2b723f643917f8ed03b6",
+      "Lib/CommonLib/QuantRDOQ.cpp": "0cb6eddc029a5ef0e44ea6342bae9a6a49147c74a561714b5fce15362ba00aa0",
+      "Lib/EncoderLib/R17OwnerProbe.h": "e779215d664818cd45280562341dea72fd62dd195e76847feaf7eeacb6f0c49c",
+      "Lib/EncoderLib/CABACWriter.cpp": "f3366f68f1cbf6658b80a04ccc047d215b444cd00e96d087265437551f4ad757",
+      "Lib/EncoderLib/InterSearch.cpp": "68e5496575e859809e8e552db16d7ace0697a59c588ff0a5d20a392014c8deaa",
+      "Lib/EncoderLib/IntraSearch.cpp": "78a744ee6134ac3c1c7bc37be35756db7bda5a7c84db137c63ad632787cb9d24",
+      "Lib/EncoderLib/BinEncoder.h": "6459ed13981f60b509678f7c8bd0971261d0c3a749531bc49670dfc6fce265d6",
+      "Lib/EncoderLib/CABACWriter.h": "2d2c9b3c77ae617c69b631126ae656a001529737b1af1dd8098469c024bb170e",
+      "App/EncoderApp/encmain.cpp": "66d425fcd8a3d3224016aae4a47a88ac5303a0401d062e07e492059a4fe640bd"
+    },
+    "encoder_sha256": "50a353b58ea610a158425c502700f27843f646a79423562ae5270cedc2eb61c9",
+    "build_recipe": "04feeedaacfec69b687c99e1dbf2e27c3091e4c8d2b5284689a7735242487888",
+    "lattice": {
+      "encoder": "50a353b58ea610a158425c502700f27843f646a79423562ae5270cedc2eb61c9",
+      "banner": "TS R18 lattice-J=v1; commit=current; collect=1,2,3; owners=0,4; Y",
+      "methods": [
+        "r18_identity",
+        "r18_local",
+        "r18_children"
+      ],
+      "base": "d751281ccd0be522139075b43005f03fc07d824d",
+      "lattice": "3cc8ae0d10b72562815a110e18873e058e74808e2049bf6d67c88c857bba74e3",
+      "recipe": "0b19b9703117bd9b59adc0d56099129d614a15fa0286bd2c53b1ec1394e02350",
+      "owner": "6802b605e7cde77083ea9f28f2ea4d01ccc9b71010fa29ff7ba2c2ed3cac83c2",
+      "observer_recipe": "04feeedaacfec69b687c99e1dbf2e27c3091e4c8d2b5284689a7735242487888",
+      "selected": {
+        "CommonLib/Unit.h": "92504e8cb12b2933dcf669472999b6990d2c9f3005aaf8564c2667a872f3288d",
+        "CommonLib/Unit.cpp": "d5182680f4c1b62f98fb6d4aa6ff8ad97ee255e0a740198808cd0c227691be55",
+        "CommonLib/TrQuant.cpp": "289f5e300b388604d48fa3a998c4c6ecb43ac99aa84381a4dc9a328630f77f86",
+        "EncoderLib/TsR18Selected.h": "ae21e1d9f8dc236a2f8bb2ba72a35894718e61caf4b71a45926b6234c6b49bb8",
+        "EncoderLib/R17OwnerProbe.h": "e779215d664818cd45280562341dea72fd62dd195e76847feaf7eeacb6f0c49c"
+      },
+      "selected_recipe": "740340c2660360d99716282a6b3d81db01894ce0e1bc30d0ada24fc5caea6698",
+      "bank": "c148b01f26ce5f9e055b08004ffdd50f23b48cce6f27ee501f29fe135c6d00e9",
+      "bank_recipe": "e2b98e70c0c8aca97844ff3c6000de6b09ea829cc94a8e46390d618f305510ec"
+    }
+  },
+  "scope": "one Current trajectory, paired transform-owner costs, always re-evaluate and commit Current",
+  "programs": 4,
+  "pictures": 128,
+  "owner_entries": 3740835,
+  "replay_fingerprints": 940,
+  "stored_log_bytes": 74014,
+  "witnesses": "PASS witnesses=288",
+  "incorrect_cost": "rejected",
+  "theorems": [
+    "'TSPred.R17.ShadowJ.improves' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.ShadowJ.worsens' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.ShadowJ.rejected_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.ShadowJ.change_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "checker_sha256": "3f9f579aa043b8f2393ecfae2f386164787dbe9f5069041e61284544565a4710",
+  "lattice_audit": {
+    "module": "9cb9374c07872be65b8dfd06bc8d4e48a2f9ff05d6636769c5a21fe261a9a1f8",
+    "checker": "6aee7ce03f087aee8a2d4d83fff4416598e0e2921aec07eef34ed41a84fe669a",
+    "statements": [
+      "'TSPred.R18.exact_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R18.legal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R18.minimum' depends on axioms: [propext, Quot.sound]",
+      "'TSPred.R18.offset' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R18.inverse_range' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R18.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R18.distortion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R18.accumulator_bound' depends on axioms: [propext, Quot.sound]",
+      "'TSPred.R18.child_difference' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R18.adjustment_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R18.stencil_choice' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R18.three_colors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R18.row_start' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R18.localize' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R18.separate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R18.color_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R18.nonincrease' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'TSPred.R18.sweep_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "sampled_tus": 84,
+    "sampled_sites": 6016,
+    "inverse_values": 18048,
+    "edits": 62,
+    "child_decisions": 14,
+    "observed_cutoffs": [
+      0,
+      2,
+      10
+    ],
+    "corrupt_level": "rejected"
+  }
+}

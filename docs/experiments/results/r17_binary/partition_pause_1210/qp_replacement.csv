@@ -1,0 +1,17 @@
+sequence,start,last,anchor,test,qp,target_status,target_record_status,bd_y_pct,bd_u_pct,bd_v_pct,bd_611_pct,calculation_error,max_vba_gap_pp,y_overlap_low_db,y_overlap_high_db,u_overlap_low_db,u_overlap_high_db,v_overlap_low_db,v_overlap_high_db,status
+BasketballPass,96,127,current,r17_partition,22,measured,pass,-0.03988560565248624,-0.0031828921373622983,-0.1342413111842584,-0.04709222965456727,,7.407269242420966e-14,31.0377,41.3705,37.3949,44.3219,35.7591,43.5537,calculated
+BasketballPass,96,127,current,r17_partition,27,missing,missing,,,,,Target has no reliable measured experiment tuple,,,,,,,,missing
+BasketballPass,96,127,current,r17_partition,32,missing,missing,,,,,Target has no reliable measured experiment tuple,,,,,,,,missing
+BasketballPass,96,127,current,r17_partition,37,missing,missing,,,,,Target has no reliable measured experiment tuple,,,,,,,,missing
+BasketballPass,352,383,current,r17_partition,22,measured,pass,-0.005399644427530447,0.12808301537259217,-0.029775247901263735,0.00823873761326822,,1.3225531780847177e-13,30.3408,41.1749,35.8816,43.2738,34.3321,42.5115,calculated
+BasketballPass,352,383,current,r17_partition,27,missing,missing,,,,,Target has no reliable measured experiment tuple,,,,,,,,missing
+BasketballPass,352,383,current,r17_partition,32,missing,missing,,,,,Target has no reliable measured experiment tuple,,,,,,,,missing
+BasketballPass,352,383,current,r17_partition,37,missing,missing,,,,,Target has no reliable measured experiment tuple,,,,,,,,missing
+BQSquare,96,127,current,r17_partition,22,missing,missing,,,,,Target has no reliable measured experiment tuple,,,,,,,,missing
+BQSquare,96,127,current,r17_partition,27,missing,missing,,,,,Target has no reliable measured experiment tuple,,,,,,,,missing
+BQSquare,96,127,current,r17_partition,32,missing,missing,,,,,Target has no reliable measured experiment tuple,,,,,,,,missing
+BQSquare,96,127,current,r17_partition,37,missing,missing,,,,,Target has no reliable measured experiment tuple,,,,,,,,missing
+BQSquare,352,383,current,r17_partition,22,missing,missing,,,,,Target has no reliable measured experiment tuple,,,,,,,,missing
+BQSquare,352,383,current,r17_partition,27,missing,missing,,,,,Target has no reliable measured experiment tuple,,,,,,,,missing
+BQSquare,352,383,current,r17_partition,32,missing,missing,,,,,Target has no reliable measured experiment tuple,,,,,,,,missing
+BQSquare,352,383,current,r17_partition,37,missing,missing,,,,,Target has no reliable measured experiment tuple,,,,,,,,missing

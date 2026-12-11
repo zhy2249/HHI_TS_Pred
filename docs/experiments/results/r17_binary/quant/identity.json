@@ -1,0 +1,37 @@
+{
+  "probe": {
+    "source": "8f5ec93d3b6b74156c51645a0a4f8c38a30c0761",
+    "unit": "e8eb8d71be22d519751bed1f1d8aa06ba3dcc15af8aa1dfebff4961e96bbd9ea",
+    "header": "143ffae54bb7df3624819a0e3f0b9ac25ae726f71864141da009487bcfaeed12",
+    "instrumentation": "b51cad5eff5b96e306fcf3f0801d2be863c72da5547c3eee3ea8f137de4702a9",
+    "encoder": "cfca9fd98e39d0090758066bc22166a0ae336dbde4e84202ef319902041b6927"
+  },
+  "points": [
+    {
+      "mode": "r17_prefix",
+      "nominal_qp": 27,
+      "start": 96,
+      "frames": 32,
+      "stream": "e7a13e9d4e54868b835246b9f9d79b64861f1eaa21fbc120eb1a7b8d90faa115",
+      "trace": "93ad2ac99d9ac3e9e36cd3874b2342af66df9ece72236c5977d1d1d170e10ad9",
+      "checked": "PASS choices=1609 exchanged=432",
+      "incorrect_price": "rejected"
+    },
+    {
+      "mode": "r17_price",
+      "nominal_qp": 27,
+      "start": 96,
+      "frames": 32,
+      "stream": "1c8318521ef030c5db2ca92e743cd20e96ae4da9e7f56c84496df136998b8069",
+      "trace": "a9bbc9b8d3ce5ccbf77366bb37aaa6dbf9ece615d8bf153102366d2446a671fa",
+      "checked": "PASS choices=1612 exchanged=278",
+      "incorrect_price": "rejected"
+    }
+  ],
+  "proofs": [
+    "'TSPred.R17.BinaryPrice.same_levels' does not depend on any axioms",
+    "'TSPred.R17.BinaryPrice.rate_identity' depends on axioms: [propext, Quot.sound]",
+    "'TSPred.R17.BinaryPrice.local_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.R17.BinaryPrice.bypass_identity' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "registered_anchors": 16,
+  "matched_y_strata": 64,
+  "complete_grid": true,
+  "complete_transfer": true,
+  "holdout_passed": true,
+  "formula": "sum of paired cost differences divided by sum of original costs over the indicated population",
+  "fallback": "same-syntax conditional local minimum; all bitstreams were Current",
+  "inputs": {
+    "j_full": "9012d181505407852ee89ce94756519fde63f1db98300b8a75f6977ee28e3a87",
+    "selected16": "6518dd81c52bea47a3d87bfe3cc57cde8bbb56514af46881dcd3bd2808499441",
+    "holdout4": "ae603706901dfecc93a229af61d1118292e5a339d082691b9d99dca0cf952553"
+  }
+}

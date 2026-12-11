@@ -24,6 +24,8 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 
 ## 2026-12-09 至 10 · R17 独立 32 帧区间
 
+R17-7 只登记两个已读回的 BasketballPass QP22 测点。96–127、352–383 的单 QP 替换 6:1:1 分别为 −0.04709%、+0.00824%。其它三个 QP 均使用同区间原始参考元组进行单点诊断；实验完整四点曲线数量为 0。R17-8/9 暂无实测点。[原始工作点](results/r17_binary/partition_pause_1210/rd_points.csv) · [单点替换及缺项](results/r17_binary/partition_pause_1210/qp_replacement.csv)
+
 12 月 10 日，R17-3 和 R17-6 的单独量化对照各完成 16/16。LBeu、BasketballPass 与 BQSquare，区间 96–127、352–383，QP22/27/32/37。四段等权 Y/U/V/6:1:1 分别为 −0.05361%/+1.34298%/+2.55119%/+0.44656% 和 +0.03762%/−1.05306%/+1.99027%/+0.14537%。R17-1 至 6 共用修复 Current 的 16 个点，合计 112 个不同实测点，3,584 帧跨角色读回，补点 0。[原始工作点](results/r17_binary/all_arms/rd_points.csv) · [每序列每区间](results/r17_binary/all_arms/windows.csv) · [每 QP](results/r17_binary/all_arms/qp_bdrate.csv) · [交叉解码](results/r17_binary/cross_first/streams.csv)
 
 R17-2、R17-5 单独语法对照均已完成 16/16 个实测点。LBeu，BasketballPass 和 BQSquare 各 96–127、352–383，QP22/27/32/37。四段等权 Y/U/V/6:1:1 依次为 −0.14948%/−0.01866%/+1.94785%/+0.12904% 和 −0.20239%/−0.94849%/+1.77473%/−0.04851%。共用 16 个原生 Current，补点 0。首份复算位于 `runs/ts_amp_r17/syntax_checked`。[配置与版本](results/r17_binary/catalog.json)

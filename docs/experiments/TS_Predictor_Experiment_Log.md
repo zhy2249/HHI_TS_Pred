@@ -1,11 +1,17 @@
 # TS predictor 实验记录
 
-最后更新于 2026-12-10。这是本项目 TS predictor 研究的统一实验台账。
+最后更新于 2026-12-11。这是本项目 TS predictor 研究的统一实验台账。
 后续实验在本文件追加和更新，不另建互相冲突的总记录。
 
 仅数值查询见 [实验结果台账](TS_Predictor_Results_Ledger.md) 和 [逐序列/逐 QP 明细](results/README.md)：记录码率、PSNR 与 BD-rate，不含分析。
 本文件继续记录实验过程、来源核验、分析与决策；收到新结果时同步更新结果台账。
 
+
+## 2026-12-11 · R19 原生 J 交接
+
+12 月 10 日按指令等待六个已开始的点自然结束，最后一个完成于 12:20，已撤下未启动的任务。12 月 11 日继续后按用户补充改为优先 J。四个没有有效回执的 R17 部分输出已归档在 `runs/ts_amp_r19/deferred_r17_1211`，短帧 BD 批次暂停在 114 个不同完整点。保留了两个 R17-7 的单点替换结果。R18 原方法开发集补齐 16 个观察点，合格亮度入口 19,380,155、最终块 10,968，四个独立点也均已完成。行列方案在 BasketballPass 的最终块持平，未通过扩测门槛。[开发及独立来源](results/r18_lattice/complete_j/identity.json) · [行列直接比较](results/r18_lattice/line_pair/final_writer/points.csv)
+
+用七种集合的同入口真实 J 在四个开发点选择 1+3，最低保留比例约 99.10%。交付端共享原量化与反量化、去重可行平面，再按真实 J 严格择优。可执行 Lean 规格证明去重保持胜出身份与代价。交付二进制在 8 个配对点、256 帧复现 Current；四个独立点的最终块 J 降低 0.09204%。两个 32 帧应用点都由原生 Current 解码器验证，统计开关复现同一应用码流。全帧 PSS 与本地入口均已预检，正式全帧交给用户执行。[逐点原生 J](results/r19_owner/qualification/points.csv) · [程序、范围和回执](TS_Predictor_R19_J_Handoff.md) · [交接说明](R19_Full_Frame_Runbook.md)
 
 ## 2026-12-10 · R17 与 R18 恢复
 

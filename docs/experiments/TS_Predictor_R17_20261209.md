@@ -225,6 +225,8 @@ R17-4 直接有限对 17,077,412 次。只有原方法无效 7,921 次，只有�
 
 [全部工作点](results/r17_binary/all_arms/rd_points.csv) · [序列均值和 CPU](results/r17_binary/all_arms/summary.csv) · [逐区间](results/r17_binary/all_arms/windows.csv) · [二阶差分](results/r17_binary/all_arms/factorial_qp.csv) · [预定门槛](results/r17_binary/all_arms/stability.csv) · [112 条流](results/r17_binary/cross_first/identity.json)
 
+12 月 10 日 12:04，两个联合方法在 BasketballPass 96–127、QP27 分别完成独立 TS-RDOQ 观察。两条 32 帧输出各自复现对应联合版本的整流指纹、逐图比特及重建。Lean 分别核对 1,609 和 1,612 个有序候选选择，其中 432 和 278 个样本发生 Q15 标号价交换。故意破坏价格的输入均被拒绝。两次观察各自验证原生量化实现，未把重复编码纳入码率或计时均值。[分量活动数](results/r17_binary/quant/population.csv) · [整数价格与复查](results/r17_binary/quant/identity.json)
+
 ## 给脚本窗口的交接单
 
 1. 轮次 `ts_r17_binary`，分支 `codex/ts-amplitude-rd`，首批原型的数学判据、源码根与有效范围见本文件。
