@@ -4,6 +4,7 @@
 - [R80 前图同位置的 TS 幅度和语法秩](TS_Predictor_R80_Temporal_Rank.md)
 - [R81 两幅参考图上的非零支撑转移](TS_Predictor_R81_Support_Transition.md)
 - [R82 真实当期支撑与双参考配对](TS_Predictor_R82_Support_Target.md)
+- [R83–R84 单参考投影及变化选择归因](TS_Predictor_R83_R84_Projection.md)
 - [R78 算术帐目](TS_Predictor_R78_Arithmetic_Account.md) · [R79 切片选择价格](TS_Predictor_R79_Paid_Sign_Choice.md)
 - [R75 时间 CABAC](TS_Predictor_R75_Context_History.md) · [R76 连续已闭合前缀](TS_Predictor_R76_Continuous_Prefix.md) · [R77 历史编译开销](TS_Predictor_R77_Build_Profile.md)
 - [R74 参考支撑字与单 bin 状态恢复](TS_Predictor_R74_Reference_Words.md)

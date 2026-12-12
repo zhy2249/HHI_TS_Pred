@@ -1,0 +1,13 @@
+{
+  "model": "88dbaa2cc39bfe70b2bc841c16bcb90786a3cf3ff4ce807f48710197e7d4bb9f",
+  "inputs": {
+    "BasketballPass_s96_q27": "39beee641bc46990ff9c306c8d1fab3bf95e99008599daa572c815e0a19885ea",
+    "BQSquare_s96_q27": "5f2f184fbbe48099f18f05331c72cfda28db445bf2aadb81d5a7bc9273dac262",
+    "PartyScene_s96_q27": "39cbf7ba82843bc58e220b4c2becbfc9e34b1378fc0c01fdf6c02faab8cdc00d",
+    "Johnny_s192_q32": "2d3829af1055eaa24104f4d63e7a0013a9da0bbd59281a20c4880ca65a138f92"
+  },
+  "proof": "native_change_selection_cells=244",
+  "witness_rule": "first real cell per observed contingency support pattern in each source and stratification; all cells checked by integer arithmetic",
+  "witness": "847f7ff9e44194fac7c0127017558e25a785a3a585531f31c3efba7cf0576fe7",
+  "closed_all_exactly": true
+}

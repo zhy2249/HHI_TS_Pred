@@ -201,7 +201,9 @@ def run(step, command, env, cwd, bindir, interval):
                     break
                 except subprocess.TimeoutExpired:
                     save_checkpoint(step,session,bindir/'dmtcp_command',port,proc,previous_cpu,previous_wall,started)
-                    delay=interval
+                    # Short early checkpoints protect work during repeated kernel restarts.
+                    # After ten uninterrupted minutes, reduce sustained storage traffic.
+                    delay=max(interval,300) if time.monotonic()-started>=600 else interval
             if code:
                 save_json(session/'failed.json',dict(returncode=code,restored_from=latest[-1].name if latest else None,
                     loader=loader,boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip()))

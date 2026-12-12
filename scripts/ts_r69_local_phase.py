@@ -17,8 +17,8 @@ from ts_durable_result import publish_text
 from ts_wsl_job import ps_string,windows
 
 
-PHASE=((37,'reference',4,101),(32,'reference',10,113),(27,'reference',2,103),
-       (22,'reference',8,73),(37,'candidate',0,97))
+PHASE=((37,'reference',4,49),(32,'reference',10,53),(27,'reference',2,47),
+       (22,'reference',8,59),(37,'candidate',0,51))
 PLAN='696ddaa47b2a8f4e1b2e228a42f60435727cfd2f5d5fe7adb0b934274b33af64'
 
 
@@ -95,12 +95,13 @@ def host(directory,hours,pilot):
     args=','.join(ps_string(x) for x in argv)
     # Querying --list --running does not start a stopped distro. The host
     # coordinator is a finite ordinary process with no service or startup entry.
+    maximum_attempts=max(8,int(hours*15))
     script=f"""
 $ErrorActionPreference='Stop'
 $wsl=Join-Path $env:SystemRoot 'System32/wsl.exe'
 $deadline={deadline}
 $tries=0
-while (([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() -lt $deadline) -and $tries -lt 8) {{
+while (([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() -lt $deadline) -and $tries -lt {maximum_attempts}) {{
   $running=@(& $wsl --list --running --quiet | ForEach-Object {{($_ -replace [char]0,'').Trim()}})
   if ($running -contains {ps_string(distro)}) {{
     $tries++
@@ -114,7 +115,7 @@ while (([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() -lt $deadline) -and $tries 
     token=base64.b64encode(script.encode('utf-16-le')).decode('ascii')
     pid=int(windows("$p=Start-Process -FilePath (Join-Path $PSHome 'powershell.exe') -WindowStyle Hidden -PassThru "+
                     "-ArgumentList '-NoLogo -NoProfile -NonInteractive -EncodedCommand "+token+"'; Write-Output $p.Id"))
-    publish_text(directory/'host.json',json.dumps(dict(windows_pid=pid,deadline=deadline,maximum_boot_attempts=8,
+    publish_text(directory/'host.json',json.dumps(dict(windows_pid=pid,deadline=deadline,maximum_boot_attempts=maximum_attempts,
         script=script,stop_file=str(directory/'stop')),indent=2)+'\n')
     print(json.dumps(dict(pid=pid,directory=str(directory),deadline=deadline)))
 

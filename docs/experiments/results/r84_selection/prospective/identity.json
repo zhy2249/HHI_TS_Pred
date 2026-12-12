@@ -1,0 +1,13 @@
+{
+  "model": "88dbaa2cc39bfe70b2bc841c16bcb90786a3cf3ff4ce807f48710197e7d4bb9f",
+  "inputs": {
+    "PartyScene_s96_q32": "9ab6c46e3e7b0fa7ef4d8071327df3d876049547ce285b828ecc65351cebe8b7",
+    "full_BQMall_q37_p160": "15bea4e9296e74529bd530047afa0ca33dbbacc3adeb161d66d9cc9c5685baab",
+    "full_BQMall_q32_p96": "39e206a8bcb1320d8f378dc4fb8a89fd2d0e8fc88ef662838e9cb306f5b57779",
+    "full_BQMall_q27_p32": "4e6366fe197d7e6e55607f4a56b63d09b20437357d431299180b00dde1204171"
+  },
+  "proof": "native_change_selection_cells=323",
+  "witness_rule": "first real cell per observed contingency support pattern in each source and stratification; all cells checked by integer arithmetic",
+  "witness": "933fc666be581de1596106ff334d1cfc86233f306922d7578633f6fd9d2f0ea7",
+  "closed_all_exactly": true
+}

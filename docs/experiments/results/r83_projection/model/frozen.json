@@ -1,0 +1,556 @@
+{
+  "training": [
+    "BasketballPass_s96_q27",
+    "BQSquare_s96_q27",
+    "PartyScene_s96_q27",
+    "Johnny_s192_q32"
+  ],
+  "source": "d96e89f8fe0d0f091408421b6c96ef06fb083d2964a71ad740ef892945c92439",
+  "collector": "ba7ab7fac2aad1f22f0cbf907a3a8bbe283afa124990124d49018f18698f2cd9",
+  "teacher": "33a4511232dddf81e27b621b4f35c2fd7a7187b3984fbea4940a68646ae1bad9",
+  "counts": "actual older/nearer occupancy ordering, no skip outcome in mixture estimation",
+  "classes": [
+    {
+      "band": 0,
+      "area": -1,
+      "mass": [
+        32295,
+        41767,
+        0
+      ]
+    },
+    {
+      "band": 0,
+      "area": 0,
+      "mass": [
+        2085,
+        1271,
+        0
+      ]
+    },
+    {
+      "band": 0,
+      "area": 1,
+      "mass": [
+        5371,
+        4299,
+        0
+      ]
+    },
+    {
+      "band": 0,
+      "area": 2,
+      "mass": [
+        8305,
+        8735,
+        0
+      ]
+    },
+    {
+      "band": 0,
+      "area": 3,
+      "mass": [
+        5047,
+        6671,
+        0
+      ]
+    },
+    {
+      "band": 0,
+      "area": 4,
+      "mass": [
+        4981,
+        8093,
+        0
+      ]
+    },
+    {
+      "band": 0,
+      "area": 5,
+      "mass": [
+        2529,
+        3867,
+        0
+      ]
+    },
+    {
+      "band": 0,
+      "area": 6,
+      "mass": [
+        2475,
+        4591,
+        0
+      ]
+    },
+    {
+      "band": 0,
+      "area": 7,
+      "mass": [
+        825,
+        1421,
+        0
+      ]
+    },
+    {
+      "band": 0,
+      "area": 8,
+      "mass": [
+        495,
+        1173,
+        0
+      ]
+    },
+    {
+      "band": 0,
+      "area": 9,
+      "mass": [
+        77,
+        327,
+        0
+      ]
+    },
+    {
+      "band": 0,
+      "area": 10,
+      "mass": [
+        115,
+        1329,
+        0
+      ]
+    },
+    {
+      "band": 1,
+      "area": -1,
+      "mass": [
+        2005,
+        313,
+        2473
+      ]
+    },
+    {
+      "band": 1,
+      "area": 0,
+      "mass": [
+        2005,
+        313,
+        2473
+      ]
+    },
+    {
+      "band": 1,
+      "area": 1,
+      "mass": [
+        2005,
+        313,
+        2473
+      ]
+    },
+    {
+      "band": 1,
+      "area": 2,
+      "mass": [
+        599,
+        65,
+        233
+      ]
+    },
+    {
+      "band": 1,
+      "area": 3,
+      "mass": [
+        531,
+        101,
+        367
+      ]
+    },
+    {
+      "band": 1,
+      "area": 4,
+      "mass": [
+        469,
+        93,
+        567
+      ]
+    },
+    {
+      "band": 1,
+      "area": 5,
+      "mass": [
+        203,
+        35,
+        335
+      ]
+    },
+    {
+      "band": 1,
+      "area": 6,
+      "mass": [
+        139,
+        17,
+        489
+      ]
+    },
+    {
+      "band": 1,
+      "area": 7,
+      "mass": [
+        29,
+        5,
+        185
+      ]
+    },
+    {
+      "band": 1,
+      "area": 8,
+      "mass": [
+        35,
+        1,
+        223
+      ]
+    },
+    {
+      "band": 1,
+      "area": 9,
+      "mass": [
+        1,
+        1,
+        29
+      ]
+    },
+    {
+      "band": 1,
+      "area": 10,
+      "mass": [
+        7,
+        3,
+        53
+      ]
+    },
+    {
+      "band": 2,
+      "area": -1,
+      "mass": [
+        5201,
+        1717,
+        3743
+      ]
+    },
+    {
+      "band": 2,
+      "area": 0,
+      "mass": [
+        5201,
+        1717,
+        3743
+      ]
+    },
+    {
+      "band": 2,
+      "area": 1,
+      "mass": [
+        1591,
+        405,
+        499
+      ]
+    },
+    {
+      "band": 2,
+      "area": 2,
+      "mass": [
+        2163,
+        749,
+        1135
+      ]
+    },
+    {
+      "band": 2,
+      "area": 3,
+      "mass": [
+        847,
+        309,
+        765
+      ]
+    },
+    {
+      "band": 2,
+      "area": 4,
+      "mass": [
+        391,
+        145,
+        655
+      ]
+    },
+    {
+      "band": 2,
+      "area": 5,
+      "mass": [
+        109,
+        49,
+        287
+      ]
+    },
+    {
+      "band": 2,
+      "area": 6,
+      "mass": [
+        79,
+        43,
+        243
+      ]
+    },
+    {
+      "band": 2,
+      "area": 7,
+      "mass": [
+        11,
+        11,
+        85
+      ]
+    },
+    {
+      "band": 2,
+      "area": 8,
+      "mass": [
+        11,
+        7,
+        63
+      ]
+    },
+    {
+      "band": 2,
+      "area": 9,
+      "mass": [
+        1,
+        5,
+        13
+      ]
+    },
+    {
+      "band": 2,
+      "area": 10,
+      "mass": [
+        7,
+        3,
+        7
+      ]
+    },
+    {
+      "band": 3,
+      "area": -1,
+      "mass": [
+        1281,
+        201,
+        2169
+      ]
+    },
+    {
+      "band": 3,
+      "area": 0,
+      "mass": [
+        1281,
+        201,
+        2169
+      ]
+    },
+    {
+      "band": 3,
+      "area": 1,
+      "mass": [
+        1281,
+        201,
+        2169
+      ]
+    },
+    {
+      "band": 3,
+      "area": 2,
+      "mass": [
+        585,
+        85,
+        343
+      ]
+    },
+    {
+      "band": 3,
+      "area": 3,
+      "mass": [
+        319,
+        69,
+        437
+      ]
+    },
+    {
+      "band": 3,
+      "area": 4,
+      "mass": [
+        235,
+        43,
+        479
+      ]
+    },
+    {
+      "band": 3,
+      "area": 5,
+      "mass": [
+        79,
+        5,
+        349
+      ]
+    },
+    {
+      "band": 3,
+      "area": 6,
+      "mass": [
+        41,
+        3,
+        357
+      ]
+    },
+    {
+      "band": 3,
+      "area": 7,
+      "mass": [
+        13,
+        1,
+        91
+      ]
+    },
+    {
+      "band": 3,
+      "area": 8,
+      "mass": [
+        15,
+        1,
+        101
+      ]
+    },
+    {
+      "band": 3,
+      "area": 9,
+      "mass": [
+        1,
+        1,
+        11
+      ]
+    },
+    {
+      "band": 3,
+      "area": 10,
+      "mass": [
+        1,
+        1,
+        9
+      ]
+    },
+    {
+      "band": 4,
+      "area": -1,
+      "mass": [
+        0,
+        26905,
+        15413
+      ]
+    },
+    {
+      "band": 4,
+      "area": 0,
+      "mass": [
+        0,
+        4901,
+        1055
+      ]
+    },
+    {
+      "band": 4,
+      "area": 1,
+      "mass": [
+        0,
+        9537,
+        3331
+      ]
+    },
+    {
+      "band": 4,
+      "area": 2,
+      "mass": [
+        0,
+        8369,
+        4979
+      ]
+    },
+    {
+      "band": 4,
+      "area": 3,
+      "mass": [
+        0,
+        2261,
+        2503
+      ]
+    },
+    {
+      "band": 4,
+      "area": 4,
+      "mass": [
+        0,
+        1095,
+        1731
+      ]
+    },
+    {
+      "band": 4,
+      "area": 5,
+      "mass": [
+        0,
+        319,
+        671
+      ]
+    },
+    {
+      "band": 4,
+      "area": 6,
+      "mass": [
+        0,
+        297,
+        707
+      ]
+    },
+    {
+      "band": 4,
+      "area": 7,
+      "mass": [
+        0,
+        67,
+        215
+      ]
+    },
+    {
+      "band": 4,
+      "area": 8,
+      "mass": [
+        0,
+        59,
+        195
+      ]
+    },
+    {
+      "band": 4,
+      "area": 9,
+      "mass": [
+        0,
+        3,
+        11
+      ]
+    },
+    {
+      "band": 4,
+      "area": 10,
+      "mass": [
+        0,
+        7,
+        25
+      ]
+    }
+  ],
+  "certificate": "92d5075a82b2a2778d4f91047dc55c17c2a19ffb2d2c322e6145dca37a2c4ae6",
+  "lean": "CheckHistoryProjection.lean:27:14: warning: Local variable 'zero' resembles constructor 'Nat.zero' - write '.zero' (with a dot) or 'Nat.zero' to use the constructor.\n\nNote: This linter can be disabled with `set_option linter.constructorNameAsVariable false`\nverified_native_marginal_rows=28160 price_rows=512"
+}

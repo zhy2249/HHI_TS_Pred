@@ -238,7 +238,7 @@ def main():
     p.add_argument('--checkpoint-seconds',type=int,default=900)
     p.add_argument('--out',type=Path);a=p.parse_args();a.root=a.root.resolve()
     if a.checkpoint_bin:
-        if a.action!='point' or a.checkpoint_seconds<60:p.error('native checkpoint stages require a point and an interval of at least 60 seconds')
+        if a.action!='point' or a.checkpoint_seconds<30:p.error('native checkpoint stages require a point and an interval of at least 30 seconds')
         a.checkpoint_bin=a.checkpoint_bin.resolve()
     if a.action=='plan':prepare(a);return
     plan=read_meta(a.root/'plan.json')
