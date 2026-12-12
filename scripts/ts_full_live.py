@@ -26,7 +26,17 @@ def actual_processes(root,plan):
                 stream=streams[0];app='EncoderApp';recipe=stream.parent/'checkpoints/recipe.json'
                 meta=json.loads(recipe.read_text());prog=Path(meta['command'][0])
                 mappings=[l.split(maxsplit=5) for l in (proc/'maps').read_text().splitlines()]
-                if (sha(loader)!=meta['toolchain']['bin/mtcp_restart'] or
+                loader_sha=sha(loader);valid_loader=loader_sha==meta['toolchain']['bin/mtcp_restart']
+                if not valid_loader:
+                    current_boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+                    proof=ROOT/'runs/ts_recovery_20261212_boot/bounded_heap/verified.json'
+                    if proof.is_file() and json.loads(proof.read_text())['loader']==loader_sha:
+                        for session in recipe.parent.glob('session_*/plan.json'):
+                            saved=json.loads(session.read_text());selected=saved.get('recovery_loader') or {}
+                            if (saved['boot_id']==current_boot and selected.get('path')==str(loader) and
+                                    selected.get('sha256')==loader_sha and selected.get('verified')==sha(proof)):
+                                valid_loader=True;break
+                if (not valid_loader or
                         not any(len(m)==6 and 'x' in m[1] and m[5]==str(prog) and int(m[4])==prog.stat().st_ino for m in mappings) or
                         stream.parent/'encode.log' not in descriptors):
                     raise ValueError('restored process lacks its registered executable mapping or output descriptors')

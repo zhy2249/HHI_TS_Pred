@@ -25,7 +25,7 @@ def main():
     p.add_argument('--historical-off',action='store_true',help='require a SHA-verified candidate built without the legacy runtime family')
     p.add_argument('--reuse-first',type=Path,help='verified real preceding timing receipt on this same boot and CPU')
     p.add_argument('--active',required=True,type=Path);p.add_argument('--wire',type=Path,default=ROOT/'runs/ts_r66/wire')
-    p.add_argument('--version',type=int,choices=(66,69,72),default=66)
+    p.add_argument('--version',type=int,choices=(66,69,72,82),default=66)
     p.add_argument('--mode',type=int,default=7);p.add_argument('--work',required=True,type=Path);p.add_argument('--out',required=True,type=Path)
     a=p.parse_args();w=a.work.resolve();w.mkdir(parents=True,exist_ok=True);out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
     affinity=sorted(os.sched_getaffinity(0));boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip()
@@ -39,6 +39,12 @@ def main():
         base=w/str(i);base.mkdir(exist_ok=True);ok=base/'ok.json';official=label=='R'
         exe=Path(m['encode'][0]) if official else a.active.resolve()
         expected=d/'stream.bin' if official else a.wire/a.name/f'wire_m{4*a.mode}.bin'
+        if not official and a.version==82:
+            if a.mode!=7:raise ValueError('the registered R82 comparison uses joint mode 7')
+            directory=a.wire/a.name;receipt=json.loads((directory/'wire.json').read_text())
+            expected=directory/receipt['active_stream']
+            if receipt['inputs']['original']!=sha(d/'stream.bin') or sha(expected)!=receipt['files'][receipt['active_stream']]:
+                raise ValueError('R82 paid stream differs from the registered native source')
         signature=dict(label=label,exe=sha(exe),expected=sha(expected),cpu=affinity,frames=frames,settings=m['signature'],version=a.version)
         if not i and a.reuse_first:
             old=json.loads(a.reuse_first.read_text());sig=old['signature'];d0=a.reuse_first.parent/old['attempt']

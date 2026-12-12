@@ -1,0 +1,16 @@
+{
+  "stage": "wire",
+  "points": [
+    {
+      "name": "BQSquare_s96_q27",
+      "wire": "ef4ac284b0a4137c48c9439593b4405b7314ff2e8edb2a05dcae365bfa8aa66a",
+      "independent_receiver": null
+    },
+    {
+      "name": "PartyScene_s96_q32",
+      "wire": "b14d5f5efd9ab6f461a9a2acd3630fcb478741c719171a4df4d1801466b9b030",
+      "independent_receiver": null
+    }
+  ],
+  "full_points": 0
+}

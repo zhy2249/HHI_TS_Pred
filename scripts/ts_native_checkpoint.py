@@ -27,6 +27,20 @@ def saves(step):
     return sorted(p for p in (step/'checkpoints').glob('save_*') if (p/'ok.json').is_file())
 
 
+def failed_images(step):
+    excluded=set()
+    for f in (step/'checkpoints').glob('session_*/failed.json'):
+        m=load_json(f)
+        if m['returncode']==-11 and m.get('loader') and m.get('restored_from'):
+            excluded.add(m['restored_from'])
+    return excluded
+
+
+def recoverable(step):
+    bad=failed_images(step)
+    return [p for p in saves(step) if p.name not in bad and (p/load_json(p/'ok.json')['image']).is_file()]
+
+
 def fingerprint(path):
     info=path.stat()
     return info.st_ino, info.st_mtime_ns, info.st_size
@@ -46,6 +60,18 @@ def proc_cpu(pid):
 def child_cpu():
     t=resource.getrusage(resource.RUSAGE_CHILDREN)
     return t.ru_utime+t.ru_stime
+
+
+def restart_tools(bindir,original):
+    helper=ROOT/'runs/ts_recovery_20261212_boot/bounded_heap'
+    verified=helper/'verified.json'
+    if not verified.is_file():return bindir,None
+    result=load_json(verified);patched=helper/'tools/bin';actual=libraries(patched)
+    if (set(actual)!=set(original) or {k for k in original if original[k]!=actual[k]}!={'bin/mtcp_restart'} or
+            actual['bin/mtcp_restart']!=result['loader'] or
+            any(sha(helper/k)!=v for k,v in result['files'].items())):
+        raise ValueError('different kernel heap restarter or diagnostic')
+    return patched,dict(path=str(patched/'mtcp_restart'),sha256=result['loader'],verified=sha(verified))
 
 
 def copy_visible(src, dst):
@@ -97,7 +123,10 @@ def save_checkpoint(step, session, control, port, proc, previous_cpu, previous_w
               active_cpu_at_seal=previous_cpu+proc_cpu(proc.pid),active_wall_at_seal=previous_wall+time.monotonic()-started)
     save_json(saved/'ok.json',meta);sync_directory(area)
     # Only these generated working copies rotate. Their identifiers and receipts remain.
-    for old in saves(step)[:-2]:
+    preserved=set(recoverable(step)[-2:])
+    bad=failed_images(step)
+    preserved.update([p for p in saves(step) if p.name in bad][-1:])
+    for old in (p for p in saves(step) if p not in preserved):
         oldmeta=load_json(old/'ok.json')
         for name in (*OUTPUTS,oldmeta['image']):
             (old/name).unlink(missing_ok=True)
@@ -140,13 +169,18 @@ def run(step, command, env, cwd, bindir, interval):
             raise ValueError('completed native recovery stage changed')
         return result
     session=Path(tempfile.mkdtemp(prefix='session_',dir=area))
-    port=session/'port';previous_cpu=previous_wall=0.0;latest=saves(step)
+    port=session/'port';previous_cpu=previous_wall=0.0;latest=recoverable(step)
     options=['--new-coordinator','--coord-port','0','--port-file',str(port),'--ckptdir',str(images),'-i','0']
     env={k:v for k,v in env.items() if not k.startswith('DMTCP_')}
     env['DMTCP_GZIP']='0'
+    # The restarted coordinator reads its script directory from the process
+    # environment, independently of the worker's --ckptdir argument.
+    env['DMTCP_CHECKPOINT_DIR']=str(images)
+    loader=None
     if latest:
         image,m=restore(step,latest[-1],session)
-        argv=[str(bindir/'dmtcp_restart'),*options,str(image)]
+        active_bin,loader=restart_tools(bindir,chain)
+        argv=[str(active_bin/'dmtcp_restart'),*options,str(image)]
         previous_cpu,previous_wall=m['active_cpu_at_seal'],m['active_wall_at_seal']
     else:
         if any((step/k).exists() for k in OUTPUTS):
@@ -155,7 +189,7 @@ def run(step, command, env, cwd, bindir, interval):
         argv=[str(bindir/'dmtcp_launch'),*options,'/bin/sh','-c',redirection,'codec',str(step/'encode.log'),
               str(step/'encode.stderr'),*command]
     save_json(session/'plan.json',dict(argv=argv,boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
-              affinity=sorted(os.sched_getaffinity(0)),restored_from=latest[-1].name if latest else None))
+              affinity=sorted(os.sched_getaffinity(0)),restored_from=latest[-1].name if latest else None,recovery_loader=loader))
     t=child_cpu();started=time.monotonic()
     with (session/'tool.log').open('xb') as trace:
         proc=subprocess.Popen(argv,cwd=cwd,env=env,stdin=subprocess.DEVNULL,stdout=trace,stderr=subprocess.STDOUT)
@@ -169,6 +203,8 @@ def run(step, command, env, cwd, bindir, interval):
                     save_checkpoint(step,session,bindir/'dmtcp_command',port,proc,previous_cpu,previous_wall,started)
                     delay=interval
             if code:
+                save_json(session/'failed.json',dict(returncode=code,restored_from=latest[-1].name if latest else None,
+                    loader=loader,boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip()))
                 raise subprocess.CalledProcessError(code,argv)
         finally:
             if proc.poll() is None:
@@ -182,6 +218,6 @@ def run(step, command, env, cwd, bindir, interval):
     # The calling stage verifies all pictures and the final native summary independently.
     from check_bugfix_anchor import check_log
     amount=int(command[command.index('-f')+1])
-    check_log(step/'encode.log',amount,False,env.get('TS_R69_MODE')=='7')
+    check_log(step/'encode.log',amount,False,any(env.get(k)=='7' for k in ('TS_R69_MODE','TS_R82_MODE')))
     save_json(complete,result)
     return result

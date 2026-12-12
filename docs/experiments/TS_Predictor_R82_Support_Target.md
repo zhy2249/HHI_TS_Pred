@@ -12,6 +12,14 @@ R81 的两状态模型在多数窗口降低 skip 的原生分数价，较简单�
 
 正规版本使用 JVET_BJUT_TS_R82、TS_R82_MODE=7 和 SPS 版本 82。编码器、解码器共用同一格点计数与整数表。只有完成一张图后才从已有三分量幅度字节打包支撑位图。使用不同 SPS 的旧参考若只有有效幅度字节，仍可恢复同一面积计数。每图存一张联合非零位图，每个适用 CU 两次矩形计数。实际速度和算术文件的增量需要关闭诊断的独立程序核验。当前正式 C/E 全帧方案继续使用已经冻结的 R69。
 
+## 正常双端、曲线与复杂度
+
+源码 01d9c030 的 R82 读端接受了 34 条完整研究码流，逐图核验 1,344 张重建。正常写端在 BQSquare 起点 96、QP27 的 32 张图上逐字节复现独立整数算术编码器，相对 Current 少 536 位、相对 R69 少 64 位。该写端从进程检查点恢复过，编码时间单独标记。26 个复核窗中，R82 相对 R69 的实发变化均值为 −0.01579%，22 窗减少、1 窗持平、3 窗增加。实际增加的是 BasketballDrill QP27 的 16 位、RaceHorsesC QP27 的 64 位和 QP37 的 16 位。[逐文件和分数价](results/r82_target/transport/wire.csv) · [正常解码](results/r82_target/normal_receiver/identity.json) · [正常编码回执](results/r82_target/normal_encoder/BQSquare_s96_q27.json)
+
+四个有完整 QP 的 32 帧窗口，先分别按 Y/U/V 积分并计算 (6Y+U+V)/8，R82 对 Current 的四序列等权均值为 −0.15175%。BQMall、BasketballDrill、FourPeople、KristenAndSara 分别为 −0.11483%、−0.18343%、−0.18176%、−0.12700%。按各自全长重权启动段及稳态 GOP 的条件场景为 −0.23843%。已对包括两个基准在内的 72 条分量积分以 Lean 有理数复算，单独重新加载正常码流、逐图位数和十六进制 PSNR 也复现全部曲线。七序列全帧验收仍待测。[逐分量曲线](results/r82_target/four_curves/curves.csv) · [结点和预测口径](results/r82_target/four_curves/identity.json)
+
+固定单核、剔除热身、穷举三程序的六种顺序，R82 普通 DecoderApp 的 CPU 时间相对官方 Current，在 BQMall QP32 为 101.46%，FourPeople QP27 为 99.64%，RaceHorsesC QP37 为 101.63%，PartyScene QP32 为 100.34%。每组内的三个程序均在同一内核启动期完成且各自逐图核对。两窗超过通常的复杂度门槛。下一轮以最新支撑面积直接估计双参考概率的边际分布，配对检验第二张网格的独立贡献。[计时与波动范围](results/r82_target/decode_timing/ratios.csv)
+
 ## 给脚本窗口的交接单
 
 1. 本轮名 ts_r82，正式对照包括官方重训练 Current、R69 mode 7 和 R82 mode 7。两种研究码流各自由 SPS 选择语义。

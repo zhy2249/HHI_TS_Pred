@@ -1,0 +1,26 @@
+{
+  "name": "BQSquare_s96_q27",
+  "identity": {
+    "encoder": "23615afa74e5f5e7ed3c19014274958fda35c7cdd582fcdb68058eca4eff4c46",
+    "decoder": "4037037272d9af9e9a92c1671477833d77e757c0def85fd5b8d007d15615a1d7",
+    "reference": "ebe2c5e6da786772466cd16e2909cae2d7633f3e0c2836442df4b069ef0e247c",
+    "expected_stream": "c41e92c4acfdc569e913702095c9809b1634d0db0ad78f3c870397cfae0834a1",
+    "wire": "ef4ac284b0a4137c48c9439593b4405b7314ff2e8edb2a05dcae365bfa8aa66a",
+    "frames": 32
+  },
+  "attempt": "encode_7qpr33l7",
+  "outputs": {
+    "stream.bin": "c41e92c4acfdc569e913702095c9809b1634d0db0ad78f3c870397cfae0834a1",
+    "plan.json": "eb81f2c4ccdc0259dc208c34fa134df7110b4ae31026e4c2e788e5eaf7190793",
+    "encode.log": "64fe9f830300d838ef07a3695cc2886e812b6c2f19cf11ee4d724a1a426d33b3",
+    "encode.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "decode.log": "7653142695e5e2178784c340fc8c7d514d74e3984381b4a9f0a7bc70f08086d7",
+    "checkpoints/native_done.json": "01bca5fba3f9ce40779ceaadf71bbe5633b907f16ff54335c389f7379e09a3ff"
+  },
+  "matched_native_pictures": 32,
+  "same_hex_quality": 32,
+  "native_delta_bits": -536,
+  "checkpoint_timing": "checkpoint_instrumented",
+  "ordinary_timing_eligible": false,
+  "formal_full_points": 0
+}

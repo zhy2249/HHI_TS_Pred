@@ -2,6 +2,8 @@
 
 最后更新于 2026-12-12。修复版 Current 的复测单独登记。历史 LB 数值各自保留修复前 Current 参考。
 
+R82 对重训练 Current 的四序列 32 帧等权均值 Y/U/V 为 −0.15131%/−0.15274%/−0.15342%，6:1:1 为 −0.15175%。无检查点的正常解码计时在四个 C/E 窗为 99.64%–101.63%。共 34 个研究窗正常接收，正式七序列结果待测。[曲线和分量](results/r82_target/four_curves/curves.csv) · [正常双端](results/r82_target/normal_encoder/BQSquare_s96_q27.json) · [解码计时](results/r82_target/decode_timing/ratios.csv)
+
 R82 相对 R69 的固定历史分数价格在 26 个复核窗为 −0.017164%，另四个新时段/QP 窗为 −0.017950%。分母为各窗原生图像位数。新内核通过进程映像恢复了正式参考，快照时完整 C/E 点为零。[R82 复核](results/r82_target/heldout_fit/points.csv) · [新增区间](results/r82_target/prospective_fit/points.csv) · [正式进程快照](results/r69_joint/recovery/process_images_new_boot.json)
 
 新增 PartyScene 起点 96 的 QP32、32 帧 R69 正常接收点，实际少 1,496 位。R81 的 4 个开发窗及 26 个复核窗保留分数价格与全部正负结果，全帧 BD 尚待正常双端验收。[PartyScene 组分](results/r69_joint/prospective_party32/contrast.csv) · [R81 复核窗](results/r81_support_transition/heldout_fit/points.csv)

@@ -139,9 +139,9 @@ def add_flags(rbsp,mask,profile):
     if profile.startswith('area_gate_'):
         model={'prior':0,'area':1,'joint':2}[profile[len('area_gate_'):]]
         flags=1;payload=f'{67:08b}{model:02b}{(mask>>2)&3:02b}'
-    elif profile in ('joint_temporal','joint_online','joint_reduced','slice_choice'):
+    elif profile in ('joint_temporal','joint_online','joint_reduced','slice_choice','joint_two_reference'):
         if mask&3 or not 0<mask//4<8:raise ValueError('invalid joint temporal encoder mask')
-        flags=1;version=79 if profile=='slice_choice' else 72 if profile=='joint_reduced' else 69 if profile=='joint_online' else 66;payload=f'{version:08b}{mask//4:03b}'
+        flags=1;version={'joint_temporal':66,'joint_online':69,'joint_reduced':72,'slice_choice':79,'joint_two_reference':82}[profile];payload=f'{version:08b}{mask//4:03b}'
     elif profile in ('hurdle','endpoint','dqhazard','conditional','axes','signamplitude','deferred','temporal','zero_reference','adaptive_zero','ternary_skip','log_gate','area_gate','online_gate') and mask&12:
         flags|=1
         version={'hurdle':28,'endpoint':30,'dqhazard':40,'conditional':42,'axes':44,'signamplitude':45,'deferred':48,'temporal':61,'zero_reference':62,'adaptive_zero':63,'ternary_skip':64,'log_gate':65,'area_gate':67,'online_gate':68}[profile]

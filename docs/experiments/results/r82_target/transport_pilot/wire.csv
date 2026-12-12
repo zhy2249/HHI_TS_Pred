@@ -1,0 +1,3 @@
+name,frames,anchor_bits,r69_delta_bits,r82_minus_r69_bits,r82_total_delta_bits,integer_frac_delta,eligible,changed,gates
+BQSquare_s96_q27,32,326936,-472,-64,-536,-2868591,3655,3655,9377
+PartyScene_s96_q32,32,945552,-1496,-96,-1592,-3459193,12943,12943,31688

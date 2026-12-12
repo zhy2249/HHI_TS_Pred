@@ -114,9 +114,9 @@ def stage(attempt,job,title,stream,env,checkpoint_bin=None,checkpoint_seconds=90
             if len(bins)!=1:raise ValueError('native recovery tools differ for this point')
             checkpoint_bin=bins.pop()
     if checkpoint_bin and title=='encode':
-        from ts_native_checkpoint import saves
+        from ts_native_checkpoint import recoverable
         resumable=[p for p in attempt.glob('encode_*') if p.is_dir() and
-                   (saves(p) or (p/'checkpoints/native_done.json').is_file())]
+                   (recoverable(p) or (p/'checkpoints/native_done.json').is_file())]
         if len(resumable)>1:raise ValueError('multiple checkpointed stages for this native encoder')
     step=resumable[0] if resumable else Path(tempfile.mkdtemp(prefix=title+'_',dir=attempt))
     cmd=list(job[title])

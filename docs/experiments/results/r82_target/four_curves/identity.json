@@ -1,0 +1,29 @@
+{
+  "scope": "measured 32-frame four-QP curves and separate GOP-frequency scenarios",
+  "measured_pictures": 1344,
+  "registered_windows": 34,
+  "complete_sequences": [
+    "BQMall",
+    "BasketballDrill",
+    "FourPeople",
+    "KristenAndSara"
+  ],
+  "subset_means": {
+    "observed": {
+      "Y": -0.15131069372437195,
+      "U": -0.15274435421669685,
+      "V": -0.15341699211169532,
+      "weighted": -0.15175318858432799
+    },
+    "stratified_projection": {
+      "Y": -0.23798234106271182,
+      "U": -0.23937772081659517,
+      "V": -0.24016893059790936,
+      "weighted": -0.23843008722384693
+    }
+  },
+  "normal_receiver": "2d34df6bb9da8e1fbebdc6b175a55114b2448dd90e68b8e425644116f116f520",
+  "R69_panel": "b298a6cc3d54bff20d0d34d06920a71dbf835b4483f8a92231f84bb43040fe42",
+  "lean": "shared_quality_PCHIP_curves=72",
+  "formal_full_points": 0
+}
