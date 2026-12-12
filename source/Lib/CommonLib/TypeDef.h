@@ -73,8 +73,13 @@
 #ifndef JVET_BJUT_TS_R79
 #define JVET_BJUT_TS_R79 0
 #endif
+// Set this one switch to 1 for the complete R82 experiment (SPS 82, tool mask 7).
+// Its companion tools below inherit the switch unless explicitly configured.
 #ifndef JVET_BJUT_TS_R82
 #define JVET_BJUT_TS_R82 0
+#endif
+#if JVET_BJUT_TS_R82 != 0 && JVET_BJUT_TS_R82 != 1
+#error "JVET_BJUT_TS_R82 must be 0 or 1"
 #endif
 #ifndef JVET_BJUT_TS_R74_IMPL
 #define JVET_BJUT_TS_R74_IMPL 0
@@ -95,16 +100,16 @@
 #define JVET_BJUT_TS_R72 0
 #endif
 #ifndef JVET_BJUT_TS_R69
-#define JVET_BJUT_TS_R69 0
+#define JVET_BJUT_TS_R69 JVET_BJUT_TS_R82
 #endif
 #ifndef JVET_BJUT_TS_R66
-#define JVET_BJUT_TS_R66 0
+#define JVET_BJUT_TS_R66 JVET_BJUT_TS_R82
 #endif
 #ifndef JVET_BJUT_TS_R58
 #define JVET_BJUT_TS_R58 0
 #endif
 #ifndef JVET_BJUT_TS_R56
-#define JVET_BJUT_TS_R56 0
+#define JVET_BJUT_TS_R56 JVET_BJUT_TS_R82
 #endif
 #ifndef JVET_BJUT_TS_R54
 #define JVET_BJUT_TS_R54 0
@@ -119,7 +124,7 @@
 #define JVET_BJUT_TS_R52_AUDIT 0
 #endif
 #ifndef JVET_BJUT_TS_R48
-#define JVET_BJUT_TS_R48 0
+#define JVET_BJUT_TS_R48 JVET_BJUT_TS_R82
 #endif
 #if JVET_BJUT_TS_R79 && !JVET_BJUT_TS_R72
 #error "R79 requires both R69 and R72 sign models"

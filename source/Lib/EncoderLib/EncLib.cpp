@@ -56,6 +56,8 @@
 #include "EncLibCommon.h"
 #include "CommonLib/ProfileTierLevel.h"
 #include "CommonLib/TimeProfiler.h"
+#include <cstdlib>
+#include <cstring>
 
 //! \ingroup EncoderLib
 //! \{
@@ -1590,6 +1592,38 @@ void EncLib::xInitDCI(DCI &dci, const SPS &sps)
   dci.m_profileTierLevel = ptls;
 }
 
+static unsigned r82EncoderMask()
+{
+  const char *setting = std::getenv("TS_R82_MODE");
+#if JVET_BJUT_TS_R82
+  if (setting && *setting)
+  {
+    return TsTemporal::encodeMask("TS_R82_MODE");
+  }
+  // Preserve explicit selections of another compiled syntax, including its off control.
+  const char *const otherModes[] = { "TS_R48_MODE", "TS_R66_MODE", "TS_R69_MODE",
+#if JVET_BJUT_TS_R72
+                                     "TS_R72_MODE",
+#endif
+#if JVET_BJUT_TS_R79
+                                     "TS_R79_MODE",
+#endif
+  };
+  for (const char *name : otherModes)
+  {
+    const char *value = std::getenv(name);
+    if (value && *value)
+    {
+      return 0;
+    }
+  }
+  return 7;
+#else
+  CHECK(setting && *setting && std::strcmp(setting, "0") != 0, "TS_R82_MODE requires JVET_BJUT_TS_R82=1");
+  return 0;
+#endif
+}
+
 void EncLib::xInitSPS(SPS &sps)
 {
   ProfileTierLevel *profileTierLevel = &sps.m_profileTierLevel;
@@ -1822,6 +1856,7 @@ void EncLib::xInitSPS(SPS &sps)
 
   sps.m_transformSkipEnabledFlag      = m_encCfg.m_useTransformSkip;
   sps.m_tsIntervalRank = sps.m_transformSkipEnabledFlag && TsFixedPrediction::r20Encode();
+  const unsigned twoReferenceMask = r82EncoderMask();
 #if JVET_BJUT_TS_R52
   sps.m_tsTerminalSign=TsTerminalSign::encoderEnabled();
 #endif
@@ -1835,7 +1870,6 @@ void EncLib::xInitSPS(SPS &sps)
   sps.m_tsOnlineSkip=onlineMask!=0;
   if(onlineMask)sps.m_tsTemporalMask=onlineMask;
 #if JVET_BJUT_TS_R82
-  const unsigned twoReferenceMask=TsTemporal::encodeMask("TS_R82_MODE");
   CHECK(twoReferenceMask && (!(twoReferenceMask&4) || sps.m_tsTemporalMask),"R82 requires the skip tool and a single temporal version");
   sps.m_tsTwoReferenceSkip=twoReferenceMask!=0;
   if(twoReferenceMask){sps.m_tsOnlineSkip=true;sps.m_tsTemporalMask=twoReferenceMask;}
@@ -1859,6 +1893,7 @@ void EncLib::xInitSPS(SPS &sps)
   }
 #endif
 #endif
+  msg(INFO, "TS R82 encoder compiled=%d enabled=%d mask=%u\n", JVET_BJUT_TS_R82, int(twoReferenceMask != 0), twoReferenceMask);
 #if JVET_BJUT_TS_R24_MODE
   sps.m_tsSupportMask = sps.m_transformSkipEnabledFlag ? uint8_t(TsFixedPrediction::r24Mode()) : 0;
 #endif

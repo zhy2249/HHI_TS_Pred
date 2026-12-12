@@ -168,6 +168,8 @@ if( MSVC )
   # add compile options
   add_compile_options( "/MP" )
   add_compile_options( "/EHsc" )
+  # The experiment headers contain UTF-8 text, including on hosts with a different system code page.
+  add_compile_options( "$<$<COMPILE_LANGUAGE:CXX>:/utf-8>" )
 endif()
 
 # set address sanitizer compiler arguments

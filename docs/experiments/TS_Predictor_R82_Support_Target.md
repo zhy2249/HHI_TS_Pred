@@ -20,6 +20,19 @@ R81 的两状态模型在多数窗口降低 skip 的原生分数价，较简单�
 
 固定单核、剔除热身、穷举三程序的六种顺序，R82 普通 DecoderApp 的 CPU 时间相对官方 Current，在 BQMall QP32 为 101.46%，FourPeople QP27 为 99.64%，RaceHorsesC QP37 为 101.63%，PartyScene QP32 为 100.34%。每组内的三个程序均在同一内核启动期完成且各自逐图核对。两窗超过通常的复杂度门槛。下一轮以最新支撑面积直接估计双参考概率的边际分布，配对检验第二张网格的独立贡献。[计时与波动范围](results/r82_target/decode_timing/ratios.csv)
 
+## 只用源码宏启用 R82
+
+在支持源码默认模式的版本中，将 `source/Lib/CommonLib/TypeDef.h` 里的 `JVET_BJUT_TS_R82` 设为 `1`。按该文件的默认定义，R48、R56、R66、R69 会一起编入。编码器在没有显式模式设置时选择 SPS 版本 82、工具掩码 7。解码器读取 SPS。将同一宏设为 `0` 并重新编译，普通启动采用 Current。编出的程序显式请求 R82 时会报错。
+
+在源码根目录执行：
+
+```bash
+cmake -S . -B build
+cmake --build build
+```
+
+Linux 单配置构建默认生成 Release，两个程序位于 `bin/release/`。编码仍沿用原有输入、QP 和 LBeu 配置。普通编解码的生效行分别是 `TS R82 encoder compiled=1 enabled=1 mask=7` 和 `TS R82 decoder compiled=1 enabled=1 mask=7`。已有环境选择仍可复现旧对照：单独设 `TS_R82_MODE=0` 关闭 R82；单独设 `TS_R69_MODE=7` 选择 R69。正式计时应记录实际构建选项，历史封存 R82 的 Release 显式关闭了 LTO。
+
 ## 给脚本窗口的交接单
 
 1. 本轮名 ts_r82，正式对照包括官方重训练 Current、R69 mode 7 和 R82 mode 7。两种研究码流各自由 SPS 选择语义。

@@ -2950,6 +2950,12 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
     }
   }
   xReadRbspTrailingBits();
+#if JVET_BJUT_TS_R82
+  const unsigned r82Mask = pcSPS->m_tsTwoReferenceSkip ? pcSPS->m_tsTemporalMask : 0;
+#else
+  const unsigned r82Mask = 0;
+#endif
+  msg(INFO, "TS R82 decoder compiled=%d enabled=%d mask=%u\n", JVET_BJUT_TS_R82, int(r82Mask != 0), r82Mask);
 }
 
 void HLSyntaxReader::parseOPI(OPI *opi)
