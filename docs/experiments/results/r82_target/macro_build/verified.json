@@ -1,0 +1,276 @@
+{
+  "scope": "Linux x86-64 source macro and SPS selection regression",
+  "cmake": "cmake version 3.22.1",
+  "compiler": "c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "profiles": {
+    "on": {
+      "source_commit": "d2780fdecaef83d674247a35d012c401fdd0339b",
+      "source_tree": "e7422485e8ce329abe09dd45de6a0257636ee173",
+      "configure": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build"
+      ],
+      "build": [
+        "cmake",
+        "--build",
+        "build"
+      ],
+      "cmake_defaults": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_FLAGS": "",
+        "NX2_ENABLE_LINK_TIME_OPT": "ON",
+        "NX2_ENABLE_TRACING": "FALSE",
+        "NX2_TOPLEVEL_OUTPUT_DIRS": "ON"
+      },
+      "macros": {
+        "48": 1,
+        "56": 1,
+        "66": 1,
+        "69": 1,
+        "82": 1
+      },
+      "programs": {
+        "EncoderApp": "57122dd94259376b5e4f448451fcaecfc983857024e2449f08a37e34c784affb",
+        "DecoderApp": "1d7f9cd20d33a0e50f35a2feb187c5b94f88432aa88b899a2adf1e0a7e357983"
+      }
+    },
+    "off": {
+      "source_commit": "f01ced01f2be8517f71b5a5cd9a99aa981dc82bc",
+      "source_tree": "0f92ca1678020e916fc0efe51ad7ccba8b9dfc99",
+      "configure": [
+        "cmake",
+        "-S",
+        ".",
+        "-B",
+        "build"
+      ],
+      "build": [
+        "cmake",
+        "--build",
+        "build",
+        "--target",
+        "EncoderApp",
+        "DecoderApp"
+      ],
+      "cmake_defaults": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_FLAGS": "",
+        "NX2_ENABLE_LINK_TIME_OPT": "ON",
+        "NX2_ENABLE_TRACING": "FALSE",
+        "NX2_TOPLEVEL_OUTPUT_DIRS": "ON"
+      },
+      "macros": {
+        "48": 0,
+        "56": 0,
+        "66": 0,
+        "69": 0,
+        "82": 0
+      },
+      "programs": {
+        "EncoderApp": "74f0bc834074072ab6cade7ef2ce50e66cbdfbb52db00f10cb1b73c23bc5cd45",
+        "DecoderApp": "fca6c4df15fd7bf4bffb8c941dc51d13abcc9b83cc107972b80e67ed122a5251"
+      }
+    }
+  },
+  "frozen_R82_source": "01d9c0303864c9f87b8e23b2bfdc2bacb6d7897e",
+  "controls": [
+    {
+      "label": "compiled-out-positive",
+      "settings": {
+        "TS_R82_MODE": "7"
+      },
+      "returncode": -6,
+      "rejected": "TS_R82_MODE requires JVET_BJUT_TS_R82=1",
+      "receipt_sha256": "5709475cf11d88c48a363618ac5d9e47036302ba1f819f2ddf7d96a96969f9b5"
+    },
+    {
+      "label": "explicit-off",
+      "settings": {
+        "TS_R82_MODE": "0"
+      },
+      "returncode": 0,
+      "stream": "10394e3b428e0bccf01aebc4c3c3ee3865a0558537f8d02c0657c67668c98ad3",
+      "encoder_banner": "TS R82 encoder compiled=1 enabled=0 mask=0",
+      "decoder_banner": "TS R82 decoder compiled=1 enabled=0 mask=0",
+      "receipt_sha256": "8dfba6f45e323bf958485e713756f4a515a1c8bc501abe097ebaeb76a2c6195a"
+    },
+    {
+      "label": "explicit-seven",
+      "settings": {
+        "TS_R82_MODE": "7"
+      },
+      "returncode": 0,
+      "stream": "edf8bbc5558f1c5fa6dd00f7d46eefadb16d049f3350d97aa9624827248810ba",
+      "encoder_banner": "TS R82 encoder compiled=1 enabled=1 mask=7",
+      "decoder_banner": "TS R82 decoder compiled=1 enabled=1 mask=7",
+      "receipt_sha256": "3185343eb8935569a0ae548f097b40f9083658ca83ddc2d163f09a56d3427a51"
+    },
+    {
+      "label": "frozen-r69",
+      "settings": {
+        "TS_R69_MODE": "7"
+      },
+      "returncode": 0,
+      "stream": "c3292b1f392a8ce07d385575b6f8ecc3c6fb04ff315ec4170d4af8e2ed957900",
+      "receipt_sha256": "6714c8ce96f8cb2f126a63fb4fe65f2dd3f675cd6201328e2fdba2687b473677"
+    },
+    {
+      "label": "frozen-r82",
+      "settings": {
+        "TS_R82_MODE": "7"
+      },
+      "returncode": 0,
+      "stream": "edf8bbc5558f1c5fa6dd00f7d46eefadb16d049f3350d97aa9624827248810ba",
+      "receipt_sha256": "7da46231cf2609d83e6fb3cc639a8b0088adc7b2ffd09466a62c21a02fb6652f"
+    },
+    {
+      "label": "gate-only",
+      "settings": {
+        "TS_R82_MODE": "4"
+      },
+      "returncode": 0,
+      "stream": "2a2ce6d7233477ad73625f9b738685b1fb58f9d3e795a324032526f9d1650436",
+      "encoder_banner": "TS R82 encoder compiled=1 enabled=1 mask=4",
+      "decoder_banner": "TS R82 decoder compiled=1 enabled=1 mask=4",
+      "receipt_sha256": "e0532dbe5c407f7a03a24d0acc010a46f65aeac302f58312597fc554ea74a98a"
+    },
+    {
+      "label": "incompatible",
+      "settings": {
+        "TS_R69_MODE": "7",
+        "TS_R82_MODE": "7"
+      },
+      "returncode": -6,
+      "rejected": "R82 requires the skip tool",
+      "receipt_sha256": "91d2adf4407fa3cf5a6f7fda000d116ec14fb4f7e439d285c886e9a89c971eea"
+    },
+    {
+      "label": "malformed",
+      "settings": {
+        "TS_R82_MODE": "foo"
+      },
+      "returncode": -6,
+      "rejected": "three-bit mask",
+      "receipt_sha256": "b335b5f0e7403fce464e7980525da1ba4a5ff8dbdea56b7ba29fb9e2890920e1"
+    },
+    {
+      "label": "missing-gate",
+      "settings": {
+        "TS_R82_MODE": "2"
+      },
+      "returncode": -6,
+      "rejected": "R82 requires the skip tool",
+      "receipt_sha256": "b2afd6cfdf37ea9dc402cd279d2a06925b7f6c8e928a79d03d0cbb338d1a606e"
+    },
+    {
+      "label": "off-explicit-zero",
+      "settings": {
+        "TS_R82_MODE": "0"
+      },
+      "returncode": 0,
+      "stream": "10394e3b428e0bccf01aebc4c3c3ee3865a0558537f8d02c0657c67668c98ad3",
+      "encoder_banner": "TS R82 encoder compiled=0 enabled=0 mask=0",
+      "decoder_banner": "TS R82 decoder compiled=0 enabled=0 mask=0",
+      "receipt_sha256": "4c5a812d27a3f632e0b74ada11507b96e2576a6b486aa9dcd9dd086e47c46a47"
+    },
+    {
+      "label": "official-current",
+      "settings": {},
+      "returncode": 0,
+      "stream": "10394e3b428e0bccf01aebc4c3c3ee3865a0558537f8d02c0657c67668c98ad3",
+      "receipt_sha256": "e43f0cda5e8453ef3da2cf4f58f6ef4a4e465b49895d266342a3698bd5dacfa4"
+    },
+    {
+      "label": "r69-control",
+      "settings": {
+        "TS_R69_MODE": "7"
+      },
+      "returncode": 0,
+      "stream": "c3292b1f392a8ce07d385575b6f8ecc3c6fb04ff315ec4170d4af8e2ed957900",
+      "encoder_banner": "TS R82 encoder compiled=1 enabled=0 mask=0",
+      "decoder_banner": "TS R82 decoder compiled=1 enabled=0 mask=0",
+      "receipt_sha256": "96f77877a1bd0cb971d8882d6353b78539cb61b7193dc63bf93e2cc1d82fc306"
+    },
+    {
+      "label": "r69-zero",
+      "settings": {
+        "TS_R69_MODE": "0"
+      },
+      "returncode": 0,
+      "stream": "10394e3b428e0bccf01aebc4c3c3ee3865a0558537f8d02c0657c67668c98ad3",
+      "encoder_banner": "TS R82 encoder compiled=1 enabled=0 mask=0",
+      "decoder_banner": "TS R82 decoder compiled=1 enabled=0 mask=0",
+      "receipt_sha256": "766529b8d5fdca39f3893e99d1c3cbdca79790011da6f92fee05b3fed3ec933d"
+    },
+    {
+      "label": "source-off",
+      "settings": {},
+      "returncode": 0,
+      "stream": "10394e3b428e0bccf01aebc4c3c3ee3865a0558537f8d02c0657c67668c98ad3",
+      "encoder_banner": "TS R82 encoder compiled=0 enabled=0 mask=0",
+      "decoder_banner": "TS R82 decoder compiled=0 enabled=0 mask=0",
+      "receipt_sha256": "00fa8af9d5bcc4bc2ec4d01863452ab78bd7b0f9618b86bb849c949f6e84eea1"
+    },
+    {
+      "label": "source-on",
+      "settings": {},
+      "returncode": 0,
+      "stream": "edf8bbc5558f1c5fa6dd00f7d46eefadb16d049f3350d97aa9624827248810ba",
+      "encoder_banner": "TS R82 encoder compiled=1 enabled=1 mask=7",
+      "decoder_banner": "TS R82 decoder compiled=1 enabled=1 mask=7",
+      "receipt_sha256": "bbf64f38836fc32fee60ab5310adad79acfad1cdba3e125dc5c73fa671b69020"
+    }
+  ],
+  "fixture": {
+    "original": "BQSquare_416x240_60.yuv",
+    "original_sha256": "ede0e25f083b4b779c589d7f3ed7a1e6fce7eed4b19569be9c171608ba621a81",
+    "start": 96,
+    "luma_crop_xywh": [
+      128,
+      64,
+      128,
+      96
+    ],
+    "buffered_frames": 12,
+    "encoded_frames": 4,
+    "qp": 27,
+    "sha256": "9dc5bab205ed003a09de07d331b10ea24f87546c952826c452004dd00a7023b1"
+  },
+  "actual_SPS": {
+    "source_on": {
+      "version": 82,
+      "mask": 7
+    },
+    "R69_control": {
+      "version": 69,
+      "mask": 7
+    },
+    "gate_only": {
+      "version": 82,
+      "mask": 4
+    }
+  },
+  "decoder_environment_controls": [
+    {
+      "name": "on-decoder-forced-env-zero",
+      "returncode": 0,
+      "log": "8fd8bbea1a26f7938c870a90663f4710df92fadb64deab82d8ab67b446ad915a"
+    },
+    {
+      "name": "on-decoder-forced-env-seven",
+      "returncode": 0,
+      "log": "8c532ba2170315585d3d194a88621aee612538817599a3c524398b5988f8b2a2"
+    },
+    {
+      "name": "off-decoder-r82-sps",
+      "returncode": 1,
+      "log": "65f704e78af85b306a2ab58e8b1df98e871b45500975c21740ce2343e8e9126f"
+    }
+  ],
+  "known_R82_stream_sha256": "c41e92c4acfdc569e913702095c9809b1634d0db0ad78f3c870397cfae0834a1",
+  "known_R82_decoded_pictures": 32,
+  "complete_full_points": 0
+}

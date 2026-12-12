@@ -22,16 +22,18 @@ R81 的两状态模型在多数窗口降低 skip 的原生分数价，较简单�
 
 ## 只用源码宏启用 R82
 
-在支持源码默认模式的版本中，将 `source/Lib/CommonLib/TypeDef.h` 里的 `JVET_BJUT_TS_R82` 设为 `1`。按该文件的默认定义，R48、R56、R66、R69 会一起编入。编码器在没有显式模式设置时选择 SPS 版本 82、工具掩码 7。解码器读取 SPS。将同一宏设为 `0` 并重新编译，普通启动采用 Current。编出的程序显式请求 R82 时会报错。
+在支持源码默认模式的版本中，将 `source/Lib/CommonLib/TypeDef.h` 里的 `JVET_BJUT_TS_R82` 设为 `1`。按该文件的默认定义，R48、R56、R66、R69 会一起编入。编码器在没有显式模式设置时选择 SPS 版本 82、工具掩码 7。解码器读取 SPS。将同一宏设为 `0` 并重新编译，普通启动采用 Current，此时显式请求开启 R82 会报错。本地分支 `codex/r82-macro-on` 已将这一行设为 `1`。
 
-在源码根目录执行：
+在源码根目录运行以下两条命令。
 
 ```bash
 cmake -S . -B build
 cmake --build build
 ```
 
-Linux 单配置构建默认生成 Release，两个程序位于 `bin/release/`。编码仍沿用原有输入、QP 和 LBeu 配置。普通编解码的生效行分别是 `TS R82 encoder compiled=1 enabled=1 mask=7` 和 `TS R82 decoder compiled=1 enabled=1 mask=7`。已有环境选择仍可复现旧对照：单独设 `TS_R82_MODE=0` 关闭 R82；单独设 `TS_R69_MODE=7` 选择 R69。正式计时应记录实际构建选项，历史封存 R82 的 Release 显式关闭了 LTO。
+Linux 单配置构建默认生成 Release，两个程序位于 `bin/release/`。编码仍沿用原有输入、QP 和 LBeu 配置。普通编解码的生效行分别是 `TS R82 encoder compiled=1 enabled=1 mask=7` 和 `TS R82 decoder compiled=1 enabled=1 mask=7`。显式的环境设置优先。单独设 `TS_R82_MODE=0` 关闭 R82，单独设 `TS_R69_MODE=7` 选择 R69。本机基础 CMake 的 Release 启用了 LTO，历史封存版显式关闭了 LTO，比较耗时需统一构建选项。
+
+宏开启与关闭两版均用空的 `CMAKE_CXX_FLAGS` 完成编译。4 帧开关回归中，默认开启的整条码流逐字节复现原封存 R82，默认关闭的整条码流逐字节复现官方重训练 Current，显式 R69 对照也复现了已封存版本。实际 SPS 读回了 82/7 和门控对照 82/4。新解码器独立解码原 32 帧 R82 码流，所有重建哈希相同。[构建身份与验证回执](results/r82_target/macro_build/verified.json)
 
 ## 给脚本窗口的交接单
 
