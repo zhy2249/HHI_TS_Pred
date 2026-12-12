@@ -76,7 +76,7 @@
 // Set this one switch to 1 for the complete R82 experiment (SPS 82, tool mask 7).
 // Its companion tools below inherit the switch unless explicitly configured.
 #ifndef JVET_BJUT_TS_R82
-#define JVET_BJUT_TS_R82 0
+#define JVET_BJUT_TS_R82 1
 #endif
 #if JVET_BJUT_TS_R82 != 0 && JVET_BJUT_TS_R82 != 1
 #error "JVET_BJUT_TS_R82 must be 0 or 1"
