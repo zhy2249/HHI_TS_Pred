@@ -74,15 +74,25 @@ def native(name,version):
     return verify(ROOT/f'runs/ts_r{version}/wire'/name)[1]/f'r{version}.bin'
 
 
-def replay(name,version,decoder,work=WORK,check=True):
+def replay(name,version,decoder,work=WORK,check=True,archived=None):
     if version not in PROFILES:
         raise ValueError(version)
-    ref,origin=verify(AREA/'points'/name/'reference')
+    if archived is None:
+        ref,origin=verify(AREA/'points'/name/'reference')
+        receipt=origin.parent/'ok.json'
+        target=None
+    else:
+        ref,origin,receipt,target=archived
+        if version!=82 or ref['signature']['configuration']!='LB':
+            raise ValueError('only the original short LB reference may be supplied')
+        check=True
     sig=ref['signature']
     n=sig['frames']
     if ((AREA/'points'/name/'r82/ok.json').exists() if version==82
             else (ROOT/f'runs/ts_r{version}/wire'/name/'ok.json').exists()):
         check=True
+    if check and target is None:
+        target=native(name,version)
     if not ((sig['configuration']=='RA' and n in (33,65)) or
             (sig['configuration']=='LB' and n==32 and version==82)):
         raise ValueError('unsupported window')
@@ -100,7 +110,7 @@ def replay(name,version,decoder,work=WORK,check=True):
     dest=work/f'v{version}'/name
     dest.mkdir(parents=True,exist_ok=True)
     inputs=dict(source=sha(origin/'stream.bin'),mirror=sha(exe),decoder=sha(decoder),version=version,
-                reference_receipt=sha(origin.parent/'ok.json'))
+                reference_receipt=sha(receipt))
     if not (dest/'ok.json').is_file():
         out=Path(tempfile.mkdtemp(prefix='trace_',dir=dest))
         env={k:v for k,v in os.environ.items() if not k.startswith(('TS_','HHI_R','DMTCP_'))}
@@ -125,7 +135,7 @@ def replay(name,version,decoder,work=WORK,check=True):
                         ('R78_P ','R78_END ','WIRE_SEG ','R76_SIGNS ','R96_TARGET ')))+'\n')
         (out/'stream.bin').write_bytes(payload)
         write_csv(out/'pictures.csv',units)
-        if check and payload!=native(name,version).read_bytes():
+        if check and payload!=target.read_bytes():
             raise ValueError(f'output mismatch with pre-existing R{version} stream')
         with (out/'decode.log').open('xb') as f:
             subprocess.run([str(decoder),'-b',str(out/'stream.bin')],env=env,stdout=f,stderr=f,
@@ -142,7 +152,7 @@ def replay(name,version,decoder,work=WORK,check=True):
                     outputs={p.name:sha(p) for p in files},base_bits=ref['vcl_log_bits'],delta=delta,
                     delta_q15=sum(x['frac_q15'] for x in units)),indent=2)+'\n')
     rec,out=verify(dest)
-    if rec['inputs']!=inputs or (check and sha(native(name,version))!=rec['outputs']['stream.bin']):
+    if rec['inputs']!=inputs or (check and sha(target)!=rec['outputs']['stream.bin']):
         raise ValueError('input or output changed')
     print(name,version,rec['delta'],flush=True)
     return rec,out

@@ -1,0 +1,141 @@
+{
+  "receipts": {
+    "RA_BQSquare_s96_n33_q32": {
+      "82": {
+        "mirror": "e1ec684c9ecfe094adfc2dfcd0290b331f910176b66d0c722f671ddd299c5d47",
+        "anchor": "3c34a32179b599fbefce688292cdd3952372a74c40451ea551bfff0b145ff94d",
+        "bitstream": "8284a8ebb311c665b152860ae37375bd10d8e27420ecc3b095b24384b57d33ab",
+        "receiver": "735aef3af7b6ee8bf99333e0e6580b4e1243042824b02a2c628054987f9d66d5",
+        "normal_encoder": "c763180395dae6ab49e0489275c297589b6856b76f33faf7558f7e07665c5917"
+      },
+      "92": {
+        "mirror": "65c88b5274bbfcf6b3578556be1b5b0a63985e17e8395c36b7a5335bf785d6b0",
+        "anchor": "3c34a32179b599fbefce688292cdd3952372a74c40451ea551bfff0b145ff94d",
+        "bitstream": "3e62725735d7c66885a5e1af4a53dd3dae57609a4ff122434269691fe84a9439",
+        "receiver": "2482510eaf99e50907dc8b0e61df0d5531944b3ee677b77052af22c00b6193ea",
+        "multi_step_replay": "a2b692a47b794476ca39fcfcba591ad7ed1218a4b7349da37a558ec34f21bb3e"
+      }
+    },
+    "RA_RaceHorses_s160_n33_q32": {
+      "82": {
+        "mirror": "15dfc8fbf18d143ab24686ecf0de80a08e28fab39ca9493f81cd7747c40fc89b",
+        "anchor": "ac529c55ceb28f3d0ef0616d25a74eb9bc95d60ed6920384f8a95d4e0d278b10",
+        "bitstream": "7d576bd47bc280e856549d92a125e9c7aef715e32bccc56bcf471e8324d4dbc7",
+        "receiver": "5233cf76d49c93460d469cc609afc652dfedc79767a72a9afc2912d28f67c211",
+        "normal_encoder": "d54d17e9c74e7fd24567a108c7d8f2d356786be972aedc28cec35b955b545457"
+      },
+      "92": {
+        "mirror": "c2f60d1abe5d01b3bf1e901f825a921e2a842879adab042d58a56f3c499a0282",
+        "anchor": "ac529c55ceb28f3d0ef0616d25a74eb9bc95d60ed6920384f8a95d4e0d278b10",
+        "bitstream": "840f68bb128b730681014bc606b33ae5237dd8100e4fe144a567dafd290c7d42",
+        "receiver": "075bf34c4da9ed9cf7d4cfe165a1a0e53311a2ba216e03710b807fde973f952d",
+        "multi_step_replay": "d837af03bbb9171273ba752f8124f3ac711263318e98d91de40294060718a522"
+      }
+    },
+    "RA_BlowingBubbles_s256_n33_q37": {
+      "82": {
+        "mirror": "5ac68496113a8f184bf30317854c719564ed94f4231da9272506542605348787",
+        "anchor": "422b664df1f83708918771618eac857c2fd3b37c80fa95063dfeb562f12c46ca",
+        "bitstream": "a9095285d0b6872ed058dca4f5c96df7f49e321c5e96758d918e6a112eb967cf",
+        "receiver": "2edbba52ee2707b68233e3fe4bd7429b12f24755e1b2f291771c2b7bc146ec28",
+        "normal_encoder": "adceac96c800a7f4bc263851c0eabb292b84af4f2381a5d6920d6f10280df04c"
+      },
+      "92": {
+        "mirror": "7f0da953c6d78580c1375787e45d2342abc5e2a7e14984b73117c884c14a6aca",
+        "anchor": "422b664df1f83708918771618eac857c2fd3b37c80fa95063dfeb562f12c46ca",
+        "bitstream": "e495939c022f0a2b007943eecb59b11763c9e7c43bac5e3dd1996b87fb418e3f",
+        "receiver": "34f401641491e7ebd381861dfa6ea766269f63e9b89928c24aaada09e92ac42e",
+        "normal_encoder": "6571086082a97e1d273bbf06b3bfa0c271f24e5be3027e1f3ad76c2fbf4c42ec",
+        "multi_step_replay": "4a5f0f474fa1755c94a732f04152713e7ea51d3adef45e102cbf507c40281cb3"
+      }
+    },
+    "RA_BQMall_s256_n33_q37": {
+      "82": {
+        "mirror": "796283c4d8f416c5bee77fe45c27cc36a3d2111fb90a7e546a5e42d2e614e6db",
+        "anchor": "789520575ba2fb0bddb29a17531b1fbc56b25513668a084d580a08a6ab255877",
+        "bitstream": "53ed889002f1e6950d1f3a7a7b069d1732ec569bc51bd155df9ce4b5a8be11ce",
+        "receiver": "86f55da553fc92bee382e5c7432246db6d3f8ca03e5c1ab8b8b6c9d0a2d4cfb0",
+        "normal_encoder": "96c3c206bc07bd8fe2ac157268c81472cc5c496ff86d32180f106253b5e9007d"
+      },
+      "92": {
+        "mirror": "918cd7f54b9740257a825d048367cf2cb6d05473aa20c3d5f73d4a65a89618f7",
+        "anchor": "789520575ba2fb0bddb29a17531b1fbc56b25513668a084d580a08a6ab255877",
+        "bitstream": "b3a1d161303eb303a7025014f5c05d1b3d22ba0bdd13bf08b9d5333fb6d825e5",
+        "receiver": "6964cd5e8383621f0146df81ea44305becb159e2302465b4e2a06e0019b5727b",
+        "multi_step_replay": "ea69647d863df1d99e4aa398d8e29513b2a65a0a14b381f2a785d584a3763d7b"
+      }
+    },
+    "RA_BasketballPass_s96_n65_q32": {
+      "82": {
+        "mirror": "974e199a2ef50f223ffd0e40c7409da17f5d03f331aedcfcf94785d39ace12f9",
+        "anchor": "4343c54efd42544364746bb50dab291084ccd410a4f421bc1fe63b8586ffac3b",
+        "bitstream": "1909f836f6b0aa61bedfa8a8860bf595c47f39621df6d9b36fc4a9b219111fb0",
+        "receiver": "d90cf88f30b19e4d239fa2f449d0845efa8c54bbf16d1d093615e920334cf383",
+        "normal_encoder": "02d356ada7447a2ce50fceb9dd5a95a1cb2f83b813f9977b4a4008dbc1764db1"
+      },
+      "92": {
+        "mirror": "194436f3a58a7a3a081cdff65e22abb23e177594a4ed8fa1997d6a456b0525c6",
+        "anchor": "4343c54efd42544364746bb50dab291084ccd410a4f421bc1fe63b8586ffac3b",
+        "bitstream": "71e1eada725c574cd2de0c991cdfe766c7a795579c33e6e682f4f6004f9fb91f",
+        "receiver": "886556ca0710687256c4ae72d901ef6ed551ef8f4831ef25558040d485a5a9a9",
+        "multi_step_replay": "37453260991739c43cfdcc8604ca3a82456516b5d90885d11a93662ba3d043fa"
+      }
+    },
+    "RA_BQSquare_s96_n33_q37": {
+      "82": {
+        "mirror": "e7d2c21cfd60bc70aec701123c9c79bec6836f31157067ee7010b203a3112c37",
+        "anchor": "d3153587c19b21e9856431981c5c02a7be7c5d52da80dcb44f40543aff874359",
+        "bitstream": "e40a16590140b1f6a9ac215b9c30c40c018741a380cb1bf1688686549bb67b0e",
+        "receiver": "73a89900fffd18189c6a7f72252ad9f744db536f4ba6b8fcc05c105a91c6a1ee",
+        "normal_encoder": "0daa05745f3f3ba8f6e1d696e4baf16c60258d1f2150bb608688ca9fe6b61e8b"
+      },
+      "92": {
+        "mirror": "416810d99f098c5e2f26a26e93cca6d89eb219e352c38b506bc98e6cd559365f",
+        "anchor": "d3153587c19b21e9856431981c5c02a7be7c5d52da80dcb44f40543aff874359",
+        "bitstream": "a9af80ade9e1086d6ad0bfaa6e45c34efdae004d723675af272f4d2223876ac0",
+        "receiver": "30362f4776d767a0525b5e87b0916b9aac1f1bb01b1a8cfcd590d8df00abee7d",
+        "normal_encoder": "d7308af37385331eb99a468ae5010b8b9831ab81477e0f55e1a07171afcf3a00",
+        "multi_step_replay": "4f261a38d1c6d0d8590f8ef51492bd71f9276548de7ca2873a6a0700ba287106"
+      }
+    },
+    "RA_BQSquare_s96_n33_q27": {
+      "82": {
+        "mirror": "4ef62444812cb1e01cec328c0f368ce997254d0554dbdf2a792f6b953bbf5d5c",
+        "anchor": "37f8262b3dbfa2845da1d720973b31331f990a9f6c359af8bb13816ecf041d11",
+        "bitstream": "f44307af5ec5106db5cfdb8273bc1a2546db70f2779f53e3ac919e299a13ff2f",
+        "receiver": "f6fdd4cc380fdee9e0e8a2a67633685d95009fe02c0a6621ebed9ed28fd87c01",
+        "normal_encoder": "1e1efe3a4f27ca8bc565023bb6dbbd2334b5ba09624c88c988fc37a0d648759f"
+      },
+      "92": {
+        "mirror": "e0f38d279734547156e3f3ca8fc17cb3c948423ee1ddacd47857725d8a9ecf13",
+        "anchor": "37f8262b3dbfa2845da1d720973b31331f990a9f6c359af8bb13816ecf041d11",
+        "bitstream": "75b504ac681aaa79809e653ac7d5106381a184bca125e88de6704f13ecd0785b",
+        "receiver": "d9d9ec9d11c4840a06b31fa5eb097420d1b1bd134eb2db9d8a0c096dc0027988",
+        "multi_step_replay": "8757f213de6eecb4504a91ee5274a11fdd401abcb7db223333f4a7dda48f2e94"
+      }
+    },
+    "RA_BQSquare_s96_n33_q22": {
+      "82": {
+        "mirror": "207443beb1dd416c76cd15b395d0f2cf75f25bbae1712d83e5d27dc3c027a7cb",
+        "anchor": "86b3075540d1b0eae9c675a4a89f9e58473cb1f87de74b13a5480518ba9cec99",
+        "bitstream": "58ea45693c45bdc9e8929cfedacea3a9cc38d68e5c9f53591d1fc5f27589a925",
+        "receiver": "0a7f70a3bcbdb599fc11a9eb3f1fef49162b0d53c527b72adf3cb20a18304c8c",
+        "normal_encoder": "864f092beb9ebf8183605aa984e57ec99b299eeddccdec7a3bf8860adbc73f19"
+      },
+      "92": {
+        "mirror": "dedfef5337a858d80e161d8cfa8ef1bdba4771dd9848dc34be307a9d95c664f1",
+        "anchor": "86b3075540d1b0eae9c675a4a89f9e58473cb1f87de74b13a5480518ba9cec99",
+        "bitstream": "ef1ecc5b6dd2cbbaa9ce24d3104eb48a22036902c2eb6789542904d9923407cd",
+        "receiver": "a1f0a36fb1860c5275623f5cfaa15c36bb6d4af960f2cb066ebe7262690e7854",
+        "multi_step_replay": "b599709303aabe2c2a67980878aa681ec893e56116a2be58beecd8687790f1a4"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.012345340982775921,
+  "max_abs_error_pp": 0.02193620615668776,
+  "verified_frames": 296,
+  "direct_normal_matches": 10,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred",
+  "checked": "shared_quality_PCHIP_curves=12",
+  "exact": "7e9e6ec03f1cbf0e7ecd41a9179fee0e408288a3e158f9ba2ab418965075771e"
+}

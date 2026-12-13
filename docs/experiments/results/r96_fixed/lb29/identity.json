@@ -1,0 +1,10 @@
+{
+  "counts": {
+    "D": 2,
+    "C": 16,
+    "E": 11
+  },
+  "checked": "shared_quality_PCHIP_curves=24",
+  "scope": "archived LB 32 only; 2 class D controls excluded from curves",
+  "witness": "df2401c5fb038747d7aaf6593e8f0bcacd1b9fea92e5e52d18d07fc57f320a41"
+}
