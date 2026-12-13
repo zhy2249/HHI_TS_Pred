@@ -1,0 +1,2 @@
+name,picture_bits,events,occupied,skip,skip_with_residual,r82_prior,r82_two,bracket,changed,baseline_p1024,corrected_p1024,raw_q15,r82_q15,corrected_q15,delta_q15,delta_bits,percent
+RA_BQSquare_s96_n33_q32,173528,3605,865,2538,0,416,0,2734,2734,2499713,2591909,75860750,73720123,70407683,-3312440,-101.087646484375,-0.05825437190791976

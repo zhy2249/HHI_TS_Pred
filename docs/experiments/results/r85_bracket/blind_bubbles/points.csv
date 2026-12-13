@@ -1,0 +1,2 @@
+name,picture_bits,events,occupied,skip,skip_with_residual,r82_prior,r82_two,bracket,changed,baseline_p1024,corrected_p1024,raw_q15,r82_q15,corrected_q15,delta_q15,delta_bits,percent
+RA_BlowingBubbles_s256_n33_q37,123592,3521,1147,2245,0,419,0,2416,2416,2258737,2304823,82299934,82367282,81396479,-970803,-29.626556396484375,-0.02397125736009157

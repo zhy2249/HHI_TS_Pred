@@ -1,0 +1,2 @@
+name,picture_bits,events,occupied,skip,skip_with_residual,r82_prior,r82_two,bracket,changed,baseline_p1024,corrected_p1024,raw_q15,r82_q15,corrected_q15,delta_q15,delta_bits,percent
+RA_BQMall_s256_n33_q37,162728,4645,1125,3252,0,673,0,3382,3382,3265099,3353061,83963463,83689414,80828780,-2860634,-87.29962158203125,-0.05364757237969572

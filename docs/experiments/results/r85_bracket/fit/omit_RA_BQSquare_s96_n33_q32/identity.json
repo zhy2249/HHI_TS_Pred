@@ -1,0 +1,48 @@
+{
+  "inputs": {
+    "RA_BQSquare_s96_n33_q32": "3032d3ff2302ae43118f3181804fd764ee27be09ba574f85c3586bfdcde7aa21",
+    "RA_RaceHorses_s160_n33_q32": "73accc8fdb10977aa4c8849246f312b678d5bf7cee50be66a29f541802d6f08e"
+  },
+  "training": false,
+  "masses": [
+    [
+      49648,
+      7255
+    ],
+    [
+      57677,
+      46618
+    ],
+    [
+      100029,
+      52777
+    ],
+    [
+      68903,
+      108140
+    ],
+    [
+      79345,
+      19574
+    ],
+    [
+      449487,
+      283090
+    ],
+    [
+      730115,
+      912340
+    ]
+  ],
+  "lean": {
+    "result": "checked=3605 altered=2734 delta_q15=-3312440",
+    "witness": "e56f8ff046f011a8ed2902956715551ace7619ea3fd871f19d763732fb202d86",
+    "model": "fd28b80301132d4b966f2a73664137875db6ee90b00506a834779771424eca19",
+    "checker": "2202454cdf4795f017cbc27bb70a608b84eb7bdf4e6fa6fe3999b42a91f6bc16"
+  },
+  "evidence": "R82 explicit skip tokens only; fixed reconstruction Q15 cost. No BD estimate.",
+  "hashes": {
+    "points.csv": "da568f4e3bb7eb44eff927e11dec97679cdb748ff1ddb0b5e513ab2a76ac23b8",
+    "slices.csv": "37601029072a1c2887fd1dc1e1b0ff70f8f2870412f0612f7ce188894e28b226"
+  }
+}

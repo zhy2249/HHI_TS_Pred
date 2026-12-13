@@ -1,0 +1,2 @@
+name,frames,poc_md5,r82_bits,r82_bytes,r85_bytes,delta_q15,interval_q15,renorm,flush,escape,sps,r85_delta_bits,current_bits,current_bytes,r82_vs_current_bits,r85_vs_current_bits,r85_vs_current_pct
+RA_BQMall_s256_n33_q37,33,33,162728,22257,22245,-2860634,-2850816,-87,-9,0,0,-96,162760,22261,-32,-128,-0.0786434013271074

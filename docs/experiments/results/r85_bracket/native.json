@@ -1,0 +1,13 @@
+{
+  "revision": "57fe550381c5748c33e74701fe02fc8a893dea25",
+  "tree": "2d26f65d9284551928bc14508880d0ed607e9948",
+  "programs": {
+    "EncoderApp": "b0cf86c165804075575fbe8a7dd86e528b1c479d08bdb79dbbaff66e17947701",
+    "DecoderApp": "e61eb9015aad15cdfa19ad4600b11dd92495729506a7285a94e3325c79015c78"
+  },
+  "audit": false,
+  "cmake_cache": "3800adaa63c5ffdff7af1653c3b6808a98b5c2cc46f28005b47a08149a923596",
+  "temporal": "9b808496f9d0eff43a8f3642cc07db4396fba520afb46c1d805766603a2a6a40",
+  "masses": "213bb13616d1c3e587573d93ad6e5ced98568a65fab3ed0fb4149f369d8fcc55",
+  "script": "40d91fa6329f0b41abc8a79c58a4dc5c7f1747dc1439601dbdacbd0e4cb3a641"
+}

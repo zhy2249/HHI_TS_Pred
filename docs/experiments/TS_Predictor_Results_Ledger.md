@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R85，重训练 Current 对照。RA 33 帧四点分别减少 160、280、48、128 位，三分量重建 MD5 均相同。每序列仅 1 个 QP，Y/U/V 和 6:1:1 BD-Rate 未计算。BQMall LB 32 帧 QP37 与 R82 逐字节一致。非插桩程序按三版本码流交叉计时，R85 / Current 合计解码 CPU 比为 100.754%。[RA 码率与 PSNR](results/r85_bracket/ledger/ra.csv) · [LB](results/r85_bracket/ledger/lb.json) · [计时](results/r85_bracket/timing/ratios.csv)
+
 最后更新于 2026-12-13。修复版 Current 的复测单独登记。历史 LB 数值各自保留修复前 Current 参考。
 
 R82 解码速度复核，7f8fa60 对 6fb5831，34 窗共 1,344 帧次的原始 R82 码流解码 CPU 比为 94.649%。对同样加速 ALF 的宏关闭版，七窗 CPU 比为 100.889%，34 窗为 101.342%。BQSquare QP27 的 32 帧编码逐字节相同。此项未新增全帧 BD 点。[速度对照](results/r82_decoder_speed/comparisons.csv) · [实码流校验](results/r82_decoder_speed/joint_encoder.json)

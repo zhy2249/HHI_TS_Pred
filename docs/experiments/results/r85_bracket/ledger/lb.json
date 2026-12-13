@@ -1,0 +1,24 @@
+{
+  "name": "BQMall_s256_q37",
+  "inputs": {
+    "BQMall_832x480_60.yuv": "d29d4305be0e1a08387bba1877cb670301de23f5b1116ab3e91a899bba8744c7",
+    "encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+    "BQMall.cfg": "ab085b8d50fef85c6f64ebe66854c796e7a39664baeca5be1cd5e18d00f21b4d"
+  },
+  "base": {
+    "name": "BQMall_s256_q37",
+    "wire": "f71c6af51223259de4a7cab0becc1c0029feca7ae07bcf6089e50fa64b32fb24",
+    "independent_receiver": "f13feb84af2eaeca614445fba480028573014b1fcb1dc2a05127a1c2e0a9adac"
+  },
+  "frames": 32,
+  "qp": 37,
+  "Y": 33.86166355914666,
+  "U": 39.31855977654022,
+  "V": 40.10887120576375,
+  "reference": "c2feefdd86ca934ea41932eb716c260f51b248f758fe527c9524c723c879dca4",
+  "candidate": "015bf8be4b9c2e35a77a5cba18eff6c6d516a36624886f154c2108db74cfd3ca",
+  "r82_and_r85_stream_sha256": "6d16d0687e29c4335b8d714073203b048456758614cadbe3fbca8d86a92e68b4",
+  "file_bytes": 18946,
+  "current_bits": 136784,
+  "r82_and_r85_bits": 136720
+}

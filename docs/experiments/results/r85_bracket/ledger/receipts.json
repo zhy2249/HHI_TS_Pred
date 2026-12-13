@@ -1,0 +1,60 @@
+{
+  "RA_BQSquare_s96_n33_q32": {
+    "receipts": {
+      "reference": "3c34a32179b599fbefce688292cdd3952372a74c40451ea551bfff0b145ff94d",
+      "r82": "c763180395dae6ab49e0489275c297589b6856b76f33faf7558f7e07665c5917",
+      "candidate": "112e96cb555f17c94f61b706dec235caf1c64cd0a44e6837ca6e5d838954ed26"
+    },
+    "source": {
+      "encoder_randomaccess_nx2High.cfg": "405400d758d6b5c5022beb9638f6510b663cb7bccc80949861c0684eb8adf5f4",
+      "classD_randomaccess.cfg": "a622484b22a6af24c5b9623cd482393a0c46b1cb60224f3a88ca06465451cf2e",
+      "BQSquare.cfg": "793d237692ef480ffe8ee83b101a4ccd2ae39802d62e4975016821a5c39fe2ae",
+      "BQSquare_416x240_60.yuv": "ede0e25f083b4b779c589d7f3ed7a1e6fce7eed4b19569be9c171608ba621a81"
+    },
+    "wire": "9ab9751829ffdd1518a79e09e344de0b873689eed0a3a9194ae10e3998660e2e",
+    "received": "eef528d431c23e5ecc27ddd967a064a88888ce587ed726ef1c604180ba8cdb94"
+  },
+  "RA_RaceHorses_s160_n33_q32": {
+    "receipts": {
+      "reference": "ac529c55ceb28f3d0ef0616d25a74eb9bc95d60ed6920384f8a95d4e0d278b10",
+      "r82": "d54d17e9c74e7fd24567a108c7d8f2d356786be972aedc28cec35b955b545457"
+    },
+    "source": {
+      "encoder_randomaccess_nx2High.cfg": "405400d758d6b5c5022beb9638f6510b663cb7bccc80949861c0684eb8adf5f4",
+      "classD_randomaccess.cfg": "a622484b22a6af24c5b9623cd482393a0c46b1cb60224f3a88ca06465451cf2e",
+      "RaceHorses.cfg": "965ce3c85629ca0ee85d494ea0db8ce566cafc410ea3fc4b6efa27c4b82a491e",
+      "RaceHorses_416x240_30.yuv": "7acc40cf8de083b465035eb2b2baf1dd4ee3ae49fbe4b143eeaf2e9677f054bb"
+    },
+    "wire": "45d423552816ee7286f42db058edf4ba89a75bcddb5691937acdf376301acd5d",
+    "received": "2422329c9e34c59a6e88e05f1e3222cd341fc918ee26178f2b1e4f4ee5d5043a"
+  },
+  "RA_BlowingBubbles_s256_n33_q37": {
+    "receipts": {
+      "reference": "422b664df1f83708918771618eac857c2fd3b37c80fa95063dfeb562f12c46ca",
+      "r82": "adceac96c800a7f4bc263851c0eabb292b84af4f2381a5d6920d6f10280df04c",
+      "candidate": "76f61696c2d95a7cc52cad4911cebcf6c702d2e155a67af4ecedba99bfe6b6b0"
+    },
+    "source": {
+      "encoder_randomaccess_nx2High.cfg": "405400d758d6b5c5022beb9638f6510b663cb7bccc80949861c0684eb8adf5f4",
+      "classD_randomaccess.cfg": "a622484b22a6af24c5b9623cd482393a0c46b1cb60224f3a88ca06465451cf2e",
+      "BlowingBubbles.cfg": "49afabfa74df4d35c289d16a92efe793cf9fdd8c50047341891b26e4fd0b33d4",
+      "BlowingBubbles_416x240_50.yuv": "752d490a975dfa16e1c96fd9116f56a7d109410b66df192a57124227c846d83d"
+    },
+    "wire": "52cf626a6bf53b66f0eff878d0241033c2f86fd49f6218e8ac7c329b8c83da80",
+    "received": "41f8aa9b24a7f9409d3a547309f93cbdc916ed762bfa1c5046933b5c6e8fbc39"
+  },
+  "RA_BQMall_s256_n33_q37": {
+    "receipts": {
+      "reference": "789520575ba2fb0bddb29a17531b1fbc56b25513668a084d580a08a6ab255877",
+      "r82": "96c3c206bc07bd8fe2ac157268c81472cc5c496ff86d32180f106253b5e9007d"
+    },
+    "source": {
+      "encoder_randomaccess_nx2High.cfg": "405400d758d6b5c5022beb9638f6510b663cb7bccc80949861c0684eb8adf5f4",
+      "classC_randomaccess.cfg": "a622484b22a6af24c5b9623cd482393a0c46b1cb60224f3a88ca06465451cf2e",
+      "BQMall.cfg": "ab085b8d50fef85c6f64ebe66854c796e7a39664baeca5be1cd5e18d00f21b4d",
+      "BQMall_832x480_60.yuv": "d29d4305be0e1a08387bba1877cb670301de23f5b1116ab3e91a899bba8744c7"
+    },
+    "wire": "2a8e247a92d22178f0ab662b11707d8b069d83f83b952f4c9b7a8f9473c1e317",
+    "received": "42275f5b13c5a06e8a92b54e4d870e82ce8968dd15326a1053486dc6b208f0d1"
+  }
+}

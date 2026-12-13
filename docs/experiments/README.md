@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [R85 双向残差支撑、已选语法的实际 J 与 RA 码流](TS_Predictor_R85_Bracket_Odds.md)
+
 - [当前两条收益目标](TS_Decoder_RD_Recovery.md#当前验收目标) · [短帧验证范围（LB 32 帧，RA 33 或 65 帧）](TS_Decoder_RD_Recovery.md#短帧验证范围) · [历史计划与恢复记录](TS_Decoder_RD_Recovery.md)
 - [R82 解码加速、相同码流复核和配套 Current 计时](TS_Predictor_R82_Decoder_Speed.md)
 - [R80 前图同位置的 TS 幅度和语法秩](TS_Predictor_R80_Temporal_Rank.md)

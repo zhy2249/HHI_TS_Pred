@@ -1,0 +1,47 @@
+[
+  {
+    "name": "RA_BQMall_s256_n33_q37",
+    "wire": {
+      "attempt": "pair_b060z8ti",
+      "inputs": {
+        "model": "fc9bf1247f154b087fab680182be3b372c1af024d20680a177e9dd732bf23386",
+        "stream": "53ed889002f1e6950d1f3a7a7b069d1732ec569bc51bd155df9ce4b5a8be11ce",
+        "mirror": "c4ccbed931d84886a54ecb6eda1833cf27fc08204e32b8f1f8f5599f6f5039cf",
+        "observer": "3d91faf84e58bd5da2992044a3c59f9254df89c0c27f141fb6ace2fe2914082e"
+      },
+      "outputs": {
+        "trace.log": "0b44c231accf572a7ee17885fc9a710f1af7df8e94f1933cd271e5ee74659728",
+        "pictures.csv": "81048fb5d252973f2d7209a5e172776ddb638e4731393ca87305643dd25593c7",
+        "r85.bin": "e19eaf219742e01e4411b7d7b03f250e67fef651bc873cfcf2ce9a99a23786dc",
+        "r82.log": "d661cbc8347620ce4b565a5a3e4297834aa797a08dc4cbc461f72ee663b7b3d3"
+      },
+      "frames": 33,
+      "bytes": 22245,
+      "delta": {
+        "frac_q15": -2860634,
+        "interval_q15": -2850816,
+        "renorm": -87,
+        "flush": -9,
+        "escape": 0,
+        "sps": 0,
+        "total": -96
+      }
+    },
+    "received": {
+      "inputs": {
+        "decoder": "e61eb9015aad15cdfa19ad4600b11dd92495729506a7285a94e3325c79015c78",
+        "wire": "2a8e247a92d22178f0ab662b11707d8b069d83f83b952f4c9b7a8f9473c1e317",
+        "revision": "57fe550381c5748c33e74701fe02fc8a893dea25"
+      },
+      "attempt": "native_u663btgs",
+      "outputs": {
+        "decode.log": "e5f30422145192d0d6e89ed0497ec48da306713bce67fe4d5e7f6fe88177cf99"
+      },
+      "pictures": 33
+    },
+    "receipts": {
+      "r82": "96c3c206bc07bd8fe2ac157268c81472cc5c496ff86d32180f106253b5e9007d",
+      "reference": "789520575ba2fb0bddb29a17531b1fbc56b25513668a084d580a08a6ab255877"
+    }
+  }
+]

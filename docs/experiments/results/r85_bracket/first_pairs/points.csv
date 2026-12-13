@@ -1,0 +1,4 @@
+name,frames,poc_md5,r82_bits,r82_bytes,r85_bytes,delta_q15,interval_q15,renorm,flush,escape,sps,r85_delta_bits,current_bits,current_bytes,r82_vs_current_bits,r85_vs_current_bits,r85_vs_current_pct
+RA_BQSquare_s96_n33_q32,33,33,173528,23605,23592,-3410050,-3440640,-105,1,0,0,-104,173584,23612,-56,-160,-0.09217439395335976
+RA_RaceHorses_s160_n33_q32,33,33,245864,32647,32615,-6998184,-7372800,-225,-31,0,0,-256,245888,32650,-24,-280,-0.11387298282144716
+RA_BlowingBubbles_s256_n33_q37,33,33,123592,17364,17360,-970803,-1015808,-31,-1,0,0,-32,123608,17366,-16,-48,-0.038832438029900974

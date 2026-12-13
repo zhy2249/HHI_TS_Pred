@@ -1,0 +1,118 @@
+{
+  "boot": "94c7126d-094a-4fe3-8b99-0910760e3ea9",
+  "samples": 195,
+  "first_ts": 1797140643.6411633,
+  "last_ts": 1797142494.2299986,
+  "min_available_mib": 16246.3,
+  "last_available_mib": 19685.6,
+  "largest_simultaneous_rss_mib": 6886.1,
+  "median_system_cpu_pct": 50.11,
+  "max_encoders": 6,
+  "max_compilers": 3,
+  "max_decoders": 1,
+  "oom_kill_delta": 0,
+  "jobs": {
+    "ts_r85/points/RA_BQSquare_s96_n33_q32/reference": {
+      "peak_mib": 867.0,
+      "first_poc": 0,
+      "last_poc": 29,
+      "median_cpu_pct": 95.25
+    },
+    "ts_r85/points/RA_RaceHorses_s160_n33_q32/reference": {
+      "peak_mib": 870.5,
+      "first_poc": 0,
+      "last_poc": 29,
+      "median_cpu_pct": 95.25
+    },
+    "ts_r85/points/RA_BQSquare_s96_n33_q32/r82": {
+      "peak_mib": 870.2,
+      "first_poc": 0,
+      "last_poc": 27,
+      "median_cpu_pct": 95.3
+    },
+    "ts_r85/points/RA_RaceHorses_s160_n33_q32/r82": {
+      "peak_mib": 879.8,
+      "first_poc": 0,
+      "last_poc": 29,
+      "median_cpu_pct": 95.26
+    },
+    "ts_r85/points/RA_BlowingBubbles_s256_n33_q37/r82": {
+      "peak_mib": 874.3,
+      "first_poc": 0,
+      "last_poc": 27,
+      "median_cpu_pct": 95.27
+    },
+    "ts_r85/points/RA_BQMall_s256_n33_q37/r82": {
+      "peak_mib": 1362.0,
+      "first_poc": 0,
+      "last_poc": 29,
+      "median_cpu_pct": 95.16
+    },
+    "ts_r85/points/RA_BlowingBubbles_s256_n33_q37/reference": {
+      "peak_mib": 868.4,
+      "first_poc": 0,
+      "last_poc": 30,
+      "median_cpu_pct": 95.22
+    },
+    "ts_r85/points/RA_BQMall_s256_n33_q37/reference": {
+      "peak_mib": 1351.8,
+      "first_poc": 0,
+      "last_poc": 29,
+      "median_cpu_pct": 95.16
+    },
+    "ts_r85/wire/RA_BlowingBubbles_s256_n33_q37/pair_pn9nzzq1": {
+      "peak_mib": 154.2,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/LB_BQMall_s256_n32_q37/candidate": {
+      "peak_mib": 1123.7,
+      "first_poc": 0,
+      "last_poc": 30,
+      "median_cpu_pct": 95.08
+    },
+    "ts_r85/points/RA_BQSquare_s96_n33_q32/candidate": {
+      "peak_mib": 876.3,
+      "first_poc": 0,
+      "last_poc": 29,
+      "median_cpu_pct": 95.14
+    },
+    "ts_r85/points/RA_BlowingBubbles_s256_n33_q37/candidate": {
+      "peak_mib": 877.1,
+      "first_poc": 0,
+      "last_poc": 30,
+      "median_cpu_pct": 95.1
+    },
+    "ts_r85/points/RA_BasketballPass_s96_n65_q32/r82": {
+      "peak_mib": 870.4,
+      "first_poc": 0,
+      "last_poc": 25,
+      "median_cpu_pct": 95.09
+    },
+    "ts_r85/points/RA_BasketballPass_s96_n65_q32/reference": {
+      "peak_mib": 805.7,
+      "first_poc": 0,
+      "last_poc": 7,
+      "median_cpu_pct": 95.03
+    },
+    "ts_r85/points/RA_PartyScene_s96_n33_q32/r82": {
+      "peak_mib": 637.4,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": 95.06
+    },
+    "ts_r85/points/RA_PartyScene_s96_n33_q32/reference": {
+      "peak_mib": 626.4,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": 95.03
+    }
+  },
+  "checkpoint_requests": 0,
+  "max_image_generation_overlap": null,
+  "max_checkpoint_including_seal": null,
+  "unclosed_requests": 0,
+  "last_sample": 1797142494.2299986,
+  "scope": "R85 monitored load up to the first four crossover timings. Concurrent activity includes R86 preparation."
+}

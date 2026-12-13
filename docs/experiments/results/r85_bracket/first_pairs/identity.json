@@ -1,0 +1,137 @@
+[
+  {
+    "name": "RA_BQSquare_s96_n33_q32",
+    "wire": {
+      "attempt": "pair_o81n2kem",
+      "inputs": {
+        "model": "fc9bf1247f154b087fab680182be3b372c1af024d20680a177e9dd732bf23386",
+        "stream": "8284a8ebb311c665b152860ae37375bd10d8e27420ecc3b095b24384b57d33ab",
+        "mirror": "c4ccbed931d84886a54ecb6eda1833cf27fc08204e32b8f1f8f5599f6f5039cf",
+        "observer": "3032d3ff2302ae43118f3181804fd764ee27be09ba574f85c3586bfdcde7aa21"
+      },
+      "outputs": {
+        "trace.log": "5cb1a0f5e2800a01e51b8e13d913398774054c2db8c95ff65d4dbcbf6c336fe8",
+        "pictures.csv": "a4a8219e9e0723f19e5a4cb808bf8a3fa2f7ab6a38864a290c43cfcd400078ec",
+        "r85.bin": "0ea0687e3ed7128854ebf2166ff9a9a691afdec3bb8fe895d63839df9880e0e0",
+        "r82.log": "e1d171768acf2bb02aef13b71e0029ae32a8d67fd49f1f9fb95aa088741c7a92"
+      },
+      "frames": 33,
+      "bytes": 23592,
+      "delta": {
+        "frac_q15": -3410050,
+        "interval_q15": -3440640,
+        "renorm": -105,
+        "flush": 1,
+        "escape": 0,
+        "sps": 0,
+        "total": -104
+      }
+    },
+    "received": {
+      "inputs": {
+        "decoder": "e61eb9015aad15cdfa19ad4600b11dd92495729506a7285a94e3325c79015c78",
+        "wire": "9ab9751829ffdd1518a79e09e344de0b873689eed0a3a9194ae10e3998660e2e",
+        "revision": "57fe550381c5748c33e74701fe02fc8a893dea25"
+      },
+      "attempt": "native_hyhckneo",
+      "outputs": {
+        "decode.log": "cbb68dad3f7026944e5d92bf69eeb70b3eca48d147ecc1a31e4ab20d907466f9"
+      },
+      "pictures": 33
+    },
+    "receipts": {
+      "r82": "c763180395dae6ab49e0489275c297589b6856b76f33faf7558f7e07665c5917",
+      "reference": "3c34a32179b599fbefce688292cdd3952372a74c40451ea551bfff0b145ff94d"
+    }
+  },
+  {
+    "name": "RA_RaceHorses_s160_n33_q32",
+    "wire": {
+      "attempt": "pair_1hnsgi45",
+      "inputs": {
+        "model": "fc9bf1247f154b087fab680182be3b372c1af024d20680a177e9dd732bf23386",
+        "stream": "7d576bd47bc280e856549d92a125e9c7aef715e32bccc56bcf471e8324d4dbc7",
+        "mirror": "c4ccbed931d84886a54ecb6eda1833cf27fc08204e32b8f1f8f5599f6f5039cf",
+        "observer": "73accc8fdb10977aa4c8849246f312b678d5bf7cee50be66a29f541802d6f08e"
+      },
+      "outputs": {
+        "trace.log": "305fffc23a443c62adf3ba9de38f2748664fc83a0006be2ca7c7e77538f68e30",
+        "pictures.csv": "ccf03ff24bed851f5518e17592df912cb5defcafa8bdd1fb894e4229a10b7426",
+        "r85.bin": "c6006b2f20db87642a802d25d8052102713a492f7ca87326f285cae3a2d9e91b",
+        "r82.log": "266486a502aa36c0002841f6e9959abbcb2079a4e1af2d8c1aa933f45d0d6d1c"
+      },
+      "frames": 33,
+      "bytes": 32615,
+      "delta": {
+        "frac_q15": -6998184,
+        "interval_q15": -7372800,
+        "renorm": -225,
+        "flush": -31,
+        "escape": 0,
+        "sps": 0,
+        "total": -256
+      }
+    },
+    "received": {
+      "inputs": {
+        "decoder": "e61eb9015aad15cdfa19ad4600b11dd92495729506a7285a94e3325c79015c78",
+        "wire": "45d423552816ee7286f42db058edf4ba89a75bcddb5691937acdf376301acd5d",
+        "revision": "57fe550381c5748c33e74701fe02fc8a893dea25"
+      },
+      "attempt": "native_g0enjr_w",
+      "outputs": {
+        "decode.log": "e6d2f92bbc22d8b77cbdb080111470940aed1497daf84a83ee2289ee96d0214d"
+      },
+      "pictures": 33
+    },
+    "receipts": {
+      "r82": "d54d17e9c74e7fd24567a108c7d8f2d356786be972aedc28cec35b955b545457",
+      "reference": "ac529c55ceb28f3d0ef0616d25a74eb9bc95d60ed6920384f8a95d4e0d278b10"
+    }
+  },
+  {
+    "name": "RA_BlowingBubbles_s256_n33_q37",
+    "wire": {
+      "attempt": "pair_pn9nzzq1",
+      "inputs": {
+        "model": "fc9bf1247f154b087fab680182be3b372c1af024d20680a177e9dd732bf23386",
+        "stream": "a9095285d0b6872ed058dca4f5c96df7f49e321c5e96758d918e6a112eb967cf",
+        "mirror": "c4ccbed931d84886a54ecb6eda1833cf27fc08204e32b8f1f8f5599f6f5039cf",
+        "observer": "5117a9d454ae67d0f65ce617dc9a1c1517e7ee0317925c4b7dea609579cba201"
+      },
+      "outputs": {
+        "trace.log": "613a5cb1047b050a2cc2548cd231c7ac172ef096a7976e156cd7539418a2ebfa",
+        "pictures.csv": "551d4b1b62cd997b6ab43d107e02354fc0a9b79cdb3c317275762036e9347924",
+        "r85.bin": "92f2af5c47a25313db4b99ba7b4b83e375ea827f2211392e33d0626ea0b20d00",
+        "r82.log": "3beef12f82a930621c4ab4f9c85783a63da8529a7e819e2f98eade055c01f83e"
+      },
+      "frames": 33,
+      "bytes": 17360,
+      "delta": {
+        "frac_q15": -970803,
+        "interval_q15": -1015808,
+        "renorm": -31,
+        "flush": -1,
+        "escape": 0,
+        "sps": 0,
+        "total": -32
+      }
+    },
+    "received": {
+      "inputs": {
+        "decoder": "e61eb9015aad15cdfa19ad4600b11dd92495729506a7285a94e3325c79015c78",
+        "wire": "52cf626a6bf53b66f0eff878d0241033c2f86fd49f6218e8ac7c329b8c83da80",
+        "revision": "57fe550381c5748c33e74701fe02fc8a893dea25"
+      },
+      "attempt": "native_qshr7ycg",
+      "outputs": {
+        "decode.log": "e37a519446ed88d7444a1f1bd9d6650ad7d6a7019cd39276b015beec1b495677"
+      },
+      "pictures": 33
+    },
+    "receipts": {
+      "r82": "adceac96c800a7f4bc263851c0eabb292b84af4f2381a5d6920d6f10280df04c",
+      "reference": "422b664df1f83708918771618eac857c2fd3b37c80fa95063dfeb562f12c46ca"
+    }
+  }
+]

@@ -12,7 +12,7 @@ import tempfile
 from check_bugfix_anchor import check_log
 from ts_durable_result import publish_text, sync_files
 from ts_r20_results import write_csv
-from ts_r20_window import ROOT, sha
+from ts_r20_window import ROOT, sha, git
 from ts_r85_point import verify, load
 from ts_r85_probe import AREA
 from ts_r85_fit import data,measure
@@ -28,7 +28,9 @@ def paired(name,role):
     pics,rd=check_log(out/'encode.log',n,False,role!='reference')
     if check_log(out/'decode.log',n,True,role!='reference')[0]!=pics:
         raise ValueError('decoder mismatch')
-    common={key:v for key,v in identity.items() if key not in ('revision','role','programs')}
+    if identity['tree'] != git('rev-parse', identity['revision']+':source'):
+        raise ValueError('source tree does not match its registered revision')
+    common={key:v for key,v in identity.items() if key not in ('revision','tree','role','programs')}
     return m,out,common,pics,rd
 
 
