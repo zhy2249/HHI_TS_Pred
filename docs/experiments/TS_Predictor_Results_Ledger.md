@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+[R122 固定轨迹](results/r122_shift/fixed_c9/knots.csv) 为 RA C 类 9 点 297 帧，逐图重建相同。BQMall 起点 256 的 33 帧 R122 相对重训练 Current，Y/U/V 分别为 −0.11263%、−0.11253%、−0.11276%，[6:1:1 为 −0.11264%](results/r122_shift/fixed_c9/curves.csv)。[解码 CPU](results/r122_shift/timed_c9_cf3b/sequences.csv) 72 对按序列等权 100.754%。[LB 新增 Johnny 起点 560 四点](results/r114_budget/lb_ce7/curves.csv)，R82 的 Y/U/V 为 −0.12959%、−0.12973%、−0.12932%，6:1:1 为 −0.12958%。C 类四条 −0.14136%，E 类三条 −0.14611%，C/E 七条 −0.14340%。[当前覆盖](results/r122_shift/panel_c9/coverage.csv) 为 LB 7/12，RA 1/15，均未计入 D。
+
 [新增 33 帧同质量配对点](results/r114_budget/c8/knots.csv) 为 RaceHorsesC 起点 128 QP32，R109 −0.07290%，R114 −0.07960%。R114 普通编码 BQMall QP37 [两对合计 CPU 98.945%](results/r114_budget/enc_b31b_ba/combined.json)。[8 窗 64 对解码复测](results/r114_budget/timed_c8_b31b/sequences.csv) 的序列等权比为 100.618%。固定 R114 头的 [R118 诊断](results/r118_selection/c7/points.csv) 为 7 窗 +10.372 分数位、−24 实发位，[R119 诊断](results/r119_mode/c8/points.csv) 为 8 窗 −58.796 分数位、−48 实发位，均无普通双端 BD-Rate。
 
 **2026-12-13 起的验收范围**　RA A/B/C，LB B/C/E。RA 本地以 C 为主、B 为辅，A 只列正式范围。LB 本地优先 C/E。D 类和历史混合数据只供参考，不进入验收均值。RA 33 与 65 帧单列，LB 每窗 32 帧。[序列及缺点](results/r114_budget/panel_c7/coverage.csv)

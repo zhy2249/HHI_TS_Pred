@@ -1,0 +1,252 @@
+{
+  "boot": "cf3b21e7-e106-41da-8e58-7dae540b8706",
+  "samples": 111,
+  "first_ts": 1797170301.2129793,
+  "last_ts": 1797171343.6282196,
+  "min_available_mib": 13870.4,
+  "last_available_mib": 13977.8,
+  "largest_simultaneous_rss_mib": 9112.0,
+  "median_system_cpu_pct": 33.59,
+  "max_encoders": 4,
+  "max_compilers": 1,
+  "max_decoders": 1,
+  "oom_kill_delta": 0,
+  "jobs": {
+    "compile/build": {
+      "peak_mib": 1591.2,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": 93.67
+    },
+    "ts_r85/points/RA_BasketballDrill_s192_n33_q22/reference": {
+      "peak_mib": 1588.0,
+      "first_poc": 8,
+      "last_poc": 12,
+      "median_cpu_pct": 93.74
+    },
+    "ts_r85/points/RA_BasketballDrill_s192_n33_q27/reference": {
+      "peak_mib": 1618.4,
+      "first_poc": 10,
+      "last_poc": 21,
+      "median_cpu_pct": 93.83
+    },
+    "ts_r85/points/RA_Cactus_s96_n33_q37/reference": {
+      "peak_mib": 4379.4,
+      "first_poc": 15,
+      "last_poc": 24,
+      "median_cpu_pct": 93.84
+    },
+    "ts_r122/points/RA_BQMall_s256_n33_q37/candidate": {
+      "peak_mib": 1221.7,
+      "first_poc": 0,
+      "last_poc": 8,
+      "median_cpu_pct": 94.75
+    },
+    "ts_r122/fixed/v114/RA_BQMall_s256_n33_q27": {
+      "peak_mib": 163.8,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BasketballDrill_s192_n33_q37/reference": {
+      "peak_mib": 233.6,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_PartyScene_s96_n33_q32/reference": {
+      "peak_mib": 250.8,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r122/fixed/v122/RA_RaceHorsesC_s128_n33_q37": {
+      "peak_mib": 235.0,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r122/fixed/v122/RA_BQMall_s256_n33_q22": {
+      "peak_mib": 241.6,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BasketballDrill_s192_n33_q32/reference": {
+      "peak_mib": 203.5,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r122/fixed/v122/RA_BQMall_s256_n33_q37": {
+      "peak_mib": 228.3,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r122/fixed/v122/RA_BQMall_s256_n33_q32": {
+      "peak_mib": 208.8,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BQMall_s256_n33_q32/reference": {
+      "peak_mib": 216.0,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BQMall_s256_n33_q27/reference": {
+      "peak_mib": 226.2,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r122/fixed/v122/RA_BQMall_s256_n33_q27": {
+      "peak_mib": 236.7,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r122/fixed/v122/RA_BasketballDrill_s192_n33_q37": {
+      "peak_mib": 232.4,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r122/fixed/v122/RA_PartyScene_s96_n33_q32": {
+      "peak_mib": 237.0,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_RaceHorsesC_s128_n33_q37/reference": {
+      "peak_mib": 161.8,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BQMall_s256_n33_q22/reference": {
+      "peak_mib": 202.1,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r122/fixed/v122/RA_RaceHorsesC_s128_n33_q32": {
+      "peak_mib": 233.9,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_RaceHorsesC_s128_n33_q32/reference": {
+      "peak_mib": 234.9,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r122/fixed/v122/RA_BasketballDrill_s192_n33_q32": {
+      "peak_mib": 236.8,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r122/fixed/v82/LB_PartyScene_s96_n32_q27": {
+      "peak_mib": 236.7,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r122/fixed/v82/LB_BasketballDrill_s192_n32_q32": {
+      "peak_mib": 198.0,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r122/fixed/v82/LB_FourPeople_s352_n32_q22": {
+      "peak_mib": 268.4,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r122/fixed/v82/LB_KristenAndSara_s256_n32_q22": {
+      "peak_mib": 300.9,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    }
+  },
+  "checkpoint_requests": 3,
+  "max_image_generation_overlap": 1,
+  "max_checkpoint_including_seal": 1,
+  "unclosed_requests": 0,
+  "last_sample": 1797171343.6282196,
+  "span_s": 1102.5,
+  "last_cpu_pct": 41.79,
+  "last_open_image_writers": [],
+  "last_pressure_full_10": 0.0,
+  "last_event": {
+    "ts": 1797170570.2398758,
+    "mono": 346.231772278,
+    "phase": "end",
+    "job": "ts_r85/points/RA_Cactus_s96_n33_q37/reference",
+    "attempt": "attempt_n0uo7g61",
+    "session": "session_qihueufw",
+    "pid": 1311
+  },
+  "last": {
+    "ts": 1797171343.6282196,
+    "mono": 1162.128944196,
+    "available_mib": 13977.8,
+    "total_mib": 24034.7,
+    "dirty_mib": 4.7,
+    "oom_kills": 0,
+    "pressure_full_10": 0.0,
+    "encoders": 4,
+    "decoders": 0,
+    "compilers": 0,
+    "open_image_writers": [],
+    "tasks": {
+      "1102/7285": {
+        "job": "ts_r85/points/RA_BasketballDrill_s192_n33_q22/reference",
+        "kind": "DMTCP:EncoderAp",
+        "last_poc": 12,
+        "cpu_s": 1004.89,
+        "rss_mib": 1588.0,
+        "peak_mib": 1588.0,
+        "cpu_pct": 96.89
+      },
+      "1139/7311": {
+        "job": "ts_r85/points/RA_BasketballDrill_s192_n33_q27/reference",
+        "kind": "DMTCP:EncoderAp",
+        "last_poc": 21,
+        "cpu_s": 1007.15,
+        "rss_mib": 1618.4,
+        "peak_mib": 1618.4,
+        "cpu_pct": 96.69
+      },
+      "1311/7547": {
+        "job": "ts_r85/points/RA_Cactus_s96_n33_q37/reference",
+        "kind": "DMTCP:EncoderAp",
+        "last_poc": 24,
+        "cpu_s": 968.06,
+        "rss_mib": 4379.4,
+        "peak_mib": 4379.4,
+        "cpu_pct": 96.79
+      },
+      "3231/55597": {
+        "job": "ts_r122/points/RA_BQMall_s256_n33_q37/candidate",
+        "kind": "EncoderApp",
+        "last_poc": 8,
+        "cpu_s": 575.13,
+        "rss_mib": 1221.7,
+        "peak_mib": 1221.7,
+        "cpu_pct": 96.79
+      }
+    },
+    "cpu_pct": 41.79
+  },
+  "restart": "b1d5ef02-1b17-4794-aadc-21b101bf47dd",
+  "change": "Cap concurrent codec and C++ compilation workers at four, down from five. Use the fourth slot sequentially for the J writer, LB receiver and ordinary timing. Keep three RA reference lanes and their staggered checkpoints. No OOM and no open writer at last sample, cause unknown.",
+  "repair": "43 empty files in the object store. Reconstructed 30 blobs from the signed index and worktree, 12 trees and the one original commit from its metadata. All 43 matched the exact original object IDs. Only zero suffixes in the two associated reflogs restored. Branch and index unchanged. git fsck --full --no-dangling exit 0.",
+  "target": "ecbe10445ebea31573f6bb12b17b5144e33f44cc"
+}

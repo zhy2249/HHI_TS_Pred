@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [R120 至 R122 的非零条件、图内面积校正和双端验证](TS_Predictor_R120_R122_Support.md) · [RA A/B/C 与 LB B/C/E 覆盖率](results/r122_shift/panel_c9/coverage.csv)
+
 - [R118 至 R119 的 TS 选择概率、C 类复核和普通编解码时间](TS_Predictor_R118_R119_Mode.md) · [RA A/B/C、LB B/C/E 覆盖率](results/r114_budget/panel_c8/coverage.csv)
 
 - [R112 至 R117 双参考权重、C 类 J 核验及邻域残差](TS_Predictor_R112_R117_C.md)

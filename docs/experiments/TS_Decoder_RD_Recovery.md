@@ -30,9 +30,11 @@
 
 ## 当前研究分支
 
+当前候选 [R122](TS_Predictor_R120_R122_Support.md) 为 9c0cc40，配套核验 ecbe104。R82 快版只需应用 runs/ts_r122/R122-source.patch 并设 JVET_BJUT_TS_R122=1。R114 保留作对照。R122 的 9 个 C 类窗口已签收固定决策码流、Lean 状态和普通解码计时。恢复命令在 runs/ts_short_lanes/b1d5ef02.md。先核验进程、锁和签收文件，禁止拼接普通计时。git fsck 已通过。
+
 [R118 和 R119 研究记录](TS_Predictor_R118_R119_Mode.md) · [8 个 C 类配对点与 LB 6 条曲线](results/r114_budget/panel_c8/coverage.csv)。R119 的选择校正先保留为固定决策对照，未改默认语法。启动期 b31b4985 下的状态和命令在 runs/ts_short_lanes/b31b4985*.md，先用 python3 -B scripts/ts_short_status.py 核验签收、锁和进程。两条退出码 143 的 C 类任务已从有效镜像恢复并签收，普通计时两组均完成，勿重复启动。
 
-最新双端候选 [R114](TS_Predictor_R112_R117_C.md) 在 `e987716`。工作树的 `runs/ts_r114/R114-source.patch` 从冻结 R82 快版应用后与编译源码树相同。默认版本仍为 R82。BQMall 四点组和 LB RaceHorsesC QP22 已签收。可计入 RA 1/15、LB 5/12。R114 正常写端在 BQMall QP37 相对 R109 少 8 位，搜索记录相同。R115 至 R117 仅为诊断。
+前一级双端候选 [R114](TS_Predictor_R112_R117_C.md) 在 `e987716`。工作树的 `runs/ts_r114/R114-source.patch` 从冻结 R82 快版应用后与编译源码树相同。默认版本仍为 R82。BQMall 四点组和 LB RaceHorsesC QP22 已签收。可计入 RA 1/15、LB 5/12。R114 正常写端在 BQMall QP37 相对 R109 少 8 位，搜索记录相同。R115 至 R117 仅为诊断。
 
 复核指令为 `python3 -B scripts/ts_r114_j.py RA_BQMall_s256_n33_q37 --out docs/experiments/results/r114_budget/writer_c37`。先核对 `python3 -B scripts/ts_short_status.py` 的真实进程，按启动期读 `--boot current`。本机上次断开前只有一个正在写入的镜像，没有 OOM 记录，原因未确认。[负载记录](results/r114_budget/restart_b31b.json)。新的 B 类 Cactus 常规检查点间隔为 1200 秒，C 类仍为 1000 秒。非插桩计时不跨启动期拼接。
 
