@@ -1,0 +1,48 @@
+{
+  "summary": {
+    "ctus": 264,
+    "search_D": 4108861128,
+    "search_q15": 3848892659,
+    "search_J_per_lambda": 454279.0551716215,
+    "bracket": -970803,
+    "edge": -453040,
+    "suffix": -993348,
+    "group": -381783,
+    "root": -66750,
+    "luma": -129524,
+    "chroma": 2355,
+    "changed": 4651,
+    "old_q15": 198469527,
+    "new_q15": 195476634,
+    "delta_q15": -2992893,
+    "wins": 197,
+    "losses": 67,
+    "delta_J_per_lambda": -91.33584594726562,
+    "file_bits": -96,
+    "increment_bits": -16
+  },
+  "proof": {
+    "anchor": "422b664df1f83708918771618eac857c2fd3b37c80fa95063dfeb562f12c46ca",
+    "r82": "adceac96c800a7f4bc263851c0eabb292b84af4f2381a5d6920d6f10280df04c",
+    "r85": "52cf626a6bf53b66f0eff878d0241033c2f86fd49f6218e8ac7c329b8c83da80",
+    "r86": "799838f18605e4e23c0d89c02fc81e0fc8262a8adc3a3712899064cb97b68983",
+    "r87": "dfd6fd6da419d0743beb801079ea903473983382e0b6a6300346a02a52b3bacb",
+    "received": "f48860bcfc7439b0faa01cfd70c8bd29af52b860e420835b05f65166bbe45c0e",
+    "r89": "2b784c2fc2d5500405871f363f575d9cd07b625046a9fa782da5f80ea33764db",
+    "read89": "81643587ac17337061e5107a75a2327e54f832b32e7488b0100ba61da25751e5",
+    "writer89": "9773495c0934c700947663c86175584a882cf64087f195a4b25256cf2d87d21f",
+    "r92_input": "4a5f0f474fa1755c94a732f04152713e7ea51d3adef45e102cbf507c40281cb3",
+    "r92_receive": "4820b8bcce522b83ff1e6dcca4e5c9affb0fe27efd138ff1fa80818ac54fbd2c",
+    "writer": "6571086082a97e1d273bbf06b3bfa0c271f24e5be3027e1f3ad76c2fbf4c42ec"
+  },
+  "writer": {
+    "plan.json": "df46d5ae8f62589bb0a9c0f5b786f597e439d51eca6fc0b6adfee50084f8003f",
+    "stream.bin": "e495939c022f0a2b007943eecb59b11763c9e7c43bac5e3dd1996b87fb418e3f",
+    "encode.log": "561152cbe27b69541d04e30ffa363b1e1de8a654dad309e34375ace7a09908d8",
+    "encode.stderr": "58ca1d758f0f9a5c36c96fb6455ee9cf04091feeebdc49008996956e3e8ed181",
+    "decode.log": "47fc382c5e60e394a5cccf235841fd3de58d5d3b9e68a79971947eb8e649696e",
+    "decode.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "replay": "8f41936497d83c3fb95a83000229c4baa89edafd114f3bdeaaef6e4d22f81759",
+  "unit": "q15 price differences on the fixed trajectory; file bits include flush and SPS"
+}

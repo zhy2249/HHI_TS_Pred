@@ -1,0 +1,7 @@
+name,family,events,larger,smaller,changed,delta_q15
+RA_RaceHorses_s160_n33_q32,Cb,2871,952,931,1824,-224810
+RA_RaceHorses_s160_n33_q32,Cr_after_zero,2558,855,846,739,30361
+RA_RaceHorses_s160_n33_q32,Cr_after_one,313,101,93,194,214272
+RA_BQSquare_s96_n33_q32,Cb,1109,345,355,473,-4502
+RA_BQSquare_s96_n33_q32,Cr_after_zero,1052,329,337,0,0
+RA_BQSquare_s96_n33_q32,Cr_after_one,57,19,25,0,0

@@ -1,0 +1,76 @@
+{
+  "training": [
+    "RA_BQSquare_s96_n33_q32",
+    "RA_RaceHorses_s160_n33_q32"
+  ],
+  "certs": [
+    {
+      "check": "rows=45388 delta_q15=-1076038",
+      "signature": "a156726797abe31ee90b55188d960b519707fac59d39bebc982ace2dfb66d076",
+      "mass": [
+        [
+          36143687,
+          25922794
+        ],
+        [
+          8795426,
+          8525877
+        ],
+        [
+          16046738,
+          15964893
+        ]
+      ]
+    },
+    {
+      "check": "rows=7960 delta_q15=51041",
+      "signature": "ea784102a5251a284342446fd0537963acb9dbaa2ab9b8ff7014a31692e56aa1",
+      "mass": [
+        [
+          6368574,
+          3797680
+        ],
+        [
+          3217437,
+          2614092
+        ],
+        [
+          5046924,
+          2344936
+        ]
+      ],
+      "source": "RA_BQSquare_s96_n33_q32"
+    },
+    {
+      "check": "rows=7960 delta_q15=-158134",
+      "signature": "3a8c1dd88039443c4a3167d22b75bd4410b6c5d751955598eb7744f0c48ce7ef",
+      "mass": [
+        [
+          30299401,
+          22649402
+        ],
+        [
+          6102277,
+          6436073
+        ],
+        [
+          11524102,
+          14144245
+        ]
+      ],
+      "source": "RA_RaceHorses_s160_n33_q32"
+    }
+  ],
+  "sources": {
+    "RA_BQSquare_s96_n33_q32": "925591c0102f79391cc794b4cc792c2b0d2236f0a9f71431ec30064070bd2d54",
+    "RA_RaceHorses_s160_n33_q32": "1a273aa50b745961068394a85f709591948c5da38df3dd97953401510b80f42c",
+    "RA_BlowingBubbles_s256_n33_q37": "21b383fbe35227de93cb3fcd60f0eca4b4d2e77b6b4e0c6785fa6108d4a1739d",
+    "RA_BQMall_s256_n33_q37": "258da594ae16eca132eda01f181e3ef42fa0a1af622f6645d38b36c4337de357",
+    "RA_BasketballPass_s96_n65_q32": "90fbaf6ec8340ecbe53c914c87c037cad452de5ac3202033fe82e162715c0ca7",
+    "RA_BQSquare_s96_n33_q37": "9bc14ef23f77988ec7b18ffc9b6a672ba27cc7003b6c51534f3c81f522924d03",
+    "RA_BQSquare_s96_n33_q27": "b171df9c2e3c5bd1b45511cbb7b3efbb54d878974392f0b919bcf147cc5ec8ca",
+    "RA_BQSquare_s96_n33_q22": "b10cb6a85249afca72317f00b6d24f71ec4b1c6cb26a7e5630415313f63219d3"
+  },
+  "checker": "4fa239abd4c674c28d257d0f5f6df2468ac5cffdb4f88edcdc020b88293fe5af",
+  "scope": "R92 fixed decision integer Q15 only"
+}

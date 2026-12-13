@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R92，BQSquare 起点 96，RA 33 帧 QP 22、27、32、37，对重训练 Current 的 Y/U/V BD-Rate 为 −0.19099%、−0.19172%、−0.19028%，6:1:1 为 −0.19099%。单序列短帧曲线，QP37 由正常写端重做。8 个窗口累计 296 图接收通过。[分量](results/r92_causal/checked8/curves.csv) · [各窗口数据](results/r92_causal/checked8/points.csv) · [BlowingBubbles QP37 写端](results/r92_causal/writer_j/identity.json)
+
 R89，BQSquare 起点 96，RA 33 帧 QP 22、27、32、37，相对重训练 Current 的 Y/U/V BD-Rate 为 −0.16795%/−0.16800%/−0.16754%，6:1:1 为 −0.16791%。单序列完整短帧曲线，QP37 正常写端复现。R82 同组 −0.02614%。[曲线](results/r89_group/bqs4/curves.csv) · [点位](results/r89_group/bqs4/points.csv) · [按 CTU 核验](results/r89_group/writer_j/identity.json)
 
 R85，重训练 Current 对照。RA 33 帧四点分别减少 160、280、48、128 位，三分量重建 MD5 均相同。每序列仅 1 个 QP，Y/U/V 和 6:1:1 BD-Rate 未计算。BQMall LB 32 帧 QP37 与 R82 逐字节一致。非插桩程序按三版本码流交叉计时，R85 / Current 合计解码 CPU 比为 100.754%。[RA 码率与 PSNR](results/r85_bracket/ledger/ra.csv) · [LB](results/r85_bracket/ledger/lb.json) · [计时](results/r85_bracket/timing/ratios.csv)

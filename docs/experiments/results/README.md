@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R92 各分量和加权结果](r92_causal/checked8/curves.csv) · [逐点验证](r92_causal/checked8/points.csv) · [实际 J](r92_causal/writer_j/pictures.csv)
+
 - [R89 正常编解码与逐阶段验证](r89_group/README.md) · [短帧各分量](r89_group/bqs4/curves.csv)
 
 - [R85 双参考配对短帧数据及核验命令](r85_bracket/README.md)

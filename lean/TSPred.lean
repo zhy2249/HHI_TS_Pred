@@ -82,3 +82,4 @@ public import TSPred.WindowCharge
 public import TSPred.ComplementOdds
 public import TSPred.EdgeSupport
 public import TSPred.CausalGate
+public import TSPred.MatchedArea

@@ -1,0 +1,15 @@
+{
+  "profile": "R92 header unchanged; diagnostic only",
+  "model": "7ffd892ef1169966810eae46ae886e6980f4864098760f9750fed4f48cfec98f",
+  "mirror": "6c14ff7f2c6d3848b14c60192854b41fd54b8708c488b9af63319137c2a34866",
+  "input": {
+    "RA_BQSquare_s96_n33_q32": "a2b692a47b794476ca39fcfcba591ad7ed1218a4b7349da37a558ec34f21bb3e",
+    "RA_RaceHorses_s160_n33_q32": "d837af03bbb9171273ba752f8124f3ac711263318e98d91de40294060718a522",
+    "RA_BlowingBubbles_s256_n33_q37": "4a5f0f474fa1755c94a732f04152713e7ea51d3adef45e102cbf507c40281cb3",
+    "RA_BQMall_s256_n33_q37": "ea69647d863df1d99e4aa398d8e29513b2a65a0a14b381f2a785d584a3763d7b",
+    "RA_BasketballPass_s96_n65_q32": "37453260991739c43cfdcc8604ca3a82456516b5d90885d11a93662ba3d043fa",
+    "RA_BQSquare_s96_n33_q37": "4f261a38d1c6d0d8590f8ef51492bd71f9276548de7ca2873a6a0700ba287106",
+    "RA_BQSquare_s96_n33_q27": "8757f213de6eecb4504a91ee5274a11fdd401abcb7db223333f4a7dda48f2e94",
+    "RA_BQSquare_s96_n33_q22": "b599709303aabe2c2a67980878aa681ec893e56116a2be58beecd8687790f1a4"
+  }
+}

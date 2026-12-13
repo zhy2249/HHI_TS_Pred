@@ -1,0 +1,471 @@
+{
+  "training": [
+    "RA_BQSquare_s96_n33_q32",
+    "RA_RaceHorses_s160_n33_q32"
+  ],
+  "models": [
+    {
+      "masses": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          2451,
+          512
+        ],
+        [
+          6516,
+          4148
+        ],
+        [
+          14565,
+          13484
+        ],
+        [
+          35718,
+          35041
+        ],
+        [
+          49457,
+          48382
+        ],
+        [
+          62497,
+          67131
+        ],
+        [
+          57127,
+          57071
+        ],
+        [
+          16470,
+          16259
+        ],
+        [
+          3401,
+          8684
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "pools": [
+        [
+          4499,
+          2560
+        ],
+        [
+          4499,
+          2560
+        ],
+        [
+          4499,
+          2560
+        ],
+        [
+          4499,
+          2560
+        ],
+        [
+          4499,
+          2560
+        ],
+        [
+          6516,
+          4148
+        ],
+        [
+          14565,
+          13484
+        ],
+        [
+          85175,
+          83423
+        ],
+        [
+          85175,
+          83423
+        ],
+        [
+          136094,
+          140461
+        ],
+        [
+          136094,
+          140461
+        ],
+        [
+          136094,
+          140461
+        ],
+        [
+          4425,
+          9708
+        ],
+        [
+          4425,
+          9708
+        ],
+        [
+          4425,
+          9708
+        ]
+      ]
+    },
+    {
+      "masses": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          4136,
+          1644
+        ],
+        [
+          4991,
+          6269
+        ],
+        [
+          10180,
+          14691
+        ],
+        [
+          15768,
+          19462
+        ],
+        [
+          19344,
+          26593
+        ],
+        [
+          20561,
+          23576
+        ],
+        [
+          8426,
+          9837
+        ],
+        [
+          2398,
+          7352
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "pools": [
+        [
+          6696,
+          4204
+        ],
+        [
+          6696,
+          4204
+        ],
+        [
+          6696,
+          4204
+        ],
+        [
+          6696,
+          4204
+        ],
+        [
+          6696,
+          4204
+        ],
+        [
+          6696,
+          4204
+        ],
+        [
+          4991,
+          6269
+        ],
+        [
+          74279,
+          94159
+        ],
+        [
+          74279,
+          94159
+        ],
+        [
+          74279,
+          94159
+        ],
+        [
+          74279,
+          94159
+        ],
+        [
+          74279,
+          94159
+        ],
+        [
+          3422,
+          8376
+        ],
+        [
+          3422,
+          8376
+        ],
+        [
+          3422,
+          8376
+        ]
+      ]
+    },
+    {
+      "masses": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          1091,
+          1308
+        ],
+        [
+          2333,
+          3735
+        ],
+        [
+          5647,
+          5600
+        ],
+        [
+          15160,
+          11002
+        ],
+        [
+          21767,
+          17212
+        ],
+        [
+          24776,
+          28895
+        ],
+        [
+          22002,
+          22751
+        ],
+        [
+          4237,
+          5379
+        ],
+        [
+          1007,
+          1620
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "pools": [
+        [
+          48046,
+          40905
+        ],
+        [
+          48046,
+          40905
+        ],
+        [
+          48046,
+          40905
+        ],
+        [
+          48046,
+          40905
+        ],
+        [
+          48046,
+          40905
+        ],
+        [
+          48046,
+          40905
+        ],
+        [
+          48046,
+          40905
+        ],
+        [
+          48046,
+          40905
+        ],
+        [
+          48046,
+          40905
+        ],
+        [
+          46778,
+          51646
+        ],
+        [
+          46778,
+          51646
+        ],
+        [
+          4237,
+          5379
+        ],
+        [
+          2031,
+          2644
+        ],
+        [
+          2031,
+          2644
+        ],
+        [
+          2031,
+          2644
+        ]
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "family": "Cb",
+      "checked": "events=3980 delta_q15=-203039 certificate=valid",
+      "sha256": "d64a8ccaccfb4cbbd39280d4b46e487d3178502cdc748f531f7eabdbb7571569",
+      "fit": true
+    },
+    {
+      "family": "Cb",
+      "checked": "events=18714 delta_q15=-846905 certificate=valid",
+      "sha256": "15796a5aa569dd51d50a9d04c0378f88ff6ddedaea894f5a4d748d03f8d49358",
+      "fit": false
+    },
+    {
+      "family": "Cb",
+      "checked": "events=1109 delta_q15=78365 certificate=valid",
+      "sha256": "3176bddd12c33fb839d8e7625fecd9c79976bcfb7c12f9dc66805835726dc9e7",
+      "omitted": "RA_BQSquare_s96_n33_q32"
+    },
+    {
+      "family": "Cb",
+      "checked": "events=2871 delta_q15=24995 certificate=valid",
+      "sha256": "70467677b7790ee7136ecbea65de0f638b3dbdba05e517f862493396db84a4b7",
+      "omitted": "RA_RaceHorses_s160_n33_q32"
+    },
+    {
+      "family": "Cr_after_zero",
+      "checked": "events=3610 delta_q15=-272662 certificate=valid",
+      "sha256": "0a0d36c0170069201ac7588a3b824794f2599ea448bb50961fcfeda77d6947cf",
+      "fit": true
+    },
+    {
+      "family": "Cr_after_zero",
+      "checked": "events=17197 delta_q15=674869 certificate=valid",
+      "sha256": "deae986c086b011ce00f883a5351a9161856d495218c987e3404eddd52905ae2",
+      "fit": false
+    },
+    {
+      "family": "Cr_after_zero",
+      "checked": "events=1052 delta_q15=-92318 certificate=valid",
+      "sha256": "a9d9d46e40487dfcf19b72c7c314a0a72ef174569cdffd22bb24e0c94dbe5a59",
+      "omitted": "RA_BQSquare_s96_n33_q32"
+    },
+    {
+      "family": "Cr_after_zero",
+      "checked": "events=2558 delta_q15=-134792 certificate=valid",
+      "sha256": "126b619e2f0940361e8dbb6d4e60d892ad13e15e29c8351af9413d3684e699ac",
+      "omitted": "RA_RaceHorses_s160_n33_q32"
+    },
+    {
+      "family": "Cr_after_one",
+      "checked": "events=370 delta_q15=-56154 certificate=valid",
+      "sha256": "1d509228ab58108e2bc1512f7381b114c845d8f52888005b385f7d36a58160ad",
+      "fit": true
+    },
+    {
+      "family": "Cr_after_one",
+      "checked": "events=1517 delta_q15=377568 certificate=valid",
+      "sha256": "a9028ed1b695352d8445e1697b9c4d38dc2897afb2ebc05825f7f51eab2f97a0",
+      "fit": false
+    },
+    {
+      "family": "Cr_after_one",
+      "checked": "events=57 delta_q15=-199 certificate=valid",
+      "sha256": "e7c14fa50be2f1afde0a8ae33f62f327d58f9597b89d5ba5f94cc161a5b3a084",
+      "omitted": "RA_BQSquare_s96_n33_q32"
+    },
+    {
+      "family": "Cr_after_one",
+      "checked": "events=313 delta_q15=-20803 certificate=valid",
+      "sha256": "91aa610bdb06ad81e92cb7953cbb71122bae2260e78f474e7be1ce2737868fb3",
+      "omitted": "RA_RaceHorses_s160_n33_q32"
+    }
+  ],
+  "inputs": {
+    "RA_BQSquare_s96_n33_q32": "4b979d954a928d1d1ebd619fad8e4f45671018d62f4b68dd8d6ab8351328935c",
+    "RA_RaceHorses_s160_n33_q32": "a1b5c941256622cbd08e4113e9664aa3dfbbc272ff016c9fd27ba946d070cc0b",
+    "RA_BlowingBubbles_s256_n33_q37": "4e2c777e203e5ab10f378d0dc51977144ac116e8cce4e20c22e593c2c1c09c0f",
+    "RA_BQMall_s256_n33_q37": "4d5c2653da1949fbf60f79689410c742df026965fd968c4bc185376799763a24",
+    "RA_BasketballPass_s96_n65_q32": "cb30d331b733baf73fb517a586aeb95614da4b61984e5e52abe176eee169213c",
+    "RA_BQSquare_s96_n33_q37": "54cb47dbdf2c0f7a7ac526190823fa3a053cdf957b8b717ee06c1ce0331fa6c9",
+    "RA_BQSquare_s96_n33_q27": "1e9724aac4f01f6acc66b390e48df11bc68687b54dd24d939aeba49c96c8b551",
+    "RA_BQSquare_s96_n33_q22": "3992eafa15cb52d1791bf11b259efae889ddefa422333ab1f848fced802eae67"
+  },
+  "scope": "R92 explicit chroma CBF Q15, no new syntax"
+}
