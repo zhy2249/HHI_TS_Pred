@@ -1,0 +1,9 @@
+{
+  "inputs": "585b0a0f1ae7e43668a7100d79e2fff7f229ea7a22dabd00cf9be3044306d699",
+  "timings": "d098498f482abed28dfe2c04d55f79ef2e4afb67c40963ebc6b672d84daea8c8",
+  "frames": 33,
+  "counts": "6 windows, 4 sequences, class C only",
+  "time_ratio_pct": 100.55739207286456,
+  "sequence_equal_pct": 100.65543409891193,
+  "scope": "ordinary single-core decoder pairs, time ratios within each sequence then equal weight across sequences"
+}

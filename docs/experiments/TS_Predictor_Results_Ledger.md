@@ -1,5 +1,22 @@
 # TS predictor 实验结果台账
 
+**2026-12-13 起的验收范围**　RA A/B/C，LB B/C/E。RA 本地以 C 为主、B 为辅，A 只列正式范围。LB 本地优先 C/E。D 类和历史混合数据只供参考，不进入验收均值。RA 33 与 65 帧单列，LB 每窗 32 帧。[序列及缺点](results/r114_budget/panel_c6/coverage.csv)
+
+重训练 Current 对照，RA C 类 33 帧固定决策，R109、R114 均已逐图解码，以下是同质量的单点码率变化。四条序列缺同起点的完整四点曲线，分量和 6:1:1 BD-Rate 暂空。[R109 码率与质量](results/r109_contrast/c6/knots.csv) · [R114 码率与质量](results/r114_budget/c6/knots.csv)
+
+| 序列 | 起点 | QP | R109 | R114 |
+| --- | ---: | ---: | ---: | ---: |
+| BQMall | 256 | 37 | −0.10322% | −0.10813% |
+| BQMall | 256 | 32 | −0.08770% | −0.08770% |
+| BQMall | 256 | 27 | −0.09356% | −0.09653% |
+| BasketballDrill | 192 | 37 | −0.13494% | −0.13831% |
+| PartyScene | 96 | 32 | −0.15400% | −0.15400% |
+| RaceHorsesC | 128 | 37 | −0.00510% | −0.03231% |
+
+仅以上 C 类配对，同一版本内以 CPU 秒求比值，再按序列等权。R109 100.495%，R114 100.655%。[R109](results/r109_contrast/timed_c6_4804/sequences.csv) · [R114](results/r114_budget/timed_c6_4804/sequences.csv)
+
+### 历史参考数据
+
 R109 在 BQSquare 起点 96，RA 33 帧 QP37，正常编码工具开关两轮反序，CPU 时间之和比值 100.033%，墙钟时间之和比值 99.991%。[单点计时](results/r109_contrast/enc_4804_ba/combined.json)
 
 R109 对重训练 Current，RAeu 33 帧固定决策算术输出和普通解码器，QP 22、27、32、37。17 窗共 625 个图像位置，另 6 个序列尚缺四点同窗曲线。BlowingBubbles QP37、BQSquare QP37 的正常写端复现对应文件。13 个 33 帧窗口、1 个 65 帧窗口解码 CPU 比分别为 100.482%、100.310%。[逐点](results/r109_contrast/checked17/points.csv) · [码率与 PSNR](results/r109_contrast/checked17/knots.csv) · [解码时间](results/r109_contrast/timed14_4804/points.csv)

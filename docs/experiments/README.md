@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [当前验收范围与运行入口](TS_Decoder_RD_Recovery.md) · [RA A/B/C、LB B/C/E 覆盖率](results/r114_budget/panel_c6/coverage.csv)。D 类独立保留作参考。
+
 - [R107–R111 两组 GOP 预测、TS 幅度上下界与 R109 普通编码核验](TS_Predictor_R107_R111_Rank.md)
 
 - [R103–R106 残差覆盖率、重叠边界和分时间层的条件矩](TS_Predictor_R103_R106_Density.md)

@@ -1,0 +1,116 @@
+{
+  "original": "2d34df6bb9da8e1fbebdc6b175a55114b2448dd90e68b8e425644116f116f520",
+  "decoder": "713735cfb02a462fc94f65e6725ae4c45c8e2bc055c059f88f10fd7d6fbe3b9e",
+  "windows": 27,
+  "frames": 864,
+  "proof": [
+    {
+      "name": "PartyScene_s96_q27",
+      "receipt": "b1240fc37338b2f0e87e69a28446a685a180034f6c0208057e53a3c07e475dc8"
+    },
+    {
+      "name": "Johnny_s192_q32",
+      "receipt": "4a1dd979d986bbee23becebd7bfaa688db4a77f5e1cd3fa2ef65db59275aad2b"
+    },
+    {
+      "name": "BQMall_s256_q22",
+      "receipt": "4e5a498a52afcb49bd0391928576e82455014b3846e11dba4783bc92ad9198c6"
+    },
+    {
+      "name": "BQMall_s256_q27",
+      "receipt": "6b589bc73d01dc93405d28c30cf660acd2880d4d5ac673ac45d1ef7304da203e"
+    },
+    {
+      "name": "BQMall_s256_q32",
+      "receipt": "19ced802be628470d7ae64d5234f5a613136ffd39fb42a178475e58ad6e9c8a8"
+    },
+    {
+      "name": "BQMall_s256_q37",
+      "receipt": "eaaa664b78712039f2492f4d5129e5aef9c337e9483efeb1e2ab003bddff7348"
+    },
+    {
+      "name": "BQMall_s560_q32",
+      "receipt": "d7e80399586b643d34f1aefd054148e62d9aaef6317c0624e4941b8ef464ecc8"
+    },
+    {
+      "name": "BasketballDrill_s192_q22",
+      "receipt": "9d74b183a8fe7bbdcc14b7d937e4b68f853bcb028c7ca21bd6f8aebb92e33983"
+    },
+    {
+      "name": "BasketballDrill_s192_q27",
+      "receipt": "a34492e46f340e1f14360d3821474765c4da945f8a75ee4e0e0cb11b64cd9ae8"
+    },
+    {
+      "name": "BasketballDrill_s192_q32",
+      "receipt": "c83094be084739400a97df160bb83839ac10d411127113d8f4b791c629992fca"
+    },
+    {
+      "name": "BasketballDrill_s192_q37",
+      "receipt": "db2f962103844ccf94ede4928809c51afc441143b8bf4123b1274d7f205b9414"
+    },
+    {
+      "name": "FourPeople_s0_q37",
+      "receipt": "94525bdc99fd87ec4c9141c63077bfb2a8f4b1d9555413f87d16825fd9b1ede8"
+    },
+    {
+      "name": "FourPeople_s352_q22",
+      "receipt": "a96d907c350d71d8412b9d41bca524894c4e5b71b73d4bb21d30f0a263f74737"
+    },
+    {
+      "name": "FourPeople_s352_q27",
+      "receipt": "1b19a934923c3c603fc1cd3588d7915fbebead4939e44f25e6cda124b97f7a7a"
+    },
+    {
+      "name": "FourPeople_s352_q32",
+      "receipt": "47c87f4127209a6fc0d1914b87d5d8280550f510986b78fd747e7369b79755c0"
+    },
+    {
+      "name": "FourPeople_s352_q37",
+      "receipt": "6c42960f0d3038447828fc9979bd717334eb20a3592fedd79cdb21c034c9e093"
+    },
+    {
+      "name": "Johnny_s560_q22",
+      "receipt": "f546e1a23214c57bcc57154cbf6ab1a74f1c2e88204a181918a50605ef992389"
+    },
+    {
+      "name": "KristenAndSara_s256_q22",
+      "receipt": "50bb440e4d6842fc861ccdf5dc0d4237e30c1547681e5e12a1131abdade1c8a9"
+    },
+    {
+      "name": "KristenAndSara_s256_q27",
+      "receipt": "e6f850c690deb4feaa02c471c58173ac861142b74f144065c56e4efeb52f83cb"
+    },
+    {
+      "name": "KristenAndSara_s256_q32",
+      "receipt": "59346194371cae93f581e26063a4c31a4f038b7c23cd9edbe3f6295c75b4e622"
+    },
+    {
+      "name": "KristenAndSara_s256_q37",
+      "receipt": "643c6fcfce5879d49f25e3e8df5cd37217143f337b8e0291f9602db1b3b5af5a"
+    },
+    {
+      "name": "PartyScene_s464_q37",
+      "receipt": "529fc7ecb4f8f5b40ab2efc297bee2ec234e8d4da51eae7152fbe50e346ef308"
+    },
+    {
+      "name": "PartyScene_s96_q37",
+      "receipt": "6d2f49d8732cee8a85963611bf95bbb695cd7d498a3ccd97e6c02bc29ed22642"
+    },
+    {
+      "name": "RaceHorsesC_s128_q27",
+      "receipt": "229217f09290af66bab46da5bbd32a5d629a094d78ab5f7626e2170cbcc59916"
+    },
+    {
+      "name": "RaceHorsesC_s128_q32",
+      "receipt": "3f31b3d45edc4578c9a2479ed6af8357b3c3bc27f61585c718a388f832edb878"
+    },
+    {
+      "name": "RaceHorsesC_s128_q37",
+      "receipt": "73c2205be78ad4d725b2ba6e60e45b3f13f53a3b76da6e0a97c2943a9c14d435"
+    },
+    {
+      "name": "PartyScene_s96_q32",
+      "receipt": "8f69588e9d4f74c69f7e70be0c587030ea60055c9ebbadcf4fbe6b8cdf194e63"
+    }
+  ]
+}

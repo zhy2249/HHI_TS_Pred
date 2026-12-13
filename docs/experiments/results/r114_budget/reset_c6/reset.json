@@ -1,0 +1,37 @@
+{
+  "actual": {
+    "inputs": {
+      "RA_BQMall_s256_n33_q37": "a44124f59a38a3e4659d6d678f79c165605d12dcf631f07e807f8ab6a7f71dc5",
+      "RA_BQMall_s256_n33_q32": "81f628f089481990e941a3f2e70f63ef184c5bcd2de3b2c84b2be70d89dfc611",
+      "RA_BQMall_s256_n33_q27": "11bd452a6849a7c09246e4670a7885c635df014719a60cb03476f2dc4686d490",
+      "RA_BasketballDrill_s192_n33_q37": "303aad18bc7017dabff1738e47b96cc0955f04c729b2f1516ede2f8f63a33a6a",
+      "RA_PartyScene_s96_n33_q32": "86d1aef72c8f18b7a49689ea91fecfb9c194ad16eac005d02d02ac73449f5c94",
+      "RA_RaceHorsesC_s128_n33_q37": "70a436d5ed0291d92a0c53f013d3ba5332de329761eb54d26b47c6f937cbd8d0"
+    },
+    "checked": "pictures=198 resets=17 events=77687",
+    "proof": "48ad6c5c6e9f48c513566d38f9d6f727fc7fbeb78f69bd7ac8fdea0ed6b0e17c",
+    "pictures_by_nal": {
+      "IDR_N_LP": 6,
+      "TRAIL": 155,
+      "STSA": 5,
+      "CRA": 1,
+      "RASL": 31
+    }
+  },
+  "synthetic": {
+    "inputs": {},
+    "checked": "pictures=37 resets=5 events=68",
+    "proof": "cc1b47bf79f8e0438f53398326ea47cbb2729a63cac320fdb54acaf22a46228c",
+    "pictures_by_nal": {
+      "IDR_N_LP": 2,
+      "TRAIL": 19,
+      "RASL": 14,
+      "STSA": 1,
+      "CRA": 1
+    }
+  },
+  "checker": "d3a974fdaabe8c826c42e2c0f4f2f4130123348fa103a833854cdf63c04b4e33",
+  "model": "2737f46027031afdd8fb387b1e843e815c2c2bf9371b78f6873fb23637cce2a6",
+  "executable": "cd3e0fe7cd935c238624e4a70bd84c7a3cb1f248f83af82238468e8ab0b2ebc4",
+  "header": "5918fd7b2f94c7348363761232295ed6ffa937182bebcace013621368fdadf87"
+}

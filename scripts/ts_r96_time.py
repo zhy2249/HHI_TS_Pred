@@ -19,7 +19,7 @@ from ts_resource_watch import bootid
 
 def inputs(name,programs,version):
     ref,original,sig,pics,rd=paired(name,'reference')
-    root=WORK if version==92 else ROOT/('runs/ts_r109/fixed' if version==109 else 'runs/ts_r102/fixed')
+    root=WORK if version==92 else ROOT/f'runs/ts_r{max(102,version)}/fixed'
     fixed,path=verify(root/f'v{version}'/name)
     meta=load(programs/'identity.json')
     if (meta['audit'] or meta['tree']!=git('rev-parse',meta['revision']+':source') or
@@ -91,7 +91,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('names',nargs='+')
     p.add_argument('--programs',type=Path,default=ROOT/'runs/ts_r95/native')
-    p.add_argument('--version',type=int,default=92,choices=(92,100,102,109))
+    p.add_argument('--version',type=int,default=92,choices=(92,100,102,109,114))
     p.add_argument('--work',required=True,type=Path)
     p.add_argument('--out',required=True,type=Path)
     p.add_argument('--encode',action='store_true',help='verify prior normal ts_r85_point receipts')

@@ -20,7 +20,7 @@ from ts_r85_probe import AREA
 from ts_wire_replay import add_flags
 
 WORK=ROOT/'runs/ts_r96/ordered'
-PROFILES=(82,85,86,87,89,92,100,102,109)
+PROFILES=(82,85,86,87,89,92,100,102,109,114)
 
 
 def patch(lib,src,trace):
@@ -46,7 +46,7 @@ def patch(lib,src,trace):
   CHECK(!target, "missing fixed-decision target");
   const unsigned version=unsigned(std::atoi(target));
   CHECK(version!=82 && version!=85 && version!=86 && version!=87 && version!=89 && version!=92 &&
-        version!=100 && version!=102 && version!=109,
+        version!=100 && version!=102 && version!=109 && version!=114,
         "unknown fixed decision target");
   CHECK(version>pcSPS->tsRaMaxVersion,"target unavailable in this mirror");
   pcSPS->m_tsTemporalMask=7;

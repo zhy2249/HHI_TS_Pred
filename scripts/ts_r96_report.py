@@ -19,6 +19,7 @@ from ts_r85_probe import AREA
 from ts_r85_ledger import quality
 from ts_r89_bridge import curves
 from ts_r96_fixed import WORK,replay
+from ts_target_scope import eligible,role
 
 FAMILIES=('signs','ts_amplitude','luma','chroma','cbf','skip','other','bypass','termination','alignment')
 
@@ -129,6 +130,26 @@ def rank_contrast(name,rows,receipts):
     receipts[109]['rank_shadow']=sha(record/'ok.json')
 
 
+def budget_contrast(name,rows,receipts):
+    base=ROOT/'runs/ts_r109/fixed/v109'/name
+    old,_=verify(base)
+    if old['outputs']['stream.bin']!=receipts[109]['bitstream']:
+        raise ValueError('R114 altered R109')
+    prior=ROOT/'runs/ts_r114/wire/budget'/name
+    intervention,_=verify(prior)
+    program=load(ROOT/'docs/experiments/results/r114_budget/wire17/identity.json')['observer']
+    meta=intervention['inputs']
+    if meta['branch']!=3 or meta['r109']!=sha(base/'ok.json') or meta['program']!=program:
+        raise ValueError('missing independent intervention')
+    for key in ('renorm','flush','escape','interval_q15'):
+        if rows[114][key]-rows[109][key]!=intervention['fee'][key]:
+            raise ValueError(f'R114 {key} differs from the observer')
+    if (rows[114]['frac_q15']-rows[109]['frac_q15']!=intervention['cost'] or
+        rows[114]['total']-rows[109]['total']!=intervention['fee']['total']+rows[114]['sps']-rows[109]['sps']):
+        raise ValueError('R114 price discrepancy')
+    receipts[114]['skip_shadow']=sha(prior/'ok.json')
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('names',nargs='+')
@@ -137,16 +158,20 @@ def main():
     p.add_argument('--decoder',type=Path,default=ROOT/'runs/ts_r92/native/DecoderApp')
     p.add_argument('--prefix',action='store_true',help='include R100 and R102 after independent R101 pricing')
     p.add_argument('--rank',action='store_true',help='include R109 after the dual rank control and R102 validation')
+    p.add_argument('--budget',action='store_true',help='verify the new R114 writer against the independent R109 intervention')
     a=p.parse_args()
+    if a.budget:a.rank=True
     if len(set(a.names))!=len(a.names):
         p.error('duplicate case')
-    agg=[];families=[];knots=[];receipts={};witness=[]
+    agg=[];families=[];knots=[];receipts={};witness=[];panel=set()
     versions=(82,92,100,102,109) if a.rank else (82,92,100,102) if a.prefix else (82,92)
+    if a.budget:versions=(*versions,114)
     for name in a.names:
         src,origin=verify(AREA/'points'/name/'reference')
         m=src['signature']
         frames=m['frames']
         if m['configuration']!='RA':raise ValueError('RA-only report')
+        if eligible('RA',m['sequence']):panel.add(name)
         fps=int(re.search(r'^\s*FrameRate\s*:\s*(\d+)',next(Path(k) for k in m['inputs']
                 if k.endswith('/'+m['sequence']+'.cfg')).read_text(),re.M)[1])
         _,obs=check_log(origin/'encode.log',frames,False,False)
@@ -159,6 +184,7 @@ def main():
         by_version={}
         for version in versions:
             result,detail,signed=audit(name,version,a.work.resolve(),a.decoder.resolve())
+            result['scope']=role('RA',m['sequence'])
             by_version[version]=result
             receipts[name][version]=signed
             agg.append(result);families.extend(detail)
@@ -167,18 +193,22 @@ def main():
             knot[key+'pred']=current+unit*result['predicted_bits']
         if a.prefix or a.rank:prefix_contrast(name,a.work.resolve(),by_version,receipts[name])
         if a.rank:rank_contrast(name,by_version,receipts[name])
+        if a.budget:budget_contrast(name,by_version,receipts[name])
         knots.append(knot)
     out=a.out
     out.mkdir(parents=True,exist_ok=True)
     write_csv(out/'points.csv',agg)
     write_csv(out/'families.csv',families)
     write_csv(out/'knots.csv',knots)
-    errors=[abs(v['error_pp']) for v in agg if v['version']==versions[-1]]
-    registered=dict(receipts=receipts,mean_abs_error_pp=statistics.mean(errors),max_abs_error_pp=max(errors),
+    errors=[abs(v['error_pp']) for v in agg if v['version']==versions[-1] and v['name'] in panel]
+    registered=dict(receipts=receipts,mean_abs_error_pp=statistics.mean(errors) if errors else None,
+                    max_abs_error_pp=max(errors,default=None),error_points=len(errors),
+                    reference_only=sorted(set(a.names)-panel),
                     verified_frames=sum(x['frames'] for x in knots),direct_normal_matches=sum(x['normal'] for x in agg),
                     scope='independent arithmetic emission from normal Current decisions; no encoder timing inferred')
     if a.prefix or a.rank:registered['error_version']=versions[-1]
-    groups=list(curves(knots,witness,[f'R{v}{suffix}' for v in versions for suffix in ('pred','')]))
+    groups=list(curves([k for k in knots if eligible('RA',k['sequence'])],witness,
+                       [f'R{v}{suffix}' for v in versions for suffix in ('pred','')]))
     if groups:
         exact=out/'exact.txt'
         publish_text(exact,'\n'.join(witness)+'\n')

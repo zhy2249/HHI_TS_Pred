@@ -1,0 +1,305 @@
+{
+  "encode": false,
+  "checks": {
+    "RA_BQMall_s256_n33_q37": {
+      "core": [
+        6
+      ],
+      "boot": "4804b16b-87a5-4641-ba1a-c3e01f8dcf09",
+      "build": "a038ac3e4e9933a341766481a50066b23a97afe6515dc376ec717579674ba428",
+      "streams": {
+        "control": "bae0f5c44289a4a13aabef10e83c2d9a24126d2446c1f5b4f0bdbfb14047f54e",
+        "candidate": "3bbf611b6cd1ca884371a60e8d65c1e559d751fcd348cf170ca59180adcde6c1"
+      },
+      "revision": "d78c1285050ba58d88cb30388bc827d90b521dbb",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    },
+    "RA_BQMall_s256_n33_q32": {
+      "core": [
+        6
+      ],
+      "boot": "4804b16b-87a5-4641-ba1a-c3e01f8dcf09",
+      "build": "a038ac3e4e9933a341766481a50066b23a97afe6515dc376ec717579674ba428",
+      "streams": {
+        "control": "0a69b3278a94cb52832904ff603101e8d203153e9f7d5383252b42f405c106f6",
+        "candidate": "e7737b7ee10f51ac3f563456ef0d4c2efbe0e9b0a53c23f62f73134a7d1e390c"
+      },
+      "revision": "d78c1285050ba58d88cb30388bc827d90b521dbb",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    },
+    "RA_BQMall_s256_n33_q27": {
+      "core": [
+        6
+      ],
+      "boot": "4804b16b-87a5-4641-ba1a-c3e01f8dcf09",
+      "build": "a038ac3e4e9933a341766481a50066b23a97afe6515dc376ec717579674ba428",
+      "streams": {
+        "control": "1c867dde2be8a09117d8f35f6267f9b174eeb88364306fdc7fc79291cf199f96",
+        "candidate": "bfde267d3dd9ebcdea1af44cc43849f7092f3160be66e9997acb6f3bd94fa3e2"
+      },
+      "revision": "d78c1285050ba58d88cb30388bc827d90b521dbb",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    },
+    "RA_BasketballDrill_s192_n33_q37": {
+      "core": [
+        6
+      ],
+      "boot": "4804b16b-87a5-4641-ba1a-c3e01f8dcf09",
+      "build": "a038ac3e4e9933a341766481a50066b23a97afe6515dc376ec717579674ba428",
+      "streams": {
+        "control": "6f4e97139981f756ab5e39953efa332338cab1d8ce7b769e4aa3ece365ed2ac8",
+        "candidate": "9484bc1f4f2a34d0f1705f4d4973d8d0bdead116bdc1c0fc97cebdfe815a80f6"
+      },
+      "revision": "d78c1285050ba58d88cb30388bc827d90b521dbb",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    },
+    "RA_PartyScene_s96_n33_q32": {
+      "core": [
+        6
+      ],
+      "boot": "4804b16b-87a5-4641-ba1a-c3e01f8dcf09",
+      "build": "a038ac3e4e9933a341766481a50066b23a97afe6515dc376ec717579674ba428",
+      "streams": {
+        "control": "7b2221167005f2ec189ab0d66d6c734a51a9b79be73128046dfda1797d85c880",
+        "candidate": "2ac4426d6882c712cf768076cfcb745c50b3219c74728cbc97891542dbf3c928"
+      },
+      "revision": "d78c1285050ba58d88cb30388bc827d90b521dbb",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    },
+    "RA_RaceHorsesC_s128_n33_q37": {
+      "core": [
+        6
+      ],
+      "boot": "4804b16b-87a5-4641-ba1a-c3e01f8dcf09",
+      "build": "a038ac3e4e9933a341766481a50066b23a97afe6515dc376ec717579674ba428",
+      "streams": {
+        "control": "cff7506c33cc555a2c8c4660c93afe7c406ce873fcc0a197d098364ab3d277f5",
+        "candidate": "1d2dc49e9540b3eb46b82eb82fc27bee05e9fddb27e1dccdb4c9dc885292ee1d"
+      },
+      "revision": "d78c1285050ba58d88cb30388bc827d90b521dbb",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    }
+  }
+}

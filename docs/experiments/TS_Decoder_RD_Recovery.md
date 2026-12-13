@@ -2,6 +2,8 @@
 
 ## 当前验收目标
 
+最新范围以用户 2026-12-13 的调整为准。**D 类只作参考，不计入最终均值和验收判定。RA 正式范围 A/B/C，短窗以 C 为主、B 为辅，跳过 A。LB 正式范围 B/C/E，短窗优先 C/E。** 历史 D 类价格、曲线和计时只用于查阅。原先用 D 类两条曲线推算另外六个序列所需的 −0.12956% 已撤回。该数字对新范围无效。全帧由用户安排。
+
 2026-12-13 起，两条收益目标满足任意一条即可。**自主验证只做短帧测试，LB 每窗 32 帧，RA 每窗 33 或 65 帧。** 不启动新全帧测试，不恢复旧全帧任务。短帧证据充分后交付可复现的候选版本和验证记录，全帧结果无需作为交付前提。
 
 编码参考为重训练 Current（`0b22a34`）。冻结 [R82 快版](TS_Predictor_R82_Decoder_Speed.md)（`ebe9fa1`，mode 7）作为改进起点。短帧评估中，`L₀` 和 `L` 分别为 R82 和新方案在同一组 LB B/C/E 32 帧窗口上相对 Current 的加权 BD-Rate，`R` 为新方案在对应长度的 RA 窗口上相对 RA Current 的加权 BD-Rate。三者均保留符号，负值表示节省码率。
@@ -15,8 +17,10 @@
 
 | 配置 | 窗口 | 汇总范围 |
 | --- | --- | --- |
-| [LBeu](../../scripts/HHI测试cfg/LBeu/ConfigLB.ini) | 每次独立编码 32 帧，显式覆盖模板帧数 | B/C/E 共 12 条序列，按序列等权，即 `(5B + 4C + 3E) / 12` |
-| [RAeu](../../scripts/HHI测试cfg/RAeu/ConfigRA.ini) | 每次独立编码 33 或 65 帧，首帧加 1 或 2 个完整的 [32 帧 GOP](../../scripts/HHI测试cfg/RAeu/cfg/encoder_randomaccess_nx2High.cfg) | 暂沿用 C/D 共 8 条序列，33 帧和 65 帧分别报告 |
+| [LBeu](../../scripts/HHI测试cfg/LBeu/ConfigLB.ini) | 每次独立编码 32 帧，优先 C/E | 正式 B/C/E 共 12 条序列，按序列等权，即 `(5B + 4C + 3E) / 12` |
+| [RAeu](../../scripts/HHI测试cfg/RAeu/ConfigRA.ini) | 33 或 65 帧分别报告，首帧加 1 或 2 个完整的 [32 帧 GOP](../../scripts/HHI测试cfg/RAeu/cfg/encoder_randomaccess_nx2High.cfg)，优先 C、辅测 B、不跑 A | 正式 A/B/C 共 15 条序列，沿用序列等权，即 `(6A + 5B + 4C) / 15` |
+
+本地只汇总实际完成的同类样本，完整组缺任何序列时正式均值留空。[当前逐序列覆盖表](results/r109_contrast/panel_c6/coverage.csv) · [类别和范围检查](../../scripts/ts_target_scope.py) · [重算脚本](../../scripts/ts_panel_gap.py)。固定开发数据拟合的旧参数原样保留，不把诊断点的历史均值作为目标依据。新增推导优先验证 C 类实际 J 和独立 B 类复核，报告未覆盖范围。
 
 继续以 Lean 推导和实际编码的配对 J 为主要迭代依据，优先解码端方法，尽量避免额外 RDOQ。用短帧编解码检查同步、码率、失真和复杂度。可选取同一序列的多个起点，开发与复核窗口分开。各版本配对时固定序列、起点、帧数、QP 和配置，核对实际图像数及 RA 参考结构。
 

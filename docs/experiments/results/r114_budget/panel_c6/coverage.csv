@@ -1,0 +1,28 @@
+configuration,method,frames,group,sequence,role,qps_per_start,complete_windows,Y,U,V,weighted
+LB,R82,32,B,MarketPlace,supplementary,{},0,,,,
+LB,R82,32,B,RitualDance,supplementary,{},0,,,,
+LB,R82,32,B,Cactus,supplementary,"{""96"": [37]}",0,,,,
+LB,R82,32,B,BasketballDrive,supplementary,{},0,,,,
+LB,R82,32,B,BQTerrace,supplementary,{},0,,,,
+LB,R82,32,C,BasketballDrill,primary,"{""192"": [22, 27, 32, 37]}",1,-0.1833163793544055,-0.18367577080504066,-0.1838496564285906,-0.18342796292000804
+LB,R82,32,C,BQMall,primary,"{""256"": [22, 27, 32, 37], ""560"": [32]}",1,-0.11392656960211868,-0.11624437483392015,-0.11880458749560076,-0.11482604749277912
+LB,R82,32,C,PartyScene,primary,"{""96"": [27, 32, 37], ""464"": [37]}",0,,,,
+LB,R82,32,C,RaceHorsesC,primary,"{""128"": [27, 32, 37]}",0,,,,
+LB,R82,32,E,FourPeople,primary,"{""0"": [37], ""352"": [22, 27, 32, 37]}",1,-0.18132628592446579,-0.18313582176861437,-0.18298797111013082,-0.18176018855319248
+LB,R82,32,E,Johnny,primary,"{""192"": [32], ""560"": [22]}",0,,,,
+LB,R82,32,E,KristenAndSara,primary,"{""256"": [22, 27, 32, 37]}",1,-0.1266735400164978,-0.12792144945921227,-0.12802575341245911,-0.12699855537133228
+RA,R114,33,B,MarketPlace,supplementary,{},0,,,,
+RA,R114,33,B,RitualDance,supplementary,{},0,,,,
+RA,R114,33,B,Cactus,supplementary,{},0,,,,
+RA,R114,33,B,BasketballDrive,supplementary,{},0,,,,
+RA,R114,33,B,BQTerrace,supplementary,{},0,,,,
+RA,R114,33,C,BasketballDrill,primary,"{""192"": [37]}",0,,,,
+RA,R114,33,C,BQMall,primary,"{""256"": [27, 32, 37]}",0,,,,
+RA,R114,33,C,PartyScene,primary,"{""96"": [32]}",0,,,,
+RA,R114,33,C,RaceHorsesC,primary,"{""128"": [37]}",0,,,,
+RA,R114,33,A,Tango2,final_only,{},0,,,,
+RA,R114,33,A,FoodMarket4,final_only,{},0,,,,
+RA,R114,33,A,Campfire,final_only,{},0,,,,
+RA,R114,33,A,CatRobot,final_only,{},0,,,,
+RA,R114,33,A,DaylightRoad2,final_only,{},0,,,,
+RA,R114,33,A,ParkRunning3,final_only,{},0,,,,

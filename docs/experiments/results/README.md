@@ -1,5 +1,9 @@
 # 实验结果明细
 
+**验收范围**　RA 正式 A/B/C，当前以 C 为主并补 B。LB 正式 B/C/E，当前以 C/E 为主。D 只保留原始研究参考。旧文档中任何含 D 的汇总均不作当前均值。
+
+- [当前覆盖表](r114_budget/panel_c6/coverage.csv) · [C 类 R109](r109_contrast/c6/points.csv) · [C 类 R114](r114_budget/c6/points.csv) · [C/E 兼容性](r114_budget/lb_ce/read.csv)
+
 - [R107 前瞻验证](r107_phase/bubbles37_observed/error.csv) · [R109 逐序列码率和质量](r109_contrast/checked17/knots.csv) · [分量 BD](r109_contrast/checked17/curves.csv) · [正常写端 J](r109_contrast/writer_j/pictures.csv) · [R110](r110_pass/first/points.csv) · [R111](r111_interval/first/states.csv)
 
 - [R102 正常写端配对](r102_prefix/writer_j/identity.json) · [LB 新增 B 类点](r102_prefix/lb_with_cactus/points.csv) · [R103 条件密度](r103_density/first/prices.csv) · [R104](r104_overlap/check13/prices.csv) · [R105](r105_sequential/first/prices.csv) · [R106](r106_layers/check13/prices.csv)

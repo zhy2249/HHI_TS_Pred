@@ -35,8 +35,10 @@ def verify(folder):
 def params(seq, config, frames, start, qp, videos):
     cls = CLASSES[seq]
     if config == 'RA':
-        if cls not in 'CD' or frames not in (33, 65):
-            raise ValueError('RA requires C/D and 33 or 65 frames')
+        # Class C is primary, B is supplementary. Class D stays available
+        # for reproducing diagnostic traces, never for acceptance averages.
+        if cls not in 'BCD' or frames not in (33, 65):
+            raise ValueError('local RA requires B/C or a D reference and 33 or 65 frames')
         kind = 'randomaccess'
     elif config == 'LB' and cls in 'BCE' and frames == 32:
         kind = 'lowdelay'
@@ -83,7 +85,7 @@ def main():
     p.add_argument('frames',type=int)
     p.add_argument('qp',type=int,choices=[22,27,32,37])
     p.add_argument('--bin',type=Path,required=True)
-    p.add_argument('--expect-version',type=int,choices=(85,86,87,89,92,100,102,109),
+    p.add_argument('--expect-version',type=int,choices=(85,86,87,89,92,100,102,109,114),
                    help='require a specific built candidate profile on both endpoints')
     p.add_argument('--videos',type=Path,default=Path.home()/'videos')
     p.add_argument('--out',type=Path,default=ROOT/'runs/ts_r85/points')
@@ -222,11 +224,12 @@ def require_profile(folder,config,version):
         if f'TS R{version} {label}r compiled=1 enabled={int(config=="RA")}' not in text:
             raise ValueError(f'R{version} syntax mismatch')
         if any(f'TS R{v} {label}r compiled=1 enabled=1' in text
-               for v in (85,86,87,89,92,100,102,109) if v>version):
+               for v in (85,86,87,89,92,100,102,109,114) if v>version):
             raise ValueError('a later profile was active')
-        if version==109 and (f'TS R102 {label}r compiled=1 enabled=0' not in text or
-            f'TS R100 {label}r compiled=1 enabled={int(config=="RA")}' not in text):
-            raise ValueError('R109 requires full R100 correction and no R102 midpoint')
+        if version>=109 and (f'TS R102 {label}r compiled=1 enabled=0' not in text or
+            any(f'TS R{v} {label}r compiled=1 enabled={int(config=="RA")}' not in text
+                for v in (85,86,87,89,92,100,109))):
+            raise ValueError('R109 and R114 require the full R100 correction and no R102 midpoint')
 
 
 if __name__=='__main__':
