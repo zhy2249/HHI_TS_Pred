@@ -362,9 +362,13 @@ template<class F> inline unsigned baseGate(Ctx &ctx,unsigned id,const CompArea &
   const unsigned raw=model.state_est(),child=rows[slot][raw];
   if(raw==child)return emit();
   auto &s=active.current->evidence[family][band];const uint64_t w=TsTemporalEvidence::weight(s);
+#if JVET_BJUT_TS_R92
+  const unsigned row=TsTemporalEvidence::blend(raw,child,w);
+#else
   constexpr uint64_t W=uint64_t(1)<<24;
   const uint64_t mixture=(W-w)*(raw*64+32)+w*(child*64+32);
   const unsigned row=unsigned((mixture+W/2)/W)>>6;
+#endif
   const unsigned value=emitRow(ctx,id,raw,row,emit);
   s=TsTemporalEvidence::advance(s,Price::at(raw,value)-Price::at(child,value));
   return value;

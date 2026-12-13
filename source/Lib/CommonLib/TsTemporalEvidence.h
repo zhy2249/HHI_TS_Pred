@@ -25,6 +25,30 @@ inline constexpr std::array<uint32_t,128> mantissa={
   30769550, 30936625, 31104608, 31273503, 31443315, 31614049, 31785710, 31958304,
   32131834, 32306307, 32481727, 32658099, 32835430, 33013723, 33192984, 33373219
 };
+#if JVET_BJUT_TS_R92
+// Quantized evidence spans 25 octaves. The last half-step before saturation
+// rounds to index 3200, distinct from the saturated branch.
+inline constexpr uint64_t scale = UINT64_C(1) << 24;
+constexpr auto makeMinorityTable()
+{
+  std::array<uint32_t, 25 * 128 + 1> values{};
+  for (unsigned z = 0; z < values.size(); ++z)
+  {
+    const uint64_t den = scale + (uint64_t(mantissa[z % 128]) << (z / 128));
+    values[z] = uint32_t((scale * scale + den / 2) / den);
+  }
+  return values;
+}
+inline constexpr auto minority = makeMinorityTable();
+
+inline unsigned blend(unsigned a, unsigned b, uint64_t w)
+{
+  // Fold the 64*j+32 centre and the Q24 half unit into a single bias.
+  // The numerator is below 2^33, so it still needs a 64-bit temporary.
+  return unsigned(((scale - w) * a + w * b + scale / 2 + scale / 128) >> 24);
+}
+#endif
+
 inline unsigned weight(int64_t score)
 {
   constexpr uint64_t scale=uint64_t(1)<<24;
@@ -32,8 +56,12 @@ inline unsigned weight(int64_t score)
   if(score<=-25*32768)return 0;
   const unsigned magnitude=unsigned(score<0?-score:score);
   const unsigned z=(magnitude+128)/256;
+#if JVET_BJUT_TS_R92
+  const unsigned minor=minority[z];
+#else
   const uint64_t denominator=scale+(uint64_t(mantissa[z%128])<<(z/128));
   const unsigned minor=unsigned((scale*scale+denominator/2)/denominator);
+#endif
   return score<0?minor:unsigned(scale)-minor;
 }
 inline int64_t advance(int64_t score,int64_t difference)

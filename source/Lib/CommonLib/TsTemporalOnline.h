@@ -67,9 +67,13 @@ inline unsigned forecast(const Bank &bank,const Lookup &t)
 inline unsigned combine(unsigned a,unsigned b,int64_t evidence)
 {
   if(a==b)return a;
-  constexpr uint64_t W=uint64_t(1)<<24;
   const uint64_t weight=TsTemporalEvidence::weight(evidence);
+#if JVET_BJUT_TS_R92
+  return TsTemporalEvidence::blend(a,b,weight);
+#else
+  constexpr uint64_t W=uint64_t(1)<<24;
   return unsigned((((W-weight)*(64*a+32)+weight*(64*b+32)+W/2)/W)>>6);
+#endif
 }
 inline void update(Bank &b,const Lookup &t,unsigned bit)
 {
