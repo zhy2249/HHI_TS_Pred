@@ -1,4 +1,4 @@
-import TSPred.DirectionalBracket
+import TSPred.BracketBudget
 open TSPred.DirectionalBracket
 open TSPred.BracketOdds (Mass tilt)
 
@@ -10,6 +10,7 @@ def main (args : List String) : IO Unit := do
   let mut spatial : Mass := ⟨0,0⟩
   let mut pictures:=Array.replicate 130 (0:Int)
   let mut layers:=Array.replicate 24 (0:Int)
+  let mut initial:Int:=0
   let mut n:=0
   let mut pCost:Int:=0
   let mut lCost:Int:=0
@@ -24,9 +25,12 @@ def main (args : List String) : IO Unit := do
     | [0,l,r] => prices:=prices.push (l.toNat,r.toNat)
     | [1,a,b] => masses:=masses.push ⟨a.toNat,b.toNat⟩
     | [2,a,b] => spatial:=⟨a.toNat,b.toNat⟩
+    | [6,prior] =>
+      unless prior=TSPred.BracketBudget.initial && n=0 do throw <| IO.userError "invalid prior"
+      initial:=prior
     | [3] =>
       pictures:=Array.replicate 130 0
-      layers:=Array.replicate 24 0
+      layers:=Array.replicate 24 initial
     | [4,poc,tid,g,off,j,y,a,b,c,p,l,ps,ls] =>
       unless 0≤poc && poc≤64 && 0≤tid && tid≤5 && g≥0 && g≤7 && off.natAbs≤2 && j≥0 && j<512 &&
           (y=0 || y=1) && masses.size=7 && prices.size=512 && table.size=128 do throw <| IO.userError "range"

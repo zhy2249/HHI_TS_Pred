@@ -37,7 +37,7 @@ def advance(s,d):
     return min(2**63-1,max(-2**63,s+d))
 
 
-def observations(name):
+def observations(name,bias=0):
     m=load(R86/'model/identity.json')['masses'][-1]
     ps=Counter();ls=Counter()
     for e,g,ctx,off,bracket,full in stream(name):
@@ -46,6 +46,7 @@ def observations(name):
         dr=int(base<full)
         ip=(e.poc,dr)
         il=(max(e.poc-1,0)//32,e.tid,dr)
+        if il not in ls:ls[il]=bias
         p=blend(base,full,ps[ip])
         l=blend(base,full,ls[il])
         yield e,g,off,bracket,base,full,p,l,ps[ip],ls[il]
@@ -54,11 +55,12 @@ def observations(name):
         ls[il]=advance(ls[il],d)
 
 
-def score(name,fp):
+def score(name,fp,bias=0):
     print(3,file=fp)
     data=defaultdict(Counter)
+    gops=defaultdict(Counter)
     original=Counter()
-    for e,g,off,a,b,c,p,l,s,t in observations(name):
+    for e,g,off,a,b,c,p,l,s,t in observations(name,bias):
         y=e.bit
         raw=PRICE[e.row][y]
         mid=PRICE[a][y]
@@ -71,6 +73,8 @@ def score(name,fp):
                    picture=PRICE[p][y]-full,layer=PRICE[l][y]-full,
                    pic_changed=p!=c,layer_changed=l!=c)
         data[sign].update(delta)
+        gops[max(e.poc-1,0)//32+1].update(events=1,changed=int(l!=c),
+            layer_q15=delta['layer'],picture_equal_prior_q15=delta['picture'])
         print(4,e.poc,e.tid,g,off,e.row,y,a,b,c,p,l,s,t,file=fp)
     true=by_picture(name,109)
     if dict(original)!={poc:r[28] for poc,r in true.items()}:raise ValueError('not R109 skip stream')
@@ -80,16 +84,18 @@ def score(name,fp):
         raise ValueError('skip decomposition')
     row=dict(name=name,**totals,r109=sha(SOURCE/'v109'/name/'ok.json'),trace=sha(INPUT/'trace'/name/'ok.json'))
     print(name,*[round(row[k]/32768,2) for k in ('bypass','picture','layer')],flush=True)
-    return row,[dict(name=name,direction=label,**r) for label,r in data.items()]
+    return (row,[dict(name=name,direction=label,**r) for label,r in data.items()],
+            [dict(name=name,gop=key,**r) for key,r in gops.items()])
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('names',nargs='+')
     p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--budget',action='store_true',help='R114, 32:1 initial odds on the original layer predictor')
     a=p.parse_args()
     if len(set(a.names))!=len(a.names):p.error('duplicate')
-    rows=[];bands=[]
+    rows=[];bands=[];gops=[]
     WORK.mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory(dir=WORK) as tmp:
         path=Path(tmp)/'proof'
@@ -98,9 +104,11 @@ def main():
             for x,y in load(BASE)['masses']:print(1,x,y,file=fp)
             print(2,*load(R86/'model/identity.json')['masses'][-1],file=fp)
             print(5,*MANTISSA,file=fp)
+            bias=5*32768 if a.budget else 0
+            if bias:print(6,bias,file=fp)
             for name in a.names:
-                stats,cells=score(name,fp)
-                rows.append(stats);bands.extend(cells)
+                stats,cells,groups=score(name,fp,bias)
+                rows.append(stats);bands.extend(cells);gops.extend(groups)
         status=subprocess.check_output(['lake','env','lean','--run','CheckDirectionalBracket.lean',str(path)],
                                         cwd=ROOT/'lean',text=True).strip()
         expected=' '.join(f'{key}={sum(r[key] for r in rows)}' for key in ('events','bypass','picture','layer'))
@@ -108,7 +116,8 @@ def main():
         proof=sha(path)
     a.out.mkdir(exist_ok=True,parents=True)
     write_csv(a.out/'points.csv',rows);write_csv(a.out/'direction.csv',bands)
-    publish_text(a.out/'identity.json',json.dumps(dict(lean=status,witness=proof,checker=sha(ROOT/'lean/CheckDirectionalBracket.lean'),
+    if a.budget:write_csv(a.out/'gops.csv',gops)
+    publish_text(a.out/'identity.json',json.dumps(dict(lean=status,prior_q15=bias,witness=proof,checker=sha(ROOT/'lean/CheckDirectionalBracket.lean'),
                 r85=sha(BASE),r86=sha(R86/'model/identity.json'),units='Q15 relative to R109 for bypass, picture, layer; fractional only'),
                 indent=2)+'\n')
     print(status)
