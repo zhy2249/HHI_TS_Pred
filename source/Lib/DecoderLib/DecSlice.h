@@ -42,6 +42,9 @@
 
 #include "CommonLib/CommonDef.h"
 #include "CommonLib/BitStream.h"
+#if JVET_BJUT_TS_R114
+#include "CommonLib/TsBracketHistory.h"
+#endif
 #include "DecCu.h"
 #include "CABACReader.h"
 
@@ -64,6 +67,9 @@ private:
                                          ///< wavefront/WPP/entropy-coding-sync second CTU of tile-row
   PLTBuf                      m_palettePredictorSyncState;   /// palette predictor storage at wavefront/WPP
   std::vector<BinStoreVector> m_binVectors;
+#if JVET_BJUT_TS_R114
+  TsBracketHistory::History m_tsBracketHistory;
+#endif
 
 public:
   DecSlice();

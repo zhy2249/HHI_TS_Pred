@@ -45,6 +45,9 @@
 
 #include "CommonLib/CommonDef.h"
 #include "CommonLib/Picture.h"
+#if JVET_BJUT_TS_R114
+#include "CommonLib/TsBracketHistory.h"
+#endif
 
 //! \ingroup EncoderLib
 //! \{
@@ -97,6 +100,9 @@ private:
   int m_gopID;
 #endif
   std::vector<BinStoreVector> m_binVectors;
+#if JVET_BJUT_TS_R114
+  TsBracketHistory::History m_tsBracketHistory;
+#endif
 
 public:
   double initializeLambda(const Slice *slice, const int gopId, const int refQP,

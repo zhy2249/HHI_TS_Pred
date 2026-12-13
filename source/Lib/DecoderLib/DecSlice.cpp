@@ -285,6 +285,9 @@ void DecSlice::decompressSlice(Slice *slice, InputBitstream *bitstream, int debu
 #if JVET_BJUT_TS_R66
     {
       TsTemporal::CtuScope syntax(cs,ctuRsAddr);
+#if JVET_BJUT_TS_R114
+      syntax.attach(m_tsBracketHistory, *slice, ctuRsAddr);
+#endif
       cabacReader.coding_tree_unit(cs, ctuArea, pic->m_prevQP, ctuRsAddr);
       syntax.complete=true;
     }

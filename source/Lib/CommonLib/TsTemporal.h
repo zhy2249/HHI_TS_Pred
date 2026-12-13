@@ -28,6 +28,9 @@
 #if JVET_BJUT_TS_R109
 #include "TsRankBounds.h"
 #endif
+#if JVET_BJUT_TS_R114
+#include "TsBracketHistory.h"
+#endif
 #if (JVET_BJUT_TS_R74_IMPL & 1)
 #include "TsSupportWords.h"
 #endif
@@ -50,6 +53,9 @@ struct Sites
 struct Stream
 {
   History *current=nullptr;
+#if JVET_BJUT_TS_R114
+  TsBracketHistory::Scores *directionScores = nullptr;
+#endif
   const History *prior=nullptr;
 #if JVET_BJUT_TS_R82
   const History *older=nullptr;
@@ -141,6 +147,9 @@ struct Stream
     }
     else if(current)current->complete=false;
     current=nullptr;cs=nullptr;prior=nullptr;mask=0;coefficientSlots=nullptr;
+#if JVET_BJUT_TS_R114
+    directionScores = nullptr;
+#endif
 #if !(JVET_BJUT_TS_R74_IMPL & 2)
     gateOverride=0;
 #endif
@@ -233,6 +242,15 @@ struct CtuScope
 {
   bool complete=false;
   CtuScope(CodingStructure &cs,unsigned address){active.enter(cs,address);}
+#if JVET_BJUT_TS_R114
+  void attach(TsBracketHistory::History &history, const Slice &slice, unsigned address)
+  {
+    active.directionScores = history.begin(slice.m_nuhLayerId, slice.m_uiTLayer,
+      slice.m_eNalUnitType == NAL_UNIT_CODED_SLICE_RASL,
+      active.current && active.cs->sps->m_tsRaVersion == 114,
+      slice.isIRAP(), slice.m_eNalUnitType == NAL_UNIT_CODED_SLICE_STSA, address == 0);
+  }
+#endif
   ~CtuScope(){active.leave(complete);}
 };
 template<class F> inline void coefficients(const TransformUnit &tu,CompID c,F emit)
@@ -277,7 +295,7 @@ struct RankPrefix
   const bool enabled;
 
   explicit RankPrefix(BdpcmMode mode)
-    : enabled(mode == BdpcmMode::NONE && active.current && active.cs->sps->m_tsRaVersion == 109)
+    : enabled(mode == BdpcmMode::NONE && active.current && active.cs->sps->m_tsRaVersion >= 109)
   {}
 
   template<class Context, class F>
@@ -392,7 +410,7 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
 #if JVET_BJUT_TS_R85
   const unsigned bracketRow=active.bracket.select(twoRow,band,region);
 #if JVET_BJUT_TS_R86
-  const unsigned row=active.cs->sps->m_tsRaVersion >= 86
+  unsigned row=active.cs->sps->m_tsRaVersion >= 86
       ? TsBracketOdds::edge(bracketRow,id-Ctx::SkipFlag.Offset,state,region) : bracketRow;
 #else
   const unsigned row=bracketRow;
@@ -403,7 +421,26 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
 #else
   const unsigned row=baseRow;
 #endif
+#if JVET_BJUT_TS_R114
+  // Compare two complete alternatives after the same spatial adjustment.
+  const unsigned original = row;
+  int64_t *score = nullptr;
+  unsigned edgeOnly = original;
+  if (active.directionScores && bracketRow != twoRow)
+  {
+    edgeOnly = TsBracketOdds::edge(twoRow, id-Ctx::SkipFlag.Offset, state, region);
+    if (edgeOnly != original)
+    {
+      score = &(*active.directionScores)[original > edgeOnly];
+      row = TsTemporalOnline::combine(edgeOnly, original, *score);
+    }
+  }
+#endif
   const unsigned value=emitRow(ctx,id,raw,row,emit);
+#if JVET_BJUT_TS_R114
+  if (score)
+    *score = TsTemporalEvidence::advance(*score, Price::at(edgeOnly,value)-Price::at(original,value));
+#endif
   if(band<5)state.evidence[0][band]=TsTemporalEvidence::advance(state.evidence[0][band],Price::at(raw,value)-Price::at(child,value));
   TsTemporalOnline::update(bank,t,value);
   state.skipOuter=TsTemporalEvidence::advance(state.skipOuter,Price::at(reference,value)-Price::at(learned,value));

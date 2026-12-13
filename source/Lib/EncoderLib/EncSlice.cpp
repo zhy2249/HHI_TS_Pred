@@ -2104,6 +2104,9 @@ void EncSlice::encodeSlice(Picture *pic, OutputBitstream *pcSubstreams, uint32_t
 #if JVET_BJUT_TS_R66
     {
       TsTemporal::CtuScope syntax(cs,ctuRsAddr);
+#if JVET_BJUT_TS_R114
+      syntax.attach(m_tsBracketHistory, *pcSlice, ctuRsAddr);
+#endif
       m_CABACWriter->coding_tree_unit(cs, ctuArea, pic->m_prevQP, ctuRsAddr);
       syntax.complete=true;
     }

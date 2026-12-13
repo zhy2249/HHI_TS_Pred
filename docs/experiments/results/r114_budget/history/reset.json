@@ -1,0 +1,48 @@
+{
+  "actual": {
+    "inputs": {
+      "RA_BQSquare_s96_n33_q32": "a4a50cfeb7e103d8b607ae660999dc8751905d3a87d7e223c975fe8df61a0ca0",
+      "RA_RaceHorses_s160_n33_q32": "140964c5500cb6b68aa5b84978fa832b722f3d7090489438c48ba08554dc24aa",
+      "RA_BlowingBubbles_s256_n33_q37": "efa2e8de69cd4a2be210cc7cee9b920078cba0e427de1e40c964a8eb98e0b381",
+      "RA_BQMall_s256_n33_q37": "a44124f59a38a3e4659d6d678f79c165605d12dcf631f07e807f8ab6a7f71dc5",
+      "RA_BasketballPass_s96_n65_q32": "5c4be891f99679b1ea89cde6945cf3fd0ff1acae2abdfe47da11cb33ed53d731",
+      "RA_BQSquare_s96_n33_q37": "ca7eda55ecb79b3561bd506a439dc199001c7acdc16d2a4999e6a44f85f3b85b",
+      "RA_BQSquare_s96_n33_q27": "c7993711c5507c0f9e23cbbf0746cf3e3bb5bdf02bf5f58a4e65a8940331fd4a",
+      "RA_BQSquare_s96_n33_q22": "cbc49d04caa2c75fc6e3c71e158c8197e70249a317056e685be27d626b47a963",
+      "RA_BlowingBubbles_s256_n33_q32": "a7cbfa088449b450df663e2ae59c4d42293f264a101919942aba92a2cb500f7c",
+      "RA_BlowingBubbles_s256_n33_q27": "7bc96640002bd0a0ac6f286d9b4ae584282fccdd0f2437ea7950d49a3381cffc",
+      "RA_BlowingBubbles_s256_n33_q22": "c0a21a286aca36f25c9311a745794c1a9de7e096d50980897e8adf73adc580a5",
+      "RA_PartyScene_s96_n33_q32": "86d1aef72c8f18b7a49689ea91fecfb9c194ad16eac005d02d02ac73449f5c94",
+      "RA_BasketballDrill_s192_n33_q37": "303aad18bc7017dabff1738e47b96cc0955f04c729b2f1516ede2f8f63a33a6a",
+      "RA_BasketballPass_s96_n33_q32": "9a4952747f805bd2470cafdb95a3b2aa4690584f47531f3ed4cd42a97b7167ef",
+      "RA_RaceHorsesC_s128_n33_q37": "70a436d5ed0291d92a0c53f013d3ba5332de329761eb54d26b47c6f937cbd8d0",
+      "RA_BlowingBubbles_s256_n65_q37": "b2baa2e2172f53d58b4af74be560419adccf11228a2c45cccebb03576ce4ee0a",
+      "RA_BQMall_s256_n33_q32": "81f628f089481990e941a3f2e70f63ef184c5bcd2de3b2c84b2be70d89dfc611"
+    },
+    "checked": "pictures=625 resets=51 events=173623",
+    "proof": "3874e06996d24a11c87aeff8d8af3532a3d8a8dd5904c36460e0b614ff61548d",
+    "pictures_by_nal": {
+      "IDR_N_LP": 17,
+      "TRAIL": 465,
+      "STSA": 15,
+      "CRA": 4,
+      "RASL": 124
+    }
+  },
+  "synthetic": {
+    "inputs": {},
+    "checked": "pictures=37 resets=5 events=68",
+    "proof": "cc1b47bf79f8e0438f53398326ea47cbb2729a63cac320fdb54acaf22a46228c",
+    "pictures_by_nal": {
+      "IDR_N_LP": 2,
+      "TRAIL": 19,
+      "RASL": 14,
+      "STSA": 1,
+      "CRA": 1
+    }
+  },
+  "checker": "d3a974fdaabe8c826c42e2c0f4f2f4130123348fa103a833854cdf63c04b4e33",
+  "model": "2737f46027031afdd8fb387b1e843e815c2c2bf9371b78f6873fb23637cce2a6",
+  "executable": "cd3e0fe7cd935c238624e4a70bd84c7a3cb1f248f83af82238468e8ab0b2ebc4",
+  "header": "5918fd7b2f94c7348363761232295ed6ffa937182bebcace013621368fdadf87"
+}

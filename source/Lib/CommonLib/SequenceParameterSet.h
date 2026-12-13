@@ -268,7 +268,7 @@ struct SPS
   // the full correction. Zero retains all pre-R85 semantics.
   uint8_t                     m_tsRaVersion { 0 };
   static constexpr unsigned   tsRaMaxVersion =
-    JVET_BJUT_TS_R109 ? 109 : JVET_BJUT_TS_R102 ? 102 : JVET_BJUT_TS_R100 ? 100 :
+    JVET_BJUT_TS_R114 ? 114 : JVET_BJUT_TS_R109 ? 109 : JVET_BJUT_TS_R102 ? 102 : JVET_BJUT_TS_R100 ? 100 :
     JVET_BJUT_TS_R92 ? 92 : JVET_BJUT_TS_R89 ? 89 : JVET_BJUT_TS_R87 ? 87 : JVET_BJUT_TS_R86 ? 86 : 85;
   bool tsRaEnabled(unsigned v) const { return v == 102 ? m_tsRaVersion == 102 : m_tsRaVersion >= v; }
 #endif
