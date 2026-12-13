@@ -112,3 +112,4 @@ public import TSPred.ModeSelection
 public import TSPred.RootSupport
 public import TSPred.ConditionalSupport
 public import TSPred.ExposureShift
+public import TSPred.LumaSurvival
