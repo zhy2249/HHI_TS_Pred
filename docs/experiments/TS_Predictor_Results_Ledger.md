@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R96 固定轨迹复核。LB C/E 共 4 条 32 帧四点曲线，R82 相对重训练 Current 的 Y/U/V 与 6:1:1 分别为 −0.15131%、−0.15274%、−0.15342%、−0.15175%，复用历史同一批点。RA BlowingBubbles 起点 256 的 33 帧 QP32，R92 实发 −432 位，单点 −0.16452%，此点未计算 BD。R95 同程序解码 CPU 比为 33 帧 100.346%、65 帧 100.510%。[LB 逐点](results/r96_fixed/lb29/points.csv) · [四曲线](results/r96_fixed/lb29/curves.csv) · [RA 新点](results/r96_fixed/bbl32/knots.csv) · [计时](results/r96_fixed/timed9/points.csv)
+
 R92，BQSquare 起点 96，RA 33 帧 QP 22、27、32、37，对重训练 Current 的 Y/U/V BD-Rate 为 −0.19099%、−0.19172%、−0.19028%，6:1:1 为 −0.19099%。单序列短帧曲线，QP37 由正常写端重做。8 个窗口累计 296 图接收通过。[分量](results/r92_causal/checked8/curves.csv) · [各窗口数据](results/r92_causal/checked8/points.csv) · [BlowingBubbles QP37 写端](results/r92_causal/writer_j/identity.json)
 
 R89，BQSquare 起点 96，RA 33 帧 QP 22、27、32、37，相对重训练 Current 的 Y/U/V BD-Rate 为 −0.16795%/−0.16800%/−0.16754%，6:1:1 为 −0.16791%。单序列完整短帧曲线，QP37 正常写端复现。R82 同组 −0.02614%。[曲线](results/r89_group/bqs4/curves.csv) · [点位](results/r89_group/bqs4/points.csv) · [按 CTU 核验](results/r89_group/writer_j/identity.json)

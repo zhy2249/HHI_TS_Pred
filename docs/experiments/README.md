@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [R95–R98 等价加速、固定决策回放与组内偏差](TS_Predictor_R95_R98_Fixed.md)
+
 - [R91–R94 因果残差支撑与色度标志校正](TS_Predictor_R91_R94_CBF.md)
 
 - [R86–R90 的 RA 逐阶段代价、四 QP 复算及负结果](TS_Predictor_R86_R90_RA.md) · [R89 复现](results/r89_group/README.md)

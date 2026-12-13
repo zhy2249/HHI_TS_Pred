@@ -26,6 +26,8 @@
 
 ## 当前研究分支
 
+R92 等价加速实现为 R95（`6676960`）。[R95–R98 检查及短窗恢复](TS_Predictor_R95_R98_Fixed.md) 给出固定轨迹与正常写端的区分和当前证据。先用 `python3 -B scripts/ts_short_status.py` 核对真实 PID、持锁情况和已签收的回执，再看 `--boot current`。后续仅补缺失的短窗。
+
 2026-12-13，当前保留的重排候选为 R92（`c01db61`）。BQSquare 的四 QP 短帧 BD-Rate 为 −0.19099%。[R91–R94 记录](TS_Predictor_R91_R94_CBF.md) · [R86–R90 记录](TS_Predictor_R86_R90_RA.md)。后续优先补齐独立素材和 LB B 类证据，按相同构建复核复杂度。主程序和诊断计时分开。此前 R69 全帧任务不恢复。
 
 在 `codex/ts-r85-ra-support` 上，R85 首次实现为 `57fe550`。4 个 RA 33 帧点已独立接收，2 个点由插桩版正常写端验证回放字节，1 个 LB 32 帧点与冻结版完全相同。主要风险是未见内容的迁移和算术区间的离散偏差。[R85 与复现流程](TS_Predictor_R85_Bracket_Odds.md)。R86 进一步检查当前图已编码邻边上的残差。不要用这些单 QP 结果替代 BD-Rate。

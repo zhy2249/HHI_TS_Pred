@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R95 等价加速](r95_evidence/first/points.csv) · [R96 同程序计时](r96_fixed/timed9/points.csv) · [RA 逐点质量](r96_fixed/audit8/knots.csv) · [LB 29 窗](r96_fixed/lb29/points.csv) · [R97/R98 费用](r98_transfer/mirror/costs.csv)
+
 - [R92 各分量和加权结果](r92_causal/checked8/curves.csv) · [逐点验证](r92_causal/checked8/points.csv) · [实际 J](r92_causal/writer_j/pictures.csv)
 
 - [R89 正常编解码与逐阶段验证](r89_group/README.md) · [短帧各分量](r89_group/bqs4/curves.csv)
