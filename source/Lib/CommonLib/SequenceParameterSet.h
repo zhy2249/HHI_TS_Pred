@@ -265,6 +265,9 @@ struct SPS
   bool                        m_tsTwoReferenceSkip { false };
 #if JVET_BJUT_TS_R85
   bool                        m_tsBracketSkip { false };
+#if JVET_BJUT_TS_R86
+  bool                        m_tsEdgeSkip { false };
+#endif
 #endif
 #endif
 #if JVET_BJUT_TS_R72

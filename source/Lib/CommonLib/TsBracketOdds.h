@@ -25,6 +25,33 @@ constexpr auto corrections()
 }
 inline constexpr auto rows = corrections();
 
+#if JVET_BJUT_TS_R86
+// Symmetric, monotone discordant-odds fit on the R85 development streams.
+inline constexpr Mass edgeMass{ 670308, 473672 };
+constexpr auto edgeCorrections()
+{
+  std::array<std::array<uint16_t, 512>, 2> table{};
+  for (unsigned j = 0; j < table[0].size(); ++j)
+  {
+    table[0][j] = project(j, { edgeMass.down, edgeMass.up });
+    table[1][j] = project(j, edgeMass);
+  }
+  return table;
+}
+inline constexpr auto edgeRows = edgeCorrections();
+
+// The native context already includes left/top skip at the near ends.
+// Inspect only the far ends of the same borders on the causal level grid.
+template<class Rect>
+inline unsigned edge(unsigned base, unsigned context, const History &current, const Rect &r)
+{
+  const unsigned left = r.x && !current.level[(r.Y - 1) * current.stride + r.x - 1];
+  const unsigned top  = r.y && !current.level[(r.y - 1) * current.stride + r.X - 1];
+  const unsigned votes = left + top;
+  return votes == context ? base : edgeRows[votes > context][base];
+}
+#endif
+
 template<class Rect>
 inline bool present(const History &h, const Rect &r)
 {

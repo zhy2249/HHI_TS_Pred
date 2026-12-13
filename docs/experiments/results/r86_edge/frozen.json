@@ -1,0 +1,33 @@
+{
+  "training": [
+    "RA_BQSquare_s96_n33_q32",
+    "RA_RaceHorses_s160_n33_q32"
+  ],
+  "fit": true,
+  "prior": "fc9bf1247f154b087fab680182be3b372c1af024d20680a177e9dd732bf23386",
+  "masses": [
+    [
+      520302,
+      371593
+    ],
+    [
+      708987,
+      523527
+    ],
+    [
+      670308,
+      473672
+    ]
+  ],
+  "witness": [
+    {
+      "lean": "events=13103 alternatives=39309",
+      "digest": "112db2892ce37b09935cd898b4d2f5d73c80ffb9fdb0c9a80e8d79ae0109cc04",
+      "model": "81c693644726fd3cd01dc1f943edaec97f4036b8ef25007d5c3813703f4ecd5c"
+    }
+  ],
+  "observations": {
+    "RA_BQSquare_s96_n33_q32": "0cfa4924bc9c61922b38694c485dd258b9bd216c72885c6742d42e7e25fea6b3",
+    "RA_RaceHorses_s160_n33_q32": "f1458a3333e2868255f1a60fb26bf721d86f6aa9ef2b015a9247b9e1479ee5c1"
+  }
+}

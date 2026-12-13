@@ -285,7 +285,13 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
 #if JVET_BJUT_TS_R82
   const unsigned twoRow=TsTwoReference::select(baseRow,recentSupport,olderSupport);
 #if JVET_BJUT_TS_R85
-  const unsigned row=active.bracket.select(twoRow,band,region);
+  const unsigned bracketRow=active.bracket.select(twoRow,band,region);
+#if JVET_BJUT_TS_R86
+  const unsigned row=active.cs->sps->m_tsEdgeSkip
+      ? TsBracketOdds::edge(bracketRow,id-Ctx::SkipFlag.Offset,state,region) : bracketRow;
+#else
+  const unsigned row=bracketRow;
+#endif
 #else
   const unsigned row=twoRow;
 #endif

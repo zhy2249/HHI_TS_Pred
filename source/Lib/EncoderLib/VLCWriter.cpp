@@ -1740,6 +1740,9 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
             if(pcSPS->m_tsTwoReferenceSkip)version=82;
 #if JVET_BJUT_TS_R85
             if(pcSPS->m_tsBracketSkip)version=85;
+#if JVET_BJUT_TS_R86
+            if(pcSPS->m_tsEdgeSkip)version=86;
+#endif
 #endif
 #endif
 #endif

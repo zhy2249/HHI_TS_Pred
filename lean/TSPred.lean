@@ -74,3 +74,4 @@ public import TSPred.ChangeSelection
 public import TSPred.DecoderLumaLayout
 public import TSPred.DecoderEntropy
 public import TSPred.BracketOdds
+public import TSPred.EdgeEvidence

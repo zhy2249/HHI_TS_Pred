@@ -82,15 +82,17 @@ def compile_mirror(path):
     publish_text(path/'identity.json',json.dumps({str(k):sha(k) for k in files},indent=2)+'\n')
 
 
-def sps85(rbsp):
+def set_version(rbsp,version):
+    if version not in (85,86):
+        raise ValueError('unregistered syntax')
     bits=''.join(f'{v:08b}' for v in rbsp)
     end=bits.rfind('1')
     if bits[end-20:end]!='1'+format(1,'08b')+format(82,'08b')+'111':
         raise ValueError('expected R82 SPS with joint mask 7')
-    return int(bits[:end-11]+format(85,'08b')+bits[end-3:],2).to_bytes(len(rbsp),'big')
+    return int(bits[:end-11]+format(version,'08b')+bits[end-3:],2).to_bytes(len(rbsp),'big')
 
 
-def assemble(stream,tmp,rd):
+def assemble(stream,tmp,rd,version=85):
     lead,nals=split_file(stream)
     dest=bytearray(lead)
     units=[];sps=0;header=0
@@ -104,7 +106,7 @@ def assemble(stream,tmp,rd):
         typ,h=type_of(nal)
         changed=nal
         if typ==17:
-            changed=nal[:h]+escape(sps85(unescape(nal[h:])))
+            changed=nal[:h]+escape(set_version(unescape(nal[h:]),version))
             sps+=1;header+=8*(len(changed)-len(nal))
         elif typ in VCL:
             i=len(units)
@@ -127,7 +129,7 @@ def assemble(stream,tmp,rd):
     return bytes(dest),units
 
 
-def mirror(name,model,exe,work):
+def mirror(name,model,exe,work,edge=None):
     m,base=verify(AREA/'points'/name/'r82')
     frames=m['signature']['frames']
     expected,rd=check_log(base/'encode.log',frames,False,True)
@@ -137,6 +139,9 @@ def mirror(name,model,exe,work):
     target.mkdir(exist_ok=True,parents=True)
     inputs=dict(model=sha(model),stream=sha(base/'stream.bin'),mirror=sha(exe),
                 observer=sha(AREA/'observed'/name/'ok.json'))
+    version=85 if edge is None else 86
+    if edge is not None:
+        inputs['edge']=edge['identity']
     if (target/'ok.json').is_file():
         if verify(target)[0]['inputs']!=inputs:
             raise ValueError('input conflict')
@@ -146,22 +151,27 @@ def mirror(name,model,exe,work):
         raise ValueError('use frozen masses only')
     mass=model_info['masses']
     _,events=data(AREA/'observed',name)
+    choices=[project(mass,e) for e in events] if edge is None else edge['rows']
+    if len(choices)!=len(events) or not all(0<=x<512 for x in choices):
+        raise ValueError('wrong alternative rows')
     out=Path(tempfile.mkdtemp(prefix='pair_',dir=target))
     with tempfile.TemporaryDirectory(dir=out) as name_tmp:
         tmp=Path(name_tmp)
         with (tmp/'rows.txt').open('x') as f:
-            for e in events:
-                print(e.ctx,e.row,e.bit,project(mass,e),file=f)
+            for e,q in zip(events,choices):
+                print(e.ctx,e.row,e.bit,q,file=f)
         env={k:v for k,v in os.environ.items() if not k.startswith(('HHI_R','TS_','DMTCP_'))}
         with (out/'r82.log').open('xb') as lg,(tmp/'trace.log').open('xb') as tr:
             subprocess.run([str(exe),'-b',str(base/'stream.bin')],env=dict(env,TS_WIRE_DIR=str(tmp),
                             HHI_R85_ROWS=str(tmp/'rows.txt')),stdout=lg,stderr=tr,check=True,timeout=240)
         if check_log(out/'r82.log',frames,True,True)[0]!=expected:
             raise ValueError('mirror changed R82 decoding')
-        payload,units=assemble(base/'stream.bin',tmp,rd)
+        payload,units=assemble(base/'stream.bin',tmp,rd,version)
         logs=(tmp/'trace.log').read_text().splitlines()
         rows=[list(map(int,x.split()[1:])) for x in logs if x.startswith('R78_P ')]
         totals=measure(events,mass)
+        if edge is not None:
+            totals['delta_q15']+=edge['delta_q15']
         for i,unit in enumerate(units):
             prices=[row for row in rows if row[0]==i]
             for k,idx in [('frac_q15',5),('rate_q15',6)]:
@@ -171,10 +181,10 @@ def mirror(name,model,exe,work):
         if (sum(row[3] for row in rows if row[1]==0 and row[2]==5)!=len(events)
                 or sum(u['frac_q15'] for u in units)!=totals['delta_q15']):
             raise ValueError('local bin accounting differs')
-        (out/'r85.bin').write_bytes(payload)
+        (out/f'r{version}.bin').write_bytes(payload)
         write_csv(out/'pictures.csv',units)
         publish_text(out/'trace.log','\n'.join(logs)+'\n')
-    files=[out/f for f in ('trace.log','pictures.csv','r85.bin','r82.log')]
+    files=[out/f for f in ('trace.log','pictures.csv',f'r{version}.bin','r82.log')]
     sync_files(files)
     stats={k:sum(u[k] for u in units) for k in ('frac_q15','interval_q15','renorm','flush','escape','sps','total')}
     rec=dict(attempt=out.name,inputs=inputs,outputs={f.name:sha(f) for f in files},frames=frames,

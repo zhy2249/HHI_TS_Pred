@@ -1880,6 +1880,10 @@ void EncLib::xInitSPS(SPS &sps)
   sps.m_tsBracketSkip = twoReferenceMask == 7 && !(explicitR82 && *explicitR82) &&
                         m_encCfg.m_maxNumReorderPics[MAX_TLAYER - 1] > 0;
   msg(INFO, "TS R85 encoder compiled=1 enabled=%d\n", int(sps.m_tsBracketSkip));
+#if JVET_BJUT_TS_R86
+  sps.m_tsEdgeSkip = sps.m_tsBracketSkip;
+  msg(INFO, "TS R86 encoder compiled=1 enabled=%d\n", int(sps.m_tsEdgeSkip));
+#endif
 #endif
 #endif
 #if JVET_BJUT_TS_R72
