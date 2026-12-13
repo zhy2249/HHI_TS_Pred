@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R122 正常编码 CTU 配对](r122_shift/writer_c37/identity.json) · [LB 33 点 R82 兼容性](r122_shift/lb_ce7/receiver.csv) · [65 帧事前预测](r122_shift/mall65_prior/forecast.csv)
+
 - [R120、R121 诊断](r121_shape/c9/points.csv) · [R122 预估](r122_shift/c9/points.csv) · [双端核验](r122_shift/fixed_c9/paired.csv) · [实际曲线](r122_shift/fixed_c9/curves.csv) · [解码计时](r122_shift/timed_c9_cf3b/sequences.csv) · [LB 七条曲线](r114_budget/lb_ce7/curves.csv) · [当前覆盖](r122_shift/panel_c9/coverage.csv)
 
 - [8 窗覆盖](r114_budget/panel_c8/coverage.csv) · [RA 8 点](r114_budget/c8/knots.csv) · [LB 6 条曲线](r114_budget/lb_c6/curves.csv) · [编码反序](r114_budget/enc_b31b_ba/combined.json) · [解码复测](r114_budget/timed_c8_b31b/sequences.csv) · [R118 面积](r118_selection/c7/points.csv) · [R119 模式](r119_mode/c8/points.csv)

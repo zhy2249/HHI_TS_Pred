@@ -1,0 +1,54 @@
+{
+  "name": "RA_BQMall_s256_n33_q37",
+  "receipts": {
+    "114": {
+      "mirror": "26d1aa753a7c5bbc7350cdb1efa2c35f0e165583ca566162bc6cfd69aac79d62",
+      "anchor": "789520575ba2fb0bddb29a17531b1fbc56b25513668a084d580a08a6ab255877",
+      "bitstream": "fe7b5b09e158b16c436c398f737cf8e4cd143b3d7b899a0d7fee0bbf262886cb",
+      "receiver": "37351c349513fb56770a690eba72ee0e6b2c74c2734224751b8e30f8cafcfe5b",
+      "normal_encoder": "6b46328938deb9a7e12eaaf74c4496e44087e04f22f2746050d1cd090b0f37da"
+    },
+    "122": {
+      "mirror": "16f2ccbad9fde206b68d34deed219194a690b280779f4db8be7731fad64c632b",
+      "anchor": "789520575ba2fb0bddb29a17531b1fbc56b25513668a084d580a08a6ab255877",
+      "bitstream": "73ce0e594f9b69c7864820dfb3ca280e0acc9fc210ef3199efddaa979b50e399",
+      "receiver": "5df8e6b06fe113d5341dfa60c2f48e8afc93fe94e39a546e0ace4fc9c42a8b90",
+      "normal_encoder": "5cbe445cc06d4e630ad8eed8aaf2f5b9330f3a4d5a5e7cb1ef001f70887b9f68"
+    }
+  },
+  "summary": {
+    "search_D": 4481432018,
+    "search_R_q15": 5123573882,
+    "search_J_per_lambda": 555577.0384279076,
+    "intra_pb_events": 1629,
+    "intra_pb_changed": 1420,
+    "intra_pb_level_q15": -70170,
+    "intra_pb_residual_q15": -202982,
+    "intra_pb_total_q15": -273152,
+    "other_pb_events": 1054,
+    "other_pb_changed": 1034,
+    "other_pb_level_q15": -121560,
+    "other_pb_residual_q15": 0,
+    "other_pb_total_q15": -121560,
+    "intra_slice_events": 4039,
+    "intra_slice_changed": 4016,
+    "intra_slice_level_q15": 0,
+    "intra_slice_residual_q15": -1154402,
+    "intra_slice_total_q15": -1154402,
+    "ctus": 924,
+    "affected": 113,
+    "wins": 82,
+    "losses": 31,
+    "ties": 811,
+    "delta_q15": -1549114,
+    "delta_J_per_lambda": -47.27520751953125,
+    "bits_vs_current": -208,
+    "bits_vs_r114": -32
+  },
+  "search_equal": true,
+  "writers": {
+    "114": "8c122ce49b23e58af428dcf7d1c12dc7f7b5c86e43ace6e681a407a55fbd1694",
+    "122": "26ba5e449e0762db62c5c5818e93282e9f34abf88b5464b2eddfa110091b3569"
+  },
+  "scope": "Actual paired CTUs, identical search J. Final syntax delta J/lambda is the changed Q15 charge divided by 32768. No timing from this arm."
+}
