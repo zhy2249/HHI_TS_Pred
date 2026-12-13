@@ -156,7 +156,7 @@ def restore(step, saved, session):
 
 
 def run(step, command, env, cwd, bindir, interval, initial_offset=0, ts_project=None, max_seconds=None,
-        compress=False):
+        compress=False, first_restore_seconds=None):
     area=step/'checkpoints'
     area.mkdir(exist_ok=True)
     images=area/'images';images.mkdir(exist_ok=True)
@@ -197,15 +197,17 @@ def run(step, command, env, cwd, bindir, interval, initial_offset=0, ts_project=
         redirection='out=$1; err=$2; shift 2; exec "$@" >"$out" 2>"$err"'
         argv=[str(bindir/'dmtcp_launch'),*options,'/bin/sh','-c',redirection,'codec',str(step/'encode.log'),
               str(step/'encode.stderr'),*command]
+    delay=(min(interval,150) if not latest else interval)+initial_offset
+    if latest and first_restore_seconds is not None:
+        delay=min(delay,first_restore_seconds)
     save_json(session/'plan.json',dict(argv=argv,boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
               affinity=sorted(os.sched_getaffinity(0)),restored_from=latest[-1].name if latest else None,recovery_loader=loader,
               interval_seconds=interval,initial_offset_seconds=initial_offset,max_seconds=max_seconds,
-              compression=env['DMTCP_GZIP']))
+              first_save_delay=delay,compression=env['DMTCP_GZIP']))
     t=child_cpu();started=time.monotonic()
     with (session/'tool.log').open('xb') as trace:
         proc=subprocess.Popen(argv,cwd=cwd,env=env,stdin=subprocess.DEVNULL,stdout=trace,stderr=subprocess.STDOUT)
         try:
-            delay=(min(interval,150) if not latest else interval)+initial_offset
             while True:
                 try:
                     if max_seconds is not None:

@@ -90,6 +90,8 @@ def main():
     p.add_argument('--checkpoint-bin',type=Path,help='optional Linux DMTCP tools, not for timing')
     p.add_argument('--checkpoint-period',type=int,default=1200)
     p.add_argument('--checkpoint-offset',type=int,default=0)
+    p.add_argument('--first-restore-seconds',type=int,
+                   help='upper bound on the first save delay on a resumed native point')
     p.add_argument('--checkpoint-gzip',action='store_true',help='compress large native snapshots')
     a=p.parse_args()
     if a.checkpoint_bin and (a.role not in ('reference','r82') or
@@ -100,6 +102,8 @@ def main():
         p.error('--expect-version is only for the candidate')
     if a.checkpoint_gzip and not a.checkpoint_bin:
         p.error('compression requires --checkpoint-bin')
+    if a.first_restore_seconds is not None and (not a.checkpoint_bin or not 60<=a.first_restore_seconds<=a.checkpoint_period):
+        p.error('first restore delay needs a checkpoint runner and a value between 60 and the regular period')
     cwd,options,hashes=params(a.seq,a.config,a.frames,a.start,a.qp,a.videos.resolve())
     enc,dec=[a.bin.resolve()/k for k in ('EncoderApp','DecoderApp')]
     progs={k.name:sha(k) for k in (enc,dec)}
@@ -170,7 +174,7 @@ def main():
         if a.checkpoint_bin:
             enc_time=checkpoint_run(trial,encode,env,str(cwd),a.checkpoint_bin.resolve(),
                          a.checkpoint_period,a.checkpoint_offset,ts_project=a.role=='r82',max_seconds=14400,
-                         compress=a.checkpoint_gzip)
+                         compress=a.checkpoint_gzip,first_restore_seconds=a.first_restore_seconds)
             prior=[trial/k for k in ('decode.log','decode.stderr') if (trial/k).exists()]
             if prior:
                 old=Path(tempfile.mkdtemp(prefix='prior_decode_',dir=trial))
