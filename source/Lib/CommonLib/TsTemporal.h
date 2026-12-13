@@ -22,6 +22,9 @@
 #if JVET_BJUT_TS_R92
 #include "TsCausalGate.h"
 #endif
+#if JVET_BJUT_TS_R100
+#include "TsPrefixScore.h"
+#endif
 #if (JVET_BJUT_TS_R74_IMPL & 1)
 #include "TsSupportWords.h"
 #endif
@@ -292,6 +295,35 @@ inline unsigned suffix(Ctx &ctx, unsigned id, int seen, int k, int budget, F emi
   return emitRow(ctx, id, base, TsSuffixOdds::rows[k - 1][base], emit);
 }
 #endif
+#if JVET_BJUT_TS_R100
+struct StoppedPrefix
+{
+  int score = 0;
+
+  template<class F>
+  unsigned bin(Ctx &ctx, unsigned id, int seen, int k, int budget, F emit)
+  {
+    if (!active.current || active.cs->sps->m_tsRaVersion < 100)
+      return suffix(ctx, id, seen, k, budget, emit);
+
+    const auto &model = static_cast<const CtxStore<BinProbModel_Std> &>(ctx)[id];
+    if (!seen)
+    {
+      // Read the effective row inside the R87 override, before updating
+      // the native context. Both endpoints observe this exact row.
+      return suffix(ctx, id, seen, k, budget, [&]() -> unsigned {
+        const unsigned row = arithmeticRow(id, model.state_est());
+        const unsigned value = emit();
+        score = TsPrefixScore::observe(score, row, value);
+        return value;
+      });
+    }
+    const unsigned base = arithmeticRow(id, model.state_est());
+    const unsigned adjusted = TsPrefixScore::project(base, score, active.cs->sps->m_tsRaVersion == 102);
+    return emitRow(ctx, id, base, adjusted, emit);
+  }
+};
+#endif
 #if JVET_BJUT_TS_R69
 template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea &area,F emit)
 {
@@ -377,7 +409,7 @@ template<class F> inline unsigned baseGate(Ctx &ctx,unsigned id,const CompArea &
 template<class F> inline unsigned gate(Ctx &ctx,unsigned id,const CompArea &area,unsigned family,F emit)
 {
 #if JVET_BJUT_TS_R92
-  if (family && active.current && active.cs->sps->m_tsRaVersion == 92)
+  if (family && active.current && active.cs->sps->m_tsRaVersion >= 92)
   {
     const unsigned f = std::min(family - 1, 2u);
     const auto region = active.sites(area);
