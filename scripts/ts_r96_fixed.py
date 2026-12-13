@@ -21,7 +21,7 @@ from ts_r85_probe import AREA
 from ts_wire_replay import add_flags
 
 WORK=ROOT/'runs/ts_r96/ordered'
-PROFILES=(82,85,86,87,89,92,100,102,109,114,122)
+PROFILES=(82,85,86,87,89,92,100,102,109,114,122,123)
 
 
 def patch(lib,src,trace):
@@ -47,7 +47,7 @@ def patch(lib,src,trace):
   CHECK(!target, "missing fixed-decision target");
   const unsigned version=unsigned(std::atoi(target));
   CHECK(version!=82 && version!=85 && version!=86 && version!=87 && version!=89 && version!=92 &&
-        version!=100 && version!=102 && version!=109 && version!=114 && version!=122,
+        version!=100 && version!=102 && version!=109 && version!=114 && version!=122 && version!=123,
         "unknown fixed decision target");
   CHECK(version>pcSPS->tsRaMaxVersion,"target unavailable in this mirror");
   pcSPS->m_tsTemporalMask=7;
@@ -150,11 +150,15 @@ def replay(name,version,decoder,work=WORK,check=True,archived=None):
                for v in PROFILES if v<=max(version,92) or f'TS R{v} decoder compiled=1' in log):
             raise ValueError('unexpected syntax at receiver')
         files=[out/k for k in ('stream.bin','pictures.csv','account.log','current.log','decode.log')]
-        if version==122:
+        if version in (122,123):
             events=''.join(t[len('R122_CBF '):]+'\n' for t in trace if t.startswith('R122_CBF '))
             if not events:raise ValueError('R122 requires a support observer')
             (out/'events.gz').write_bytes(gzip.compress(events.encode(),mtime=0))
             files.append(out/'events.gz')
+        if version==123:
+            extra=''.join(t[len('R123_STATE '):]+'\n' for t in trace if t.startswith('R123_STATE '))
+            (out/'survival.gz').write_bytes(gzip.compress(extra.encode(),mtime=0))
+            files.append(out/'survival.gz')
         sync_files(files)
         delta=8*(len(payload)-ref['file_bytes'])
         publish_text(dest/'ok.json',json.dumps(dict(inputs=inputs,frames=n,attempt=out.name,

@@ -1,0 +1,106 @@
+{
+  "revision": "7f2c17913cdd41c2d7825b41088a1f692bbadb6a",
+  "patches": {
+    "ebe9fa1": {
+      "base": "ebe9fa1c1300bdfef39165a0980312919c74a628",
+      "path": "R123-source.patch",
+      "sha256": "8966afe9474ce93d55e9a8f1903986473f3eb2f8e1f85dec1eab22a68ac1d35b",
+      "tree": "0cd70b446e39d5621bba2be08c3cf4408470035c",
+      "files": [
+        "source/Lib/CommonLib/ContextModelling.h",
+        "source/Lib/CommonLib/SequenceParameterSet.h",
+        "source/Lib/CommonLib/TsBracketHistory.h",
+        "source/Lib/CommonLib/TsBracketMass.h",
+        "source/Lib/CommonLib/TsBracketOdds.h",
+        "source/Lib/CommonLib/TsCausalGate.h",
+        "source/Lib/CommonLib/TsExposure.h",
+        "source/Lib/CommonLib/TsGroupOdds.h",
+        "source/Lib/CommonLib/TsPrefixScore.h",
+        "source/Lib/CommonLib/TsRankBounds.h",
+        "source/Lib/CommonLib/TsSuffixOdds.h",
+        "source/Lib/CommonLib/TsTemporal.h",
+        "source/Lib/CommonLib/TsTemporalEvidence.h",
+        "source/Lib/CommonLib/TsTemporalHistory.h",
+        "source/Lib/CommonLib/TsTemporalOnline.h",
+        "source/Lib/CommonLib/TypeDef.h",
+        "source/Lib/DecoderLib/CABACReader.cpp",
+        "source/Lib/DecoderLib/DecSlice.cpp",
+        "source/Lib/DecoderLib/DecSlice.h",
+        "source/Lib/DecoderLib/VLCReader.cpp",
+        "source/Lib/EncoderLib/CABACWriter.cpp",
+        "source/Lib/EncoderLib/EncLib.cpp",
+        "source/Lib/EncoderLib/EncSlice.cpp",
+        "source/Lib/EncoderLib/EncSlice.h",
+        "source/Lib/EncoderLib/VLCWriter.cpp"
+      ]
+    },
+    "9c0cc40": {
+      "base": "9c0cc4071b5675d74dc1a7040b62d97894d43edb",
+      "path": "R123-from-R122.patch",
+      "sha256": "376832c76a23efd748bd01f61d1ffc047802ca5962ade434dc02d1fdb325dc80",
+      "tree": "0cd70b446e39d5621bba2be08c3cf4408470035c",
+      "files": [
+        "source/Lib/CommonLib/SequenceParameterSet.h",
+        "source/Lib/CommonLib/TsExposure.h",
+        "source/Lib/CommonLib/TsTemporal.h",
+        "source/Lib/CommonLib/TsTemporalHistory.h",
+        "source/Lib/CommonLib/TypeDef.h",
+        "source/Lib/DecoderLib/VLCReader.cpp",
+        "source/Lib/EncoderLib/EncLib.cpp"
+      ]
+    }
+  },
+  "native": {
+    "revision": "7f2c17913cdd41c2d7825b41088a1f692bbadb6a",
+    "tree": "0cd70b446e39d5621bba2be08c3cf4408470035c",
+    "programs": {
+      "EncoderApp": "304cfa20f6ec15ff17f5f2e6315f090f89cbf196df47ef696701907beaa442ae",
+      "DecoderApp": "b4f9ea2e16ed8331ed1355a8cd1a9290678e869a229ed9b075e1209878667612"
+    },
+    "audit": false,
+    "cmake_cache": "6b16a3523d783536b4b9bb49b8e5aa7736433292102b571903fa7367a6ca218b",
+    "temporal": "bd20484f26462d47d8db61cf9becb1b94d7a9be8e5e438ebf5839ba95178a530",
+    "masses": "213bb13616d1c3e587573d93ad6e5ced98568a65fab3ed0fb4149f369d8fcc55",
+    "script": "878022a4adad30573f82eafce24e6ae54bf386b6d512b8b8f8bf15c95fd3a7a7"
+  },
+  "observed_writer": {
+    "revision": "7f2c17913cdd41c2d7825b41088a1f692bbadb6a",
+    "tree": "0cd70b446e39d5621bba2be08c3cf4408470035c",
+    "programs": {
+      "EncoderApp": "58a34a1755b218e9638cc63564276f1913325453c6f304034e84bd5ca3360207",
+      "DecoderApp": "b4f9ea2e16ed8331ed1355a8cd1a9290678e869a229ed9b075e1209878667612"
+    },
+    "audit": true,
+    "cmake_cache": "6b16a3523d783536b4b9bb49b8e5aa7736433292102b571903fa7367a6ca218b",
+    "temporal": "bd20484f26462d47d8db61cf9becb1b94d7a9be8e5e438ebf5839ba95178a530",
+    "masses": "213bb13616d1c3e587573d93ad6e5ced98568a65fab3ed0fb4149f369d8fcc55",
+    "script": "878022a4adad30573f82eafce24e6ae54bf386b6d512b8b8f8bf15c95fd3a7a7"
+  },
+  "mirror": "1df8ff0ba71d144a2bd1a70c4362f36a4488fa102bdcb3a1fb130aa219bbc46a",
+  "source": "28c4434c0072b6275675e6ba0cf6b852cbb101b6645828abbdc405c9c76a66ed",
+  "commands": [
+    "taskset -c 4,6 nice -n 10 cmake -S . -B build/r123-b1d5 -DCMAKE_BUILD_TYPE=Release -DNX2_TOPLEVEL_OUTPUT_DIRS=OFF -DNX2_ENABLE_LINK_TIME_OPT=OFF -DCMAKE_CXX_FLAGS=-DJVET_BJUT_TS_R123=1 >runs/ts_r123/configure-b1d5.log 2>&1 || { tail -20 runs/ts_r123/configure-b1d5.log; exit 1; }",
+    "taskset -c 4,6 nice -n 10 cmake --build build/r123-b1d5 --target DecoderApp EncoderApp --parallel 1 >runs/ts_r123/build-b1d5.log 2>&1 || { tail -26 runs/ts_r123/build-b1d5.log; exit 1; }",
+    "taskset -c 4 python3 -B scripts/ts_r85_j.py --revision 7f2c17913cdd41c2d7825b41088a1f692bbadb6a --build build/r123-b1d5 --dest runs/ts_r123/native",
+    "taskset -c 10 python3 -B scripts/ts_r122_extend.py RA_BasketballDrill_s192_n33_q27 --out docs/experiments/results/r122_shift/drill27",
+    "taskset -c 10 python3 -B scripts/ts_r123_survival.py RA_BQMall_s256_n33_q37 RA_BQMall_s256_n33_q32 RA_BQMall_s256_n33_q27 RA_BasketballDrill_s192_n33_q37 RA_PartyScene_s96_n33_q32 RA_RaceHorsesC_s128_n33_q37 RA_BQMall_s256_n33_q22 RA_RaceHorsesC_s128_n33_q32 RA_BasketballDrill_s192_n33_q32 RA_BasketballDrill_s192_n33_q27 --out docs/experiments/results/r123_survival/c10",
+    "taskset -c 4 nice -n 10 python3 -B scripts/ts_r123_observe.py --base build/r123-b1d5",
+    "taskset -c 10 python3 -B scripts/ts_r123_report.py RA_BQMall_s256_n33_q37 RA_BQMall_s256_n33_q32 RA_BQMall_s256_n33_q27 RA_BasketballDrill_s192_n33_q37 RA_PartyScene_s96_n33_q32 RA_RaceHorsesC_s128_n33_q37 RA_BQMall_s256_n33_q22 RA_RaceHorsesC_s128_n33_q32 RA_BasketballDrill_s192_n33_q32 RA_BasketballDrill_s192_n33_q27 --diagnostic docs/experiments/results/r123_survival/c10 --out docs/experiments/results/r123_survival/fixed_c10",
+    "taskset -c 4 nice -n 10 python3 -B scripts/ts_r85_j.py --revision 7f2c17913cdd41c2d7825b41088a1f692bbadb6a --build build/r123-b1d5 --dest runs/ts_r123/observed_writer --audit --survival",
+    "taskset -c 10 python3 -B scripts/ts_r85_point.py candidate RA BQMall 256 33 37 --bin runs/ts_r123/observed_writer --out runs/ts_r123/points --expect-version 123",
+    "taskset -c 10 python3 -B scripts/ts_r123_j.py RA_BQMall_s256_n33_q37 --out docs/experiments/results/r123_survival/writer_c37"
+  ],
+  "model": "c6e858bec253d889d1c6c19feafc63025b3a499abc0d00d27aa377c96cb5ecb4",
+  "checker": "4a12e5bdfe52395baaa50ce26424e16b351ec0ddcccb889f173f859920bc2f56",
+  "selection": "8d3595bcd830ea071e3000a31525e222ea37c23c",
+  "training": [
+    "RA_BQMall_s256_n33_q32",
+    "RA_BasketballDrill_s192_n33_q37"
+  ],
+  "slopes": [
+    19758,
+    10512,
+    9629
+  ],
+  "mode": "R123 strong-only. Use macro JVET_BJUT_TS_R123=1 and no TS environment overrides. R122 remains a strict prefix. LB unchanged."
+}

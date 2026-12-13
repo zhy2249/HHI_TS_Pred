@@ -19,6 +19,7 @@ from ts_r118_selection import sample
 from ts_r122_observe import WORK as R122
 from ts_r122_shift import predict
 from ts_r123_build import WORK
+from ts_observer_sources import original_inputs
 
 ARMS=('present','strong','joint')
 
@@ -112,8 +113,8 @@ def measure(name,work,arm='raw',model=None):
 
 
 def main(names,work,out):
-    for path,h in load(work/'mirror/build.json').items():
-        if sha(Path(path))!=h:raise ValueError('observer build inputs')
+    original_inputs(load(work/'mirror/build.json'),'b3eee53',
+        ['source/Lib/CommonLib/TsExposure.h','source/Lib/CommonLib/TsTemporal.h','source/Lib/DecoderLib/CABACReader.cpp'])
     keys=list(dict.fromkeys([*TRAIN,*names]))
     raw={n:measure(n,work) for n in keys}
     model=fit({n:raw[n][1] for n in TRAIN})

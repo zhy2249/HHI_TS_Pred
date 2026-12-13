@@ -23,6 +23,7 @@ from ts_r96_report import audit
 from ts_r122_shift import raw,events,records,INPUT,TRAIN,PRICE,MANTISSA,group
 from ts_r122_observe import WORK
 from ts_target_scope import role
+from ts_observer_sources import original_inputs
 
 RESULTS=ROOT/'docs/experiments/results'
 PRIOR=ROOT/'runs/ts_r114'
@@ -80,8 +81,9 @@ def report(names,out):
     if len(names)!=len(set(names)):raise ValueError('duplicate point')
     native=load(WORK/'native/identity.json')
     mirror=load(WORK/'fixed/mirror/build.json')
-    if native['tree']!=mirror['tree'] or any(sha(Path(path))!=h for path,h in mirror['hashes'].items()):
-        raise ValueError('build mismatch')
+    if native['tree']!=mirror['tree']:raise ValueError('build mismatch')
+    original_inputs(mirror['hashes'],'ecbe10445ebea31573f6bb12b17b5144e33f44cc',
+             ['source/Lib/CommonLib/TsExposure.h','source/Lib/CommonLib/TsTemporal.h','scripts/ts_r96_fixed.py'])
     points=[];families=[];knots=[];receipts={};comparisons=[];pictures=[];witness=[]
     with tempfile.TemporaryDirectory(dir=WORK) as tmp:
         trace=Path(tmp)/'events'

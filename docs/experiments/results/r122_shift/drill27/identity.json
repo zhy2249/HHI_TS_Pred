@@ -1,0 +1,36 @@
+{
+  "receipts": {
+    "RA_BasketballDrill_s192_n33_q27": {
+      "82": {
+        "mirror": "e6bbb6fbb1ed30080e691a2c5a82a0f68961a8f86ef8fcd5ea808afba9a0cdcf",
+        "anchor": "5888e669711610da920fb6571ec00d5f8899ba4f44ded649aaa7452a6ee744f1",
+        "bitstream": "fc19884840a7e3f2c7eb03b2e1f9656dd59ba4e2cb4a96577589b11841c6583b",
+        "receiver": "288ed61016035d4cde1b840c355d62f59a3180894b14758f3ee704d521fbf17a"
+      },
+      "114": {
+        "mirror": "96a823059bfe896356b68c55ea6d2f2a99ca3cd83abbfa24f176241f98f97752",
+        "anchor": "5888e669711610da920fb6571ec00d5f8899ba4f44ded649aaa7452a6ee744f1",
+        "bitstream": "fc0a96216c6b83f46a42befb0f1fd6825f1e5a8c839f119391381dfc6fe5e11b",
+        "receiver": "76720b3d40b77d574226162466634e00ca57b2240eb421acb621900431a293a1"
+      },
+      "122": {
+        "mirror": "37f23d7f142115158ae2919784f162be7dc1a19c7ca372d051afd1ff48b19c5a",
+        "anchor": "5888e669711610da920fb6571ec00d5f8899ba4f44ded649aaa7452a6ee744f1",
+        "bitstream": "22298225cb83f9612f0fda3f6d7ed51adf376b5e4e80d27133f6b9cd544c3d51",
+        "receiver": "80d43caf2f9bad41ac39c2e58cefea0b155cf99e171b7d73ee18ca0d470195ba"
+      }
+    }
+  },
+  "checked": "events=43260 level=-2479177 total=-7326965",
+  "proof": "f2add98f5e83adf2e4670a81a292901e18fe5023219c525ad37c3827a101ea05",
+  "checker": "192df0b1e3fcb4a54bbd3b4f51d948497732755e03531f6023bcae20b3371ad9",
+  "native": "4f90ecc0c3f40f9180e8cd6c20fa50b3d52d44c953fd1ad8fcd175e3000e38d3",
+  "observer": "5895f063963d332fda4680cb3e66343a60c0edc30812a9eab720af51a93821ba",
+  "preimplementation": [
+    "fb14d0f718a51b22b9c2c3131e4f9e4b4eb7dd6ce0e4093919d3f1244412c298",
+    "07623418def001cb41f46bdc3b35a62524d0d6263a4c7ddf70a2c29caa935a85"
+  ],
+  "mean_abs_error_pp": 0.0035609013375672016,
+  "max_abs_error_pp": 0.0035609013375672016,
+  "scope": "Recoded Current at fixed decisions and validated decodes. Normal encoder matches marked explicitly."
+}

@@ -85,7 +85,7 @@ def main():
     p.add_argument('frames',type=int)
     p.add_argument('qp',type=int,choices=[22,27,32,37])
     p.add_argument('--bin',type=Path,required=True)
-    p.add_argument('--expect-version',type=int,choices=(85,86,87,89,92,100,102,109,114,122),
+    p.add_argument('--expect-version',type=int,choices=(85,86,87,89,92,100,102,109,114,122,123),
                    help='require a specific built candidate profile on both endpoints')
     p.add_argument('--videos',type=Path,default=Path.home()/'videos')
     p.add_argument('--out',type=Path,default=ROOT/'runs/ts_r85/points')
@@ -224,7 +224,7 @@ def require_profile(folder,config,version):
         if f'TS R{version} {label}r compiled=1 enabled={int(config=="RA")}' not in text:
             raise ValueError(f'R{version} syntax mismatch')
         if any(f'TS R{v} {label}r compiled=1 enabled=1' in text
-               for v in (85,86,87,89,92,100,102,109,114,122) if v>version):
+               for v in (85,86,87,89,92,100,102,109,114,122,123) if v>version):
             raise ValueError('a later profile was active')
         if version>=109 and (f'TS R102 {label}r compiled=1 enabled=0' not in text or
             any(f'TS R{v} {label}r compiled=1 enabled={int(config=="RA")}' not in text
@@ -232,6 +232,8 @@ def require_profile(folder,config,version):
             raise ValueError('R109 and later require the full R100 correction and no R102 midpoint')
         if version>=122 and f'TS R114 {label}r compiled=1 enabled={int(config=="RA")}' not in text:
             raise ValueError('R122 requires R114 on reordered pictures')
+        if version>=123 and f'TS R122 {label}r compiled=1 enabled={int(config=="RA")}' not in text:
+            raise ValueError('R123 requires R122 on reordered pictures')
 
 
 if __name__=='__main__':
