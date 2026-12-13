@@ -264,13 +264,10 @@ struct SPS
 #if JVET_BJUT_TS_R82
   bool                        m_tsTwoReferenceSkip { false };
 #if JVET_BJUT_TS_R85
-  bool                        m_tsBracketSkip { false };
-#if JVET_BJUT_TS_R86
-  bool                        m_tsEdgeSkip { false };
-#if JVET_BJUT_TS_R87
-  bool                        m_tsSuffixOdds { false };
-#endif
-#endif
+  // Reordered-picture profiles are cumulative. Zero retains all pre-R85 semantics.
+  uint8_t                     m_tsRaVersion { 0 };
+  static constexpr unsigned   tsRaMaxVersion =
+    JVET_BJUT_TS_R89 ? 89 : JVET_BJUT_TS_R87 ? 87 : JVET_BJUT_TS_R86 ? 86 : 85;
 #endif
 #endif
 #if JVET_BJUT_TS_R72

@@ -40,27 +40,28 @@ def offer(src,trace):
       }""")
 
 
-def recode(name):
+def recode(name, group=None):
     origin,_,sig,expected,rd=paired(name,'r82')
-    b,wire=verify(R86/'wire'/name)
-    dec,_=verify(R86/'wire'/name/'received')
-    if dec['inputs']['r86']!=sha(R86/'wire'/name/'ok.json'):
-        raise ValueError('R86 receipt mismatch')
-    exe=WORK/'mirror/DecoderApp'
+    version,prior,work,source=(89,87,group['work'],WORK) if group else (87,86,WORK,R86)
+    b,wire=verify(source/'wire'/name)
+    dec,_=verify(source/'wire'/name/'received')
+    if dec['inputs']['source' if group else 'r86']!=sha(source/'wire'/name/'ok.json'):
+        raise ValueError('upstream receipt mismatch')
+    exe=work/'mirror/DecoderApp'
     if sha(exe)!=load(exe.parent/'identity.json')[str(exe)]:
         raise ValueError('wrong arithmetic reader')
-    src=wire/'r86.bin'
-    dest=WORK/'wire'/name
+    src=wire/f'r{prior}.bin'
+    dest=work/'wire'/name
     dest.mkdir(exist_ok=True,parents=True)
-    signature=dict(sps86=sha(src),probabilities=sha(FIT),mirror=sha(exe),
-                   counts=sha(WORK/'hist'/name/'ok.json'))
+    signature={f'sps{prior}':sha(src),'probabilities':sha(group['model'] if group else FIT),
+               'mirror':sha(exe),'counts':sha(work/('data' if group else 'hist')/name/'ok.json')}
     if (dest/'ok.json').exists():
         if verify(dest)[0]['inputs']!=signature:
             raise ValueError('different entropy inputs')
         return
     out=Path(tempfile.mkdtemp(prefix='entropy_',dir=dest))
-    hist=counts(name)
-    mass=load(FIT)['models'][0]['pools']
+    hist=group['counts'] if group else counts(name)
+    mass=group['pools'] if group else load(FIT)['models'][0]['pools']
     predicted=0
     for (f,k,j),(z,o) in hist.items():
         if f==0 and k>0:
@@ -74,24 +75,24 @@ def recode(name):
                            stdout=lg,stderr=tr,check=True,timeout=270)
         if check_log(out/'decode.log',sig['frames'],True,True)[0]!=expected:
             raise ValueError('mirror changed pixels')
-        payload,units=assemble(src,tmp,rd,87)
+        payload,units=assemble(src,tmp,rd,version)
         trace=(tmp/'trace.log').read_text()
         prices=[list(map(int,line.split()[1:])) for line in trace.splitlines() if line.startswith('R78_P ')]
         with (wire/'pictures.csv').open() as fp:
-            old={int(t['poc']):int(t['total']) for t in csv.DictReader(fp)}
+            old={int(t['poc']):int(t['base_bits'])+int(t['total']) for t in csv.DictReader(fp)}
         for u in units:
             rows=[x for x in prices if x[0]==u['index']]
-            u['base_bits']+=old[u['poc']]
+            u['base_bits']=old[u['poc']]
             u['frac_q15']=sum((1 if x[1] else -1)*x[5] for x in rows)
             if sum((1 if x[1] else -1)*x[6] for x in rows)!=u['interval_q15']:
                 raise ValueError('accounting does not telescope')
         delta={k:sum(x[k] for x in units) for k in ('frac_q15','interval_q15','renorm','flush','escape','sps','total')}
         if delta['frac_q15']!=predicted:
             raise ValueError(f'bins and histogram disagree: {delta} vs {predicted}')
-        (out/'r87.bin').write_bytes(payload)
+        (out/f'r{version}.bin').write_bytes(payload)
         write_csv(out/'pictures.csv',units)
         publish_text(out/'trace.log',trace)
-    files=[out/k for k in ('r87.bin','pictures.csv','trace.log','decode.log')]
+    files=[out/k for k in (f'r{version}.bin','pictures.csv','trace.log','decode.log')]
     sync_files(files)
     rec=dict(inputs=signature,attempt=out.name,outputs={f.name:sha(f) for f in files},delta=delta,
              bytes=len(payload),delta82=8*(len(payload)-origin['file_bytes']))

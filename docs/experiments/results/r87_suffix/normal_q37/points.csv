@@ -1,0 +1,2 @@
+name,frames,qp,current_bits,delta82,delta85,delta86,delta87,pct87,increment_q15,increment_bits,writer
+RA_BQSquare_s96_n33_q37,33,37,102368,-16,-88,-88,-152,-0.14848390121913096,-1811731,-64,normal+repack

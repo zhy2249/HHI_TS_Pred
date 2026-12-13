@@ -1877,17 +1877,12 @@ void EncLib::xInitSPS(SPS &sps)
   // An explicit R82 request always selects the original syntax. There is
   // no new header on a non-reordered stream, even in a joint build.
   const char *explicitR82 = std::getenv("TS_R82_MODE");
-  sps.m_tsBracketSkip = twoReferenceMask == 7 && !(explicitR82 && *explicitR82) &&
-                        m_encCfg.m_maxNumReorderPics[MAX_TLAYER - 1] > 0;
-  msg(INFO, "TS R85 encoder compiled=1 enabled=%d\n", int(sps.m_tsBracketSkip));
-#if JVET_BJUT_TS_R86
-  sps.m_tsEdgeSkip = sps.m_tsBracketSkip;
-  msg(INFO, "TS R86 encoder compiled=1 enabled=%d\n", int(sps.m_tsEdgeSkip));
-#if JVET_BJUT_TS_R87
-  sps.m_tsSuffixOdds = sps.m_tsEdgeSkip;
-  msg(INFO, "TS R87 encoder compiled=1 enabled=%d\n", int(sps.m_tsSuffixOdds));
-#endif
-#endif
+  const bool reordered = m_encCfg.m_maxNumReorderPics[MAX_TLAYER - 1] > 0;
+  sps.m_tsRaVersion = twoReferenceMask == 7 && !(explicitR82 && *explicitR82) && reordered
+                      ? sps.tsRaMaxVersion : 0;
+  for (unsigned v : {85u,86u,87u,89u})
+    if (v <= sps.tsRaMaxVersion)
+      msg(INFO, "TS R%u encoder compiled=1 enabled=%d\n", v, int(sps.m_tsRaVersion >= v));
 #endif
 #endif
 #if JVET_BJUT_TS_R72

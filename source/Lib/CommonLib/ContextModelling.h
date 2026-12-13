@@ -84,6 +84,14 @@ public:
   void resetSigGroup() { m_sigCoeffGroupFlag.reset(m_subSetPos); }
   void setSigGroup() { m_sigCoeffGroupFlag.set(m_subSetPos); }
   bool noneSigGroup() { return m_sigCoeffGroupFlag.none(); }
+#if JVET_BJUT_TS_R89
+  // initSubblock inserts the current bit at the encoder before emission.
+  // Excluding that slot exposes the same previously decoded bitmap.
+  bool noneBeforeCurrent() const
+  {
+    return m_sigCoeffGroupFlag.count() == unsigned(m_sigCoeffGroupFlag[m_subSetPos]);
+  }
+#endif
   int  lastSubSet() { return (maxNumCoeff() - 1) >> log2CGSize(); }
   bool isLastSubSet() { return lastSubSet() == m_subSetId; }
   bool only1stSigGroup() { return m_sigCoeffGroupFlag.count() - m_sigCoeffGroupFlag[lastSubSet()] == 0; }

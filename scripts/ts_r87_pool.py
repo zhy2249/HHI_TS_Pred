@@ -23,8 +23,8 @@ def counts(name):
     return table(gzip.decompress((d/'counts.gz').read_bytes()))
 
 
-def fit(hist,family):
-    values=[[512,512] for _ in range(15)]
+def fit(hist,family,size=15):
+    values=[[512,512] for _ in range(size)]
     for data in hist:
         for (f,k,j),(z,o) in data.items():
             if f==family and k:
@@ -47,7 +47,7 @@ def project(pair,row):
     return 512*yes//(yes+v*(1023-2*row))
 
 
-def proof(family,model,histograms,learn):
+def proof(family,model,histograms,learn,checker='CheckSuffixPool.lean'):
     common=math.lcm(*(u+v for u,v in model['pools']))
     results=[]
     with tempfile.TemporaryDirectory(dir=WORK) as temp:
@@ -75,7 +75,7 @@ def proof(family,model,histograms,learn):
                     print(3,int(learn),k,j,z,o,q,file=file)
                 results.append(dict(name=name,family=LABELS[family],bins=all_bins,eligible=events,
                                     original_q15=before,raw_delta_q15=unconstrained,pooled_delta_q15=change))
-        status=subprocess.check_output(['lake','env','lean','--run','CheckSuffixPool.lean',str(witness)],
+        status=subprocess.check_output(['lake','env','lean','--run',checker,str(witness)],
                                        cwd=ROOT/'lean',text=True).strip()
         n=sum(x['eligible'] for x in results)
         diff=sum(x['pooled_delta_q15'] for x in results)

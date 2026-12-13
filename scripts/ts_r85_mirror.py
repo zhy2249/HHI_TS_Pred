@@ -21,8 +21,8 @@ from ts_r85_probe import AREA
 from ts_wire_replay import escape, unescape
 
 
-def compile_mirror(path, *, suffix_offer=None):
-    base=ROOT/('build/r86' if suffix_offer else 'build/r85-probe')
+def compile_mirror(path, *, suffix_offer=None, build=None):
+    base=build or ROOT/('build/r86' if suffix_offer else 'build/r85-probe')
     path.mkdir(parents=True,exist_ok=True)
     lib=ROOT/'source/Lib'
     src=(lib/'DecoderLib/BinDecoder.cpp').read_text()
@@ -88,11 +88,11 @@ def compile_mirror(path, *, suffix_offer=None):
 
 
 def set_version(rbsp,version):
-    if version not in (85,86,87):
+    if version not in (85,86,87,89):
         raise ValueError('unregistered syntax')
     bits=''.join(f'{v:08b}' for v in rbsp)
     end=bits.rfind('1')
-    prior=86 if version==87 else 82
+    prior={85:82,86:82,87:86,89:87}[version]
     if bits[end-20:end]!='1'+format(1,'08b')+format(prior,'08b')+'111':
         raise ValueError(f'expected R{prior} SPS with joint mask 7')
     return int(bits[:end-11]+format(version,'08b')+bits[end-3:],2).to_bytes(len(rbsp),'big')

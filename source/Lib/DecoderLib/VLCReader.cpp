@@ -2798,13 +2798,7 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
 #if JVET_BJUT_TS_R82
   pcSPS->m_tsTwoReferenceSkip=false;
 #if JVET_BJUT_TS_R85
-  pcSPS->m_tsBracketSkip=false;
-#if JVET_BJUT_TS_R86
-  pcSPS->m_tsEdgeSkip=false;
-#if JVET_BJUT_TS_R87
-  pcSPS->m_tsSuffixOdds=false;
-#endif
-#endif
+  pcSPS->m_tsRaVersion=0;
 #endif
 #endif
 #if JVET_BJUT_TS_R72
@@ -2867,18 +2861,12 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
 #if JVET_BJUT_TS_R48
           xReadCode(8,uiCode,"ts_sign_margin_version");
 #if JVET_BJUT_TS_R82
-          // R85 retains the R82 base models and adds the symmetric bracket.
 #if JVET_BJUT_TS_R85
-#if JVET_BJUT_TS_R86
-#if JVET_BJUT_TS_R87
-          pcSPS->m_tsSuffixOdds=uiCode==87;
-          if(pcSPS->m_tsSuffixOdds)uiCode=86;
-#endif
-          pcSPS->m_tsEdgeSkip=uiCode==86;
-          if(pcSPS->m_tsEdgeSkip)uiCode=85;
-#endif
-          pcSPS->m_tsBracketSkip=uiCode==85;
-          if(pcSPS->m_tsBracketSkip)uiCode=82;
+          if (uiCode >= 85 && uiCode <= pcSPS->tsRaMaxVersion && uiCode != 88)
+          {
+            pcSPS->m_tsRaVersion = uint8_t(uiCode);
+            uiCode = 82;
+          }
 #endif
           // R82 shares the version-69 tool mask and signs.
           pcSPS->m_tsTwoReferenceSkip=uiCode==82;
@@ -2907,7 +2895,7 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
 #if JVET_BJUT_TS_R82
             CHECK(pcSPS->m_tsTwoReferenceSkip && !(uiCode&4),"R82 requires a skip model");
 #if JVET_BJUT_TS_R85
-            CHECK(pcSPS->m_tsBracketSkip && uiCode!=7,"R85 requires all three temporal tools");
+            CHECK(pcSPS->m_tsRaVersion && uiCode!=7,"RA profile requires all three temporal tools");
 #endif
 #endif
 #if JVET_BJUT_TS_R79
@@ -2982,13 +2970,9 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
 #endif
   msg(INFO, "TS R82 decoder compiled=%d enabled=%d mask=%u\n", JVET_BJUT_TS_R82, int(r82Mask != 0), r82Mask);
 #if JVET_BJUT_TS_R85
-  msg(INFO, "TS R85 decoder compiled=1 enabled=%d\n", int(pcSPS->m_tsBracketSkip));
-#if JVET_BJUT_TS_R86
-  msg(INFO, "TS R86 decoder compiled=1 enabled=%d\n", int(pcSPS->m_tsEdgeSkip));
-#if JVET_BJUT_TS_R87
-  msg(INFO, "TS R87 decoder compiled=1 enabled=%d\n", int(pcSPS->m_tsSuffixOdds));
-#endif
-#endif
+  for (unsigned v : {85u,86u,87u,89u})
+    if (v <= pcSPS->tsRaMaxVersion)
+      msg(INFO, "TS R%u decoder compiled=1 enabled=%d\n", v, int(pcSPS->m_tsRaVersion >= v));
 #endif
 }
 

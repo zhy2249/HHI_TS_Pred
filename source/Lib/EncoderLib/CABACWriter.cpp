@@ -4415,6 +4415,8 @@ void CABACWriter::residual_coding_subblockTS(CoeffCodingContext &cctx, const TCo
     {
 #if JVET_BJUT_TS_R24_MODE
       TsNonemptySupport::write(m_binEncoder,groupSupport,groupIndex,cctx.sigGroupCtxId(true),1);
+#elif JVET_BJUT_TS_R89
+      TsTemporal::groupPresence(getCtx(), cctx, [&]() { m_binEncoder.encodeBin(1, cctx.sigGroupCtxId(true)); return 1u; });
 #else
       m_binEncoder.encodeBin(1, cctx.sigGroupCtxId(true));
 #endif
@@ -4424,6 +4426,8 @@ void CABACWriter::residual_coding_subblockTS(CoeffCodingContext &cctx, const TCo
     {
 #if JVET_BJUT_TS_R24_MODE
       TsNonemptySupport::write(m_binEncoder,groupSupport,groupIndex,cctx.sigGroupCtxId(true),0);
+#elif JVET_BJUT_TS_R89
+      TsTemporal::groupPresence(getCtx(), cctx, [&]() { m_binEncoder.encodeBin(0, cctx.sigGroupCtxId(true)); return 0u; });
 #else
       m_binEncoder.encodeBin(0, cctx.sigGroupCtxId(true));
 #endif

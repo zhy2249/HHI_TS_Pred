@@ -1,0 +1,2 @@
+name,frames,qp,current_bits,delta82,delta85,delta86,delta87,pct87,increment_q15,increment_bits,writer
+RA_BasketballPass_s96_n65_q32,65,32,319176,-152,-304,-320,-328,-0.10276461889365116,-502588,-8,repack

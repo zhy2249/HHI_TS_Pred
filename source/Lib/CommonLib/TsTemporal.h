@@ -16,6 +16,9 @@
 #if JVET_BJUT_TS_R87
 #include "TsSuffixOdds.h"
 #endif
+#if JVET_BJUT_TS_R89
+#include "TsGroupOdds.h"
+#endif
 #if (JVET_BJUT_TS_R74_IMPL & 1)
 #include "TsSupportWords.h"
 #endif
@@ -73,7 +76,7 @@ struct Stream
         const auto *r=slice.getRefPic(RefPicList(l),i);
         if(!r || r->m_layerId!=pic.m_layerId)continue;
 #if JVET_BJUT_TS_R85
-        if (structure.sps->m_tsBracketSkip)
+        if (structure.sps->m_tsRaVersion >= 85)
         {
           const auto &h = r->temporalAmplitude;
           if (h.complete && h.poc == r->m_poc && h.width == pic.Y().width && h.height == pic.Y().height)
@@ -253,13 +256,28 @@ template<class F> inline unsigned emitRow(Ctx &ctx,unsigned id,unsigned native,u
   catch(...){gateOverride=0;throw;}
 #endif
 }
+#if JVET_BJUT_TS_R89
+template<class Groups, class F>
+inline unsigned groupPresence(Ctx &ctx, Groups &groups, F emit)
+{
+  if (!active.current || active.cs->sps->m_tsRaVersion < 89 || !groups.noneBeforeCurrent())
+    return emit();
+  const int k = groups.lastSubSet() - (groups.minSubPos() >> groups.log2CGSize());
+  if (k < 1 || k > 63)
+    return emit();
+  const unsigned id = groups.sigGroupCtxId(true);
+  const auto &model = static_cast<const CtxStore<BinProbModel_Std> &>(ctx)[id];
+  const unsigned base = arithmeticRow(id, model.state_est());
+  return emitRow(ctx, id, base, TsGroupOdds::rows[TsGroupOdds::pool[k - 1]][base], emit);
+}
+#endif
 #if JVET_BJUT_TS_R87
 // Both endpoints enter only at explicit regular TS significance bins. If
 // every remaining symbol is zero, budget-k must still admit the inferred bin.
 template<class F>
 inline unsigned suffix(Ctx &ctx, unsigned id, int seen, int k, int budget, F emit)
 {
-  if (seen || k < 1 || k > 15 || budget < k + 4 || !active.current || !active.cs->sps->m_tsSuffixOdds)
+  if (seen || k < 1 || k > 15 || budget < k + 4 || !active.current || active.cs->sps->m_tsRaVersion < 87)
     return emit();
   const auto &model = static_cast<const CtxStore<BinProbModel_Std> &>(ctx)[id];
   const unsigned base = arithmeticRow(id, model.state_est());
@@ -303,7 +321,7 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
 #if JVET_BJUT_TS_R85
   const unsigned bracketRow=active.bracket.select(twoRow,band,region);
 #if JVET_BJUT_TS_R86
-  const unsigned row=active.cs->sps->m_tsEdgeSkip
+  const unsigned row=active.cs->sps->m_tsRaVersion >= 86
       ? TsBracketOdds::edge(bracketRow,id-Ctx::SkipFlag.Offset,state,region) : bracketRow;
 #else
   const unsigned row=bracketRow;

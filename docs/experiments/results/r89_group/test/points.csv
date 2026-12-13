@@ -1,0 +1,5 @@
+name,family,bins,eligible,original_q15,raw_delta_q15,pooled_delta_q15
+RA_BlowingBubbles_s256_n33_q37,TS,781,382,8849792,-25133,-381783
+RA_BQMall_s256_n33_q37,TS,183,123,2241607,-156641,-125276
+RA_BasketballPass_s96_n65_q32,TS,309,209,4857415,-210138,-246590
+RA_BQSquare_s96_n33_q37,TS,1229,609,13700086,-715391,-860587

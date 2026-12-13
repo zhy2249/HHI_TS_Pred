@@ -4636,6 +4636,8 @@ void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *c
   {
 #if JVET_BJUT_TS_R24_MODE
     sigGroup = TsNonemptySupport::read(m_binDecoder,groupSupport,groupIndex,cctx.sigGroupCtxId(true));
+#elif JVET_BJUT_TS_R89
+    sigGroup = TsTemporal::groupPresence(getCtx(), cctx, [&]() { return m_binDecoder.decodeBin(cctx.sigGroupCtxId(true)); });
 #else
     sigGroup = m_binDecoder.decodeBin(cctx.sigGroupCtxId(true));
 #endif
