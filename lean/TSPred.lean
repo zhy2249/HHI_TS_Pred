@@ -90,3 +90,5 @@ public import TSPred.GeometricContrast
 public import TSPred.PrefixInnovation
 public import TSPred.StoppedInnovation
 public import TSPred.PrefixMixture
+public import TSPred.SupportDensity
+public import TSPred.OverlapEnvelope

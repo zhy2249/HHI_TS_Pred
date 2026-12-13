@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "SupportDensity": {
+      "input": "6950d619dc6835f6ff4966930ed513f1f82222ba0173ebbbc735f2b646b5f1f9",
+      "returncode": 0,
+      "checker": "ddc1827f427a4c820a4564062f33b7d37acf346fb238e245102d2a272acc32e0"
+    },
+    "OverlapEnvelope": {
+      "input": "37dbb99dc59419e2eb06196d306bebd1f32c8da3301ecc3d570015b7f77cbccd",
+      "returncode": 0,
+      "checker": "064086b2cd58fe2b76c65f7c444d796a416c70b7a9a0f1e1c33c7e1eb86a7e4f"
+    }
+  },
+  "library": "2612ecadc723fda3033c4b264df0954bc780e6c80c932260f69c446a3124232d",
+  "full_build": "f13bae9ada32fca8180f983c1c7438f8253fa03267e5ee3b0b4e452b6016dc20",
+  "jobs": 194
+}

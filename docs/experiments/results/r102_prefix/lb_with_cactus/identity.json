@@ -1,0 +1,16 @@
+{
+  "previous": "0d7929718be7022abcfd6091ddaa6c5b79c214b923e0371ff03cc923f0f630de",
+  "new": [
+    "LB_Cactus_s96_n32_q37"
+  ],
+  "points": 28,
+  "verified": "shared_quality_PCHIP_curves=24",
+  "proof": "df2401c5fb038747d7aaf6593e8f0bcacd1b9fea92e5e52d18d07fc57f320a41",
+  "complete": [
+    "BQMall",
+    "BasketballDrill",
+    "FourPeople",
+    "KristenAndSara"
+  ],
+  "scope": "32 frames LB only. R82 SPS and reconstruction under R102 decoder. No RA tools active."
+}

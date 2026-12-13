@@ -1,0 +1,59 @@
+{
+  "name": "RA_BlowingBubbles_s256_n33_q37",
+  "summary": {
+    "search_D": 4108861128,
+    "search_rate_q15": 3848892659,
+    "search_J_per_lambda": 454279.0551716215,
+    "eligible": 1682,
+    "changed100": 1657,
+    "changed102": 1631,
+    "base": 32315109,
+    "full": 31849310,
+    "mid": 32015280,
+    "delta100": -465799,
+    "delta102": -299829,
+    "ctus": 264,
+    "acted": 26,
+    "wins100": 18,
+    "losses100": 8,
+    "wins102": 21,
+    "losses102": 5,
+    "J100_per_lambda_delta": -14.215057373046875,
+    "file100_bits_delta": 0,
+    "J102_per_lambda_delta": -9.150054931640625,
+    "file102_bits_delta": 0
+  },
+  "receipts": {
+    "92": {
+      "mirror": "b22b797cadff1f3dffe68dc00193c9637eaf550353a281186889743f8235155f",
+      "anchor": "422b664df1f83708918771618eac857c2fd3b37c80fa95063dfeb562f12c46ca",
+      "bitstream": "e495939c022f0a2b007943eecb59b11763c9e7c43bac5e3dd1996b87fb418e3f",
+      "receiver": "844e8c987e829557d6213111ea1846ddfee01280f043a7717c77b2a0cc3cfcde",
+      "normal_encoder": "6571086082a97e1d273bbf06b3bfa0c271f24e5be3027e1f3ad76c2fbf4c42ec",
+      "multi_step_replay": "4a5f0f474fa1755c94a732f04152713e7ea51d3adef45e102cbf507c40281cb3"
+    },
+    "100": {
+      "mirror": "bce1c7af827af20081c87e7d3bef4b7c41b9f58db9f49005f287f19d3503356a",
+      "anchor": "422b664df1f83708918771618eac857c2fd3b37c80fa95063dfeb562f12c46ca",
+      "bitstream": "a19af338c8a9774911dbebab7a35f1a26eb2ae4f9f5acff568c1e377b4a28948",
+      "receiver": "04a6ccd9f0af738eafbfdd25b152eb450ae5b16ba78c44a30d4f445bc6176bef"
+    },
+    "102": {
+      "mirror": "e46ac104da3144c6a229443fee88a0bfe9011c1c781ca8b43e22ec6a5c3fda54",
+      "anchor": "422b664df1f83708918771618eac857c2fd3b37c80fa95063dfeb562f12c46ca",
+      "bitstream": "2f42bac62e8c520664887fa62149678b3f0b85579b395955163419b0320067a6",
+      "receiver": "c07ec3adc2cadd14fc0a0fcc804a3e1554e718a02ad25e49678e30673c26583a",
+      "normal_encoder": "a81dc18af751c3755204ed0c3ce77b9120759e96c97e11d6fbec39ffe04dcb90"
+    }
+  },
+  "search_costs_equal": true,
+  "normal": [
+    92,
+    102
+  ],
+  "counterfactual": [
+    100
+  ],
+  "writer": "e1512b07e3f73f91b32753faba7502ef0a15ac41890dc73d0ee56a8853372e89",
+  "scope": "same selected decisions and D; changes relative to R92; instrumented CPU excluded"
+}

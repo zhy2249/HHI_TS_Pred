@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "revision": "8014c30e1864c0f5d043252d2578a59a654bf406",
+    "tree": "924eed600fcb4dcb342894cec19bf81b6ba2b1b5",
+    "programs": {
+      "EncoderApp": "875347ebb5314309583eecc107296cf8d992b4e105cd12f6376b3ef3d88a2298",
+      "DecoderApp": "549c11c4ec88fc576d35a643d0c61f569f4b12b6747d85aa7e22d5fa40682b30"
+    },
+    "audit": false,
+    "cmake_cache": "00802602a63335078da5230e1209bb36017fe81e8ed8858b38dc4bd184521e6b",
+    "temporal": "e18f146356de5e1f415634b75db024e85e8f228188f7fcbf21d485903400cd1d",
+    "masses": "213bb13616d1c3e587573d93ad6e5ced98568a65fab3ed0fb4149f369d8fcc55",
+    "script": "34225c2c08e406a7b3e258349ae761ffa6ddf71495b1dc64d81de04bb6a04713"
+  },
+  "first_warning": "generated Makefile and flags.make 1.4 seconds in future",
+  "verified": "dependency check, relink and both application binaries identical to initial build",
+  "logs": {
+    "configure.log": "fa7623da0034330575c6493bb4418138af52d9a0d975c8d3687515ec254b0641",
+    "build.log": "1a097418a8b3c27060d5d5acbd7ef82152bc6dbe21b9b4aa44f20e79aa9e2d4b",
+    "recheck.log": "6cdb3f12b6a83415870f6f700687541b39e8bca80c29ce64a43284a84b9df6c7"
+  },
+  "setting": "-DJVET_BJUT_TS_R100=1",
+  "threads": 2
+}
