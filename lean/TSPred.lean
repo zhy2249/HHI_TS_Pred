@@ -104,3 +104,6 @@ public import TSPred.DirectionalBracket
 public import TSPred.BracketBudget
 public import TSPred.LayerReset
 public import TSPred.PanelGap
+public import TSPred.EdgeRemainder
+public import TSPred.NearResidual
+public import TSPred.CenteredNear
