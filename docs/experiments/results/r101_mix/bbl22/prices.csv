@@ -1,0 +1,2 @@
+name,frames,training,bits,events,eligible,changed,full,mid,edge,mix,wins,losses,mid_renorm,mid_flush,mid_escape,mid_total,mix_renorm,mix_flush,mix_escape,mix_total,active_pictures,full_total,receipt
+RA_BlowingBubbles_s256_n33_q22,33,0,1040096,61436,37489,34468,-997281,-2202691,-2255268,-2533379,22617,11851,-71,-25,0,-96,-78,-26,0,-104,33,-24,2e200c6b01c4cb5e5c83d713ec20347336d40f1ea8430b2cdbeef3fbb77b78f1

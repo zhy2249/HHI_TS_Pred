@@ -1,0 +1,555 @@
+{
+  "encode": false,
+  "checks": {
+    "RA_BQSquare_s96_n33_q32": {
+      "core": [
+        4
+      ],
+      "boot": "184cec08-1a0f-403e-941d-0e8bb1295aab",
+      "build": "2e365c553975f20a6751e6a9764375dd4273e172f4b3aef9c9fdded953024d82",
+      "streams": {
+        "control": "2aaaac6bf4ffb30043e18928706e38726cfa4b687d1d8852b82a07568ac489ae",
+        "candidate": "d6944bc6c31443ea858c68adb653091ce408beb1d0a8d5356662a68e52d61b15"
+      },
+      "revision": "8014c30e1864c0f5d043252d2578a59a654bf406",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    },
+    "RA_RaceHorses_s160_n33_q32": {
+      "core": [
+        4
+      ],
+      "boot": "184cec08-1a0f-403e-941d-0e8bb1295aab",
+      "build": "2e365c553975f20a6751e6a9764375dd4273e172f4b3aef9c9fdded953024d82",
+      "streams": {
+        "control": "018625c31170c66c82cbc3daf10d918689105f01f7306eec5342b9fab86d9ab4",
+        "candidate": "0b56423490345905a7b8a5dc6db2cb5e40cc07ffc810a2da1faca51f6d8277c9"
+      },
+      "revision": "8014c30e1864c0f5d043252d2578a59a654bf406",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    },
+    "RA_BlowingBubbles_s256_n33_q37": {
+      "core": [
+        4
+      ],
+      "boot": "184cec08-1a0f-403e-941d-0e8bb1295aab",
+      "build": "2e365c553975f20a6751e6a9764375dd4273e172f4b3aef9c9fdded953024d82",
+      "streams": {
+        "control": "1858c0119a837120c54a3c6332ee9909af3efeb576e96378ffe1a91eb55dbe89",
+        "candidate": "a19af338c8a9774911dbebab7a35f1a26eb2ae4f9f5acff568c1e377b4a28948"
+      },
+      "revision": "8014c30e1864c0f5d043252d2578a59a654bf406",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    },
+    "RA_BQMall_s256_n33_q37": {
+      "core": [
+        4
+      ],
+      "boot": "184cec08-1a0f-403e-941d-0e8bb1295aab",
+      "build": "2e365c553975f20a6751e6a9764375dd4273e172f4b3aef9c9fdded953024d82",
+      "streams": {
+        "control": "bae0f5c44289a4a13aabef10e83c2d9a24126d2446c1f5b4f0bdbfb14047f54e",
+        "candidate": "b90beea76574224c2c13579e89c6b1751457c1cd422ec002da831b888a43f65e"
+      },
+      "revision": "8014c30e1864c0f5d043252d2578a59a654bf406",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    },
+    "RA_BasketballPass_s96_n65_q32": {
+      "core": [
+        4
+      ],
+      "boot": "184cec08-1a0f-403e-941d-0e8bb1295aab",
+      "build": "2e365c553975f20a6751e6a9764375dd4273e172f4b3aef9c9fdded953024d82",
+      "streams": {
+        "control": "aeea089b3bab960c0b91c718f6c88fccb8165b088a20ad289e078483067ab380",
+        "candidate": "edf9c73e31596813b09c41a82f9df2b883d984cda66972550598d75e5628320c"
+      },
+      "revision": "8014c30e1864c0f5d043252d2578a59a654bf406",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    },
+    "RA_BQSquare_s96_n33_q37": {
+      "core": [
+        4
+      ],
+      "boot": "184cec08-1a0f-403e-941d-0e8bb1295aab",
+      "build": "2e365c553975f20a6751e6a9764375dd4273e172f4b3aef9c9fdded953024d82",
+      "streams": {
+        "control": "1e858efb4e7aff5a37d1276bf41e70a9642ebd9fb08230f71f1ce07b88ba4e6d",
+        "candidate": "719387693974145c0cb649af960d2c022b24297d7ae624494e39d73e83144b53"
+      },
+      "revision": "8014c30e1864c0f5d043252d2578a59a654bf406",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    },
+    "RA_BQSquare_s96_n33_q27": {
+      "core": [
+        4
+      ],
+      "boot": "184cec08-1a0f-403e-941d-0e8bb1295aab",
+      "build": "2e365c553975f20a6751e6a9764375dd4273e172f4b3aef9c9fdded953024d82",
+      "streams": {
+        "control": "b683de816417d90ecc141e787b581d87847ec15a28171dd5436752241133172d",
+        "candidate": "2e6e5f7acff04b5b29c039965ab007c1ac5f9d00ff7ace80fa2ad4b99221b7a9"
+      },
+      "revision": "8014c30e1864c0f5d043252d2578a59a654bf406",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    },
+    "RA_BQSquare_s96_n33_q22": {
+      "core": [
+        4
+      ],
+      "boot": "184cec08-1a0f-403e-941d-0e8bb1295aab",
+      "build": "2e365c553975f20a6751e6a9764375dd4273e172f4b3aef9c9fdded953024d82",
+      "streams": {
+        "control": "aa243afcce0db831ebfa37696fdd78d63c6c7a0017ab7656a82606b8fb32640c",
+        "candidate": "b6154312cc13a1add4a478f282fa9330e831d2fda49335a5ae25dc470e05f9bb"
+      },
+      "revision": "8014c30e1864c0f5d043252d2578a59a654bf406",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    },
+    "RA_BlowingBubbles_s256_n33_q32": {
+      "core": [
+        4
+      ],
+      "boot": "184cec08-1a0f-403e-941d-0e8bb1295aab",
+      "build": "2e365c553975f20a6751e6a9764375dd4273e172f4b3aef9c9fdded953024d82",
+      "streams": {
+        "control": "aa31d30914c14e97e20d39f25e5d76c43e0ca24bb445a1aaa421e55964216f3a",
+        "candidate": "78e6908da8a8bf479c0de9acd448d5a5581b290433cd23d10789daee16a05a51"
+      },
+      "revision": "8014c30e1864c0f5d043252d2578a59a654bf406",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    },
+    "RA_BlowingBubbles_s256_n33_q27": {
+      "core": [
+        4
+      ],
+      "boot": "184cec08-1a0f-403e-941d-0e8bb1295aab",
+      "build": "2e365c553975f20a6751e6a9764375dd4273e172f4b3aef9c9fdded953024d82",
+      "streams": {
+        "control": "bf9d8cf2f90a56447e0be398651c3b3d574d692ac11c08b23a785f3092351c06",
+        "candidate": "5fe5fc0c897da90575546dc2e43ca0831fd4bf7311ec8cbf8594bd8690ff1b92"
+      },
+      "revision": "8014c30e1864c0f5d043252d2578a59a654bf406",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    },
+    "RA_BlowingBubbles_s256_n33_q22": {
+      "core": [
+        4
+      ],
+      "boot": "184cec08-1a0f-403e-941d-0e8bb1295aab",
+      "build": "2e365c553975f20a6751e6a9764375dd4273e172f4b3aef9c9fdded953024d82",
+      "streams": {
+        "control": "9ece5ad110716ee3888156789e5e9096c7c8505e7691891a8b8332f20eef42b7",
+        "candidate": "3db26ce0bd43b35a05fe35881ee51d7d86577f780b423554d739002c6bdd8f98"
+      },
+      "revision": "8014c30e1864c0f5d043252d2578a59a654bf406",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    }
+  }
+}

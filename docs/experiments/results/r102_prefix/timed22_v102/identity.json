@@ -1,0 +1,55 @@
+{
+  "encode": false,
+  "checks": {
+    "RA_BlowingBubbles_s256_n33_q22": {
+      "core": [
+        4
+      ],
+      "boot": "184cec08-1a0f-403e-941d-0e8bb1295aab",
+      "build": "2e365c553975f20a6751e6a9764375dd4273e172f4b3aef9c9fdded953024d82",
+      "streams": {
+        "control": "9ece5ad110716ee3888156789e5e9096c7c8505e7691891a8b8332f20eef42b7",
+        "candidate": "e717249a872a3b9510f99078f404a77960799bee7a2f93f40e55ceec3f8d6b73"
+      },
+      "revision": "8014c30e1864c0f5d043252d2578a59a654bf406",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    }
+  }
+}

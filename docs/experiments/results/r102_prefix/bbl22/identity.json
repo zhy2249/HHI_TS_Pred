@@ -1,0 +1,38 @@
+{
+  "receipts": {
+    "RA_BlowingBubbles_s256_n33_q22": {
+      "82": {
+        "mirror": "ee69b773d9975c5cf77fbb3b68b9cd2b53062b1db9743aa134a63a340d8953d3",
+        "anchor": "6b1a038c87d312772fb5dc5c6206cad82dc7cbd1805c4b21da54a25ea402a24f",
+        "bitstream": "452f811a5d0c65f008ec919d8cc126f95008be8811036ecc2d9cf7f6b2538380",
+        "receiver": "4f36af655bd9f32e5b773cefe7bf8b764af574db931662015bb4ff63f2b00cd9"
+      },
+      "92": {
+        "mirror": "9890801e3113bcd5d8f53c911af41549f0846f962599e3fa1e3149abb7a839fc",
+        "anchor": "6b1a038c87d312772fb5dc5c6206cad82dc7cbd1805c4b21da54a25ea402a24f",
+        "bitstream": "7384eb45cacaf1f46cd4e305ee87cfee6368855627a8366070122c8bcc34d75f",
+        "receiver": "1c83e538672a055b96f120af0dad16413c7711d0893048bcd56dd63d8530d481"
+      },
+      "100": {
+        "mirror": "91023bffe4b3d4672de0eb8232d28a00722051ffacff4aa5335b060aaa98839e",
+        "anchor": "6b1a038c87d312772fb5dc5c6206cad82dc7cbd1805c4b21da54a25ea402a24f",
+        "bitstream": "3db26ce0bd43b35a05fe35881ee51d7d86577f780b423554d739002c6bdd8f98",
+        "receiver": "48cca311bb6be4a89e995c17e1c082a85da009ca03de0311ca82626851656298",
+        "prefix_control": "2e200c6b01c4cb5e5c83d713ec20347336d40f1ea8430b2cdbeef3fbb77b78f1"
+      },
+      "102": {
+        "mirror": "2ebf21dfa86f4ce5bdd3f1d8d93bb8d6589db553b3ea5c729f98d177d778a736",
+        "anchor": "6b1a038c87d312772fb5dc5c6206cad82dc7cbd1805c4b21da54a25ea402a24f",
+        "bitstream": "e717249a872a3b9510f99078f404a77960799bee7a2f93f40e55ceec3f8d6b73",
+        "receiver": "4fe207c1f8e671d521bf541f4292558a5ccbc32af207b39194432396a90ab2fc",
+        "prefix_control": "2e200c6b01c4cb5e5c83d713ec20347336d40f1ea8430b2cdbeef3fbb77b78f1"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.00011210809040446135,
+  "max_abs_error_pp": 0.00011210809040446135,
+  "verified_frames": 33,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred",
+  "error_version": 102
+}

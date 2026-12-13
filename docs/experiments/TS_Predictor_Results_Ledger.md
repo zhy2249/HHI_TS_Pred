@@ -1,5 +1,16 @@
 # TS predictor 实验结果台账
 
+R100、R102 相对重训练 Current 的 RAeu 33 帧固定决策码流均经普通接收端验证，QP 为 22、27、32、37。数值单位为百分比，均为单序列短窗。两序列的实发与对应 Current 同重建。
+
+| 序列及起点 | 方法 | Y | U | V | 6:1:1 | 数据 |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| BQSquare 96 | R100 | −0.20424 | −0.20540 | −0.20339 | −0.20428 | [曲线](results/r102_prefix/verified10/curves.csv) |
+| BQSquare 96 | R102 | −0.19878 | −0.19970 | −0.19790 | −0.19879 | [逐点](results/r102_prefix/verified10/knots.csv) |
+| BlowingBubbles 256 | R100 | −0.18606 | −0.18571 | −0.18753 | −0.18620 | [曲线](results/r102_prefix/bbl_curve/curves.csv) |
+| BlowingBubbles 256 | R102 | −0.18604 | −0.18574 | −0.18755 | −0.18619 | [逐点](results/r102_prefix/bbl_curve/knots.csv) |
+
+R102 接收旧 LB 32 帧窗 29 个，共 928 帧。[签名](results/r102_prefix/lb_reception/identity.json) · [R100 解码](results/r102_prefix/timed11_v100/points.csv) · [R102 首批计时](results/r102_prefix/timed10_v102/points.csv) · [R102 补点](results/r102_prefix/timed22_v102/points.csv)
+
 R96 固定轨迹复核。LB C/E 共 4 条 32 帧四点曲线，R82 相对重训练 Current 的 Y/U/V 与 6:1:1 分别为 −0.15131%、−0.15274%、−0.15342%、−0.15175%，复用历史同一批点。RA BlowingBubbles 起点 256 的 33 帧 QP32，R92 实发 −432 位，单点 −0.16452%，此点未计算 BD。R95 同程序解码 CPU 比为 33 帧 100.346%、65 帧 100.510%。[LB 逐点](results/r96_fixed/lb29/points.csv) · [四曲线](results/r96_fixed/lb29/curves.csv) · [RA 新点](results/r96_fixed/bbl32/knots.csv) · [计时](results/r96_fixed/timed9/points.csv)
 
 R92，BQSquare 起点 96，RA 33 帧 QP 22、27、32、37，对重训练 Current 的 Y/U/V BD-Rate 为 −0.19099%、−0.19172%、−0.19028%，6:1:1 为 −0.19099%。单序列短帧曲线，QP37 由正常写端重做。8 个窗口累计 296 图接收通过。[分量](results/r92_causal/checked8/curves.csv) · [各窗口数据](results/r92_causal/checked8/points.csv) · [BlowingBubbles QP37 写端](results/r92_causal/writer_j/identity.json)

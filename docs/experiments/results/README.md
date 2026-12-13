@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R99 与 R100 条件矩](r100_stopped/first/attribution.csv) · [R101 逐图](r101_mix/first/pictures.csv) · [R102 四版本首批](r102_prefix/verified10/points.csv) · [BlowingBubbles 码率和 PSNR](r102_prefix/bbl_curve/knots.csv) · [四点曲线](r102_prefix/bbl_curve/curves.csv)
+
 - [R95 等价加速](r95_evidence/first/points.csv) · [R96 同程序计时](r96_fixed/timed9/points.csv) · [RA 逐点质量](r96_fixed/audit8/knots.csv) · [LB 29 窗](r96_fixed/lb29/points.csv) · [R97/R98 费用](r98_transfer/mirror/costs.csv)
 
 - [R92 各分量和加权结果](r92_causal/checked8/curves.csv) · [逐点验证](r92_causal/checked8/points.csv) · [实际 J](r92_causal/writer_j/pictures.csv)

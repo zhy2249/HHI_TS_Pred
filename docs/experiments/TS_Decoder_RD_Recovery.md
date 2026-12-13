@@ -26,6 +26,8 @@
 
 ## 当前研究分支
 
+2026-12-13，新增 [R100 和 R102](TS_Predictor_R99_R102_Prefix.md) 双端候选，源码 `8014c30`。R92 保留作中间对照。补丁 `runs/ts_r102/R102-source.patch` 从冻结快版生成，应用后的 source 树与实际构建提交一致。两条完整 RA 33 帧曲线都属于 D 类。未将部分窗口评估为全组，未执行全帧。
+
 R92 等价加速实现为 R95（`6676960`）。[R95–R98 检查及短窗恢复](TS_Predictor_R95_R98_Fixed.md) 给出固定轨迹与正常写端的区分和当前证据。先用 `python3 -B scripts/ts_short_status.py` 核对真实 PID、持锁情况和已签收的回执，再看 `--boot current`。后续仅补缺失的短窗。
 
 2026-12-13，当前保留的重排候选为 R92（`c01db61`）。BQSquare 的四 QP 短帧 BD-Rate 为 −0.19099%。[R91–R94 记录](TS_Predictor_R91_R94_CBF.md) · [R86–R90 记录](TS_Predictor_R86_R90_RA.md)。后续优先补齐独立素材和 LB B 类证据，按相同构建复核复杂度。主程序和诊断计时分开。此前 R69 全帧任务不恢复。
