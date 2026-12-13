@@ -1,6 +1,8 @@
 # 实验结果明细
 
-- [最新序列覆盖](r114_budget/panel_c7/coverage.csv) · [C 类曲线](r114_budget/c7/curves.csv) · [LB 新增四点](r114_budget/lb_c5/curves.csv) · [R114 正常写端 J](r114_budget/writer_c37/identity.json) · [R115 至 R117 诊断费用](r117_centered/wire_c7/arms.csv)
+- [8 窗覆盖](r114_budget/panel_c8/coverage.csv) · [RA 8 点](r114_budget/c8/knots.csv) · [LB 6 条曲线](r114_budget/lb_c6/curves.csv) · [编码反序](r114_budget/enc_b31b_ba/combined.json) · [解码复测](r114_budget/timed_c8_b31b/sequences.csv) · [R118 面积](r118_selection/c7/points.csv) · [R119 模式](r119_mode/c8/points.csv)
+
+- [前次序列覆盖](r114_budget/panel_c7/coverage.csv) · [C 类曲线](r114_budget/c7/curves.csv) · [LB 新增四点](r114_budget/lb_c5/curves.csv) · [R114 正常写端 J](r114_budget/writer_c37/identity.json) · [R115 至 R117 诊断费用](r117_centered/wire_c7/arms.csv)
 
 **验收范围**　RA 正式 A/B/C，当前以 C 为主并补 B。LB 正式 B/C/E，当前以 C/E 为主。D 只保留原始研究参考。旧文档中任何含 D 的汇总均不作当前均值。
 

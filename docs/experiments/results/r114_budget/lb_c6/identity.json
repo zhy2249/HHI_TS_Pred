@@ -1,0 +1,20 @@
+{
+  "previous": "0d7929718be7022abcfd6091ddaa6c5b79c214b923e0371ff03cc923f0f630de",
+  "new": [
+    "LB_Cactus_s96_n32_q37",
+    "LB_RaceHorsesC_s128_n32_q22",
+    "LB_PartyScene_s96_n32_q22"
+  ],
+  "points": 30,
+  "verified": "shared_quality_PCHIP_curves=36",
+  "proof": "3a9475c31ff2de2d681e5e0b2825bff8588cce86b89f8f11e175d67c9bd4d05e",
+  "complete": [
+    "PartyScene",
+    "BQMall",
+    "BasketballDrill",
+    "FourPeople",
+    "KristenAndSara",
+    "RaceHorsesC"
+  ],
+  "scope": "32 frames LB only. R82 SPS and reconstruction for new points under R114 decoder. No RA tools active."
+}

@@ -1,0 +1,40 @@
+{
+  "receipts": {
+    "RA_RaceHorsesC_s128_n33_q32": {
+      "82": {
+        "mirror": "5ca373d37d4e449824e5d1b53defd1af82a07fe9e70ada9fce3ccb3eed36513f",
+        "anchor": "a0bd296a0fbeae14c37d796b47fad4c19a22ff7c04e22ca212b16d8429379c0b",
+        "bitstream": "7e7976e7cc15134776e2770b9b438fc1976714d5044d920de05b59bdaef55e41",
+        "receiver": "bd7ce49913e64f12507d577cf53e1f2089a8a5bcdddb5309ae3b3e63c56ea143"
+      },
+      "92": {
+        "mirror": "6501d412ee232fa28bb9948816ac85a8ee863299e50c62061fb579012e3ad5b1",
+        "anchor": "a0bd296a0fbeae14c37d796b47fad4c19a22ff7c04e22ca212b16d8429379c0b",
+        "bitstream": "00725441f69881b622137a51281c543c83b3d7c9acc0f74bd3f68ac98a077417",
+        "receiver": "a56d35d899e5ce352cce2771fda6b584b36b7b5599ee70382d5945d15a19dbc8"
+      },
+      "100": {
+        "mirror": "a629ded4a9c51e46d7460bfc115250dbbaca823a8a05bf98db34be707bce3f35",
+        "anchor": "a0bd296a0fbeae14c37d796b47fad4c19a22ff7c04e22ca212b16d8429379c0b",
+        "bitstream": "7d78bfd764c44368ad1da82ab6530d0cc632b453d50cb598babb7d4cf466e453",
+        "receiver": "83d731357411b5cd8ac9c3a4bd772874950379c41f5fee4856772b7d6969b590",
+        "prefix_control": "eb7ed53e02db0d416b8e48e5eff0c3a72826f849a3a38ad9a3a4efd6ca6eec9e"
+      },
+      "102": {
+        "mirror": "714cfb13a8371dd070ce547fb8707fb1439a19af0bc930848fa9de3adb2c3589",
+        "anchor": "a0bd296a0fbeae14c37d796b47fad4c19a22ff7c04e22ca212b16d8429379c0b",
+        "bitstream": "ba999676d1592c9b87b3e56a181b9befea3b1aa66572314e2cb94bf2cdc988ae",
+        "receiver": "bc037c9978944b6a94bae8ffda0880774ef79b910d1ff5e6d051848e769a8e5f",
+        "prefix_control": "eb7ed53e02db0d416b8e48e5eff0c3a72826f849a3a38ad9a3a4efd6ca6eec9e"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.0009450265611989639,
+  "max_abs_error_pp": 0.0009450265611989639,
+  "error_points": 1,
+  "reference_only": [],
+  "verified_frames": 33,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred",
+  "error_version": 102
+}

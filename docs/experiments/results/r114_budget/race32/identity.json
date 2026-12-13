@@ -1,0 +1,54 @@
+{
+  "receipts": {
+    "RA_RaceHorsesC_s128_n33_q32": {
+      "82": {
+        "mirror": "826b5e0210b8a40cd574dd5193e8a881f0decf52f9077b4e789e455ff4f43e81",
+        "anchor": "a0bd296a0fbeae14c37d796b47fad4c19a22ff7c04e22ca212b16d8429379c0b",
+        "bitstream": "7e7976e7cc15134776e2770b9b438fc1976714d5044d920de05b59bdaef55e41",
+        "receiver": "d9cdae900c11fa8e2797476c6c067c347622b032f4497e46aae4cdc6e5a70188"
+      },
+      "92": {
+        "mirror": "ec0e5dfb94d2f63ce7ae34e4ce72211096bf73cd4bff5b36e433a65cc5a2cfc5",
+        "anchor": "a0bd296a0fbeae14c37d796b47fad4c19a22ff7c04e22ca212b16d8429379c0b",
+        "bitstream": "00725441f69881b622137a51281c543c83b3d7c9acc0f74bd3f68ac98a077417",
+        "receiver": "032501cebc10c7699b18fc2e536e90495591d77f1e3b16a2f90d7c3267f2c92e"
+      },
+      "100": {
+        "mirror": "a3b0dda5b96f0b253292f4b5aecfbb4ad1c940777ea7db1568a53c5a6dea86d0",
+        "anchor": "a0bd296a0fbeae14c37d796b47fad4c19a22ff7c04e22ca212b16d8429379c0b",
+        "bitstream": "7d78bfd764c44368ad1da82ab6530d0cc632b453d50cb598babb7d4cf466e453",
+        "receiver": "776df5867410a5f9cfae3a7a6b9b4a84b444118b4c41b598c3e2a9004c30b002",
+        "prefix_control": "eb7ed53e02db0d416b8e48e5eff0c3a72826f849a3a38ad9a3a4efd6ca6eec9e"
+      },
+      "102": {
+        "mirror": "29fc614175e99d01efeaf14102f7588e3d32dc598bf2d8ccd05cfa5ce064e25c",
+        "anchor": "a0bd296a0fbeae14c37d796b47fad4c19a22ff7c04e22ca212b16d8429379c0b",
+        "bitstream": "ba999676d1592c9b87b3e56a181b9befea3b1aa66572314e2cb94bf2cdc988ae",
+        "receiver": "5f8ae6835776276752d6ba6386253a6c0c333c83e3ec9da75878d001ca971807",
+        "prefix_control": "eb7ed53e02db0d416b8e48e5eff0c3a72826f849a3a38ad9a3a4efd6ca6eec9e"
+      },
+      "109": {
+        "mirror": "facf1a16c67978772d985f41f139da8a0df93a3cc97b2089f2a6d284e1d2df42",
+        "anchor": "a0bd296a0fbeae14c37d796b47fad4c19a22ff7c04e22ca212b16d8429379c0b",
+        "bitstream": "0f66912ecdc0ad383d6a8cfb12f377b0b9d9188b98e8e9888dff9729532d47da",
+        "receiver": "a3596e87546ce5c199dcf3759ff728448e78c2899e97f71b3ae0311e7bbb4d5c",
+        "rank_shadow": "60bc95998001067a760aa24fe582eb6dc42d551279eb106d12e1d55ddf043c25"
+      },
+      "114": {
+        "mirror": "2f048c818525797b69ea5c49d7383c75983354c5a645ff0e21635a091c46f9a6",
+        "anchor": "a0bd296a0fbeae14c37d796b47fad4c19a22ff7c04e22ca212b16d8429379c0b",
+        "bitstream": "2ba17739d0ed0ff7b38119bbaf9e6df915a90f3d1a02f947e13b3e1e5bcd10ef",
+        "receiver": "495671a1c0da1767b939b2fd35dbc60974a7ed01059e2c0152dbc049f8c25671",
+        "skip_shadow": "9918b3b55972f31c1ce191358028a20db07033794596c6fff757ec1c14ae8757"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.0006325662727904163,
+  "max_abs_error_pp": 0.0006325662727904163,
+  "error_points": 1,
+  "reference_only": [],
+  "verified_frames": 33,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred",
+  "error_version": 114
+}

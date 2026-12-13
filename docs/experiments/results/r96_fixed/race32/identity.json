@@ -1,0 +1,25 @@
+{
+  "receipts": {
+    "RA_RaceHorsesC_s128_n33_q32": {
+      "82": {
+        "mirror": "cdfe973d23dba6687e9bb02f79bf2b52a7c67af052a37f0dd09bd8cf4c809ac8",
+        "anchor": "a0bd296a0fbeae14c37d796b47fad4c19a22ff7c04e22ca212b16d8429379c0b",
+        "bitstream": "7e7976e7cc15134776e2770b9b438fc1976714d5044d920de05b59bdaef55e41",
+        "receiver": "677e26d258a4d9e561c8b06274a793da52e58afae52d70aabfcf38c68d6e4d11"
+      },
+      "92": {
+        "mirror": "229918c5e0f1b4bac690becf5c7f1bcc4e1c2512b357e788f58f615603952a75",
+        "anchor": "a0bd296a0fbeae14c37d796b47fad4c19a22ff7c04e22ca212b16d8429379c0b",
+        "bitstream": "00725441f69881b622137a51281c543c83b3d7c9acc0f74bd3f68ac98a077417",
+        "receiver": "be58e7d39e7c03cf56cbc0fd1b1ff1335738060a917cdf084502393798b07f3d"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.0006558933167759434,
+  "max_abs_error_pp": 0.0006558933167759434,
+  "error_points": 1,
+  "reference_only": [],
+  "verified_frames": 33,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred"
+}

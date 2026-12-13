@@ -1,0 +1,2 @@
+name,frames,training,bits,events,eligible,changed,full,mid,edge,mix,wins,losses,mid_renorm,mid_flush,mid_escape,mid_total,mix_renorm,mix_flush,mix_escape,mix_total,active_pictures,full_total,receipt
+RA_RaceHorsesC_s128_n33_q32,33,0,954104,7547,3665,3488,-998247,-614745,-688949,-647557,2471,1017,-19,3,0,-16,-22,6,0,-16,29,-24,eb7ed53e02db0d416b8e48e5eff0c3a72826f849a3a38ad9a3a4efd6ca6eec9e

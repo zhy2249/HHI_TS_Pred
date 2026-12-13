@@ -1,0 +1,15 @@
+{
+  "sources": [
+    {
+      "name": "RA_RaceHorsesC_s128_n33_q32",
+      "trace": "f361cc090172448f1b7551868eae38a8e9b3ddd62d6d2cb880051407945410ab",
+      "v82": "c815351182cd05970b2be1ca306c76746fa998f08fdf617e1f15991cf587f4e1",
+      "v85": "f0eb4164f2bce630fc3e753d3a40272335df4381303ad0301a2b0f762869216b",
+      "v86": "8e7b63544fe2204b29263ba6711cf9e993884df1e62842a9cc1658cc0166501a",
+      "v109": "b7c68cc2f4fc434003d2bbd5fdaaffa06ea412e0d9603e95f6d03201780a351c"
+    }
+  ],
+  "r85": "fc9bf1247f154b087fab680182be3b372c1af024d20680a177e9dd732bf23386",
+  "r86": "1f07bf366a6cf6d23d6acf49f09f486a431c43202306762597044c797f9ea5fe",
+  "units": "prior, bracket and final are summed row midpoint numerators over 1024; charges in Q15 bits"
+}

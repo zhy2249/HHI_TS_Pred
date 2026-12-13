@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+[新增 33 帧同质量配对点](results/r114_budget/c8/knots.csv) 为 RaceHorsesC 起点 128 QP32，R109 −0.07290%，R114 −0.07960%。R114 普通编码 BQMall QP37 [两对合计 CPU 98.945%](results/r114_budget/enc_b31b_ba/combined.json)。[8 窗 64 对解码复测](results/r114_budget/timed_c8_b31b/sequences.csv) 的序列等权比为 100.618%。固定 R114 头的 [R118 诊断](results/r118_selection/c7/points.csv) 为 7 窗 +10.372 分数位、−24 实发位，[R119 诊断](results/r119_mode/c8/points.csv) 为 8 窗 −58.796 分数位、−48 实发位，均无普通双端 BD-Rate。
+
 **2026-12-13 起的验收范围**　RA A/B/C，LB B/C/E。RA 本地以 C 为主、B 为辅，A 只列正式范围。LB 本地优先 C/E。D 类和历史混合数据只供参考，不进入验收均值。RA 33 与 65 帧单列，LB 每窗 32 帧。[序列及缺点](results/r114_budget/panel_c7/coverage.csv)
 
 重训练 Current 对照，RA C 类 33 帧固定决策，R109、R114 均已逐图解码，以下是同质量的单点码率变化。原有 6 个点补入 BQMall QP22。BQMall QP37 另有正常编码配对。[R109 码率与质量](results/r109_contrast/c7/knots.csv) · [R114 码率与质量](results/r114_budget/c7/knots.csv) · [正常写端](results/r114_budget/writer_c37/identity.json)
@@ -16,7 +18,7 @@
 
 仅以上 C 类配对，同一版本内以 CPU 秒求比值，再按序列等权。早期 6 点为 R109 100.495%、R114 100.655%。当前 7 点为 R109 100.458%、R114 100.733%。[R109](results/r109_contrast/timed_c7_4804/sequences.csv) · [R114](results/r114_budget/timed_c7_4804/sequences.csv)
 
-相对 Current 的同起点四点 BD-Rate。RA 当前 1/15、LB 5/12，有效曲线之外不插值补点，正式均值留空。
+相对 Current 的同起点四点 BD-Rate。此前 RA 1/15、LB 5/12，补入 PartyScene QP22 后 [RA 1/15、LB 6/12](results/r114_budget/panel_c8/coverage.csv)，C 类 LB 四条等权 −0.14136%，已齐 C/E 六条等权 −0.14570%，有效曲线之外不插值补点，正式均值留空。
 
 | 序列、起点、帧数 | 方法 | Y | U | V | 6:1:1 | 数据 |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -24,6 +26,7 @@
 | RA BQMall 256，33 | R109 | −0.09438% | −0.09426% | −0.09458% | −0.09439% | [曲线](results/r109_contrast/c7/curves.csv) |
 | RA BQMall 256，33 | R114 | −0.09599% | −0.09587% | −0.09620% | −0.09600% | [曲线](results/r114_budget/c7/curves.csv) |
 | LB RaceHorsesC 128，32 | R82 | −0.09968% | −0.10197% | −0.09998% | −0.10000% | [曲线](results/r114_budget/lb_c5/curves.csv) |
+| LB PartyScene 96，32 | R82 | −0.16713% | −0.16748% | −0.16728% | −0.16720% | [曲线](results/r114_budget/lb_c6/curves.csv) |
 
 ### 历史参考数据
 
