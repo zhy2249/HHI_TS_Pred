@@ -1,0 +1,24 @@
+{
+  "training": [
+    "RA_BQSquare_s96_n33_q32",
+    "RA_RaceHorses_s160_n33_q32"
+  ],
+  "training_zero": [
+    "58f7854cc90a0e40b9adac77f795143543196c1b89374497bca3dfb3c3203c29",
+    "5f0163b7a0e7c9a40a5efd2c973be71eaa972d3ac990f3c9aa7799da39d224fb"
+  ],
+  "fit": {
+    "u": -107747843,
+    "v": 342812325878457,
+    "k": -1350,
+    "individual": [
+      -1339,
+      -1427
+    ]
+  },
+  "lean": "groups=8438 events=132721 u=-107747843 v=342812325878457 k=-1350 delta_q15=-5505869",
+  "proof": "a61101d09cb923c490b85cdf3a2cf92f588a1417e7559371a6878d63abb3fdc0",
+  "checker": "1dbbeba3b9b5dad7bf2a32edd9e1765a1b4add3019dda29040eae13556b75e59",
+  "mirror": "c2ca8b2fbaca6672ad3fc8688e162bd1e6f757a7dc7f0260798dfaa237daccb6",
+  "scope": "R92 fixed header, TS explicit significance after first hit, no new decodable syntax"
+}

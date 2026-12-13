@@ -39,7 +39,7 @@ def records(text):
         yield tuple(map(int,line.split()))
 
 
-def evaluate(payload,k):
+def evaluate(payload,k,stopped=False):
     c=Counter(groups=0,events=0,eligible=0,changed=0,clipped=0,wins=0,losses=0,
                base_q15=0,eligible_q15=0,delta_q15=0,u=0,v=0)
     pos=hits=score=0
@@ -70,12 +70,13 @@ def evaluate(payload,k):
         c['delta_q15']+=price
         pos+=1
         hits+=b
-        score+=r
+        if not stopped or not h:
+            score+=r
     if not c['events']:raise ValueError('no explicit events')
     return dict(c)
 
 
-def measure(name,k,work):
+def measure(name,k,work,stopped=False):
     source,cur,sig,pics,rd=paired(name,'reference')
     fixed,folder=verify(FIXED/'v92'/name)
     if (fixed['inputs']['source']!=source['outputs']['stream.bin'] or fixed['inputs']['version']!=92 or
@@ -91,6 +92,7 @@ def measure(name,k,work):
     dest=work/f'k{k}'/name
     dest.mkdir(parents=True,exist_ok=True)
     inputs=dict(k=k,fixed=sha(folder.parent/'ok.json'),mirror=sha(exe),recipe=sha(exe.parent/'build.json'))
+    if stopped:inputs['stop_at_first']=True
     if not (dest/'ok.json').is_file():
         path=Path(tempfile.mkdtemp(prefix='trial_',dir=dest))
         env={key:v for key,v in os.environ.items() if not key.startswith(('TS_','HHI_R','DMTCP_','LD_PRELOAD'))}
@@ -103,7 +105,7 @@ def measure(name,k,work):
                 raise ValueError('observer changed R92')
             trace=(area/'trace.log').read_text().splitlines()
             payload=''.join(z[4:]+'\n' for z in trace if z.startswith('R99 '))
-            data=evaluate(payload,k)
+            data=evaluate(payload,k,stopped)
             tally=sum((1 if v[1]==28 else -1)*v[5] for v in (list(map(int,t.split()[1:]))
                       for t in trace if t.startswith('R78_P ')))
             blob,units=assemble(stream,area,rates,version=None)
@@ -118,7 +120,7 @@ def measure(name,k,work):
                      outputs={f.name:sha(f) for f in files}),indent=2)+'\n')
     meta,path=verify(dest)
     payload=gzip.decompress((path/'rows.gz').read_bytes()).decode()
-    data=evaluate(payload,k)
+    data=evaluate(payload,k,stopped)
     if inputs!=meta['inputs'] or data!=meta['statistics']:raise ValueError('old experiment identity conflict')
     row=dict(name=name,training=int(name in TRAIN),frames=len(pics),anchor_bits=source['vcl_log_bits'],k=k,
              **data,**meta['arithmetic'],receipt=sha(dest/'ok.json'))
@@ -126,19 +128,20 @@ def measure(name,k,work):
     return row,payload
 
 
-def run(names,work,out):
+def run(names,work,out,stopped=False):
     if any(sha(Path(k))!=v for k,v in load(work/'mirror/build.json').items()):
         raise ValueError('observer source mismatch')
-    base={n:measure(n,0,work)[0] for n in TRAIN}
+    base={n:measure(n,0,work,stopped)[0] for n in TRAIN}
     u,v,k=fit(list(base.values()))
     rows=[]
     with tempfile.TemporaryDirectory(dir=work) as tmp:
         proof=Path(tmp)/'proof'
         with proof.open('x') as fp:
             for x,y in PRICE: print(0,x,y,file=fp)
-            print(1,k,file=fp)
+            if stopped:print(1,k,100,file=fp)
+            else:print(1,k,file=fp)
             for n in dict.fromkeys([*TRAIN,*names]):
-                row,payload=measure(n,k,work)
+                row,payload=measure(n,k,work,stopped)
                 print(2,int(n in TRAIN),file=fp)
                 fp.write(payload)
                 rows.append(row)

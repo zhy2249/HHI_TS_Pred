@@ -1,0 +1,18 @@
+{
+  "kernel": {
+    "PrefixInnovation": {
+      "returncode": 0,
+      "source": "a92b482d88409533a1b2b2e5ad1c01600f24105245fc166332d35f36f1103cfc"
+    },
+    "StoppedInnovation": {
+      "returncode": 0,
+      "source": "a98a1da585469137be5cb39ef707c4a8378facf82c414f5d923201933e80dbd6"
+    }
+  },
+  "compatible_r99_rows": "73a6cb66975cd13bf2e18c633d93061904cd1ad9034076c8f4de0d915da30dd3",
+  "checker": "1dbbeba3b9b5dad7bf2a32edd9e1765a1b4add3019dda29040eae13556b75e59",
+  "witness": "c8927510452a64f1dc6c15109bdc73997e8e8bc98da6a8e7da889ecbc88044f1",
+  "lean": "groups=8438 events=132721 u=-95212869 v=894867178080521 k=-457 delta_q15=373022",
+  "build": "lake build TSPred, 188 jobs",
+  "boot": "184cec08-1a0f-403e-941d-0e8bb1295aab"
+}

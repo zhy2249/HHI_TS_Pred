@@ -1,4 +1,4 @@
-import TSPred.PrefixInnovation
+import TSPred.StoppedInnovation
 open TSPred.PrefixInnovation
 
 def main (args : List String) : IO Unit := do
@@ -13,6 +13,7 @@ def main (args : List String) : IO Unit := do
   let mut st : State := {}
   let mut train := false
   let mut start := false
+  let mut stopped := false
   let mut groups := 0
   let handle ← IO.FS.Handle.mk path .read
   repeat
@@ -28,6 +29,11 @@ def main (args : List String) : IO Unit := do
       unless !start && rows.size=512 && slope.natAbs≤1073741824 do throw <| IO.userError "invalid slope"
       k:=slope
       start:=true
+    | [1,slope,100] =>
+      unless !start && rows.size=512 && slope.natAbs≤1073741824 do throw <| IO.userError "invalid stopped slope"
+      k:=slope
+      start:=true
+      stopped:=true
     | [2,t] =>
       unless start && (t=0 || t=1) do throw <| IO.userError "training designation"
       train:=t=1
@@ -48,7 +54,7 @@ def main (args : List String) : IO Unit := do
         u:=u+cov st e
         v:=v+norm st j
       delta:=delta+cost
-      st:=advance st e
+      st:=if stopped then TSPred.StoppedInnovation.update st e else advance st e
       pos:=pos+1
       cnt:=cnt+1
     | _ => throw <| IO.userError "invalid witness row"
