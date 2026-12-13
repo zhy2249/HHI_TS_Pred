@@ -98,3 +98,5 @@ public import TSPred.LayerDivider
 public import TSPred.PhaseForecast
 public import TSPred.RankBounds
 public import TSPred.RankContrast
+public import TSPred.PassTwoRank
+public import TSPred.FirstPassInterval

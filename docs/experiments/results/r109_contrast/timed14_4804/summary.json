@@ -1,0 +1,11 @@
+{
+  "source": "2c2e7f891222899cf05a3722e97cced13361fb19274892943eea172411d8762c",
+  "window_count": 14,
+  "timed_pairs": 112,
+  "cpu_ratios": {
+    "33": 100.48239920895286,
+    "65": 100.30969534448752
+  },
+  "sampled_decoders": 24,
+  "parallel_compile_samples": 0
+}

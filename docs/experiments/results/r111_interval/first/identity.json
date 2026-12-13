@@ -1,0 +1,102 @@
+{
+  "training": [
+    "RA_BQSquare_s96_n33_q32",
+    "RA_RaceHorses_s160_n33_q32"
+  ],
+  "model": {
+    "masses": [
+      [
+        33533,
+        22489
+      ],
+      [
+        72501,
+        77193
+      ],
+      [
+        12340,
+        15138
+      ]
+    ],
+    "pools": [
+      [
+        33533,
+        22489
+      ],
+      [
+        72501,
+        77193
+      ],
+      [
+        12340,
+        15138
+      ]
+    ]
+  },
+  "individual": [
+    {
+      "masses": [
+        [
+          26785,
+          18517
+        ],
+        [
+          58280,
+          62928
+        ],
+        [
+          10258,
+          10433
+        ]
+      ],
+      "pools": [
+        [
+          26785,
+          18517
+        ],
+        [
+          68538,
+          73361
+        ],
+        [
+          68538,
+          73361
+        ]
+      ]
+    },
+    {
+      "masses": [
+        [
+          7260,
+          4484
+        ],
+        [
+          14733,
+          14777
+        ],
+        [
+          2594,
+          5217
+        ]
+      ],
+      "pools": [
+        [
+          7260,
+          4484
+        ],
+        [
+          14733,
+          14777
+        ],
+        [
+          2594,
+          5217
+        ]
+      ]
+    }
+  ],
+  "checked": "positions=225143 active=9454 delta_q15=-1844427",
+  "witness": "0e6bc5b88221f326fda038c7ec8dfda8aec5e3e537fd9aece2180be141a7d09c",
+  "checker": "006abf01fbfed684f9c29d10c5a2c91483397374d9da16e6d4247ac86887f687",
+  "scope": "same GT1 high population as R109, replayed on actual bins, fractional price only"
+}

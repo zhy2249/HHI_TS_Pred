@@ -1,0 +1,70 @@
+{
+  "name": "RA_BlowingBubbles_s256_n33_q37",
+  "summary": {
+    "ctus": 264,
+    "search_D": 4108861128,
+    "search_q15": 3848892659,
+    "search_J_per_lambda": 454279.0551716215,
+    "post_full_q15": -465799,
+    "post_mid_q15": -299829,
+    "low_events": 199,
+    "low_changed": 199,
+    "low_q15": -104652,
+    "low_base_q15": 4336481,
+    "high_events": 56,
+    "high_changed": 56,
+    "high_q15": -399549,
+    "high_base_q15": 2241453,
+    "acted": 26,
+    "wins": 24,
+    "losses": 2,
+    "ties": 238,
+    "delta_q15": -504201,
+    "delta_J_per_lambda": -15.386993408203125,
+    "vs_current": -120,
+    "vs_r100": -8,
+    "vs_r102": -8
+  },
+  "search_metrics_equal": true,
+  "receipts": {
+    "82": {
+      "mirror": "a3d4ad6d18660fd95f6664484e892def2d0d9fadbc14c9c3c718f6fd137efef8",
+      "anchor": "422b664df1f83708918771618eac857c2fd3b37c80fa95063dfeb562f12c46ca",
+      "bitstream": "a9095285d0b6872ed058dca4f5c96df7f49e321c5e96758d918e6a112eb967cf",
+      "receiver": "804049076d4674da04bade3b3c72e2aa1a318d7256d6d934d4379cdae874c57e",
+      "normal_encoder": "adceac96c800a7f4bc263851c0eabb292b84af4f2381a5d6920d6f10280df04c"
+    },
+    "92": {
+      "mirror": "91149cfb6a309b80ced8c43136909e40456ad65c3d5f858df65d52a4158ce404",
+      "anchor": "422b664df1f83708918771618eac857c2fd3b37c80fa95063dfeb562f12c46ca",
+      "bitstream": "e495939c022f0a2b007943eecb59b11763c9e7c43bac5e3dd1996b87fb418e3f",
+      "receiver": "611e78a8093ed5f962327e8b998ba55b8107a7cb6095d8ed1279238737cf80c2",
+      "normal_encoder": "6571086082a97e1d273bbf06b3bfa0c271f24e5be3027e1f3ad76c2fbf4c42ec",
+      "multi_step_replay": "4a5f0f474fa1755c94a732f04152713e7ea51d3adef45e102cbf507c40281cb3"
+    },
+    "100": {
+      "mirror": "f98bc39741e7cd1bb9e9c908a503b0b9041718853108deb896751097daebf333",
+      "anchor": "422b664df1f83708918771618eac857c2fd3b37c80fa95063dfeb562f12c46ca",
+      "bitstream": "a19af338c8a9774911dbebab7a35f1a26eb2ae4f9f5acff568c1e377b4a28948",
+      "receiver": "11e87f03bd4b91cc54394714578f0486c1575b8b3da4a6d7227459ae288b1260"
+    },
+    "102": {
+      "mirror": "bc37e81d5883f709b7dfc0c1291861e342e1417c6cdfe4a9e4873476ea010286",
+      "anchor": "422b664df1f83708918771618eac857c2fd3b37c80fa95063dfeb562f12c46ca",
+      "bitstream": "2f42bac62e8c520664887fa62149678b3f0b85579b395955163419b0320067a6",
+      "receiver": "90e9d222b8d757c825919b6cde4ae3fdb6e2718b6b50d47fa777d66b491e72ad",
+      "normal_encoder": "a81dc18af751c3755204ed0c3ce77b9120759e96c97e11d6fbec39ffe04dcb90"
+    },
+    "109": {
+      "mirror": "8488c3f57638385bb18068bb29e9b1a76354ed695f041724600dbd7ba8e1e180",
+      "anchor": "422b664df1f83708918771618eac857c2fd3b37c80fa95063dfeb562f12c46ca",
+      "bitstream": "a3947343537190558e536ca06a2e16425b9eefd44eebd1aef1ce8fd0eec11ecc",
+      "receiver": "927e2fbfc58945e2d6c74ab0f5dc418b38bfbf4ea6cb2a7e92d157328c892ebd",
+      "normal_encoder": "802b480fb20da4326b5dd9eb4fec25c3229d06adbcc28ce8fe11c5c628751210",
+      "rank_shadow": "7eb00f07328d8e70a60501e307a1e1481529ed787e86b0861a6901446c1d3c63"
+    }
+  },
+  "writer": "6fb49ded7db4bb54ff3fa808547d65201537d477dc70e0e6be8702cbfd3470bd",
+  "baseline": "7eb00f07328d8e70a60501e307a1e1481529ed787e86b0861a6901446c1d3c63",
+  "scope": "ordinary search with instrumented final writer, costs relative to R100; timing excluded"
+}
