@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R124 奇偶位逐窗静态价格](r124_parity/c9/points.csv) · [幅度分布](r124_parity/c9/histogram.csv)
+
 - [R123 双端码率和 PSNR](r123_survival/fixed_c10/knots.csv) · [四点曲线](r123_survival/fixed_c10/curves.csv) · [实际增量与反例](r123_survival/fixed_c10/paired.csv) · [后续点和诊断](r123_survival/c10/points.csv)
 
 - [R123 九窗费用](r123_survival/c9/points.csv) · [亮度覆盖率分组](r123_survival/c9/groups.csv) · [联合估计及 Lean 证书](r123_survival/c9/identity.json)

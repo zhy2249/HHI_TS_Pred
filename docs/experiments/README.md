@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [R124 映射后奇偶位的概率次序与静态表反例](TS_Predictor_R124_Parity.md)
+
 - [R123 双端版本与十窗复核](TS_Predictor_R123_Survival.md#强幅度版本的双端核验) · [正式范围缺口](results/r123_survival/panel_c10/coverage.csv)
 
 - [R123 双树色度的亮度峰值与非零覆盖对照](TS_Predictor_R123_Survival.md)

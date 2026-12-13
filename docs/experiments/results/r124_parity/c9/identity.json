@@ -1,0 +1,17 @@
+{
+  "training": [
+    "RA_BQMall_s256_n33_q32",
+    "RA_BasketballDrill_s192_n33_q37"
+  ],
+  "rows": [
+    58,
+    256,
+    125,
+    113,
+    88
+  ],
+  "checked": "positions=55324 bins=3201 local=-1980364 frozen=329267",
+  "proof": "3df907070c3c674d9094ee9ac2d32be2ab41225f393b0982cbeb5a59a979dc5e",
+  "checker": "4fbfcfedd5140ec28b6039ef9720549c04163e700e3095fd169ffde508207bbb",
+  "scope": "Real R108 first-pass events. Optimal static parity rows vs one optimal static row. No native adaptive or byte claim."
+}
