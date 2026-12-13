@@ -87,3 +87,4 @@ public import TSPred.EvidenceTable
 public import TSPred.FixedTrace
 public import TSPred.OriginContrast
 public import TSPred.GeometricContrast
+public import TSPred.PrefixInnovation

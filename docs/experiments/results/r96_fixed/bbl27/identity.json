@@ -1,0 +1,24 @@
+{
+  "receipts": {
+    "RA_BlowingBubbles_s256_n33_q27": {
+      "82": {
+        "mirror": "e2e514fea4cf89e030482ff0120fbafef8d7c5e3e87df458fc964b820a2b9538",
+        "anchor": "eabe4a70c6a0273f1d3c6b617fc0a94e195e7027f2de03853dff63426b2fc6f7",
+        "bitstream": "9c0061aa860512ddde86a7c2336ef418430d775e2cc92c2d0151034d31c199a0",
+        "receiver": "37f710aa18fad45bbeb45a3b1bb32533f34b1237db8512b521ab30db9dd9fb71",
+        "normal_encoder": "29b2b743571abdf8a81cd6ee32aa9240f2dc998d587c07c31163bdc708716337"
+      },
+      "92": {
+        "mirror": "b06e9897cc88ec94541a387bb4f82b5cf509d83651398ed6d86699d27e36529b",
+        "anchor": "eabe4a70c6a0273f1d3c6b617fc0a94e195e7027f2de03853dff63426b2fc6f7",
+        "bitstream": "9cb3b3e5f03f01b5637423eaf06db004ec6c9adec54a2d5b36b406bbfde5b3e3",
+        "receiver": "b7f7511439ba84e3877fa4e798c3394ac85b8ec45c1c8f087dd0dda0ac7bffa2"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.0015154854350654945,
+  "max_abs_error_pp": 0.0015154854350654945,
+  "verified_frames": 33,
+  "direct_normal_matches": 1,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred"
+}
