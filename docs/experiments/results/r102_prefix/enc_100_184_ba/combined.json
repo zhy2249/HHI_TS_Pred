@@ -1,0 +1,65 @@
+{
+  "boot": "184cec08-1a0f-403e-941d-0e8bb1295aab",
+  "case": "RA_BQSquare_s96_n33_q37",
+  "samples": [
+    {
+      "order": "ab",
+      "arm": "candidate",
+      "samples": 30,
+      "cpu_pct": 95.4,
+      "peak_mib": 867.1,
+      "min_available_mib": 16004.2,
+      "max_encoders": 4,
+      "compiler_samples": 0,
+      "decoding_samples": 0,
+      "image_samples": 4
+    },
+    {
+      "order": "ab",
+      "arm": "control",
+      "samples": 31,
+      "cpu_pct": 95.27,
+      "peak_mib": 872.0,
+      "min_available_mib": 16269.5,
+      "max_encoders": 4,
+      "compiler_samples": 0,
+      "decoding_samples": 6,
+      "image_samples": 1
+    },
+    {
+      "order": "ba",
+      "arm": "control",
+      "samples": 30,
+      "cpu_pct": 95.4,
+      "peak_mib": 866.1,
+      "min_available_mib": 16445.3,
+      "max_encoders": 4,
+      "compiler_samples": 0,
+      "decoding_samples": 0,
+      "image_samples": 4
+    },
+    {
+      "order": "ba",
+      "arm": "candidate",
+      "samples": 31,
+      "cpu_pct": 94.99000000000001,
+      "peak_mib": 873.0,
+      "min_available_mib": 16747.7,
+      "max_encoders": 4,
+      "compiler_samples": 0,
+      "decoding_samples": 3,
+      "image_samples": 1
+    }
+  ],
+  "cpu": {
+    "candidate": 578.448341,
+    "control": 579.4898900000001
+  },
+  "wall": {
+    "candidate": 606.4239037570005,
+    "control": 607.0811507290005
+  },
+  "cpu_pct": 99.82026450884241,
+  "wall_pct": 99.8917365542958,
+  "scope": "one paired case only, no checkpointing in these arms"
+}

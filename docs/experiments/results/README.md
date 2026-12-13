@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R102 正常写端配对](r102_prefix/writer_j/identity.json) · [LB 新增 B 类点](r102_prefix/lb_with_cactus/points.csv) · [R103 条件密度](r103_density/first/prices.csv) · [R104](r104_overlap/check13/prices.csv) · [R105](r105_sequential/first/prices.csv) · [R106](r106_layers/check13/prices.csv)
+
 - [R99 与 R100 条件矩](r100_stopped/first/attribution.csv) · [R101 逐图](r101_mix/first/pictures.csv) · [R102 四版本首批](r102_prefix/verified10/points.csv) · [BlowingBubbles 码率和 PSNR](r102_prefix/bbl_curve/knots.csv) · [四点曲线](r102_prefix/bbl_curve/curves.csv)
 
 - [R95 等价加速](r95_evidence/first/points.csv) · [R96 同程序计时](r96_fixed/timed9/points.csv) · [RA 逐点质量](r96_fixed/audit8/knots.csv) · [LB 29 窗](r96_fixed/lb29/points.csv) · [R97/R98 费用](r98_transfer/mirror/costs.csv)

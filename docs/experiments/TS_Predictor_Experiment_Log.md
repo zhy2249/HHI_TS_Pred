@@ -5,6 +5,10 @@
 
 仅数值查询见 [实验结果台账](TS_Predictor_Results_Ledger.md) 和 [逐序列/逐 QP 明细](results/README.md)：记录码率、PSNR 与 BD-rate，不含分析。
 
+## 2026-12-13 R102 正常编码与 R103 至 R106 诊断
+
+BlowingBubbles 33 帧 QP37 的两次正常写端在 264 个 CTU 上搜索代价相同。R102 相对 R92 的首个非零后显著位价格少 9.15 位，头部无增量，文件大小相同。新增 PartyScene、BasketballDrill 的 C 类 RA 单点和 Cactus 的 B 类 LB 单点。双参考覆盖率在 QP37 的四个内容上符号不一致，尝试用可行重叠区间和时间层状态分解偏差。[正常写端](results/r102_prefix/writer_j/identity.json) · [条件矩和适用边界](TS_Predictor_R103_R106_Density.md)
+
 ## 2026-12-13 R99 至 R102
 
 在相同的 TS 显著性轨迹上，跨过首个非零位置持续累加误差会将方向相反的条件矩混合。R99 的十个开发及复核窗多用 80 位。R100 在首次命中时冻结分数，节省 168 位。自适应混合 R101 对低 QP 有帮助，但尾部对齐削弱了收益。双端版本 R102 取中点。BlowingBubbles QP22 是协议冻结后的补点，完整短窗曲线中 R100 和 R102 很接近。两者仍需 C 类复核及无编译负载编码计时。[推导和复现](TS_Predictor_R99_R102_Prefix.md)

@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [R103–R106 残差覆盖率、重叠边界和分时间层的条件矩](TS_Predictor_R103_R106_Density.md)
+
 - [R99–R102 首次非零后的 TS 幅度预测、双端版本和四点曲线](TS_Predictor_R99_R102_Prefix.md)
 
 - [R95–R98 等价加速、固定决策回放与组内偏差](TS_Predictor_R95_R98_Fixed.md)

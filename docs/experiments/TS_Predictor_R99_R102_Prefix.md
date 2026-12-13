@@ -59,6 +59,12 @@ BlowingBubbles 没有参与系数拟合，但 QP27、32、37 用于偏差分析�
 
 ## 复杂度和限制
 
+R100 普通双端在 BQSquare 起点 96 的 33 帧 QP37 做正反交叉。两次候选均为 14,681 字节，与回放一致。关闭工具两次均为 14,711 字节，与重训练 Current 逐字节一致。CPU 时间比分别为 99.716% 和 99.925%，合计 99.820%，墙钟 99.892%。各臂的监测样本未观察到编译负载。其余任务有串行检查点写入，单点计时不说明其它内容是否过线。[正序](results/r102_prefix/enc_100_184_ab/points.csv) · [反序](results/r102_prefix/enc_100_184_ba/points.csv) · [开销及并发](results/r102_prefix/enc_100_184_ba/combined.json)
+
+[BlowingBubbles QP37 正常写端](results/r102_prefix/writer_j/identity.json) 在 264 个 CTU 上核对 R92 和 R102 的搜索失真、搜索速率、搜索 J 以及旧分支的最终费用。原记录逐项相同。1,682 个符合条件的显著位中 R102 改动 1,631 个。受影响的 26 个 CTU 中 21 个改善，5 个退化。R100 在这次写端仅为伴随计价，R100、R102 相对 R92 的 ΔJ/λ 分别为 −14.215 和 −9.150 位，两个版本实发增量均为 0。R102 正常文件与独立回放相同，比 Current 少 112 位。[按图汇总](results/r102_prefix/writer_j/pictures.csv)
+
+后续 C 类 RA 单点相对 Current 的位差为 [PartyScene 起点 96、QP32](results/r102_prefix/party32/points.csv) −1,528 / −1,504 位，[BasketballDrill 起点 192、QP37](results/r102_prefix/drill37/points.csv) −312 / −304 位，顺序均为 R100、R102。低延迟 [Cactus 起点 96、QP37](results/r102_prefix/lb_with_cactus/points.csv) 的 R82 路径从 958.225 降至 956.7125 kbps。各点均独立解码，单点不计算 BD。R100 构建时生成的 Makefile 一度比系统时间超前 1.4 秒，重新检查依赖及链接后不再有警告，两个可执行文件均与首次生成的字节相同。[指纹](results/r102_prefix/build100.json)
+
 补入 QP22 后，同一 R102 解码器分别接收 R100 和 R102，两种目标码流分别与 Current 配对。每窗预热一对并剔除，其余八对交叉顺序。10 个 33 帧窗 CPU 总时间比为 R100 100.9978%、R102 100.6472%，唯一的 65 帧窗分别为 100.2861% 和 101.3651%。这些是不同码流的配对估计，两次测量的直接差值不能解释为两个版本本身的时间差。R100 余量小于测量波动。未达到跨内容稳定低于 101% 的证据要求。[R100 的 11 窗](results/r102_prefix/timed11_v100/points.csv) · [R102 补点](results/r102_prefix/timed22_v102/points.csv)
 
 [R102 同一程序的交叉计时](results/r102_prefix/timed10_v102/points.csv) 在 9 个 33 帧窗口合计 100.600%，65 帧单窗 101.365%。R95 正常编码 BQSquare QP37 开关交叉为 100.338% 和 102.273%，合计 101.305%，[采样记录](results/r96_fixed/enc_184_ba/combined.json) 显示同时编译的样本数不同。R95 时间不能代替 R102 编码时间。使用检查点的任务和插桩 J 样本不纳入正式时耗。

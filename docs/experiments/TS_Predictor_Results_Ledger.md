@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R100 和 R102 对重训练 Current 的固定轨迹，C 类 33 帧单点。PartyScene 起点 96、QP32 分别为 −0.14562% 和 −0.14333%，BasketballDrill 起点 192、QP37 为 −0.13157% 和 −0.12819%。LB Cactus 起点 96、32 帧 QP37 的 R82 路径为 −0.15784%。重建与相应 Current 一致。三项均无四点分量和 6:1:1 BD-Rate。[PartyScene](results/r102_prefix/party32/knots.csv) · [BasketballDrill](results/r102_prefix/drill37/knots.csv) · [Cactus](results/r102_prefix/lb_with_cactus/points.csv)
+
 R100、R102 相对重训练 Current 的 RAeu 33 帧固定决策码流均经普通接收端验证，QP 为 22、27、32、37。数值单位为百分比，均为单序列短窗。两序列的实发与对应 Current 同重建。
 
 | 序列及起点 | 方法 | Y | U | V | 6:1:1 | 数据 |
