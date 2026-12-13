@@ -1,0 +1,9 @@
+{
+  "source": "562cb7bea958974acd18f38f8888fc99bf9b03eb5681780fe771e40ba26a4092",
+  "k": -958,
+  "t": 20099659687796,
+  "witness": "954ef68fee7d8342cbc2d22cab69d1c43eecf620501df495876c78b32181a7b9",
+  "checked": "segments=403 events=112955 delta_q15=-1677327",
+  "checker": "fe95d9a845f2a11e82390b1404db5334718a1caf958d05105b5ba288500a177c",
+  "scope": "fractional prices on uniquely segmented real R102 skip events. Exact integers, no wire syntax."
+}

@@ -1,0 +1,9 @@
+{
+  "k": -1350,
+  "model": "bb12b0ff6ce4a3679724f2b6005c3066d6ad07a46f6a90ebba0ffefe481c6c7e",
+  "lean": "pictures=23 events=26025 full=-2369297 mid=-1714089 edge=-2181596 mix=-2086572",
+  "witness": "60ee45576a69f25e3f94d384212be821d0b18ac08d004daa403c055669bbacf2",
+  "checker": "bb4810a4837f9a9fb71bc72a453c9d3d936342195decd48e1f4c45f7ea0b76dd",
+  "observer": "094fe6fa75db1cefb138311a4ad4f38ea5367742db16dabb01ea4b74fdad07bb",
+  "scope": "R92 fixed header diagnostic only, images with no TS events excluded from active_pictures"
+}

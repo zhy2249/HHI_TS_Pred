@@ -92,3 +92,6 @@ public import TSPred.StoppedInnovation
 public import TSPred.PrefixMixture
 public import TSPred.SupportDensity
 public import TSPred.OverlapEnvelope
+public import TSPred.SequentialDensity
+public import TSPred.LayerSlope
+public import TSPred.LayerDivider

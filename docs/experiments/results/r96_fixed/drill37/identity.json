@@ -1,0 +1,23 @@
+{
+  "receipts": {
+    "RA_BasketballDrill_s192_n33_q37": {
+      "82": {
+        "mirror": "58350fdfa9370382196887543c2676950a03f5e2e8c5f76ef607d5219ca2da1e",
+        "anchor": "706f8112f260e6c263bf3cbc5f867d7dbdc648b78abb9b303e5a852f454635bc",
+        "bitstream": "fee09e71d35fb4c656132fe5659626244f7c8ac1b9102f707964105e28b35a00",
+        "receiver": "b49cfb1358ff12e51c2bf200d9738967ddc8ff8f6aad1ff27dff72e58590dc78"
+      },
+      "92": {
+        "mirror": "169f2e5fecc96049d55a5d32c86e1e51e2dbb2bdd5c18b22f3c22b306201838f",
+        "anchor": "706f8112f260e6c263bf3cbc5f867d7dbdc648b78abb9b303e5a852f454635bc",
+        "bitstream": "45a9fffeffc87ebc8f5fb19a74c5a62307dadbbfea3070909d22602c2ff695d5",
+        "receiver": "3fbb4f8012db6c4ab4367c292983c431ae6d44ee45919464a9709f1292707bd8"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.0038912408655843167,
+  "max_abs_error_pp": 0.0038912408655843167,
+  "verified_frames": 33,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred"
+}

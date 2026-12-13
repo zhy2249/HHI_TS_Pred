@@ -1,0 +1,9 @@
+{
+  "source": "562cb7bea958974acd18f38f8888fc99bf9b03eb5681780fe771e40ba26a4092",
+  "k": -958,
+  "t": 20099659687796,
+  "checked": "pictures=434 events=120824 delta_q15=-3910122",
+  "checker": "7548664eb8c81dcf39509d64c75cd024ea14f38a30d46d084fb5da8275d1a180",
+  "witness": "fb929e7b2700ab7b5731bdcf5dd7a89c55ae205822b565fd0156926abe06dc8c",
+  "scope": "R102 skip tokens, exact integer diagnostic only. No production state or wire syntax."
+}

@@ -1,0 +1,2 @@
+name,frames,training,bits,events,eligible,changed,full,mid,edge,mix,wins,losses,mid_renorm,mid_flush,mid_escape,mid_total,mix_renorm,mix_flush,mix_escape,mix_total,active_pictures,full_total,receipt
+RA_PartyScene_s96_n33_q32,33,0,1047880,26025,14566,14147,-2369297,-1714089,-2181596,-2086572,9894,4253,-50,2,0,-48,-62,6,0,-56,23,-72,e3c4f924d6feccf74a4eddee9545d1a32ef478fdc62a79b73fa54dc4f0f9027b

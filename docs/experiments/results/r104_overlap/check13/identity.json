@@ -1,0 +1,145 @@
+{
+  "model": {
+    "training": [
+      "RA_BQSquare_s96_n33_q32",
+      "RA_RaceHorses_s160_n33_q32"
+    ],
+    "inputs": [
+      "515c2bc69452e9716f1bdd922fb3f1cdc8239dcead65c68b4fb0c29b9775bc60",
+      "481d208c3325f8992514cb8278c04bb5d8706dbeacfa23437207c30b3f0e2fd6"
+    ],
+    "u": -10536394,
+    "v": 83945736981736,
+    "k": -539,
+    "individual": [
+      -3436,
+      -74
+    ],
+    "centres": [
+      [
+        3,
+        1,
+        1024
+      ],
+      [
+        3,
+        2,
+        890
+      ],
+      [
+        3,
+        4,
+        618
+      ],
+      [
+        3,
+        8,
+        519
+      ],
+      [
+        3,
+        16,
+        390
+      ],
+      [
+        3,
+        32,
+        296
+      ],
+      [
+        3,
+        64,
+        272
+      ],
+      [
+        3,
+        128,
+        68
+      ],
+      [
+        3,
+        256,
+        26
+      ],
+      [
+        3,
+        1024,
+        0
+      ],
+      [
+        6,
+        1,
+        1024
+      ],
+      [
+        6,
+        2,
+        892
+      ],
+      [
+        6,
+        4,
+        797
+      ],
+      [
+        6,
+        8,
+        713
+      ],
+      [
+        6,
+        16,
+        619
+      ],
+      [
+        6,
+        32,
+        520
+      ],
+      [
+        6,
+        64,
+        418
+      ],
+      [
+        6,
+        128,
+        205
+      ],
+      [
+        6,
+        256,
+        60
+      ],
+      [
+        6,
+        512,
+        10
+      ],
+      [
+        6,
+        1024,
+        3
+      ]
+    ]
+  },
+  "inputs": {
+    "RA_BQSquare_s96_n33_q32": "515c2bc69452e9716f1bdd922fb3f1cdc8239dcead65c68b4fb0c29b9775bc60",
+    "RA_RaceHorses_s160_n33_q32": "481d208c3325f8992514cb8278c04bb5d8706dbeacfa23437207c30b3f0e2fd6",
+    "RA_BlowingBubbles_s256_n33_q37": "78df6ea018c78775afd1b21ed26fe88b50abf0c8714a4a48dec0162305fd8c18",
+    "RA_BQMall_s256_n33_q37": "03b4ce53b0b15ec1e9274e6db2206f2b4f2fd614517e1c33d0a47a6a5134494e",
+    "RA_BasketballPass_s96_n65_q32": "681a6e0df07ad4ca657c922cd9f5d847ea11638903914a1f197e424bc2a5428a",
+    "RA_BQSquare_s96_n33_q37": "7749d99d5fb7a4d159e20fd0e518083be93e4a273eb9c34b09858eb714d476c2",
+    "RA_BQSquare_s96_n33_q27": "0c00e03b7c358650f4c109596b8b810ab73450f73b8e2027a533030001bde7e4",
+    "RA_BQSquare_s96_n33_q22": "da57a65ece7d989293c1525fd5997a39601ac1d6db9eaccc1c4084b10800c280",
+    "RA_BlowingBubbles_s256_n33_q32": "cd5d542e7245c7dbf5d16c333d60e3b13ca444080c193142d6f6f8e1361bda9c",
+    "RA_BlowingBubbles_s256_n33_q27": "cd2c76637aab669f86dae55c57cd0209db95f1d5c7f1367d5a23496d358131f1",
+    "RA_BlowingBubbles_s256_n33_q22": "861a99fc1f499bf90e10c2f220eff976b365d3bfaf2659ea312cae8c21586a02",
+    "RA_PartyScene_s96_n33_q32": "317ec87b711c7a6f964435cc7a8c274cac95af96c98243831d59758ff0c96d88",
+    "RA_BasketballDrill_s192_n33_q37": "389c6eef72d608840786a114c944779832766385c395a45564bb38b3447cf2af"
+  },
+  "proof": "14d3aa1023f852aad4127c05bfc881099561c8244190c70e23cb05e3d9f82efa",
+  "checked": "events=120824 u=-10536394 v=83945736981736 k=-539 delta_q15=-2987417",
+  "checker": "064086b2cd58fe2b76c65f7c444d796a416c70b7a9a0f1e1c33c7e1eb86a7e4f",
+  "scope": "fractional projection on R103 captured skip inputs only"
+}

@@ -1,0 +1,23 @@
+{
+  "receipts": {
+    "RA_PartyScene_s96_n33_q32": {
+      "82": {
+        "mirror": "4b95cd1a4ebff2a1749299e1fbd7578cad7b52b800d7890ce9eb67a958711a44",
+        "anchor": "ae42bd5d42c7d89667a903c52f10e9898cfe8aadc8c7848bb19fa2e4139d0fda",
+        "bitstream": "f1012a335f0b1489b1552019e28552fd79384d0867ceb32fba1c572401252898",
+        "receiver": "3cc4d6f47836daa70066ace8dd1e13b929ef47b82c1dcb4cee138a28b5540292"
+      },
+      "92": {
+        "mirror": "82a7f9801faebbd1e446bac6b4e8059d35b1b7f7af6083b391672fbf6288b28d",
+        "anchor": "ae42bd5d42c7d89667a903c52f10e9898cfe8aadc8c7848bb19fa2e4139d0fda",
+        "bitstream": "bf032ee57cf4a72476abc17ed4adc1c4c9730bb91ea94a6f9944a55cb67301e5",
+        "receiver": "4f3338fa2709d13336b678e435194b5d48685715d691bce7b7a92a0d8c160ae2"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.0019020613885903093,
+  "max_abs_error_pp": 0.0019020613885903093,
+  "verified_frames": 33,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred"
+}
