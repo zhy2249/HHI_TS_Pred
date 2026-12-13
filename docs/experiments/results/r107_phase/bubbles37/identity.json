@@ -1,0 +1,18 @@
+{
+  "source": "RA_BlowingBubbles_s256_n33_q37",
+  "target": "RA_BlowingBubbles_s256_n65_q37",
+  "source_receipts": {
+    "reference": "422b664df1f83708918771618eac857c2fd3b37c80fa95063dfeb562f12c46ca",
+    "82": "666420051a72048e499c73a4685bbdeb08f4c04255bf07d6eb9968f32ca877b9",
+    "92": "b22b797cadff1f3dffe68dc00193c9637eaf550353a281186889743f8235155f",
+    "100": "bce1c7af827af20081c87e7d3bef4b7c41b9f58db9f49005f287f19d3503356a",
+    "102": "e46ac104da3144c6a229443fee88a0bfe9011c1c781ca8b43e22ec6a5c3fda54"
+  },
+  "algorithm": "7bc8b2930f1e69d2fcea974c16df04ce12c2362eafa24ba1e51e325b3d0b77ac",
+  "model": "7dcf867deda06c5e77343461ddc2fd4ac6a33b72fe395d3618aa2b41931d1b2b",
+  "checker": "e8fa5745f2feeed37cc8fffa354fb31396fe6fdafdb7eead5c9573002fe5f352",
+  "retrospective": false,
+  "lean": "forecasts=12 splits=0 verified=0",
+  "witness": "62970032ad3006830e1d7b9ac2916a02079fb0376ed5f3c5da278266cd45e135",
+  "prediction": "11717fd014b2367d6688ca4a58c28315fdcaae707c3f6dfae04fc91dceb1fddb"
+}

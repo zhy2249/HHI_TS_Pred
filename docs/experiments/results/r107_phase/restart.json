@@ -1,0 +1,405 @@
+{
+  "previous": {
+    "boot": "184cec08-1a0f-403e-941d-0e8bb1295aab",
+    "samples": 405,
+    "first_ts": 1797151683.2285824,
+    "last_ts": 1797155542.182902,
+    "min_available_mib": 14217.4,
+    "last_available_mib": 17131.8,
+    "largest_simultaneous_rss_mib": 8871.6,
+    "median_system_cpu_pct": 33.74,
+    "max_encoders": 4,
+    "max_compilers": 2,
+    "max_decoders": 2,
+    "oom_kill_delta": 0,
+    "jobs": {
+      "ts_r85/points/RA_PartyScene_s96_n33_q32/reference": {
+        "peak_mib": 1554.2,
+        "first_poc": 0,
+        "last_poc": 29,
+        "median_cpu_pct": 95.01
+      },
+      "ts_r85/points/RA_BlowingBubbles_s256_n33_q27/r82": {
+        "peak_mib": 1022.1,
+        "first_poc": 13,
+        "last_poc": 29,
+        "median_cpu_pct": 94.65
+      },
+      "ts_r85/points/RA_BlowingBubbles_s256_n33_q27/reference": {
+        "peak_mib": 1017.6,
+        "first_poc": 4,
+        "last_poc": 29,
+        "median_cpu_pct": 94.72
+      },
+      "ts_r85/points/LB_Cactus_s96_n32_q37/reference": {
+        "peak_mib": 3289.6,
+        "first_poc": 4,
+        "last_poc": 30,
+        "median_cpu_pct": 94.93
+      },
+      "compile/build": {
+        "peak_mib": 1709.4,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": 96.4
+      },
+      "ts_r96/ordered/v92/RA_BQSquare_s96_n33_q32": {
+        "peak_mib": 95.7,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r96/ordered/v92/RA_RaceHorses_s160_n33_q32": {
+        "peak_mib": 103.3,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r85/points/RA_BlowingBubbles_s256_n33_q37/reference": {
+        "peak_mib": 172.7,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r96/ordered/v92/RA_BQMall_s256_n33_q37": {
+        "peak_mib": 227.7,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r85/points/RA_BQMall_s256_n33_q37/reference": {
+        "peak_mib": 228.0,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r85/points/RA_BasketballPass_s96_n65_q32/reference": {
+        "peak_mib": 177.5,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r85/points/RA_BQSquare_s96_n33_q37/reference": {
+        "peak_mib": 171.4,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r96/enc_184_ab/RA_BQSquare_s96_n33_q37/candidate": {
+        "peak_mib": 873.3,
+        "first_poc": 0,
+        "last_poc": 29,
+        "median_cpu_pct": 94.89
+      },
+      "ts_r96/ordered/v92/RA_BQSquare_s96_n33_q27": {
+        "peak_mib": 104.7,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r96/ordered/v92/RA_BQSquare_s96_n33_q22": {
+        "peak_mib": 174.6,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r96/ordered/v92/RA_BlowingBubbles_s256_n33_q32": {
+        "peak_mib": 175.4,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r85/points/RA_BlowingBubbles_s256_n33_q22/reference": {
+        "peak_mib": 837.8,
+        "first_poc": 0,
+        "last_poc": 29,
+        "median_cpu_pct": 95.0
+      },
+      "ts_r96/enc_184_ab/RA_BQSquare_s96_n33_q37/control": {
+        "peak_mib": 870.2,
+        "first_poc": 0,
+        "last_poc": 30,
+        "median_cpu_pct": 94.8
+      },
+      "ts_r96/ordered/v92/RA_BlowingBubbles_s256_n33_q37": {
+        "peak_mib": 173.4,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r96/enc_184_ba/RA_BQSquare_s96_n33_q37/control": {
+        "peak_mib": 869.0,
+        "first_poc": 0,
+        "last_poc": 27,
+        "median_cpu_pct": 94.74
+      },
+      "ts_r96/ordered/v92/RA_BasketballPass_s96_n65_q32": {
+        "peak_mib": 120.0,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r96/enc_184_ba/RA_BQSquare_s96_n33_q37/candidate": {
+        "peak_mib": 869.0,
+        "first_poc": 0,
+        "last_poc": 27,
+        "median_cpu_pct": 95.06
+      },
+      "ts_r96/ordered/v92/RA_BlowingBubbles_s256_n33_q27": {
+        "peak_mib": 172.9,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r85/points/RA_BasketballDrill_s192_n33_q37/reference": {
+        "peak_mib": 1420.2,
+        "first_poc": 0,
+        "last_poc": 29,
+        "median_cpu_pct": 95.14
+      },
+      "ts_r85/points/RA_RaceHorses_s160_n33_q32/reference": {
+        "peak_mib": 173.6,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/fixed/v102/RA_BlowingBubbles_s256_n33_q37": {
+        "peak_mib": 172.6,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/fixed/v102/RA_BasketballPass_s96_n65_q32": {
+        "peak_mib": 175.2,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/fixed/v100/RA_BQSquare_s96_n33_q27": {
+        "peak_mib": 174.1,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/fixed/v82/RA_BlowingBubbles_s256_n33_q32": {
+        "peak_mib": 146.4,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/fixed/v100/RA_BlowingBubbles_s256_n33_q27": {
+        "peak_mib": 130.5,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/fixed/v102/RA_BQSquare_s96_n33_q32": {
+        "peak_mib": 168.8,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/fixed/v102/RA_BQMall_s256_n33_q37": {
+        "peak_mib": 228.0,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/fixed/v102/RA_BQSquare_s96_n33_q37": {
+        "peak_mib": 171.9,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r85/points/RA_BQSquare_s96_n33_q27/reference": {
+        "peak_mib": 165.5,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/fixed/v102/RA_BQSquare_s96_n33_q22": {
+        "peak_mib": 169.0,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r85/points/RA_BlowingBubbles_s256_n33_q32/reference": {
+        "peak_mib": 173.9,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/points/RA_BlowingBubbles_s256_n33_q37/candidate": {
+        "peak_mib": 874.0,
+        "first_poc": 0,
+        "last_poc": 27,
+        "median_cpu_pct": 95.21
+      },
+      "ts_r102/fixed/v102/RA_BlowingBubbles_s256_n33_q27": {
+        "peak_mib": 168.7,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r85/points/RA_BQSquare_s96_n33_q32/reference": {
+        "peak_mib": 168.2,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/fixed/v100/RA_BlowingBubbles_s256_n33_q37": {
+        "peak_mib": 172.5,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/fixed/v100/RA_BQMall_s256_n33_q37": {
+        "peak_mib": 216.7,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/fixed/v100/RA_BasketballPass_s96_n65_q32": {
+        "peak_mib": 176.9,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/fixed/v100/RA_BQSquare_s96_n33_q37": {
+        "peak_mib": 138.3,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r85/points/RA_BQSquare_s96_n33_q22/reference": {
+        "peak_mib": 173.1,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/fixed/v100/RA_BlowingBubbles_s256_n33_q32": {
+        "peak_mib": 174.2,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/fixed/v100/RA_BlowingBubbles_s256_n33_q22": {
+        "peak_mib": 170.8,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r100/enc_184_ab/RA_BQSquare_s96_n33_q37/candidate": {
+        "peak_mib": 867.1,
+        "first_poc": 0,
+        "last_poc": 27,
+        "median_cpu_pct": 95.4
+      },
+      "ts_r100/enc_184_ab/RA_BQSquare_s96_n33_q37/control": {
+        "peak_mib": 872.0,
+        "first_poc": 0,
+        "last_poc": 29,
+        "median_cpu_pct": 95.27
+      },
+      "ts_r85/points/RA_RaceHorsesC_s128_n33_q37/reference": {
+        "peak_mib": 1304.7,
+        "first_poc": 0,
+        "last_poc": 1,
+        "median_cpu_pct": 95.16
+      },
+      "ts_r96/ordered/v82/RA_PartyScene_s96_n33_q32": {
+        "peak_mib": 212.1,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r96/ordered/v92/RA_PartyScene_s96_n33_q32": {
+        "peak_mib": 192.6,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r85/points/LB_Cactus_s96_n32_q37/r82": {
+        "peak_mib": 3218.4,
+        "first_poc": 7,
+        "last_poc": 15,
+        "median_cpu_pct": 95.19
+      },
+      "ts_r102/fixed/v82/RA_PartyScene_s96_n33_q32": {
+        "peak_mib": 237.6,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r102/fixed/v100/RA_PartyScene_s96_n33_q32": {
+        "peak_mib": 240.6,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r100/enc_184_ba/RA_BQSquare_s96_n33_q37/control": {
+        "peak_mib": 866.1,
+        "first_poc": 0,
+        "last_poc": 27,
+        "median_cpu_pct": 95.4
+      },
+      "ts_r100/enc_184_ba/RA_BQSquare_s96_n33_q37/candidate": {
+        "peak_mib": 873.0,
+        "first_poc": 0,
+        "last_poc": 29,
+        "median_cpu_pct": 94.99
+      },
+      "ts_r85/points/RA_BasketballPass_s96_n33_q32/reference": {
+        "peak_mib": 797.8,
+        "first_poc": 0,
+        "last_poc": 15,
+        "median_cpu_pct": 95.1
+      },
+      "ts_r102/fixed/v102/RA_BasketballDrill_s192_n33_q37": {
+        "peak_mib": 227.5,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      },
+      "ts_r85/points/RA_BQMall_s256_n33_q32/reference": {
+        "peak_mib": 630.0,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": 95.22
+      },
+      "ts_r102/fixed/v102/RA_BlowingBubbles_s256_n33_q22": {
+        "peak_mib": 174.4,
+        "first_poc": null,
+        "last_poc": null,
+        "median_cpu_pct": null
+      }
+    },
+    "checkpoint_requests": 14,
+    "max_image_generation_overlap": 1,
+    "max_checkpoint_including_seal": 1,
+    "unclosed_requests": 0,
+    "last_sample": 1797155542.182902,
+    "span_s": 4047.7,
+    "last_cpu_pct": 33.55,
+    "last_open_image_writers": [],
+    "last_pressure_full_10": 0.0,
+    "last_event": {
+      "ts": 1797155199.0319157,
+      "mono": 4041.247577845,
+      "phase": "end",
+      "job": "ts_r85/points/RA_BasketballPass_s96_n33_q32/reference",
+      "attempt": "attempt_iu559s3j",
+      "session": "session_f1g_1z0z",
+      "pid": 12587
+    }
+  },
+  "boot": "bc2122d4-7f07-4b9f-9e68-4fda9bd9fb54",
+  "change": "regular checkpoint interval 1200 to 1000 s, no change to lane count or compiler threads",
+  "cause": null,
+  "recovery": {
+    "BasketballPass RA 33 q32": 1,
+    "RaceHorsesC RA 33 q37": 1,
+    "Cactus R82 LB 32 q37": 10,
+    "BQMall RA 33 q32": null
+  }
+}
