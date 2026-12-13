@@ -3527,7 +3527,12 @@ bool CABACReader::cbf_comp(const CompArea &area, unsigned depth, const bool prev
     ctxId = area.compID == COMP_Cr ? 2 : 1;
   }
 
-#if JVET_BJUT_TS_R66
+#if JVET_BJUT_TS_R122
+  const unsigned id = ctxSet(ctxId);
+  const bool cbf = TsTemporal::gate(getCtx(), id, area, 2 + unsigned(area.compID), [&]() {
+    return TsTemporal::supportBin(getCtx(), id, area, bdpcmMode, [&]() { return m_binDecoder.decodeBin(id); });
+  }) != 0;
+#elif JVET_BJUT_TS_R66
   const bool cbf = TsTemporal::gate(getCtx(),ctxSet(ctxId),area,2+unsigned(area.compID),[&](){return m_binDecoder.decodeBin(ctxSet(ctxId));}) != 0;
 #else
   const bool cbf = m_binDecoder.decodeBin(ctxSet(ctxId)) != 0;
@@ -3663,6 +3668,9 @@ void CABACReader::bvdCoding(Mv &rMvd)
 //================================================================================
 void CABACReader::transform_unit_last(TransformUnit &tu, CUCtx &cuCtx, Partitioner &partitioner)
 {
+#if JVET_BJUT_TS_R122
+  TsTemporal::beginSupport(tu, CU::isIntra(*tu.cu));
+#endif
   DTRACE(g_trace_ctx, D_SYNTAX, "transform_unit_last() pos=(%d,%d) size=%dx%d depth=%d trDepth=%d\n",
          tu.block(tu.chType).x, tu.block(tu.chType).y, tu.block(tu.chType).width, tu.block(tu.chType).height,
          tu.cu->depth, partitioner.currTrDepth);

@@ -19,6 +19,15 @@ struct History
 #if JVET_BJUT_TS_R92
   std::array<int64_t,3> edgeEvidence{};
 #endif
+#if JVET_BJUT_TS_R122
+  struct Exposure
+  {
+    int64_t  score = 0;
+    uint64_t weight = 0;
+    uint64_t moment = 0;
+  };
+  std::array<Exposure, 14> exposure{};
+#endif
 #if JVET_BJUT_TS_R69
   bool online=false;
   std::array<std::array<std::array<int64_t,7>,11>,6> skipBanks{};

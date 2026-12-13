@@ -3107,7 +3107,15 @@ void CABACWriter::cbf_comp(bool cbf, const CompArea &area, unsigned depth, const
     ctxId = area.compID == COMP_Cr ? 2 : 1;
   }
 
-#if JVET_BJUT_TS_R66
+#if JVET_BJUT_TS_R122
+  const unsigned id = ctxSet(ctxId);
+  TsTemporal::gate(getCtx(), id, area, 2 + unsigned(area.compID), [&]() {
+    return TsTemporal::supportBin(getCtx(), id, area, bdpcmMode, [&]() {
+      m_binEncoder.encodeBin(unsigned(cbf), id);
+      return unsigned(cbf);
+    });
+  });
+#elif JVET_BJUT_TS_R66
   TsTemporal::gate(getCtx(),ctxSet(ctxId),area,2+unsigned(area.compID),[&](){m_binEncoder.encodeBin(unsigned(cbf),ctxSet(ctxId));return unsigned(cbf);});
 #else
   m_binEncoder.encodeBin(cbf ? 1 : 0, ctxSet(ctxId));
@@ -3239,6 +3247,9 @@ void CABACWriter::bvdCoding(const Mv &rMvd)
 //================================================================================
 void CABACWriter::transform_unit_last(const TransformUnit &tu, CUCtx &cuCtx, Partitioner &partitioner)
 {
+#if JVET_BJUT_TS_R122
+  TsTemporal::beginSupport(tu, CU::isIntra(*tu.cu));
+#endif
   DTRACE(g_trace_ctx, D_SYNTAX, "transform_unit_last() pos=(%d,%d) size=%dx%d depth=%d trDepth=%d\n",
          tu.block(tu.chType).x, tu.block(tu.chType).y, tu.block(tu.chType).width, tu.block(tu.chType).height,
          tu.cu->depth, partitioner.currTrDepth);
