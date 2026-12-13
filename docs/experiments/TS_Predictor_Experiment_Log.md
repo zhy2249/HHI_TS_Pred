@@ -5,6 +5,10 @@
 
 仅数值查询见 [实验结果台账](TS_Predictor_Results_Ledger.md) 和 [逐序列/逐 QP 明细](results/README.md)：记录码率、PSNR 与 BD-rate，不含分析。
 
+## 2026-12-13 R107 至 R111
+
+R107 计入 CRA 后缩小了两个 65 帧例子的单点预测偏差。R108 从第一遍显著性、首个大于位和奇偶位推得邻居真实幅度界。R109 额外隔离确定预测幅度为 1 的情况。17 窗相对 R100 有 14 窗更小、3 窗相同。R110 证明第二遍恢复真实幅度截到 9 的值，但 QP22 一处过度降低概率。R111 的细分在首遍尚未确定的类上有迁移损失。[复现与适用条件](TS_Predictor_R107_R111_Rank.md)
+
 ## 2026-12-13 R102 正常编码与 R103 至 R106 诊断
 
 BlowingBubbles 33 帧 QP37 的两次正常写端在 264 个 CTU 上搜索代价相同。R102 相对 R92 的首个非零后显著位价格少 9.15 位，头部无增量，文件大小相同。新增 PartyScene、BasketballDrill 的 C 类 RA 单点和 Cactus 的 B 类 LB 单点。双参考覆盖率在 QP37 的四个内容上符号不一致，尝试用可行重叠区间和时间层状态分解偏差。[正常写端](results/r102_prefix/writer_j/identity.json) · [条件矩和适用边界](TS_Predictor_R103_R106_Density.md)

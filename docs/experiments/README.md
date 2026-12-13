@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [R107–R111 两组 GOP 预测、TS 幅度上下界与 R109 普通编码核验](TS_Predictor_R107_R111_Rank.md)
+
 - [R103–R106 残差覆盖率、重叠边界和分时间层的条件矩](TS_Predictor_R103_R106_Density.md)
 
 - [R99–R102 首次非零后的 TS 幅度预测、双端版本和四点曲线](TS_Predictor_R99_R102_Prefix.md)

@@ -26,6 +26,8 @@
 
 ## 当前研究分支
 
+2026-12-13，[R109 的双端源码和起用方式](TS_Predictor_R107_R111_Rank.md) 见 `d78c128`，补丁 `runs/ts_r109/R109-source.patch` 以 `ebe9fa1` 为起点。宏默认仍为 R82。R109 相对 Current 有两条 D 类四点曲线，BQMall C 类 QP27、22 与 LB RaceHorsesC QP22 按独立短窗补充，先检查签收状态和运行中的真实 PID。未完成 LB Cactus 正常 R82 的另一路复核，保留其独立进程快照。新旧时耗分开记录。不要恢复旧全帧。
+
 2026-12-13，新增 [R100 和 R102](TS_Predictor_R99_R102_Prefix.md) 双端候选，源码 `8014c30`。R92 保留作中间对照。补丁 `runs/ts_r102/R102-source.patch` 从冻结快版生成，应用后的 source 树与实际构建提交一致。两条完整 RA 33 帧曲线都属于 D 类。未将部分窗口评估为全组，未执行全帧。
 
 R92 等价加速实现为 R95（`6676960`）。[R95–R98 检查及短窗恢复](TS_Predictor_R95_R98_Fixed.md) 给出固定轨迹与正常写端的区分和当前证据。先用 `python3 -B scripts/ts_short_status.py` 核对真实 PID、持锁情况和已签收的回执，再看 `--boot current`。后续仅补缺失的短窗。

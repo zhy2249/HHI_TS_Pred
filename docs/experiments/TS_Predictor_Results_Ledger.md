@@ -1,5 +1,14 @@
 # TS predictor 实验结果台账
 
+R109 在 BQSquare 起点 96，RA 33 帧 QP37，正常编码工具开关两轮反序，CPU 时间之和比值 100.033%，墙钟时间之和比值 99.991%。[单点计时](results/r109_contrast/enc_4804_ba/combined.json)
+
+R109 对重训练 Current，RAeu 33 帧固定决策算术输出和普通解码器，QP 22、27、32、37。17 窗共 625 个图像位置，另 6 个序列尚缺四点同窗曲线。BlowingBubbles QP37、BQSquare QP37 的正常写端复现对应文件。13 个 33 帧窗口、1 个 65 帧窗口解码 CPU 比分别为 100.482%、100.310%。[逐点](results/r109_contrast/checked17/points.csv) · [码率与 PSNR](results/r109_contrast/checked17/knots.csv) · [解码时间](results/r109_contrast/timed14_4804/points.csv)
+
+| 序列和起点 | Y | U | V | 6:1:1 | 数据 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| BQSquare 96 | −0.22389% | −0.22469% | −0.22308% | −0.22389% | [分量](results/r109_contrast/checked17/curves.csv) |
+| BlowingBubbles 256 | −0.21259% | −0.21224% | −0.21437% | −0.21277% | [分量](results/r109_contrast/checked17/curves.csv) |
+
 R100 和 R102 对重训练 Current 的固定轨迹，C 类 33 帧单点。PartyScene 起点 96、QP32 分别为 −0.14562% 和 −0.14333%，BasketballDrill 起点 192、QP37 为 −0.13157% 和 −0.12819%。LB Cactus 起点 96、32 帧 QP37 的 R82 路径为 −0.15784%。重建与相应 Current 一致。三项均无四点分量和 6:1:1 BD-Rate。[PartyScene](results/r102_prefix/party32/knots.csv) · [BasketballDrill](results/r102_prefix/drill37/knots.csv) · [Cactus](results/r102_prefix/lb_with_cactus/points.csv)
 
 R100、R102 相对重训练 Current 的 RAeu 33 帧固定决策码流均经普通接收端验证，QP 为 22、27、32、37。数值单位为百分比，均为单序列短窗。两序列的实发与对应 Current 同重建。

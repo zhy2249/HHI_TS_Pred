@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R107 前瞻验证](r107_phase/bubbles37_observed/error.csv) · [R109 逐序列码率和质量](r109_contrast/checked17/knots.csv) · [分量 BD](r109_contrast/checked17/curves.csv) · [正常写端 J](r109_contrast/writer_j/pictures.csv) · [R110](r110_pass/first/points.csv) · [R111](r111_interval/first/states.csv)
+
 - [R102 正常写端配对](r102_prefix/writer_j/identity.json) · [LB 新增 B 类点](r102_prefix/lb_with_cactus/points.csv) · [R103 条件密度](r103_density/first/prices.csv) · [R104](r104_overlap/check13/prices.csv) · [R105](r105_sequential/first/prices.csv) · [R106](r106_layers/check13/prices.csv)
 
 - [R99 与 R100 条件矩](r100_stopped/first/attribution.csv) · [R101 逐图](r101_mix/first/pictures.csv) · [R102 四版本首批](r102_prefix/verified10/points.csv) · [BlowingBubbles 码率和 PSNR](r102_prefix/bbl_curve/knots.csv) · [四点曲线](r102_prefix/bbl_curve/curves.csv)
