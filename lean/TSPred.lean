@@ -71,3 +71,4 @@ public import TSPred.SupportTransition
 public import TSPred.SupportTarget
 public import TSPred.HistoryProjection
 public import TSPred.ChangeSelection
+public import TSPred.DecoderLumaLayout

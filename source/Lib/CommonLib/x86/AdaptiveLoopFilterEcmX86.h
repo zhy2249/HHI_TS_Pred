@@ -1411,6 +1411,108 @@ static const uint16_t shuffleTab13FixedBasedLongLength[4][4][2][8] = {
   // clang-format on
 };
 
+namespace
+{
+// The extended luma filters use the same coefficients, clipping limits and
+// scale for every occurrence of a classifier in this block. All three inputs
+// can change between calls, so the cache belongs to this one invocation.
+class LumaFilterCache
+{
+  static constexpr int NUM_VECTORS = MAX_NUM_ALF_LUMA_COEFF / 8;
+  static constexpr int NUM_KEYS    = 4 * AlfParameters::MAX_NUM_ALF_CLASSES;
+  static_assert(MAX_NUM_ALF_LUMA_COEFF == 40, "Expected five vectors per luma class");
+
+  struct Entry
+  {
+    __m128i vectors[2][NUM_VECTORS];
+    int32_t scale;
+  };
+
+  Entry m_entries[NUM_KEYS];
+  bool  m_ready[NUM_KEYS] = {};
+
+  static void load(Entry &entry, int key, const int8_t *scaleIdxSet, const short *filterSet, const Pel *clipSet)
+  {
+    const int classIdx = key >> 2;
+    const int transpose = key & 3;
+    const int base = classIdx * MAX_NUM_ALF_LUMA_COEFF;
+    entry.scale = AdaptiveLoopFilterEcm::ALF_SCALE_FACTOR[scaleIdxSet[classIdx]];
+    for (int i = 0; i < NUM_VECTORS; ++i)
+    {
+      entry.vectors[0][i] = _mm_loadu_si128((const __m128i *)(filterSet + base + 8 * i));
+      entry.vectors[1][i] = _mm_loadu_si128((const __m128i *)(clipSet + base + 8 * i));
+    }
+
+    for (int i = 0; i < shuffleTime13FixedBasedLongLength[transpose]; ++i)
+    {
+      const auto &pair = shuffleOp13FixedBasedLongLength[transpose][i];
+      const auto &selectors = shuffleTab13FixedBasedLongLength[transpose][i];
+      const __m128i select0 = _mm_loadu_si128((const __m128i *)selectors[0]);
+      const __m128i select1 = _mm_loadu_si128((const __m128i *)selectors[1]);
+      const __m128i other0  = _mm_xor_si128(select0, _mm_set1_epi8(-128));
+      const __m128i other1  = _mm_xor_si128(select1, _mm_set1_epi8(-128));
+      for (auto &v : entry.vectors)
+      {
+        const __m128i a = v[pair[0]];
+        const __m128i b = v[pair[1]];
+        v[pair[0]] = _mm_or_si128(_mm_shuffle_epi8(a, select0), _mm_shuffle_epi8(b, other0));
+        v[pair[1]] = _mm_or_si128(_mm_shuffle_epi8(a, select1), _mm_shuffle_epi8(b, other1));
+      }
+    }
+  }
+
+public:
+  template<int pairs>
+  void prepare(const AdaptiveLoopFilterEcm::AlfClassifier *classes, const int8_t *scaleIdxSet,
+               const short *filterSet, const Pel *clipSet, __m128i (&params)[2][2][pairs], int32_t *scales)
+  {
+    static_assert(pairs == 18 || pairs == 20, "Unexpected extended luma filter");
+    for (int half = 0; half < 2; ++half)
+    {
+      const Entry *lanes[4];
+      for (int lane = 0; lane < 4; ++lane)
+      {
+        const int x   = 4 * half + lane;
+        const int key = classes[x];
+        CHECKD(key < 0 || key >= NUM_KEYS, "Invalid luma ALF classifier");
+        if (!m_ready[key])
+        {
+          load(m_entries[key], key, scaleIdxSet, filterSet, clipSet);
+          m_ready[key] = true;
+        }
+        lanes[lane] = &m_entries[key];
+        scales[x]   = lanes[lane]->scale;
+      }
+
+      // Transpose four vectors of 32-bit pairs. The 18-pair variant consumes
+      // just the low two columns of the last vector.
+      for (int kind = 0; kind < 2; ++kind)
+      {
+        for (int i = 0; i < NUM_VECTORS; ++i)
+        {
+          const __m128i a = lanes[0]->vectors[kind][i];
+          const __m128i b = lanes[1]->vectors[kind][i];
+          const __m128i c = lanes[2]->vectors[kind][i];
+          const __m128i d = lanes[3]->vectors[kind][i];
+          const __m128i ab = _mm_unpacklo_epi32(a, b);
+          const __m128i cd = _mm_unpacklo_epi32(c, d);
+          __m128i *out = params[half][kind] + 4 * i;
+          out[0] = _mm_unpacklo_epi64(ab, cd);
+          out[1] = _mm_unpackhi_epi64(ab, cd);
+          if (4 * i + 2 < pairs)
+          {
+            const __m128i abHigh = _mm_unpackhi_epi32(a, b);
+            const __m128i cdHigh = _mm_unpackhi_epi32(c, d);
+            out[2] = _mm_unpacklo_epi64(abHigh, cdHigh);
+            out[3] = _mm_unpackhi_epi64(abHigh, cdHigh);
+          }
+        }
+      }
+    }
+  }
+};
+}   // namespace
+
 template<X86_VEXT vext> static void simdFilter9x9BlkExtDbResiDirect(
   const AdaptiveLoopFilterEcm::ClassBuf &classifier, const PelUnitBuf &recDst, const CPelBuf &recBeforeDbLuma,
   const CPelBuf &resiLuma, const CPelUnitBuf &recSrc, const Area &blkDst, const Area &blk, const CompID compId,
@@ -1453,6 +1555,7 @@ template<X86_VEXT vext> static void simdFilter9x9BlkExtDbResiDirect(
   const Pel *srcBeforeDb = recBeforeDbLuma.buf + blk.y * srcBeforeDbStride + blk.x;
   const Pel *srcResi     = resiLuma.buf + blk.y * srcResiStride + blk.x;
 
+  LumaFilterCache cache;
   for (size_t i = 0; i < height; i += STEP_Y)
   {
     const AdaptiveLoopFilterEcm::AlfClassifier *pClass = classifier[blkDst.y + i] + blkDst.x;
@@ -1460,95 +1563,7 @@ template<X86_VEXT vext> static void simdFilter9x9BlkExtDbResiDirect(
     {
       __m128i params[2][2][20];
       int32_t scaleFactor[8];
-
-      for (int k = 0; k < 2; k++)
-      {
-        __m128i rawCoef[4][5], rawClip[4][5], s0, s1, s2, s3, rawTmp0, rawTmp1;
-        for (int l = 0; l < 4; l++)
-        {
-          const int transposeIdx = pClass[j + 4 * k + l] & 0x3;
-          const int classIdx     = pClass[j + 4 * k + l] >> 2;
-
-          scaleFactor[k * 4 + l] = AdaptiveLoopFilterEcm::ALF_SCALE_FACTOR[(int)scaleIdxSet[classIdx]];
-
-          rawCoef[l][0] = _mm_loadu_si128((const __m128i *)(filterSet + classIdx * MAX_NUM_ALF_LUMA_COEFF));
-          rawCoef[l][1] = _mm_loadu_si128((const __m128i *)(filterSet + classIdx * MAX_NUM_ALF_LUMA_COEFF + 8));
-          rawCoef[l][2] = _mm_loadu_si128((const __m128i *)(filterSet + classIdx * MAX_NUM_ALF_LUMA_COEFF + 16));
-          rawCoef[l][3] = _mm_loadu_si128((const __m128i *)(filterSet + classIdx * MAX_NUM_ALF_LUMA_COEFF + 24));
-          rawCoef[l][4] = _mm_loadu_si128((const __m128i *)(filterSet + classIdx * MAX_NUM_ALF_LUMA_COEFF + 32));
-
-          rawClip[l][0] = _mm_loadu_si128((const __m128i *)(fClipSet + classIdx * MAX_NUM_ALF_LUMA_COEFF));
-          rawClip[l][1] = _mm_loadu_si128((const __m128i *)(fClipSet + classIdx * MAX_NUM_ALF_LUMA_COEFF + 8));
-          rawClip[l][2] = _mm_loadu_si128((const __m128i *)(fClipSet + classIdx * MAX_NUM_ALF_LUMA_COEFF + 16));
-          rawClip[l][3] = _mm_loadu_si128((const __m128i *)(fClipSet + classIdx * MAX_NUM_ALF_LUMA_COEFF + 24));
-          rawClip[l][4] = _mm_loadu_si128((const __m128i *)(fClipSet + classIdx * MAX_NUM_ALF_LUMA_COEFF + 32));
-
-          for (int m = 0; m < shuffleTime13FixedBasedLongLength[transposeIdx]; m++)
-          {
-            int op0 = shuffleOp13FixedBasedLongLength[transposeIdx][m][0];
-            int op1 = shuffleOp13FixedBasedLongLength[transposeIdx][m][1];
-
-            s0 = _mm_loadu_si128((const __m128i *)shuffleTab13FixedBasedLongLength[transposeIdx][m][0]);
-            s1 = _mm_xor_si128(s0, _mm_set1_epi8((int8_t)0x80));
-            s2 = _mm_loadu_si128((const __m128i *)shuffleTab13FixedBasedLongLength[transposeIdx][m][1]);
-            s3 = _mm_xor_si128(s2, _mm_set1_epi8((int8_t)0x80));
-
-            rawTmp0 = _mm_or_si128(_mm_shuffle_epi8(rawCoef[l][op0], s0), _mm_shuffle_epi8(rawCoef[l][op1], s1));
-            rawTmp1 = _mm_or_si128(_mm_shuffle_epi8(rawCoef[l][op0], s2), _mm_shuffle_epi8(rawCoef[l][op1], s3));
-            rawCoef[l][op0] = rawTmp0;
-            rawCoef[l][op1] = rawTmp1;
-
-            rawTmp0 = _mm_or_si128(_mm_shuffle_epi8(rawClip[l][op0], s0), _mm_shuffle_epi8(rawClip[l][op1], s1));
-            rawTmp1 = _mm_or_si128(_mm_shuffle_epi8(rawClip[l][op0], s2), _mm_shuffle_epi8(rawClip[l][op1], s3));
-            rawClip[l][op0] = rawTmp0;
-            rawClip[l][op1] = rawTmp1;
-          }
-        }   // for l
-
-        int limR, lim0, lim1, lim2, lim3;
-        limR = 5, lim0 = 5, lim1 = 5, lim2 = 5, lim3 = 5;
-
-        for (uint8_t l = 0; l < limR; l++)
-        {
-          int m = l << 2;
-          if (l < lim0)
-          {
-            s0 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawCoef[0][l], 0x00), _mm_shuffle_epi32(rawCoef[1][l], 0x00));
-            s1 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawCoef[2][l], 0x00), _mm_shuffle_epi32(rawCoef[3][l], 0x00));
-            params[k][0][0 + m] = _mm_blend_epi16(_mm_shuffle_epi32(s0, 0x88), _mm_shuffle_epi32(s1, 0x88), 0xf0);
-            s0 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawClip[0][l], 0x00), _mm_shuffle_epi32(rawClip[1][l], 0x00));
-            s1 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawClip[2][l], 0x00), _mm_shuffle_epi32(rawClip[3][l], 0x00));
-            params[k][1][0 + m] = _mm_blend_epi16(_mm_shuffle_epi32(s0, 0x88), _mm_shuffle_epi32(s1, 0x88), 0xf0);
-          }
-          if (l < lim1)
-          {
-            s0 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawCoef[0][l], 0x55), _mm_shuffle_epi32(rawCoef[1][l], 0x55));
-            s1 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawCoef[2][l], 0x55), _mm_shuffle_epi32(rawCoef[3][l], 0x55));
-            params[k][0][1 + m] = _mm_blend_epi16(_mm_shuffle_epi32(s0, 0x88), _mm_shuffle_epi32(s1, 0x88), 0xf0);
-            s0 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawClip[0][l], 0x55), _mm_shuffle_epi32(rawClip[1][l], 0x55));
-            s1 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawClip[2][l], 0x55), _mm_shuffle_epi32(rawClip[3][l], 0x55));
-            params[k][1][1 + m] = _mm_blend_epi16(_mm_shuffle_epi32(s0, 0x88), _mm_shuffle_epi32(s1, 0x88), 0xf0);
-          }
-          if (l < lim2)
-          {
-            s0 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawCoef[0][l], 0xaa), _mm_shuffle_epi32(rawCoef[1][l], 0xaa));
-            s1 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawCoef[2][l], 0xaa), _mm_shuffle_epi32(rawCoef[3][l], 0xaa));
-            params[k][0][2 + m] = _mm_blend_epi16(_mm_shuffle_epi32(s0, 0x88), _mm_shuffle_epi32(s1, 0x88), 0xf0);
-            s0 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawClip[0][l], 0xaa), _mm_shuffle_epi32(rawClip[1][l], 0xaa));
-            s1 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawClip[2][l], 0xaa), _mm_shuffle_epi32(rawClip[3][l], 0xaa));
-            params[k][1][2 + m] = _mm_blend_epi16(_mm_shuffle_epi32(s0, 0x88), _mm_shuffle_epi32(s1, 0x88), 0xf0);
-          }
-          if (l < lim3)
-          {
-            s0 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawCoef[0][l], 0xff), _mm_shuffle_epi32(rawCoef[1][l], 0xff));
-            s1 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawCoef[2][l], 0xff), _mm_shuffle_epi32(rawCoef[3][l], 0xff));
-            params[k][0][3 + m] = _mm_blend_epi16(_mm_shuffle_epi32(s0, 0x88), _mm_shuffle_epi32(s1, 0x88), 0xf0);
-            s0 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawClip[0][l], 0xff), _mm_shuffle_epi32(rawClip[1][l], 0xff));
-            s1 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawClip[2][l], 0xff), _mm_shuffle_epi32(rawClip[3][l], 0xff));
-            params[k][1][3 + m] = _mm_blend_epi16(_mm_shuffle_epi32(s0, 0x88), _mm_shuffle_epi32(s1, 0x88), 0xf0);
-          }
-        }   // for l
-      }   // for k
+      cache.prepare(pClass + j, scaleIdxSet, filterSet, fClipSet, params, scaleFactor);
 
       const AdaptiveLoopFilterEcm::FilterRowPtrs<const Pel, 9> pImg(src + j, static_cast<unsigned>(srcStride));
 
@@ -1828,6 +1843,7 @@ template<X86_VEXT vext> static void simdFilter9x9BlkExtDbResi(
   const Pel *srcBeforeDb = recBeforeDbLuma.buf + blk.y * srcBeforeDbStride + blk.x;
   const Pel *srcResi     = resiLuma.buf + blk.y * srcResiStride + blk.x;
 
+  LumaFilterCache cache;
   for (size_t i = 0; i < height; i += STEP_Y)
   {
     const AdaptiveLoopFilterEcm::AlfClassifier *pClass = classifier[blkDst.y + i] + blkDst.x;
@@ -1835,94 +1851,7 @@ template<X86_VEXT vext> static void simdFilter9x9BlkExtDbResi(
     {
       __m128i params[2][2][18];
       int32_t scaleFactor[8];
-      for (int k = 0; k < 2; k++)
-      {
-        __m128i rawCoef[4][5], rawClip[4][5], s0, s1, s2, s3, rawTmp0, rawTmp1;
-        for (int l = 0; l < 4; l++)
-        {
-          const int transposeIdx = pClass[j + 4 * k + l] & 0x3;
-          const int classIdx     = pClass[j + 4 * k + l] >> 2;
-
-          scaleFactor[k * 4 + l] = AdaptiveLoopFilterEcm::ALF_SCALE_FACTOR[(int)scaleIdxSet[classIdx]];
-
-          rawCoef[l][0] = _mm_loadu_si128((const __m128i *)(filterSet + classIdx * MAX_NUM_ALF_LUMA_COEFF));
-          rawCoef[l][1] = _mm_loadu_si128((const __m128i *)(filterSet + classIdx * MAX_NUM_ALF_LUMA_COEFF + 8));
-          rawCoef[l][2] = _mm_loadu_si128((const __m128i *)(filterSet + classIdx * MAX_NUM_ALF_LUMA_COEFF + 16));
-          rawCoef[l][3] = _mm_loadu_si128((const __m128i *)(filterSet + classIdx * MAX_NUM_ALF_LUMA_COEFF + 24));
-          rawCoef[l][4] = _mm_loadu_si128((const __m128i *)(filterSet + classIdx * MAX_NUM_ALF_LUMA_COEFF + 32));
-
-          rawClip[l][0] = _mm_loadu_si128((const __m128i *)(fClipSet + classIdx * MAX_NUM_ALF_LUMA_COEFF));
-          rawClip[l][1] = _mm_loadu_si128((const __m128i *)(fClipSet + classIdx * MAX_NUM_ALF_LUMA_COEFF + 8));
-          rawClip[l][2] = _mm_loadu_si128((const __m128i *)(fClipSet + classIdx * MAX_NUM_ALF_LUMA_COEFF + 16));
-          rawClip[l][3] = _mm_loadu_si128((const __m128i *)(fClipSet + classIdx * MAX_NUM_ALF_LUMA_COEFF + 24));
-          rawClip[l][4] = _mm_loadu_si128((const __m128i *)(fClipSet + classIdx * MAX_NUM_ALF_LUMA_COEFF + 32));
-
-          for (int m = 0; m < shuffleTime13FixedBasedLongLength[transposeIdx]; m++)
-          {
-            int op0 = shuffleOp13FixedBasedLongLength[transposeIdx][m][0];
-            int op1 = shuffleOp13FixedBasedLongLength[transposeIdx][m][1];
-
-            s0 = _mm_loadu_si128((const __m128i *)shuffleTab13FixedBasedLongLength[transposeIdx][m][0]);
-            s1 = _mm_xor_si128(s0, _mm_set1_epi8((int8_t)0x80));
-            s2 = _mm_loadu_si128((const __m128i *)shuffleTab13FixedBasedLongLength[transposeIdx][m][1]);
-            s3 = _mm_xor_si128(s2, _mm_set1_epi8((int8_t)0x80));
-
-            rawTmp0 = _mm_or_si128(_mm_shuffle_epi8(rawCoef[l][op0], s0), _mm_shuffle_epi8(rawCoef[l][op1], s1));
-            rawTmp1 = _mm_or_si128(_mm_shuffle_epi8(rawCoef[l][op0], s2), _mm_shuffle_epi8(rawCoef[l][op1], s3));
-            rawCoef[l][op0] = rawTmp0;
-            rawCoef[l][op1] = rawTmp1;
-
-            rawTmp0 = _mm_or_si128(_mm_shuffle_epi8(rawClip[l][op0], s0), _mm_shuffle_epi8(rawClip[l][op1], s1));
-            rawTmp1 = _mm_or_si128(_mm_shuffle_epi8(rawClip[l][op0], s2), _mm_shuffle_epi8(rawClip[l][op1], s3));
-            rawClip[l][op0] = rawTmp0;
-            rawClip[l][op1] = rawTmp1;
-          }
-        }   // for l
-
-        int limR, lim0, lim1, lim2, lim3;
-        limR = 5, lim0 = 5, lim1 = 5, lim2 = 4, lim3 = 4;
-
-        for (uint8_t l = 0; l < limR; l++)
-        {
-          int m = l << 2;
-          if (l < lim0)
-          {
-            s0 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawCoef[0][l], 0x00), _mm_shuffle_epi32(rawCoef[1][l], 0x00));
-            s1 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawCoef[2][l], 0x00), _mm_shuffle_epi32(rawCoef[3][l], 0x00));
-            params[k][0][0 + m] = _mm_blend_epi16(_mm_shuffle_epi32(s0, 0x88), _mm_shuffle_epi32(s1, 0x88), 0xf0);
-            s0 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawClip[0][l], 0x00), _mm_shuffle_epi32(rawClip[1][l], 0x00));
-            s1 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawClip[2][l], 0x00), _mm_shuffle_epi32(rawClip[3][l], 0x00));
-            params[k][1][0 + m] = _mm_blend_epi16(_mm_shuffle_epi32(s0, 0x88), _mm_shuffle_epi32(s1, 0x88), 0xf0);
-          }
-          if (l < lim1)
-          {
-            s0 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawCoef[0][l], 0x55), _mm_shuffle_epi32(rawCoef[1][l], 0x55));
-            s1 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawCoef[2][l], 0x55), _mm_shuffle_epi32(rawCoef[3][l], 0x55));
-            params[k][0][1 + m] = _mm_blend_epi16(_mm_shuffle_epi32(s0, 0x88), _mm_shuffle_epi32(s1, 0x88), 0xf0);
-            s0 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawClip[0][l], 0x55), _mm_shuffle_epi32(rawClip[1][l], 0x55));
-            s1 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawClip[2][l], 0x55), _mm_shuffle_epi32(rawClip[3][l], 0x55));
-            params[k][1][1 + m] = _mm_blend_epi16(_mm_shuffle_epi32(s0, 0x88), _mm_shuffle_epi32(s1, 0x88), 0xf0);
-          }
-          if (l < lim2)
-          {
-            s0 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawCoef[0][l], 0xaa), _mm_shuffle_epi32(rawCoef[1][l], 0xaa));
-            s1 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawCoef[2][l], 0xaa), _mm_shuffle_epi32(rawCoef[3][l], 0xaa));
-            params[k][0][2 + m] = _mm_blend_epi16(_mm_shuffle_epi32(s0, 0x88), _mm_shuffle_epi32(s1, 0x88), 0xf0);
-            s0 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawClip[0][l], 0xaa), _mm_shuffle_epi32(rawClip[1][l], 0xaa));
-            s1 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawClip[2][l], 0xaa), _mm_shuffle_epi32(rawClip[3][l], 0xaa));
-            params[k][1][2 + m] = _mm_blend_epi16(_mm_shuffle_epi32(s0, 0x88), _mm_shuffle_epi32(s1, 0x88), 0xf0);
-          }
-          if (l < lim3)
-          {
-            s0 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawCoef[0][l], 0xff), _mm_shuffle_epi32(rawCoef[1][l], 0xff));
-            s1 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawCoef[2][l], 0xff), _mm_shuffle_epi32(rawCoef[3][l], 0xff));
-            params[k][0][3 + m] = _mm_blend_epi16(_mm_shuffle_epi32(s0, 0x88), _mm_shuffle_epi32(s1, 0x88), 0xf0);
-            s0 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawClip[0][l], 0xff), _mm_shuffle_epi32(rawClip[1][l], 0xff));
-            s1 = _mm_unpacklo_epi64(_mm_shuffle_epi32(rawClip[2][l], 0xff), _mm_shuffle_epi32(rawClip[3][l], 0xff));
-            params[k][1][3 + m] = _mm_blend_epi16(_mm_shuffle_epi32(s0, 0x88), _mm_shuffle_epi32(s1, 0x88), 0xf0);
-          }
-        }   // for l
-      }   // for k
+      cache.prepare(pClass + j, scaleIdxSet, filterSet, fClipSet, params, scaleFactor);
 
       const AdaptiveLoopFilterEcm::FilterRowPtrs<const Pel, 9> pImg(src + j, static_cast<unsigned>(srcStride));
 
@@ -2345,7 +2274,7 @@ FixFilterPackedData13Db9::FixFilterPackedData13Db9()
       for (int k = 0; k < AdaptiveLoopFilterEcm::FIX_FILTER_NUM_COEFF_13_DB_9; ++k)
       {
         packedDataFixedFilters13Db9[i][j][k] =
-          (m_filterCoeffFixed13Db9[i][j][p0[k]] << 2) | m_clippingFixed13Db9[i][j][p0[k]];
+          (4 * m_filterCoeffFixed13Db9[i][j][p0[k]]) | m_clippingFixed13Db9[i][j][p0[k]];
       }
     }
   }
@@ -3069,7 +2998,7 @@ FixFilterPackedData9Db9::FixFilterPackedData9Db9()
       for (int k = 0; k < AdaptiveLoopFilterEcm::FIX_FILTER_NUM_COEFF_9_DB_9; ++k)
       {
         packedDataFixedFilters9Db9[i][j][k] =
-          (m_filterCoeffFixed9Db9[i][j][p0Filter9Db9[k]] << 2) | m_clippingFixed9Db9[i][j][p0Filter9Db9[k]];
+          (4 * m_filterCoeffFixed9Db9[i][j][p0Filter9Db9[k]]) | m_clippingFixed9Db9[i][j][p0Filter9Db9[k]];
       }
     }
   }
@@ -3632,7 +3561,7 @@ FixFilterPackedData9Db9Combine::FixFilterPackedData9Db9Combine()
         {
           // Combine the coefficients of the source filter's first and second filters.
           packedDataFixedFilters9Db9Combine[i][j][k] =
-            ((m_filterCoeffFixed9Db9[i][j][p0Filter9Db9[k]] + m_filterCoeffFixed9Db9[i][j][combineIdx]) << 2) |
+            (4 * (m_filterCoeffFixed9Db9[i][j][p0Filter9Db9[k]] + m_filterCoeffFixed9Db9[i][j][combineIdx])) |
             ((m_clippingFixed9Db9[i][j][p0Filter9Db9[k]] + m_clippingFixed9Db9[i][j][combineIdx] + 1) >> 1);
         }
       }
@@ -3643,7 +3572,7 @@ FixFilterPackedData9Db9Combine::FixFilterPackedData9Db9Combine()
         // Copy the coefficients of the source filter's second filter.
         const int combineIdx = p0Filter9Db9Combine[k];
         packedDataFixedFilters9Db9Combine[i][j][k] =
-          (m_filterCoeffFixed9Db9[i][j][combineIdx] << 2) | m_clippingFixed9Db9[i][j][combineIdx];
+          (4 * m_filterCoeffFixed9Db9[i][j][combineIdx]) | m_clippingFixed9Db9[i][j][combineIdx];
       }
     }
   }
