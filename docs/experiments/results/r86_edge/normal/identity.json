@@ -1,0 +1,26 @@
+{
+  "RA_BQSquare_s96_n33_q32": {
+    "r85": "9ab9751829ffdd1518a79e09e344de0b873689eed0a3a9194ae10e3998660e2e",
+    "r86": "ac8b730528b5456698033e34f20009d06a6c4d2e8d656fc5f4d39e461da1c529",
+    "decoder": "db0d37d39333b69c61040a7cb4a909b71c223f00a01887fe1543189cae72c532",
+    "base": "c763180395dae6ab49e0489275c297589b6856b76f33faf7558f7e07665c5917",
+    "writer": {
+      "receipt": "003e7c32061a5fb06b01d44c7e271328c11981ad2354b2a6770f13fe2607438d",
+      "sha": "057ca2e7da40f83a454e333203d2e7ed37be8baf8f18b58313931c002bdad80c",
+      "frames": 33,
+      "normal_bytes": 23590,
+      "times": {
+        "encode": {
+          "cpu": 400.820398,
+          "wall": 422.14981718800027,
+          "peak_kib_cumulative": 899344
+        },
+        "decode": {
+          "cpu": 0.5781289999999818,
+          "wall": 0.6173739539999588,
+          "peak_kib_cumulative": 899344
+        }
+      }
+    }
+  }
+}

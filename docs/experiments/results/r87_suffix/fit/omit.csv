@@ -1,0 +1,7 @@
+name,family,bins,eligible,original_q15,raw_delta_q15,pooled_delta_q15
+RA_BQSquare_s96_n33_q32,TS,8770,4065,69319067,-493985,-1744335
+RA_RaceHorses_s160_n33_q32,TS,1424,766,10736084,-489780,-348279
+RA_BQSquare_s96_n33_q32,Y_transform,31030,503,11814188,181858,122453
+RA_RaceHorses_s160_n33_q32,Y_transform,44185,2755,58370036,1067475,-12562
+RA_BQSquare_s96_n33_q32,C_transform,239,0,0,0,0
+RA_RaceHorses_s160_n33_q32,C_transform,1166,0,0,0,0

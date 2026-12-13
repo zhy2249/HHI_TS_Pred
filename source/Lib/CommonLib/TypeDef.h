@@ -83,8 +83,14 @@
 #endif
 // R85 is a separate reordered-picture extension of R82. The R82 control
 // and all low-delay configurations keep SPS 82.
+#ifndef JVET_BJUT_TS_R87
+#define JVET_BJUT_TS_R87 0
+#endif
 #ifndef JVET_BJUT_TS_R86
-#define JVET_BJUT_TS_R86 0
+#define JVET_BJUT_TS_R86 JVET_BJUT_TS_R87
+#endif
+#if JVET_BJUT_TS_R87 != 0 && (JVET_BJUT_TS_R87 != 1 || !JVET_BJUT_TS_R86)
+#error "JVET_BJUT_TS_R87 must be 0 or 1 and requires JVET_BJUT_TS_R86"
 #endif
 #ifndef JVET_BJUT_TS_R85
 #define JVET_BJUT_TS_R85 JVET_BJUT_TS_R86
@@ -160,6 +166,9 @@
 #endif
 #if JVET_BJUT_TS_R24_MODE < 0 || JVET_BJUT_TS_R24_MODE > 3 || (JVET_BJUT_TS_R24_MODE && !JVET_BJUT_TS_FIXED_PREDICTOR)
 #error Invalid TS R24 support mode
+#endif
+#if JVET_BJUT_TS_R87 && (JVET_BJUT_TS_R24_MODE || (JVET_BJUT_TS_R74_IMPL & 2))
+#error "R87 uses the final R82 arithmetic-row override, incompatible with R24 or R74 state replacement"
 #endif
 // R20 experimental SPS extension. A capable decoder follows each active SPS.
 #ifndef JVET_BJUT_TS_R20

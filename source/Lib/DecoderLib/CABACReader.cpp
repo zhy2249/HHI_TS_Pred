@@ -4673,6 +4673,9 @@ void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *c
       const unsigned sigCtxId = cctx.sigCtxIdAbsTS(nextSigPos, coeff);
 #if JVET_BJUT_TS_R24_MODE
       sigFlag = TsNonemptySupport::read(m_binDecoder,&coeffSupport,nextSigPos-firstSigPos,sigCtxId);
+#elif JVET_BJUT_TS_R87
+      sigFlag = TsTemporal::suffix(getCtx(), sigCtxId, numNonZero, minSubPos - nextSigPos, cctx.remRegBins,
+                                   [&]() { return m_binDecoder.decodeBin(sigCtxId); });
 #else
       sigFlag                 = m_binDecoder.decodeBin(sigCtxId);
 #endif

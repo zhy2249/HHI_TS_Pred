@@ -1883,6 +1883,10 @@ void EncLib::xInitSPS(SPS &sps)
 #if JVET_BJUT_TS_R86
   sps.m_tsEdgeSkip = sps.m_tsBracketSkip;
   msg(INFO, "TS R86 encoder compiled=1 enabled=%d\n", int(sps.m_tsEdgeSkip));
+#if JVET_BJUT_TS_R87
+  sps.m_tsSuffixOdds = sps.m_tsEdgeSkip;
+  msg(INFO, "TS R87 encoder compiled=1 enabled=%d\n", int(sps.m_tsSuffixOdds));
+#endif
 #endif
 #endif
 #endif

@@ -4459,6 +4459,9 @@ void CABACWriter::residual_coding_subblockTS(CoeffCodingContext &cctx, const TCo
       const unsigned sigCtxId = cctx.sigCtxIdAbsTS(nextSigPos, coeff);
 #if JVET_BJUT_TS_R24_MODE
       TsNonemptySupport::write(m_binEncoder,&coeffSupport,nextSigPos-firstSigPos,sigCtxId,sigFlag);
+#elif JVET_BJUT_TS_R87
+      TsTemporal::suffix(getCtx(), sigCtxId, numNonZero, minSubPos - nextSigPos, cctx.remRegBins,
+                         [&]() { m_binEncoder.encodeBin(sigFlag, sigCtxId); return sigFlag; });
 #else
       m_binEncoder.encodeBin(sigFlag, sigCtxId);
 #endif

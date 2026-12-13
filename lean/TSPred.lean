@@ -75,3 +75,4 @@ public import TSPred.DecoderLumaLayout
 public import TSPred.DecoderEntropy
 public import TSPred.BracketOdds
 public import TSPred.EdgeEvidence
+public import TSPred.SuffixPool

@@ -13,6 +13,9 @@
 #if JVET_BJUT_TS_R85
 #include "TsBracketOdds.h"
 #endif
+#if JVET_BJUT_TS_R87
+#include "TsSuffixOdds.h"
+#endif
 #if (JVET_BJUT_TS_R74_IMPL & 1)
 #include "TsSupportWords.h"
 #endif
@@ -250,6 +253,19 @@ template<class F> inline unsigned emitRow(Ctx &ctx,unsigned id,unsigned native,u
   catch(...){gateOverride=0;throw;}
 #endif
 }
+#if JVET_BJUT_TS_R87
+// Both endpoints enter only at explicit regular TS significance bins. If
+// every remaining symbol is zero, budget-k must still admit the inferred bin.
+template<class F>
+inline unsigned suffix(Ctx &ctx, unsigned id, int seen, int k, int budget, F emit)
+{
+  if (seen || k < 1 || k > 15 || budget < k + 4 || !active.current || !active.cs->sps->m_tsSuffixOdds)
+    return emit();
+  const auto &model = static_cast<const CtxStore<BinProbModel_Std> &>(ctx)[id];
+  const unsigned base = arithmeticRow(id, model.state_est());
+  return emitRow(ctx, id, base, TsSuffixOdds::rows[k - 1][base], emit);
+}
+#endif
 #if JVET_BJUT_TS_R69
 template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea &area,F emit)
 {

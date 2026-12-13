@@ -1,0 +1,2 @@
+name,frames,r82_bits,r85_bits,r86_bits,frac_q15,interval_q15,renorm,flush,escape,sps,total
+RA_BQSquare_s96_n33_q32,33,173528,173424,173408,-409353,-425984,-13,-3,0,0,-16

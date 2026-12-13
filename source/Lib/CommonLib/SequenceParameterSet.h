@@ -267,6 +267,9 @@ struct SPS
   bool                        m_tsBracketSkip { false };
 #if JVET_BJUT_TS_R86
   bool                        m_tsEdgeSkip { false };
+#if JVET_BJUT_TS_R87
+  bool                        m_tsSuffixOdds { false };
+#endif
 #endif
 #endif
 #endif

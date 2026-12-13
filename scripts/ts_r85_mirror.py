@@ -21,8 +21,8 @@ from ts_r85_probe import AREA
 from ts_wire_replay import escape, unescape
 
 
-def compile_mirror(path):
-    base=ROOT/'build/r85-probe'
+def compile_mirror(path, *, suffix_offer=None):
+    base=ROOT/('build/r86' if suffix_offer else 'build/r85-probe')
     path.mkdir(parents=True,exist_ok=True)
     lib=ROOT/'source/Lib'
     src=(lib/'DecoderLib/BinDecoder.cpp').read_text()
@@ -54,6 +54,8 @@ def compile_mirror(path):
   }
   TsWire::trace.regular(ctxId,64*row+32,bin);
   """
+    if suffix_offer:
+        live='TsWire::trace.regular(ctxId,64*row+32,bin);\n  '
     src=insert_once(src,line,live+line)
     # Original and changed rows have already been selected once. Never
     # apply the decoder's ambient coefficient/gate override a second time.
@@ -64,7 +66,10 @@ def compile_mirror(path):
     for k in ('CXX_DEFINES','CXX_INCLUDES','CXX_FLAGS'):
         cc+=shlex.split(next(line.split('=',1)[1] for line in flags if line.startswith(k+' =')))
     objects=[]
-    for name,source in [('BinEncoder',enc),('BinDecoder',src)]:
+    files=[('BinEncoder',enc),('BinDecoder',src)]
+    if suffix_offer:
+        files.append(('CABACReader',suffix_offer((lib/'DecoderLib/CABACReader.cpp').read_text(),trace)))
+    for name,source in files:
         cpp=path/(name+'.cpp')
         publish_text(cpp,source)
         obj=cpp.with_suffix('.o')
@@ -83,12 +88,13 @@ def compile_mirror(path):
 
 
 def set_version(rbsp,version):
-    if version not in (85,86):
+    if version not in (85,86,87):
         raise ValueError('unregistered syntax')
     bits=''.join(f'{v:08b}' for v in rbsp)
     end=bits.rfind('1')
-    if bits[end-20:end]!='1'+format(1,'08b')+format(82,'08b')+'111':
-        raise ValueError('expected R82 SPS with joint mask 7')
+    prior=86 if version==87 else 82
+    if bits[end-20:end]!='1'+format(1,'08b')+format(prior,'08b')+'111':
+        raise ValueError(f'expected R{prior} SPS with joint mask 7')
     return int(bits[:end-11]+format(version,'08b')+bits[end-3:],2).to_bytes(len(rbsp),'big')
 
 

@@ -2801,6 +2801,9 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
   pcSPS->m_tsBracketSkip=false;
 #if JVET_BJUT_TS_R86
   pcSPS->m_tsEdgeSkip=false;
+#if JVET_BJUT_TS_R87
+  pcSPS->m_tsSuffixOdds=false;
+#endif
 #endif
 #endif
 #endif
@@ -2867,6 +2870,10 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
           // R85 retains the R82 base models and adds the symmetric bracket.
 #if JVET_BJUT_TS_R85
 #if JVET_BJUT_TS_R86
+#if JVET_BJUT_TS_R87
+          pcSPS->m_tsSuffixOdds=uiCode==87;
+          if(pcSPS->m_tsSuffixOdds)uiCode=86;
+#endif
           pcSPS->m_tsEdgeSkip=uiCode==86;
           if(pcSPS->m_tsEdgeSkip)uiCode=85;
 #endif
@@ -2978,6 +2985,9 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
   msg(INFO, "TS R85 decoder compiled=1 enabled=%d\n", int(pcSPS->m_tsBracketSkip));
 #if JVET_BJUT_TS_R86
   msg(INFO, "TS R86 decoder compiled=1 enabled=%d\n", int(pcSPS->m_tsEdgeSkip));
+#if JVET_BJUT_TS_R87
+  msg(INFO, "TS R87 decoder compiled=1 enabled=%d\n", int(pcSPS->m_tsSuffixOdds));
+#endif
 #endif
 #endif
 }

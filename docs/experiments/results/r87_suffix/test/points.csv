@@ -1,0 +1,7 @@
+name,family,bins,eligible,original_q15,raw_delta_q15,pooled_delta_q15
+RA_BlowingBubbles_s256_n33_q37,TS,3178,1496,25588640,-809948,-993348
+RA_BQMall_s256_n33_q37,TS,602,309,4218123,-277955,-158122
+RA_BlowingBubbles_s256_n33_q37,Y_transform,26665,1004,18621014,-114997,-180759
+RA_BQMall_s256_n33_q37,Y_transform,32558,2583,35418543,331887,95898
+RA_BlowingBubbles_s256_n33_q37,C_transform,445,0,0,0,0
+RA_BQMall_s256_n33_q37,C_transform,782,8,171559,0,0
