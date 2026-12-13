@@ -1,0 +1,4 @@
+name,direction,events,changes,bracket,edge,interaction,full,bypass,picture,layer,pic_changed,layer_changed
+RA_BasketballDrill_s192_n33_q32,unchanged,1993,0,0,-171264,0,-171264,0,0,0,0,0
+RA_BasketballDrill_s192_n33_q32,down,9174,9174,-1696260,-477697,-918552,-3092509,2614812,294044,5668,8296,1080
+RA_BasketballDrill_s192_n33_q32,up,4622,4622,-4314760,-1450792,1280086,-4485466,3034674,-44461,-31608,3943,1285

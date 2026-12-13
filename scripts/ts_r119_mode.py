@@ -17,7 +17,7 @@ from ts_r85_fit import PRICE
 from ts_r85_point import verify,load
 from ts_r99_prefix import records
 from ts_r115_remainder import TRAIN
-from ts_r118_selection import sample,WORK as AREA
+from ts_r118_selection import check_mirror_inputs,sample,WORK as AREA
 from ts_r119_build import WORK
 
 
@@ -76,8 +76,7 @@ def derive(data,fp):
 
 
 def audit(names,work,out):
-    for key,digest in load(work/'mirror/build.json').items():
-        if sha(Path(key))!=digest:raise ValueError('build resources')
+    check_mirror_inputs(work)
     keys=list(dict.fromkeys([*TRAIN,*names]))
     raw={n:observe(n,work) for n in keys}
     points=[];cells=[]

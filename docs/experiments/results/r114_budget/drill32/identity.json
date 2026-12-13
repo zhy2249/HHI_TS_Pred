@@ -1,0 +1,54 @@
+{
+  "receipts": {
+    "RA_BasketballDrill_s192_n33_q32": {
+      "82": {
+        "mirror": "5b0aff5173c51fbc980bb64b40095e4ccf56dc3da54e03dcb48ed9a39c2f122d",
+        "anchor": "d5beb84ce081c5a1745807f05308d173fdc90034e7c2cd9092047d98efd7a2ad",
+        "bitstream": "c476f263ac61cc427e65afbd901714ce489f126fd68349adc732507616cdb1a0",
+        "receiver": "b5b0ea219390dd745a5384f284ffba4ed85c8501f73c40750e8b3ce81c79d7af"
+      },
+      "92": {
+        "mirror": "dd25a3849c8eb3284a1959c5b0cc8fea9d6d755aa49b0bc835ed8ec6c681455a",
+        "anchor": "d5beb84ce081c5a1745807f05308d173fdc90034e7c2cd9092047d98efd7a2ad",
+        "bitstream": "907ddceaacdc3aadb61935ee145243c0a695b48e14dea203f1e873f6036d1d26",
+        "receiver": "6ea365a6cdccd89375a0e79f23039f3b38785a5e17f8f5be94a425c3da640193"
+      },
+      "100": {
+        "mirror": "779a4e0909ed622ed6dd59a2acb8ce91496844f567a440f8e4c1c5b5ff4d1f71",
+        "anchor": "d5beb84ce081c5a1745807f05308d173fdc90034e7c2cd9092047d98efd7a2ad",
+        "bitstream": "4f5ac65429e9844dc73f1a8d63080aaf873fde827443b01b9cc03aeffa30ff5a",
+        "receiver": "3b76c29f7f2b60101e592ecda38e15e48178bfc2eb16924ea6f68eaa4d80841e",
+        "prefix_control": "c16ee92d7535a9a51d34a2fa74674ba8f0ec34de40fc2da118dc811f2595fce2"
+      },
+      "102": {
+        "mirror": "1173e94d135c166b19813b785cdfbf640303bfd673ac195ae3d7769c22e2742a",
+        "anchor": "d5beb84ce081c5a1745807f05308d173fdc90034e7c2cd9092047d98efd7a2ad",
+        "bitstream": "053b9efab4163b3f475b2e87c380e0af62c19cba13db5e0a2282732aec8d2491",
+        "receiver": "ec0338f25bcbaaa1858517b345949797c16ffc61e185b0009cb6a2f14ca29ea1",
+        "prefix_control": "c16ee92d7535a9a51d34a2fa74674ba8f0ec34de40fc2da118dc811f2595fce2"
+      },
+      "109": {
+        "mirror": "ffa8e36ef5dd4f18cbd6d3da57e7e04bbd2e8d31adc3cc7297675ed85d17fa4c",
+        "anchor": "d5beb84ce081c5a1745807f05308d173fdc90034e7c2cd9092047d98efd7a2ad",
+        "bitstream": "053dded0c617ad3d5a1c003024409f31f6d9c46827bd115e23ecba91609d6e31",
+        "receiver": "83a2df6f75b13b3b554f8a619e1ab3e2c802b67baf8aab583ab04f21ba1f6e1f",
+        "rank_shadow": "3814f30d3fb93051d681a761bfc2b36770b4b0494cbb082ade11db7e94156f5c"
+      },
+      "114": {
+        "mirror": "d1176689bd7b3e19118fedbb971208a58255e3029470a14affd75415763768cb",
+        "anchor": "d5beb84ce081c5a1745807f05308d173fdc90034e7c2cd9092047d98efd7a2ad",
+        "bitstream": "6cc67e93bcd95c1ae296af0519828d96437ca2bb72c8dc96df9d1b269bd03ae6",
+        "receiver": "c07a6040b0538c660768d1182d81e99e96b6c98c5de9db1075f0ea9d8eae429d",
+        "skip_shadow": "b19cbd18fd5646e4ca93af167366d884283a73914aa241e3e466375de4abe76a"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.003943540523022981,
+  "max_abs_error_pp": 0.003943540523022981,
+  "error_points": 1,
+  "reference_only": [],
+  "verified_frames": 33,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred",
+  "error_version": 114
+}

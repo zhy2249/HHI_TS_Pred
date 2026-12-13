@@ -1,0 +1,2 @@
+name,frames,training,bits,events,eligible,changed,full,mid,edge,mix,wins,losses,mid_renorm,mid_flush,mid_escape,mid_total,mix_renorm,mix_flush,mix_escape,mix_total,active_pictures,full_total,receipt
+RA_BasketballDrill_s192_n33_q32,33,0,453968,6988,3528,3460,-1762643,-950274,-1697630,-1637902,2645,815,-21,-3,0,-24,-50,2,0,-48,7,-48,c16ee92d7535a9a51d34a2fa74674ba8f0ec34de40fc2da118dc811f2595fce2

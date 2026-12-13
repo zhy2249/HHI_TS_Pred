@@ -1,0 +1,15 @@
+{
+  "sources": [
+    {
+      "name": "RA_BasketballDrill_s192_n33_q32",
+      "trace": "5284ecd17847a194a696547f3e7c63e9a108cd6e850090bd1deacd2afd0330a8",
+      "v82": "886114946cb872ccf7dfbc15460530f20f3a3c24fafda7e0c6d9a9b5be00cbb9",
+      "v85": "f6162f460f8ea49b2a3eca6b9c19084ddc4c99f356c86c66ff78b122151b9839",
+      "v86": "9e6bbbc2bcb6752bb725d53f84e834ada391d031f66868c83388d1c5bfb6221d",
+      "v109": "b5ce4cac5d212d505ad0b179697082f56bf0c15455a9b5fa632249b419f06966"
+    }
+  ],
+  "r85": "fc9bf1247f154b087fab680182be3b372c1af024d20680a177e9dd732bf23386",
+  "r86": "1f07bf366a6cf6d23d6acf49f09f486a431c43202306762597044c797f9ea5fe",
+  "units": "prior, bracket and final are summed row midpoint numerators over 1024; charges in Q15 bits"
+}

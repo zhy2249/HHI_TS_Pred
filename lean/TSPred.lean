@@ -109,3 +109,6 @@ public import TSPred.NearResidual
 public import TSPred.CenteredNear
 public import TSPred.TSSelection
 public import TSPred.ModeSelection
+public import TSPred.RootSupport
+public import TSPred.ConditionalSupport
+public import TSPred.ExposureShift

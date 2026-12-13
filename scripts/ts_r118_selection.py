@@ -29,6 +29,17 @@ from ts_r118_build import WORK
 ARMS=('raw','common','area','luma','chroma')
 
 
+def check_mirror_inputs(work):
+    """A signed R114 observer uses its original CABACReader even after later syntax is added."""
+    reader=ROOT/'source/Lib/DecoderLib/CABACReader.cpp'
+    for path,h in load(work/'mirror/build.json').items():
+        if Path(path)==reader:
+            data=subprocess.check_output(['git','show',
+                'e987716fa9713543cf3918e96c5ca638e9928394:source/Lib/DecoderLib/CABACReader.cpp'],cwd=ROOT)
+            if sha256(data).hexdigest()!=h:raise ValueError('different R114 reader')
+        elif sha(Path(path))!=h:raise ValueError('observer build input changed')
+
+
 def histogram(data,cell=None):
     out=defaultdict(lambda:[0,0])
     for e in records(data):
@@ -64,7 +75,8 @@ def table(model,arm,project_row=mapped):
                    for f in range(2) for k in range(11))
 
 
-def sample(name,work,arm='raw',model=None,*,cell=None,project_row=mapped):
+def sample(name,work,arm='raw',model=None,*,cell=None,project_row=mapped,parse=histogram,label='R118 ',
+           serialized=None,counter=None):
     if GROUPS[name.split('_')[1]] not in ('B','C'):raise ValueError('local RA B/C only')
     m,origin,sig,pics,rd=paired(name,'reference')
     record,base=verify(R114/'fixed/v114'/name)
@@ -75,7 +87,7 @@ def sample(name,work,arm='raw',model=None,*,cell=None,project_row=mapped):
     if list(rd)!=list(bits):raise ValueError('unexpected POC order')
     exe=work/'mirror/DecoderApp'
     if sha(exe)!=load(exe.parent/'identity.json')[str(exe)]:raise ValueError('binary mismatch')
-    tab=table(model,arm,project_row)
+    tab=table(model,arm,project_row) if serialized is None else serialized
     inputs=dict(source=sha(base.parent/'ok.json'),program=sha(exe),arm=arm,table=sha256(tab.encode()).hexdigest())
     dest=work/arm/name
     dest.mkdir(exist_ok=True,parents=True)
@@ -94,8 +106,8 @@ def sample(name,work,arm='raw',model=None,*,cell=None,project_row=mapped):
                 raise ValueError(f'trace failed in {out}')
             if check_log(out/'reader.log',len(rd),True,True)[0]!=pics:raise ValueError('changed images')
             lines=(path/'trace.log').read_text().splitlines()
-            payload=''.join(line[5:]+'\n' for line in lines if line.startswith('R118 '))
-            histogram(payload,cell)
+            payload=''.join(line[len(label):]+'\n' for line in lines if line.startswith(label))
+            parse(payload,cell)
             amount=sum((1 if t[1]==28 else -1)*t[5] for t in (list(map(int,x.split()[1:]))
                    for x in lines if x.startswith('R78_P ')))
             if amount!=sum(r[-1] for r in records(payload)):raise ValueError('Q15 mismatch')
@@ -112,9 +124,10 @@ def sample(name,work,arm='raw',model=None,*,cell=None,project_row=mapped):
     receipt,folder=verify(dest)
     if inputs!=receipt['inputs']:raise ValueError('different input')
     payload=gzip.decompress((folder/'events.gz').read_bytes()).decode()
-    h=histogram(payload,cell)
+    h=parse(payload,cell)
     total=Counter(events=0,hits=0,changed=0,base_q15=0,delta_q15=0,good=0,bad=0)
-    for (f,k,j),(z,o) in h.items():
+    if counter is not None:total.update(counter(payload))
+    for (f,k,j),(z,o) in (h.items() if counter is None else ()):
         q=project_row(model,arm,f,k-1,j)
         for y,n in enumerate((z,o)):
             d=PRICE[q][y]-PRICE[j][y]
@@ -130,8 +143,7 @@ def sample(name,work,arm='raw',model=None,*,cell=None,project_row=mapped):
 
 
 def audit(names,work,out,raw_only):
-    for resource,h in load(work/'mirror/build.json').items():
-        if sha(Path(resource))!=h:raise ValueError('build input changed')
+    check_mirror_inputs(work)
     dev={n:sample(n,work) for n in TRAIN}
     if raw_only:
         for name in names:
