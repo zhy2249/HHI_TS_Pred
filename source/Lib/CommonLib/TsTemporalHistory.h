@@ -28,6 +28,14 @@ struct History
   };
   std::array<Exposure, 14> exposure{};
 #endif
+#if JVET_BJUT_TS_R123
+  struct Centroid
+  {
+    uint64_t weight = 0;
+    uint64_t moment = 0;
+  };
+  std::array<std::array<Centroid, 11>, 3> survival{};
+#endif
 #if JVET_BJUT_TS_R69
   bool online=false;
   std::array<std::array<std::array<int64_t,7>,11>,6> skipBanks{};

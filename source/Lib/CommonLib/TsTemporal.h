@@ -34,6 +34,9 @@
 #if JVET_BJUT_TS_R122
 #include "TsExposure.h"
 #endif
+#if JVET_BJUT_TS_R123
+#include "UnitTools.h"
+#endif
 #if (JVET_BJUT_TS_R74_IMPL & 1)
 #include "TsSupportWords.h"
 #endif
@@ -94,6 +97,10 @@ struct Stream
 #if JVET_BJUT_TS_R122
     support = {};
     if (!address) current->exposure = {};
+#endif
+#if JVET_BJUT_TS_R123
+    if (!address && structure.sps->m_tsRaVersion >= 123 && structure.slice->isIntra())
+      current->survival = {};
 #endif
     const auto &slice=*cs->slice;
     if(!slice.isIntra() && !slice.isIRAP())
@@ -542,7 +549,12 @@ inline unsigned supportBin(Ctx &ctx, unsigned id, const CompArea &a, BdpcmMode b
     const unsigned child = group < 10 ? TsExposure::rows[group][base] : base;
     const unsigned level = child == base ? base : TsTemporalOnline::combine(base, child, s.score);
     const unsigned x = 64 * (floorLog2(a.width) + floorLog2(a.height));
-    const unsigned row = TsExposure::shifted(s, level, x, TsExposure::slope[group]);
+    const unsigned areaRow = TsExposure::shifted(s, level, x, TsExposure::slope[group]);
+    unsigned row = areaRow;
+#if JVET_BJUT_TS_R123
+    if (group >= 11 && active.cs->sps->m_tsRaVersion >= 123 && CS::isDualITree(*active.cs))
+      row = TsExposure::chroma(*active.current, active.sites(a), group - 11, x / 64, areaRow);
+#endif
     y = emitRow(ctx, id, base, row, emit);
     if (child != base)
       s.score = TsTemporalEvidence::advance(s.score, Price::at(base, y) - Price::at(child, y));

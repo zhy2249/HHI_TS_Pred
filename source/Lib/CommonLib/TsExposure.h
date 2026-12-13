@@ -41,7 +41,8 @@ struct Unit
   }
 };
 
-inline unsigned shifted(TsTemporal::History::Exposure &s, unsigned j, unsigned x, int k)
+template<class Center>
+inline unsigned shifted(Center &s, unsigned j, unsigned x, int k)
 {
   if (!k) return j;
   const unsigned v = (2 * j + 1) * (1023 - 2 * j);
@@ -58,4 +59,24 @@ inline unsigned shifted(TsTemporal::History::Exposure &s, unsigned j, unsigned x
   return TsBracketOdds::project(j, {unit + (d > 0 ? uint64_t(d) : 0),
                                     unit + (d < 0 ? uint64_t(-d) : 0)});
 }
+#if JVET_BJUT_TS_R123
+// For a separate chroma tree the luma tree has already filled the
+// collocated sites. The low two bits encode the luma TU peak only.
+template<class Rect>
+inline unsigned chroma(TsTemporal::History &pic, const Rect &r, unsigned g, unsigned logArea, unsigned base)
+{
+  constexpr std::array<int, 3> strong = {19758, 10512, 9629};
+  const unsigned n = r.size();
+  if (!n) return base;
+  unsigned hits = 0;
+  for (unsigned y = r.y; y < r.Y; ++y)
+  {
+    const auto *p = pic.level.data() + y * pic.stride + r.x;
+    for (unsigned x = r.x; x < r.X; ++x)
+      hits += (*p++ & 3) > 1;
+  }
+  const unsigned fraction = (256 * hits + n / 2) / n;
+  return shifted(pic.survival[g][logArea], base, fraction, strong[g]);
+}
+#endif
 } // namespace TsExposure
