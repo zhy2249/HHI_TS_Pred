@@ -1,0 +1,42 @@
+{
+  "training": [
+    "RA_BQSquare_s96_n33_q32",
+    "RA_RaceHorses_s160_n33_q32"
+  ],
+  "low": [
+    100347,
+    129245
+  ],
+  "high": [
+    156624,
+    88198
+  ],
+  "separate": {
+    "RA_BQSquare_s96_n33_q32": [
+      [
+        83670,
+        118975
+      ],
+      [
+        126761,
+        70620
+      ]
+    ],
+    "RA_RaceHorses_s160_n33_q32": [
+      [
+        17189,
+        10782
+      ],
+      [
+        30375,
+        18090
+      ]
+    ]
+  },
+  "observer": "fa05a3417feb4e3c0ee34d6f8ae36bf5653358ed011a851885ae99091e2a3415",
+  "source": "7adade6566000c11d4a99a1af048501eb8c1c219c20af2f3add5a4f0c01b988e",
+  "witness": "7d1d3057a68063c5b90d688f3e3323d681a923de2b3a74d89f4b856a39f58bac",
+  "checked": "events=47607 low=15534 low_q15=-11093340 high_q15=-26781643 both_q15=-37874983",
+  "checker": "9c0bc06af168c6b4d92f5cf99cf96868398d3af71bf75fea8a38f04623c25bf8",
+  "scope": "two disjoint native rank classes; fixed R100 header only, no assigned candidate syntax"
+}

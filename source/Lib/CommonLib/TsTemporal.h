@@ -25,6 +25,9 @@
 #if JVET_BJUT_TS_R100
 #include "TsPrefixScore.h"
 #endif
+#if JVET_BJUT_TS_R109
+#include "TsRankBounds.h"
+#endif
 #if (JVET_BJUT_TS_R74_IMPL & 1)
 #include "TsSupportWords.h"
 #endif
@@ -267,6 +270,34 @@ template<class F> inline unsigned emitRow(Ctx &ctx,unsigned id,unsigned native,u
   catch(...){gateOverride=saved;throw;}
 #endif
 }
+#if JVET_BJUT_TS_R109
+struct RankPrefix
+{
+  TsRankBounds::Group group;
+  const bool enabled;
+
+  explicit RankPrefix(BdpcmMode mode)
+    : enabled(mode == BdpcmMode::NONE && active.current && active.cs->sps->m_tsRaVersion == 109)
+  {}
+
+  template<class Context, class F>
+  unsigned bin(Ctx &ctx, unsigned id, const Context &c, const TCoeff *coeff, int scan, F emit)
+  {
+    if (!enabled) return emit();
+    const unsigned bucket = group.select(c, coeff, scan);
+    if (!bucket) return emit();
+    const auto &model = static_cast<const CtxStore<BinProbModel_Std> &>(ctx)[id];
+    const unsigned base = arithmeticRow(id, model.state_est());
+    const unsigned target = TsRankBounds::rows[bucket - 1][base];
+    return emitRow(ctx, id, base, target, emit);
+  }
+
+  void store(unsigned greater, unsigned parity)
+  {
+    if (enabled) group.store(greater, parity);
+  }
+};
+#endif
 #if JVET_BJUT_TS_R89
 template<class Groups, class F>
 inline unsigned groupPresence(Ctx &ctx, Groups &groups, F emit)

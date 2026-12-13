@@ -4668,6 +4668,9 @@ void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *c
 #if JVET_BJUT_TS_R100
   TsTemporal::StoppedPrefix tsPrefix;
 #endif
+#if JVET_BJUT_TS_R109
+  TsTemporal::RankPrefix rankPrefix(cctx.bdpcm());
+#endif
   for (; nextSigPos <= minSubPos && cctx.remRegBins >= 4; nextSigPos++)
   {
     int      blkPos  = cctx.blockPos(nextSigPos);
@@ -4713,7 +4716,12 @@ void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *c
       RExt__DECODER_DEBUG_BIT_STATISTICS_SET(ctype_gt1);
       unsigned       gt1Flag;
       const unsigned gt1CtxId = cctx.lrg1CtxIdAbsTS(nextSigPos, coeff, cctx.bdpcm());
+#if JVET_BJUT_TS_R109
+      gt1Flag = rankPrefix.bin(getCtx(), gt1CtxId, cctx, coeff, nextSigPos,
+                               [&]() { return m_binDecoder.decodeBin(gt1CtxId); });
+#else
       gt1Flag                 = m_binDecoder.decodeBin(gt1CtxId);
+#endif
       DTRACE(g_trace_ctx, D_SYNTAX_RESI, "ts_gt1_flag() bin=%d ctx=%d\n", gt1Flag, gt1CtxId);
       cctx.remRegBins--;
 
@@ -4725,6 +4733,9 @@ void CABACReader::residual_coding_subblockTS(CoeffCodingContext &cctx, TCoeff *c
         DTRACE(g_trace_ctx, D_SYNTAX_RESI, "ts_par_flag() bin=%d ctx=%d\n", parFlag, cctx.parityCtxIdAbsTS());
         cctx.remRegBins--;
       }
+#if JVET_BJUT_TS_R109
+      rankPrefix.store(gt1Flag, parFlag);
+#endif
       coeff[blkPos] = (sign ? -1 : 1) * (TCoeff)(1 + parFlag + gt1Flag);
     }
     lastScanPosPass1 = nextSigPos;

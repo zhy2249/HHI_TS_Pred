@@ -23,7 +23,7 @@ from ts_r107_phase import BASE
 from ts_r108_build import WORK
 
 
-def counts(data,mass):
+def counts(data,mass,low=None):
     stats=Counter(groups=0,positions=0,gt1=0,actual_high=0,certain=0,ambiguous=0,changed=0,
                   wins=0,losses=0,nominal_q15=0,delta_q15=0,up=0,down=0)
     observed=[Counter(bins=0,ones=0,prediction=0,original=0,price=0,large=0) for _ in range(3)]
@@ -41,6 +41,8 @@ def counts(data,mass):
             (s==0 and a>=2) or (s==2 and a<2) or (post==0 and x>=2) or (post==2 and x<2)):
             raise ValueError('rank mismatch')
         expected=512*p*u//(p*u+(1024-p)*v) if s==2 and u>v else j
+        if low is not None and not s and a and low[0]<low[1]:
+            expected=512*p*low[0]//(p*low[0]+(1024-p)*low[1])
         if q!=expected or d!=PRICE[q][b]-PRICE[j][b]:
             raise ValueError('row or charge mismatch')
         if s==2:stats['up' if b else 'down']+=1024-p if b else p
@@ -50,7 +52,7 @@ def counts(data,mass):
     return dict(stats),[dict(state=s,**tab) for s,tab in enumerate(observed)]
 
 
-def reader(name,mass,work):
+def reader(name,mass,work,low=None):
     ref,cur,sig,pics,rd=paired(name,'reference')
     fixed,src=verify(BASE/'v100'/name)
     if (fixed['inputs']['version']!=100 or fixed['inputs']['source']!=ref['outputs']['stream.bin'] or
@@ -62,13 +64,16 @@ def reader(name,mass,work):
     stream=src/'stream.bin'
     exe=work/'mirror/DecoderApp'
     if load(exe.parent/'identity.json')[str(exe)]!=sha(exe):raise ValueError('observer changed')
-    dest=work/f'fit_{mass[0]}_{mass[1]}'/name
+    suffix='' if low is None else f'_low_{low[0]}_{low[1]}'
+    dest=work/(f'fit_{mass[0]}_{mass[1]}'+suffix)/name
     dest.mkdir(exist_ok=True,parents=True)
     inputs=dict(encoder=sha(cur.parent/'ok.json'),r100=sha(src.parent/'ok.json'),model=list(mass),
                 build=sha(exe.parent/'build.json'),exe=sha(exe))
+    if low is not None:inputs['low']=list(low)
     if not (dest/'ok.json').exists():
         out=Path(tempfile.mkdtemp(prefix='trace_',dir=dest))
         env={k:v for k,v in os.environ.items() if not k.startswith(('TS_','HHI_R','DMTCP_','LD_PRELOAD'))}
+        if low is not None:env.update(HHI_R109_UP=str(low[0]),HHI_R109_DOWN=str(low[1]))
         with tempfile.TemporaryDirectory(dir=out) as tmp:
             area=Path(tmp)
             with (out/'decoder.log').open('xb') as f,(area/'trace.log').open('xb') as err:
@@ -80,13 +85,14 @@ def reader(name,mass,work):
             if check_log(out/'decoder.log',len(rd),True,True)[0]!=pics:raise ValueError('decoder differs')
             lines=(area/'trace.log').read_text().splitlines()
             data=''.join(r[5:]+'\n' for r in lines if r.startswith('R108 '))
-            totals,_=counts(data,mass)
+            totals,_=counts(data,mass,low)
             charges=sum((1 if t[1]==28 else -1)*t[5] for t in (list(map(int,r.split()[1:]))
                         for r in lines if r.startswith('R78_P ')))
             if totals['delta_q15']!=charges:raise ValueError('native prices disagree')
             blob,details=assemble(stream,area,rate,version=None)
             fee={key:sum(t[key] for t in details) for key in ('renorm','flush','escape','total')}
-            if 8*(len(blob)-stream.stat().st_size)!=fee['total'] or (mass[0]<=mass[1] and blob!=stream.read_bytes()):
+            unchanged=mass[0]<=mass[1] and (low is None or low[0]>=low[1])
+            if 8*(len(blob)-stream.stat().st_size)!=fee['total'] or (unchanged and blob!=stream.read_bytes()):
                 raise ValueError('arithmetic emission mismatch')
             (out/'bins.gz').write_bytes(gzip.compress(data.encode(),mtime=0))
             write_csv(out/'pictures.csv',details)
@@ -96,7 +102,7 @@ def reader(name,mass,work):
             outputs={f.name:sha(f) for f in files}),indent=2)+'\n')
     record,path=verify(dest)
     payload=gzip.decompress((path/'bins.gz').read_bytes()).decode()
-    totals,states=counts(payload,mass)
+    totals,states=counts(payload,mass,low)
     if record['inputs']!=inputs or record['stats']!=totals:raise ValueError('changed inputs')
     row=dict(name=name,training=int(name in TRAIN),frames=len(rd),anchor_bits=ref['vcl_log_bits'],
              **totals,**record['fee'],receipt=sha(dest/'ok.json'))

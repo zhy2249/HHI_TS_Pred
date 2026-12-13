@@ -1880,9 +1880,9 @@ void EncLib::xInitSPS(SPS &sps)
   const bool reordered = m_encCfg.m_maxNumReorderPics[MAX_TLAYER - 1] > 0;
   sps.m_tsRaVersion = twoReferenceMask == 7 && !(explicitR82 && *explicitR82) && reordered
                       ? sps.tsRaMaxVersion : 0;
-  for (unsigned v : {85u,86u,87u,89u,92u,100u,102u})
+  for (unsigned v : {85u,86u,87u,89u,92u,100u,102u,109u})
     if (v <= sps.tsRaMaxVersion)
-      msg(INFO, "TS R%u encoder compiled=1 enabled=%d\n", v, int(sps.m_tsRaVersion >= v));
+      msg(INFO, "TS R%u encoder compiled=1 enabled=%d\n", v, int(sps.tsRaEnabled(v)));
 #endif
 #endif
 #if JVET_BJUT_TS_R72
