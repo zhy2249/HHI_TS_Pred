@@ -1,0 +1,23 @@
+{
+  "group": "C",
+  "frames": 33,
+  "sequence_count": 4,
+  "windows": 9,
+  "pairs": 72,
+  "time_ratio_pct": 100.67501553742437,
+  "sequence_equal_pct": 100.75412046529266,
+  "ignored": [],
+  "boot": "cf3b21e7-e106-41da-8e58-7dae540b8706",
+  "core": [
+    4
+  ],
+  "build": "4f90ecc0c3f40f9180e8cd6c20fa50b3d52d44c953fd1ad8fcd175e3000e38d3",
+  "encode": false,
+  "sources": [
+    {
+      "points.csv": "83e291eeb5ba3bc96f257919fe71997516ffee3dffaeba2711ac6f011c854203",
+      "pairs.csv": "4dadf6fc00c8d18322ac85e4477943bac8822b2c2a56e51b81f07650773dd538",
+      "identity.json": "a5938eb25b48b79a8f9132cc083dcf3dfb891d68333c2d4aa9ce8513bd144e40"
+    }
+  ]
+}

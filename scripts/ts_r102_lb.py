@@ -35,7 +35,7 @@ def extend(name,receiver=102):
     build=ROOT/f'runs/ts_r{receiver}'
     out=build/'fixed'
     m,wire=replay(name,82,build/'native/DecoderApp',out,False)
-    for previous in (102,109):
+    for previous in (102,109,114):
         other=ROOT/f'runs/ts_r{previous}/fixed/v82'/name
         if previous!=receiver and (other/'ok.json').exists():
             prior,_=verify(other)
@@ -70,7 +70,7 @@ def extend(name,receiver=102):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('names',nargs='+')
-    p.add_argument('--receiver',type=int,choices=(102,109,114),default=102)
+    p.add_argument('--receiver',type=int,choices=(102,109,114,122),default=102)
     p.add_argument('--out',type=Path,required=True)
     a=p.parse_args()
     with (PAST/'points.csv').open() as fp:

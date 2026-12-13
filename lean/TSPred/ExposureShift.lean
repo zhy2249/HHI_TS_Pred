@@ -148,4 +148,18 @@ theorem legal (j : Nat) (k s : Int) (hj : j<512) (hk : 0≤k ∧ k≤2^24)
 theorem neutral (j : Nat) (k : Int) (hj : j<512) : applyShift j k 0 = j := by
   exact BracketOdds.identity _ _ hj (by simp [odds]) (by simp [odds])
 
+/-- The production zero-slope path leaves the centroid untouched.
+    This optimisation is valid for a slot whose slope never changes. -/
+def actual (a : Centroid) (j x : Nat) (k : Int) : Centroid × Nat :=
+  if k=0 then (a,j) else
+    let b:=add a x (variance j)
+    (b,applyShift j k (signal b x))
+
+theorem zeroSlope (a b : Centroid) (j x : Nat) (hj : j<512) :
+    (actual a j x 0).1=a ∧
+    (actual a j x 0).2=applyShift j 0 (signal (add b x (variance j)) x) := by
+  refine ⟨rfl, ?_⟩
+  change j = BracketOdds.tilt (odds _) j
+  exact (BracketOdds.identity _ _ hj (by simp [odds]) (by simp [odds])).symm
+
 end TSPred.ExposureShift

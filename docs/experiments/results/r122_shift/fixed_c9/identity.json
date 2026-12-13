@@ -1,0 +1,200 @@
+{
+  "receipts": {
+    "RA_BQMall_s256_n33_q37": {
+      "82": {
+        "mirror": "56def4a74cc2b8a11611357f2847fad87aa1e878e32f56030deb0395bfea981a",
+        "anchor": "789520575ba2fb0bddb29a17531b1fbc56b25513668a084d580a08a6ab255877",
+        "bitstream": "53ed889002f1e6950d1f3a7a7b069d1732ec569bc51bd155df9ce4b5a8be11ce",
+        "receiver": "e7c1f4ec508f09e6a3b5e8ecbc836728b35eb3f111018bc1389d0da386f4740e",
+        "normal_encoder": "96c3c206bc07bd8fe2ac157268c81472cc5c496ff86d32180f106253b5e9007d"
+      },
+      "114": {
+        "mirror": "602645bb38fb306c19a8130c0c5324a1178a77c1fde6c8e893656fa1cc6561b5",
+        "anchor": "789520575ba2fb0bddb29a17531b1fbc56b25513668a084d580a08a6ab255877",
+        "bitstream": "fe7b5b09e158b16c436c398f737cf8e4cd143b3d7b899a0d7fee0bbf262886cb",
+        "receiver": "fcd1dbe6aeb57d6da30374809db24f74facd3feca0fa7fd0086c30f694630a1c",
+        "normal_encoder": "6b46328938deb9a7e12eaaf74c4496e44087e04f22f2746050d1cd090b0f37da"
+      },
+      "122": {
+        "mirror": "16f2ccbad9fde206b68d34deed219194a690b280779f4db8be7731fad64c632b",
+        "anchor": "789520575ba2fb0bddb29a17531b1fbc56b25513668a084d580a08a6ab255877",
+        "bitstream": "73ce0e594f9b69c7864820dfb3ca280e0acc9fc210ef3199efddaa979b50e399",
+        "receiver": "5df8e6b06fe113d5341dfa60c2f48e8afc93fe94e39a546e0ace4fc9c42a8b90"
+      }
+    },
+    "RA_BQMall_s256_n33_q32": {
+      "82": {
+        "mirror": "c1e4a0d95c8d7f5cd2ce05df0472183ddbc3238beade99c1897a4e7a4e325f1d",
+        "anchor": "2cfc6dc21901425003aa85e42898d640cab7ce09d2d35758c678a4a2aceec6cb",
+        "bitstream": "3286c4a3ff3d517002e3576e7388fd57c34ba5d8340cf2aebc2fadac3838fa7c",
+        "receiver": "24de87dd24abdbbaa5f8ed38e5571df226c71c8502f98b3e4faa988cfa36ec69"
+      },
+      "114": {
+        "mirror": "eb4ce0db8a7cdc233e490b4dc98b8fb6f91fd967ed8bec6455688f0724b1d192",
+        "anchor": "2cfc6dc21901425003aa85e42898d640cab7ce09d2d35758c678a4a2aceec6cb",
+        "bitstream": "fea10ef35c647653c7324e4f38235f03d3043fc8b6db0837071164781f3e17ea",
+        "receiver": "8677a2ba28336aed860ff2b6c9feacb12398e6914130c4cb1ce37e2d45bb915a"
+      },
+      "122": {
+        "mirror": "ca10b9eba41dfc285571a7e34ea97aa874a7e5e376006cac804402563cdb5bab",
+        "anchor": "2cfc6dc21901425003aa85e42898d640cab7ce09d2d35758c678a4a2aceec6cb",
+        "bitstream": "c894d5bd19faf2aeeb8e6a084948d3d0645466fe10d310d0f1b5eac100790790",
+        "receiver": "a1aa34956338fced74727579557c869c9471ac5d11ec27e8375cba86fdaca162"
+      }
+    },
+    "RA_BQMall_s256_n33_q27": {
+      "82": {
+        "mirror": "492020c9d3afdc372fef4ba19684153ccff897ee9082b097a02314f5a45d595a",
+        "anchor": "bbbb66576873e10e26f1416f10367f1c6b07dc1503d1a566a4ad9d7294d18e44",
+        "bitstream": "df34d49293542739a479de8e8f2ab968e8da0fb5497ec4a8e4dec8888518898a",
+        "receiver": "b7d3a18f15a775044bc515405041649018d375f986247a4bfdce82cf36555d93"
+      },
+      "114": {
+        "mirror": "2b726802e5a4988c978a7b0f5cf7dafee197882d32ac5a6af8bfb197f32a78e3",
+        "anchor": "bbbb66576873e10e26f1416f10367f1c6b07dc1503d1a566a4ad9d7294d18e44",
+        "bitstream": "9f408586529fb374bb4e225ad36a88c9a47b2b2e8c71fab998287d9d2b45b8b8",
+        "receiver": "eb33d104e6464d7e0a201e7a4dc8fc0d79c7b488f47e6b86633ee5a2749187a1"
+      },
+      "122": {
+        "mirror": "321d28f212dbe7c25e3f65b458e1289359814889697873bca4ec238e93839f73",
+        "anchor": "bbbb66576873e10e26f1416f10367f1c6b07dc1503d1a566a4ad9d7294d18e44",
+        "bitstream": "930c77669b30240f39ad627fd0a2642568937ceb41f8e58f46ee4de53ee52e29",
+        "receiver": "5b0cba7f753b3447880c4f88e31d50f12f73a3318ab48fa77738e9361e0614cb"
+      }
+    },
+    "RA_BasketballDrill_s192_n33_q37": {
+      "82": {
+        "mirror": "b3333319a00a0f18e1fd24b5fc29747a06d16aa333757cf6a3f668529865018f",
+        "anchor": "706f8112f260e6c263bf3cbc5f867d7dbdc648b78abb9b303e5a852f454635bc",
+        "bitstream": "fee09e71d35fb4c656132fe5659626244f7c8ac1b9102f707964105e28b35a00",
+        "receiver": "c9b914443017fb44cc97f7a00b15a9b412674bffc3fec6dc3a58e3fe9539b6f9"
+      },
+      "114": {
+        "mirror": "75bfe97d28797246d6bead91e84040215e637ad19511013b725d1f1f96770a44",
+        "anchor": "706f8112f260e6c263bf3cbc5f867d7dbdc648b78abb9b303e5a852f454635bc",
+        "bitstream": "62232c9c11e44a0787258ae70fb469e0aa3893c255cec43e6e6d75349dc26bbc",
+        "receiver": "cca805087770c21ec6ed413ad597e41cbb39d2f559c49f78b757a52d1977b467"
+      },
+      "122": {
+        "mirror": "81b7cf10d3e62707a72c309229a2062b4a10b95e33416e4940d73b57a6f3b9b9",
+        "anchor": "706f8112f260e6c263bf3cbc5f867d7dbdc648b78abb9b303e5a852f454635bc",
+        "bitstream": "7f978ab8913836ce1d6784a44689d74ab67b2baa6399e30e78a9d5bd56fddac6",
+        "receiver": "a7a6c0d51ec33bb558d280de6e586b89490c1344209ab4fe74bea8119187135b"
+      }
+    },
+    "RA_PartyScene_s96_n33_q32": {
+      "82": {
+        "mirror": "a2e9e6fee30f3f386378747195318afcc47bdb870e2621dc16b81bd9035f43c0",
+        "anchor": "ae42bd5d42c7d89667a903c52f10e9898cfe8aadc8c7848bb19fa2e4139d0fda",
+        "bitstream": "f1012a335f0b1489b1552019e28552fd79384d0867ceb32fba1c572401252898",
+        "receiver": "63d293c9d4a6a3ce4ba6f44755b439d6f0396b28e889b0ce52334a0041f3c9f8"
+      },
+      "114": {
+        "mirror": "0f14f3291a9edc8d39a8332364ea9079bd167fb16fd922fd58da73dff5dd1a5b",
+        "anchor": "ae42bd5d42c7d89667a903c52f10e9898cfe8aadc8c7848bb19fa2e4139d0fda",
+        "bitstream": "6917659b6b747bf2ba3dba85f4cb466217f486e99d0ca2044465efa608a86a0c",
+        "receiver": "24d7d2ad15741593e4cb282549151cc62ab12f807a669b0fc1facfac3ce8c03b"
+      },
+      "122": {
+        "mirror": "a1a807d6278d8104e77c62d428b0b7823cccfeb08a9516598f1085012a698b64",
+        "anchor": "ae42bd5d42c7d89667a903c52f10e9898cfe8aadc8c7848bb19fa2e4139d0fda",
+        "bitstream": "6f3f95be82ed7fe066d555f350ba7fb373964be0668f438d2414d83f68d6485d",
+        "receiver": "b9a8d0cb1f436fc78d185e751ec87d2ee48be7e528450e4405bf465ac4786d9f"
+      }
+    },
+    "RA_RaceHorsesC_s128_n33_q37": {
+      "82": {
+        "mirror": "7c07a7f420e4f28221f1897eac5954213fde79a77e3ccf546d887fd5c185fc18",
+        "anchor": "3e549f4403af596df0727412c6e4b5d2cf4b8a558f0b1f76fe9d7280c60f5c67",
+        "bitstream": "4371a94a094ecddd23c36d739ca146e9c49f10dd03c26dfaa649897246016d70",
+        "receiver": "a5e58badef4d7266918a01e19d3978be155ce663ef1da4f0112e07c08fc931e8"
+      },
+      "114": {
+        "mirror": "d27cbb38e04b3628d6784a17eb1088a016457a2ca888b3d33d6cf62bf37669f8",
+        "anchor": "3e549f4403af596df0727412c6e4b5d2cf4b8a558f0b1f76fe9d7280c60f5c67",
+        "bitstream": "52cb59f00854a0d90429d13bb3c9e732831e6fbaf37f280d3099a3910d9e02cb",
+        "receiver": "8c30f088ab6894f785cc07105c44923a7800ea2507c5e9dd6d5df27cd83e7a4e"
+      },
+      "122": {
+        "mirror": "bad1b39921c6e83d17541edbc6400a2535c4b40cb36f8d487e3f3448b02dd311",
+        "anchor": "3e549f4403af596df0727412c6e4b5d2cf4b8a558f0b1f76fe9d7280c60f5c67",
+        "bitstream": "ff9e54e25a828f085760c84170afd3ca674088f52d7833e5428d148a695de0fc",
+        "receiver": "58f64bea1729c51914b0ca32908f6b60892546f476514639e1710a2f87586d52"
+      }
+    },
+    "RA_BQMall_s256_n33_q22": {
+      "82": {
+        "mirror": "f624f4f1a783102f6d8810c69540e1ca02f3df7263240bbd346db34df6a9ce2a",
+        "anchor": "79baf754d38852c7a4eeed2e85ef1713e6a8f98989f52d3dc3d2de96bc0a4463",
+        "bitstream": "4df1ddeb2fe60808a8dd461bf0de5fce7be5ef4f4f2754bdcf83eda1bb2246b8",
+        "receiver": "14974c8273a1efbbc177df66dbf58a2e058f7dd7fbc4b916728a931aed469bbc"
+      },
+      "114": {
+        "mirror": "cb7114a6df384676f98d2e99dfe31cb460fe9d73674c2c55aa22376356d11858",
+        "anchor": "79baf754d38852c7a4eeed2e85ef1713e6a8f98989f52d3dc3d2de96bc0a4463",
+        "bitstream": "afc26b0d198ec004c98f6e49dbfadb2723384c3029ddce42bfe32bf39705d31f",
+        "receiver": "71f7c5d62f1bab041e43830127ceff8a04ba791c5dd992125b5ce9486ef56be6"
+      },
+      "122": {
+        "mirror": "e2ba145850d1543525d0c626715c51e7c08f60ffb20e2dc69ce42ab52e5372d4",
+        "anchor": "79baf754d38852c7a4eeed2e85ef1713e6a8f98989f52d3dc3d2de96bc0a4463",
+        "bitstream": "c1c006111b7df50e03731c6289a405b1ec09a4edb6b045dbdc8cc624f8b2d920",
+        "receiver": "b1a6fda08964314aa53d04299a96413dcf2c1026c2966289a3283231718d96f6"
+      }
+    },
+    "RA_RaceHorsesC_s128_n33_q32": {
+      "82": {
+        "mirror": "826b5e0210b8a40cd574dd5193e8a881f0decf52f9077b4e789e455ff4f43e81",
+        "anchor": "a0bd296a0fbeae14c37d796b47fad4c19a22ff7c04e22ca212b16d8429379c0b",
+        "bitstream": "7e7976e7cc15134776e2770b9b438fc1976714d5044d920de05b59bdaef55e41",
+        "receiver": "d9cdae900c11fa8e2797476c6c067c347622b032f4497e46aae4cdc6e5a70188"
+      },
+      "114": {
+        "mirror": "2ae8aa49f2484880b37fd5e43f3c3fd51e12f68f0731a10fa80ea01d5ccba4e0",
+        "anchor": "a0bd296a0fbeae14c37d796b47fad4c19a22ff7c04e22ca212b16d8429379c0b",
+        "bitstream": "2ba17739d0ed0ff7b38119bbaf9e6df915a90f3d1a02f947e13b3e1e5bcd10ef",
+        "receiver": "76db3cb0092ccaed04e5e7708244707addb83dac20c9b1c20f25c2ce9697c0a3"
+      },
+      "122": {
+        "mirror": "60e536b3e2c8079a06f648672f7b8e1b9d71b0ae9a172fec3adfe1e92f175bb9",
+        "anchor": "a0bd296a0fbeae14c37d796b47fad4c19a22ff7c04e22ca212b16d8429379c0b",
+        "bitstream": "0c5b5201f82700a8955cda5526b74e7264ce6f8a9baa4d7c3f653f8884e84862",
+        "receiver": "b987272153be11217600b3e53e914ad4c4c6df36107406b9b6fae9518c9e9462"
+      }
+    },
+    "RA_BasketballDrill_s192_n33_q32": {
+      "82": {
+        "mirror": "5b0aff5173c51fbc980bb64b40095e4ccf56dc3da54e03dcb48ed9a39c2f122d",
+        "anchor": "d5beb84ce081c5a1745807f05308d173fdc90034e7c2cd9092047d98efd7a2ad",
+        "bitstream": "c476f263ac61cc427e65afbd901714ce489f126fd68349adc732507616cdb1a0",
+        "receiver": "b5b0ea219390dd745a5384f284ffba4ed85c8501f73c40750e8b3ce81c79d7af"
+      },
+      "114": {
+        "mirror": "a941c9569fd52f731141728e51ac9e389ec2330dcdd744dc431ae5749f9cf76c",
+        "anchor": "d5beb84ce081c5a1745807f05308d173fdc90034e7c2cd9092047d98efd7a2ad",
+        "bitstream": "6cc67e93bcd95c1ae296af0519828d96437ca2bb72c8dc96df9d1b269bd03ae6",
+        "receiver": "c20035d55115f1e4c43a5b833292e7723fff856e65375389834a84198fc6901e"
+      },
+      "122": {
+        "mirror": "43364a3ac7df85c9ed737a521ab0873b8d9dbcbf24dbd72cfa70c8b3bed42b94",
+        "anchor": "d5beb84ce081c5a1745807f05308d173fdc90034e7c2cd9092047d98efd7a2ad",
+        "bitstream": "3222f7c55f03d185b236d3d8a4c616d54cdf6c2526b33dfdb7cdbc5745b09e8d",
+        "receiver": "c2c4b9adc611ea884a16a3b009b1562346c1c0747d686f5b79a519254a334510"
+      }
+    }
+  },
+  "checked": "events=184502 level=-6735664 total=-23625470",
+  "proof": "1a96e3fe3e66081be3f5b70fa77011ea43eef1a8f262b5b5ac27e332cebcc9c5",
+  "checker": "192df0b1e3fcb4a54bbd3b4f51d948497732755e03531f6023bcae20b3371ad9",
+  "native": "4f90ecc0c3f40f9180e8cd6c20fa50b3d52d44c953fd1ad8fcd175e3000e38d3",
+  "observer": "5895f063963d332fda4680cb3e66343a60c0edc30812a9eab720af51a93821ba",
+  "preimplementation": [
+    "fb14d0f718a51b22b9c2c3131e4f9e4b4eb7dd6ce0e4093919d3f1244412c298",
+    "07623418def001cb41f46bdc3b35a62524d0d6263a4c7ddf70a2c29caa935a85"
+  ],
+  "mean_abs_error_pp": 0.005390855313517033,
+  "max_abs_error_pp": 0.021918599861615637,
+  "scope": "Recoded Current at fixed decisions and validated decodes. Normal encoder matches marked explicitly.",
+  "integrals": "shared_quality_PCHIP_curves=18",
+  "exact": "018b98dee264e51aeac0e8aeba0b13154fc72e815cd3fa857027e2911d7f56aa"
+}

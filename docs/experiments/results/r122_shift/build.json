@@ -1,0 +1,84 @@
+{
+  "revision": "9c0cc4071b5675d74dc1a7040b62d97894d43edb",
+  "base": "ebe9fa1c1300bdfef39165a0980312919c74a628",
+  "patch_sha256": "5bd6aa6d7c091d65dbcb270e68d351effbaff6b1317a60d609884d69f10e1c60",
+  "verified_tree": "efd5ab87406432684431321bf4034f0240166ff5",
+  "prior": "e987716fa9713543cf3918e96c5ca638e9928394",
+  "source_files": [
+    "source/Lib/CommonLib/ContextModelling.h",
+    "source/Lib/CommonLib/SequenceParameterSet.h",
+    "source/Lib/CommonLib/TsBracketHistory.h",
+    "source/Lib/CommonLib/TsBracketMass.h",
+    "source/Lib/CommonLib/TsBracketOdds.h",
+    "source/Lib/CommonLib/TsCausalGate.h",
+    "source/Lib/CommonLib/TsExposure.h",
+    "source/Lib/CommonLib/TsGroupOdds.h",
+    "source/Lib/CommonLib/TsPrefixScore.h",
+    "source/Lib/CommonLib/TsRankBounds.h",
+    "source/Lib/CommonLib/TsSuffixOdds.h",
+    "source/Lib/CommonLib/TsTemporal.h",
+    "source/Lib/CommonLib/TsTemporalEvidence.h",
+    "source/Lib/CommonLib/TsTemporalHistory.h",
+    "source/Lib/CommonLib/TsTemporalOnline.h",
+    "source/Lib/CommonLib/TypeDef.h",
+    "source/Lib/DecoderLib/CABACReader.cpp",
+    "source/Lib/DecoderLib/DecSlice.cpp",
+    "source/Lib/DecoderLib/DecSlice.h",
+    "source/Lib/DecoderLib/VLCReader.cpp",
+    "source/Lib/EncoderLib/CABACWriter.cpp",
+    "source/Lib/EncoderLib/EncLib.cpp",
+    "source/Lib/EncoderLib/EncSlice.cpp",
+    "source/Lib/EncoderLib/EncSlice.h",
+    "source/Lib/EncoderLib/VLCWriter.cpp"
+  ],
+  "native": {
+    "revision": "9c0cc4071b5675d74dc1a7040b62d97894d43edb",
+    "tree": "efd5ab87406432684431321bf4034f0240166ff5",
+    "programs": {
+      "EncoderApp": "24ca825b807811ff4bf619898abc9d02d997cf2526362b96e451d4d4807d4382",
+      "DecoderApp": "e8ea1aa38d6e0f83c23af8b5d31bec1de19b92ff22cde5c6203057acb2f77aeb"
+    },
+    "audit": false,
+    "cmake_cache": "cdbfdee4cfc426e484a44a52fa034734ab45e6b3663def5ff2504477add7014f",
+    "temporal": "f4914e1028dcdacab6045a064c6785c42e707f508296ebb5c8fd96d5152a5ad9",
+    "masses": "213bb13616d1c3e587573d93ad6e5ced98568a65fab3ed0fb4149f369d8fcc55",
+    "script": "b3401e354a73b723469b1b07e8b67724709a92e8288eb783d1295b99d1850f97"
+  },
+  "observed_writer": {
+    "revision": "9c0cc4071b5675d74dc1a7040b62d97894d43edb",
+    "tree": "efd5ab87406432684431321bf4034f0240166ff5",
+    "programs": {
+      "EncoderApp": "28de94ee3e4c7537e3f18bc1d5000e4c713b72758553e93195d089987549a22d",
+      "DecoderApp": "e8ea1aa38d6e0f83c23af8b5d31bec1de19b92ff22cde5c6203057acb2f77aeb"
+    },
+    "audit": true,
+    "cmake_cache": "cdbfdee4cfc426e484a44a52fa034734ab45e6b3663def5ff2504477add7014f",
+    "temporal": "f4914e1028dcdacab6045a064c6785c42e707f508296ebb5c8fd96d5152a5ad9",
+    "masses": "213bb13616d1c3e587573d93ad6e5ced98568a65fab3ed0fb4149f369d8fcc55",
+    "script": "b3401e354a73b723469b1b07e8b67724709a92e8288eb783d1295b99d1850f97"
+  },
+  "mirror": "fc16600ec4ff8dafdb6bc58a50ae56b7823509e1b6b66bdb4d66fbf59034e6d6",
+  "program_inputs": "5895f063963d332fda4680cb3e66343a60c0edc30812a9eab720af51a93821ba",
+  "commands": [
+    "taskset -c 4,6 nice -n 10 cmake -S . -B build/r122-cf3b -DCMAKE_BUILD_TYPE=Release -DNX2_TOPLEVEL_OUTPUT_DIRS=OFF -DNX2_ENABLE_LINK_TIME_OPT=OFF -DCMAKE_CXX_FLAGS=-DJVET_BJUT_TS_R122=1 >runs/ts_r122/configure-cf3b.log 2>&1 || { tail -30 runs/ts_r122/configure-cf3b.log; exit 1; }",
+    "taskset -c 4,6 nice -n 10 cmake --build build/r122-cf3b --target DecoderApp EncoderApp --parallel 1 >runs/ts_r122/build-cf3b.log 2>&1 || { tail -25 runs/ts_r122/build-cf3b.log; exit 1; }",
+    "taskset -c 4 nice -n 10 python3 -B scripts/ts_r85_j.py --revision 9c0cc4071b5675d74dc1a7040b62d97894d43edb --build build/r122-cf3b --dest runs/ts_r122/native",
+    "taskset -c 4 nice -n 10 python3 -B scripts/ts_r122_observe.py --base build/r122-cf3b",
+    "taskset -c 4 nice -n 10 python3 -B scripts/ts_r85_j.py --revision 9c0cc4071b5675d74dc1a7040b62d97894d43edb --build build/r122-cf3b --dest runs/ts_r122/observed_writer --audit --exposure"
+  ],
+  "specs": {
+    "RootSupport": "17abad69b3df0dda840d37dfb3408620e2b779dfca674f8201a47c08d6a0805e",
+    "ConditionalSupport": "6bce8825f509e3dcfd41135d35dd8d360bf5d58f3da0d311d8788cd99e3687f8",
+    "ExposureShift": "f1fc9405189659e836a8c080df34bd55b3e51a11bfd1cd777f28c52600786019"
+  },
+  "tests": ".............................................\n----------------------------------------------------------------------\nRan 45 tests in 0.084s\n\nOK\n",
+  "lean": "\u26a0 [145/234] Replayed TSPred.ComponentSupport\nwarning: TSPred/ComponentSupport.lean:39:35: This simp argument is unused:\n  late\n\nHint: Omit it from the simp argument list.\n  [apply] simp [same, one]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n\u2714 [232/234] Built TSPred (312ms)\nBuild completed successfully (234 jobs).\n",
+  "axioms": [
+    "'TSPred.ExposureShift.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.ExposureShift.nuisance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.ExposureShift.zeroSlope' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.ExposureShift.legal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'TSPred.ConditionalSupport.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "mode": "R122 alone enables all prerequisites. Reordered pictures use SPS 122. Non-reordered streams use R82. Control mode 0."
+}
