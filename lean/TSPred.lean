@@ -108,3 +108,4 @@ public import TSPred.EdgeRemainder
 public import TSPred.NearResidual
 public import TSPred.CenteredNear
 public import TSPred.TSSelection
+public import TSPred.ModeSelection

@@ -29,7 +29,7 @@ from ts_r118_build import WORK
 ARMS=('raw','common','area','luma','chroma')
 
 
-def histogram(data):
+def histogram(data,cell=None):
     out=defaultdict(lambda:[0,0])
     for e in records(data):
         poc,c,joint,w,h,lw,lh,bits,enabled,cbf,sbt,bdpcm,f,intra,slice_i,disabled,j,y,q,cost=e
@@ -38,7 +38,9 @@ def histogram(data):
                 enabled==cbf==1 and sbt==bdpcm==0 and 0<=j<512 and 0<=q<512 and
                 y in (0,1) and cost==PRICE[q][y]-PRICE[j][y]):
             raise ValueError('invalid selection record')
-        out[f,lw+lh+1,j][y]+=1
+        k=lw+lh if cell is None else cell(e)
+        if not 0<=k<11:raise ValueError('out of table')
+        out[f,k+1,j][y]+=1
     return out
 
 
@@ -57,12 +59,12 @@ def mapped(model,arm,f,k,j):
     return project(pair,j)
 
 
-def table(model,arm):
-    return ''.join(' '.join(str(mapped(model,arm,f,k,j)) for j in range(512))+'\n'
+def table(model,arm,project_row=mapped):
+    return ''.join(' '.join(str(project_row(model,arm,f,k,j)) for j in range(512))+'\n'
                    for f in range(2) for k in range(11))
 
 
-def sample(name,work,arm='raw',model=None):
+def sample(name,work,arm='raw',model=None,*,cell=None,project_row=mapped):
     if GROUPS[name.split('_')[1]] not in ('B','C'):raise ValueError('local RA B/C only')
     m,origin,sig,pics,rd=paired(name,'reference')
     record,base=verify(R114/'fixed/v114'/name)
@@ -73,7 +75,7 @@ def sample(name,work,arm='raw',model=None):
     if list(rd)!=list(bits):raise ValueError('unexpected POC order')
     exe=work/'mirror/DecoderApp'
     if sha(exe)!=load(exe.parent/'identity.json')[str(exe)]:raise ValueError('binary mismatch')
-    tab=table(model,arm)
+    tab=table(model,arm,project_row)
     inputs=dict(source=sha(base.parent/'ok.json'),program=sha(exe),arm=arm,table=sha256(tab.encode()).hexdigest())
     dest=work/arm/name
     dest.mkdir(exist_ok=True,parents=True)
@@ -93,7 +95,7 @@ def sample(name,work,arm='raw',model=None):
             if check_log(out/'reader.log',len(rd),True,True)[0]!=pics:raise ValueError('changed images')
             lines=(path/'trace.log').read_text().splitlines()
             payload=''.join(line[5:]+'\n' for line in lines if line.startswith('R118 '))
-            histogram(payload)
+            histogram(payload,cell)
             amount=sum((1 if t[1]==28 else -1)*t[5] for t in (list(map(int,x.split()[1:]))
                    for x in lines if x.startswith('R78_P ')))
             if amount!=sum(r[-1] for r in records(payload)):raise ValueError('Q15 mismatch')
@@ -110,10 +112,10 @@ def sample(name,work,arm='raw',model=None):
     receipt,folder=verify(dest)
     if inputs!=receipt['inputs']:raise ValueError('different input')
     payload=gzip.decompress((folder/'events.gz').read_bytes()).decode()
-    h=histogram(payload)
+    h=histogram(payload,cell)
     total=Counter(events=0,hits=0,changed=0,base_q15=0,delta_q15=0,good=0,bad=0)
     for (f,k,j),(z,o) in h.items():
-        q=mapped(model,arm,f,k-1,j)
+        q=project_row(model,arm,f,k-1,j)
         for y,n in enumerate((z,o)):
             d=PRICE[q][y]-PRICE[j][y]
             total.update(events=n,hits=n*y,changed=n*int(j!=q),base_q15=n*PRICE[j][y],
