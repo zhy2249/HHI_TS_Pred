@@ -53,7 +53,7 @@ struct PatternLoss
 #if JVET_BJUT_TS_R72
     if(useRelative)return TsRelativeSign::classify(cost,start,length,f,std::min(2,floorLog2(length)-1),bestPattern,TsSignMarginFast::checking());
 #else
-    (void)useRelative;(void)bestPattern;
+    (void)useRelative;
 #endif
 #if JVET_BJUT_TS_R56
     const auto &shape=TsSignMarginFast::shapes[f][std::min(2,floorLog2(length)-1)];
@@ -61,9 +61,12 @@ struct PatternLoss
 #else
     (void)f;
 #endif
-    const auto lo=cost.begin()+start,mid=lo+length/2,end=lo+length;
-    const unsigned a=*std::min_element(lo,mid),b=*std::min_element(mid,end);
-    const unsigned lower=std::min(a,b),higher=std::max(a,b);
+    // Both callers already selected the minimum packed (cost, pattern)
+    // in this prefix. Only the opposite sign's half still needs a scan.
+    const unsigned half = length / 2;
+    const auto opposite = cost.begin() + (bestPattern < start + half ? start + half : start);
+    const unsigned lower = cost[bestPattern];
+    const unsigned higher = *std::min_element(opposite, opposite + half);
     const unsigned l=lower>>SIGN_PRED_MAX_NUM,h=higher>>SIGN_PRED_MAX_NUM;
     const uint64_t gap=h-l;
     const unsigned scaled=bucket(2*(last-first)*gap,h+l+2)/4;

@@ -3,7 +3,6 @@
 #include "TsTemporalEvidence.h"
 #include <array>
 #include <cstdint>
-#include <limits>
 namespace TsTemporalOnline
 {
 constexpr std::array<int,7> shifts={0,-32,32,-64,64,-128,128};
@@ -32,13 +31,27 @@ struct Prices : private ProbModelTables
     return all[row];
   }
 };
+// 25 bits of Q15 evidence in steps of 1/128 bit, rounded as in the
+// original predictor. The last half-step below the cutoff still has mass 1.
+inline constexpr unsigned massCutoff = 25 * 32768;
+constexpr auto makeMassTable()
+{
+  std::array<uint32_t, massCutoff / 256 + 1> values{};
+  for (unsigned index = 0; index < values.size(); ++index)
+  {
+    const unsigned octave = (index + 127) / 128;
+    const unsigned m = TsTemporalEvidence::mantissa[(128 - index % 128) % 128];
+    values[index] = octave ? (m + (1u << (octave - 1))) >> octave : m;
+  }
+  return values;
+}
+inline constexpr auto massTable = makeMassTable();
+
 inline unsigned mass(int64_t best,int64_t value)
 {
-  constexpr unsigned cutoff=25*32768;
-  if(value<=std::numeric_limits<int64_t>::max()-cutoff && best>=value+cutoff)return 0;
-  const unsigned index=unsigned(best-value+128)/256,octave=(index+127)/128;
-  const unsigned m=TsTemporalEvidence::mantissa[(128-index%128)%128];
-  return octave?(m+(1u<<(octave-1)))>>octave:m;
+  // best >= value. Unsigned subtraction handles the full signed score range.
+  const uint64_t gap = uint64_t(best) - uint64_t(value);
+  return gap >= massCutoff ? 0 : massTable[(gap + 128) / 256];
 }
 inline unsigned forecast(const Bank &bank,const Lookup &t)
 {
