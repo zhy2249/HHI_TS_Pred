@@ -1,0 +1,152 @@
+{
+  "training": [
+    "RA_BQMall_s256_n33_q32",
+    "RA_BasketballDrill_s192_n33_q37"
+  ],
+  "centered": true,
+  "model": {
+    "masses": [
+      [
+        33622,
+        25988
+      ],
+      [
+        405049,
+        421985
+      ],
+      [
+        1794302,
+        2040421
+      ]
+    ],
+    "pools": [
+      [
+        33622,
+        25988
+      ],
+      [
+        405049,
+        421985
+      ],
+      [
+        1794302,
+        2040421
+      ]
+    ],
+    "common": [
+      2232973,
+      2488394
+    ]
+  },
+  "individual": [
+    {
+      "masses": [
+        [
+          19388,
+          11603
+        ],
+        [
+          190342,
+          188705
+        ],
+        [
+          750549,
+          842426
+        ]
+      ],
+      "pools": [
+        [
+          19388,
+          11603
+        ],
+        [
+          190342,
+          188705
+        ],
+        [
+          750549,
+          842426
+        ]
+      ],
+      "common": [
+        960279,
+        1042734
+      ]
+    },
+    {
+      "masses": [
+        [
+          14746,
+          14897
+        ],
+        [
+          215219,
+          233792
+        ],
+        [
+          1044265,
+          1198507
+        ]
+      ],
+      "pools": [
+        [
+          14746,
+          14897
+        ],
+        [
+          215219,
+          233792
+        ],
+        [
+          1044265,
+          1198507
+        ]
+      ],
+      "common": [
+        1274230,
+        1447196
+      ]
+    }
+  ],
+  "sources": {
+    "RA_BQMall_s256_n33_q32": {
+      "edge": "12a2f6cb99323d6556d56ce77ff15240e1364d8150564df8ae45040c050b1d13",
+      "states": "81f628f089481990e941a3f2e70f63ef184c5bcd2de3b2c84b2be70d89dfc611",
+      "r114": "d37c48c53959d9b41dd71b356da4738307e4b6529bf92ef420bd7f6461c13626"
+    },
+    "RA_BasketballDrill_s192_n33_q37": {
+      "edge": "7c3ca7b59cd4de8aae8217ad2a24f0f5c28f008ce2f609330b93eb6af7268990",
+      "states": "303aad18bc7017dabff1738e47b96cc0955f04c729b2f1516ede2f8f63a33a6a",
+      "r114": "1bbb73baa3625eb8a15b8496129c4ce021075bd20f575f05582af45172a87460"
+    },
+    "RA_BQMall_s256_n33_q37": {
+      "edge": "b08aa8fd654c17ab67c6829a1c5efbc101bdee1448d103d5f01817d06f031756",
+      "states": "a44124f59a38a3e4659d6d678f79c165605d12dcf631f07e807f8ab6a7f71dc5",
+      "r114": "26d1aa753a7c5bbc7350cdb1efa2c35f0e165583ca566162bc6cfd69aac79d62"
+    },
+    "RA_BQMall_s256_n33_q27": {
+      "edge": "038a8207bf922d8d7e8aea4fe916badd4473599a0d256017d96512616c4ecbc4",
+      "states": "11bd452a6849a7c09246e4670a7885c635df014719a60cb03476f2dc4686d490",
+      "r114": "088c94fd0f23807d9a7d803a245956a9a3cb1349212409f8e124c7994ccce5eb"
+    },
+    "RA_PartyScene_s96_n33_q32": {
+      "edge": "c956e1eccc9ca6a4a2c77ebcdcaf2cca5b7c489cd883dad0ba5298d1a52aa417",
+      "states": "86d1aef72c8f18b7a49689ea91fecfb9c194ad16eac005d02d02ac73449f5c94",
+      "r114": "199e87c9e6e12b2ac515af3019f54a4acd58a26ebf467411baddeb16df82b650"
+    },
+    "RA_RaceHorsesC_s128_n33_q37": {
+      "edge": "c9c66f8bc7b63a761292f7ad7531a454f14c1d14170c13ec5df5f6c5353b950c",
+      "states": "70a436d5ed0291d92a0c53f013d3ba5332de329761eb54d26b47c6f937cbd8d0",
+      "r114": "7e340c9436a341675d76250868a27916523e405fde3ddee0b05029d67be56610"
+    },
+    "RA_BQMall_s256_n33_q22": {
+      "edge": "fe8a75e415bd78f4b2379faad8d0b56805b4ee46c7b15bd5d8f8b68267f59324",
+      "states": "671b099ebafac9c1e6e15aa2f85f7df247eeeb4d0147225426593cdd0be975a6",
+      "r114": "32f6d3ae1eea84eb7a4379d99c9b9a468834682151f03efade8b017ac568fdf2"
+    }
+  },
+  "checked": "events=101528 common=635716 ordered=-2073653",
+  "witness": "ffcd7450314e46a8d6d2c337f961d0781d9dab3104ac12a523739a0915886737",
+  "checker": "ef6ca559604d568a08231984967ddaa8ce11e2258b15a2694c49105c9b8f4a97",
+  "scope": "conditional event prices over unchanged R114 decisions; no packet-size inference"
+}

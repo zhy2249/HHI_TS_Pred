@@ -20,7 +20,7 @@
 | [LBeu](../../scripts/HHI测试cfg/LBeu/ConfigLB.ini) | 每次独立编码 32 帧，优先 C/E | 正式 B/C/E 共 12 条序列，按序列等权，即 `(5B + 4C + 3E) / 12` |
 | [RAeu](../../scripts/HHI测试cfg/RAeu/ConfigRA.ini) | 33 或 65 帧分别报告，首帧加 1 或 2 个完整的 [32 帧 GOP](../../scripts/HHI测试cfg/RAeu/cfg/encoder_randomaccess_nx2High.cfg)，优先 C、辅测 B、不跑 A | 正式 A/B/C 共 15 条序列，沿用序列等权，即 `(6A + 5B + 4C) / 15` |
 
-本地只汇总实际完成的同类样本，完整组缺任何序列时正式均值留空。[当前逐序列覆盖表](results/r109_contrast/panel_c6/coverage.csv) · [类别和范围检查](../../scripts/ts_target_scope.py) · [重算脚本](../../scripts/ts_panel_gap.py)。固定开发数据拟合的旧参数原样保留，不把诊断点的历史均值作为目标依据。新增推导优先验证 C 类实际 J 和独立 B 类复核，报告未覆盖范围。
+本地只汇总实际完成的同类样本，完整组缺任何序列时正式均值留空。[当前逐序列覆盖表](results/r114_budget/panel_c7/coverage.csv) · [类别和范围检查](../../scripts/ts_target_scope.py) · [重算脚本](../../scripts/ts_panel_gap.py)。固定开发数据拟合的旧参数原样保留，不把诊断点的历史均值作为目标依据。新增推导优先验证 C 类实际 J 和独立 B 类复核，报告未覆盖范围。
 
 继续以 Lean 推导和实际编码的配对 J 为主要迭代依据，优先解码端方法，尽量避免额外 RDOQ。用短帧编解码检查同步、码率、失真和复杂度。可选取同一序列的多个起点，开发与复核窗口分开。各版本配对时固定序列、起点、帧数、QP 和配置，核对实际图像数及 RA 参考结构。
 
@@ -29,6 +29,10 @@
 交付时报告各分量、逐序列退化、覆盖率、上下文和编码决策变化，以及两端耗时。编码、解码时间通常分别低于相同条件下 Current 的 101%，显著且稳定的额外收益可单列复杂度权衡。短帧观测和全帧预测分开标注。[R82 四条 32 帧曲线](results/r82_target/four_curves/curves.csv) 的 −0.15175% 只代表该子集，不能替代全组 `L₀` 或全帧实测。
 
 ## 当前研究分支
+
+最新双端候选 [R114](TS_Predictor_R112_R117_C.md) 在 `e987716`。工作树的 `runs/ts_r114/R114-source.patch` 从冻结 R82 快版应用后与编译源码树相同。默认版本仍为 R82。BQMall 四点组和 LB RaceHorsesC QP22 已签收。可计入 RA 1/15、LB 5/12。R114 正常写端在 BQMall QP37 相对 R109 少 8 位，搜索记录相同。R115 至 R117 仅为诊断。
+
+复核指令为 `python3 -B scripts/ts_r114_j.py RA_BQMall_s256_n33_q37 --out docs/experiments/results/r114_budget/writer_c37`。先核对 `python3 -B scripts/ts_short_status.py` 的真实进程，按启动期读 `--boot current`。本机上次断开前只有一个正在写入的镜像，没有 OOM 记录，原因未确认。[负载记录](results/r114_budget/restart_b31b.json)。新的 B 类 Cactus 常规检查点间隔为 1200 秒，C 类仍为 1000 秒。非插桩计时不跨启动期拼接。
 
 2026-12-13，[R109 的双端源码和起用方式](TS_Predictor_R107_R111_Rank.md) 见 `d78c128`，补丁 `runs/ts_r109/R109-source.patch` 以 `ebe9fa1` 为起点。宏默认仍为 R82。R109 相对 Current 有两条 D 类四点曲线，BQMall C 类 QP27、22 与 LB RaceHorsesC QP22 按独立短窗补充，先检查签收状态和运行中的真实 PID。未完成 LB Cactus 正常 R82 的另一路复核，保留其独立进程快照。新旧时耗分开记录。不要恢复旧全帧。
 

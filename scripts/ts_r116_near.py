@@ -45,11 +45,14 @@ def train(seq):
     return m
 
 
-def evaluate(name,events,model,fp):
+def evaluate(name,events,model,fp,centered=False):
     by=defaultdict(Counter)
     print(3,int(name in TRAIN),file=fp)
     for l,t,k,j,b,g in events:
-        q=project(model['pools'][g-1],j) if g else j
+        m=model['pools'][g-1] if g else [1,1]
+        if centered:
+            m=[m[0]*model['common'][1],m[1]*model['common'][0]]
+        q=project(m,j) if g else j
         common=project(model['common'],j) if g else j
         d=PRICE[q][b]-PRICE[j][b]
         f=PRICE[common][b]-PRICE[j][b]
@@ -71,6 +74,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('names',nargs='+')
     p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--centered',action='store_true',help='R117: divide out the common fitted odds')
     a=p.parse_args()
     data={n:trace(n) for n in dict.fromkeys([*TRAIN,*a.names])}
     model=train([data[n][0] for n in TRAIN])
@@ -79,12 +83,13 @@ if __name__=='__main__':
     with tempfile.TemporaryDirectory(dir=WORK) as td:
         f=Path(td)/'ledger'
         with f.open('x') as fp:
+            if a.centered:print(5,file=fp)
             den=math.lcm(*(u+v for u,v in model['pools']))
             print(0,den,file=fp)
             for (x,y),(u,v) in zip(model['masses'],model['pools'],strict=True):print(1,x,y,den*u//(u+v),u,v,file=fp)
             for x,y in PRICE:print(2,x,y,file=fp)
             for name,(events,source) in data.items():
-                row,group=evaluate(name,events,model,fp)
+                row,group=evaluate(name,events,model,fp,a.centered)
                 rows.append(row);cells.extend(group)
         result=subprocess.check_output(['lake','env','lean','--run','CheckNearResidual.lean',str(f)],
                                       cwd=ROOT/'lean',text=True).strip()
@@ -93,7 +98,7 @@ if __name__=='__main__':
         proof=sha(f)
     a.out.mkdir(exist_ok=True,parents=True)
     write_csv(a.out/'points.csv',rows);write_csv(a.out/'cells.csv',cells)
-    publish_text(a.out/'identity.json',json.dumps(dict(training=TRAIN,model=model,individual=[train([data[n][0]]) for n in TRAIN],
+    publish_text(a.out/'identity.json',json.dumps(dict(training=TRAIN,centered=a.centered,model=model,individual=[train([data[n][0]]) for n in TRAIN],
         sources={n:d[1] for n,d in data.items()},checked=result,witness=proof,checker=sha(ROOT/'lean/CheckNearResidual.lean'),
         scope='conditional event prices over unchanged R114 decisions; no packet-size inference'),indent=2)+'\n')
     print(result)

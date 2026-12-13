@@ -5,6 +5,10 @@
 
 仅数值查询见 [实验结果台账](TS_Predictor_Results_Ledger.md) 和 [逐序列/逐 QP 明细](results/README.md)：记录码率、PSNR 与 BD-rate，不含分析。
 
+## 2026-12-13 R112 至 R117
+
+在 C 类中，R114 通过按时间层及概率校正方向累计证据，降低了 RaceHorsesC 的双参考预测偏差。BQMall 33 帧四点结果 −0.09600%，同起点 LB R82 为 −0.11483%。BQMall QP37 正常编码 924 个 CTU，原搜索不变，最终分数费下降 2.011 位，实发减少 8 位。R115 至 R117 只用 C 类拟合和核验。R117 在 7 窗固定头少用 80 位，两个 QP37 窗各多用 8 位，尚未部署。[推导和控制](TS_Predictor_R112_R117_C.md) · [覆盖率](results/r114_budget/panel_c7/coverage.csv)
+
 ## 2026-12-13 验收类别修订
 
 用户指定 D 只作参考。正式 RA 为 A/B/C，本地短测跳过 A、重点 C、辅测 B。正式 LB 为 B/C/E，本地优先 C/E。历史两条 D 类曲线和 C/D 混合计时均不计入当前验收。旧的 −0.12956% 条件值撤回，旧推算原始表保留在本地 runs/ts_r109/legacy_panel17_cd。切换口径时可计入完整曲线的 RA 序列为 0，LB 为 4。缺失序列不补值。R114 已独立复核 6 个 C 类 33 帧点，与 R109 比较有 4 个减少、2 个持平。C/E 的旧 LB 27 个短窗接收一致。[新表](results/r114_budget/panel_c6/coverage.csv)

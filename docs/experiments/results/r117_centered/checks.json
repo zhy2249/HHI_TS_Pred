@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "EdgeRemainder": {
+      "sha": "1dc5641cd0d438e54652b6c806d2d994a544dccdf18a16db5c011af7d15f64e1",
+      "exit": 0
+    },
+    "NearResidual": {
+      "sha": "87902b2b719a5e6b4a320c15af0d5c6cfdabdb3178435463bf2b754c2f51382a",
+      "exit": 0
+    },
+    "CenteredNear": {
+      "sha": "2a7264054eecd8f5903da44242e96f19d468342576b822e7526f6b63700fa1d5",
+      "exit": 0
+    },
+    "LayerReset": {
+      "sha": "2737f46027031afdd8fb387b1e843e815c2c2bf9371b78f6873fb23637cce2a6",
+      "exit": 0
+    },
+    "PanelGap": {
+      "sha": "0ee8376bb04c878e4cfe1644b1d29348babd4eadc2713642829ccac43f177ab7",
+      "exit": 0
+    }
+  },
+  "build": "4c70a1160568ffdff364e2df84e4bc867a3c98b86fba68f2f25e48ed841dee0f",
+  "cases": 7,
+  "pairs": 28,
+  "arms": {
+    "R115": {
+      "prices": "4551027a0caf310f02b52d23e273ce74ad09ba7622766cfd1f668aabb9ce9047",
+      "charge_q15": -811787,
+      "bits": -24
+    },
+    "common": {
+      "prices": "8132b71dca8c199463086f5a40f5cf377d38418577b0c0bff0d464202d72ab6a",
+      "charge_q15": 635716,
+      "bits": 32
+    },
+    "R116": {
+      "prices": "8132b71dca8c199463086f5a40f5cf377d38418577b0c0bff0d464202d72ab6a",
+      "charge_q15": -1478973,
+      "bits": -32
+    },
+    "R117": {
+      "prices": "519e7870f2ccba17d45d0e8f4f39292df5ab8b5b96770b661640e02aa564089d",
+      "charge_q15": -2073653,
+      "bits": -80
+    }
+  }
+}

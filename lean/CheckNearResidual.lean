@@ -1,4 +1,4 @@
-import TSPred.NearResidual
+import TSPred.CenteredNear
 open TSPred.NearResidual TSPred.SuffixPool
 open TSPred.BracketOdds (Mass seed tilt)
 
@@ -14,6 +14,7 @@ def main (args : List String) : IO Unit := do
   let mut cost:Int:=0
   let mut flat:Int:=0
   let mut all:Mass:=⟨0,0⟩
+  let mut contrast:=false
   let input ← IO.FS.Handle.mk file .read
   repeat
     let line ← input.getLine
@@ -30,11 +31,15 @@ def main (args : List String) : IO Unit := do
       masses:=masses.push ⟨u.toNat,v.toNat⟩
     | [2,x,y] => prices:=prices.push (x,y)
     | [3,label] => dev:=label=1
+    | [5] => contrast:=true
     | [4,l,t,k,j,b,g,q,c] =>
       unless -1≤l && l<4 && -1≤t && t<4 && 0≤k && k≤2 && 0≤j && j<512 &&
           (b=0 || b=1) && masses.size=3 && prices.size=512 do throw <| IO.userError "inputs"
       let z:=group l t k.toNat
-      let alt:=if z=0 then j.toNat else tilt masses[z-1]! j.toNat
+      let m:=if z=0 then seed else masses[z-1]!
+      let useMass:=if contrast then TSPred.CenteredNear.remove m all else m
+      unless useMass.up<2^43 && useMass.down<2^43 do throw <| IO.userError "mass overflow"
+      let alt:=if z=0 then j.toNat else tilt useMass j.toNat
       let shared:=if z=0 then j.toNat else tilt all j.toNat
       unless z=g && alt=q && shared=c && alt<512 && shared<512 do throw <| IO.userError "row"
       let price (v : Nat) := if b=0 then prices[v]!.1 else prices[v]!.2

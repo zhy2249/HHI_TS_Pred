@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [最新序列覆盖](r114_budget/panel_c7/coverage.csv) · [C 类曲线](r114_budget/c7/curves.csv) · [LB 新增四点](r114_budget/lb_c5/curves.csv) · [R114 正常写端 J](r114_budget/writer_c37/identity.json) · [R115 至 R117 诊断费用](r117_centered/wire_c7/arms.csv)
+
 **验收范围**　RA 正式 A/B/C，当前以 C 为主并补 B。LB 正式 B/C/E，当前以 C/E 为主。D 只保留原始研究参考。旧文档中任何含 D 的汇总均不作当前均值。
 
 - [当前覆盖表](r114_budget/panel_c6/coverage.csv) · [C 类 R109](r109_contrast/c6/points.csv) · [C 类 R114](r114_budget/c6/points.csv) · [C/E 兼容性](r114_budget/lb_ce/read.csv)

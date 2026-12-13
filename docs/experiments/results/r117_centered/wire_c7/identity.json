@@ -1,0 +1,8 @@
+{
+  "training": [
+    "RA_BQMall_s256_n33_q32",
+    "RA_BasketballDrill_s192_n33_q37"
+  ],
+  "program": "0c372be23be3942d2775505aee95963f379ac55fd37493940b4368ce57d9af07",
+  "scope": "matched R114 CABAC control, R114 header, counterfactual bytes only"
+}
