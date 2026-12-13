@@ -1,0 +1,17 @@
+{
+  "encoder": "cc4d1ec5238d72fff91d69bcfa168aa4d91449c5a152586d3c2dc58e67d5e215",
+  "decoder": "a7a1da860ce71cc576ac27d042f462c4ae1032ba3a8f6249480c7a40222ca2ba",
+  "reference": "3f2f47f6ec9e6ec2d2b5307ca9f6ac5b17248d86e4c98ebe3d5470012a1f6983",
+  "normal_stream": "c41e92c4acfdc569e913702095c9809b1634d0db0ad78f3c870397cfae0834a1",
+  "name": "BQSquare_s96_q27",
+  "normal_bytes": 42656,
+  "matched_native_bits_and_hex_psnr": 32,
+  "matched_decode_md5": 32,
+  "baseline_stream_sha256": "c41e92c4acfdc569e913702095c9809b1634d0db0ad78f3c870397cfae0834a1",
+  "original_encoder_sha256": "23615afa74e5f5e7ed3c19014274958fda35c7cdd582fcdb68058eca4eff4c46",
+  "plan": "5abf3f9b0be8f29a403b7459fca9b946b4c246bef02d91094f58f962fd26adce",
+  "logs": {
+    "encode": "bfcabcc8505b0716535cb85c727847592a1a20ce592a0972dc651c5453894021",
+    "decode": "f0af1e10d0a7445016dcf2ea6aa8bb2eb33152976620098e2d0c8b36b614afa3"
+  }
+}

@@ -1,6 +1,7 @@
 # 实验文档索引
 
 - [持续研究、重训练锚点与恢复入口](TS_Decoder_RD_Recovery.md)
+- [R82 解码加速、相同码流复核和配套 Current 计时](TS_Predictor_R82_Decoder_Speed.md)
 - [R80 前图同位置的 TS 幅度和语法秩](TS_Predictor_R80_Temporal_Rank.md)
 - [R81 两幅参考图上的非零支撑转移](TS_Predictor_R81_Support_Transition.md)
 - [R82 真实当期支撑与双参考配对](TS_Predictor_R82_Support_Target.md)

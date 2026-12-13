@@ -1,0 +1,67 @@
+{
+  "linux_boots": [
+    "5bc09c56-6f3c-42cf-b00f-db3d0a5c165e"
+  ],
+  "system_samples": 486,
+  "min_available_mib": 20397.0,
+  "cpu_logical_system_median_pct": 16.64,
+  "max_active_monitored_compilers": 5,
+  "max_concurrent_observed_codec_processes": 4,
+  "oom_kills": 0,
+  "checkpoint_writers": 0,
+  "process_rss_peak_mib": {
+    "R82": 309.92,
+    "Filter": 312.61,
+    "CurrentFilter": 297.7,
+    "Current": 298.68,
+    "FilterFinal": 312.25,
+    "DecoderApp": 306.12,
+    "EncoderApp": 790.79,
+    "CurrentFilterFinal": 304.26,
+    "Both": 298.96,
+    "JointFinal": 312.38
+  },
+  "median_cpu_pct_per_active_logical_cpu": {
+    "R82": 94.4,
+    "Filter": 94.4,
+    "CurrentFilter": 94.3,
+    "Current": 94.3,
+    "FilterFinal": 94.2,
+    "DecoderApp": 94.45,
+    "EncoderApp": 96.3,
+    "CurrentFilterFinal": 94.0,
+    "Both": 94.25,
+    "JointFinal": 94.2
+  },
+  "builds": {
+    "build-r82": {
+      "peak_process_kib": 2014824,
+      "logical_cpus_percent": "196%"
+    },
+    "build-filter": {
+      "peak_process_kib": 359784,
+      "logical_cpus_percent": "101%"
+    },
+    "build-off": {
+      "peak_process_kib": 2014008,
+      "logical_cpus_percent": "168%"
+    },
+    "build-both": {
+      "peak_process_kib": 446644,
+      "logical_cpus_percent": "104%"
+    },
+    "build-final": {
+      "peak_process_kib": 573456,
+      "logical_cpus_percent": "109%"
+    },
+    "build-off-final": {
+      "peak_process_kib": 446180,
+      "logical_cpus_percent": "102%"
+    },
+    "build-all-final": {
+      "peak_process_kib": 572236,
+      "logical_cpus_percent": "102%"
+    }
+  },
+  "sampling_note": "periodic WSL process samples cover the active experiment, individual builds additionally timed by GNU time; no checkpoint jobs used"
+}

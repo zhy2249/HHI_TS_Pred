@@ -1,0 +1,67 @@
+{
+  "plan": {
+    "syntax": "overhead",
+    "programs": {
+      "before": "f392bc3c35f4345a51df76dc4859e0e3fff2707f9957e6aa0d2e16db2d0dc8b6",
+      "after": "a7a1da860ce71cc576ac27d042f462c4ae1032ba3a8f6249480c7a40222ca2ba"
+    },
+    "registration": "2d34df6bb9da8e1fbebdc6b175a55114b2448dd90e68b8e425644116f116f520",
+    "windows": [
+      "BasketballPass_s96_q27",
+      "BQSquare_s96_q27",
+      "PartyScene_s96_q27",
+      "Johnny_s192_q32",
+      "BQMall_s256_q22",
+      "BQMall_s256_q27",
+      "BQMall_s256_q32",
+      "BQMall_s256_q32_f64",
+      "BQMall_s256_q37",
+      "BQMall_s560_q32",
+      "BasketballDrill_s192_q22",
+      "BasketballDrill_s192_q27",
+      "BasketballDrill_s192_q32",
+      "BasketballDrill_s192_q37",
+      "FourPeople_s0_q37",
+      "FourPeople_s352_q22",
+      "FourPeople_s352_q27",
+      "FourPeople_s352_q32",
+      "FourPeople_s352_q37",
+      "FourPeople_s352_q37_f64",
+      "Johnny_s560_q22",
+      "KristenAndSara_s256_q22",
+      "KristenAndSara_s256_q27",
+      "KristenAndSara_s256_q32",
+      "KristenAndSara_s256_q37",
+      "PartyScene_s464_q37",
+      "PartyScene_s96_q37",
+      "RaceHorsesC_s128_q27",
+      "RaceHorsesC_s128_q32",
+      "RaceHorsesC_s128_q37",
+      "PartyScene_s96_q32",
+      "full_BQMall_q37_p160",
+      "full_BQMall_q32_p96",
+      "full_BQMall_q27_p32"
+    ],
+    "orders": [
+      [
+        "before",
+        "after"
+      ],
+      [
+        "before",
+        "after"
+      ],
+      [
+        "after",
+        "before"
+      ]
+    ],
+    "exclude_warmup": true,
+    "affinity": [
+      10
+    ]
+  },
+  "verified_pictures_per_decoder": 1344,
+  "cpu_sum_ratio": 101.34235905958805,
+  "mean_window_ratio": 101.33248283191588
+}

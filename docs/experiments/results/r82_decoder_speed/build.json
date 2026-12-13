@@ -1,0 +1,131 @@
+{
+  "revision": "7f8fa6058abccafd9d4d3082bed207dd27d9dd82",
+  "source_tree": "107bb49340c14b699c020c9f9f370a9a86c7f9b2",
+  "reference_revision": "6fb5831eb05c5f42e5343a140a30fa0996518e9f",
+  "reference_profile": "4f94a094107137b03b6a09db4771b7875b7aa8ef798b5d9f4152f8aea199520f",
+  "baseline_macro_off": "da15839cfb9b41e611772431d9a88e6f25b590dd",
+  "off_source": "da15839c + shared x86 luma filter. The 3 R82 headers are absent from all 113 compiled-off dependency files.",
+  "off_filter": "7879b54b09d1300f381b9ce727bcf5e60c33e61e308d3e2664f4e3faa0b65e0f",
+  "filter_revision": "6ccdd390d949db3831bcda52f2249556b9bcfa8e",
+  "binaries": {
+    "Both": "ae260dc03405f565eb41c2952af5bd8492e72a93ecd3dea8dcd1c4857c0b4864",
+    "WriterFilter": "e52fd10412fd89a93680ea728342e1d05a3b6b8659322faa1270757c2d508068",
+    "Filter": "e6233d63bb5eedcd160273f61d1c8d280f5716e1f0277d6e80afbbcb1973daab",
+    "R82": "1d7f9cd20d33a0e50f35a2feb187c5b94f88432aa88b899a2adf1e0a7e357983",
+    "FilterFinal": "d1bf10bb62ad791ec5f6d0c8ac759ad016c3b350dc936d2e0d80ea98ddd6aba8",
+    "Current": "fca6c4df15fd7bf4bffb8c941dc51d13abcc9b83cc107972b80e67ed122a5251",
+    "Entropy": "43bde08fdbbb8356de3c2e437957a79ca32398e7d0d4f630ea433cf933d92811",
+    "identity.json": "f1c06ac2258dd3e69c9963998bd5fe35cb4b92a9ed63b4de2969ef357da564bd",
+    "JointFinal": "a7a1da860ce71cc576ac27d042f462c4ae1032ba3a8f6249480c7a40222ca2ba",
+    "CurrentFilterFinal": "f392bc3c35f4345a51df76dc4859e0e3fff2707f9957e6aa0d2e16db2d0dc8b6",
+    "CurrentFilter": "f08b17376ee64e22f5894f63aecf2bea7bd2460db557fc35fc24c82e8367ab01"
+  },
+  "cmake": {
+    "CMAKE_BUILD_TYPE": "Release",
+    "CMAKE_CXX_FLAGS": "",
+    "NX2_ENABLE_LINK_TIME_OPT": "ON",
+    "NX2_ENABLE_TRACING": "FALSE",
+    "NX2_ENABLE_X86_SIMD": "TRUE"
+  },
+  "compiler": "c++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0",
+  "architecture": "Linux x86-64 AVX2",
+  "patch_sha256": "3b2c05aee1def2350a175eae7a391b7c9c337f7729e258f437df3f74876c528d",
+  "profile_scope": "SIGPROF program-counter samples on macro-on binaries; CPU comparisons use clean uninstrumented programs",
+  "profile": {
+    "prior": {
+      "samples": 5054,
+      "extended_luma": 524,
+      "skip": 11,
+      "regular_bin": 66,
+      "cases": [
+        "BQMall_s256_q32",
+        "BasketballDrill_s192_q22",
+        "FourPeople_s352_q22",
+        "FourPeople_s352_q27",
+        "KristenAndSara_s256_q22",
+        "PartyScene_s96_q27",
+        "PartyScene_s96_q32",
+        "RaceHorsesC_s128_q27",
+        "RaceHorsesC_s128_q37",
+        "full_BQMall_q37_p160"
+      ],
+      "symbols": "7da98a28d11c30ae2d6bf98f3626820c12f63dc029f9af95e91554488bbeded4"
+    },
+    "final": {
+      "samples": 5068,
+      "extended_luma": 272,
+      "skip": 18,
+      "regular_bin": 70,
+      "cases": [
+        "BQMall_s256_q32",
+        "BasketballDrill_s192_q22",
+        "FourPeople_s352_q22",
+        "FourPeople_s352_q27",
+        "KristenAndSara_s256_q22",
+        "PartyScene_s96_q27",
+        "PartyScene_s96_q32",
+        "RaceHorsesC_s128_q27",
+        "RaceHorsesC_s128_q37",
+        "full_BQMall_q37_p160"
+      ],
+      "symbols": "96be351fc7c7c2d6593027b79a36a4f7a272e598b53f1b6d5082cd274f35ecf3"
+    }
+  },
+  "pilots": {
+    "entropy_only": {
+      "before": "1d7f9cd20d33a0e50f35a2feb187c5b94f88432aa88b899a2adf1e0a7e357983",
+      "after": "43bde08fdbbb8356de3c2e437957a79ca32398e7d0d4f630ea433cf933d92811",
+      "cpu_ratio": 99.98092754339139,
+      "window_count": 4,
+      "verified_pictures": 128,
+      "detail": "867aad02949fbf708e1d1aa711b52c0c54171792ed6c0c3429e8e839b3f9fa16"
+    },
+    "both_before_shift_fix": {
+      "before": "1d7f9cd20d33a0e50f35a2feb187c5b94f88432aa88b899a2adf1e0a7e357983",
+      "after": "ae260dc03405f565eb41c2952af5bd8492e72a93ecd3dea8dcd1c4857c0b4864",
+      "cpu_ratio": 94.70164946616852,
+      "window_count": 4,
+      "verified_pictures": 128,
+      "detail": "974cb86eb3d9eb2ff03a7c54fbc28e2ae130dd9b35e61c69c8ad5f02ca4dab39"
+    },
+    "repeat_entropy_before_shift_fix": {
+      "before": "e6233d63bb5eedcd160273f61d1c8d280f5716e1f0277d6e80afbbcb1973daab",
+      "after": "ae260dc03405f565eb41c2952af5bd8492e72a93ecd3dea8dcd1c4857c0b4864",
+      "cpu_ratio": 99.31508768561896,
+      "window_count": 7,
+      "verified_pictures": 224,
+      "detail": "b86ed195d481088add373f5e7c03315d0a71d520fa33eb23b0429497660027af"
+    },
+    "filter_before_shift_fix": {
+      "before": "1d7f9cd20d33a0e50f35a2feb187c5b94f88432aa88b899a2adf1e0a7e357983",
+      "after": "e6233d63bb5eedcd160273f61d1c8d280f5716e1f0277d6e80afbbcb1973daab",
+      "cpu_ratio": 94.75066263856203,
+      "window_count": 34,
+      "verified_pictures": 1344,
+      "detail": "73d929198035a271482a5cfd2fa8eff2218b97053e4bb06bf3ddcdedb4c6d93c"
+    },
+    "current_filter_before_shift_fix": {
+      "before": "fca6c4df15fd7bf4bffb8c941dc51d13abcc9b83cc107972b80e67ed122a5251",
+      "after": "f08b17376ee64e22f5894f63aecf2bea7bd2460db557fc35fc24c82e8367ab01",
+      "cpu_ratio": 94.44250068413157,
+      "window_count": 7,
+      "verified_pictures": 224,
+      "detail": "7441e7dbed86e879a9d423b69aa98989f5b406da1048428b1ae65d71c4f31c1c"
+    }
+  },
+  "test_outputs": {
+    "sse41": "two layouts, 100 classifier keys, 32 blocks, 131072 pixel lanes verified",
+    "avx2": "two layouts, 100 classifier keys, 32 blocks, 131072 pixel lanes verified",
+    "asan": "two layouts, 100 classifier keys, 32 blocks, 131072 pixel lanes verified",
+    "entropy_x86": "2457607 scores, 92520 grid words and 5000 sign pairs verified",
+    "entropy_scalar": "2457607 scores, 92520 grid words and 5000 sign pairs verified",
+    "entropy_asan": "2457607 scores, 92520 grid words and 5000 sign pairs verified"
+  },
+  "sanitizer_flags": "-fsanitize=address,undefined -fno-sanitize=vptr for standalone header tests",
+  "lean_checks": [
+    "lake build TSPred",
+    "lake env leanchecker TSPred.DecoderLumaLayout",
+    "lake env leanchecker TSPred.DecoderEntropy"
+  ],
+  "full_points": 0
+}

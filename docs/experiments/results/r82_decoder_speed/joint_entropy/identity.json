@@ -1,0 +1,56 @@
+{
+  "plan": {
+    "syntax": "r82",
+    "programs": {
+      "before": "d1bf10bb62ad791ec5f6d0c8ac759ad016c3b350dc936d2e0d80ea98ddd6aba8",
+      "after": "a7a1da860ce71cc576ac27d042f462c4ae1032ba3a8f6249480c7a40222ca2ba"
+    },
+    "registration": "2d34df6bb9da8e1fbebdc6b175a55114b2448dd90e68b8e425644116f116f520",
+    "windows": [
+      "BQMall_s256_q32",
+      "RaceHorsesC_s128_q37",
+      "FourPeople_s352_q27",
+      "PartyScene_s96_q32",
+      "BasketballDrill_s192_q22",
+      "KristenAndSara_s256_q27",
+      "Johnny_s192_q32"
+    ],
+    "orders": [
+      [
+        "before",
+        "after"
+      ],
+      [
+        "before",
+        "after"
+      ],
+      [
+        "after",
+        "before"
+      ],
+      [
+        "before",
+        "after"
+      ],
+      [
+        "after",
+        "before"
+      ],
+      [
+        "before",
+        "after"
+      ],
+      [
+        "after",
+        "before"
+      ]
+    ],
+    "exclude_warmup": true,
+    "affinity": [
+      10
+    ]
+  },
+  "verified_pictures_per_decoder": 224,
+  "cpu_sum_ratio": 99.40607973243524,
+  "mean_window_ratio": 99.40519461659117
+}

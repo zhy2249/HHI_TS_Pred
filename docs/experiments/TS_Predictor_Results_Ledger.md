@@ -1,6 +1,8 @@
 # TS predictor 实验结果台账
 
-最后更新于 2026-12-12。修复版 Current 的复测单独登记。历史 LB 数值各自保留修复前 Current 参考。
+最后更新于 2026-12-13。修复版 Current 的复测单独登记。历史 LB 数值各自保留修复前 Current 参考。
+
+R82 解码速度复核，7f8fa60 对 6fb5831，34 窗共 1,344 帧次的原始 R82 码流解码 CPU 比为 94.649%。对同样加速 ALF 的宏关闭版，七窗 CPU 比为 100.889%，34 窗为 101.342%。BQSquare QP27 的 32 帧编码逐字节相同。此项未新增全帧 BD 点。[速度对照](results/r82_decoder_speed/comparisons.csv) · [实码流校验](results/r82_decoder_speed/joint_encoder.json)
 
 R82 对重训练 Current 的四序列 32 帧等权均值 Y/U/V 为 −0.15131%/−0.15274%/−0.15342%，6:1:1 为 −0.15175%。无检查点的正常解码计时在四个 C/E 窗为 99.64%–101.63%。共 34 个研究窗正常接收，正式七序列结果待测。[曲线和分量](results/r82_target/four_curves/curves.csv) · [正常双端](results/r82_target/normal_encoder/BQSquare_s96_q27.json) · [解码计时](results/r82_target/decode_timing/ratios.csv)
 
