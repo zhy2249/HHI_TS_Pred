@@ -31,7 +31,7 @@ def seal(dest,encoder,decoder,rev,extra):
                  programs=progs,**extra),indent=2)+'\n')
 
 
-def link_writer(src_root,base,out,*,joint=False,causal=False,prefix=False,rank=False):
+def link_writer(src_root,base,out,*,joint=False,causal=False,prefix=False,rank=False,budget=False):
     temp=(src_root/'CommonLib/TsTemporal.h').read_text()
     temp=re.sub(r'^#include "(\w+.h)"',r'#include "CommonLib/\1"',temp,flags=re.M)
     tag='inline thread_local Stream active;'
@@ -101,13 +101,28 @@ inline thread_local JPair paired;
     v[2]+=Price::at(target,bit);
     v[3]+=(base!=target);
     return bit;""")
+    if budget:
+        tag='  uint64_t rank[2][4]{};'
+        temp=insert_once(temp,tag,tag+'\n  uint64_t direction[2][5]{};')
+        tag='  if (score)\n    *score = TsTemporalEvidence::advance(*score, Price::at(edgeOnly,value)-Price::at(original,value));'
+        temp=insert_once(temp,tag,r"""
+  if (score)
+  {
+    auto &v=paired.direction[original>edgeOnly];
+    ++v[0];
+    v[1]+=Price::at(original,value);
+    v[2]+=Price::at(row,value);
+    v[3]+=(row!=original);
+    v[4]+=Price::at(edgeOnly,value);
+  }
+"""+tag)
     header=out/'ObservedTemporal.h'
     publish_text(header,temp)
     flags=(base/'source/Lib/EncoderLib/CMakeFiles/EncoderLib.dir/flags.make').read_text().splitlines()
     cc=['c++']
     for k in ('CXX_DEFINES','CXX_INCLUDES','CXX_FLAGS'):
         cc+=shlex.split(next(line.split('=',1)[1] for line in flags if line.startswith(k+' =')))
-    profile=109 if rank else 102 if prefix else 92 if causal else 89 if joint else 85
+    profile=114 if budget else 109 if rank else 102 if prefix else 92 if causal else 89 if joint else 85
     if f'-DJVET_BJUT_TS_R{profile}=1' not in cc:
         raise ValueError('audit requires joint build')
     objects=[]
@@ -170,6 +185,15 @@ inline thread_local JPair paired;
         std::fprintf(stderr," %.17g %.17g",m_pcRdCost->calcRdCost(v[1],0),m_pcRdCost->calcRdCost(v[2],0));
       }
       std::fprintf(stderr,"\n");""")
+            if budget:
+                token='      const auto &p=TsTemporal::paired;'
+                src=insert_once(src,token,token+r"""
+      std::fprintf(stderr,"R114_FINAL %d %u",pic->m_poc,ctuRsAddr);
+      for (const auto &v : p.direction) {
+        for (auto number : v) std::fprintf(stderr," %llu",(unsigned long long)number);
+        std::fprintf(stderr," %.17g %.17g",m_pcRdCost->calcRdCost(v[1],0),m_pcRdCost->calcRdCost(v[2],0));
+      }
+      std::fprintf(stderr,"\n");""")
         cpp=out/(k+'.cpp')
         publish_text(cpp,src)
         obj=cpp.with_suffix('.o')
@@ -193,8 +217,10 @@ def main():
     p.add_argument('--causal',action='store_true',help='include all R89 branches and R92 causal CBF')
     p.add_argument('--prefix',action='store_true',help='audit R92, R100 and R102 TS post-hit costs in the active R102 writer')
     p.add_argument('--rank',action='store_true',help='audit the two R109 GT1 classes and all previous R100 layers')
+    p.add_argument('--budget',action='store_true',help='audit both adaptive R114 directions relative to R109')
     p.add_argument('--revision',required=True)
     a=p.parse_args()
+    if a.budget:a.rank=True
     if a.rank:a.prefix=True
     if a.prefix and not a.audit:p.error('writer observations require --audit')
     rev=git('rev-parse',a.revision+'^{commit}')
@@ -207,7 +233,7 @@ def main():
         work=AREA/('writer_'+rev[:10])
         work.mkdir(exist_ok=True)
         encoder=link_writer(root,base,work,joint=a.joint or a.causal or a.prefix,
-                            causal=a.causal or a.prefix,prefix=a.prefix,rank=a.rank)
+                            causal=a.causal or a.prefix,prefix=a.prefix,rank=a.rank,budget=a.budget)
     seal(a.dest.resolve(),encoder,base/'bin/DecoderApp',rev,dict(audit=a.audit,
          cmake_cache=sha(base/'CMakeCache.txt'),temporal=sha(root/'CommonLib/TsTemporal.h'),
          masses=sha(root/'CommonLib/TsBracketMass.h'),script=sha(Path(__file__))))

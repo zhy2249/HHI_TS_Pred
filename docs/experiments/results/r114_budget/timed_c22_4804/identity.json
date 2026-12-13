@@ -1,0 +1,55 @@
+{
+  "encode": false,
+  "checks": {
+    "RA_BQMall_s256_n33_q22": {
+      "core": [
+        6
+      ],
+      "boot": "4804b16b-87a5-4641-ba1a-c3e01f8dcf09",
+      "build": "07f6529543737451ddc45a1dcb8af7e7bd5fd0881c85f973c92e1ca93b43979d",
+      "streams": {
+        "control": "7acb37b44ffe2485e25123a2e6465c1c465fdde61e3894bdeea0ed1778797692",
+        "candidate": "afc26b0d198ec004c98f6e49dbfadb2723384c3029ddce42bfe32bf39705d31f"
+      },
+      "revision": "e987716fa9713543cf3918e96c5ca638e9928394",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    }
+  }
+}

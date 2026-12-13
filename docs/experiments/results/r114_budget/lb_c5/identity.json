@@ -1,0 +1,18 @@
+{
+  "previous": "0d7929718be7022abcfd6091ddaa6c5b79c214b923e0371ff03cc923f0f630de",
+  "new": [
+    "LB_Cactus_s96_n32_q37",
+    "LB_RaceHorsesC_s128_n32_q22"
+  ],
+  "points": 29,
+  "verified": "shared_quality_PCHIP_curves=30",
+  "proof": "11a360b282a94e3e042451131bcf11a5b4da4fdc4b59818f374c802e8201423f",
+  "complete": [
+    "BQMall",
+    "BasketballDrill",
+    "FourPeople",
+    "KristenAndSara",
+    "RaceHorsesC"
+  ],
+  "scope": "32 frames LB only. R82 SPS and reconstruction for new points under R114 decoder. No RA tools active."
+}

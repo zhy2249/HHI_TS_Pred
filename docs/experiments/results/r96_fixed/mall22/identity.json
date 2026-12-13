@@ -1,0 +1,25 @@
+{
+  "receipts": {
+    "RA_BQMall_s256_n33_q22": {
+      "82": {
+        "mirror": "d42d7bb21654d04f957ef5c5ece1bdb3db88a59b44f5e480be5a2ccbc3856dcb",
+        "anchor": "79baf754d38852c7a4eeed2e85ef1713e6a8f98989f52d3dc3d2de96bc0a4463",
+        "bitstream": "4df1ddeb2fe60808a8dd461bf0de5fce7be5ef4f4f2754bdcf83eda1bb2246b8",
+        "receiver": "c0be8cf0e33dd5279550e0b0b2a4c43a8d99c6acaf830c6cc0a0038f3b3eebdb"
+      },
+      "92": {
+        "mirror": "34f31f7463a0161079d13f81367b79822148255dcad4492e5979507a95261c03",
+        "anchor": "79baf754d38852c7a4eeed2e85ef1713e6a8f98989f52d3dc3d2de96bc0a4463",
+        "bitstream": "bf443399764fca0dff4bf5314dcb1d774d110714615f0f01f1a257d2ed39df13",
+        "receiver": "4bfac39a919a200e2132b4b2d49b8135d72b90ace8846f817e2206d7e51f8836"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.00016989961590335723,
+  "max_abs_error_pp": 0.00016989961590335723,
+  "error_points": 1,
+  "reference_only": [],
+  "verified_frames": 33,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred"
+}

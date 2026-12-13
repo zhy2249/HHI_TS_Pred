@@ -1,0 +1,2 @@
+name,frames,training,bits,events,eligible,changed,full,mid,edge,mix,wins,losses,mid_renorm,mid_flush,mid_escape,mid_total,mix_renorm,mix_flush,mix_escape,mix_total,active_pictures,full_total,receipt
+RA_BQMall_s256_n33_q27,33,0,538216,1637,824,799,-235914,-134126,-163704,-151738,536,263,-5,5,0,0,-5,5,0,0,10,0,ba577fcc9c3be1fd7ad25fac9c5f21f47522163bd4a494cd9b86416b91debb09

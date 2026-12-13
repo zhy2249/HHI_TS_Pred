@@ -1,0 +1,9 @@
+{
+  "lean": "events=23841 bypass=9308428 picture=996881 layer=-17424",
+  "prior_q15": 163840,
+  "witness": "c0b303f702732e834e1c4fe21353747569fc0ebf4be78ac77709ecd9d14cba93",
+  "checker": "b3c521d545f484e8cc4e189e8b281b013dc4c2ddbb4e7a1aa0db677de6b29d55",
+  "r85": "fc9bf1247f154b087fab680182be3b372c1af024d20680a177e9dd732bf23386",
+  "r86": "1f07bf366a6cf6d23d6acf49f09f486a431c43202306762597044c797f9ea5fe",
+  "units": "Q15 relative to R109 for bypass, picture, layer; fractional only"
+}

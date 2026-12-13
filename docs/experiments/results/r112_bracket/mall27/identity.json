@@ -1,0 +1,15 @@
+{
+  "sources": [
+    {
+      "name": "RA_BQMall_s256_n33_q27",
+      "trace": "038a8207bf922d8d7e8aea4fe916badd4473599a0d256017d96512616c4ecbc4",
+      "v82": "ce8b5d104fa75b09b9a361d3fc45334ddc7780458906ca71d8fc38a6bda3a6f5",
+      "v85": "bbb2e5dd755805b03548aca1fe67844249451b71a0497228c7a83c2ea57ad11c",
+      "v86": "6d6dba68cde0ef98104fa2b500d051a3d2493d9b0490e0c0cb5260d6b66a1b4a",
+      "v109": "f17bee22bf38e3f79f0373150cac182d4c4aec123d1840ca1c214dc742db8463"
+    }
+  ],
+  "r85": "fc9bf1247f154b087fab680182be3b372c1af024d20680a177e9dd732bf23386",
+  "r86": "1f07bf366a6cf6d23d6acf49f09f486a431c43202306762597044c797f9ea5fe",
+  "units": "prior, bracket and final are summed row midpoint numerators over 1024; charges in Q15 bits"
+}

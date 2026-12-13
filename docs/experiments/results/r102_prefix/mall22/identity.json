@@ -1,0 +1,40 @@
+{
+  "receipts": {
+    "RA_BQMall_s256_n33_q22": {
+      "82": {
+        "mirror": "5b1173f206419a09f1f02017979a7bb6691bba5e60fdea2c4633a32af69b4abc",
+        "anchor": "79baf754d38852c7a4eeed2e85ef1713e6a8f98989f52d3dc3d2de96bc0a4463",
+        "bitstream": "4df1ddeb2fe60808a8dd461bf0de5fce7be5ef4f4f2754bdcf83eda1bb2246b8",
+        "receiver": "8004ff9965109c0ae6d72b1a727f49d08a29681bc228ae14698afa4f35407a79"
+      },
+      "92": {
+        "mirror": "bb2afa83674f6325eeb79de4ca964858c3cddc260557b321ffecc83a2f73a7fb",
+        "anchor": "79baf754d38852c7a4eeed2e85ef1713e6a8f98989f52d3dc3d2de96bc0a4463",
+        "bitstream": "bf443399764fca0dff4bf5314dcb1d774d110714615f0f01f1a257d2ed39df13",
+        "receiver": "4a45499f0458d9f38b411f23dc55972ea7d913ac81b97392e450bc29ed5840e5"
+      },
+      "100": {
+        "mirror": "ad38b5755fd413cb60dfae9dac20135a9d45b093651fd95a9e3020cd19d7941d",
+        "anchor": "79baf754d38852c7a4eeed2e85ef1713e6a8f98989f52d3dc3d2de96bc0a4463",
+        "bitstream": "a1d6c5b89627aaa018ac72ca41e217399b5e1a387e4960d299136e977056be00",
+        "receiver": "153b743344883359de0e67e5c6259429381956756bc210d18f57b722d74d9941",
+        "prefix_control": "6e2f75d5eb7b2920e1e8ef59d4ae8a2e6fd2c15395238c81cec9fb810e075a4d"
+      },
+      "102": {
+        "mirror": "0d207065c2999b5610975c62e6b92a86224aea2be81dc84b67bec9fe9526f07c",
+        "anchor": "79baf754d38852c7a4eeed2e85ef1713e6a8f98989f52d3dc3d2de96bc0a4463",
+        "bitstream": "6fe46dcd88bfb3aa74f0c0009c9cde74cff2186db66a9320c5b2fc583e1f94ff",
+        "receiver": "15a4ee839a6f4f785d11358695e9edf703e44c90630d423634a3f692161212f7",
+        "prefix_control": "6e2f75d5eb7b2920e1e8ef59d4ae8a2e6fd2c15395238c81cec9fb810e075a4d"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.0006433086726164994,
+  "max_abs_error_pp": 0.0006433086726164994,
+  "error_points": 1,
+  "reference_only": [],
+  "verified_frames": 33,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred",
+  "error_version": 102
+}

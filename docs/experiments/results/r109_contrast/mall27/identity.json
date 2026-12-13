@@ -1,0 +1,45 @@
+{
+  "receipts": {
+    "RA_BQMall_s256_n33_q27": {
+      "82": {
+        "mirror": "ce8b5d104fa75b09b9a361d3fc45334ddc7780458906ca71d8fc38a6bda3a6f5",
+        "anchor": "bbbb66576873e10e26f1416f10367f1c6b07dc1503d1a566a4ad9d7294d18e44",
+        "bitstream": "df34d49293542739a479de8e8f2ab968e8da0fb5497ec4a8e4dec8888518898a",
+        "receiver": "7e8340d5b1206b9f3088328532d429f4a8a8516be976c6594961bbe5c779865f"
+      },
+      "92": {
+        "mirror": "28dd11ded56eaf2610770905ce381f8402d589ce7ceb4b9a13fe4a05690cc420",
+        "anchor": "bbbb66576873e10e26f1416f10367f1c6b07dc1503d1a566a4ad9d7294d18e44",
+        "bitstream": "af1b9d53c3e08bcae64fcaa994f6b83e916f70a6f80ccd689851d308287ae359",
+        "receiver": "4fe0cfa3f554f5a421edb578938cbcd56981ac1877954494d62e7f3ae67a5ae8"
+      },
+      "100": {
+        "mirror": "bc7c4514a66a58700373fe7390c3a69c274901a1c4ca6bfaf08d8b39acbfabc2",
+        "anchor": "bbbb66576873e10e26f1416f10367f1c6b07dc1503d1a566a4ad9d7294d18e44",
+        "bitstream": "0744dd9c3f2ac787c91a0520b7c99996614b71c2aa8129f1e645ca17fe1e5fe5",
+        "receiver": "e9bb676687923b6729152d82a9d57f91ef524a8ca392c410b9dae9d570457326",
+        "prefix_control": "ba577fcc9c3be1fd7ad25fac9c5f21f47522163bd4a494cd9b86416b91debb09"
+      },
+      "102": {
+        "mirror": "296f1d1384280d21801945ac282007d21fb04d79bbea47bcbd557f235ae4925e",
+        "anchor": "bbbb66576873e10e26f1416f10367f1c6b07dc1503d1a566a4ad9d7294d18e44",
+        "bitstream": "24e7786f119b1216693cd7f1843ab4b4614bad3cc5f34021d01f4d023a3865fb",
+        "receiver": "21c77ccf7f987ff27ac78d71ae2143076e9c6824e6eb5cd99119d3109b611846",
+        "prefix_control": "ba577fcc9c3be1fd7ad25fac9c5f21f47522163bd4a494cd9b86416b91debb09"
+      },
+      "109": {
+        "mirror": "f17bee22bf38e3f79f0373150cac182d4c4aec123d1840ca1c214dc742db8463",
+        "anchor": "bbbb66576873e10e26f1416f10367f1c6b07dc1503d1a566a4ad9d7294d18e44",
+        "bitstream": "bfde267d3dd9ebcdea1af44cc43849f7092f3160be66e9997acb6f3bd94fa3e2",
+        "receiver": "b82e4de049d1a45ea0f769febf41c0989e9d49d20b222a6780b8ebd03e441d0b",
+        "rank_shadow": "94f873b24b7c3acf821908db360a9c793f7133184421d4c13d3aef1ee9cadea9"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.0030960127874607446,
+  "max_abs_error_pp": 0.0030960127874607446,
+  "verified_frames": 33,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred",
+  "error_version": 109
+}

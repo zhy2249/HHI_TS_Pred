@@ -1,0 +1,38 @@
+{
+  "receipts": {
+    "RA_BQMall_s256_n33_q27": {
+      "82": {
+        "mirror": "fab4b191b74b472b45636f1b09dff0a94a980343d3899f052125cc18fbdd38f5",
+        "anchor": "bbbb66576873e10e26f1416f10367f1c6b07dc1503d1a566a4ad9d7294d18e44",
+        "bitstream": "df34d49293542739a479de8e8f2ab968e8da0fb5497ec4a8e4dec8888518898a",
+        "receiver": "51f1a3be8c30ceabe32723002972d9b1c3d4595b7575ba139e2c3ebb899cd326"
+      },
+      "92": {
+        "mirror": "7c668d34453407c3476bc7faa01a9d58c2822da88c6a4add31cc0a7f8dd1c16e",
+        "anchor": "bbbb66576873e10e26f1416f10367f1c6b07dc1503d1a566a4ad9d7294d18e44",
+        "bitstream": "af1b9d53c3e08bcae64fcaa994f6b83e916f70a6f80ccd689851d308287ae359",
+        "receiver": "d8c839aad22f70ed6c01b8283fa286aa82eec2402a65c0e304e5ffebe85d2fb1"
+      },
+      "100": {
+        "mirror": "f5a5cdfef37b8e695776daf02219b096a2e1650030f1583992f5e2ce906d1b6a",
+        "anchor": "bbbb66576873e10e26f1416f10367f1c6b07dc1503d1a566a4ad9d7294d18e44",
+        "bitstream": "0744dd9c3f2ac787c91a0520b7c99996614b71c2aa8129f1e645ca17fe1e5fe5",
+        "receiver": "943a2ad6a709e4eeb08cbe705e72422cf64bc7a4a61641e0f86bedd2281f7f63",
+        "prefix_control": "ba577fcc9c3be1fd7ad25fac9c5f21f47522163bd4a494cd9b86416b91debb09"
+      },
+      "102": {
+        "mirror": "75a685dc63a85a828673ab1818f053a9cd8bb511f184c4155b891215e10e4419",
+        "anchor": "bbbb66576873e10e26f1416f10367f1c6b07dc1503d1a566a4ad9d7294d18e44",
+        "bitstream": "24e7786f119b1216693cd7f1843ab4b4614bad3cc5f34021d01f4d023a3865fb",
+        "receiver": "5068d939e77325f1ffa87fa1b39b03f6bab0f258e4d3222095344fed449e1f20",
+        "prefix_control": "ba577fcc9c3be1fd7ad25fac9c5f21f47522163bd4a494cd9b86416b91debb09"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.004397144174302467,
+  "max_abs_error_pp": 0.004397144174302467,
+  "verified_frames": 33,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred",
+  "error_version": 102
+}

@@ -1,0 +1,23 @@
+{
+  "encode": true,
+  "checks": {
+    "RA_BlowingBubbles_s256_n33_q37": {
+      "core": [
+        8
+      ],
+      "boot": "4804b16b-87a5-4641-ba1a-c3e01f8dcf09",
+      "build": "a038ac3e4e9933a341766481a50066b23a97afe6515dc376ec717579674ba428",
+      "streams": {
+        "control": "1858c0119a837120c54a3c6332ee9909af3efeb576e96378ffe1a91eb55dbe89",
+        "candidate": "a3947343537190558e536ca06a2e16425b9eefd44eebd1aef1ce8fd0eec11ecc"
+      },
+      "revision": "d78c1285050ba58d88cb30388bc827d90b521dbb",
+      "control": "6e6680b3d356e4471bdfe981f96afa7a33e8565ed20814f1a8169b996b0a35db",
+      "candidate": "6ac891df20b3cce71e3bff490a9f974c2e55275493e55920c32ac464f519c06b",
+      "order": [
+        "control",
+        "candidate"
+      ]
+    }
+  }
+}

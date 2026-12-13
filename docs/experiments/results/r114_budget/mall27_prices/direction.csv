@@ -1,0 +1,4 @@
+name,direction,events,changes,bracket,edge,interaction,full,bypass,picture,layer,pic_changed,layer_changed
+RA_BQMall_s256_n33_q27,unchanged,2934,0,0,-591437,0,-591437,0,0,0,0,0
+RA_BQMall_s256_n33_q27,down,5656,5656,-449617,-478787,-584213,-1512617,1033830,187070,-17372,5617,2093
+RA_BQMall_s256_n33_q27,up,4852,4852,-3522418,-1066688,710861,-3878245,2811557,-435481,-522798,3766,873

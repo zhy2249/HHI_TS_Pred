@@ -1,0 +1,10 @@
+{
+  "observer": "e135d46d73785a0ffab277d5ce462e3040233ef6274c1cc4c32557a9de10d6d4",
+  "units": "relative to R109 skip rows; physical deltas with R109 header, no assigned candidate version",
+  "arms": [
+    "edge_only",
+    "picture",
+    "layer",
+    "budget"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "group": "C",
+  "frames": 33,
+  "sequence_count": 4,
+  "windows": 7,
+  "pairs": 56,
+  "time_ratio_pct": 100.79707402765851,
+  "sequence_equal_pct": 100.4579219689332,
+  "ignored": [],
+  "boot": "4804b16b-87a5-4641-ba1a-c3e01f8dcf09",
+  "core": [
+    6
+  ],
+  "build": "a038ac3e4e9933a341766481a50066b23a97afe6515dc376ec717579674ba428",
+  "encode": false,
+  "sources": [
+    {
+      "points.csv": "e3a7a5dd86a6f17a2e6ed5d40ebfdd887c7617c924bed38bee19a7e63abd9182",
+      "pairs.csv": "443cad45c736aa5969093db0bbfda044efa9be1ad6074c550103810c727a787e",
+      "identity.json": "d77f96c43e5eb22307878e1a84e58007deeccf3dcc261794dc6bdcddfcabb2aa"
+    },
+    {
+      "points.csv": "5f429153bcacc4b13c499e27695318a6496ab273f1a5b4fbe978061f1a2b357b",
+      "pairs.csv": "9f01a68e0edabc5def16cbfaa1241abb9d3482facceaea5e5141b4ed452539c7",
+      "identity.json": "8269c6dc7ec54b4bb39aba860ca17bec54725999df319f1005df88aca5789f97"
+    }
+  ]
+}

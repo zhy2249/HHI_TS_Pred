@@ -23,6 +23,22 @@ from ts_r114_build import WORK
 ARMS=('edge_only','picture','layer','budget')
 
 
+def verify_observer(work):
+    # The diagnostic was built BEFORE the production R114 source changed
+    # TsTemporal.h. Pin its exact R109 header object, never substitute the
+    # current implementation for a reference used in historical pricing.
+    header=ROOT/'source/Lib/CommonLib/TsTemporal.h'
+    for f,h in load(work/'mirror/build.json').items():
+        if Path(f)==header:
+            original=subprocess.check_output(['git','show',
+                'd78c1285050ba58d88cb30388bc827d90b521dbb:source/Lib/CommonLib/TsTemporal.h'],cwd=ROOT)
+            if sha256(original).hexdigest()!=h:raise ValueError('not the frozen R109 header')
+        elif sha(Path(f))!=h:raise ValueError('build changed')
+    binary=load(work/'mirror/identity.json')
+    for f,h in binary.items():
+        if sha(Path(f))!=h:raise ValueError('observer dependency changed')
+
+
 def trace(name):
     biased={};witness=sha256();tallies=[0]*4;count=0
     for e,g,off,a,b,c,p,l,s,t in observations(name):
@@ -97,7 +113,7 @@ if __name__=='__main__':
     opt=p.parse_args()
     if len(set(opt.names))!=len(opt.names):p.error('duplicates')
     work=opt.work.resolve()
-    if any(sha(Path(f))!=h for f,h in load(work/'mirror/build.json').items()):raise ValueError('build changed')
+    verify_observer(work)
     rows=[]
     for n in opt.names:
         oracle=trace(n)
