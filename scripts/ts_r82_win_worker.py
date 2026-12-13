@@ -71,7 +71,9 @@ def build(role,plan):
     src=source if role=='reference' else source/'codec-source'
     configure=[plan['cmake'],'-S',str(src),'-B',str(build_dir),'-G','Visual Studio 17 2022','-A','x64','-DNX2_ENABLE_LINK_TIME_OPT=OFF',
                '-DNX2_ENABLE_TRACING=FALSE','-DNX2_TOPLEVEL_OUTPUT_DIRS=OFF']
-    if role=='candidate':configure+=['-DCMAKE_CXX_FLAGS='+' '.join('/D'+v for v in plan['defines'])]
+    flags=list(plan.get('common_cxx_flags',[]))
+    if role=='candidate':flags.extend('/D'+v for v in plan['defines'])
+    if flags:configure+=['-DCMAKE_CXX_FLAGS='+' '.join(flags)]
     make=[plan['cmake'],'--build',str(build_dir),'--config','Release','--target','EncoderApp','DecoderApp','--parallel','1','--','/m:1','/p:CL_MPCount=1','/nr:false']
     for cmd,name in ((configure,'configure'),(make,'build')):
         with (d/(name+'.log')).open('ab') as fp:subprocess.run(cmd,stdout=fp,stderr=subprocess.STDOUT,check=True)

@@ -10,6 +10,7 @@ import time
 
 from ts_durable_result import publish_text, sync_directory, sync_files
 from ts_r20_window import ROOT, sha
+from ts_resource_watch import checkpoint_event
 
 
 OUTPUTS = ('encode.log', 'encode.stderr', 'stream.bin')
@@ -109,6 +110,7 @@ def save_checkpoint(step, session, control, port, proc, previous_cpu, previous_w
         time.sleep(0.25)
     if any(p.is_dir() and any(p.iterdir()) for p in images.glob('ckpt_*_files')):
         raise ValueError('codec acquired extra checkpoint files outside the verified single-ELF profile')
+    checkpoint_event(step,session,'image_finalized',pid=proc.pid,image_bytes=fresh[0].stat().st_size)
     saved=area/f'save_{time.time_ns():020d}';saved.mkdir()
     image=saved/fresh[0].name
     os.link(fresh[0],image)
@@ -150,7 +152,7 @@ def restore(step, saved, session):
     return image,m
 
 
-def run(step, command, env, cwd, bindir, interval):
+def run(step, command, env, cwd, bindir, interval,initial_offset=0):
     area=step/'checkpoints'
     area.mkdir(exist_ok=True)
     images=area/'images';images.mkdir(exist_ok=True)
@@ -189,18 +191,21 @@ def run(step, command, env, cwd, bindir, interval):
         argv=[str(bindir/'dmtcp_launch'),*options,'/bin/sh','-c',redirection,'codec',str(step/'encode.log'),
               str(step/'encode.stderr'),*command]
     save_json(session/'plan.json',dict(argv=argv,boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
-              affinity=sorted(os.sched_getaffinity(0)),restored_from=latest[-1].name if latest else None,recovery_loader=loader))
+              affinity=sorted(os.sched_getaffinity(0)),restored_from=latest[-1].name if latest else None,recovery_loader=loader,
+              interval_seconds=interval,initial_offset_seconds=initial_offset))
     t=child_cpu();started=time.monotonic()
     with (session/'tool.log').open('xb') as trace:
         proc=subprocess.Popen(argv,cwd=cwd,env=env,stdin=subprocess.DEVNULL,stdout=trace,stderr=subprocess.STDOUT)
         try:
-            delay=min(interval,150) if not latest else interval
+            delay=(min(interval,150) if not latest else interval)+initial_offset
             while True:
                 try:
                     code=proc.wait(timeout=delay)
                     break
                 except subprocess.TimeoutExpired:
-                    save_checkpoint(step,session,bindir/'dmtcp_command',port,proc,previous_cpu,previous_wall,started)
+                    checkpoint_event(step,session,'request',pid=proc.pid)
+                    try:save_checkpoint(step,session,bindir/'dmtcp_command',port,proc,previous_cpu,previous_wall,started)
+                    finally:checkpoint_event(step,session,'end',pid=proc.pid)
                     # Short early checkpoints protect work during repeated kernel restarts.
                     # After ten uninterrupted minutes, reduce sustained storage traffic.
                     delay=max(interval,300) if time.monotonic()-started>=600 else interval

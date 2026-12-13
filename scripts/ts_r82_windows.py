@@ -18,7 +18,7 @@ from ts_wsl_job import ps_string,windows
 
 REV='01d9c0303864c9f87b8e23b2bfdc2bacb6d7897e'
 BASELINE=Path('/home/zhy/HHI/HHI_TS_pred')
-WORK=ROOT/'runs/ts_r82/windows'
+WORK=ROOT/'runs/ts_r82/windows_utf8'
 
 
 def wpath(p):
@@ -46,7 +46,12 @@ def prepare(host):
     if inventory['sha256']!=archive['sha256'] or len(inventory['files'])!=archive['source_files']:raise ValueError('different official package registration')
     base=BASELINE.parent/'HHI_baseline_fixed_2';version=audit['standalone_build_framework_commit'];assets={}
     def asset(src,dst,digest=None):
-        sig=digest or sha(src);copy(src,host/dst,sig);assets[dst]=sig
+        sig=digest or sha(src)
+        previous=host.parent/'hhi_ts_r82_msvc_01d9c030'/dst
+        target=host/dst
+        if not target.exists() and previous.is_file() and sha(previous)==sig:
+            target.parent.mkdir(parents=True,exist_ok=True);os.link(previous,target)
+        copy(src,target,sig);assets[dst]=sig
     tar=WORK/'framework.tar.gz';new=WORK/'new_framework.tar.gz'
     subprocess.run(['git','archive','--format=tar.gz','-o',str(new),version,'CMakeLists.txt','cmake','thirdparty'],cwd=base,check=True)
     sig=sha(new)
@@ -80,23 +85,32 @@ def prepare(host):
             expected[role]=dict(sha=sha(stream),rd_file=label)
         jobs.append(dict(name=name,sequence_cfg=cfgs[1].name,video=video.name,frames=n,start=s['start'],qp=s['qp'],order=order,expected=expected))
     plan=dict(framework=version,candidate=REV,reference_archive=archive['sha256'],source_signatures=sources,archive_files=inventory['files'],defines=features,
-        windows_logical_cpu=6,common_cfg=cfgs[0].name,cmake=windows('(Get-Command cmake.exe).Source'),files=assets,jobs=jobs)
+        windows_logical_cpu=6,common_cfg=cfgs[0].name,common_cxx_flags=['/utf-8'],cmake=windows('(Get-Command cmake.exe).Source'),files=assets,jobs=jobs)
     publish(WORK/'windows_plan.json',json.dumps(plan,indent=2,sort_keys=True)+'\n');copy(WORK/'windows_plan.json',host/'plan.json',sha(WORK/'windows_plan.json'))
     return plan
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=('start','status'));a=p.parse_args()
-    host=lpath(windows("[Environment]::GetEnvironmentVariable('TEMP')"))/'hhi_ts_r82_msvc_01d9c030'
-    receipt=WORK/'launch.json'
-    if a.action=='start' and not receipt.exists():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=('start','retry','status'));a=p.parse_args()
+    host=lpath(windows("[Environment]::GetEnvironmentVariable('TEMP')"))/'hhi_ts_r82_msvc_01d9c030_utf8'
+    previous=sorted(WORK.glob('launch*.json'),key=lambda f:f.stat().st_mtime) if WORK.exists() else []
+    receipt=previous[-1] if previous else WORK/'launch.json'
+    scriptpath=ps_string(wpath(host/'ts_r82_win_worker.py'))
+    def process(pid):
+        return windows(f'$p=Get-CimInstance Win32_Process -Filter "ProcessId={pid}" -ErrorAction SilentlyContinue; if($p -and $p.CommandLine -and $p.CommandLine.Contains({scriptpath})){{"registered worker"}}else{{"exited"}}')
+    if a.action=='retry':
+        if not previous:raise ValueError('missing initial native host run')
+        prior=json.loads(receipt.read_text())
+        if process(prior['windows_pid'])!='exited' or (host/'complete.json').exists():raise ValueError('previous Windows worker is active or complete')
+        receipt=WORK/f'launch_retry_{time.time_ns()}.json'
+    if a.action in ('start','retry') and not receipt.exists():
         prepare(host);python=windows('(Get-Command python.exe).Source')
         args=subprocess.list2cmdline([wpath(host/'ts_r82_win_worker.py')]);pid=int(windows('$p=Start-Process -FilePath '+ps_string(python)+' -ArgumentList '+ps_string(args)+
             ' -WorkingDirectory '+ps_string(wpath(host))+' -WindowStyle Hidden -PassThru; Write-Output $p.Id'))
         publish(receipt,json.dumps(dict(windows_pid=pid,host_dir=str(host),plan=sha(WORK/'windows_plan.json'),start=time.time(),native_pairs=2),indent=2)+'\n')
     if not receipt.exists():raise ValueError('no registered host run')
     item=json.loads(receipt.read_text());pid=item['windows_pid']
-    status=windows(f'$p=Get-Process -Id {pid} -ErrorAction SilentlyContinue; if($p){{$p.ProcessName}}else{{"exited"}}')
+    status=process(pid)
     print(json.dumps(dict(pid=pid,process=status,complete=(host/'complete.json').is_file(),built=[s for s in ('reference','candidate') if (host/s/'built.json').is_file()],
         signed_points=[str(f.relative_to(host)) for f in (host/'jobs').glob('*/*/ok.json')],error_file=(host/'worker_errors.log').is_file()),indent=2))
 

@@ -99,7 +99,7 @@ def measure(encode_log,decode_log,frames,fps,project):
     return dict(frames=frames,bitrate=rate,Y=summary[0],U=summary[1],V=summary[2]),fingerprint,pictures
 
 
-def stage(attempt,job,title,stream,env,checkpoint_bin=None,checkpoint_seconds=900):
+def stage(attempt,job,title,stream,env,checkpoint_bin=None,checkpoint_seconds=900,initial_offset=0):
     receipt=attempt/(title+'_done.json')
     if receipt.exists():
         sealed=read_meta(receipt)
@@ -133,7 +133,7 @@ def stage(attempt,job,title,stream,env,checkpoint_bin=None,checkpoint_seconds=90
     sync_directory(attempt)
     if checkpoint_bin and title=='encode':
         from ts_native_checkpoint import run
-        native=run(step,cmd,env,job['cwd'],checkpoint_bin,checkpoint_seconds)
+        native=run(step,cmd,env,job['cwd'],checkpoint_bin,checkpoint_seconds,initial_offset)
         meta.update({k:native[k] for k in ('cpu','wall','timing_class','native_sessions','ordinary_timing_eligible')})
     else:
         with log.open('xb') as fp,err.open('xb') as ep:
@@ -169,7 +169,7 @@ def point(args,plan):
         sub=attempts[0] if attempts else Path(tempfile.mkdtemp(prefix='attempt_',dir=dest))
         publish(sub/'identity.json',json.dumps(identity,indent=2)+'\n')
         env={k:v for k,v in os.environ.items() if not k.startswith(('TS_','HHI_R'))};env.update(job['tool_environment'])
-        enc=stage(sub,job,'encode',None,env,args.checkpoint_bin,args.checkpoint_seconds)
+        enc=stage(sub,job,'encode',None,env,args.checkpoint_bin,args.checkpoint_seconds,args.checkpoint_initial_offset)
         # A recovered encode is immutable even if the decoder is interrupted or validation must be repeated.
         stream=sub/enc['stream'];dec=stage(sub,job,'decode',stream,env)
         metrics,checksum,pictures=measure(sub/enc['log'],sub/dec['log'],job['frames'],source['frame_rate'],role=='candidate')
@@ -236,6 +236,7 @@ def main():
     p.add_argument('--name',choices=sum(PANEL.values(),[]));p.add_argument('--qp',type=int,choices=QPS);p.add_argument('--role',choices=('reference','candidate'))
     p.add_argument('--checkpoint-bin',type=Path,help='verified local DMTCP bin directory for a recoverable native encoder; its timing is separate')
     p.add_argument('--checkpoint-seconds',type=int,default=900)
+    p.add_argument('--checkpoint-initial-offset',type=int,choices=range(0,61),default=0)
     p.add_argument('--out',type=Path);a=p.parse_args();a.root=a.root.resolve()
     if a.checkpoint_bin:
         if a.action!='point' or a.checkpoint_seconds<30:p.error('native checkpoint stages require a point and an interval of at least 30 seconds')

@@ -30,7 +30,9 @@ def resume(only=None):
     with (recovery/'.phase.lock').open('a') as phase:
         fcntl.flock(phase,fcntl.LOCK_EX)
         live=actual_processes(root,plan);started=[]
-        for qp,role,cpu,interval in PHASE:
+        from ts_resource_watch import checkpoint_spacing
+        spacing=checkpoint_spacing()
+        for ordinal,(qp,role,cpu,interval) in enumerate(PHASE):
             arm=root/'BQMall'/f'qp{qp}'/role
             if only is not None and (qp,role) not in only:continue
             if (arm/'ok.json').exists() or ('BQMall',qp,role) in live:continue
@@ -40,7 +42,8 @@ def resume(only=None):
             task=recovery/f'phase_{boot[:8]}_q{qp}_{role}_{time.time_ns()}'
             cmd=[sys.executable,str(ROOT/'scripts/ts_wsl_job.py'),'--job',str(task),'--cpu',str(cpu),'--','/usr/bin/python3',
                  'scripts/ts_r69_full.py','point','--name','BQMall','--qp',str(qp),'--role',role,
-                 '--checkpoint-bin',str(recovery/'dmtcp-local/bin'),'--checkpoint-seconds',str(interval)]
+                 '--checkpoint-bin',str(recovery/'dmtcp-local/bin'),'--checkpoint-seconds',str(interval),
+                 '--checkpoint-initial-offset',str(ordinal*spacing)]
             subprocess.run(cmd,cwd=ROOT,check=True)
             started.append(str(task))
         print(json.dumps(dict(boot=boot,already_active=len(live),bounded_new_clients=started)),flush=True)
@@ -48,6 +51,9 @@ def resume(only=None):
 
 def watch(directory,deadline,pilot):
     if (directory/'stop').is_file():return 0
+    if not pilot:
+        subprocess.Popen([sys.executable,str(ROOT/'scripts/ts_resource_watch.py'),'--deadline',str(deadline),'--seconds','21600'],
+                         cwd=ROOT,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip()
     marker=directory/(boot+'.json')
     if marker.exists():return 12
@@ -107,7 +113,7 @@ while (([DateTimeOffset]::UtcNow.ToUnixTimeSeconds() -lt $deadline) -and $tries 
     $tries++
     $workerArgs=@({args})
     & $wsl @workerArgs
-    if ($LASTEXITCODE -eq 0 -or $LASTEXITCODE -eq 12) {{break}}
+    if ($LASTEXITCODE -eq 23 -or $LASTEXITCODE -eq 24) {{break}}
   }}
   Start-Sleep -Seconds 30
 }}
@@ -130,7 +136,10 @@ def main():
     if a.host:host(a.host,a.hours,a.pilot)
     elif a.watch:
         if not a.deadline:p.error('the finite host watcher needs its original deadline')
-        return watch(a.watch,a.deadline,a.pilot)
+        result=watch(a.watch,a.deadline,a.pilot)
+        # A killed WSL client can return zero on the Windows side. Use deliberate
+        # completion codes that the host can distinguish from that disconnect.
+        return 23 if result==0 else 24
     else:resume()
     return 0
 
