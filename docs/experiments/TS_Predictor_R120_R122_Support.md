@@ -67,6 +67,10 @@ BQMall RA 四点的 R82、R114、R122 加权 BD-Rate 分别为 −0.04442%、−
 
 [LB 32 帧 33 点](results/r114_budget/lb_ce7/points.csv) · [7 条 C/E 曲线](results/r114_budget/lb_ce7/curves.csv) · [正式范围缺口](results/r122_shift/panel_c9/coverage.csv)。新增 Johnny 起点 560 的同窗 27、32、37，与 22 组成四点，起点 192 的 QP32 不混入。C 类四条等权 −0.14136%，E 类三条等权 −0.14611%，七条均值 −0.14340%。正式 LB B/C/E 尚缺五条 B 曲线。RA A/B/C 中目前只有 1/15 有完整四点。没有把其它 QP 或 D 类补入均值。尚不足以判定两个目标。
 
+## 65 帧事前预测
+
+在开启 BQMall 起点 256 QP37 的 65 帧任务前，用同起点 33 帧的实际分组费用冻结两个预测。[原始预测](results/r122_shift/mall65_prior/forecast.csv) 和 [签收身份](results/r122_shift/mall65_prior/identity.json)。该点为 9 个窗口中 R122 单点预测误差最大的点，检验目的是确认相同短段能否代表下一个 GOP。假设时间结构 IP64 且 POC64 的 CRA 用 POC0 的费用与头部近似，则 R122 单点码率变化预计 −0.10866%。直接重复帧间末端的对照为 −0.13512%。这两项都只是预测值。使用 ts_r107_phase.py --exposure 复用 R107 的计数和单位价格分解，验证时需先检查前 33 帧的重建、质量和位数。单窗点的推导不用于替代四点 BD-Rate。
+
 ## 时间及恢复
 
 [普通解码 72 对](results/r122_shift/decoded_c9_cf3b/points.csv) · [序列汇总](results/r122_shift/timed_c9_cf3b/sequences.csv)。BQMall 100.450%，BasketballDrill 100.544%，PartyScene 101.052%，RaceHorsesC 100.970%。四条等权 100.754%，CPU 总比 100.675%。RaceHorsesC QP37 单点 101.198%。同程序、同启动期、同一硬件线程，背景有并行编码。该样本不足以保证每条序列都能控制在 1% 内。

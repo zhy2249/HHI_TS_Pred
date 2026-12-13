@@ -1,0 +1,18 @@
+{
+  "source": "RA_BQMall_s256_n33_q37",
+  "target": "RA_BQMall_s256_n65_q37",
+  "source_receipts": {
+    "reference": "789520575ba2fb0bddb29a17531b1fbc56b25513668a084d580a08a6ab255877",
+    "82": "56def4a74cc2b8a11611357f2847fad87aa1e878e32f56030deb0395bfea981a",
+    "109": "af2c0fd646caa43541b3d261a3eb246c9f00e1ef3a0cea564ee20bbe3ebdef3d",
+    "114": "602645bb38fb306c19a8130c0c5324a1178a77c1fde6c8e893656fa1cc6561b5",
+    "122": "16f2ccbad9fde206b68d34deed219194a690b280779f4db8be7731fad64c632b"
+  },
+  "algorithm": "9e8b36f6d42378b479b4524ffd75c7042851edb07a2493a44adc08c0dc6b64fd",
+  "model": "7dcf867deda06c5e77343461ddc2fd4ac6a33b72fe395d3618aa2b41931d1b2b",
+  "checker": "e8fa5745f2feeed37cc8fffa354fb31396fe6fdafdb7eead5c9573002fe5f352",
+  "retrospective": false,
+  "lean": "forecasts=12 splits=0 verified=0",
+  "witness": "fa6f3f5d9393a64c0ca0d1a9f09f499b2a7913d5caa22f617e5977a17c1a85f3",
+  "prediction": "e6d4ea5a1bd0f0d77d160cfaaed10322213a2074ebba902c24fcb2ea768ab716"
+}

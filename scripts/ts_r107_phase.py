@@ -23,7 +23,7 @@ VERSIONS=(82,92,100,102)
 UNIT=32768
 
 
-def read(name,length):
+def read(name,length,exposure=False):
     ref,path,sig,pics,rd=paired(name,'reference')
     s=ref['signature']
     if s['frames']!=length or length not in (33,65) or '--IntraPeriod=64' not in s['flags']:
@@ -37,8 +37,12 @@ def read(name,length):
     sig2['flags']=opts
     receipts={'reference':sha(path.parent/'ok.json')}
     stages={}
-    for version in VERSIONS:
-        d=BASE/f'v{version}'/name
+    if exposure:
+        from ts_target_scope import role
+        if role('RA',sig['sequence']) not in ('primary','supplementary'):raise ValueError('R122 panel')
+    for version in ((82,109,114,122) if exposure else VERSIONS):
+        base=ROOT/f'runs/ts_r{122 if version>=114 else 114}/fixed' if exposure else BASE
+        d=base/f'v{version}'/name
         m,folder=verify(d)
         if (m['inputs']['reference_receipt']!=receipts['reference'] or m['inputs']['version']!=version or
                 m['inputs']['source']!=ref['outputs']['stream.bin'] or
@@ -151,12 +155,13 @@ def main():
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--retrospective',action='store_true',help='already observed the 65-frame target')
     p.add_argument('--validate',type=Path,help='folder with previously sealed prediction')
+    p.add_argument('--exposure',action='store_true',help='compare R82, R109, R114 and R122 on signed B/C windows')
     a=p.parse_args()
     new=a.name.replace('_n33_','_n65_')
     if a.name==new or not a.name.startswith('RA_'):p.error('source identity')
     if not a.validate and not a.retrospective and (AREA/'points'/new).exists():
         raise ValueError('target already started, use retrospective')
-    src=read(a.name,33)
+    src=read(a.name,33,a.exposure)
     a.out.mkdir(parents=True,exist_ok=True)
     signed=dict(source=a.name,target=new,source_receipts=src[1],algorithm=sha(Path(__file__)),
                 model=sha(ROOT/'lean/TSPred/PhaseForecast.lean'),checker=sha(ROOT/'lean/CheckPhaseForecast.lean'))
@@ -167,7 +172,7 @@ def main():
         orig=load(a.validate/'identity.json')
         if (any(orig[k]!=v for k,v in signed.items()) or orig['prediction']!=sha(a.validate/'forecast.csv')
              or orig['witness']!=sha(a.validate/'exact.txt')):raise ValueError('changed prediction or source')
-        dst=read(new,65)
+        dst=read(new,65,a.exposure)
         if src[2]!=dst[2] or list(dst[4])[:33]!=list(src[4]):raise ValueError('different operating conditions')
         if any(dst[5][p][0]!=src[5][p][0] for p in range(33)):raise ValueError('layer mismatch')
         signed.update(target_receipts=dst[1],prior=sha(a.validate/'identity.json'),
