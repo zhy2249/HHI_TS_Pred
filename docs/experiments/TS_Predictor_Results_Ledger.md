@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+[R123 诊断](results/r123_survival/c9/points.csv) 为 RA 33 帧 C 类 9 点，固定 R122 头，非零、大于 1 和联合的收费差分别为 −100.31、−196.99、−189.78 分数位，实发差分别为 −112、−208、−200 位。该对照没有独立版本的 BD-Rate。
+
 [R122 BQMall 256 QP37 正常写端](results/r122_shift/writer_c37/identity.json) 为 RA 33 帧，重建相同，较 Current 减少 208 位，较 R114 减少 32 位。LB [33 个 32 帧窗口](results/r122_shift/lb_ce7/receiver.csv) 的 R82 码流在 R122 程序下逐字节一致，1,056 个图像重建匹配。
 
 [R122 固定轨迹](results/r122_shift/fixed_c9/knots.csv) 为 RA C 类 9 点 297 帧，逐图重建相同。BQMall 起点 256 的 33 帧 R122 相对重训练 Current，Y/U/V 分别为 −0.11263%、−0.11253%、−0.11276%，[6:1:1 为 −0.11264%](results/r122_shift/fixed_c9/curves.csv)。[解码 CPU](results/r122_shift/timed_c9_cf3b/sequences.csv) 72 对按序列等权 100.754%。[LB 新增 Johnny 起点 560 四点](results/r114_budget/lb_ce7/curves.csv)，R82 的 Y/U/V 为 −0.12959%、−0.12973%、−0.12932%，6:1:1 为 −0.12958%。C 类四条 −0.14136%，E 类三条 −0.14611%，C/E 七条 −0.14340%。[当前覆盖](results/r122_shift/panel_c9/coverage.csv) 为 LB 7/12，RA 1/15，均未计入 D。

@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+R123 [诊断结果](TS_Predictor_R123_Survival.md) 已确认，继续验证强幅度单项。新窗口先运行 ts_r122_extend.py 并与冻结版本核对。BQMall 起点 256 QP37 的 65 帧事前预测已签收，不可覆盖。
+
 R122 的 BQMall QP37 正常 J 与 LB 33 点已签收，详见 [R122 报告](TS_Predictor_R120_R122_Support.md)。后续按 runs/ts_short_lanes/b1d5_plan.md 安排。R123 仅在 I 切片双树色度上比较已编码亮度的非零与强幅度覆盖，不修改当前默认版本。
 
 当前候选 [R122](TS_Predictor_R120_R122_Support.md) 为 9c0cc40，配套核验 ecbe104。R82 快版只需应用 runs/ts_r122/R122-source.patch 并设 JVET_BJUT_TS_R122=1。R114 保留作对照。R122 的 9 个 C 类窗口已签收固定决策码流、Lean 状态和普通解码计时。恢复命令在 runs/ts_short_lanes/b1d5ef02.md。先核验进程、锁和签收文件，禁止拼接普通计时。git fsck 已通过。
