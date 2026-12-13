@@ -73,3 +73,4 @@ public import TSPred.HistoryProjection
 public import TSPred.ChangeSelection
 public import TSPred.DecoderLumaLayout
 public import TSPred.DecoderEntropy
+public import TSPred.BracketOdds

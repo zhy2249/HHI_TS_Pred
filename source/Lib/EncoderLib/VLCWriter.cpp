@@ -1738,6 +1738,9 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
 #endif
 #if JVET_BJUT_TS_R82
             if(pcSPS->m_tsTwoReferenceSkip)version=82;
+#if JVET_BJUT_TS_R85
+            if(pcSPS->m_tsBracketSkip)version=85;
+#endif
 #endif
 #endif
             xWriteCode(version,8,"ts_temporal_version");

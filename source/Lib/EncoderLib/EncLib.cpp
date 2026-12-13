@@ -1873,6 +1873,14 @@ void EncLib::xInitSPS(SPS &sps)
   CHECK(twoReferenceMask && (!(twoReferenceMask&4) || sps.m_tsTemporalMask),"R82 requires the skip tool and a single temporal version");
   sps.m_tsTwoReferenceSkip=twoReferenceMask!=0;
   if(twoReferenceMask){sps.m_tsOnlineSkip=true;sps.m_tsTemporalMask=twoReferenceMask;}
+#if JVET_BJUT_TS_R85
+  // An explicit R82 request always selects the original syntax. There is
+  // no new header on a non-reordered stream, even in a joint build.
+  const char *explicitR82 = std::getenv("TS_R82_MODE");
+  sps.m_tsBracketSkip = twoReferenceMask == 7 && !(explicitR82 && *explicitR82) &&
+                        m_encCfg.m_maxNumReorderPics[MAX_TLAYER - 1] > 0;
+  msg(INFO, "TS R85 encoder compiled=1 enabled=%d\n", int(sps.m_tsBracketSkip));
+#endif
 #endif
 #if JVET_BJUT_TS_R72
   const unsigned relativeMask=TsTemporal::encodeMask("TS_R72_MODE");

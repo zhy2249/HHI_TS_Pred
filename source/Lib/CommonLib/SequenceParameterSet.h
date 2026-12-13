@@ -263,6 +263,9 @@ struct SPS
   bool                        m_tsOnlineSkip { false };
 #if JVET_BJUT_TS_R82
   bool                        m_tsTwoReferenceSkip { false };
+#if JVET_BJUT_TS_R85
+  bool                        m_tsBracketSkip { false };
+#endif
 #endif
 #if JVET_BJUT_TS_R72
   bool                        m_tsRelativeSign { false };

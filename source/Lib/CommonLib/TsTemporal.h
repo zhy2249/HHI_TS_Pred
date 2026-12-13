@@ -10,6 +10,9 @@
 #if JVET_BJUT_TS_R82
 #include "TsTwoReference.h"
 #endif
+#if JVET_BJUT_TS_R85
+#include "TsBracketOdds.h"
+#endif
 #if (JVET_BJUT_TS_R74_IMPL & 1)
 #include "TsSupportWords.h"
 #endif
@@ -36,6 +39,9 @@ struct Stream
 #if JVET_BJUT_TS_R82
   const History *older=nullptr;
 #endif
+#if JVET_BJUT_TS_R85
+  TsBracketOdds::Bracket bracket;
+#endif
   unsigned mask=0;
   const CodingStructure *cs=nullptr;
   static unsigned cell(unsigned x,unsigned step){return (x+step-1)/step;}
@@ -45,6 +51,9 @@ struct Stream
     mask=structure.sps->m_tsTemporalMask;
 #if JVET_BJUT_TS_R82
     older=nullptr;
+#endif
+#if JVET_BJUT_TS_R85
+    bracket = {};
 #endif
     auto &pic=*structure.picture;
     if(!(mask&6)){
@@ -60,6 +69,14 @@ struct Stream
       for(unsigned l=0;l<2;++l)for(int i=0;i<slice.m_numRefIdx[l];++i){
         const auto *r=slice.getRefPic(RefPicList(l),i);
         if(!r || r->m_layerId!=pic.m_layerId)continue;
+#if JVET_BJUT_TS_R85
+        if (structure.sps->m_tsBracketSkip)
+        {
+          const auto &h = r->temporalAmplitude;
+          if (h.complete && h.poc == r->m_poc && h.width == pic.Y().width && h.height == pic.Y().height)
+            bracket.consider(h, pic.m_poc);
+        }
+#endif
         if(r->m_poc==pic.m_poc-1){
           const auto &old=r->temporalAmplitude;
           if(old.complete && old.poc==r->m_poc && old.width==pic.Y().width && old.height==pic.Y().height)prior=&old;
@@ -71,6 +88,9 @@ struct Stream
         }
 #endif
       }
+#if JVET_BJUT_TS_R85
+    bracket.finish(pic.m_poc);
+#endif
     if(!address){
       current->poc=pic.m_poc;current->width=pic.Y().width;current->height=pic.Y().height;
       current->stride=cell(current->width,4);current->level.assign(current->stride*cell(current->height,4),0);
@@ -244,7 +264,7 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
 #endif
   if(active.prior){
 #if JVET_BJUT_TS_R82
-    const unsigned k=active.older?TsTwoReference::area(*active.prior,region):active.count(region,0,true).nonzero;
+    const unsigned k=TsTwoReference::area(*active.prior,region);
     if(active.older){
       recentSupport=k;
       olderSupport=TsTwoReference::area(*active.older,region);
@@ -263,7 +283,12 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
   const unsigned learned=TsTemporalOnline::forecast(bank,t);
   const unsigned baseRow=TsTemporalOnline::combine(reference,learned,state.skipOuter);
 #if JVET_BJUT_TS_R82
-  const unsigned row=TsTwoReference::select(baseRow,recentSupport,olderSupport);
+  const unsigned twoRow=TsTwoReference::select(baseRow,recentSupport,olderSupport);
+#if JVET_BJUT_TS_R85
+  const unsigned row=active.bracket.select(twoRow,band,region);
+#else
+  const unsigned row=twoRow;
+#endif
 #else
   const unsigned row=baseRow;
 #endif
