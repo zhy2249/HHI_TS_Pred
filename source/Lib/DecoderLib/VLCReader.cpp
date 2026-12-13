@@ -2862,7 +2862,8 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
           xReadCode(8,uiCode,"ts_sign_margin_version");
 #if JVET_BJUT_TS_R82
 #if JVET_BJUT_TS_R85
-          if (uiCode >= 85 && uiCode <= pcSPS->tsRaMaxVersion && uiCode != 88)
+          if (uiCode <= pcSPS->tsRaMaxVersion &&
+              (uiCode == 85 || uiCode == 86 || uiCode == 87 || uiCode == 89 || uiCode == 92))
           {
             pcSPS->m_tsRaVersion = uint8_t(uiCode);
             uiCode = 82;
@@ -2970,7 +2971,7 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
 #endif
   msg(INFO, "TS R82 decoder compiled=%d enabled=%d mask=%u\n", JVET_BJUT_TS_R82, int(r82Mask != 0), r82Mask);
 #if JVET_BJUT_TS_R85
-  for (unsigned v : {85u,86u,87u,89u})
+  for (unsigned v : {85u,86u,87u,89u,92u})
     if (v <= pcSPS->tsRaMaxVersion)
       msg(INFO, "TS R%u decoder compiled=1 enabled=%d\n", v, int(pcSPS->m_tsRaVersion >= v));
 #endif

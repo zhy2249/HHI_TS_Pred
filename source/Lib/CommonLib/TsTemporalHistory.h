@@ -16,6 +16,9 @@ struct History
   std::vector<uint64_t> occupied;
 #endif
   std::array<std::array<int64_t,5>,5> evidence{};
+#if JVET_BJUT_TS_R92
+  std::array<int64_t,3> edgeEvidence{};
+#endif
 #if JVET_BJUT_TS_R69
   bool online=false;
   std::array<std::array<std::array<int64_t,7>,11>,6> skipBanks{};

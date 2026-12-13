@@ -78,3 +78,7 @@ public import TSPred.EdgeEvidence
 public import TSPred.SuffixPool
 public import TSPred.Continuation
 public import TSPred.GroupSurvival
+public import TSPred.WindowCharge
+public import TSPred.ComplementOdds
+public import TSPred.EdgeSupport
+public import TSPred.CausalGate

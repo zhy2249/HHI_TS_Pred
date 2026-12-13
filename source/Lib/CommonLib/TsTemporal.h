@@ -19,6 +19,9 @@
 #if JVET_BJUT_TS_R89
 #include "TsGroupOdds.h"
 #endif
+#if JVET_BJUT_TS_R92
+#include "TsCausalGate.h"
+#endif
 #if (JVET_BJUT_TS_R74_IMPL & 1)
 #include "TsSupportWords.h"
 #endif
@@ -107,6 +110,10 @@ struct Stream
       current->wordStride=0;
 #endif
       current->evidence=prior?prior->evidence:decltype(current->evidence){};
+#if JVET_BJUT_TS_R92
+      // Local contrast has a picture-specific sign. Never inherit it from the DPB.
+      current->edgeEvidence={};
+#endif
 #if JVET_BJUT_TS_R69
       current->online=structure.sps->m_tsOnlineSkip && (mask&4);
       if(current->online){
@@ -251,9 +258,10 @@ template<class F> inline unsigned emitRow(Ctx &ctx,unsigned id,unsigned native,u
   }
 #else
   (void)ctx;(void)id;
+  const unsigned saved=gateOverride;
   gateOverride=row+1;
-  try{const unsigned value=emit();gateOverride=0;return value;}
-  catch(...){gateOverride=0;throw;}
+  try{const unsigned value=emit();gateOverride=saved;return value;}
+  catch(...){gateOverride=saved;throw;}
 #endif
 }
 #if JVET_BJUT_TS_R89
@@ -339,7 +347,7 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
   return value;
 }
 #endif
-template<class F> inline unsigned gate(Ctx &ctx,unsigned id,const CompArea &area,unsigned family,F emit)
+template<class F> inline unsigned baseGate(Ctx &ctx,unsigned id,const CompArea &area,unsigned family,F emit)
 {
 #if JVET_BJUT_TS_R69
   if(family==0 && active.current && active.current->online)return onlineSkip(ctx,id,area,emit);
@@ -360,5 +368,32 @@ template<class F> inline unsigned gate(Ctx &ctx,unsigned id,const CompArea &area
   const unsigned value=emitRow(ctx,id,raw,row,emit);
   s=TsTemporalEvidence::advance(s,Price::at(raw,value)-Price::at(child,value));
   return value;
+}
+
+template<class F> inline unsigned gate(Ctx &ctx,unsigned id,const CompArea &area,unsigned family,F emit)
+{
+#if JVET_BJUT_TS_R92
+  if (family && active.current && active.cs->sps->m_tsRaVersion == 92)
+  {
+    const unsigned f = std::min(family - 1, 2u);
+    const auto region = active.sites(area);
+    const unsigned code = TsCausalGate::evidence(*active.current,region,f);
+    if (code)
+    {
+      return baseGate(ctx,id,area,family,[&]() -> unsigned {
+        const auto &model = static_cast<const CtxStore<BinProbModel_Std> &>(ctx)[id];
+        const unsigned base = arithmeticRow(id,model.state_est());
+        const unsigned child = TsCausalGate::rows[5*f+code-1][base];
+        if (base == child) return emit();
+        auto &score = active.current->edgeEvidence[f];
+        const unsigned row = TsTemporalOnline::combine(base,child,score);
+        const unsigned value = emitRow(ctx,id,base,row,emit);
+        score = TsTemporalEvidence::advance(score,Price::at(base,value)-Price::at(child,value));
+        return value;
+      });
+    }
+  }
+#endif
+  return baseGate(ctx,id,area,family,emit);
 }
 }

@@ -31,7 +31,7 @@ def seal(dest,encoder,decoder,rev,extra):
                  programs=progs,**extra),indent=2)+'\n')
 
 
-def link_writer(src_root,base,out):
+def link_writer(src_root,base,out,*,joint=False):
     temp=(src_root/'CommonLib/TsTemporal.h').read_text()
     temp=re.sub(r'^#include "(\w+.h)"',r'#include "CommonLib/\1"',temp,flags=re.M)
     tag='inline thread_local Stream active;'
@@ -50,13 +50,29 @@ inline thread_local JPair paired;
   paired.after+=Price::at(row,value);
   paired.events++;
   paired.changed+=(row!=twoRow);""",1)
+    if joint:
+        temp=insert_once(temp,'  uint64_t before=0, after=0, events=0, changed=0;',"""
+  uint64_t before=0, after=0, events=0, changed=0;
+  uint64_t bracket=0, suffix[3]{}, group[3]{};""")
+        temp=insert_once(temp,'  paired.after+=Price::at(row,value);',"""
+  paired.bracket+=Price::at(bracketRow,value);
+  paired.after+=Price::at(row,value);""")
+        for field,expr in [('suffix','TsSuffixOdds::rows[k - 1][base]'),
+                           ('group','TsGroupOdds::rows[TsGroupOdds::pool[k - 1]][base]')]:
+            temp=insert_once(temp,'  return emitRow(ctx, id, base, '+expr+', emit);',f"""
+  const unsigned alt = {expr};
+  const unsigned bit = emitRow(ctx, id, base, alt, emit);
+  paired.{field}[0]++;
+  paired.{field}[1]+=Price::at(base,bit);
+  paired.{field}[2]+=Price::at(alt,bit);
+  return bit;""")
     header=out/'ObservedTemporal.h'
     publish_text(header,temp)
     flags=(base/'source/Lib/EncoderLib/CMakeFiles/EncoderLib.dir/flags.make').read_text().splitlines()
     cc=['c++']
     for k in ('CXX_DEFINES','CXX_INCLUDES','CXX_FLAGS'):
         cc+=shlex.split(next(line.split('=',1)[1] for line in flags if line.startswith(k+' =')))
-    if '-DJVET_BJUT_TS_R85=1' not in cc:
+    if ('-DJVET_BJUT_TS_R89=1' if joint else '-DJVET_BJUT_TS_R85=1') not in cc:
         raise ValueError('audit requires joint build')
     objects=[]
     for k in ('CABACWriter','EncSlice','EncLib'):
@@ -82,6 +98,15 @@ inline thread_local JPair paired;
                    pic->m_poc,ctuRsAddr,(unsigned long long)p.events,(unsigned long long)p.changed,
                    (unsigned long long)p.before,(unsigned long long)p.after,
                    m_pcRdCost->calcRdCost(p.before,0),m_pcRdCost->calcRdCost(p.after,0));""")
+            if joint:
+                token='      const auto &p=TsTemporal::paired;'
+                src=insert_once(src,token,token+r"""
+      std::fprintf(stderr,"R89_FINAL %d %u %llu %llu %llu %llu %llu %llu %llu %.17g %.17g\n",
+                   pic->m_poc,ctuRsAddr,(unsigned long long)p.bracket,
+                   (unsigned long long)p.suffix[0],(unsigned long long)p.suffix[1],(unsigned long long)p.suffix[2],
+                   (unsigned long long)p.group[0],(unsigned long long)p.group[1],(unsigned long long)p.group[2],
+                   m_pcRdCost->calcRdCost(p.before+p.suffix[1]+p.group[1],0),
+                   m_pcRdCost->calcRdCost(p.after+p.suffix[2]+p.group[2],0));""")
         cpp=out/(k+'.cpp')
         publish_text(cpp,src)
         obj=cpp.with_suffix('.o')
@@ -101,6 +126,7 @@ def main():
     p.add_argument('--build',type=Path,default=ROOT/'build/r85')
     p.add_argument('--dest',type=Path,default=AREA/'native')
     p.add_argument('--audit',action='store_true')
+    p.add_argument('--joint',action='store_true',help='include the R86 edge and R87/R89 TS branches')
     p.add_argument('--revision',required=True)
     a=p.parse_args()
     rev=git('rev-parse',a.revision+'^{commit}')
@@ -112,7 +138,7 @@ def main():
     if a.audit:
         work=AREA/('writer_'+rev[:10])
         work.mkdir(exist_ok=True)
-        encoder=link_writer(root,base,work)
+        encoder=link_writer(root,base,work,joint=a.joint)
     seal(a.dest.resolve(),encoder,base/'bin/DecoderApp',rev,dict(audit=a.audit,
          cmake_cache=sha(base/'CMakeCache.txt'),temporal=sha(root/'CommonLib/TsTemporal.h'),
          masses=sha(root/'CommonLib/TsBracketMass.h'),script=sha(Path(__file__))))

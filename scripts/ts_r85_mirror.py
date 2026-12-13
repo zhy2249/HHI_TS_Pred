@@ -88,11 +88,11 @@ def compile_mirror(path, *, suffix_offer=None, build=None):
 
 
 def set_version(rbsp,version):
-    if version not in (85,86,87,89):
+    if version not in (85,86,87,89,92):
         raise ValueError('unregistered syntax')
     bits=''.join(f'{v:08b}' for v in rbsp)
     end=bits.rfind('1')
-    prior={85:82,86:82,87:86,89:87}[version]
+    prior={85:82,86:82,87:86,89:87,92:89}[version]
     if bits[end-20:end]!='1'+format(1,'08b')+format(prior,'08b')+'111':
         raise ValueError(f'expected R{prior} SPS with joint mask 7')
     return int(bits[:end-11]+format(version,'08b')+bits[end-3:],2).to_bytes(len(rbsp),'big')
@@ -112,7 +112,10 @@ def assemble(stream,tmp,rd,version=85):
         typ,h=type_of(nal)
         changed=nal
         if typ==17:
-            changed=nal[:h]+escape(set_version(unescape(nal[h:]),version))
+            # None is reserved for a pricing diagnostic; its result must
+            # never be distributed as a decodable version of the codec.
+            if version is not None:
+                changed=nal[:h]+escape(set_version(unescape(nal[h:]),version))
             sps+=1;header+=8*(len(changed)-len(nal))
         elif typ in VCL:
             i=len(units)
