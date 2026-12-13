@@ -20,7 +20,7 @@ from ts_r85_probe import AREA
 from ts_wire_replay import add_flags
 
 WORK=ROOT/'runs/ts_r96/ordered'
-PROFILES=(82,85,86,87,89,92)
+PROFILES=(82,85,86,87,89,92,100,102)
 
 
 def patch(lib,src,trace):
@@ -45,8 +45,10 @@ def patch(lib,src,trace):
   const char *target=std::getenv("HHI_R96_PROFILE");
   CHECK(!target, "missing fixed-decision target");
   const unsigned version=unsigned(std::atoi(target));
-  CHECK(version!=82 && version!=85 && version!=86 && version!=87 && version!=89 && version!=92,
+  CHECK(version!=82 && version!=85 && version!=86 && version!=87 && version!=89 && version!=92 &&
+        version!=100 && version!=102,
         "unknown fixed decision target");
+  CHECK(version>pcSPS->tsRaMaxVersion,"target unavailable in this mirror");
   pcSPS->m_tsTemporalMask=7;
   pcSPS->m_tsOnlineSkip=true;
   pcSPS->m_tsTwoReferenceSkip=true;
@@ -143,7 +145,8 @@ def replay(name,version,decoder,work=WORK,check=True,archived=None):
         if check_log(out/'decode.log',n,True,True)[0]!=pics:
             raise ValueError('independent receiver differs')
         log=(out/'decode.log').read_text()
-        if any(f'TS R{v} decoder compiled=1 enabled={int(v<=version)}' not in log for v in PROFILES):
+        if any(f'TS R{v} decoder compiled=1 enabled={int(v<=version)}' not in log
+               for v in PROFILES if v<=max(version,92) or f'TS R{v} decoder compiled=1' in log):
             raise ValueError('unexpected syntax at receiver')
         files=[out/k for k in ('stream.bin','pictures.csv','account.log','current.log','decode.log')]
         sync_files(files)
@@ -163,6 +166,7 @@ def main():
     p.add_argument('names',nargs='*')
     p.add_argument('--versions',type=int,choices=PROFILES,nargs='+',default=[82,92])
     p.add_argument('--build',action='store_true')
+    p.add_argument('--build-base',type=Path,default=ROOT/'build/r95')
     p.add_argument('--work',type=Path,default=WORK)
     p.add_argument('--decoder',type=Path,default=ROOT/'runs/ts_r92/native/DecoderApp')
     p.add_argument('--new',action='store_true',help='new anchor-only point; no independent normal encoder claimed')
@@ -170,7 +174,7 @@ def main():
     if a.build:
         place=a.work.resolve()/'mirror'
         if place.exists():raise FileExistsError(place)
-        compile_mirror(place,build=ROOT/'build/r95',anchor_patch=patch)
+        compile_mirror(place,build=a.build_base.resolve(),anchor_patch=patch)
         sync_files(x for x in place.iterdir() if x.is_file())
     for n,v in itertools.product(a.names,a.versions):
         replay(n,v,a.decoder.resolve(),a.work.resolve(),check=not a.new)

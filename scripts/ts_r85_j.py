@@ -31,7 +31,7 @@ def seal(dest,encoder,decoder,rev,extra):
                  programs=progs,**extra),indent=2)+'\n')
 
 
-def link_writer(src_root,base,out,*,joint=False,causal=False):
+def link_writer(src_root,base,out,*,joint=False,causal=False,prefix=False):
     temp=(src_root/'CommonLib/TsTemporal.h').read_text()
     temp=re.sub(r'^#include "(\w+.h)"',r'#include "CommonLib/\1"',temp,flags=re.M)
     tag='inline thread_local Stream active;'
@@ -75,13 +75,27 @@ inline thread_local JPair paired;
         paired.cbf[f][1]+=Price::at(base,value);
         paired.cbf[f][2]+=Price::at(row,value);
         paired.cbf[f][3]+=(row!=base);""")
+    if prefix:
+        tag='  uint64_t cbf[3][4]{};'
+        temp=insert_once(temp,tag,tag+'\n  uint64_t post[6]{};')
+        tag='    return emitRow(ctx, id, base, adjusted, emit);'
+        temp=insert_once(temp,tag,r"""
+    const unsigned bit = emitRow(ctx, id, base, adjusted, emit);
+    const unsigned full = TsPrefixScore::project(base, score, false);
+    paired.post[0]++;
+    paired.post[1]+=Price::at(base,bit);
+    paired.post[2]+=Price::at(full,bit);
+    paired.post[3]+=Price::at(adjusted,bit);
+    paired.post[4]+=(base!=adjusted);
+    paired.post[5]+=(base!=full);
+    return bit;""")
     header=out/'ObservedTemporal.h'
     publish_text(header,temp)
     flags=(base/'source/Lib/EncoderLib/CMakeFiles/EncoderLib.dir/flags.make').read_text().splitlines()
     cc=['c++']
     for k in ('CXX_DEFINES','CXX_INCLUDES','CXX_FLAGS'):
         cc+=shlex.split(next(line.split('=',1)[1] for line in flags if line.startswith(k+' =')))
-    profile=92 if causal else 89 if joint else 85
+    profile=102 if prefix else 92 if causal else 89 if joint else 85
     if f'-DJVET_BJUT_TS_R{profile}=1' not in cc:
         raise ValueError('audit requires joint build')
     objects=[]
@@ -128,6 +142,13 @@ inline thread_local JPair paired;
         for (const auto v : family) std::fprintf(stderr," %llu",(unsigned long long)v);
       }
       std::fprintf(stderr," %.17g %.17g\n",m_pcRdCost->calcRdCost(prev,0),m_pcRdCost->calcRdCost(next,0));""")
+            if prefix:
+                token='      const auto &p=TsTemporal::paired;'
+                src=insert_once(src,token,token+r"""
+      std::fprintf(stderr,"R102_FINAL %d %u",pic->m_poc,ctuRsAddr);
+      for (const auto v : p.post) std::fprintf(stderr," %llu",(unsigned long long)v);
+      for (int t=1;t<=3;++t) std::fprintf(stderr," %.17g",m_pcRdCost->calcRdCost(p.post[t],0));
+      std::fprintf(stderr,"\n");""")
         cpp=out/(k+'.cpp')
         publish_text(cpp,src)
         obj=cpp.with_suffix('.o')
@@ -149,8 +170,10 @@ def main():
     p.add_argument('--audit',action='store_true')
     p.add_argument('--joint',action='store_true',help='include the R86 edge and R87/R89 TS branches')
     p.add_argument('--causal',action='store_true',help='include all R89 branches and R92 causal CBF')
+    p.add_argument('--prefix',action='store_true',help='audit R92, R100 and R102 TS post-hit costs in the active R102 writer')
     p.add_argument('--revision',required=True)
     a=p.parse_args()
+    if a.prefix and not a.audit:p.error('--prefix requires --audit')
     rev=git('rev-parse',a.revision+'^{commit}')
     if git('status','--porcelain','--','source') or git('rev-parse','HEAD:source')!=git('rev-parse',rev+':source'):
         raise ValueError('source not at recorded revision')
@@ -160,7 +183,7 @@ def main():
     if a.audit:
         work=AREA/('writer_'+rev[:10])
         work.mkdir(exist_ok=True)
-        encoder=link_writer(root,base,work,joint=a.joint or a.causal,causal=a.causal)
+        encoder=link_writer(root,base,work,joint=a.joint or a.causal or a.prefix,causal=a.causal or a.prefix,prefix=a.prefix)
     seal(a.dest.resolve(),encoder,base/'bin/DecoderApp',rev,dict(audit=a.audit,
          cmake_cache=sha(base/'CMakeCache.txt'),temporal=sha(root/'CommonLib/TsTemporal.h'),
          masses=sha(root/'CommonLib/TsBracketMass.h'),script=sha(Path(__file__))))

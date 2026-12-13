@@ -1,0 +1,124 @@
+{
+  "original": "2d34df6bb9da8e1fbebdc6b175a55114b2448dd90e68b8e425644116f116f520",
+  "decoder": "681419db2e552abf5f0c694825ff2b37e8d415d9f4abc0abe1453a0ba65680d7",
+  "windows": 29,
+  "frames": 928,
+  "proof": [
+    {
+      "name": "BasketballPass_s96_q27",
+      "receipt": "bd46de36097317b86ac91f290a36b8f9d3a4d6538aa9aadf63d0b7e53fcd3f2d"
+    },
+    {
+      "name": "BQSquare_s96_q27",
+      "receipt": "2f2268766a67a5b53f09e711826ddb7db81ebd4bd29c22b639a209428beb5e55"
+    },
+    {
+      "name": "PartyScene_s96_q27",
+      "receipt": "7c05661827032e1d012b389435dd32bbb243eea4f963d9f3a16afdda6c435b86"
+    },
+    {
+      "name": "Johnny_s192_q32",
+      "receipt": "5605d96c5c22b6734fc341e6e190ac41e3af6bd6a4fbcba4a4e5ce6627e90697"
+    },
+    {
+      "name": "BQMall_s256_q22",
+      "receipt": "e99b6f1746d2852570fb5aba12a82e036b1316c8ad182a2597c49103c9c4aa3b"
+    },
+    {
+      "name": "BQMall_s256_q27",
+      "receipt": "4735b1886635d974820f34caad0354a7409c97512160f86450d78e6a3118a9d4"
+    },
+    {
+      "name": "BQMall_s256_q32",
+      "receipt": "e9d3c3935ff4dcdd7b8fd0f6ef25b1c560770da882c79a89edeb256bdbacac9f"
+    },
+    {
+      "name": "BQMall_s256_q37",
+      "receipt": "1c4f492d34c5efc0ee6dc52288cf816485f1092ef0b14c3a3029619ab155f157"
+    },
+    {
+      "name": "BQMall_s560_q32",
+      "receipt": "5b0e49c6a76e85cf3e59b9437c714b6b54dc029181d1ebd6c1cf39b52273b473"
+    },
+    {
+      "name": "BasketballDrill_s192_q22",
+      "receipt": "31d3308b956bf41328baaf46419963d320e0a764f07645411b12f05aea2c3771"
+    },
+    {
+      "name": "BasketballDrill_s192_q27",
+      "receipt": "8a4649c7d64fbf19a70ba56167509734c09d6cd9d85de29488a3c0d92f57c76f"
+    },
+    {
+      "name": "BasketballDrill_s192_q32",
+      "receipt": "56e0e120d00b1f57f56f44f1b612432e60f9f7b223d74723b71b9b35204c0739"
+    },
+    {
+      "name": "BasketballDrill_s192_q37",
+      "receipt": "bc1763d7b5a932fda15a65b7b2aba1ff5eae15eddc4fc33d6b9b0d4aa539d1ab"
+    },
+    {
+      "name": "FourPeople_s0_q37",
+      "receipt": "eab4de1bc1425422a6563e471dbeb30a26038e4da968d1b65acd154d98e9df47"
+    },
+    {
+      "name": "FourPeople_s352_q22",
+      "receipt": "c04ca50d415cb93bd83b77ccb7aac065c7aef14db708e8ad72a3d03ef15657a7"
+    },
+    {
+      "name": "FourPeople_s352_q27",
+      "receipt": "c9f4031a8a02b1068bef266515dc0ea3cd672ab458a74ebc11b1d7a06e1d3b17"
+    },
+    {
+      "name": "FourPeople_s352_q32",
+      "receipt": "bdf4460f8f2bc39a76cdb630edbf5a26be76cae5b6cdc318af3fe29f89982764"
+    },
+    {
+      "name": "FourPeople_s352_q37",
+      "receipt": "3fa3eda5f155789495fca00cc49c95291491ca7b67e945f651decfe0b9e8c0b6"
+    },
+    {
+      "name": "Johnny_s560_q22",
+      "receipt": "ddd9f507f08aef4d689066e273a5ca22511a355d9149a79c026aff614b6595f6"
+    },
+    {
+      "name": "KristenAndSara_s256_q22",
+      "receipt": "dfd98f69506e15cfb85015e1ae0359d72fb3850e23fde505e84d94eae72c22fe"
+    },
+    {
+      "name": "KristenAndSara_s256_q27",
+      "receipt": "52ee9c2e96c2e31988fe8d8b1cb71f19f58c978646bdb544a833e842c6277f2e"
+    },
+    {
+      "name": "KristenAndSara_s256_q32",
+      "receipt": "91236eec929e3102f4f65d3c23079805b28fd71cf2fcf3954826acba9002d48b"
+    },
+    {
+      "name": "KristenAndSara_s256_q37",
+      "receipt": "44c461b63222bdc1701e4f9b0cfa0065302de2d9677a126bfaf33b81fb0f05df"
+    },
+    {
+      "name": "PartyScene_s464_q37",
+      "receipt": "8f367d6e7507f3f512fbee47282d2a08e4094ad3ded59f66cf17e7fed4e29051"
+    },
+    {
+      "name": "PartyScene_s96_q37",
+      "receipt": "75c2a9cbe1b107d6be3c2ea77ba3cc6f233c58e3ed8e7588f53d8f908d49938e"
+    },
+    {
+      "name": "RaceHorsesC_s128_q27",
+      "receipt": "49a00709923bd4235ce6bec03f78a56c320cb26f58aa2a74708229b06966a0ab"
+    },
+    {
+      "name": "RaceHorsesC_s128_q32",
+      "receipt": "1968608517b93c67e097b39c079d29e8e41b8cfb470decb9abd31453014d96fe"
+    },
+    {
+      "name": "RaceHorsesC_s128_q37",
+      "receipt": "1baa87222c6a9cbf050757b01bfc33f9a1496639b5084bd27bb31f373f08f915"
+    },
+    {
+      "name": "PartyScene_s96_q32",
+      "receipt": "7d1e74d26c2b19a1e0bbc9c14076b6143f5f091fc8f34e571f92c8506349a810"
+    }
+  ]
+}

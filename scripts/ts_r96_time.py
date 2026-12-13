@@ -17,22 +17,23 @@ from ts_r96_fixed import WORK
 from ts_resource_watch import bootid
 
 
-def inputs(name,programs):
+def inputs(name,programs,version):
     ref,original,sig,pics,rd=paired(name,'reference')
-    fixed,path=verify(WORK/'v92'/name)
+    root=WORK if version==92 else ROOT/'runs/ts_r102/fixed'
+    fixed,path=verify(root/f'v{version}'/name)
     meta=load(programs/'identity.json')
     if (meta['audit'] or meta['tree']!=git('rev-parse',meta['revision']+':source') or
         any(sha(programs/k)!=meta['programs'][k] for k in ('EncoderApp','DecoderApp'))):
         raise ValueError('ordinary executables required')
     if (fixed['inputs']['reference_receipt']!=sha(original.parent/'ok.json') or
-        fixed['inputs']['version']!=92 or fixed['inputs']['source']!=ref['outputs']['stream.bin'] or
+        fixed['inputs']['version']!=version or fixed['inputs']['source']!=ref['outputs']['stream.bin'] or
         check_log(path/'decode.log',sig['frames'],True,True)[0]!=pics):
         raise ValueError('inconsistent direct replay')
     return original,path,sig,pics,rd,meta
 
 
-def benchmark(name,programs,work,encode):
-    base,wire,sig,expected,rd,meta=inputs(name,programs)
+def benchmark(name,programs,work,encode,version=92):
+    base,wire,sig,expected,rd,meta=inputs(name,programs,version)
     dest=work/name
     dest.mkdir(exist_ok=True,parents=True)
     ab=('control','candidate')
@@ -52,7 +53,7 @@ def benchmark(name,programs,work,encode):
                 or pics!=expected or check_log(p/'decode.log',sig['frames'],True,True)[0]!=pics
                 or any(test[i][1:]!=rd[i][1:] for i in rd)):
                 raise ValueError('timing arms incompatible or bytes/trajectory differ')
-            if label=='candidate':require_profile(p,'RA',92)
+            if label=='candidate':require_profile(p,'RA',version)
             if label=='control' and s.get('encoder_env')!={'TS_R82_MODE':'0'}:
                 raise ValueError('wrong control')
             ids[label]=sha(dest/label/'ok.json')
@@ -73,7 +74,7 @@ def benchmark(name,programs,work,encode):
             if m['boot']!=ids['boot']:raise ValueError('cross-boot decoder comparison')
             for label in order:
                 log=block/m['attempt']/(label+'.log')
-                if f'TS R92 decoder compiled=1 enabled={int(label=="candidate")}' not in log.read_text():
+                if f'TS R{version} decoder compiled=1 enabled={int(label=="candidate")}' not in log.read_text():
                     raise ValueError('wrong temporal profile')
     grouped={}
     for r in rows:grouped.setdefault(r['block'],{})[r['arm']]=r['cpu']
@@ -90,6 +91,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('names',nargs='+')
     p.add_argument('--programs',type=Path,default=ROOT/'runs/ts_r95/native')
+    p.add_argument('--version',type=int,default=92,choices=(92,100,102))
     p.add_argument('--work',required=True,type=Path)
     p.add_argument('--out',required=True,type=Path)
     p.add_argument('--encode',action='store_true',help='verify prior normal ts_r85_point receipts')
@@ -98,7 +100,7 @@ if __name__=='__main__':
         p.error('pin a single CPU and use distinct cases')
     sources={};rows=[];points=[]
     for n in a.names:
-        sources[n],data,point=benchmark(n,a.programs.resolve(),a.work.resolve(),a.encode)
+        sources[n],data,point=benchmark(n,a.programs.resolve(),a.work.resolve(),a.encode,a.version)
         points.append(point);rows.extend(data)
     a.out.mkdir(exist_ok=True,parents=True)
     write_csv(a.out/'points.csv',points)

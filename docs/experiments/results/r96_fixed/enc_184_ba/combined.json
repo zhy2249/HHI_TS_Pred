@@ -1,0 +1,46 @@
+{
+  "samples": {
+    "ab/candidate": {
+      "samples": 31,
+      "compile_samples": 0,
+      "min_available_mib": 16690.8,
+      "peak_mib": 873.3,
+      "cpu_pct": 94.89,
+      "max_concurrency": 4,
+      "max_writers": 0
+    },
+    "ab/control": {
+      "samples": 30,
+      "compile_samples": 2,
+      "min_available_mib": 16531.1,
+      "peak_mib": 870.2,
+      "cpu_pct": 94.8,
+      "max_concurrency": 4,
+      "max_writers": 0
+    },
+    "ba/control": {
+      "samples": 30,
+      "compile_samples": 1,
+      "min_available_mib": 16461.0,
+      "peak_mib": 869.0,
+      "cpu_pct": 94.74,
+      "max_concurrency": 4,
+      "max_writers": 0
+    },
+    "ba/candidate": {
+      "samples": 31,
+      "compile_samples": 10,
+      "min_available_mib": 14832.7,
+      "peak_mib": 869.0,
+      "cpu_pct": 95.06,
+      "max_concurrency": 4,
+      "max_writers": 1
+    }
+  },
+  "cpu": {
+    "control": 576.310072,
+    "candidate": 583.831542
+  },
+  "ratio": 101.3051081987684,
+  "scope": "one RA 33-frame point, paired order reversed, asynchronous compiler load differs; no attribution"
+}

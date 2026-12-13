@@ -86,16 +86,39 @@ def audit(name,version,work,decoder):
     return result,detail,proof
 
 
+def prefix_contrast(name,work,rows,receipts):
+    # Check both independent interventions before charging the actual SPS.
+    for version in (82,92):
+        if work!=WORK:
+            previous,_=verify(WORK/f'v{version}'/name)
+            if receipts[version]['bitstream']!=previous['outputs']['stream.bin']:
+                raise ValueError('old profile no longer bit exact')
+    arm=ROOT/'runs/ts_r101/checks'/name
+    prior,_=verify(arm)
+    anchor=sha(WORK/'v92'/name/'ok.json')
+    if prior['inputs']['fixed']!=anchor:raise ValueError('wrong scalar evidence')
+    summary=prior['summary']
+    base=rows[92]
+    for version,tag in [(100,'full'),(102,'mid')]:
+        v=rows[version]
+        if (v['frac_q15']-base['frac_q15']!=summary[tag] or
+            v['total']-base['total']!=summary[tag+'_total']+v['sps']-base['sps']):
+            raise ValueError(f'R{version} differs from the independent fixed-header intervention')
+        receipts[version]['prefix_control']=sha(arm/'ok.json')
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('names',nargs='+')
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--work',type=Path,default=WORK)
     p.add_argument('--decoder',type=Path,default=ROOT/'runs/ts_r92/native/DecoderApp')
+    p.add_argument('--prefix',action='store_true',help='include R100 and R102 after independent R101 pricing')
     a=p.parse_args()
     if len(set(a.names))!=len(a.names):
         p.error('duplicate case')
     agg=[];families=[];knots=[];receipts={};witness=[]
+    versions=(82,92,100,102) if a.prefix else (82,92)
     for name in a.names:
         src,origin=verify(AREA/'points'/name/'reference')
         m=src['signature']
@@ -110,24 +133,28 @@ def main():
         if abs(actual-current)>0.000051:raise ValueError('bit denominator')
         knot=dict(sequence=m['sequence'],start=m['start'],frames=frames,qp=m['qp'],**yuv,Current=current)
         receipts[name]={}
-        for version in (82,92):
+        by_version={}
+        for version in versions:
             result,detail,signed=audit(name,version,a.work.resolve(),a.decoder.resolve())
+            by_version[version]=result
             receipts[name][version]=signed
             agg.append(result);families.extend(detail)
             key='R'+str(version)
             knot[key]=current+unit*result['total']
             knot[key+'pred']=current+unit*result['predicted_bits']
+        if a.prefix:prefix_contrast(name,a.work.resolve(),by_version,receipts[name])
         knots.append(knot)
     out=a.out
     out.mkdir(parents=True,exist_ok=True)
     write_csv(out/'points.csv',agg)
     write_csv(out/'families.csv',families)
     write_csv(out/'knots.csv',knots)
-    errors=[abs(v['error_pp']) for v in agg if v['version']==92]
+    errors=[abs(v['error_pp']) for v in agg if v['version']==versions[-1]]
     registered=dict(receipts=receipts,mean_abs_error_pp=statistics.mean(errors),max_abs_error_pp=max(errors),
                     verified_frames=sum(x['frames'] for x in knots),direct_normal_matches=sum(x['normal'] for x in agg),
                     scope='independent arithmetic emission from normal Current decisions; no encoder timing inferred')
-    groups=list(curves(knots,witness,('R82pred','R82','R92pred','R92')))
+    if a.prefix:registered['error_version']=versions[-1]
+    groups=list(curves(knots,witness,[f'R{v}{suffix}' for v in versions for suffix in ('pred','')]))
     if groups:
         exact=out/'exact.txt'
         publish_text(exact,'\n'.join(witness)+'\n')
@@ -139,7 +166,7 @@ def main():
         write_csv(out/'curves.csv',groups)
     publish_text(out/'identity.json',json.dumps(registered,indent=2)+'\n')
     print(registered['verified_frames'],'frames',registered['direct_normal_matches'],'normal encoder matches')
-    print('R92 mean absolute rate error',registered['mean_abs_error_pp'])
+    print(f'R{versions[-1]} mean absolute rate error',registered['mean_abs_error_pp'])
 
 
 if __name__=='__main__':

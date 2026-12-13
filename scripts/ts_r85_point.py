@@ -83,7 +83,7 @@ def main():
     p.add_argument('frames',type=int)
     p.add_argument('qp',type=int,choices=[22,27,32,37])
     p.add_argument('--bin',type=Path,required=True)
-    p.add_argument('--expect-version',type=int,choices=(85,86,87,89,92),
+    p.add_argument('--expect-version',type=int,choices=(85,86,87,89,92,100,102),
                    help='require a specific built candidate profile on both endpoints')
     p.add_argument('--videos',type=Path,default=Path.home()/'videos')
     p.add_argument('--out',type=Path,default=ROOT/'runs/ts_r85/points')
@@ -222,7 +222,7 @@ def require_profile(folder,config,version):
         if f'TS R{version} {label}r compiled=1 enabled={int(config=="RA")}' not in text:
             raise ValueError(f'R{version} syntax mismatch')
         if any(f'TS R{v} {label}r compiled=1 enabled=1' in text
-               for v in (85,86,87,89,92) if v>version):
+               for v in (85,86,87,89,92,100,102) if v>version):
             raise ValueError('a later profile was active')
 
 
