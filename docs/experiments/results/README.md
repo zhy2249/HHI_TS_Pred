@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R123 双端码率和 PSNR](r123_survival/fixed_c10/knots.csv) · [四点曲线](r123_survival/fixed_c10/curves.csv) · [实际增量与反例](r123_survival/fixed_c10/paired.csv) · [后续点和诊断](r123_survival/c10/points.csv)
+
 - [R123 九窗费用](r123_survival/c9/points.csv) · [亮度覆盖率分组](r123_survival/c9/groups.csv) · [联合估计及 Lean 证书](r123_survival/c9/identity.json)
 
 - [R122 正常编码 CTU 配对](r122_shift/writer_c37/identity.json) · [LB 33 点 R82 兼容性](r122_shift/lb_ce7/receiver.csv) · [65 帧事前预测](r122_shift/mall65_prior/forecast.csv)

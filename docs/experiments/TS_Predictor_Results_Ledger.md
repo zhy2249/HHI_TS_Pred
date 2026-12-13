@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R123 对 Current，RA C 类 33 帧 [10 点固定决策独立解码](results/r123_survival/fixed_c10/knots.csv)。BQMall 起点 256 的 [Y/U/V 和 6:1:1](results/r123_survival/fixed_c10/curves.csv) 为 −0.11725%、−0.11710%、−0.11750%、−0.11726%。相对 R122 共 9 点减少、1 点增加，合计少 240 位。[覆盖](results/r123_survival/panel_c10/coverage.csv) 为 RA 1/15、LB 7/12。
+
 [R123 诊断](results/r123_survival/c9/points.csv) 为 RA 33 帧 C 类 9 点，固定 R122 头，非零、大于 1 和联合的收费差分别为 −100.31、−196.99、−189.78 分数位，实发差分别为 −112、−208、−200 位。该对照没有独立版本的 BD-Rate。
 
 [R122 BQMall 256 QP37 正常写端](results/r122_shift/writer_c37/identity.json) 为 RA 33 帧，重建相同，较 Current 减少 208 位，较 R114 减少 32 位。LB [33 个 32 帧窗口](results/r122_shift/lb_ce7/receiver.csv) 的 R82 码流在 R122 程序下逐字节一致，1,056 个图像重建匹配。

@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [R123 双端版本与十窗复核](TS_Predictor_R123_Survival.md#强幅度版本的双端核验) · [正式范围缺口](results/r123_survival/panel_c10/coverage.csv)
+
 - [R123 双树色度的亮度峰值与非零覆盖对照](TS_Predictor_R123_Survival.md)
 
 - [R120 至 R122 的非零条件、图内面积校正和双端验证](TS_Predictor_R120_R122_Support.md) · [RA A/B/C 与 LB B/C/E 覆盖率](results/r122_shift/panel_c9/coverage.csv)

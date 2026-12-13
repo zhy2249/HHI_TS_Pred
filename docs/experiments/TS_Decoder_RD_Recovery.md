@@ -30,11 +30,13 @@
 
 ## 当前研究分支
 
+现有 [R123 双端版本](TS_Predictor_R123_Survival.md) 的源码为 7f2c179，默认 R82，设置 JVET_BJUT_TS_R123=1 后 RA 使用 123。新版本的程序、补丁和命令见 [build.json](results/r123_survival/build.json)。b1d5ef02 启动期实际进程优先于计划，核对 runs/ts_short_lanes/b1d5_verify123.sh 中两组已签收输出，不重复启动。R122 为正式对照。
+
 R123 [诊断结果](TS_Predictor_R123_Survival.md) 已确认，继续验证强幅度单项。新窗口先运行 ts_r122_extend.py 并与冻结版本核对。BQMall 起点 256 QP37 的 65 帧事前预测已签收，不可覆盖。
 
 R122 的 BQMall QP37 正常 J 与 LB 33 点已签收，详见 [R122 报告](TS_Predictor_R120_R122_Support.md)。后续按 runs/ts_short_lanes/b1d5_plan.md 安排。R123 仅在 I 切片双树色度上比较已编码亮度的非零与强幅度覆盖，不修改当前默认版本。
 
-当前候选 [R122](TS_Predictor_R120_R122_Support.md) 为 9c0cc40，配套核验 ecbe104。R82 快版只需应用 runs/ts_r122/R122-source.patch 并设 JVET_BJUT_TS_R122=1。R114 保留作对照。R122 的 9 个 C 类窗口已签收固定决策码流、Lean 状态和普通解码计时。恢复命令在 runs/ts_short_lanes/b1d5ef02.md。先核验进程、锁和签收文件，禁止拼接普通计时。git fsck 已通过。
+上轮候选 [R122](TS_Predictor_R120_R122_Support.md) 为 9c0cc40，配套核验 ecbe104。R82 快版只需应用 runs/ts_r122/R122-source.patch 并设 JVET_BJUT_TS_R122=1。R114 保留作对照。R122 的 9 个 C 类窗口已签收固定决策码流、Lean 状态和普通解码计时。恢复命令在 runs/ts_short_lanes/b1d5ef02.md。先核验进程、锁和签收文件，禁止拼接普通计时。git fsck 已通过。
 
 [R118 和 R119 研究记录](TS_Predictor_R118_R119_Mode.md) · [8 个 C 类配对点与 LB 6 条曲线](results/r114_budget/panel_c8/coverage.csv)。R119 的选择校正先保留为固定决策对照，未改默认语法。启动期 b31b4985 下的状态和命令在 runs/ts_short_lanes/b31b4985*.md，先用 python3 -B scripts/ts_short_status.py 核验签收、锁和进程。两条退出码 143 的 C 类任务已从有效镜像恢复并签收，普通计时两组均完成，勿重复启动。
 
