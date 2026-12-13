@@ -1,0 +1,19 @@
+{
+  "training": [
+    "RA_BQSquare_s96_n33_q32",
+    "RA_RaceHorses_s160_n33_q32"
+  ],
+  "source": [
+    "d6575046f7d8320745d18b60b2ce5b476ae773b41e96692e350e600b9ccae0ed",
+    "41b5da5d2167a941a41e1f7e7c2a412d0aef5fed944f9f397e4da133b0f6bf1e"
+  ],
+  "mass": [
+    156624,
+    88198
+  ],
+  "check": "groups=773 positions=12325 eligible=597 delta_q15=-1162186",
+  "witness": "740aa18b439d3ca383d61ef0859475b2e0286fb4d10426f5817994951cb88e27",
+  "checker": "fa589cb59e8c1620ee5ad43b4f3a4df85453d76f46ce57a5bb7564d59d41be04",
+  "observer": "e0b01ffc0434c9a24ea1d9f15883589d67dc762895493ed30ea672659e0aecf3",
+  "scope": "non-BDPCM TS rank, fixed R100 header diagnostic, no new syntax"
+}

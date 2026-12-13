@@ -1,0 +1,38 @@
+{
+  "receipts": {
+    "RA_RaceHorsesC_s128_n33_q37": {
+      "82": {
+        "mirror": "18cebd38c67472343c4de5b05a7a33e8c51e30453d9aa911910dd15af6e33888",
+        "anchor": "3e549f4403af596df0727412c6e4b5d2cf4b8a558f0b1f76fe9d7280c60f5c67",
+        "bitstream": "4371a94a094ecddd23c36d739ca146e9c49f10dd03c26dfaa649897246016d70",
+        "receiver": "dcd004343322a0cdb027d0a77769fe0953536657fdfcb02e65bd99947816d944"
+      },
+      "92": {
+        "mirror": "3d40373691dc030ae45dae63405e1b038866892b18da73c1d859358cf3f3371a",
+        "anchor": "3e549f4403af596df0727412c6e4b5d2cf4b8a558f0b1f76fe9d7280c60f5c67",
+        "bitstream": "c7fd6ea2b6a10dfc9f9ea37096420a5e1d76971e3e1abb7f62a8592b72c96256",
+        "receiver": "090bbca5373e8c5abfdfabeb0c41450529fef42310c826743b302c36c2efb711"
+      },
+      "100": {
+        "mirror": "f80aa99b9451e839f4f21b8be7afd7ddd0cbaea2843647983cf3ec5fb70cefcb",
+        "anchor": "3e549f4403af596df0727412c6e4b5d2cf4b8a558f0b1f76fe9d7280c60f5c67",
+        "bitstream": "8cd4e660e1eaa4013871b1c84961315c2ef726c17b8a8c892d4c1af6c878918c",
+        "receiver": "57813373a27b0a0ea5d0b4af6f5a45dffaa3bf8819fb0670652927baa752b5dd",
+        "prefix_control": "71f8d2d27b080e3007cf183d3aa823577bff1496dceabd4001e839501f4d700d"
+      },
+      "102": {
+        "mirror": "7917ec6fae48df46d043335ed0c04e8fae998e84336f492c0539cb99c41d2b9e",
+        "anchor": "3e549f4403af596df0727412c6e4b5d2cf4b8a558f0b1f76fe9d7280c60f5c67",
+        "bitstream": "6de181c848cb7c402bbfa1064f9ada68e66bfcdb61b2f5bae2dbf9b148a1c9e3",
+        "receiver": "f208ec25cd193eeab224a5ce9953c45c3fbdcee2aad4962fc9688ec0297ccebb",
+        "prefix_control": "71f8d2d27b080e3007cf183d3aa823577bff1496dceabd4001e839501f4d700d"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.0019007131922515017,
+  "max_abs_error_pp": 0.0019007131922515017,
+  "verified_frames": 33,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred",
+  "error_version": 102
+}

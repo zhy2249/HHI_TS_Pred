@@ -1,0 +1,23 @@
+{
+  "receipts": {
+    "RA_BlowingBubbles_s256_n65_q37": {
+      "82": {
+        "mirror": "049a5235b50d7507e083e48b6acb9625925b818598e65fd6dd0533bcbf617f6f",
+        "anchor": "0454490e73bdfe4ca1aaef9aac1910e5bfa800d5bd3ac79a33b0b3e7be5eb281",
+        "bitstream": "0646a2baa0fa6cab332ea32d29ff7d58feec8455997a115f4a1f4d292e090640",
+        "receiver": "d8be2d2866f0df6ff9aaedea18f84bbc74b65854e1a0deff36502e08a78fb927"
+      },
+      "92": {
+        "mirror": "1988e7050f20cf7552a353238b7d976d08c4b4221c1d3a3dc1b6acc522d7e0e1",
+        "anchor": "0454490e73bdfe4ca1aaef9aac1910e5bfa800d5bd3ac79a33b0b3e7be5eb281",
+        "bitstream": "8f19a60ab0ac881274bac58a24097ed15a8605ef85826e8fec883fea14a51bfd",
+        "receiver": "2caa557e6981817d6fd0a104b3a2d39d05fc7631d3a81b7b3419fa7175c46ce5"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.023792221620911908,
+  "max_abs_error_pp": 0.023792221620911908,
+  "verified_frames": 65,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred"
+}

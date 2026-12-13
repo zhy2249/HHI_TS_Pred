@@ -100,3 +100,5 @@ public import TSPred.RankBounds
 public import TSPred.RankContrast
 public import TSPred.PassTwoRank
 public import TSPred.FirstPassInterval
+public import TSPred.DirectionalBracket
+public import TSPred.BracketBudget

@@ -1,0 +1,23 @@
+{
+  "encode": true,
+  "checks": {
+    "RA_BQSquare_s96_n33_q37": {
+      "core": [
+        8
+      ],
+      "boot": "4804b16b-87a5-4641-ba1a-c3e01f8dcf09",
+      "build": "a038ac3e4e9933a341766481a50066b23a97afe6515dc376ec717579674ba428",
+      "streams": {
+        "control": "1e858efb4e7aff5a37d1276bf41e70a9642ebd9fb08230f71f1ce07b88ba4e6d",
+        "candidate": "c9dd3d7ce6dbe80b5eadb10095f4a825a5f919438f8a465f5e9508da1f5b3322"
+      },
+      "revision": "d78c1285050ba58d88cb30388bc827d90b521dbb",
+      "control": "c3c51c1f61fc9664a5fdb32a8c08c3abb0ac9c34b2ae2921e6ece229dd6d032f",
+      "candidate": "7de67b56bd68397c2b043536bd7f04186d87341bf8f29eff049c3022423b51b7",
+      "order": [
+        "candidate",
+        "control"
+      ]
+    }
+  }
+}

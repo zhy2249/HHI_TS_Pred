@@ -1,0 +1,38 @@
+{
+  "receipts": {
+    "RA_BlowingBubbles_s256_n65_q37": {
+      "82": {
+        "mirror": "63f47a6e8e3f3c67b3b5a63c39748b088dc0f3f18065408c0b65b6ee3fbd228e",
+        "anchor": "0454490e73bdfe4ca1aaef9aac1910e5bfa800d5bd3ac79a33b0b3e7be5eb281",
+        "bitstream": "0646a2baa0fa6cab332ea32d29ff7d58feec8455997a115f4a1f4d292e090640",
+        "receiver": "f51ff556c8d3e3dc981300f3c2c0bbba780dbc79302e245f3a1313a9e3ba0cdd"
+      },
+      "92": {
+        "mirror": "284a6248fb24b24179036b45d7d7eb353520c429fcbf0c3e1887e3ad8807afa6",
+        "anchor": "0454490e73bdfe4ca1aaef9aac1910e5bfa800d5bd3ac79a33b0b3e7be5eb281",
+        "bitstream": "8f19a60ab0ac881274bac58a24097ed15a8605ef85826e8fec883fea14a51bfd",
+        "receiver": "4eb5edfe6339023c63b2aaf1e158121f48ac8a5db3ef1fa8855876257cb1e717"
+      },
+      "100": {
+        "mirror": "2eeb6a858569780685e4724d88643bffdc0a6990c210aa892539a3df1aa57738",
+        "anchor": "0454490e73bdfe4ca1aaef9aac1910e5bfa800d5bd3ac79a33b0b3e7be5eb281",
+        "bitstream": "868d7e6ea9322afd059e27b79751df74f3f47eb934f56a350a0b37283b075984",
+        "receiver": "17fd2e9d635fcd39b75d77205dca93adb41cc42458ff210f4c5b5f8bd1a12290",
+        "prefix_control": "f52a87c2642947bcc6027546be8a3458c9ed37011f7bf6fe1b599d4904fcdb49"
+      },
+      "102": {
+        "mirror": "5a27f00265906515e2afc27bf932b343f5536e3fbb1f5c510e2c9a56176b8572",
+        "anchor": "0454490e73bdfe4ca1aaef9aac1910e5bfa800d5bd3ac79a33b0b3e7be5eb281",
+        "bitstream": "34996cf506cca7b2e3cbcbe09b9548b389485e29102efe94bac2c3eb19c3e01d",
+        "receiver": "128f9b89a9653d29929fe60e542b78045db2e139dbe599f85f2d1499a64dff99",
+        "prefix_control": "f52a87c2642947bcc6027546be8a3458c9ed37011f7bf6fe1b599d4904fcdb49"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.01879732377642379,
+  "max_abs_error_pp": 0.01879732377642379,
+  "verified_frames": 65,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred",
+  "error_version": 102
+}

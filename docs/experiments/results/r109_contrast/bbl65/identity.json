@@ -1,0 +1,45 @@
+{
+  "receipts": {
+    "RA_BlowingBubbles_s256_n65_q37": {
+      "82": {
+        "mirror": "b46eaf362c70221cc8603e1549ddb430f3f3f7e9ea5645d0de580caeff06c929",
+        "anchor": "0454490e73bdfe4ca1aaef9aac1910e5bfa800d5bd3ac79a33b0b3e7be5eb281",
+        "bitstream": "0646a2baa0fa6cab332ea32d29ff7d58feec8455997a115f4a1f4d292e090640",
+        "receiver": "b1caf843e5f72285edb49d63a10c469821924ad5f474c30161cee2ad29f7fd8b"
+      },
+      "92": {
+        "mirror": "a8a10184cb11a8ce8c3910f4ebeee3ccb98f57714b2c4f05f364fa5345eb307f",
+        "anchor": "0454490e73bdfe4ca1aaef9aac1910e5bfa800d5bd3ac79a33b0b3e7be5eb281",
+        "bitstream": "8f19a60ab0ac881274bac58a24097ed15a8605ef85826e8fec883fea14a51bfd",
+        "receiver": "229e3535b525445664497039c305e75d6d06b73489e365834f096611ebeaec5d"
+      },
+      "100": {
+        "mirror": "defc0302adcb702e7e0b99b508437c54ae45a650e2b946a9e4c1f1529c5c9360",
+        "anchor": "0454490e73bdfe4ca1aaef9aac1910e5bfa800d5bd3ac79a33b0b3e7be5eb281",
+        "bitstream": "868d7e6ea9322afd059e27b79751df74f3f47eb934f56a350a0b37283b075984",
+        "receiver": "8a3e1f5d49f21456273e5bd8b6d62fa506b58e257c5fa30d451e7bb3d1f5673b",
+        "prefix_control": "f52a87c2642947bcc6027546be8a3458c9ed37011f7bf6fe1b599d4904fcdb49"
+      },
+      "102": {
+        "mirror": "c7218e0c2c7a41c16b479691fb2cc72a87976ce2497eaf59f74e0fd821de3c9c",
+        "anchor": "0454490e73bdfe4ca1aaef9aac1910e5bfa800d5bd3ac79a33b0b3e7be5eb281",
+        "bitstream": "34996cf506cca7b2e3cbcbe09b9548b389485e29102efe94bac2c3eb19c3e01d",
+        "receiver": "4de15657efec277aea81e8afd46f0eda02e65c495825549dc325a2a56709dc38",
+        "prefix_control": "f52a87c2642947bcc6027546be8a3458c9ed37011f7bf6fe1b599d4904fcdb49"
+      },
+      "109": {
+        "mirror": "422e3dc630006a78c53fdd13745e374afb5938ffa7247ac16da40add5d486cb8",
+        "anchor": "0454490e73bdfe4ca1aaef9aac1910e5bfa800d5bd3ac79a33b0b3e7be5eb281",
+        "bitstream": "49c3c8443141087a7df1aa6a6519fa65e80f2b134f8b2adf88b134bd3dc338ec",
+        "receiver": "a209271d1bd6bdc31f102ad7ec1844f68cd4e9f4ded5fded50f0b6ed4565f9fe",
+        "rank_shadow": "ec0738f78e86f16b8183851f51b00c9507d1812ffc7b58b06219c3dbadda5303"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.012856506418684147,
+  "max_abs_error_pp": 0.012856506418684147,
+  "verified_frames": 65,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred",
+  "error_version": 109
+}

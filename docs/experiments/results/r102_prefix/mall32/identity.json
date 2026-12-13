@@ -1,0 +1,38 @@
+{
+  "receipts": {
+    "RA_BQMall_s256_n33_q32": {
+      "82": {
+        "mirror": "67c0ca305be5e26b96b5338c5a6af32d6798ef310913d0f6aa7c882114d70f77",
+        "anchor": "2cfc6dc21901425003aa85e42898d640cab7ce09d2d35758c678a4a2aceec6cb",
+        "bitstream": "3286c4a3ff3d517002e3576e7388fd57c34ba5d8340cf2aebc2fadac3838fa7c",
+        "receiver": "db9c08286f0dd68ce79d8e135e446acc8a454f45b37f752453be6451e1524dc8"
+      },
+      "92": {
+        "mirror": "7396ff3bc77340ecad58ddaba26febe8181e9099d731b0c52a50ee82a16a15d0",
+        "anchor": "2cfc6dc21901425003aa85e42898d640cab7ce09d2d35758c678a4a2aceec6cb",
+        "bitstream": "b5e1f290944303f0c603ad231bc4b6fcf33c88cd13e5221dd1e5b8ee8ec07e82",
+        "receiver": "25d945ac2f2e2413c3ead2868cf90d04152441bba16c6863d403eca9f93d521a"
+      },
+      "100": {
+        "mirror": "cd2c212a55c623cb4e0210814766ef9097eddfe653755f07a23ce832d0bda9f7",
+        "anchor": "2cfc6dc21901425003aa85e42898d640cab7ce09d2d35758c678a4a2aceec6cb",
+        "bitstream": "f8f48528469c8927a483356eaf0ebd737ed81e33fd6c31bfa48df23021504e29",
+        "receiver": "df478890af891bd4c9dbe1fd63ad165878aafad0b05f5b3d2fb1b9375540646a",
+        "prefix_control": "1ffc0e8159a4b3414dbeddc68abcc2c930760cdc5f72f3fbffefe968b6b31e73"
+      },
+      "102": {
+        "mirror": "8bcb4db41a52b3b880e198e80cedc5ffd1e8256a13a7c560a372c770d0bda7ec",
+        "anchor": "2cfc6dc21901425003aa85e42898d640cab7ce09d2d35758c678a4a2aceec6cb",
+        "bitstream": "39c6950fe847fd5dddcf866307f8039806fae82d3ef2e0aeb0b2acded724c6b8",
+        "receiver": "8453c53f870c1e97019dc9f45a185bee51eac19af16df1a5bee62e29cc5b013c",
+        "prefix_control": "1ffc0e8159a4b3414dbeddc68abcc2c930760cdc5f72f3fbffefe968b6b31e73"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.0003490498180426932,
+  "max_abs_error_pp": 0.0003490498180426932,
+  "verified_frames": 33,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred",
+  "error_version": 102
+}

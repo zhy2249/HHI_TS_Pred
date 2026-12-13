@@ -1,0 +1,63 @@
+{
+  "sources": [
+    {
+      "name": "RA_RaceHorsesC_s128_n33_q37",
+      "trace": "c9c66f8bc7b63a761292f7ad7531a454f14c1d14170c13ec5df5f6c5353b950c",
+      "v82": "385416638b0fe5a99670e3d60bc6e5bacb3c79b42baab2e3eca3054b18ad912a",
+      "v85": "a9d6ed83b5848286a1f1d2ee84b4b9b16bfde0c581d9973446b4abbe9ad525e0",
+      "v86": "c9f1eba7789506db5ed7cda29098341eee6115f101d6d74dad9f41fae2326d89",
+      "v109": "c685e2ac1dae5f93e9ccba910e69a4240937324bda7ed3b96169a48c94182854"
+    },
+    {
+      "name": "RA_BQSquare_s96_n33_q32",
+      "trace": "98c91b07088b289b2d883f31c9daed50055b113c6c25a84274c144e9f9312a8b",
+      "v82": "b620ff51826c2429e316a54b2b8c8575a6c1df80a65d145c0a1317ae21b5fbf2",
+      "v85": "df6bd60bcdb92a2546832f3ad533560d96a5fbfd3bc620c074adb9ff8d5cabf6",
+      "v86": "00d0e64d4524cbc23251853b478f94bfef98ca254afaff09df38c43b630bdeae",
+      "v109": "8e696b39b00dab1c3fade3b1acc0c725c1e73a3488a8b71e6f106f39eccdb58b"
+    },
+    {
+      "name": "RA_RaceHorses_s160_n33_q32",
+      "trace": "1e11d79b2cb9517c00bd348cdfca776d657f6cc28a2c6c28584c55a7d4665ce6",
+      "v82": "4dd2e737a60e1043654c52ae24eae4aeafa38bf1291e7c3b42f56fd4922e1312",
+      "v85": "075c926d8deb0808457020a5f403b48f34ebd3afb493ae1481b1e632f3171ca5",
+      "v86": "f359253e461a05f0f6b3c9b5cc06344a6bfaab02d735bbc82273d19ac69224e4",
+      "v109": "35bc99c82a6021d082c64a65a1fbf2d70725edb6c4cac18017dbd27c82ff62ad"
+    },
+    {
+      "name": "RA_BlowingBubbles_s256_n33_q37",
+      "trace": "b96152b1ab27a657b985f6be32cb0e0cdfc3aa2c6b974a9f625f33cc174a73dd",
+      "v82": "a3d4ad6d18660fd95f6664484e892def2d0d9fadbc14c9c3c718f6fd137efef8",
+      "v85": "f7402b21ac5fefa3986dd4883d8eb475d89bb565560ed0cdcdb0766d29ca4038",
+      "v86": "5ff6f01b5e32ecbc11c4bac30cbd2c8eab3d9b7d9bbb8d9dacdb11795a4bb089",
+      "v109": "8488c3f57638385bb18068bb29e9b1a76354ed695f041724600dbd7ba8e1e180"
+    },
+    {
+      "name": "RA_BQMall_s256_n33_q37",
+      "trace": "b08aa8fd654c17ab67c6829a1c5efbc101bdee1448d103d5f01817d06f031756",
+      "v82": "0448e9090f11482652c212eae72c648537c4f186e80394d64a65a279165edf8d",
+      "v85": "43fb1e7cd90670834c96f1a0b62decee8fd8175134dc39bab2f8798dd6e4fb9a",
+      "v86": "df841034da3409a9c8c2a0873dda40b9ecdd2967d5e7c3931d5c600e18f1c83e",
+      "v109": "59b216a24ae3a3f4300072ec04485bcca7a098b1bed78c77246e799cd61550fd"
+    },
+    {
+      "name": "RA_PartyScene_s96_n33_q32",
+      "trace": "c956e1eccc9ca6a4a2c77ebcdcaf2cca5b7c489cd883dad0ba5298d1a52aa417",
+      "v82": "9a974f54ebbc8bbb633dc19911ff133081184fd572b7a412c67aca1be6ac34f1",
+      "v85": "7d7cb07ef990b1c1f9f1a67fb80fbca11f86fdfada89ce83912d01ed85bfdc5d",
+      "v86": "2469a9a54c8c9041eb07eeefde498b252b05ad641d8199c69e522b6bb988b693",
+      "v109": "b137e0df11869279fa2d997d5a3a212e2f558bd8f8f47afba9f9765ded428594"
+    },
+    {
+      "name": "RA_BasketballDrill_s192_n33_q37",
+      "trace": "7c3ca7b59cd4de8aae8217ad2a24f0f5c28f008ce2f609330b93eb6af7268990",
+      "v82": "c08cb862c59e8deb7a5e777f38ca88d1d1c59de8d34cca8db30934ed9bce2d24",
+      "v85": "629dea6251439aef8b3b0cb5bdb8ec0a3f449f2e2d6ff8fe46f7ce4d207542eb",
+      "v86": "25893c91fe6b88163ee3ec4bcca6b1545c2876529b4142536e680a436da03f6d",
+      "v109": "198681b5c3a813d9d24d61bd696fae503bb5da7ba05e4d2265797c06787593d4"
+    }
+  ],
+  "r85": "fc9bf1247f154b087fab680182be3b372c1af024d20680a177e9dd732bf23386",
+  "r86": "1f07bf366a6cf6d23d6acf49f09f486a431c43202306762597044c797f9ea5fe",
+  "units": "prior, bracket and final are summed row midpoint numerators over 1024; charges in Q15 bits"
+}
