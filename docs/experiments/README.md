@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [R86–R90 的 RA 逐阶段代价、四 QP 复算及负结果](TS_Predictor_R86_R90_RA.md) · [R89 复现](results/r89_group/README.md)
+
 - [R85 双向残差支撑、已选语法的实际 J 与 RA 码流](TS_Predictor_R85_Bracket_Odds.md)
 
 - [当前两条收益目标](TS_Decoder_RD_Recovery.md#当前验收目标) · [短帧验证范围（LB 32 帧，RA 33 或 65 帧）](TS_Decoder_RD_Recovery.md#短帧验证范围) · [历史计划与恢复记录](TS_Decoder_RD_Recovery.md)

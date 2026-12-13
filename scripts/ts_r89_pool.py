@@ -96,7 +96,7 @@ if __name__=='__main__':
     p.add_argument('--out',type=Path)
     a=p.parse_args()
     if a.mode=='freeze':
-        evaluate(TRAIN,MODEL.parent,True)
+        evaluate(TRAIN,a.out or MODEL.parent,True)
     else:
         if not a.names or not a.out or set(a.names)&set(TRAIN):
             p.error('use independent test windows and new output')

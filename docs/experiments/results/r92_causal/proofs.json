@@ -1,0 +1,28 @@
+{
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "passes": [
+    "lake build TSPred",
+    "lake env leanchecker TSPred.BracketOdds",
+    "lake env leanchecker TSPred.EdgeEvidence",
+    "lake env leanchecker TSPred.SuffixPool",
+    "lake env leanchecker TSPred.Continuation",
+    "lake env leanchecker TSPred.GroupSurvival",
+    "lake env leanchecker TSPred.WindowCharge",
+    "lake env leanchecker TSPred.ComplementOdds",
+    "lake env leanchecker TSPred.EdgeSupport",
+    "lake env leanchecker TSPred.CausalGate"
+  ],
+  "sha256": {
+    "BracketOdds": "fd28b80301132d4b966f2a73664137875db6ee90b00506a834779771424eca19",
+    "EdgeEvidence": "81c693644726fd3cd01dc1f943edaec97f4036b8ef25007d5c3813703f4ecd5c",
+    "SuffixPool": "3193f68a6cdbada7236b2257f9ce6a102899e595b6e88b05655fc988706e96ca",
+    "Continuation": "a8bd670d3468b6d5a78b44a562b4a2f3e2cb73f770f051b2a14aa8298ebceed3",
+    "GroupSurvival": "8c405f393438d7b76553027c1184d498812cf74392ce95a48fe42d6cec427cf5",
+    "WindowCharge": "5b151b11f8014f87068c94a38fe46588d18b31ad902f10b76e4798ae343d4bf4",
+    "ComplementOdds": "5642082c64a9a76e09a0f6d9be4eee8cb07889bd1d25ab0b5c6eaaef0cc928f7",
+    "EdgeSupport": "224078591e824f4715294cd9fd48f0f4ca7a34c10829e3d39f8eef527ed192ce",
+    "CausalGate": "b28f742a7e8ecf61e53131b72bd31799606768a1a549189d652e461316f7f398"
+  },
+  "log_sha": "3453ee06a9970259bb4d69702325a392284cc71bc9b9d896376e2216e9680f9f",
+  "preexisting_lint": "TSPred.ComponentSupport: unused simp argument"
+}

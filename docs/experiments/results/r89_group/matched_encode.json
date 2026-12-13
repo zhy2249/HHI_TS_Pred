@@ -1,0 +1,30 @@
+{
+  "name": "RA_BlowingBubbles_s256_n33_q37",
+  "frames": 33,
+  "affinity": [
+    10
+  ],
+  "programs": {
+    "EncoderApp": "651874f6182602ce3651303a611736bd49450c0e107f89fb93887bd61deb4954",
+    "DecoderApp": "674627ce62625a53a0dce039071778867b662179401ca8b29b0c3c1173961e5c"
+  },
+  "boot": "94c7126d-094a-4fe3-8b99-0910760e3ea9",
+  "times": {
+    "candidate": {
+      "cpu": 574.559089,
+      "wall": 606.4830768070005,
+      "peak_kib_cumulative": 903172
+    },
+    "control": {
+      "cpu": 568.8961889999999,
+      "wall": 601.0211883409993,
+      "peak_kib_cumulative": 903312
+    }
+  },
+  "ratio": 100.99541886718457,
+  "receipts": {
+    "candidate": "9773495c0934c700947663c86175584a882cf64087f195a4b25256cf2d87d21f",
+    "control": "dc41295e5a94b2a9979ef5bd79142d8450bbfd10b4c68847e48aa30fe4986ceb"
+  },
+  "note": "single matched build pair; use additional crossover pairs for a time claim"
+}

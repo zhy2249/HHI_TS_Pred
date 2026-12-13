@@ -1,0 +1,86 @@
+{
+  "RA_BQSquare_s96_n33_q32": {
+    "cpu": [
+      2
+    ],
+    "boot": "94c7126d-094a-4fe3-8b99-0910760e3ea9",
+    "decoder": "674627ce62625a53a0dce039071778867b662179401ca8b29b0c3c1173961e5c",
+    "streams": {
+      "Current": "2aaaac6bf4ffb30043e18928706e38726cfa4b687d1d8852b82a07568ac489ae",
+      "R82": "8284a8ebb311c665b152860ae37375bd10d8e27420ecc3b095b24384b57d33ab",
+      "R89": "6d2b9d36d4760b57d631f3a56f2c6fbae03ceac52a93befb6f2f97b8dc296103"
+    }
+  },
+  "RA_RaceHorses_s160_n33_q32": {
+    "cpu": [
+      2
+    ],
+    "boot": "94c7126d-094a-4fe3-8b99-0910760e3ea9",
+    "decoder": "674627ce62625a53a0dce039071778867b662179401ca8b29b0c3c1173961e5c",
+    "streams": {
+      "Current": "018625c31170c66c82cbc3daf10d918689105f01f7306eec5342b9fab86d9ab4",
+      "R82": "7d576bd47bc280e856549d92a125e9c7aef715e32bccc56bcf471e8324d4dbc7",
+      "R89": "9723da189809b03e9ce2ccacebbd09dfc07a063f27f7263893ea560f23ed6720"
+    }
+  },
+  "RA_BlowingBubbles_s256_n33_q37": {
+    "cpu": [
+      2
+    ],
+    "boot": "94c7126d-094a-4fe3-8b99-0910760e3ea9",
+    "decoder": "674627ce62625a53a0dce039071778867b662179401ca8b29b0c3c1173961e5c",
+    "streams": {
+      "Current": "1858c0119a837120c54a3c6332ee9909af3efeb576e96378ffe1a91eb55dbe89",
+      "R82": "a9095285d0b6872ed058dca4f5c96df7f49e321c5e96758d918e6a112eb967cf",
+      "R89": "53ffd3ee7ac506f6a1156e9a047dade886f5ea97465bce453f24e760a8ab8160"
+    }
+  },
+  "RA_BQMall_s256_n33_q37": {
+    "cpu": [
+      2
+    ],
+    "boot": "94c7126d-094a-4fe3-8b99-0910760e3ea9",
+    "decoder": "674627ce62625a53a0dce039071778867b662179401ca8b29b0c3c1173961e5c",
+    "streams": {
+      "Current": "bae0f5c44289a4a13aabef10e83c2d9a24126d2446c1f5b4f0bdbfb14047f54e",
+      "R82": "53ed889002f1e6950d1f3a7a7b069d1732ec569bc51bd155df9ce4b5a8be11ce",
+      "R89": "1a26263bc5501d3bc360cbd43fc0972eb54e70cb80bbdf5a739a74dfa5f93667"
+    }
+  },
+  "RA_BasketballPass_s96_n65_q32": {
+    "cpu": [
+      2
+    ],
+    "boot": "94c7126d-094a-4fe3-8b99-0910760e3ea9",
+    "decoder": "674627ce62625a53a0dce039071778867b662179401ca8b29b0c3c1173961e5c",
+    "streams": {
+      "Current": "aeea089b3bab960c0b91c718f6c88fccb8165b088a20ad289e078483067ab380",
+      "R82": "1909f836f6b0aa61bedfa8a8860bf595c47f39621df6d9b36fc4a9b219111fb0",
+      "R89": "fc151c36e14c1a96d40ffadb55f70412e378ef12e0e3bee6ed451beb0fda790e"
+    }
+  },
+  "RA_BQSquare_s96_n33_q37": {
+    "cpu": [
+      2
+    ],
+    "boot": "94c7126d-094a-4fe3-8b99-0910760e3ea9",
+    "decoder": "674627ce62625a53a0dce039071778867b662179401ca8b29b0c3c1173961e5c",
+    "streams": {
+      "Current": "1e858efb4e7aff5a37d1276bf41e70a9642ebd9fb08230f71f1ce07b88ba4e6d",
+      "R82": "e40a16590140b1f6a9ac215b9c30c40c018741a380cb1bf1688686549bb67b0e",
+      "R89": "2c6f6ab878182b4972c832d8d3b0722c7d7f19d623969fad88c1499a6d2acaf0"
+    }
+  },
+  "RA_BQSquare_s96_n33_q27": {
+    "cpu": [
+      2
+    ],
+    "boot": "94c7126d-094a-4fe3-8b99-0910760e3ea9",
+    "decoder": "674627ce62625a53a0dce039071778867b662179401ca8b29b0c3c1173961e5c",
+    "streams": {
+      "Current": "b683de816417d90ecc141e787b581d87847ec15a28171dd5436752241133172d",
+      "R82": "f44307af5ec5106db5cfdb8273bc1a2546db70f2779f53e3ac919e299a13ff2f",
+      "R89": "8d112b8fbac5a5413ef9bbf23350ca404c14044edc4ba1676f09f401ab673bc4"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "proof": {
+    "checked": "events=24737",
+    "sha256": "b5a194d5e8703e56c23e6c1f79b4c02085137140a13848d142c40c86803e1c23",
+    "checker": "265dedb82f87a0413e4525d65e2464a4b46cb871cc817ad9965792f20075dd8f"
+  },
+  "training": [
+    "RA_BQSquare_s96_n33_q32",
+    "RA_RaceHorses_s160_n33_q32"
+  ],
+  "masses": [
+    [
+      733967,
+      827104
+    ],
+    [
+      112140,
+      162775
+    ]
+  ],
+  "scope": "R89 fixed-header counterfactual only. No new bitstream or SPS assigned.",
+  "observer": "99201f37081a0f934a62c7bbd0cc45db475636bf76fada14797237fa0f092539"
+}

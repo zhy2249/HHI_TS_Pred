@@ -1,0 +1,9 @@
+name,delta_q15,renorm,flush,escape,total
+RA_BQSquare_s96_n33_q32,-1938301,-62,6,0,-56
+RA_RaceHorses_s160_n33_q32,-244804,-8,-8,0,-16
+RA_BlowingBubbles_s256_n33_q37,-193919,-11,-5,0,-16
+RA_BQMall_s256_n33_q37,-24650,-4,4,0,0
+RA_BasketballPass_s96_n65_q32,-10275,3,-35,0,-32
+RA_BQSquare_s96_n33_q37,-1446114,-44,4,0,-40
+RA_BQSquare_s96_n33_q27,-1516251,-37,-11,0,-48
+RA_BQSquare_s96_n33_q22,-1281125,-29,-11,0,-40

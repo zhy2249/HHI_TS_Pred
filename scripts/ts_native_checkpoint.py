@@ -1,5 +1,6 @@
 """Preserve a native encoder's memory image and its owned output files across local WSL restarts."""
 import json
+import fcntl
 import os
 from pathlib import Path
 import resource
@@ -10,6 +11,7 @@ import time
 
 from ts_durable_result import publish_text, sync_directory, sync_files
 from ts_r20_window import ROOT, sha
+from ts_resource_watch import checkpoint_event
 
 
 OUTPUTS = ('encode.log', 'encode.stderr', 'stream.bin')
@@ -63,7 +65,9 @@ def child_cpu():
 
 
 def restart_tools(bindir,original):
-    helper=ROOT/'runs/ts_recovery_20261212_boot/bounded_heap'
+    helper=bindir.parent.parent/'bounded_heap'
+    if not (helper/'verified.json').is_file():
+        helper=ROOT/'runs/ts_recovery_20261212_boot/bounded_heap'
     verified=helper/'verified.json'
     if not verified.is_file():return bindir,None
     result=load_json(verified);patched=helper/'tools/bin';actual=libraries(patched)
@@ -109,6 +113,7 @@ def save_checkpoint(step, session, control, port, proc, previous_cpu, previous_w
         time.sleep(0.25)
     if any(p.is_dir() and any(p.iterdir()) for p in images.glob('ckpt_*_files')):
         raise ValueError('codec acquired extra checkpoint files outside the verified single-ELF profile')
+    checkpoint_event(step,session,'image_finalized',pid=proc.pid,image_bytes=fresh[0].stat().st_size)
     saved=area/f'save_{time.time_ns():020d}';saved.mkdir()
     image=saved/fresh[0].name
     os.link(fresh[0],image)
@@ -150,7 +155,8 @@ def restore(step, saved, session):
     return image,m
 
 
-def run(step, command, env, cwd, bindir, interval):
+def run(step, command, env, cwd, bindir, interval, initial_offset=0, ts_project=None, max_seconds=None,
+        compress=False):
     area=step/'checkpoints'
     area.mkdir(exist_ok=True)
     images=area/'images';images.mkdir(exist_ok=True)
@@ -160,8 +166,11 @@ def run(step, command, env, cwd, bindir, interval):
     if (test['restored_pictures']!=32 or not test['all_native_bits_hex_psnr_md5_equal'] or
             any(chain['bin/'+k]!=v for k,v in test['build'].items())):
         raise ValueError('checkpoint package does not match the verified native codec restart')
-    save_json(area/'recipe.json',dict(toolchain=chain,probe=sha(checked),command=command,cwd=cwd,
-              method='regular files opened within the instrumented process, single native EncoderApp image'))
+    recipe=dict(toolchain=chain,probe=sha(checked),command=command,cwd=cwd,
+                method='regular files opened within the instrumented process, single native EncoderApp image')
+    if compress:
+        recipe['compression']='gzip'
+    save_json(area/'recipe.json',recipe)
     complete=area/'native_done.json'
     if complete.is_file():
         result=load_json(complete)
@@ -172,7 +181,7 @@ def run(step, command, env, cwd, bindir, interval):
     port=session/'port';previous_cpu=previous_wall=0.0;latest=recoverable(step)
     options=['--new-coordinator','--coord-port','0','--port-file',str(port),'--ckptdir',str(images),'-i','0']
     env={k:v for k,v in env.items() if not k.startswith('DMTCP_')}
-    env['DMTCP_GZIP']='0'
+    env['DMTCP_GZIP']='1' if compress else '0'
     # The restarted coordinator reads its script directory from the process
     # environment, independently of the worker's --ckptdir argument.
     env['DMTCP_CHECKPOINT_DIR']=str(images)
@@ -189,18 +198,31 @@ def run(step, command, env, cwd, bindir, interval):
         argv=[str(bindir/'dmtcp_launch'),*options,'/bin/sh','-c',redirection,'codec',str(step/'encode.log'),
               str(step/'encode.stderr'),*command]
     save_json(session/'plan.json',dict(argv=argv,boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
-              affinity=sorted(os.sched_getaffinity(0)),restored_from=latest[-1].name if latest else None,recovery_loader=loader))
+              affinity=sorted(os.sched_getaffinity(0)),restored_from=latest[-1].name if latest else None,recovery_loader=loader,
+              interval_seconds=interval,initial_offset_seconds=initial_offset,max_seconds=max_seconds,
+              compression=env['DMTCP_GZIP']))
     t=child_cpu();started=time.monotonic()
     with (session/'tool.log').open('xb') as trace:
         proc=subprocess.Popen(argv,cwd=cwd,env=env,stdin=subprocess.DEVNULL,stdout=trace,stderr=subprocess.STDOUT)
         try:
-            delay=min(interval,150) if not latest else interval
+            delay=(min(interval,150) if not latest else interval)+initial_offset
             while True:
                 try:
+                    if max_seconds is not None:
+                        delay=min(delay,max(1,max_seconds-(time.monotonic()-started)))
                     code=proc.wait(timeout=delay)
                     break
                 except subprocess.TimeoutExpired:
-                    save_checkpoint(step,session,bindir/'dmtcp_command',port,proc,previous_cpu,previous_wall,started)
+                    with (ROOT/'runs/.ts_checkpoint_writer.lock').open('a') as lock:
+                        fcntl.flock(lock,fcntl.LOCK_EX)
+                        if proc.poll() is None:
+                            checkpoint_event(step,session,'request',pid=proc.pid)
+                            try:
+                                save_checkpoint(step,session,bindir/'dmtcp_command',port,proc,previous_cpu,previous_wall,started)
+                            finally:
+                                checkpoint_event(step,session,'end',pid=proc.pid)
+                    if max_seconds is not None and time.monotonic()-started>=max_seconds and proc.poll() is None:
+                        raise TimeoutError('native stage hit its bounded time limit after checkpoint')
                     # Short early checkpoints protect work during repeated kernel restarts.
                     # After ten uninterrupted minutes, reduce sustained storage traffic.
                     delay=max(interval,300) if time.monotonic()-started>=600 else interval
@@ -220,6 +242,8 @@ def run(step, command, env, cwd, bindir, interval):
     # The calling stage verifies all pictures and the final native summary independently.
     from check_bugfix_anchor import check_log
     amount=int(command[command.index('-f')+1])
-    check_log(step/'encode.log',amount,False,any(env.get(k)=='7' for k in ('TS_R69_MODE','TS_R82_MODE')))
+    if ts_project is None:
+        ts_project=any(env.get(k)=='7' for k in ('TS_R69_MODE','TS_R82_MODE'))
+    check_log(step/'encode.log',amount,False,ts_project)
     save_json(complete,result)
     return result

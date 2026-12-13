@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R89 正常编解码与逐阶段验证](r89_group/README.md) · [短帧各分量](r89_group/bqs4/curves.csv)
+
 - [R85 双参考配对短帧数据及核验命令](r85_bracket/README.md)
 
 - [R27–R38 的实发、原生 J、重建误差与验证状态](../TS_Decoder_RD_Recovery.md)

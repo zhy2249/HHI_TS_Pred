@@ -1,0 +1,20 @@
+{
+  "R89_bridge": "pictures=33 total_bits=-176",
+  "receipts": {
+    "RA_BQSquare_s96_n33_q37": {
+      "anchor": "d3153587c19b21e9856431981c5c02a7be7c5d52da80dcb44f40543aff874359",
+      "r82": "0daa05745f3f3ba8f6e1d696e4baf16c60258d1f2150bb608688ca9fe6b61e8b",
+      "r85": "a8d991169146bda1b8be8ae43a3b33f4f102325e617fa0fb71588df5e84ffbcc",
+      "r86": "12c0d533f615f316cba28d8a8d9dcc4cebcd3d293aa2569564ebbb95c5bcdf64",
+      "r87": "0cd2c112ac46b5036cc3ef56e7fde2fff897635786dec898bcf885a50734a7c0",
+      "received": "0711a8aefdc643846d970fdee7a19fd1233a9e93219e3b939f1497c3efd0b3fa",
+      "writer": "d7308af37385331eb99a468ae5010b8b9831ab81477e0f55e1a07171afcf3a00",
+      "r89": "dc5d7262fefb184d64b64171dc883a53d28bcb9d39c319d179ce09aa141cf07a",
+      "read89": "dbe3ad9f94524c5e8035dd5d0c406235b32a666a900691d51b211d86ce73b8f5",
+      "writer89": "66609935b62ec5fa50a905a14d9b60ee8ad05035fe70b2163eb86359aad32c9d",
+      "r92_input": "4f261a38d1c6d0d8590f8ef51492bd71f9276548de7ca2873a6a0700ba287106",
+      "r92_receive": "7e6f81a2993b8cf0d83002aeb2e70e74a5f4070a4e34545804a26ace93fc4b3e"
+    }
+  },
+  "mean_absolute_error_pp": 0.008032626753935556
+}

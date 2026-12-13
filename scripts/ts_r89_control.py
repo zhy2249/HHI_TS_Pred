@@ -13,11 +13,11 @@ from ts_r85_verify import paired
 from ts_r89_probe import WORK
 
 
-def coding(name):
+def coding(name,points=WORK/'points'):
     ref,path,sig,expected,rd=paired(name,'reference')
     roles={}
     for role in ('candidate','control'):
-        m,base=verify(WORK/'points'/name/role)
+        m,base=verify(points/name/role)
         pics,test=check_log(base/'encode.log',sig['frames'],False,True)
         if (pics!=expected or check_log(base/'decode.log',sig['frames'],True,True)[0]!=pics or
             any(rd[k][1:]!=test[k][1:] for k in rd) or any(m['signature'][k]!=v for k,v in sig.items())):
@@ -37,7 +37,7 @@ def coding(name):
     times={k:r['times']['encode'] for k,r in roles.items()}
     return dict(name=name,frames=sig['frames'],affinity=v['affinity'],programs=v['signature']['programs'],
                 boot=v['boot'],times=times,ratio=100*times['candidate']['cpu']/times['control']['cpu'],
-                receipts={k:sha(WORK/'points'/name/k/'ok.json') for k in roles},
+                receipts={k:sha(points/name/k/'ok.json') for k in roles},
                 note='single matched build pair; use additional crossover pairs for a time claim')
 
 
@@ -72,8 +72,9 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('name')
     p.add_argument('--old',type=Path)
+    p.add_argument('--points',type=Path,default=WORK/'points')
     p.add_argument('--out',type=Path,required=True)
     a=p.parse_args()
-    result=lb(a.old.resolve(),a.name) if a.old else coding(a.name)
+    result=lb(a.old.resolve(),a.name) if a.old else coding(a.name,a.points.resolve())
     publish_text(a.out,json.dumps(result,indent=2)+'\n')
     print(a.name,result.get('ratio',result.get('file_bytes')))

@@ -1,0 +1,15 @@
+{
+  "RA_BQSquare_s96_n33_q22": {
+    "cpu": [
+      2
+    ],
+    "boot": "d5797e2d-0d6e-487a-9a41-3174f2e802f2",
+    "decoder": "83707b40e26b1fc02e19aec4c7ebfadb519b6a716040fbc46d687740580ad02c",
+    "streams": {
+      "Current": "aa243afcce0db831ebfa37696fdd78d63c6c7a0017ab7656a82606b8fb32640c",
+      "R82": "58ea45693c45bdc9e8929cfedacea3a9cc38d68e5c9f53591d1fc5f27589a925",
+      "R89": "515d3600d5f024ac6da549c7665486e2e16bf0a3900ec02138b723afb4cfbe65",
+      "R92": "ef1ecc5b6dd2cbbaa9ce24d3104eb48a22036902c2eb6789542904d9923407cd"
+    }
+  }
+}

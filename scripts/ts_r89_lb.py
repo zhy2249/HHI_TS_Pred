@@ -16,10 +16,11 @@ from ts_r85_point import verify,load
 from ts_r89_probe import WORK
 
 
-def verify_lb(old,out):
+def verify_lb(old,out,version=89):
     rows=[];proof=[]
     identity=old/'docs/experiments/results/r82_target/normal_receiver/identity.json'
-    exe=WORK/'native/DecoderApp'
+    work=WORK.parent/f'ts_r{version}'
+    exe=work/'native/DecoderApp'
     if load(exe.parent/'identity.json')['programs']['DecoderApp']!=sha(exe):
         raise ValueError('unregistered program')
     for entry in load(identity)['points']:
@@ -30,7 +31,7 @@ def verify_lb(old,out):
         streams,pictures=registered_stream(old,entry)
         if len(pictures)!=32:
             raise ValueError('wrong short duration')
-        folder=WORK/'lb'/name
+        folder=work/'lb'/name
         folder.mkdir(exist_ok=True,parents=True)
         ok=folder/'ok.json'
         inputs=dict(decoder=sha(exe),entry=entry,stream=sha(streams['r82']))
@@ -48,7 +49,7 @@ def verify_lb(old,out):
         text=(trial/'decode.log').read_text()
         if (result['inputs']!=inputs or check_log(trial/'decode.log',32,True,True)[0]!=pictures or
             'TS R82 decoder compiled=1 enabled=1 mask=7' not in text or
-            not all(f'TS R{v} decoder compiled=1 enabled=0' in text for v in (85,86,87,89))):
+            not all(f'TS R{v} decoder compiled=1 enabled=0' in text for v in (85,86,87,89,92) if v<=version)):
             raise ValueError('inconsistent profile')
         rows.append(dict(window=name,frames=32,r82_bytes=streams['r82'].stat().st_size,sha256=sha(streams['r82']),
                          current_md5_equal=32,ra_tools='off'))
@@ -65,6 +66,7 @@ def verify_lb(old,out):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--old',type=Path,required=True)
+    p.add_argument('--version',type=int,choices=[89,92],default=89)
     p.add_argument('--out',type=Path,required=True)
     a=p.parse_args()
-    verify_lb(a.old.resolve(),a.out.resolve())
+    verify_lb(a.old.resolve(),a.out.resolve(),a.version)

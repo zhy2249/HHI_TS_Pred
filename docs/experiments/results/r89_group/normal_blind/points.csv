@@ -1,0 +1,2 @@
+name,frames,qp,current_bits,delta82,delta85,delta86,delta87,pct87,increment_q15,increment_bits,writer,delta89,pct89,group_q15,group_bits,group_flush,group_escape,group_sps,writer89
+RA_BlowingBubbles_s256_n33_q37,33,37,123608,-16,-48,-48,-72,-0.058248657044851465,-993348,-24,repack,-96,-0.07766487605980195,-381783,-24,-12,0,0,normal+repack

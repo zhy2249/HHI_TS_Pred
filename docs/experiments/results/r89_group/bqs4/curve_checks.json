@@ -1,0 +1,5 @@
+{
+  "result": "shared_quality_PCHIP_curves=18",
+  "inputs": "a03b14f503e9906a2e346660196b7a20222295a776046d1782007f9464019d91",
+  "bound": "1e-10 in mean log rate, exact ratios of supplied binary64 knots"
+}

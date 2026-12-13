@@ -1,0 +1,47 @@
+{
+  "model": "e34b05a1c96bf4ffce5b0b6633046e943364d6d211c750837f594c3a19d78e5e",
+  "checks": {
+    "RA_BQSquare_s96_n33_q32": {
+      "check": "rows=5459 Q15=-1938301",
+      "witness": "0841dd086f7cab70e868d15bffbfcd1dbd052d5dc17c641a35c3d403e2e9a72d",
+      "source": "6d2b9d36d4760b57d631f3a56f2c6fbae03ceac52a93befb6f2f97b8dc296103"
+    },
+    "RA_RaceHorses_s160_n33_q32": {
+      "check": "rows=9975 Q15=-244804",
+      "witness": "62d41db67e2f4a5ec1c5073bfaa373f8cb282e92e4122f3f87320391fb70699c",
+      "source": "9723da189809b03e9ce2ccacebbd09dfc07a063f27f7263893ea560f23ed6720"
+    },
+    "RA_BlowingBubbles_s256_n33_q37": {
+      "check": "rows=5411 Q15=-193919",
+      "witness": "b534efa12950872243b83c6aad9e2679562318a3e83a1a0147c89224b9a33d82",
+      "source": "53ffd3ee7ac506f6a1156e9a047dade886f5ea97465bce453f24e760a8ab8160"
+    },
+    "RA_BQMall_s256_n33_q37": {
+      "check": "rows=7368 Q15=-24650",
+      "witness": "f143093a3fa7ced08e30d7b57963b535a8a36d0bed05e284f2666d5fb18f51f8",
+      "source": "1a26263bc5501d3bc360cbd43fc0972eb54e70cb80bbdf5a739a74dfa5f93667"
+    },
+    "RA_BasketballPass_s96_n65_q32": {
+      "check": "rows=16082 Q15=-10275",
+      "witness": "15563a3a7cbfd67e15e28d590d7e361dff0df678bac2021a846cb1e4c4c7ba4d",
+      "source": "fc151c36e14c1a96d40ffadb55f70412e378ef12e0e3bee6ed451beb0fda790e"
+    },
+    "RA_BQSquare_s96_n33_q37": {
+      "check": "rows=3571 Q15=-1446114",
+      "witness": "811db2cfa82ca24fa0e048c67f668817805c596a81e6a449ac5ff0d8b16d2012",
+      "source": "2c6f6ab878182b4972c832d8d3b0722c7d7f19d623969fad88c1499a6d2acaf0"
+    },
+    "RA_BQSquare_s96_n33_q27": {
+      "check": "rows=9558 Q15=-1516251",
+      "witness": "be75898b26b285515e6efb43f99cdec76fcdba1edc5a2e3cc1c472a5ef8b02f9",
+      "source": "8d112b8fbac5a5413ef9bbf23350ca404c14044edc4ba1676f09f401ab673bc4"
+    },
+    "RA_BQSquare_s96_n33_q22": {
+      "check": "rows=19584 Q15=-1281125",
+      "witness": "1c35093455164d67a5b6814774f72dc2c44ee652de064bf57e0411148cc7280b",
+      "source": "515d3600d5f024ac6da549c7665486e2e16bf0a3900ec02138b723afb4cfbe65"
+    }
+  },
+  "observer": "773efad7dcafa84fead7af010acebac7e8b8e796de47ce650270e83c67ffa48d",
+  "scope": "R89 fixed-header diagnostic only"
+}

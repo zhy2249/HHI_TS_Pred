@@ -1,0 +1,48 @@
+{
+  "base": "ebe9fa1c1300bdfef39165a0980312919c74a628",
+  "revision": "c01db616e870edad22bbd5e743b635b420223db8",
+  "patch_sha256": "9bf2c5a015b78bdb9333d84be4dc75f12220c54bb9be9743689ba20ac3f0fa4e",
+  "clean_apply": true,
+  "files": [
+    "source/Lib/CommonLib/ContextModelling.h",
+    "source/Lib/CommonLib/SequenceParameterSet.h",
+    "source/Lib/CommonLib/TsBracketMass.h",
+    "source/Lib/CommonLib/TsBracketOdds.h",
+    "source/Lib/CommonLib/TsCausalGate.h",
+    "source/Lib/CommonLib/TsGroupOdds.h",
+    "source/Lib/CommonLib/TsSuffixOdds.h",
+    "source/Lib/CommonLib/TsTemporal.h",
+    "source/Lib/CommonLib/TsTemporalHistory.h",
+    "source/Lib/CommonLib/TypeDef.h",
+    "source/Lib/DecoderLib/CABACReader.cpp",
+    "source/Lib/DecoderLib/VLCReader.cpp",
+    "source/Lib/EncoderLib/CABACWriter.cpp",
+    "source/Lib/EncoderLib/EncLib.cpp",
+    "source/Lib/EncoderLib/VLCWriter.cpp"
+  ],
+  "build": {
+    "revision": "c01db616e870edad22bbd5e743b635b420223db8",
+    "tree": "58d9a0c5670318804d9697e9497a6d0f1bb18881",
+    "programs": {
+      "EncoderApp": "6fd429b1bb93c85cc3d2755370207c5063ca8cd19c507e74005097bc8e188ac8",
+      "DecoderApp": "83707b40e26b1fc02e19aec4c7ebfadb519b6a716040fbc46d687740580ad02c"
+    },
+    "audit": false,
+    "cmake_cache": "d61e8850a79e478a8aa4103d1dc4fca8d84b577b325a9ae18b99e50b6f731910",
+    "temporal": "3d764b2c55670f15b260a242fccb1bd3f9a9297b9bb2eb32d7be81ac7ff06eaa",
+    "masses": "213bb13616d1c3e587573d93ad6e5ced98568a65fab3ed0fb4149f369d8fcc55",
+    "script": "2625883143d9eea6923e8968730a8d2cecaee3b87b52e22fa881bf09a80ed1ca"
+  },
+  "cmake": [
+    "cmake",
+    "-S",
+    ".",
+    "-B",
+    "build/r92",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DNX2_TOPLEVEL_OUTPUT_DIRS=OFF",
+    "-DNX2_ENABLE_LINK_TIME_OPT=OFF",
+    "-DCMAKE_CXX_FLAGS=-DJVET_BJUT_TS_R92=1"
+  ],
+  "resume_parallel": 2
+}

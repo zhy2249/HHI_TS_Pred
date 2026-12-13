@@ -76,16 +76,30 @@ def run(cmd, out, name, cwd, env):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('role',choices=['reference','r82','candidate'])
+    p.add_argument('role',choices=['reference','r82','candidate','control'])
     p.add_argument('config',choices=['RA','LB'])
     p.add_argument('seq',choices=sorted(CLASSES))
     p.add_argument('start',type=int)
     p.add_argument('frames',type=int)
     p.add_argument('qp',type=int,choices=[22,27,32,37])
     p.add_argument('--bin',type=Path,required=True)
+    p.add_argument('--expect-version',type=int,choices=(85,86,87,89,92),
+                   help='require a specific built candidate profile on both endpoints')
     p.add_argument('--videos',type=Path,default=Path.home()/'videos')
     p.add_argument('--out',type=Path,default=ROOT/'runs/ts_r85/points')
+    p.add_argument('--checkpoint-bin',type=Path,help='optional Linux DMTCP tools, not for timing')
+    p.add_argument('--checkpoint-period',type=int,default=1200)
+    p.add_argument('--checkpoint-offset',type=int,default=0)
+    p.add_argument('--checkpoint-gzip',action='store_true',help='compress large native snapshots')
     a=p.parse_args()
+    if a.checkpoint_bin and (a.role not in ('reference','r82') or
+                             not 300<=a.checkpoint_period<=3600 or
+                             not 0<=a.checkpoint_offset<a.checkpoint_period):
+        p.error('invalid bounded reference checkpoint request')
+    if a.expect_version and a.role!='candidate':
+        p.error('--expect-version is only for the candidate')
+    if a.checkpoint_gzip and not a.checkpoint_bin:
+        p.error('compression requires --checkpoint-bin')
     cwd,options,hashes=params(a.seq,a.config,a.frames,a.start,a.qp,a.videos.resolve())
     enc,dec=[a.bin.resolve()/k for k in ('EncoderApp','DecoderApp')]
     progs={k.name:sha(k) for k in (enc,dec)}
@@ -106,23 +120,54 @@ def main():
     env={k:v for k,v in os.environ.items() if not k.startswith(('TS_','HHI_R','DMTCP_'))}
     sig=dict(sequence=a.seq,configuration=a.config,start=a.start,frames=a.frames,qp=a.qp,
              flags=options,inputs=hashes,programs=progs,revision=rev,tree=git('rev-parse',rev+':source'),role=a.role)
+    if a.role=='control':
+        sig['encoder_env']={'TS_R82_MODE':'0'}
     with (case/'.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         if (case/'ok.json').exists():
-            previous,_=verify(case)
+            previous,stored=verify(case)
             if previous['signature']!=sig:
                 raise ValueError(f'different test already registered at {case}')
+            if a.expect_version:
+                require_profile(stored,a.config,a.expect_version)
             print('verified',case)
             return
-        trial=Path(tempfile.mkdtemp(prefix='attempt_',dir=case))
+        trial=None
+        if a.checkpoint_bin:
+            from ts_native_checkpoint import recoverable,run as checkpoint_run
+            for step in sorted(case.glob('attempt_*'),reverse=True):
+                if ((step/'checkpoints/native_done.json').is_file() or recoverable(step)):
+                    if load(step/'plan.json')['signature']!=sig:
+                        raise ValueError('checkpoint belongs to different input or program')
+                    if trial is not None:
+                        raise ValueError('multiple independently recoverable attempts')
+                    trial=step
+        if trial is None:
+            trial=Path(tempfile.mkdtemp(prefix='attempt_',dir=case))
         stream=trial/'stream.bin'
         encode=[str(enc),*options,'-b',str(stream)]
         decode=[str(dec),'-b',str(stream)]
         rec=dict(signature=sig,attempt=trial.name,encode=encode,decode=decode,cwd=str(cwd),
                  affinity=sorted(os.sched_getaffinity(0)),boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip())
-        publish_text(trial/'plan.json',json.dumps(rec,indent=2,ensure_ascii=False)+'\n')
+        if (trial/'plan.json').is_file():
+            prev=load(trial/'plan.json')
+            if any(prev[key]!=rec[key] for key in ('encode','decode','cwd','signature','attempt')):
+                raise ValueError('recovery would change the native recipe')
+            rec=prev
+        else:
+            publish_text(trial/'plan.json',json.dumps(rec,indent=2,ensure_ascii=False)+'\n')
         print('running',trial,flush=True)
-        enc_time=run(encode,trial,'encode',cwd,env)
+        if a.checkpoint_bin:
+            enc_time=checkpoint_run(trial,encode,env,str(cwd),a.checkpoint_bin.resolve(),
+                         a.checkpoint_period,a.checkpoint_offset,ts_project=a.role=='r82',max_seconds=14400,
+                         compress=a.checkpoint_gzip)
+            prior=[trial/k for k in ('decode.log','decode.stderr') if (trial/k).exists()]
+            if prior:
+                old=Path(tempfile.mkdtemp(prefix='prior_decode_',dir=trial))
+                for src in prior:
+                    src.rename(old/src.name)
+        else:
+            enc_time=run(encode,trial,'encode',cwd,{**env,**sig.get('encoder_env',{})})
         dec_time=run(decode,trial,'decode',cwd,env)
         real=a.role!='reference'
         pics,rd=check_log(trial/'encode.log',a.frames,False,real)
@@ -142,12 +187,29 @@ def main():
                 if (f'TS R82 {label}r compiled=1 enabled=1 mask=7' not in text or
                     f'TS R85 {label}r compiled=1 enabled={int(a.config=="RA")}' not in text):
                     raise ValueError('wrong temporal profile')
+            if a.role=='control':
+                text=(trial/(label+'.log')).read_text()
+                if (f'TS R82 {label}r compiled=1 enabled=0 mask=0' not in text or
+                    f'TS R89 {label}r compiled=1 enabled=0' not in text):
+                    raise ValueError('joint timing control is active')
+        if a.expect_version:
+            require_profile(trial,a.config,a.expect_version)
         outputs=[trial/k for k in ('plan.json','stream.bin','encode.log','encode.stderr','decode.log','decode.stderr')]
         sync_files(outputs)
         rec.update(outputs={k.name:sha(k) for k in outputs},times=dict(encode=enc_time,decode=dec_time),
                    vcl_log_bits=sum(int(t[0]) for t in rd.values()),file_bytes=stream.stat().st_size)
         publish_text(case/'ok.json',json.dumps(rec,ensure_ascii=False,indent=2)+'\n')
         print('verified',case,rec['file_bytes'],rec['times'],flush=True)
+
+
+def require_profile(folder,config,version):
+    for label in ('encode','decode'):
+        text=(folder/(label+'.log')).read_text()
+        if f'TS R{version} {label}r compiled=1 enabled={int(config=="RA")}' not in text:
+            raise ValueError(f'R{version} syntax mismatch')
+        if any(f'TS R{v} {label}r compiled=1 enabled=1' in text
+               for v in (85,86,87,89,92) if v>version):
+            raise ValueError('a later profile was active')
 
 
 if __name__=='__main__':

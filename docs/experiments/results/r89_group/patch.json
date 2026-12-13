@@ -1,0 +1,21 @@
+{
+  "base": "ebe9fa1c1300bdfef39165a0980312919c74a628",
+  "revision": "01c46385763e56d5ce247f81f5a95b67216c3cbd",
+  "files": [
+    "source/Lib/CommonLib/ContextModelling.h",
+    "source/Lib/CommonLib/SequenceParameterSet.h",
+    "source/Lib/CommonLib/TsBracketMass.h",
+    "source/Lib/CommonLib/TsBracketOdds.h",
+    "source/Lib/CommonLib/TsGroupOdds.h",
+    "source/Lib/CommonLib/TsSuffixOdds.h",
+    "source/Lib/CommonLib/TsTemporal.h",
+    "source/Lib/CommonLib/TypeDef.h",
+    "source/Lib/DecoderLib/CABACReader.cpp",
+    "source/Lib/DecoderLib/VLCReader.cpp",
+    "source/Lib/EncoderLib/CABACWriter.cpp",
+    "source/Lib/EncoderLib/EncLib.cpp",
+    "source/Lib/EncoderLib/VLCWriter.cpp"
+  ],
+  "sha256": "bdf1335f97c142f2518f75d147a7df3d33249996e2e266db8ab40d33b30f2c6e",
+  "applies_cleanly": true
+}
