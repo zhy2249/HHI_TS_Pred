@@ -85,3 +85,5 @@ public import TSPred.CausalGate
 public import TSPred.MatchedArea
 public import TSPred.EvidenceTable
 public import TSPred.FixedTrace
+public import TSPred.OriginContrast
+public import TSPred.GeometricContrast

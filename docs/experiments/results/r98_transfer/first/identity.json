@@ -1,0 +1,127 @@
+{
+  "checks": [
+    {
+      "training": [
+        "RA_BQSquare_s96_n33_q32",
+        "RA_RaceHorses_s160_n33_q32"
+      ],
+      "family": "luma",
+      "masses": [
+        [
+          147098,
+          146171
+        ],
+        [
+          305857,
+          355202
+        ]
+      ],
+      "check": "events=41824 delta_q15=-856559",
+      "sha256": "afd2e1fe816279b08db385a7c082c918b477c3d5ffb01a349147d84e11cf0832"
+    },
+    {
+      "training": [
+        "RA_BQSquare_s96_n33_q32"
+      ],
+      "family": "luma",
+      "masses": [
+        [
+          55301,
+          63477
+        ],
+        [
+          110789,
+          156356
+        ]
+      ],
+      "check": "events=5344 delta_q15=-61727",
+      "sha256": "30292f22938a79501e47ab250a35845d3667cf168f4aed80f158381e4e691ad2"
+    },
+    {
+      "training": [
+        "RA_RaceHorses_s160_n33_q32"
+      ],
+      "family": "luma",
+      "masses": [
+        [
+          92309,
+          83206
+        ],
+        [
+          195580,
+          199358
+        ]
+      ],
+      "check": "events=5344 delta_q15=-58336",
+      "sha256": "537f40261dc72a580cb0a4ab749e971a5b65cf11eb2493fe0d9662e6eede9fe1"
+    },
+    {
+      "training": [
+        "RA_BQSquare_s96_n33_q32",
+        "RA_RaceHorses_s160_n33_q32"
+      ],
+      "family": "chroma",
+      "masses": [
+        [
+          9423,
+          4845
+        ],
+        [
+          13814,
+          9433
+        ]
+      ],
+      "check": "events=2466 delta_q15=-150350",
+      "sha256": "2b13fab006ce1dc786c0cc67a5da3b3f346f81d8279b53715e7fecd6084d7013"
+    },
+    {
+      "training": [
+        "RA_BQSquare_s96_n33_q32"
+      ],
+      "family": "chroma",
+      "masses": [
+        [
+          2325,
+          1353
+        ],
+        [
+          3290,
+          2740
+        ]
+      ],
+      "check": "events=331 delta_q15=-16260",
+      "sha256": "9cd315316c809a263bb746289aeb5567345ca0a95b9d225d75de73ba09323674"
+    },
+    {
+      "training": [
+        "RA_RaceHorses_s160_n33_q32"
+      ],
+      "family": "chroma",
+      "masses": [
+        [
+          7610,
+          4004
+        ],
+        [
+          11036,
+          7205
+        ]
+      ],
+      "check": "events=331 delta_q15=-10337",
+      "sha256": "c817b8b46576758c98cfe12e4bc15baec0550ba2f480e33dda5664cc96a926c6"
+    }
+  ],
+  "cases": {
+    "RA_BQSquare_s96_n33_q32": "02d89c0469cc79af0731e14da98e7a8367d56acb663891f421dc808b2d50352f",
+    "RA_RaceHorses_s160_n33_q32": "9fda65b80ff96b42155fcef6c1db9291e1c4fc706cafbc97be7cd953c83f3c95",
+    "RA_BlowingBubbles_s256_n33_q37": "5ae3004065ee30a154a075051e9e276d29ed8fa692fd86686d78ff466a850b6f",
+    "RA_BQMall_s256_n33_q37": "a2125f38b28de3828a3624056fd14653f2948a1f0f0c1ecd6ab8d7f015fa51e5",
+    "RA_BasketballPass_s96_n65_q32": "507b2b50dfe25413798b4932c97f0c4bf1d13caec37945e029dff09586afce7c",
+    "RA_BQSquare_s96_n33_q37": "6a1a2381b1d4e7d062bb8d8df496aaa095852201e981bc20137776bb6565f323",
+    "RA_BQSquare_s96_n33_q27": "45d7a5f6055d58b2ddfb468f5bb584b3334bc70b1e9b3d8c15282ab5b6e757f2",
+    "RA_BQSquare_s96_n33_q22": "522fbac25285fec06daeee8f08ded2f1b50f0579f504024e6acc8a997c827403",
+    "RA_BlowingBubbles_s256_n33_q32": "e3a0ba4e18cc31d953a772c1dc7851e034fe1b55fface35f7eb957262d840ad9"
+  },
+  "checker": "90a3e37e491c855c2aa6f483fe8ae96936233737141a34e7ec92ea0fe4cd76ef",
+  "scope": "R92 symbols; fractional prices only"
+}

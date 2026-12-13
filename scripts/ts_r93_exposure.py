@@ -39,26 +39,26 @@ def patch(raw):
   }""")
 
 
-def make_reader():
-    base=ROOT/'build/r92';dst=WORK/'reader'
+def make_reader(work=WORK,patch_fn=patch):
+    base=ROOT/'build/r92';dst=work/'reader'
     if dst.exists():raise FileExistsError(dst)
-    build(ROOT,base,dst,patch)
+    build(ROOT,base,dst,patch_fn)
     files=[dst/'CABACReader.cpp',dst/'Reader.o',dst/'DecoderApp',base/'lib/libDecoderLib.a',ROOT/'scripts/ts_r87_observe.h']
     sync_files(files[:3])
     publish_text(dst/'identity.json',json.dumps({p.name:sha(p) for p in files},indent=2)+'\n')
 
 
-def collect(name):
+def collect(name,work=WORK):
     m,base=verify(R92/'wire'/name)
     rx,_=verify(base.parent/'received')
     _,_,sig,expected,rd=paired(name,'r82')
     if rx['inputs']['wire']!=sha(base.parent/'ok.json'):
         raise ValueError('R92 not received')
-    exe=WORK/'reader/DecoderApp'
+    exe=work/'reader/DecoderApp'
     if sha(exe)!=load(exe.parent/'identity.json')['DecoderApp']:
         raise ValueError('observer changed')
     inputs=dict(stream=sha(base/'r92.bin'),source=sha(base.parent/'ok.json'),observer=sha(exe))
-    dest=WORK/'validated'/name
+    dest=work/'validated'/name
     dest.mkdir(parents=True,exist_ok=True)
     if not (dest/'ok.json').exists():
         out=Path(tempfile.mkdtemp(prefix='events_',dir=dest))
@@ -79,7 +79,7 @@ def collect(name):
         sync_files(files)
         text.unlink()
         rec=dict(inputs=inputs,attempt=out.name,outputs={p.name:sha(p) for p in files})
-        prior=WORK/'audit'/name
+        prior=work/'audit'/name
         if (prior/'ok.json').exists():
             old,path=verify(prior)
             rec['recovered_counts_match']=(old['inputs']['stream']==inputs['stream'] and

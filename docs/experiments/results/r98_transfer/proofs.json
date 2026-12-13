@@ -1,0 +1,17 @@
+{
+  "checked": [
+    "EvidenceTable",
+    "FixedTrace",
+    "OriginContrast",
+    "GeometricContrast"
+  ],
+  "files": {
+    "EvidenceTable": "4562b4d392866b53852f4ba7dd7d85109c8564ba21bc5ddf8dd82f531724fe1f",
+    "FixedTrace": "2c50c1516177ab03c2e7cb08a8371535a72370d4b45520c74c1b13cc7e0be22f",
+    "OriginContrast": "e212add5e8be7ad3ef92bc396c0d5cabb65286e1a27c2cf8d886d4de2c04c78f",
+    "GeometricContrast": "aa90baedfac38b3b9581dfad01789b36580f3c1d2d92ac394b9eb3bbce46d766"
+  },
+  "checker": "90a3e37e491c855c2aa6f483fe8ae96936233737141a34e7ec92ea0fe4cd76ef",
+  "output": "5012e998dfe84909c2a78301ffd4f4b81bae8243757858dd59c988d8e952d522",
+  "tools": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+}
