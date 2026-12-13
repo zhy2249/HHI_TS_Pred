@@ -89,3 +89,4 @@ public import TSPred.OriginContrast
 public import TSPred.GeometricContrast
 public import TSPred.PrefixInnovation
 public import TSPred.StoppedInnovation
+public import TSPred.PrefixMixture

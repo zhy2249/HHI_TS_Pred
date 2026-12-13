@@ -1,0 +1,17 @@
+{
+  "sources": {
+    "lean/TSPred/PrefixMixture.lean": "92c6651df85358c17ff0952f9a0e58287fd5b20548902d79dc350b015375bf3f",
+    "lean/CheckPrefixMixture.lean": "bb4810a4837f9a9fb71bc72a453c9d3d936342195decd48e1f4c45f7ea0b76dd",
+    "scripts/ts_r101_mix.h": "a687f23c1e58245bc5ae83396317bf09a8adf46831f5e9c67884098acd7abfbb",
+    "scripts/ts_r101_build.py": "864b11fd7a69a1254e61c0a51501c8406914488ce8619b54242b99172919507a",
+    "scripts/ts_r101_mix.py": "864598fbc342fbeeb74b922bb713800f90bef7a766d2a0b891b65b406d220539"
+  },
+  "kernel_exit": 0,
+  "frozen_model": "bb12b0ff6ce4a3679724f2b6005c3066d6ad07a46f6a90ebba0ffefe481c6c7e",
+  "holdout": [
+    "RA_BlowingBubbles_s256_n33_q22",
+    "RA_PartyScene_s96_n33_q32"
+  ],
+  "observed_before_holdout": "R100 full and midpoint variants will be compared as separate receiver profiles. R101 adaptive mixture remains diagnostic.",
+  "note": "Frozen before receipts exist. Same sequence QP extension and new sequence have distinct validation roles."
+}
