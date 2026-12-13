@@ -1,0 +1,42 @@
+{
+  "signature": {
+    "revision": "6676960d54f5be038e05eb50c7041a6a48511009",
+    "tree": "bfc4063e3ced4323c71b3e00cb26b7ae37233d64",
+    "programs": {
+      "EncoderApp": "0dbab37df10853112f5f88488335102388684ec559148532bbf2f43e0da497fd",
+      "DecoderApp": "eceb1a6d4d2775877fd51eff06240412aad07782a0d56614e4acbb8e125a7c3d"
+    },
+    "audit": false,
+    "cmake_cache": "67ea101ce09db1cbfaf8884467d7cd000b1c78008156b30afadbc2da1341277e",
+    "temporal": "edcf17a47f4680aedd7f8fa156df71ba3b96b5c014f11ef5faf602588e0593c0",
+    "masses": "213bb13616d1c3e587573d93ad6e5ced98568a65fab3ed0fb4149f369d8fcc55",
+    "script": "1d9d6778c183000e6a5c4ed13dc029586f53ca42cea86d72dd34c480d4708bec"
+  },
+  "commands": [
+    [
+      "cmake",
+      "-S",
+      ".",
+      "-B",
+      "build/r95",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DNX2_TOPLEVEL_OUTPUT_DIRS=OFF",
+      "-DNX2_ENABLE_LINK_TIME_OPT=OFF",
+      "-DCMAKE_CXX_FLAGS=-DJVET_BJUT_TS_R92=1"
+    ],
+    [
+      "cmake",
+      "--build",
+      "build/r95",
+      "--target",
+      "DecoderApp",
+      "EncoderApp",
+      "--parallel",
+      "2"
+    ]
+  ],
+  "lean_sha": "e8bd6f227247e6bb186b707004ce224ae880d9a9ef274cc1bba8ec1ff1388dbc",
+  "cpp": "e4673855e57a87ecfa993e9e9f9ed037c8fd91c8e45cfa50e31b1c84fee82859",
+  "outcome": "scores=1638403 blends=13098492",
+  "undefined_behavior_sanitizer": true
+}

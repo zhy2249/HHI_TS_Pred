@@ -136,9 +136,19 @@ def main():
         if a.checkpoint_bin:
             from ts_native_checkpoint import recoverable,run as checkpoint_run
             for step in sorted(case.glob('attempt_*'),reverse=True):
-                if ((step/'checkpoints/native_done.json').is_file() or recoverable(step)):
+                done=(step/'checkpoints/native_done.json').is_file()
+                images=recoverable(step)
+                if done or images:
                     if load(step/'plan.json')['signature']!=sig:
                         raise ValueError('checkpoint belongs to different input or program')
+                    recipe=load(step/'checkpoints/recipe.json')
+                    if (recipe.get('compression')=='gzip')!=a.checkpoint_gzip:
+                        # DMTCP restores the original process environment. Do not
+                        # silently edit a signed recipe or throw away coded pictures.
+                        if done or any(load(s/'ok.json')['recorded_pictures'] for s in images):
+                            raise ValueError('use the compression setting of the saved encoding')
+                        print('preserve pre-picture checkpoint with earlier compression',step,flush=True)
+                        continue
                     if trial is not None:
                         raise ValueError('multiple independently recoverable attempts')
                     trial=step

@@ -1,0 +1,12 @@
+{
+  "model": "e34b05a1c96bf4ffce5b0b6633046e943364d6d211c750837f594c3a19d78e5e",
+  "checks": {
+    "RA_BlowingBubbles_s256_n33_q32": {
+      "check": "rows=9789 Q15=-395142",
+      "witness": "9853c05a52753a36000418e6ca86504449629cccaf59598476138dd9f1f4a8d7",
+      "source": "6e3784a7a92af40f92b1f0ef19b5feedd5ea13d522e1e7de674f21de9f0788df"
+    }
+  },
+  "observer": "773efad7dcafa84fead7af010acebac7e8b8e796de47ce650270e83c67ffa48d",
+  "scope": "R92 SPS and actual arithmetic"
+}

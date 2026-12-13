@@ -21,7 +21,7 @@ from ts_r85_probe import AREA
 from ts_wire_replay import escape, unescape
 
 
-def compile_mirror(path, *, suffix_offer=None, build=None):
+def compile_mirror(path, *, suffix_offer=None, build=None, anchor_patch=None):
     base=build or ROOT/('build/r86' if suffix_offer else 'build/r85-probe')
     path.mkdir(parents=True,exist_ok=True)
     lib=ROOT/'source/Lib'
@@ -56,6 +56,8 @@ def compile_mirror(path, *, suffix_offer=None, build=None):
   """
     if suffix_offer:
         live='TsWire::trace.regular(ctxId,64*row+32,bin);\n  '
+    if anchor_patch:
+        src,live,extras=anchor_patch(lib,src,trace)
     src=insert_once(src,line,live+line)
     # Original and changed rows have already been selected once. Never
     # apply the decoder's ambient coefficient/gate override a second time.
@@ -67,13 +69,22 @@ def compile_mirror(path, *, suffix_offer=None, build=None):
         cc+=shlex.split(next(line.split('=',1)[1] for line in flags if line.startswith(k+' =')))
     objects=[]
     files=[('BinEncoder',enc),('BinDecoder',src)]
+    if anchor_patch:
+        files.extend(extras)
     if suffix_offer:
         files.append(('CABACReader',suffix_offer((lib/'DecoderLib/CABACReader.cpp').read_text(),trace)))
     for name,source in files:
         cpp=path/(name+'.cpp')
         publish_text(cpp,source)
         obj=cpp.with_suffix('.o')
-        subprocess.run([*cc,'-I',str(lib/'EncoderLib'),'-c',str(cpp),'-o',str(obj)],cwd=base,check=True)
+        flags_used=cc
+        if name=='TrQuant':
+            common=(base/'source/Lib/CommonLib/CMakeFiles/CommonLib.dir/flags.make').read_text().splitlines()
+            flags_used=['c++']
+            for key in ('CXX_DEFINES','CXX_INCLUDES','CXX_FLAGS'):
+                flags_used.extend(shlex.split(next(s.split('=',1)[1] for s in common if s.startswith(key+' ='))))
+            flags_used+=['-I',str(lib/'CommonLib')]
+        subprocess.run([*flags_used,'-I',str(lib/'EncoderLib'),'-c',str(cpp),'-o',str(obj)],cwd=base,check=True)
         objects.append(str(obj))
     exe=path/'DecoderApp'
     app=base/'source/App/DecoderApp'
@@ -98,7 +109,7 @@ def set_version(rbsp,version):
     return int(bits[:end-11]+format(version,'08b')+bits[end-3:],2).to_bytes(len(rbsp),'big')
 
 
-def assemble(stream,tmp,rd,version=85):
+def assemble(stream,tmp,rd,version=85,*,rewrite_sps=None):
     lead,nals=split_file(stream)
     dest=bytearray(lead)
     units=[];sps=0;header=0
@@ -114,7 +125,9 @@ def assemble(stream,tmp,rd,version=85):
         if typ==17:
             # None is reserved for a pricing diagnostic; its result must
             # never be distributed as a decodable version of the codec.
-            if version is not None:
+            if rewrite_sps:
+                changed=nal[:h]+escape(rewrite_sps(unescape(nal[h:])))
+            elif version is not None:
                 changed=nal[:h]+escape(set_version(unescape(nal[h:]),version))
             sps+=1;header+=8*(len(changed)-len(nal))
         elif typ in VCL:

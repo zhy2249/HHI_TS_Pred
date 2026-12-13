@@ -1,0 +1,4 @@
+name,family,events,changed,static,adaptive
+RA_BlowingBubbles_s256_n33_q32,root,556,505,-197260,-148777
+RA_BlowingBubbles_s256_n33_q32,luma,3319,3261,-69600,-93227
+RA_BlowingBubbles_s256_n33_q32,chroma,5914,5108,-209316,-153138

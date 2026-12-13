@@ -1,0 +1,90 @@
+{
+  "RA_BQSquare_s96_n33_q32": {
+    "affinity": [
+      2
+    ],
+    "boot": "00cd72c5-5337-47ef-a22e-03220862673f",
+    "stream": "3e62725735d7c66885a5e1af4a53dd3dae57609a4ff122434269691fe84a9439",
+    "programs": {
+      "prior": "83707b40e26b1fc02e19aec4c7ebfadb519b6a716040fbc46d687740580ad02c",
+      "table": "eceb1a6d4d2775877fd51eff06240412aad07782a0d56614e4acbb8e125a7c3d"
+    }
+  },
+  "RA_RaceHorses_s160_n33_q32": {
+    "affinity": [
+      2
+    ],
+    "boot": "00cd72c5-5337-47ef-a22e-03220862673f",
+    "stream": "840f68bb128b730681014bc606b33ae5237dd8100e4fe144a567dafd290c7d42",
+    "programs": {
+      "prior": "83707b40e26b1fc02e19aec4c7ebfadb519b6a716040fbc46d687740580ad02c",
+      "table": "eceb1a6d4d2775877fd51eff06240412aad07782a0d56614e4acbb8e125a7c3d"
+    }
+  },
+  "RA_BlowingBubbles_s256_n33_q37": {
+    "affinity": [
+      2
+    ],
+    "boot": "00cd72c5-5337-47ef-a22e-03220862673f",
+    "stream": "e495939c022f0a2b007943eecb59b11763c9e7c43bac5e3dd1996b87fb418e3f",
+    "programs": {
+      "prior": "83707b40e26b1fc02e19aec4c7ebfadb519b6a716040fbc46d687740580ad02c",
+      "table": "eceb1a6d4d2775877fd51eff06240412aad07782a0d56614e4acbb8e125a7c3d"
+    }
+  },
+  "RA_BQMall_s256_n33_q37": {
+    "affinity": [
+      2
+    ],
+    "boot": "00cd72c5-5337-47ef-a22e-03220862673f",
+    "stream": "b3a1d161303eb303a7025014f5c05d1b3d22ba0bdd13bf08b9d5333fb6d825e5",
+    "programs": {
+      "prior": "83707b40e26b1fc02e19aec4c7ebfadb519b6a716040fbc46d687740580ad02c",
+      "table": "eceb1a6d4d2775877fd51eff06240412aad07782a0d56614e4acbb8e125a7c3d"
+    }
+  },
+  "RA_BasketballPass_s96_n65_q32": {
+    "affinity": [
+      2
+    ],
+    "boot": "00cd72c5-5337-47ef-a22e-03220862673f",
+    "stream": "71e1eada725c574cd2de0c991cdfe766c7a795579c33e6e682f4f6004f9fb91f",
+    "programs": {
+      "prior": "83707b40e26b1fc02e19aec4c7ebfadb519b6a716040fbc46d687740580ad02c",
+      "table": "eceb1a6d4d2775877fd51eff06240412aad07782a0d56614e4acbb8e125a7c3d"
+    }
+  },
+  "RA_BQSquare_s96_n33_q37": {
+    "affinity": [
+      2
+    ],
+    "boot": "00cd72c5-5337-47ef-a22e-03220862673f",
+    "stream": "a9af80ade9e1086d6ad0bfaa6e45c34efdae004d723675af272f4d2223876ac0",
+    "programs": {
+      "prior": "83707b40e26b1fc02e19aec4c7ebfadb519b6a716040fbc46d687740580ad02c",
+      "table": "eceb1a6d4d2775877fd51eff06240412aad07782a0d56614e4acbb8e125a7c3d"
+    }
+  },
+  "RA_BQSquare_s96_n33_q27": {
+    "affinity": [
+      2
+    ],
+    "boot": "00cd72c5-5337-47ef-a22e-03220862673f",
+    "stream": "75b504ac681aaa79809e653ac7d5106381a184bca125e88de6704f13ecd0785b",
+    "programs": {
+      "prior": "83707b40e26b1fc02e19aec4c7ebfadb519b6a716040fbc46d687740580ad02c",
+      "table": "eceb1a6d4d2775877fd51eff06240412aad07782a0d56614e4acbb8e125a7c3d"
+    }
+  },
+  "RA_BQSquare_s96_n33_q22": {
+    "affinity": [
+      2
+    ],
+    "boot": "00cd72c5-5337-47ef-a22e-03220862673f",
+    "stream": "ef1ecc5b6dd2cbbaa9ce24d3104eb48a22036902c2eb6789542904d9923407cd",
+    "programs": {
+      "prior": "83707b40e26b1fc02e19aec4c7ebfadb519b6a716040fbc46d687740580ad02c",
+      "table": "eceb1a6d4d2775877fd51eff06240412aad07782a0d56614e4acbb8e125a7c3d"
+    }
+  }
+}

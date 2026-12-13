@@ -30,6 +30,13 @@ struct Research
   template<class Costs> void observe(const TransformUnit &tu,CompID c,unsigned mag,unsigned from,unsigned len,
         const Costs &cost,unsigned raw,unsigned bit,unsigned price,unsigned ctx,size_t ordinal)
   {
+#ifdef TS_R96_ORDERED
+    // Reusing the Current snapshots requires stable sign order for each
+    // individual context. Cross-context swaps are allowed.
+    const auto prior = previous.find(ctx);
+    CHECK(prior!=previous.end() && prior->second>=ordinal,"non-stable sign context in R96 replay");
+    previous[ctx]=ordinal;
+#endif
     const auto begin=cost.begin()+from,mid=begin+len/2,end=begin+len;
     auto lw=*std::min_element(begin,mid),hw=*std::min_element(mid,end);
     auto better=std::min(lw,hw),worse=std::max(lw,hw);
