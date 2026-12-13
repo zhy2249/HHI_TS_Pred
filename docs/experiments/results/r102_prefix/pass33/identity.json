@@ -1,0 +1,38 @@
+{
+  "receipts": {
+    "RA_BasketballPass_s96_n33_q32": {
+      "82": {
+        "mirror": "87712cb8f0604c2e54bc2884395f99dbaf5fd49db70410b173f589f420499135",
+        "anchor": "c102ec676238935a97a1cfba381c13ef58da0cdddf52c058d4627d6170b96cc7",
+        "bitstream": "9cc23b0064c7d90b81d364618aa8cefbe8bcf84251addd25322eb7a2c07fd16c",
+        "receiver": "27b0b448f93dce78686add6c3f357e5122df332501f428892c93c90a4c385669"
+      },
+      "92": {
+        "mirror": "6c0ff9c5b1b00ec770301235981b065bab94d98889d3d36484921246c4ad02b9",
+        "anchor": "c102ec676238935a97a1cfba381c13ef58da0cdddf52c058d4627d6170b96cc7",
+        "bitstream": "47e4a1c15f78c95f433afcebae269d2e764bb3d958f1e155df2c036c6eacb957",
+        "receiver": "f6cbb54b0c23dda697967b89e5978a2c1c4ac43e25132a70416ceddca9402f21"
+      },
+      "100": {
+        "mirror": "60aea3fec3988f5a399fcd4da51212182987c8bd6a71c0534bfc80ad7564b696",
+        "anchor": "c102ec676238935a97a1cfba381c13ef58da0cdddf52c058d4627d6170b96cc7",
+        "bitstream": "83af1273b449fdc0bd183e7647c9dfc2406d2c8695807d44479ed0a48dec0eac",
+        "receiver": "515c7275eb8a3e394e33e8fbba0ff39e4ee39f6e889aa872fedb8e0e9528bdbb",
+        "prefix_control": "8738a9b81a80a8a5afe33e5d9b128e9d4e8f2a949f54db97d2bacb84d998e9d9"
+      },
+      "102": {
+        "mirror": "f07ca69c8b9e44708fdb0d5e10ed84c064f12d1efe8a3e905d8e5b58af8e4cac",
+        "anchor": "c102ec676238935a97a1cfba381c13ef58da0cdddf52c058d4627d6170b96cc7",
+        "bitstream": "8def52d02da770ee35093415323ee2473fe5016892fa19df6257ac0ddb61097d",
+        "receiver": "6603412ee2d5b9a8bef18f4183e0efa27304fd396e997658ff63c324d48e8b0e",
+        "prefix_control": "8738a9b81a80a8a5afe33e5d9b128e9d4e8f2a949f54db97d2bacb84d998e9d9"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.01911217598311002,
+  "max_abs_error_pp": 0.01911217598311002,
+  "verified_frames": 33,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred",
+  "error_version": 102
+}

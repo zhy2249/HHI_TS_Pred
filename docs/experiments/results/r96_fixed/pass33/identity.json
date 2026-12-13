@@ -1,0 +1,23 @@
+{
+  "receipts": {
+    "RA_BasketballPass_s96_n33_q32": {
+      "82": {
+        "mirror": "a6f6ff1be85b3f093fb5b4a4e4b819159cd8516b8a26f9330a92d4490436db9f",
+        "anchor": "c102ec676238935a97a1cfba381c13ef58da0cdddf52c058d4627d6170b96cc7",
+        "bitstream": "9cc23b0064c7d90b81d364618aa8cefbe8bcf84251addd25322eb7a2c07fd16c",
+        "receiver": "b234272ac780fdfa6808f3d1a968c35bf6cda034a5b86121514342977a93dd12"
+      },
+      "92": {
+        "mirror": "4c810cc0629e0ee30136bd5edbad130b47c4491f635b34348036e25293860698",
+        "anchor": "c102ec676238935a97a1cfba381c13ef58da0cdddf52c058d4627d6170b96cc7",
+        "bitstream": "47e4a1c15f78c95f433afcebae269d2e764bb3d958f1e155df2c036c6eacb957",
+        "receiver": "2a8fb641709e93c080a4d0b6fee43554a7b5ba4a676abdc00ba89e7d1b2ed559"
+      }
+    }
+  },
+  "mean_abs_error_pp": 0.013142036951910158,
+  "max_abs_error_pp": 0.013142036951910158,
+  "verified_frames": 33,
+  "direct_normal_matches": 0,
+  "scope": "independent arithmetic emission from normal Current decisions; no encoder timing inferred"
+}

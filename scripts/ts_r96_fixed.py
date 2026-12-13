@@ -20,7 +20,7 @@ from ts_r85_probe import AREA
 from ts_wire_replay import add_flags
 
 WORK=ROOT/'runs/ts_r96/ordered'
-PROFILES=(82,85,86,87,89,92,100,102)
+PROFILES=(82,85,86,87,89,92,100,102,109)
 
 
 def patch(lib,src,trace):
@@ -46,7 +46,7 @@ def patch(lib,src,trace):
   CHECK(!target, "missing fixed-decision target");
   const unsigned version=unsigned(std::atoi(target));
   CHECK(version!=82 && version!=85 && version!=86 && version!=87 && version!=89 && version!=92 &&
-        version!=100 && version!=102,
+        version!=100 && version!=102 && version!=109,
         "unknown fixed decision target");
   CHECK(version>pcSPS->tsRaMaxVersion,"target unavailable in this mirror");
   pcSPS->m_tsTemporalMask=7;
@@ -145,7 +145,7 @@ def replay(name,version,decoder,work=WORK,check=True,archived=None):
         if check_log(out/'decode.log',n,True,True)[0]!=pics:
             raise ValueError('independent receiver differs')
         log=(out/'decode.log').read_text()
-        if any(f'TS R{v} decoder compiled=1 enabled={int(v<=version)}' not in log
+        if any(f'TS R{v} decoder compiled=1 enabled={int(v==version if v==102 else v<=version)}' not in log
                for v in PROFILES if v<=max(version,92) or f'TS R{v} decoder compiled=1' in log):
             raise ValueError('unexpected syntax at receiver')
         files=[out/k for k in ('stream.bin','pictures.csv','account.log','current.log','decode.log')]

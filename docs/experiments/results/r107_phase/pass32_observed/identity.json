@@ -1,0 +1,29 @@
+{
+  "source": "RA_BasketballPass_s96_n33_q32",
+  "target": "RA_BasketballPass_s96_n65_q32",
+  "source_receipts": {
+    "reference": "c102ec676238935a97a1cfba381c13ef58da0cdddf52c058d4627d6170b96cc7",
+    "82": "87712cb8f0604c2e54bc2884395f99dbaf5fd49db70410b173f589f420499135",
+    "92": "6c0ff9c5b1b00ec770301235981b065bab94d98889d3d36484921246c4ad02b9",
+    "100": "60aea3fec3988f5a399fcd4da51212182987c8bd6a71c0534bfc80ad7564b696",
+    "102": "f07ca69c8b9e44708fdb0d5e10ed84c064f12d1efe8a3e905d8e5b58af8e4cac"
+  },
+  "algorithm": "7bc8b2930f1e69d2fcea974c16df04ce12c2362eafa24ba1e51e325b3d0b77ac",
+  "model": "7dcf867deda06c5e77343461ddc2fd4ac6a33b72fe395d3618aa2b41931d1b2b",
+  "checker": "e8fa5745f2feeed37cc8fffa354fb31396fe6fdafdb7eead5c9573002fe5f352",
+  "target_receipts": {
+    "reference": "4343c54efd42544364746bb50dab291084ccd410a4f421bc1fe63b8586ffac3b",
+    "82": "94fe2b1a3ffed5f8ae12a893e5d58e7c87c2f898129def6527c9a5d65fc2f6f2",
+    "92": "5df7b799eb0a42a0d2b7a2a65d468ab52d34d96fda59152ff31ce8e193e8de74",
+    "100": "6dc4defb51c556cd4b005dc4e255ee7b56526ac6cf76c0f096d17f1a8cda1542",
+    "102": "5ed98e41df49d9fc814aa45c8ab34af90819b2781e8f8270c1b8aaf272804b08"
+  },
+  "prior": "3309c27d96777088928455a60f7de07ce4bdf6ec7a42b462f04c993d23ea5b84",
+  "retrospective": true,
+  "shared_prefix_md5": 33,
+  "shared_prefix_hex_quality": 33,
+  "shared_prefix_rate": 33,
+  "lean": "forecasts=12 splits=160 verified=8",
+  "witness": "e0a0569bf650102d0ab2b1025482f4768e6313aaf7d428d155fdced64f1b428c",
+  "prediction": "a67df8b35ee73995233f7e8826131c3b3536c497d3d86971d1292c628b34ff95"
+}

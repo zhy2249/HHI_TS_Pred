@@ -1,0 +1,18 @@
+{
+  "source": "RA_BasketballPass_s96_n33_q32",
+  "target": "RA_BasketballPass_s96_n65_q32",
+  "source_receipts": {
+    "reference": "c102ec676238935a97a1cfba381c13ef58da0cdddf52c058d4627d6170b96cc7",
+    "82": "87712cb8f0604c2e54bc2884395f99dbaf5fd49db70410b173f589f420499135",
+    "92": "6c0ff9c5b1b00ec770301235981b065bab94d98889d3d36484921246c4ad02b9",
+    "100": "60aea3fec3988f5a399fcd4da51212182987c8bd6a71c0534bfc80ad7564b696",
+    "102": "f07ca69c8b9e44708fdb0d5e10ed84c064f12d1efe8a3e905d8e5b58af8e4cac"
+  },
+  "algorithm": "7bc8b2930f1e69d2fcea974c16df04ce12c2362eafa24ba1e51e325b3d0b77ac",
+  "model": "7dcf867deda06c5e77343461ddc2fd4ac6a33b72fe395d3618aa2b41931d1b2b",
+  "checker": "e8fa5745f2feeed37cc8fffa354fb31396fe6fdafdb7eead5c9573002fe5f352",
+  "retrospective": true,
+  "lean": "forecasts=12 splits=0 verified=0",
+  "witness": "ad7b5fe335872c707ee32a417bab4f71c65bc32b67bdd285b2f8c4630ac823e5",
+  "prediction": "a67df8b35ee73995233f7e8826131c3b3536c497d3d86971d1292c628b34ff95"
+}

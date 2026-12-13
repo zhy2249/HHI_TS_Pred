@@ -1,0 +1,2 @@
+name,frames,training,bits,events,eligible,changed,full,mid,edge,mix,wins,losses,mid_renorm,mid_flush,mid_escape,mid_total,mix_renorm,mix_flush,mix_escape,mix_total,active_pictures,full_total,receipt
+RA_BasketballPass_s96_n33_q32,33,0,178040,1125,483,452,-155004,-86593,-118611,-104790,290,162,2,6,0,8,2,6,0,8,8,0,8738a9b81a80a8a5afe33e5d9b128e9d4e8f2a949f54db97d2bacb84d998e9d9

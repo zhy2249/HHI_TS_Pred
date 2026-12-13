@@ -49,7 +49,7 @@ def verify_lb(old,out,version=89):
         text=(trial/'decode.log').read_text()
         if (result['inputs']!=inputs or check_log(trial/'decode.log',32,True,True)[0]!=pictures or
             'TS R82 decoder compiled=1 enabled=1 mask=7' not in text or
-            not all(f'TS R{v} decoder compiled=1 enabled=0' in text for v in (85,86,87,89,92,100,102) if v<=version)):
+            not all(f'TS R{v} decoder compiled=1 enabled=0' in text for v in (85,86,87,89,92,100,102,109) if v<=version)):
             raise ValueError('inconsistent profile')
         rows.append(dict(window=name,frames=32,r82_bytes=streams['r82'].stat().st_size,sha256=sha(streams['r82']),
                          current_md5_equal=32,ra_tools='off'))
@@ -66,7 +66,7 @@ def verify_lb(old,out,version=89):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--old',type=Path,required=True)
-    p.add_argument('--version',type=int,choices=[89,92,100,102],default=89)
+    p.add_argument('--version',type=int,choices=[89,92,100,102,109],default=89)
     p.add_argument('--out',type=Path,required=True)
     a=p.parse_args()
     verify_lb(a.old.resolve(),a.out.resolve(),a.version)
