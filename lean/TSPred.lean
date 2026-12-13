@@ -96,3 +96,4 @@ public import TSPred.SequentialDensity
 public import TSPred.LayerSlope
 public import TSPred.LayerDivider
 public import TSPred.PhaseForecast
+public import TSPred.RankBounds
