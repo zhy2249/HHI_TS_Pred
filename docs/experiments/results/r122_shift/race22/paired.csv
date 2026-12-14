@@ -1,0 +1,2 @@
+name,training,source,events,changed,good,bad,base,level,area,delta,I,intra,other,renorm,flush,escape,sps,total
+RA_RaceHorsesC_s128_n33_q22,0,7a7dfd55300f2e40c00ebd8cccd15c355781ce5e65a01341931ab877d1e0e614,108045,61958,38801,23157,827684116,-5715211,-4757557,-10472768,-685998,-8676163,-1110607,-322,10,0,0,-312

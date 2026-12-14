@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+R136 [三条 RA 33 帧 C 类曲线](results/r136_symmetric/fixed_c15/curves.csv) 已核对，RaceHorsesC 22 及此前材料不必重跑。解码计时已签收，普通配对目录 enc_a26c_ab、enc_a26c_ba。
+
 已冻结 R136 [PartyScene 320 QP37 65 帧预测](results/r136_symmetric/party65_prior/identity.json)。空出的 CPU 4 对应 runs/ts_short_lanes/a26c_party65_v2.sh。只在参考签收后执行 ts_r136_phase.py --validate，勿覆盖预测。
 
 R136 已签收正常搜索、LB 兼容及 PartyScene 27。两路 QP22 以临时单元 ts-r136-a26c-race22 和 ts-r136-a26c-party22 恢复。先用 systemctl --user show 对应单元及 ts_short_status.py 核查。a26c_j136.sh 目前处于解码计时阶段，成功后由 enc-a26c.sh 进行普通编码交叉计时。

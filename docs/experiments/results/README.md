@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- R136 [C 类 15 点](r136_symmetric/fixed_c15/knots.csv) · [三条曲线](r136_symmetric/fixed_c15/curves.csv) · [压力测试](r136_symmetric/stress_fixed_c15/scenarios.csv) · [解码配对](r136_symmetric/dec_d14a/points.csv)
+
 - [R136 PartyScene 320 QP37 的 65 帧事前预测](r136_symmetric/party65_prior/forecast.csv)
 
 - R136 [普通编码 J](r136_symmetric/writer_c37/identity.json) · [LB 兼容](r136_symmetric/lb_ce7/receiver.csv) · [PartyScene 27](r136_symmetric/party27/knots.csv)

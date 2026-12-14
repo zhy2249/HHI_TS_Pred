@@ -63,6 +63,18 @@ R136 双端源码 5eb497b，脚本 cf3a492。[共享实现](../../source/Lib/Com
 
 11:04 同一 a26c 启动标识下两路 QP22 的工具会话以 143 退出。检查锁和进程已消失，最后的采样中无打开的检查点，未见 OOM 增量。原因未确定。仅改变托管方式，以用户级、有时限的临时任务恢复原检查点，系统重启后不会自动重启任务。命令见 runs/ts_short_lanes/a26c_race22_v2.sh 和 a26c_party22_v2.sh，CPU 10 和 0，保持 840 秒周期。
 
+## C 类 15 点与独立序列曲线
+
+补到 [RaceHorsesC 128 QP22](results/r136_symmetric/race22/points.csv) 后，合并已匹配的 [C 类 15 点](results/r136_symmetric/fixed_c15/knots.csv) 和 [三条曲线](results/r136_symmetric/fixed_c15/curves.csv)。这一扩展覆盖前面的 13 点以及新增两个 QP，不能重复加权。RaceHorsesC 的 R136 结果为 Y −0.10531%，U −0.10804%，V −0.10885%，6:1:1 −0.10609%。R131 同序列 −0.09898%，同序列 LB R82 为 −0.10000%。该序列没有贡献 R136 拟合质量。新增 QP22 较 R131 少 168 位，比 Current 少 4240 位。
+
+三条等权 Y/U/V/6:1:1 为 −0.15420/−0.15506/−0.15491/−0.15440%。相同序列的 R82 RA −0.05533%，R131 RA −0.14718%，R82 LB −0.13275%。R136 相对同序列 LB 的差为 −0.02165 个百分点。15 个点与 R131 对照，393299 个位置改变 246961 次，Q15 合计 −26355804，实发 −872 位，含重归一化 −823、收尾 −65、转义 +16、SPS 0。[组内匹配](results/r136_symmetric/panel_c15/coverage.csv) 尚缺 PartyScene QP22。RA A/B/C 和 LB B/C/E 正式平均均保留为空。
+
+[压力测试](results/r136_symmetric/stress_fixed_c15/scenarios.csv) 从三条已齐序列以外的内容估计费用误差，排除 RaceHorsesC 自身。三条费用预测为 −0.15282%，条件上端 −0.14998%。套用 BQMall 的时长对数差后，上端为 −0.11827%，相对匹配 LB 可能落后 0.01448 个百分点。
+
+## 解码时间
+
+[全部配对](results/r136_symmetric/dec_d14a/pairs.csv) 用同一未插桩程序解码匹配的 Current 和 R136 码流，在 CPU 8 每点预热一对并以两个顺序各实测 4 对。与先前 C 类 13 点的读端范围对应。计时不含新到的 PartyScene 27 和 RaceHorsesC 22。C 类 33 帧 [104 对](results/r136_symmetric/timed_c13_d14/summary.json) 累计 CPU 比 100.870%，四条序列等权 100.907%。BQMall、BasketballDrill、PartyScene 和 RaceHorsesC 分别 100.600%、100.874%、101.308%、100.846%。[单点](results/r136_symmetric/dec_d14a/points.csv) 超过 101% 的有 PartyScene 32、37，RaceHorsesC 37，BasketballDrill 22、27。B 类 Cactus QP37 为 100.445%，BQMall 65 帧 QP37 为 101.271%。不能保证所有点的增加都小于 1%。与 R131 的测次和覆盖有差别。
+
 ## 给脚本窗口的交接单
 
 1. 目录 ts_r134 复用观察器，ts_r136 独立派生，分支 codex/ts-r85-ra-support。

@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+[R136 15 个 C 类 33 帧点](results/r136_symmetric/fixed_c15/knots.csv)，[已齐三条](results/r136_symmetric/fixed_c15/curves.csv) 对 Current 的 Y/U/V/6:1:1 等权 −0.15420/−0.15506/−0.15491/−0.15440%。新增 RaceHorsesC −0.10531/−0.10804/−0.10885/−0.10609%，RA 3/15。之前两条 −0.17855% 保留。[解码](results/r136_symmetric/dec_d14a/points.csv) C 33 帧 13 点 100.870%，B 33 帧 100.445%，C 65 帧 101.271%。
+
 [PartyScene 320 QP37 的 65 帧预测](results/r136_symmetric/party65_prior/forecast.csv) 只作事前登记，无实测或 BD-Rate。
 
 R136 [BQMall 256 QP37 正常编码](results/r136_symmetric/writer_c37/identity.json) RA 33 帧，相对 Current −224 位。另增 [PartyScene QP27](results/r136_symmetric/party27/knots.csv) RA 33 帧 −0.17904%，单点。[LB 32 帧](results/r136_symmetric/lb_ce7/receiver.csv) 33 点 1056 帧与 R82 码流和重建相同。
