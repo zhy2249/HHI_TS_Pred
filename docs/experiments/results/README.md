@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- R142 [正式状态直接核对](r142_mix/direct17/identity.json)，含旁路和所有重放位置。
+
 - R142 [复现信息](r142_mix/build.json) · [RA C 33 帧](r142_mix/fixed_c15/knots.csv) · [曲线](r142_mix/fixed_c15/curves.csv) · [B 33 帧](r142_mix/cactus37/knots.csv) · [C 65 帧](r142_mix/mall65/knots.csv) · [分量归因](r142_mix/attribution_c15/effects.csv)
 
 - [R136 统一覆盖表](r136_symmetric/cohort_c15_b1/coverage.csv) 含 RA B 类辅测单点及 LB 载荷回执核验，D 不计。

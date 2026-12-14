@@ -74,6 +74,12 @@ Price 使用原生 Q15 表。G 是两项仿射函数的最大值。对区间内�
 
 另从 Current 侧按 R142 全部分数价格加 SPS 预测三条为 −0.155066%。[误差压力](results/r142_mix/stress_fixed_c15/scenarios.csv) 仅使用完整曲线之外的 PartyScene 和 Cactus 计价残差。按 BQMall 一对时长的变化做更宽压力测试，上端 −0.12349%，较匹配 LB 高 0.00926 个百分点。[四条 C 类必要阈值](results/r142_mix/attribution_c15/threshold.csv) 表明若 PartyScene 对 Current 的四点 6:1:1 不高于 −0.0960784%，R142 即可在 C 类等权追平 LB C。该名额仍未填入汇总。此处没有给出整个 A/B/C 的收益保证。
 
+## 最终行的同步与直接回放
+
+[BorderCodec](../../lean/TSPred/BorderCodec.lean) 以已形成的 R136 原行、相同的邻边网格、版本、上下文和当前图分数为输入。证明 75 个边码的取值与受迫变化计数的等价性。未激活时原行与计分状态都不变。对 64 至 510 的合法输入区间，任意已编码子区间内的码点附加任意 7 位低位，均恢复同一个标志，原生上下文与增量计分状态的下一步一致，重归一化后的区间仍在范围内。规格使用原生饱和运算，图片起始清零。该局部定理没有形式化整个参考图管理、切片解析、字节补入或 C++ 编译器。之前的 R136 轨迹和真实读写端由独立核验连接。
+
+[直接核验](../../scripts/ts_r142_codec.py) 从另行签收的 R136 读取输入行、边码、位置和实际标志，[Lean 检查器](../../lean/CheckBorderCodec.lean) 逐事件与 R142 原生读路径中的变化次数、强校正行、混合行、更新前后分数和价格比较。包括旁路在内的 [17 窗 424859 个位置](results/r142_mix/direct17/points.csv) 全部相符。其中 15759 处备选行不同，15704 处输出行改变。此总数只用于实现核对，未混合帧长计算收益。lake build TSPred 通过，paired 只使用 propext、Classical.choice、Quot.sound，countAgreement 无公理依赖。87 项 Python 测试通过。
+
 ## 给脚本窗口的交接单
 
 1. 分支 codex/ts-r85-ra-support，运行目录 ts_r142，脚本 b001f81，源码 a692cee。
