@@ -1,0 +1,21 @@
+{
+  "source": "a692cee4c4fb0164fe53912f098a7919c8d9410c",
+  "evidence": {
+    "docs/experiments/results/r142_mix/fixed_c16": "4ce013476a088c528b154478db95201034049a63d97b0d88474bc5dda4c6ccd5",
+    "docs/experiments/results/r142_mix/cactus37": "088e18bae7bbab5a34357b047a36a75d09f23e649b9e149b0f07a8ff6c5993d8",
+    "docs/experiments/results/r142_mix/mall65": "4a7d4ee0acf300428298169d8cec75939416b98638a674fd421980cf416f449d",
+    "docs/experiments/results/r142_mix/party65": "734e567ee795d801cfb98b98d992d964690f65396a79a83f68971a4e3c7076f7"
+  },
+  "checked": "windows=19 n=514594 active=18989 changed=18931 delta=-8819313",
+  "proof": "b038bfcaf7c7c78690896653cd46aed7bb1601fe92214ae5cabddc32d143ffbf",
+  "checker": "a052d35581a2c86cb613fc3009d33ae0edbc23eb8a15e151196a7720d611cca8",
+  "lean": "ec35f672b689a447fc335cebb8d324f4deae0ed8f8dcd54e9b1b883d4823bfe0",
+  "headers": {
+    "TsTemporal": "f8c10342648801a8488c405d1d19e08c17c397e66c0a233b14267f9790341443",
+    "TsTemporalEvidence": "93df832af5bd7b7dddb496c4e56f03e45b9f8a88c8d0adbd74787095dcc82176",
+    "TsForcedBreak": "116b5fde919dacc91312f80454fd7d4e519db6b92354669209d488a2b50b9d48",
+    "TsTemporalHistory": "6ea3295091faa2969ce15a1eae78acbc4b5a7e1131f6b5f18c1c407b89c31ec4",
+    "TsBorderOdds": "20f08e91d66b765a4e88a5bf9b4924dc16e5c06d9b53b6d4efacbf9ed435f900"
+  },
+  "scope": "Direct production state replay, including bypass. Counts are work totals, not rate estimates."
+}

@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R142 [RA C 33 帧 16 点](results/r142_mix/fixed_c16/knots.csv)，[四条完整曲线](results/r142_mix/fixed_c16/curves.csv) Y/U/V/6:1:1 −0.15935/−0.16000/−0.15988/−0.15950%。BQMall、BasketballDrill、PartyScene、RaceHorsesC 的 6:1:1 分别 −0.13928/−0.22213/−0.16862/−0.10796%。R136 C 四条 −0.15773%，R82 RA −0.05452%。[R82 LB C 32 帧](results/r142_mix/cohort_c16_b1/coverage.csv) −0.14136%。正式 RA A/B/C 和 LB B/C/E 曲线为 4/15、7/12，均值未出。之前三条 −0.15646% 保留。
+
 PartyScene 320 QP37 RA 65 帧，Current 694328 位。[R136](results/r136_symmetric/party65/knots.csv) −0.14979%，[R142](results/r142_mix/party65/knots.csv) −0.15209%，独立接收，单点无 BD-Rate。
 
 R142 [解码时间](results/r142_mix/dec_d14a/points.csv) C 类 33 帧 15 点 120 对 CPU 比 100.758%，B 33 帧 8 对 100.423%，C 65 帧 8 对 100.450%。[R136 编码首对](results/r136_symmetric/enc_a26c_ab/points.csv) 99.176%，反序待签收。

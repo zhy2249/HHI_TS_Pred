@@ -1,0 +1,36 @@
+{
+  "receipts": {
+    "RA_PartyScene_s96_n33_q22": {
+      "82": {
+        "mirror": "d0a251a3114d36a247a97241c5eb6adb7762d94d40b0cd3d9bdb809678e4dca0",
+        "anchor": "35e7a686eabe95a680911b0a98fe87a2ba739a598a7152c3aff42be3e071f92a",
+        "bitstream": "8801af27d6f0e7cba73de2136683651abef7df56867b82b57f487d1dc4d5bf7c",
+        "receiver": "faa6b0781d335c0053515996e845710e24122aa626206186a06230affe04ac76"
+      },
+      "114": {
+        "mirror": "08a2d22bf01fe6429a226c16f197364cffa648f177e5db58c2d5b571423392af",
+        "anchor": "35e7a686eabe95a680911b0a98fe87a2ba739a598a7152c3aff42be3e071f92a",
+        "bitstream": "a80bc88a0e49bf57dbaac9f8c241c8a65d6d42b54739314e847cf10d1a33f221",
+        "receiver": "8faaecab14dbd5de7fd202f5728b4e33bdad5f66c4a2411aacdac09e6d769043"
+      },
+      "122": {
+        "mirror": "661d6920d79bbe483e23f7fd1da067880ac775ebb355115210c293975852ffe0",
+        "anchor": "35e7a686eabe95a680911b0a98fe87a2ba739a598a7152c3aff42be3e071f92a",
+        "bitstream": "6c967a1616e2fabc40178e8c828d63c3e7966f9134bba175cf9ba2b3f8bb6914",
+        "receiver": "f7e8056272763eeb9e53d5d7fab7333dacb2012be3be7feb8bf928fd20216077"
+      }
+    }
+  },
+  "checked": "events=129704 level=-2914879 total=-7460875",
+  "proof": "ec025b5aac5f8ff3de83c0cbda3849d59af4ac7a66a1b5e86f13a2c8f9dfd646",
+  "checker": "192df0b1e3fcb4a54bbd3b4f51d948497732755e03531f6023bcae20b3371ad9",
+  "native": "4f90ecc0c3f40f9180e8cd6c20fa50b3d52d44c953fd1ad8fcd175e3000e38d3",
+  "observer": "5895f063963d332fda4680cb3e66343a60c0edc30812a9eab720af51a93821ba",
+  "preimplementation": [
+    "fb14d0f718a51b22b9c2c3131e4f9e4b4eb7dd6ce0e4093919d3f1244412c298",
+    "07623418def001cb41f46bdc3b35a62524d0d6263a4c7ddf70a2c29caa935a85"
+  ],
+  "mean_abs_error_pp": 0.002015975544900378,
+  "max_abs_error_pp": 0.002015975544900378,
+  "scope": "Recoded Current at fixed decisions and validated decodes. Normal encoder matches marked explicitly."
+}

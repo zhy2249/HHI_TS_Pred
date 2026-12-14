@@ -1,0 +1,19 @@
+{
+  "source": "4ce013476a088c528b154478db95201034049a63d97b0d88474bc5dda4c6ccd5",
+  "knots": "15547cf3fb4712bf245327d8fde4ef4e193599c64b3c8d65bbcd8b259d950a9d",
+  "pair": "6f620432bdf406154ac803f94e3d73072db802d2160f6f85737dd3ebe2fc6010",
+  "curves": "14594de77a60cb287e5627e88224dc76a167537ae61133980498915e0faa3762",
+  "lb": "8cd0158981b0f0fe8e1f2f2f76a1cbb029177731944707a4c4821a8496be1638",
+  "lean": "c8328444254c97e4e2168221c7dc338328f4de043e4951f73d448b66f8d092e9",
+  "scope": "Fixed-quality R142 minus R136 effects in percentage points relative to Current. Intermediate rates are accounting hybrids, not coded bitstreams. Only complete RA C33 curves.",
+  "pchip": {
+    "checked": "shared_quality_PCHIP_curves=192",
+    "witness": "42b7792f00b264581c48400cf57dd5c594358a3a1ee6bf21924f32f0fa1273ac",
+    "checker": "41fea77a6dc2c663e72bb32db147ac8908e9e84ddc9d8211eb1bc07cff070ace"
+  },
+  "ledger": {
+    "checked": "points=16 sequences=4 thresholds=0",
+    "witness": "7b44e3af21ffe6badf5286957216ebce246a1f06262ad74fe1e1e70d801f5a19",
+    "checker": "58f27faa3bea304c9662a10aca8ce598bfdc968120e972a834babc08b6401ca2"
+  }
+}

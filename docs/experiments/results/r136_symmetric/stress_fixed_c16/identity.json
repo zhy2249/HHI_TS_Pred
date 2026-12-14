@@ -1,0 +1,17 @@
+{
+  "method": "R136",
+  "scope": "Fixed quality and anchor log-rate knots. Stress over four independent ordinate errors, no forecast of unseen videos or statistical confidence. The paired BQMall interval overlaps.",
+  "receipts": {
+    "docs/experiments/results/r136_symmetric/fixed_c16": "80332a604ee234c3935f9a2a73385dedd369762576f0842d638b1d500c4382d7",
+    "docs/experiments/results/r136_symmetric/mall65": "fd7080e3083ca893ba6d926ee34a7ccbd917eeafae24f2a2a45acd071f9272c4",
+    "docs/experiments/results/r136_symmetric/cactus37": "888bbd2dcf191894dfe63225164e808cf0ab62269620601980341476ab9df2a3",
+    "docs/experiments/results/r114_budget/lb_ce7": "8186004c7b8f6079f196673646da20dbf6a84dce66d65b30b83c9ebd6fd2d359"
+  },
+  "theory": "f3487777a1de27e8917e685396254d868181e209382d13d4f95ada9529029846",
+  "checker": "a50d671e07ce167863f6a6319b1b0ff4471b94f1e5fc420a53e1831881553dc3",
+  "proof": "9bd5d8752aa81861e8d503dd1023cc1de4c3be44f457f6fefe15d218b223cc26",
+  "log_shift": 0.0003255780263835598,
+  "external_log_cap": 2.5635345831396463e-05,
+  "external_points": 1,
+  "boxes": 6144
+}
