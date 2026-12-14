@@ -40,6 +40,19 @@
 
 R136 双端源码 5eb497b，脚本 cf3a492。[共享实现](../../source/Lib/CommonLib/TsBorderOdds.h) 将缺边编码成 0，其余编码成 1 加两位静默标志。两张表的中心与系数固定，按 2 种有信息的上下文及 5×5 个边码预计算 50 个有符号整数，200 字节。k≥2 原行返回，无新增图片状态和量化搜索。已有 8 位版本字段在 RA 中采用 136，LB 保持 82。只启用 JVET_BJUT_TS_R136=1，默认仍是 R82。固化的中心表经观察器用编译期断言核对 75 种组合。源树 f432773e1af8aac490bc291a2a2c242a1cd75c7b，从 R82 和 R131 导出的源补丁分别应用到临时索引，均精确还原该树。正式接收和普通搜索另列。
 
+## 独立接收验证
+
+[构建指纹、补丁与命令](results/r136_symmetric/build.json) · [逐点质量](results/r136_symmetric/fixed_c13/knots.csv) · [分量曲线](results/r136_symmetric/fixed_c13/curves.csv) · [相对 R131](results/r136_symmetric/fixed_c13/paired.csv) · [逐图分账](results/r136_symmetric/fixed_c13/pictures.csv)。R136 原生程序同时接收 R131 和 R136。R131 重写结果和旧签收流逐字节相同，两个版本保留原生轨迹、符号、支撑、强弱、面积历史。每个新增 mask 和价格均对照独立观察器。75 种边码与中心表的编译期断言通过。全部 15 点 527 帧次逐帧与 Current 重建一致。此批基于冻结的搜索决策，普通写端单独签收。
+
+| RA 33 帧序列与起点 | Y % | U % | V % | 6:1:1 % | R131 % |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BQMall 256 | −0.13747 | −0.13743 | −0.13750 | −0.13747 | −0.12891 |
+| BasketballDrill 192 | −0.21984 | −0.21971 | −0.21837 | −0.21964 | −0.21365 |
+
+13 个 C 类 33 帧点均少于 R131。271675 个 skip 中 161343 次换行，其中 108334 次费用下降、53009 次上升，合计 −20497796/32768 位。重归一化 −620、收尾 −36、转义 +16、SPS 0，合计 −640 位。新增的 RaceHorsesC 128 QP27 在模型和实现冻结后才读入，较 R131 少 112 位，对 Current 少 2224 位，−0.11945%。该序列 QP37 对 Current 仅 −0.05441%，仍需 QP22。PartyScene 尚缺 QP22、27。另列 B 类 [Cactus 96 QP37](results/r136_symmetric/cactus37/points.csv) −0.17590%，C 类 [BQMall 256 QP37 的 65 帧](results/r136_symmetric/mall65/points.csv) −0.10511%。
+
+[覆盖](results/r136_symmetric/panel_c13/identity.json) 和 [条件压力测试](results/r136_symmetric/stress_fixed_c13/scenarios.csv)。两条已齐曲线等权 −0.17855%，同序列 LB R82 −0.14913%。Q15 加 SPS 预测 −0.17611%，条件误差上端 −0.16652%。放入一个 33 到 65 帧的偏移量后，区间上端 −0.14244%，仍有落后 0.00669 个百分点的可能。两个序列都贡献过拟合样本，未将此结果外推至全部序列。RA 正式 2/15、LB 正式 7/12 有完整曲线，D 不参与。[阶段负载](results/r136_symmetric/through_dec_a26c.json) 中最多三路编码加一次编译或解码，正常写端开始后最多四路编码，未见并发检查点。
+
 ## 给脚本窗口的交接单
 
 1. 目录 ts_r134 复用观察器，ts_r136 独立派生，分支 codex/ts-r85-ra-support。

@@ -1,0 +1,2 @@
+name,known,source,events,changed,good,bad,delta,skip0,skip1,skip2,renorm,flush,escape,sps,total
+RA_Cactus_s96_n33_q37,1,dc0d9a511bd6f12d623f6322321a576d61c6ecb2c87798462fbf4d3e2a5054da,23049,10643,6657,3986,-422073,-7447,-414626,0,-19,-5,0,0,-24

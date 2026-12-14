@@ -1,0 +1,113 @@
+{
+  "source": "5eb497b28b9076a0c1ddf7d509bc986f055d7715",
+  "selection": "99a92998d8a06e780b5d32253881d4b0102c5bfa",
+  "checks": "cf3a492425a0d98a73f16fe83a7c4d68bcd77b23",
+  "reference": "0b22a341c7b58a517e5e0b04b990b9e24abf59ad",
+  "patches": {
+    "ebe9fa1": {
+      "base": "ebe9fa1c1300bdfef39165a0980312919c74a628",
+      "path": "R136-source.patch",
+      "sha256": "98439eec51287a2fdc6047170d6ccffda823e8e29d580c24754ef14d840f8355",
+      "applied_source_tree": "f432773e1af8aac490bc291a2a2c242a1cd75c7b"
+    },
+    "65e17ae": {
+      "base": "65e17ae4e7ddcc3b8dd0748c1d4d01dadc8d5872",
+      "path": "R136-from-R131.patch",
+      "sha256": "4ec78c7cf804427c7121f9f57f4c13c16120e25ce84b5312a870e5f1acc05bb3",
+      "applied_source_tree": "f432773e1af8aac490bc291a2a2c242a1cd75c7b"
+    }
+  },
+  "programs": {
+    "revision": "5eb497b28b9076a0c1ddf7d509bc986f055d7715",
+    "tree": "f432773e1af8aac490bc291a2a2c242a1cd75c7b",
+    "programs": {
+      "EncoderApp": "151932a0aac72bc4b61927802be33d3eb221165d74a76bc3627443a818ca13e5",
+      "DecoderApp": "b6d08a9cbbcb6e753c8e2f849f6407f19b9645feee949adfc8966326a9bebb96"
+    },
+    "audit": false,
+    "cmake_cache": "69bdc153999faed5ea6d0116c475f765885a640e40ddaf5607990ee0f7a454ba",
+    "temporal": "fdb455813d6026857fe733b4c10b5443a1076a522ff2dee69d72ddc417175da1",
+    "masses": "213bb13616d1c3e587573d93ad6e5ced98568a65fab3ed0fb4149f369d8fcc55",
+    "script": "e5a3848cb249fa30f0d96c7deff782cbdbf470e8afea3af5e1134f7e88ce4942"
+  },
+  "observed": {
+    "revision": "5eb497b28b9076a0c1ddf7d509bc986f055d7715",
+    "tree": "f432773e1af8aac490bc291a2a2c242a1cd75c7b",
+    "programs": {
+      "EncoderApp": "84592b436fbc3ba87f683de4812924fc3f4488cea658d8043b2eb9b802219ab8",
+      "DecoderApp": "b6d08a9cbbcb6e753c8e2f849f6407f19b9645feee949adfc8966326a9bebb96"
+    },
+    "audit": true,
+    "cmake_cache": "69bdc153999faed5ea6d0116c475f765885a640e40ddaf5607990ee0f7a454ba",
+    "temporal": "fdb455813d6026857fe733b4c10b5443a1076a522ff2dee69d72ddc417175da1",
+    "masses": "213bb13616d1c3e587573d93ad6e5ced98568a65fab3ed0fb4149f369d8fcc55",
+    "script": "e5a3848cb249fa30f0d96c7deff782cbdbf470e8afea3af5e1134f7e88ce4942"
+  },
+  "mirror": "cfa6fb8bf6f1ac2126d518fe9ec22291008bde865f9b6c1ded8558629dfdaba7",
+  "flags": "JVET_BJUT_TS_R136=1 only, RA 136, LB 82, same 8-bit field with existing mask",
+  "model": "1ac239cdd1bb673dc49abbf4dd9727d54c49e6ac89258577b479577e4ea0283b",
+  "diagnosis": "56e3d8053532ef25002207b84c8f62ec3ecbaea5be6dd920fb208450ac0baba4",
+  "fit": "f3b13fafb785d812c9c9059f2413a1ba8d78ae8a1e4cc31b46be79bcd388c287",
+  "plan": {
+    "build": {
+      "sha256": "ca5e4937f1f69ce74b40a7aee6225c3561068cf8d48350e2f638586ec42315c1",
+      "commands": [
+        "set -euC",
+        "export OPENBLAS_NUM_THREADS=1 LEAN_NUM_THREADS=1",
+        "taskset -c 8 nice -n 10 cmake -S . -B build/r136-d14 -DCMAKE_BUILD_TYPE=Release -DNX2_TOPLEVEL_OUTPUT_DIRS=OFF -DNX2_ENABLE_LINK_TIME_OPT=OFF -DCMAKE_CXX_FLAGS=-DJVET_BJUT_TS_R136=1 >runs/ts_r136/configure-d14.log 2>&1 || { tail -20 runs/ts_r136/configure-d14.log; exit 1; }",
+        "taskset -c 8 nice -n 10 cmake --build build/r136-d14 --target DecoderApp EncoderApp --parallel 1 >runs/ts_r136/build-d14.log 2>&1 || { tail -26 runs/ts_r136/build-d14.log; exit 1; }",
+        "tail -4 runs/ts_r136/build-d14.log",
+        "taskset -c 8 python3 -B scripts/ts_r85_j.py --revision 5eb497b28b9076a0c1ddf7d509bc986f055d7715 --build build/r136-d14 --dest runs/ts_r136/native"
+      ]
+    },
+    "verify": {
+      "sha256": "cdee8abbcf725f782c760f2f6b7191355a1cc85505b8685be888bc22a3a9b612",
+      "commands": [
+        "set -eu",
+        "export LEAN_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1",
+        "r=docs/experiments/results/r136_symmetric",
+        "ref=docs/experiments/results/r114_budget/lb_ce7",
+        "w=runs/ts_r136",
+        "test -s \"$w/native/identity.json\"",
+        "if ! test -s \"$w/fixed/mirror/build.json\"; then",
+        "  taskset -c 8 nice -n 10 python3 -B scripts/ts_r136_observe.py --base build/r136-d14",
+        "fi",
+        "if ! test -s \"$w/observed_writer/identity.json\"; then",
+        "  taskset -c 8 nice -n 10 python3 -B scripts/ts_r85_j.py --revision 5eb497b28b9076a0c1ddf7d509bc986f055d7715 --build build/r136-d14 --dest \"$w/observed_writer\" --audit --borders",
+        "fi",
+        "taskset -c 8 python3 -B scripts/ts_r136_report.py RA_BQMall_s256_n33_q37 RA_BQMall_s256_n33_q32 RA_BQMall_s256_n33_q27 RA_BasketballDrill_s192_n33_q37 RA_PartyScene_s96_n33_q32 RA_RaceHorsesC_s128_n33_q37 RA_BQMall_s256_n33_q22 RA_RaceHorsesC_s128_n33_q32 RA_BasketballDrill_s192_n33_q32 RA_BasketballDrill_s192_n33_q27 RA_BasketballDrill_s192_n33_q22 RA_PartyScene_s96_n33_q37 RA_RaceHorsesC_s128_n33_q27 --out \"$r/fixed_c13\"",
+        "taskset -c 8 python3 -B scripts/ts_r136_report.py RA_Cactus_s96_n33_q37 --out \"$r/cactus37\"",
+        "taskset -c 8 python3 -B scripts/ts_r136_report.py RA_BQMall_s256_n65_q37 --out \"$r/mall65\"",
+        "taskset -c 8 python3 -B scripts/ts_panel_gap.py --lb \"$ref\" --ra \"$r/fixed_c13\" --version 136 --out \"$r/panel_c13\"",
+        "taskset -c 8 python3 -B scripts/ts_ra_curve_sensitivity.py --short \"$r/fixed_c13\" --long \"$r/mall65\" --extra \"$r/cactus37\" --lb \"$ref\" --version 136 --out \"$r/stress_fixed_c13\""
+      ]
+    },
+    "writer": {
+      "sha256": "538089c29e6f83af5d303ac816549440775e948a13d1c297254713cd8da80b4b",
+      "commands": [
+        "set -eu",
+        "export LEAN_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1",
+        "test -s runs/ts_r136/observed_writer/identity.json",
+        "test -s docs/experiments/results/r136_symmetric/fixed_c13/identity.json",
+        "taskset -c 8 python3 -B scripts/ts_r85_point.py candidate RA BQMall 256 33 37 --bin runs/ts_r136/observed_writer --out runs/ts_r136/points --expect-version 136",
+        "taskset -c 8 python3 -B scripts/ts_r123_j.py RA_BQMall_s256_n33_q37 --version 136 --out docs/experiments/results/r136_symmetric/writer_c37"
+      ]
+    },
+    "time": {
+      "sha256": "a7d9605f103f294cec46bfe2b296bc2efd70fecc0efa9b3d1a32b67211bbb478",
+      "commands": [
+        "set -eu",
+        "export LEAN_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1",
+        "r=docs/experiments/results/r136_symmetric",
+        "w=runs/ts_r136",
+        "test -s \"$r/fixed_c13/identity.json\"",
+        "taskset -c 8 python3 -B scripts/ts_r122_lb.py --version 136 --old /home/zhy/HHI/HHI_TS_decoder_r20 --out \"$r/lb_ce7\"",
+        "taskset -c 8 python3 -B scripts/ts_r96_time.py RA_BQMall_s256_n33_q37 RA_BQMall_s256_n33_q32 RA_BQMall_s256_n33_q27 RA_BasketballDrill_s192_n33_q37 RA_PartyScene_s96_n33_q32 RA_RaceHorsesC_s128_n33_q37 RA_BQMall_s256_n33_q22 RA_RaceHorsesC_s128_n33_q32 RA_BasketballDrill_s192_n33_q32 RA_BasketballDrill_s192_n33_q27 RA_BasketballDrill_s192_n33_q22 RA_PartyScene_s96_n33_q37 RA_RaceHorsesC_s128_n33_q27 RA_Cactus_s96_n33_q37 RA_BQMall_s256_n65_q37 --version 136 --programs \"$w/native\" --work \"$w/dec_d14a\" --out \"$r/dec_d14a\"",
+        "taskset -c 8 python3 -B scripts/ts_scope_times.py \"$r/dec_d14a\" --group C --out \"$r/timed_c13_d14\"",
+        "taskset -c 8 python3 -B scripts/ts_scope_times.py \"$r/dec_d14a\" --group B --out \"$r/timed_b1_d14\"",
+        "taskset -c 8 python3 -B scripts/ts_scope_times.py \"$r/dec_d14a\" --group C --frames 65 --out \"$r/timed_c65_d14\""
+      ]
+    }
+  },
+  "scope": "Only signed result folders indicate completed steps. Writer and time commands are included for reproducibility."
+}

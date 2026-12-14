@@ -1,0 +1,37 @@
+{
+  "checked": "states=76800 events=8511 old=-457161,-453074 new=-491301,-482540",
+  "proof": "6652bb5dca52949a482ba1f66ea5c7cd63a48b76c0ad13a72fa443f93eeaf874",
+  "checker": "be068935a3e740f562323a0a4e9b99b99f701de2b7d618f11f579260e6531fef",
+  "lean": "90e90563f0c2b82abea6f5a3d90d0edcbbf236c3c7349b30dd6a4565f4f509a9",
+  "base": "f3b13fafb785d812c9c9059f2413a1ba8d78ae8a1e4cc31b46be79bcd388c287",
+  "receipts": {
+    "RA_BQMall_s256_n65_q37": {
+      "82": {
+        "mirror": "792eeef1c45c1dde3be445af0b1b8e2d8369762d0fd86dbb53e314a682c7737e",
+        "anchor": "e6f420becd9d978b22657a8252192d5516793762c10fb9f70d2ed993e0ff6044",
+        "bitstream": "0c742756bd646b0048500a9dcaf30f3ebd15095adcda9dc76ce394dccbf880e3",
+        "receiver": "955aa6fa99d24bc6d8aaa2d7fd5c16c2f20501abee601fe304e990412a56fc47"
+      },
+      "131": {
+        "mirror": "c146c57c83d491cf6221718c1899cddf7ce90a0255d85030e64bce677297e6db",
+        "anchor": "e6f420becd9d978b22657a8252192d5516793762c10fb9f70d2ed993e0ff6044",
+        "bitstream": "f2e76e8f2545d51682d4ab31a88177b48de5965e2f23431d03d99e1f52d01ee5",
+        "receiver": "ef8d5b371ae84fc579fe986b19c341f558a9ad04bc4cacb7ba5be7902f69aa71"
+      },
+      "136": {
+        "mirror": "5af6cb004938caa43ae553cced2994a4fcbcea032ef3ebda72189a1d2b599e85",
+        "anchor": "e6f420becd9d978b22657a8252192d5516793762c10fb9f70d2ed993e0ff6044",
+        "bitstream": "4069b380ca1ede6b555a31b044d9d513e7ada9c5fc9d98d921d32fb9b44fb250",
+        "receiver": "16905160f1e3becc2637fd1aff6d4c5f741f5be2f7b40435f1d2b259e07aa8be",
+        "prior": "a6d0bcad092e3e76f817c16543ff3fcbd31335b3303bf63d4da7a98b94e0b21d",
+        "oracle": "9b8bb9ece61e135a098326cb8179c907b70a95542b679c052e64247b834a92b9"
+      }
+    }
+  },
+  "precheck": "56e3d8053532ef25002207b84c8f62ec3ecbaea5be6dd920fb208450ac0baba4",
+  "native": "cf83478abda48cc5c0a8e99e73e130c2c1a43f4e8e782f136505d8fa46839038",
+  "mirror": "cfa6fb8bf6f1ac2126d518fe9ec22291008bde865f9b6c1ded8558629dfdaba7",
+  "mean_abs_error_pp": 0.0037272026183815116,
+  "max_abs_error_pp": 0.0037272026183815116,
+  "scope": "Independent R136 receiver on fixed Current decisions. Normal search only for normal=1."
+}
