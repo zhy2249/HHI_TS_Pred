@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R123 十一点配对](r123_survival/fixed_c11/paired.csv) · [两条完整短窗曲线](r123_survival/fixed_c11/curves.csv) · [覆盖和缺点](r123_survival/panel_c11/coverage.csv)
+
 - [R123 实际 J](r123_survival/writer_c37/identity.json) · [恢复后负载](r123_survival/d14_resume.json) · [R126 算术对照](r126_envelope/wire_c10/points.csv)
 
 - [R125 同轨迹实发费用](r125_neighbour/c10/points.csv) · [二阶矩](r125_neighbour/c10/moments.csv) · [R126 有序及最坏情形对照](r126_envelope/c10/points.csv)

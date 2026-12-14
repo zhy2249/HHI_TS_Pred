@@ -49,6 +49,8 @@
 
 ## 恢复后的配对验证
 
+2026-12-14 补入 BasketballDrill 起点 192 QP22。该点 [R123 对 Current 少 3,176 位](results/r123_survival/fixed_c11/points.csv)，在同质量的 1,815,240 位基数上降低 0.17496%。R123 相对 R122 再少 40 个实发位，4,296 个强幅度事件中 4,226 个换行，分数费用低 48.97 位。其 [四点 Y/U/V 及 6:1:1](results/r123_survival/fixed_c11/curves.csv) 为 −0.20666%、−0.20641%、−0.20512%、−0.20643%。连同 BQMall 两条等权为 −0.16185%，相同两条、同起点 LB 为 −0.14913%。两条序列均提供过参数开发点。其它内容尚未齐点，[全体覆盖](results/r123_survival/panel_c11/coverage.csv) 为 RA 2/15 和 LB 7/12。C 类四条及正式范围均值留空。
+
 R123 正常编码 BQMall 256 QP37，实际写端输出 22,234 字节，逐字节复现独立回放。33 帧、924 个 CTU 的搜索失真、Q15 速率和 J 与 R122 逐项相同，搜索失真合计 4,481,432,018，速率和 5,123,573,882。R122 及更早的写入费用保持不变。R123 影响 28 个 CTU，其中改善 16 个、退化 12 个。Cb 增加 43,146 个 Q15 单位，前 Cb 为 0 和 1 时 Cr 分别减少 12,063 和 70,206。合计 ΔJ/λ 为 −39,123/32,768 即 −1.19394 位。实际重归一化减少 3 位，尾部减少 5 位，比 R122 共少 8 位，比 Current 少 216 位。写入观测版排除计时。[配对签收](results/r123_survival/writer_c37/identity.json) · [逐图](results/r123_survival/writer_c37/pictures.csv) · [费用分布](results/r123_survival/writer_c37/distribution.csv)
 
 新接收端在 [LB 33 点](results/r123_survival/lb_ce7/receiver.csv) 已独立解码 1,056 个图像位置，其中 C 18 点、E 14 点、B 1 点。所有 RA 扩展开关均关闭，冻结 R82 的字节和重建逐项相同。该结果验证语法兼容和固定路径上的 LB 无损保持，尚未覆盖全部 B 类或正常编码计时。

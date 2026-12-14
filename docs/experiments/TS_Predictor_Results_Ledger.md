@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+2026-12-14，[R123 新增 BasketballDrill QP22](results/r123_survival/fixed_c11/knots.csv)，起点 192，RA 33 帧，Y/U/V 和加权分别为 −0.20666%、−0.20641%、−0.20512%、−0.20643%。[两条 C 类曲线](results/r123_survival/fixed_c11/curves.csv) 等权 −0.16185%，同起点 LB 为 −0.14913%。[RA 2/15，LB 7/12](results/r123_survival/panel_c11/coverage.csv)。早期 10 点保留。
+
 R123 在 [BQMall 256 QP37 正常写端](results/r123_survival/writer_c37/identity.json) 相对 R122 少 8 位，相对 Current 少 216 位，33 帧重建一致。R126 [同头算术对照](results/r126_envelope/wire_c10/points.csv) RA 33 帧 C 类 10 窗有序、加包络分别为 −272、−232 位。未计作正式双端收益。
 
 [R125](results/r125_neighbour/c10/points.csv) 的 C 类 10 窗 33 帧相对固定 R123 轨迹实发位差为 −200、−96、−40，分别对应共享、独立分层、联合。[R126 有序和有序包络](results/r126_envelope/c10/points.csv) 费用分别为 −285.97 和 −250.15 分数位。无独立接收端曲线。
