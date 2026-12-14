@@ -30,7 +30,9 @@
 
 ## 当前研究分支
 
-[R131 静默端点面积模型](TS_Predictor_R131_Endpoint.md) 完成 Lean 和分数费用校验。实发入口 runs/ts_short_lanes/d14_r131.sh，已有签收时跳过构建。R126 为当前双端候选。
+[R131 静默端点面积模型](TS_Predictor_R131_Endpoint.md) 是当前双端候选，源码 65e17ae，默认开关不变。[构建、程序和补丁](results/r131_scale/build.json)。已签收 14 个固定决策窗。RA 33 帧已齐两条，LB R82 32 帧已齐七条，[分组与缺口](results/r131_scale/panel_c12/identity.json)。B 类 Cactus 33 帧和 C 类 BQMall 65 帧的 QP37 分开登记。
+
+先运行 python3 -B scripts/ts_short_status.py，检查活动锁、进程及签收目录。[b1d5 到 a26c](results/r131_scale/restart_a26c.json) 只调整定期检查点间隔到 840 秒。三条参考恢复入口为 runs/ts_short_lanes/a26c_race27.sh、a26c_race22.sh、a26c_party27.sh，顺序执行各自的交叉计价和解码。a26c 下两个父会话和采样器收到退出码 143，系统启动标识未变。复核进程消失后由原检查点恢复，未调整负载。写端和计时入口分别为 runs/ts_r131/writer-d14.sh、time-d14.sh，同核运行时避免叠加。
 
 BQMall 65 帧已经签收，勿重新启动。R122 与 R123 完成原预测核验，R126 仅有事后实测。[R129 和 R130](TS_Predictor_R129_R130_Silence.md) 已完成真实状态 Q15 回放。正在追加独立 C 类内容，运行目录见 runs/ts_short_lanes/d14_party37.sh、d14_race27.sh 和 d14_race22.sh。
 

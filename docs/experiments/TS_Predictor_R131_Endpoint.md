@@ -34,12 +34,33 @@
 
 以未提供训练点的 PartyScene、RaceHorsesC、Cactus 的四个点测得最大费用到实发的对数比误差。若该误差可以限制两个已齐序列每个预测坐标的误差，则 [R126 两条等权的条件区间](results/r126_envelope/stress_fixed_c11/scenarios.csv) 为 −0.17244% 至 −0.16021%。这只覆盖费用量化和封装误差的假设。若放宽到允许 BQMall QP37 从 33 帧到 65 帧的实际对数比变化 0.000354015，在测得的 R126 曲线周围做同样的压力测试，区间变为 −0.20728% 至 −0.12874%。上端比相同两条的 LB −0.14913% 高 0.02039 个百分点。[R123](results/r123_survival/stress_fixed_c11/scenarios.csv) 的同类最差差距为 +0.03056 个百分点。长度变化还可能改变质量坐标、参考情况以及 Current 自身，不在此区间保证中。这些数字没有抽样置信含义。结论仍需独立序列验证。
 
+## 双端实现和实发核验
+
+先冻结参数和检验条件于 `c68b269`，双端源码 `65e17ae`，首批实发回执 `3ca7d67`。[构建指纹、补丁和命令](results/r131_scale/build.json)。[TypeDef.h](../../source/Lib/CommonLib/TypeDef.h) 中仅启用 `JVET_BJUT_TS_R131`，自动继承 R126 依赖。RA 用已有 SPS 实验字段传递 131，LB 用 82。相对 R126 无额外字段，实发对 Current 的差值已计入 SPS。
+
+[实际读写路径](../../source/Lib/CommonLib/TsTemporal.h) 在原生 skip 上下文和 R126 条件行确定后、调用 emitRow 前取端点组号。7 组的乘数依次为 2、1、1、0、2、1、0。当前有效网格须有 1 至 1024 个位置。零乘数不写中心。每图增设 7 对 64 位数，共 112 字节。[整数中心与映射](../../source/Lib/CommonLib/TsExposure.h) 对行 j 用 (2j+1)(1023−2j) 加权，原权达到 2⁴⁹ 时先清空。以 (H+⌊W/2⌋)/W 整除取中心，按带符号残差改变分子或分母，单位为 2²²，沿用原赔率投影。读写两端均无需当前 skip 的值即可更新中心。当前值产生后，R114 的比较分数和早期状态继续走原更新路径。没有额外 RDOQ。
+
+Lean 证明了固定前态和当前基础概率时，包含当前权重的残差与映射行随面积单调。[真实状态检查器](../../lean/CheckEndpointLive.lean) 对读端的组号、两项状态、原行、实发行、事件值和 Q15 费用逐项重算。[独立镜像](results/r131_scale/wire_13/points.csv) 和 [读端逐点核验](results/r131_scale/fixed_c12/points.csv) 使用固定 Current 决策生成候选码流，交由原生独立解码器读取。C 类 33 帧 12 点加 B 类 33 帧 1 点和 C 类 65 帧 1 点，共 494 帧次的重建一致。重叠前缀按核验次数计数。此批 normal=0 的点保留原决策，独立搜索只在另有写端回执时确认。
+
+### RA 33 帧实测
+
+| 序列和起点 | Y % | U % | V % | 6:1:1 % | Q15 加 SPS 预测 % | R126 实测 % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| BQMall 256 | −0.12889 | −0.12877 | −0.12917 | −0.12891 | −0.13079 | −0.12574 |
+| BasketballDrill 192 | −0.21389 | −0.21370 | −0.21221 | −0.21365 | −0.21075 | −0.21029 |
+
+[四点和分量](results/r131_scale/fixed_c12/knots.csv) · [曲线](results/r131_scale/fixed_c12/curves.csv) · [逐图差值](results/r131_scale/fixed_c12/pictures.csv)。两个序列均有开发窗。两条等权为 −0.17128%，同序列 LB 为 −0.14913%。[覆盖表](results/r131_scale/panel_c12/coverage.csv) 只计完整曲线，RA 为 2/15，LB 为 7/12。现有 C/E 七条 LB 的 R82 均值为 −0.14340%。正式范围 RA A/B/C、LB B/C/E 仍留空，D 不参与。在 33 到 65 帧单点的偏移幅度下，[两条曲线的敏感性区间](results/r131_scale/stress_fixed_c12/scenarios.csv) 为 −0.20193% 至 −0.14062%，上端比对应 LB 高 0.00850 个百分点。该压力测试没有覆盖未测序列，也不构成概率意义上的置信区间。
+
+[相对 R126](results/r131_scale/fixed_c12/paired.csv)，C 类 229621 个位置中 71068 处改变行。局部 ΔJ/λ 为 −14749823/32768 位。实发合计少 384 位，其中重归一化 −432，收尾 +48，转义和 SPS 差额均为 0。10 点减少。BQMall 和 BasketballDrill 的 QP37 各多 8 位，分别由 0+8 和 −13+21 组成。新增 PartyScene 96 QP37 少 48 位，对 Current 少 656 位。RaceHorsesC 128 QP37 对 Current 仅 −0.05271%，需要继续核验其余 QP。
+
+辅助 B 类 [Cactus 96 QP37](results/r131_scale/cactus37/points.csv) 比 Current 少 1176 位，−0.17238%，比 R126 少 32 位。单列 [BQMall 256 QP37 的 65 帧](results/r131_scale/mall65/points.csv)，少 296 位，−0.10511%，比 R126 少 8 位。均为单点同质量码率变化。65 帧已参与本机制的诊断。
+
 ## 给脚本窗口的交接单
 
 1. 工作目录 ts_r131，独立分支 codex/ts-r85-ra-support，基于 R126 de2720b。
-2. 以 JVET_BJUT_TS_R126=1 的程序提供已签收轨迹。当前 R131 只在镜像里使用，没有分配正式语法。
+2. 对应源码 65e17ae，清除旧 TS 覆盖后只设 JVET_BJUT_TS_R131=1。两端相同，RA 131，LB 82。
 3. 对照为 Current 0b22a34、R82 ebe9fa1、R126 de2720b。先确认 R129、R130 的旧输入和 Q15。
 4. 早期 9 个 C 类 RA 33 帧点分开报告，BQMall 起点 256 QP37 的 65 帧单列。新增 BasketballDrill、Cactus 和其它窗口只作外推。D 仅参考。
 5. 构建 TSPred.EndpointScale，使用 ts_r131_scale.py 与 CheckEndpointScale.lean。ts_r131_build.py --base build/r126-d14 提供独立镜像。
 6. ts_r131_wire.py 复核每个实际概率行、中心与物理输出。不同长度和分量均分列。不得用费用降幅代替实际 BD-Rate。
-7. 生产版本仍是 R126。签收目录保留，运行新输出使用独立目录。只验证约定短窗。
+7. ts_r131_report.py 汇集读端，ts_r123_j.py --version 131 核对普通搜索，ts_r96_time.py 独立计时。签收目录保留，新增任务使用独立目录。LB 32 帧优先 C/E。均不提交全帧。

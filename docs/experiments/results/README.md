@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- R131 [RA C 33 帧](r131_scale/fixed_c12/knots.csv) · [完整四点](r131_scale/fixed_c12/curves.csv) · [B 辅测](r131_scale/cactus37/knots.csv) · [C 65 帧](r131_scale/mall65/knots.csv) · [范围](r131_scale/panel_c12/identity.json) · [敏感性](r131_scale/stress_fixed_c12/scenarios.csv)
+
 - [R126 普通编码](r126_envelope/enc_d14a_ba/points.csv) · [PartyScene QP37](r126_envelope/party37/points.csv)
 
 - [R131 静默数控制](r131_scale/phase/points.csv) · [分参考组](r131_scale/phase/roles.csv) · [R126 条件区间](r126_envelope/stress_fixed_c11/weighted.csv) · [R123 条件区间](r123_survival/stress_fixed_c11/weighted.csv)
