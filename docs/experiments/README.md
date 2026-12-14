@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [R125 与 R126　邻域强幅度条件和概率修正](TS_Predictor_R125_R126_Edge.md)
+
 - [R124 映射后奇偶位的概率次序与静态表反例](TS_Predictor_R124_Parity.md)
 
 - [R123 双端版本与十窗复核](TS_Predictor_R123_Survival.md#强幅度版本的双端核验) · [正式范围缺口](results/r123_survival/panel_c10/coverage.csv)

@@ -1,0 +1,11 @@
+{
+  "training": [
+    "RA_BQMall_s256_n33_q32",
+    "RA_BasketballDrill_s192_n33_q37"
+  ],
+  "source": "31bbaf569de30ecb56b1f8735a18129bf00b04f1307a37e91ce8bfe55c1b6646",
+  "checked": "active=115460 charges=-8500687 -9370811 -8475648 -8105091 -8196895",
+  "proof": "e5dc547e8bac15867c5c95ef7e6eb4325aa8840635f11cb357ca6037e30d1dac",
+  "checker": "1560c4163e19ebe7c5153805e50c891c53d0f5d77f6d7658c88d9b7ceaad164d",
+  "scope": "Offline Q15 on actual R123 states. Level and interaction separated within POC, group and support count."
+}

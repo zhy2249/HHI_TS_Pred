@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+[R125](results/r125_neighbour/c10/points.csv) 的 C 类 10 窗 33 帧相对固定 R123 轨迹实发位差为 −200、−96、−40，分别对应共享、独立分层、联合。[R126 有序和有序包络](results/r126_envelope/c10/points.csv) 费用分别为 −285.97 和 −250.15 分数位。无独立接收端曲线。
+
 2026-12-14，R123 同程序对照，RA C 类 33 帧 10 窗 [普通解码 80 对](results/r123_survival/decoded_c10_d14/points.csv)。按序列等权 100.450%，总 CPU 比 100.463%。LB 32 帧 [33 点](results/r123_survival/lb_ce7/receiver.csv) 逐字节匹配 R82，1,056 帧重建一致。
 
 [R124 静态对照](results/r124_parity/c9/points.csv) 仅 9 个 RA C 类 33 帧已签收轨迹，窗口内最优常数表对单行 −60.44 分数位，冻结常数表对冻结单行 +10.05 分数位。未测原生自适应增量、码流和 BD-Rate。

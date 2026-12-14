@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+[R125、R126](TS_Predictor_R125_R126_Edge.md) 分别有 10 窗原始算术和逐事件定价记录，R126 算术入口在 runs/ts_short_lanes/b1d5_d14_126.sh。两种方法目前只在 R123 固定决策上验证。
+
 2026-12-14 在同一启动期 b1d5ef02 恢复，入口 runs/ts_short_lanes/b1d5_d14_resume.md。暂停前的 R122 编码计时无效。R123 独立解码计时和 LB 兼容性已签收。R125 诊断在 runs/ts_short_lanes/b1d5_d14_r125.sh，只处理 R123 轨迹，先检查镜像和结果是否存在。
 
 现有 [R123 双端版本](TS_Predictor_R123_Survival.md) 的源码为 7f2c179，默认 R82，设置 JVET_BJUT_TS_R123=1 后 RA 使用 123。新版本的程序、补丁和命令见 [build.json](results/r123_survival/build.json)。b1d5ef02 启动期实际进程优先于计划，核对 runs/ts_short_lanes/b1d5_verify123.sh 中两组已签收输出，不重复启动。R122 为正式对照。
