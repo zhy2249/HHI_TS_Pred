@@ -1,0 +1,217 @@
+{
+  "boot": "b1d5ef02-1b17-4794-aadc-21b101bf47dd",
+  "samples": 111,
+  "first_ts": 1797207463.7315977,
+  "last_ts": 1797208514.928657,
+  "min_available_mib": 14332.5,
+  "last_available_mib": 15458.2,
+  "largest_simultaneous_rss_mib": 8684.4,
+  "median_system_cpu_pct": 33.5,
+  "max_encoders": 4,
+  "max_compilers": 1,
+  "max_decoders": 1,
+  "oom_kill_delta": 0,
+  "jobs": {
+    "ts_r85/points/RA_BasketballDrill_s192_n33_q22/reference": {
+      "peak_mib": 1636.3,
+      "first_poc": 18,
+      "last_poc": 27,
+      "median_cpu_pct": 95.19
+    },
+    "ts_r123/points/RA_BQMall_s256_n33_q37/candidate": {
+      "peak_mib": 1369.8,
+      "first_poc": 0,
+      "last_poc": 29,
+      "median_cpu_pct": 95.25
+    },
+    "ts_r85/points/RA_BQMall_s256_n33_q37/reference": {
+      "peak_mib": 232.0,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_Cactus_s96_n33_q37/reference": {
+      "peak_mib": 4471.1,
+      "first_poc": 18,
+      "last_poc": 28,
+      "median_cpu_pct": 95.19
+    },
+    "ts_r123/fixed/v123/RA_BQMall_s256_n33_q32": {
+      "peak_mib": 236.2,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BQMall_s256_n33_q27/reference": {
+      "peak_mib": 235.5,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BasketballDrill_s192_n33_q37/reference": {
+      "peak_mib": 234.7,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v123/RA_PartyScene_s96_n33_q32": {
+      "peak_mib": 243.5,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_PartyScene_s96_n33_q32/reference": {
+      "peak_mib": 247.0,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v123/RA_RaceHorsesC_s128_n33_q37": {
+      "peak_mib": 232.4,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v123/RA_BQMall_s256_n33_q22": {
+      "peak_mib": 235.5,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BQMall_s256_n33_q22/reference": {
+      "peak_mib": 244.0,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v123/RA_RaceHorsesC_s128_n33_q32": {
+      "peak_mib": 235.8,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BasketballDrill_s192_n33_q32/reference": {
+      "peak_mib": 233.4,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v123/RA_BasketballDrill_s192_n33_q32": {
+      "peak_mib": 236.0,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v123/RA_BasketballDrill_s192_n33_q27": {
+      "peak_mib": 243.8,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BasketballDrill_s192_n33_q27/reference": {
+      "peak_mib": 242.7,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v82/LB_PartyScene_s96_n32_q27": {
+      "peak_mib": 105.1,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v82/LB_BQMall_s256_n32_q22": {
+      "peak_mib": 229.1,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v82/LB_BQMall_s560_n32_q32": {
+      "peak_mib": 227.2,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v82/LB_BasketballDrill_s192_n32_q32": {
+      "peak_mib": 186.1,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v82/LB_FourPeople_s352_n32_q22": {
+      "peak_mib": 295.5,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v82/LB_FourPeople_s352_n32_q37": {
+      "peak_mib": 296.1,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v82/LB_KristenAndSara_s256_n32_q22": {
+      "peak_mib": 268.8,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v82/LB_KristenAndSara_s256_n32_q37": {
+      "peak_mib": 257.2,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v82/LB_RaceHorsesC_s128_n32_q27": {
+      "peak_mib": 218.6,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v82/LB_PartyScene_s96_n32_q32": {
+      "peak_mib": 230.5,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v82/LB_Cactus_s96_n32_q37": {
+      "peak_mib": 451.6,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v82/LB_Johnny_s560_n32_q27": {
+      "peak_mib": 297.5,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "compile/build": {
+      "peak_mib": 412.5,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/fixed/v123/RA_BQMall_s256_n33_q27": {
+      "peak_mib": 234.7,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r123/enc_d14a_ab/RA_BQMall_s256_n33_q37/candidate": {
+      "peak_mib": 1223.0,
+      "first_poc": 0,
+      "last_poc": 16,
+      "median_cpu_pct": 95.18
+    }
+  },
+  "checkpoint_requests": 2,
+  "max_image_generation_overlap": 1,
+  "max_checkpoint_including_seal": 1,
+  "unclosed_requests": 0,
+  "last_sample": 1797208514.928657,
+  "start_monotonic": 36860.813747906,
+  "end_monotonic": 37963.07189036,
+  "max_active_codecs_and_compilers": 4,
+  "notes": "After explicit user resume. Same kernel, recorded paused process groups no longer alive. No timing across suspension. 3rd/4th compute slots include the new R123 normal writer, decoder and LB receivers in separate lanes. Native process counts do not include Lean checks. One precomputation for the R126 Q15 minimax lookup was pinned to CPU 6 at nice 15 during an encoder timing arm."
+}

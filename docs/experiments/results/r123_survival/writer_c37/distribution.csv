@@ -1,0 +1,12 @@
+direction,q15_power,count
+gain,9,1
+gain,11,1
+gain,12,3
+gain,13,4
+gain,14,4
+gain,15,3
+loss,10,1
+loss,12,1
+loss,13,4
+loss,14,3
+loss,15,3

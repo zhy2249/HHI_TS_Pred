@@ -1,0 +1,9 @@
+{
+  "origin": "6195796cb74747d4c07ce1114fe0a8a6879f5ddd4019e568beb1811e4a288ded",
+  "prices": "9b44595428ae00fcab20145230ea3d0b957eebe615ca806cc1f3e8ec44d1389d",
+  "arms": [
+    "ordered",
+    "positive_envelope"
+  ],
+  "scope": "Unmodified R123 decisions and original header. Direct output accounting only, no new receiver."
+}
