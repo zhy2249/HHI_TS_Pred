@@ -118,6 +118,26 @@ PartyScene 符合原先的 −0.0960784% 条件。未参与 R136 拟合的 Party
 
 [全部 19 窗直接状态核对](results/r142_mix/direct19/identity.json) 在 691 帧次、514594 个 skip 位置逐次重算，18989 处替代行不同，18931 处最终换行，R136 输入与 R142 状态均对应。不同长度的总数只表示核验量。
 
+## 源码交付与启用
+
+原始实现提交 a692cee4c4fb0164fe53912f098a7919c8d9410c。直接在研究分支使用时，[TypeDef.h](../../source/Lib/CommonLib/TypeDef.h) 中 JVET_BJUT_TS_R82 维持 1，将 JVET_BJUT_TS_R142 从 0 设为 1 即可，其它实验宏沿用源文件的依赖关系。工作树保留原来的默认值。若选用以下已启用的补丁，不再改宏。
+
+| 基础源码 | 工作区交付文件 | 变化 |
+| --- | --- | ---: |
+| Current 0b22a34 或源码树相同的 dab4d9a | `runs/ts_r142/delivery/R142-on-from-Current.patch` | source 下 72 个文件 |
+| 冻结 R82 ebe9fa1 | `runs/ts_r142/delivery/R142-on-from-R82.patch` | source 下 29 个文件 |
+
+两个补丁按基础版本选一个使用。脚本 [ts_r142_delivery.py](../../scripts/ts_r142_delivery.py) 用独立索引还原同一启用版源树 cfaea9732217b2b802b5e2cf9e555069c4b30845，[校验值](results/r142_mix/enabled_patches.json) 记录基础树、目标树和 SHA256。已对上级 dab4d9a 执行 git apply --check，未修改上级代码。研究基线不随其它方向的文档提交变化。
+
+在已启用的源码目录重新构建。实验构建使用单独的输出目录并关闭 LTO，耗时以同一构建的对照为准。以下命令使用 CMake 默认选项。
+
+```bash
+cmake -S . -B build
+cmake --build build --target DecoderApp EncoderApp --parallel 1
+```
+
+使用干净环境，尤其不要遗留 TS_R82_MODE=7。该显式值会选择原 R82。在当前默认编译依赖下，正常 RA 应出现 `TS R142 encoder compiled=1 enabled=1`，LB 应为 `enabled=0` 并保持 R82 mask=7。测试同程序的关闭对照时使用 TS_R82_MODE=0，已测对照需匹配重训练 Current 的码流。实验的参考程序本身仍以 0b22a34 登记身份为准。
+
 ## 给脚本窗口的交接单
 
 1. 分支 codex/ts-r85-ra-support，运行目录 ts_r142，脚本 b001f81，源码 a692cee。

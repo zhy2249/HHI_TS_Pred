@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+R142 仅源文件补丁在 runs/ts_r142/delivery。重建入口 ts_r142_macro.py prepare 和 ts_r142_delivery.py，基础及校验见 [已启用树](results/r142_mix/enabled_patches.json)。ts-r142-a26c-macrocheck 和 ts-r142-a26c-lbnormal 分别核对默认构建、两个 LB 原生短窗。验收后用 ts_r142_lb_normal.py 与 ts_r142_summary.py 签收。
+
 R136 计时已补齐。脚本 ts_r142_macro.py 以 R82 归档加 R142 纯源码补丁生成隔离编译目录，用于核对只改一个宏的默认 CMake 路径。单独验证不影响主工作树默认值。
 
 [R142 四条 C 类曲线已齐](results/r142_mix/fixed_c16/curves.csv)，R136 对照也已齐。PartyScene 补点任务均完成。独立验证 19 个窗口，待完成 RaceHorsesC QP37 普通写端、普通编码交叉计时和解码补充时间。

@@ -1,0 +1,23 @@
+{
+  "encode": true,
+  "checks": {
+    "RA_BQMall_s256_n33_q37": {
+      "core": [
+        10
+      ],
+      "boot": "a26c1cdb-8719-4aab-b238-30841e4ed009",
+      "build": "e50ca3d1554b128dc0a6c15c472c480e60d10a7c645486caee8a4cee6d1e912b",
+      "streams": {
+        "control": "bae0f5c44289a4a13aabef10e83c2d9a24126d2446c1f5b4f0bdbfb14047f54e",
+        "candidate": "bec78d2ac9a04b1318390e902ee415d36b49932d18d70ae89e2f2ffee85171b2"
+      },
+      "revision": "a692cee4c4fb0164fe53912f098a7919c8d9410c",
+      "control": "6f97c6b8b172df951ced76017a7d6a78a2974fc35cf631b9a3b4838121623fa2",
+      "candidate": "0dbfe3292bad7eae46375a1789464a63de1f1748cdd4e719b913f48c42c22139",
+      "order": [
+        "candidate",
+        "control"
+      ]
+    }
+  }
+}

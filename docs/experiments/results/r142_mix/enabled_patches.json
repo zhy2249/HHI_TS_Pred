@@ -1,0 +1,28 @@
+{
+  "revision": "a692cee4c4fb0164fe53912f098a7919c8d9410c",
+  "tracked_files": 410,
+  "original_tree": "d800e9a5d5eaa48fb9552d642efc4b6631c19982",
+  "enabled_tree": "cfaea9732217b2b802b5e2cf9e555069c4b30845",
+  "header": "source/Lib/CommonLib/TypeDef.h",
+  "active_header_sha256": "796a2896f9d271c7260a642022ac63daa317174cf6df7fac28a9c92b42d3846d",
+  "tested_parent_commit": "dab4d9ad6e1d1077ef1d9002615cd5772bc9eea1",
+  "patches": {
+    "Current": {
+      "base": "0b22a341c7b58a517e5e0b04b990b9e24abf59ad",
+      "required_tree": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+      "changed": 72,
+      "path": "R142-on-from-Current.patch",
+      "sha256": "0cd6de864baaa0469158c81231e16d39afe1ef6801c507c9b8efd9ed7fbb468e",
+      "verified": "cfaea9732217b2b802b5e2cf9e555069c4b30845"
+    },
+    "R82": {
+      "base": "ebe9fa1c1300bdfef39165a0980312919c74a628",
+      "required_tree": "107bb49340c14b699c020c9f9f370a9a86c7f9b2",
+      "changed": 29,
+      "path": "R142-on-from-R82.patch",
+      "sha256": "b8b9d4b0bf2d952da32eebb70112e38c42660fdee1ad6ee32162e2115ae0bb84",
+      "verified": "cfaea9732217b2b802b5e2cf9e555069c4b30845"
+    }
+  },
+  "scope": "Use exactly one matching base. Patches change source only and set JVET_BJUT_TS_R142 to 1. No real checkout is modified."
+}
