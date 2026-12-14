@@ -25,6 +25,8 @@
 
 ## 2026-12-14 R136
 
+[R136 补齐计时](TS_Predictor_R136_Symmetric.md#补齐配对)。C 类解码合计增加 0.945%，两个序列单独超过 1%。普通编码 BQMall QP37 两种顺序的合计比 99.418%，有并行编译，不作加速结论。
+
 [合并覆盖检查](results/r136_symmetric/cohort_c15_b1/identity.json) 复核不同目录的 C 类主测与 B 类辅测。同名序列不得重复加权。Cactus 的 RA 与 LB QP37 只登记覆盖。33 个 LB 载荷全部与已签收接收器匹配。
 
 [C 类扩展](TS_Predictor_R136_Symmetric.md#c-类-15-点与独立序列曲线)。新增 RaceHorsesC QP22。R136 在未参与拟合的该序列达到 −0.10609%，三条等权 −0.15440%，同三条 LB R82 −0.13275%。原 C 类 13 点总 CPU 比 100.870%，PartyScene 和 65 帧 BQMall 仍超过 101%。

@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+R136 计时已补齐。脚本 ts_r142_macro.py 以 R82 归档加 R142 纯源码补丁生成隔离编译目录，用于核对只改一个宏的默认 CMake 路径。单独验证不影响主工作树默认值。
+
 [R142 四条 C 类曲线已齐](results/r142_mix/fixed_c16/curves.csv)，R136 对照也已齐。PartyScene 补点任务均完成。独立验证 19 个窗口，待完成 RaceHorsesC QP37 普通写端、普通编码交叉计时和解码补充时间。
 
 PartyScene 起点 320 的 65 帧已完成 [R136 预测核对](results/r136_symmetric/party65_validation/identity.json) 和 [R142 状态核对](results/r142_mix/direct_party65/identity.json)，不需再跑。CPU 4 用于非开发 RaceHorsesC QP37 的 R136 正常搜索。

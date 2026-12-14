@@ -83,6 +83,12 @@ R136 结构预测为 Current 983248 位，节省 1196.25 位，−0.12166%。实
 
 本轮 [Lean 核对](results/r136_symmetric/party65_validation/identity.json) 使用 CheckPhaseForecast 重算 6 个结构字段，80 个覆盖及响应分解和 4 个归一化误差恒等式。没有将 65 帧结果混入 33 帧曲线。
 
+## 补齐配对
+
+原生非插桩程序、同一启动周期和 CPU 8。补测 [RaceHorsesC QP22、PartyScene QP27、22 及第二个 65 帧点](results/r136_symmetric/dec_a26c_last/points.csv)。[完整 C 类 33 帧 128 对](results/r136_symmetric/timed_c16_a26c/sequences.csv) 的累计 CPU 比 100.945%，四条等权 100.914%。BQMall、BasketballDrill、PartyScene、RaceHorsesC 分别为 100.600%、100.874%、101.087%、101.095%。[两条 65 帧 QP37](results/r136_symmetric/timed_c65_2_a26c/sequences.csv) 合计 100.541%，等权 100.687%。B 类辅测保持单列。
+
+[普通编码正反序](results/r136_symmetric/enc_a26c_ba/combined.json) 只测 BQMall 256 QP37 RA 33 帧。先 R136、再同程序关闭实验，反向次序复测。两次控制码流均与重训练 Current 逐字节相同。候选 CPU 合计 2053.83 秒，控制 2065.86 秒，CPU 比 99.418%，墙钟比 99.371%。第一次与编译重叠 39 个采样，反向次序单独的 CPU 比 99.659%。样本不足以推断稳定提速。
+
 ## 给脚本窗口的交接单
 
 1. 目录 ts_r134 复用观察器，ts_r136 独立派生，分支 codex/ts-r85-ra-support。

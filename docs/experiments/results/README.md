@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- R136 [C 33 帧全表](r136_symmetric/timed_c16_a26c/sequences.csv) · [C 65 帧两点](r136_symmetric/timed_c65_2_a26c/sequences.csv) · [编码正反序](r136_symmetric/enc_a26c_ba/combined.json)
+
 - [R142 RA C 16 点](r142_mix/fixed_c16/knots.csv) · [四条曲线](r142_mix/fixed_c16/curves.csv) · [分量归因](r142_mix/attribution_c16/effects.csv) · [RA 与 LB 覆盖](r142_mix/cohort_c16_b1/coverage.csv) · [R136 对照](r136_symmetric/fixed_c16/curves.csv)
 
 - PartyScene 320 QP37 65 帧 [预测误差](r136_symmetric/party65_validation/error.csv) · [R136](r136_symmetric/party65/points.csv) · [R142](r142_mix/party65/points.csv)
