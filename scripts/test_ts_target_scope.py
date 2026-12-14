@@ -7,7 +7,7 @@ from unittest.mock import patch
 from fractions import Fraction
 
 from ts_target_scope import GROUPS,role,eligible,validate_roster
-from ts_panel_gap import panel,summary,mean
+from ts_panel_gap import panel,summary,mean,join_ra
 from ts_r20_results import write_csv
 from ts_r89_bridge import curves
 from ts_r85_point import params
@@ -69,6 +69,21 @@ class ScopeTest(unittest.TestCase):
                     self.assertEqual(len(values),1)
                     self.assertAlmostEqual(float(mean(values)),-1)
                 self.assertIsNone(summary('RA',values)['ABC']['complete_mean_pct'])
+
+    def test_disjoint_supplement(self):
+        with tempfile.TemporaryDirectory() as temp:
+            a=Path(temp)/'C';b=Path(temp)/'B'
+            for dst,data in ((a,self.fake('BQMall',256,0.99)),
+                             (b,self.fake('Cactus',96,0.91)[:1]+self.fake('BlowingBubbles',0,0.5))):
+                dst.mkdir()
+                write_csv(dst/'knots.csv',data)
+                write_csv(dst/'curves.csv',list(curves(data,[],('R109',))))
+                (dst/'identity.json').write_text('{}')
+            rows,values,sources,excluded=join_ra(a,[b],'R109',33)
+            self.assertEqual((len(rows),len(values),len(sources),len(excluded)),(15,1,2,4))
+            self.assertAlmostEqual(float(mean(values)),-1)
+            self.assertEqual(next(x['weighted'] for x in rows if x['sequence']=='Cactus'),'')
+            with self.assertRaises(ValueError):join_ra(a,[a],'R109',33)
 
     def test_sequence_weights(self):
         v=lambda n:(Fraction(n),Fraction(n),Fraction(n))

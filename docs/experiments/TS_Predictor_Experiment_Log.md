@@ -13,6 +13,8 @@
 
 ## 2026-12-14 R136
 
+[合并覆盖检查](results/r136_symmetric/cohort_c15_b1/identity.json) 复核不同目录的 C 类主测与 B 类辅测。同名序列不得重复加权。Cactus 的 RA 与 LB QP37 只登记覆盖。33 个 LB 载荷全部与已签收接收器匹配。
+
 [C 类扩展](TS_Predictor_R136_Symmetric.md#c-类-15-点与独立序列曲线)。新增 RaceHorsesC QP22。R136 在未参与拟合的该序列达到 −0.10609%，三条等权 −0.15440%，同三条 LB R82 −0.13275%。原 C 类 13 点总 CPU 比 100.870%，PartyScene 和 65 帧 BQMall 仍超过 101%。
 
 冻结 PartyScene 起点 320 QP37 的 [65 帧盲测预测](results/r136_symmetric/party65_prior/forecast.csv)。以起点 96 的 33 帧作源，使用既有 CheckPhaseForecast 的结构式，按第二组 POC64 为 CRA 估计 R136 对 Current −0.12166%，直接重复首组为 −0.14766%。两种条件都保留。验证按首段、第二段分组，覆盖变化和单次价格变化分别核算。由于起点也不同，不能将两段误差之差全部归给参考结构。

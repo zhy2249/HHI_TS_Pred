@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+[R136 RA 33 帧 C 主测与 B 辅测、LB 32 帧覆盖](results/r136_symmetric/cohort_c15_b1/coverage.csv) 复核 RA 已齐 3/15，LB 已齐 7/12。Cactus 单点无 BD-Rate，D 不计。
+
 [R141 与 R142 固定 R136 头](results/r142_mix/wire16/points.csv) 共 112 份回执。R142 base_pool 在 C 类 33 帧 14 点累计 −256 位，B 类 33 帧单点 −16 位，C 类 65 帧单点 −8 位。无独立语法曲线。
 
 [R136 15 个 C 类 33 帧点](results/r136_symmetric/fixed_c15/knots.csv)，[已齐三条](results/r136_symmetric/fixed_c15/curves.csv) 对 Current 的 Y/U/V/6:1:1 等权 −0.15420/−0.15506/−0.15491/−0.15440%。新增 RaceHorsesC −0.10531/−0.10804/−0.10885/−0.10609%，RA 3/15。之前两条 −0.17855% 保留。[解码](results/r136_symmetric/dec_d14a/points.csv) C 33 帧 13 点 100.870%，B 33 帧 100.445%，C 65 帧 101.271%。
