@@ -53,6 +53,16 @@ R136 双端源码 5eb497b，脚本 cf3a492。[共享实现](../../source/Lib/Com
 
 [覆盖](results/r136_symmetric/panel_c13/identity.json) 和 [条件压力测试](results/r136_symmetric/stress_fixed_c13/scenarios.csv)。两条已齐曲线等权 −0.17855%，同序列 LB R82 −0.14913%。Q15 加 SPS 预测 −0.17611%，条件误差上端 −0.16652%。放入一个 33 到 65 帧的偏移量后，区间上端 −0.14244%，仍有落后 0.00669 个百分点的可能。两个序列都贡献过拟合样本，未将此结果外推至全部序列。RA 正式 2/15、LB 正式 7/12 有完整曲线，D 不参与。[阶段负载](results/r136_symmetric/through_dec_a26c.json) 中最多三路编码加一次编译或解码，正常写端开始后最多四路编码，未见并发检查点。
 
+## 正常搜索、LB 兼容和新增 C 样本
+
+[BQMall 起点 256 QP37](results/r136_symmetric/writer_c37/identity.json) 使用正常 33 帧编码路径，带最终 CTU 统计。对 R131 的 924 个 CTU，搜索 D、R、λ 缩放和 J 逐个相同，累计 D=4481432018。写端实际价格变化 −571587/32768=−17.44345 位。按原生 k=0、1、2 分拆为 −203005、−368582、0 个 Q15 单位。[逐图](results/r136_symmetric/writer_c37/pictures.csv) · [分布](results/r136_symmetric/writer_c37/distribution.csv)。143 个 CTU 受影响，104 次改善、39 次退化、781 次相同。收尾和重归一化后对 R131 少 8 位，较 Current 少 224 位。候选逐字节等于独立回放，逐帧重建不变。此运行带统计，不能用于普通编码计时。
+
+[LB 32 帧 33 个点](results/r136_symmetric/lb_ce7/receiver.csv) 重写 R82 均匹配冻结的码流，新解码器关闭 RA 功能后 1056 帧重建与 Current 相同。这是读端和固定轨迹验证。沿用同质量下 [C/E 七条完整曲线](results/r114_budget/lb_ce7/curves.csv) 的 −0.14340%。B 类只有辅助单点。
+
+新增 [PartyScene 96 QP27](results/r136_symmetric/party27/points.csv) RA 33 帧，同质量相对 Current −3624 位，−0.17904%。在 R131 后少 55.74 个分数位，重归一化和收尾分别 −52、−12 位。该点未用于冻结 R136，未混入首批 13 点及原压力测试。PartyScene 仍缺 QP22。
+
+11:04 同一 a26c 启动标识下两路 QP22 的工具会话以 143 退出。检查锁和进程已消失，最后的采样中无打开的检查点，未见 OOM 增量。原因未确定。仅改变托管方式，以用户级、有时限的临时任务恢复原检查点，系统重启后不会自动重启任务。命令见 runs/ts_short_lanes/a26c_race22_v2.sh 和 a26c_party22_v2.sh，CPU 10 和 0，保持 840 秒周期。
+
 ## 给脚本窗口的交接单
 
 1. 目录 ts_r134 复用观察器，ts_r136 独立派生，分支 codex/ts-r85-ra-support。

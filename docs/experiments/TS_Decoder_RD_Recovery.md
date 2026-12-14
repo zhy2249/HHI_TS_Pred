@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+R136 已签收正常搜索、LB 兼容及 PartyScene 27。两路 QP22 以临时单元 ts-r136-a26c-race22 和 ts-r136-a26c-party22 恢复。先用 systemctl --user show 对应单元及 ts_short_status.py 核查。a26c_j136.sh 目前处于解码计时阶段，成功后由 enc-a26c.sh 进行普通编码交叉计时。
+
 [R137 至 R140](TS_Predictor_R137_R140_Transition.md) 使用 R136 的 303235 个真实位置，保留 R139 作受限修正的输入。R136 仍是双端验证版。
 
 R136 5eb497b 已完成 [独立接收](TS_Predictor_R136_Symmetric.md#独立接收验证)。当前最强已签收的两条 C 曲线来自 R136。不要重跑 build-d14.sh 和 verify-d14.sh。a26c_j136.sh 顺序执行普通写端和接收计时。R136 的新锚点只在 R131 已签收后用 ts_r136_report.py 加入新目录。

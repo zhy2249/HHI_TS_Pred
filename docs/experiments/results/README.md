@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- R136 [普通编码 J](r136_symmetric/writer_c37/identity.json) · [LB 兼容](r136_symmetric/lb_ce7/receiver.csv) · [PartyScene 27](r136_symmetric/party27/knots.csv)
+
 - [R137 第二票](r137_surplus/first/points.csv) · [R138 条件分解](r138_incidence/first/groups.csv) · [R139、R140 变化下界](r139_breaks/first/points.csv)
 
 - R136 [程序身份](r136_symmetric/build.json) · [C 33 帧](r136_symmetric/fixed_c13/points.csv) · [曲线](r136_symmetric/fixed_c13/curves.csv) · [B 辅测](r136_symmetric/cactus37/points.csv) · [C 65 帧](r136_symmetric/mall65/points.csv) · [条件区间](r136_symmetric/stress_fixed_c13/scenarios.csv)

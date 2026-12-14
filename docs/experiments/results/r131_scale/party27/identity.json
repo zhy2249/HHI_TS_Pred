@@ -1,0 +1,48 @@
+{
+  "receipts": {
+    "RA_PartyScene_s96_n33_q27": {
+      "82": {
+        "mirror": "de4b7d33f39cc7f109b94b2601418d572ffbacf46e2c076d3358c9186290cda1",
+        "anchor": "291761af15f4d69a9d7e8a0004e393156bae80cdaa5074596f2e99e1b4a7e311",
+        "bitstream": "e583db6bfe2caa60e7e2401b33ee74f54eec993c7b5c56a009bf0f6cb98fbd15",
+        "receiver": "0063a44952c997182da93f5a52f72310b893aeced27b8559a7423fe5d6974f92"
+      },
+      "122": {
+        "mirror": "ef80172357ea3c991bd69da1f99aea2f92320130f2305564adada269b12f1452",
+        "anchor": "291761af15f4d69a9d7e8a0004e393156bae80cdaa5074596f2e99e1b4a7e311",
+        "bitstream": "aeb085a190267407401979660db7a875f0717e9b6f0782b0c536307923d1e5cb",
+        "receiver": "ac1221c67ec55addb94d128354cea5a87f985dceab8e57ced0003f72c47445ae"
+      },
+      "123": {
+        "mirror": "7f00056b166309425593741d555bb2eabde25eb806fffe7073c2c73b96fdacee",
+        "anchor": "291761af15f4d69a9d7e8a0004e393156bae80cdaa5074596f2e99e1b4a7e311",
+        "bitstream": "d025d2058bb9f200a87fa4513b9c12f93a4531e229e8f443f6f6454fe4ab741c",
+        "receiver": "ba1457b5370e59d0d1a8be9ed6aef77c3b029ddb9c815e14fc4005b8a227adfa"
+      },
+      "126": {
+        "mirror": "7fec7e105d7fab609e59896646a1559c3aa950edb5f98fc73a8d993c9b8a51c4",
+        "anchor": "291761af15f4d69a9d7e8a0004e393156bae80cdaa5074596f2e99e1b4a7e311",
+        "bitstream": "4508fe0e5684f431513d8b4d254b87f7b4c4b7c70d394709e975504e5dba1ad2",
+        "receiver": "42b76d7343b3f91031c969ba940a6a13e9d320128ec52de55d44fe15b083604c"
+      },
+      "131": {
+        "mirror": "1f670dab6f73c7dc5358befe9158de9cf474ff9b96d71ba727c7191bb155581d",
+        "anchor": "291761af15f4d69a9d7e8a0004e393156bae80cdaa5074596f2e99e1b4a7e311",
+        "bitstream": "2a2b06af7e6c0e88595e9ab34997f2fab0aba83adb01ef6acec5f20bf3986f23",
+        "receiver": "9d240b4433f0e90fe3d735989cdaf06b78aaedc5c8f5ca96f28c3e5892de53b3",
+        "prior": "bcf95a3b1c18e3db4a945a07a78b27295d74ef471f70b0979569400a2e7b50b4",
+        "oracle": "35593525d9e0d92e92ec69ec7705cb56af8d57b7dbcc692d1ea981891a7b0d75"
+      }
+    }
+  },
+  "model": "92ace3d1dc2948bc899e8298c199e7da3f13f1f203a9c4dec9212c2a249dbff4",
+  "checked": "n=48440 changed=11344 delta=-1618041",
+  "proof": "3ddbab90cc98e32c32a02a25c54bb34d060fee232942189105631f44da6fc01d",
+  "checker": "a8c1aa37e29242e5867038e668410c05eacd6475facf4c3cd9c8b29ca8808f82",
+  "precheck": "dd90b30ce49ddc3bb8e64cc47eaf171f6b019c2fa43747ec788f0b452bbf23da",
+  "native": "3861a24d81a212d58098931f80a12e278d3b9f74d832ee941c549f5b01fefd52",
+  "mirror": "199e7312bfee32eace221b62725d7a246da40841a36a44d98502bacde4140d80",
+  "mean_abs_error_pp": 0.001796365368953362,
+  "max_abs_error_pp": 0.001796365368953362,
+  "scope": "Independent decoder on frozen Current decisions vs separate R126 arithmetic. Normal search tested only for normal=1."
+}

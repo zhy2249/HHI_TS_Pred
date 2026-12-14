@@ -1,0 +1,48 @@
+{
+  "name": "RA_BQMall_s256_n33_q37",
+  "receipts": {
+    "131": {
+      "mirror": "da14fc92507d25bdc24098f8606edd97bdbce0a0040e7676d49d9cf40caa734d",
+      "anchor": "789520575ba2fb0bddb29a17531b1fbc56b25513668a084d580a08a6ab255877",
+      "bitstream": "54b87ddf0b91e2e4bbb4900b92a7e07ecd508e8b35e12d4312281556ca49e872",
+      "receiver": "c63a08cd950f974a870d60aee641328a2e678fa9f321d6cb8f90ccabc3a71d38",
+      "normal_encoder": "a98e517e330b6efeec813f9771f51bd0e0069994024b225bf62ebfd4e5efbfa5"
+    },
+    "136": {
+      "mirror": "affba5a306bd64474235d027870d13dd51fb38790b84aab3040791620d9b6f91",
+      "anchor": "789520575ba2fb0bddb29a17531b1fbc56b25513668a084d580a08a6ab255877",
+      "bitstream": "a135d61d3a69a0239219c93c491820127e556d43346ac553aa0aaeaa182a077a",
+      "receiver": "1d9b8b7e05e596352f7a6dc10a0136d80d8fc976154cd5623c9db59c7aba6aac",
+      "normal_encoder": "afc6942828a4143269f122c05ed0fe54d6442ef2dc7396650907513785c466a2"
+    }
+  },
+  "summary": {
+    "skip0_events": 987,
+    "skip0_changed": 955,
+    "skip0_q15": -203005,
+    "skip1_events": 1319,
+    "skip1_changed": 925,
+    "skip1_q15": -368582,
+    "skip2_events": 2339,
+    "skip2_changed": 0,
+    "skip2_q15": 0,
+    "ctus": 924,
+    "search_D": 4481432018,
+    "search_R_q15": 5123573882,
+    "search_J_per_lambda": 555577.0384279076,
+    "affected": 143,
+    "wins": 104,
+    "losses": 39,
+    "ties": 781,
+    "delta_q15": -571587,
+    "delta_J_per_lambda": -17.443450927734375,
+    "bits_vs_current": -224,
+    "bits_vs_r131": -8
+  },
+  "writers": {
+    "131": "9731f34ad7b1442b00bf0fc6c5580c7287bb57a8b8250b8e28cf127acb5f9060",
+    "136": "20b31152fd52908f87174b340daed084601ea4a22e7a12de7189a005459d6444"
+  },
+  "search_equal": true,
+  "scope": "R136 minus R131 actual final CTUs, prior syntax and search equal. Timing excluded."
+}

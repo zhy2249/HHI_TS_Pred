@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R136 [BQMall 256 QP37 正常编码](results/r136_symmetric/writer_c37/identity.json) RA 33 帧，相对 Current −224 位。另增 [PartyScene QP27](results/r136_symmetric/party27/knots.csv) RA 33 帧 −0.17904%，单点。[LB 32 帧](results/r136_symmetric/lb_ce7/receiver.csv) 33 点 1056 帧与 R82 码流和重建相同。
+
 [R137](results/r137_surplus/first/points.csv)、[R138](results/r138_incidence/first/points.csv)、[R139、R140](results/r139_breaks/first/points.csv) 使用 R136 的 15 个 RA 短窗，仅为固定决策 Q15。无新增码流、耗时或 BD-Rate。
 
 R136 5eb497b 对 Current 0b22a34，[13 个 C 类 33 帧点](results/r136_symmetric/fixed_c13/knots.csv)，[分量 Y/U/V/6:1:1](results/r136_symmetric/fixed_c13/curves.csv) BQMall 256 −0.13747/−0.13743/−0.13750/−0.13747%，BasketballDrill 192 −0.21984/−0.21971/−0.21837/−0.21964%。两条等权 −0.17855%，RA 2/15。[B 类 Cactus 96 QP37](results/r136_symmetric/cactus37/knots.csv) −0.17590%、[BQMall 256 65 帧 QP37](results/r136_symmetric/mall65/knots.csv) −0.10511%，均为单点。固定决策，独立接收。
