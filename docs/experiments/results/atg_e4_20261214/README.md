@@ -17,6 +17,8 @@
 |[ablation.csv](ablation.csv) · [contributions.csv](contributions.csv)|固定表删除不同读出后的节省和按所有加入顺序均分的边际贡献，均以位计。source 和 target 交叉，不能相加|
 |[separation.csv](separation.csv)|读出投影计数，单位为候选数|
 |[retention.csv](retention.csv) · [dual.csv](dual.csv)|嵌套容量、载荷、估价上下界。含 24q15 的列需除以 24 × 32768 才是位|
+|[transfer.csv](transfer.csv) · [certificate.csv](certificate.csv)|16 条阶段曲线的分量权重、每 QP 对总 6:1:1 的贡献、负权质量和重算差，单位为百分点。has_price 为假时用实际比特差，未重建不存在的价格记录|
+|[native_replay.csv](native_replay.csv)|直接调用 HHI 两套 BinEncoder 库，对 132 个配对输入的原始与候选载荷分别比较完整字节|
 |[validation.csv](validation.csv)|已有 64、96 或 160 帧的前缀回测，含中间长度，百分数和百分点。按最长端点计算误差时同一条源记录只取一次|
 
 ## 状态和完整性
