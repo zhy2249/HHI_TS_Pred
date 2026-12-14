@@ -1,9 +1,11 @@
 # 实验文档索引
 
-这里存放项目维护的 TS predictor 实验文档。文件名和实验编号保持不变，便于沿用历史引用。
+这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
 ## 常用入口
+
+- [算术张量几何与视频编码推导（2026-12-14）](ATG_Video_Coding_Theory_20261214.md) · [HIGH 符号预测、算法及交接](ATG_Sign_Coding_20261214.md) · [数学检查与未量化样本，非 RD](results/atg_sign_20261214/README.md)
 
 - [重训练 CABAC 新基线、四组短码流与低延迟 P 解码复核（2026-12-11）](TS_Predictor_Retrained_CABAC_Anchor_20261211.md) · [逐 POC 与指纹](results/retrained_cabac_anchor_20261211.json)
 - [RE3 十组 CE、三组部分 B 及既有七组 B 更新（2026-12-09）](TS_Predictor_RE3_Results_20261209.md) · [逐点、逐 QP、补点转实测与复算](results/re3_20261209/README.md)
