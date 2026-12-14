@@ -1,0 +1,138 @@
+{
+  "source": "a692cee4c4fb0164fe53912f098a7919c8d9410c",
+  "selection": "6e771199601a170bb47f330e27846d9c4b2f64b4",
+  "checks": "b001f81bf76be1605cf963d52d606884eaa3d359",
+  "reference": "0b22a341c7b58a517e5e0b04b990b9e24abf59ad",
+  "parent_project": "931f6cba521279255a6f7d94c48d39ed52982148",
+  "parent_matches_reference_source": true,
+  "patches": {
+    "ebe9fa1": {
+      "base": "ebe9fa1c1300bdfef39165a0980312919c74a628",
+      "path": "R142-source.patch",
+      "sha256": "2580dd62e4ff45f1952b9739ea8b021fb1712299c385283a52146ce1546c52f6",
+      "applied_source_tree": "d800e9a5d5eaa48fb9552d642efc4b6631c19982"
+    },
+    "5eb497b": {
+      "base": "5eb497b28b9076a0c1ddf7d509bc986f055d7715",
+      "path": "R142-from-R136.patch",
+      "sha256": "c5163268400276cc742aaa7ad37c8a62735c33ffaebffac78e58526f6828b98e",
+      "applied_source_tree": "d800e9a5d5eaa48fb9552d642efc4b6631c19982"
+    }
+  },
+  "programs": {
+    "revision": "a692cee4c4fb0164fe53912f098a7919c8d9410c",
+    "tree": "d800e9a5d5eaa48fb9552d642efc4b6631c19982",
+    "programs": {
+      "EncoderApp": "246af46ca59a119312458f01a77b24699d6df4abbdd055fabb8a87c9f4261cec",
+      "DecoderApp": "07f640b7407be87419f5e8bd9f4e31e694bf4219750d5302f559bb01aec14809"
+    },
+    "audit": false,
+    "cmake_cache": "d6c22f0ca9ef872805172ef4c6b32a94629ecce79f31b9d1bc96715b15a36513",
+    "temporal": "f8c10342648801a8488c405d1d19e08c17c397e66c0a233b14267f9790341443",
+    "masses": "213bb13616d1c3e587573d93ad6e5ced98568a65fab3ed0fb4149f369d8fcc55",
+    "script": "46cd4f4ab16f9a04f0d6e9ce0a262468025f99c5aa0b5f5ac2743926943c4484"
+  },
+  "observed": {
+    "revision": "a692cee4c4fb0164fe53912f098a7919c8d9410c",
+    "tree": "d800e9a5d5eaa48fb9552d642efc4b6631c19982",
+    "programs": {
+      "EncoderApp": "96d8c94876ac38d356c55748ae2a62c2214887d6cddfd59062f1f5cd834572ad",
+      "DecoderApp": "07f640b7407be87419f5e8bd9f4e31e694bf4219750d5302f559bb01aec14809"
+    },
+    "audit": true,
+    "cmake_cache": "d6c22f0ca9ef872805172ef4c6b32a94629ecce79f31b9d1bc96715b15a36513",
+    "temporal": "f8c10342648801a8488c405d1d19e08c17c397e66c0a233b14267f9790341443",
+    "masses": "213bb13616d1c3e587573d93ad6e5ced98568a65fab3ed0fb4149f369d8fcc55",
+    "script": "46cd4f4ab16f9a04f0d6e9ce0a262468025f99c5aa0b5f5ac2743926943c4484"
+  },
+  "mirror": "72bd7f6dd973e43f30841e58e32d10a1d9bda47c2672ae12437271a31347eb6f",
+  "flags": "JVET_BJUT_TS_R142=1 only, RA 142, LB 82, same 8-bit field and mask",
+  "model": "04d4113ae550ad1289731943f09bddd7bdea671baeef605f7f03221069e1dde0",
+  "diagnosis": "4f929cf61a9852584bafc78be94600964c7c09a5ec81a5ca201f83266a66dcf3",
+  "fit": "024af2a9673ab70aace8c97f8ab453e0c313440cb515cbf4676c4187a6d47f68",
+  "compression": "32fe16262cedf34c9b96752721f8fb140f29f35528b3bf692158dc116aa6ea89",
+  "plan": {
+    "build-d14": {
+      "sha256": "a6047c8a8b6c1d14c461812c9e89de5243a0ecdf0a6dffb210f9a01314f28b2c",
+      "commands": [
+        "set -euC",
+        "export OPENBLAS_NUM_THREADS=1 LEAN_NUM_THREADS=1",
+        "taskset -c 10 nice -n 10 cmake -S . -B build/r142-d14 -DCMAKE_BUILD_TYPE=Release -DNX2_TOPLEVEL_OUTPUT_DIRS=OFF -DNX2_ENABLE_LINK_TIME_OPT=OFF -DCMAKE_CXX_FLAGS=-DJVET_BJUT_TS_R142=1 >runs/ts_r142/configure-d14.log 2>&1 || { tail -20 runs/ts_r142/configure-d14.log; exit 1; }",
+        "taskset -c 10 nice -n 10 cmake --build build/r142-d14 --target DecoderApp EncoderApp --parallel 1 >runs/ts_r142/build-d14.log 2>&1 || { tail -26 runs/ts_r142/build-d14.log; exit 1; }",
+        "tail -4 runs/ts_r142/build-d14.log",
+        "taskset -c 10 python3 -B scripts/ts_r85_j.py --revision a692cee4c4fb0164fe53912f098a7919c8d9410c --build build/r142-d14 --dest runs/ts_r142/native"
+      ]
+    },
+    "verify-d14": {
+      "sha256": "6a70d8343d7d8043ad90335d09072f18793be83c7bab6aef5675d858a6b29e20",
+      "commands": [
+        "set -eu",
+        "export LEAN_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1",
+        "r=docs/experiments/results/r142_mix",
+        "ref=docs/experiments/results/r114_budget/lb_ce7",
+        "w=runs/ts_r142",
+        "test -s \"$w/native/identity.json\"",
+        "if ! test -s \"$w/fixed/mirror/build.json\"; then",
+        "  taskset -c 10 nice -n 10 python3 -B scripts/ts_r142_observe.py --base build/r142-d14",
+        "fi",
+        "if ! test -s \"$w/observed_writer/identity.json\"; then",
+        "  taskset -c 10 nice -n 10 python3 -B scripts/ts_r85_j.py --revision a692cee4c4fb0164fe53912f098a7919c8d9410c --build build/r142-d14 --dest \"$w/observed_writer\" --audit --mixture",
+        "fi",
+        "taskset -c 10 python3 -B scripts/ts_r142_report.py RA_BQMall_s256_n33_q37 RA_BQMall_s256_n33_q32 RA_BQMall_s256_n33_q27 RA_BasketballDrill_s192_n33_q37 RA_PartyScene_s96_n33_q32 RA_RaceHorsesC_s128_n33_q37 RA_BQMall_s256_n33_q22 RA_RaceHorsesC_s128_n33_q32 RA_BasketballDrill_s192_n33_q32 RA_BasketballDrill_s192_n33_q27 RA_BasketballDrill_s192_n33_q22 RA_PartyScene_s96_n33_q37 RA_RaceHorsesC_s128_n33_q27 RA_PartyScene_s96_n33_q27 RA_RaceHorsesC_s128_n33_q22 --out \"$r/fixed_c15\"",
+        "taskset -c 10 python3 -B scripts/ts_r142_report.py RA_Cactus_s96_n33_q37 --out \"$r/cactus37\"",
+        "taskset -c 10 python3 -B scripts/ts_r142_report.py RA_BQMall_s256_n65_q37 --out \"$r/mall65\"",
+        "taskset -c 10 python3 -B scripts/ts_panel_gap.py --lb \"$ref\" --ra \"$r/fixed_c15\" --version 142 --out \"$r/panel_c15\"",
+        "taskset -c 10 python3 -B scripts/ts_ra_curve_sensitivity.py --short \"$r/fixed_c15\" --long \"$r/mall65\" --extra \"$r/cactus37\" --lb \"$ref\" --version 142 --out \"$r/stress_fixed_c15\""
+      ]
+    },
+    "writer-d14": {
+      "sha256": "de2b56727b5216156a0a22cba32fe6cb98084026baf34ffc0a984b84dc86395b",
+      "commands": [
+        "set -eu",
+        "export LEAN_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1",
+        "test -s runs/ts_r142/observed_writer/identity.json",
+        "test -s docs/experiments/results/r142_mix/fixed_c15/identity.json",
+        "taskset -c 10 python3 -B scripts/ts_r85_point.py candidate RA BQMall 256 33 37 --bin runs/ts_r142/observed_writer --out runs/ts_r142/points --expect-version 142",
+        "taskset -c 10 python3 -B scripts/ts_r123_j.py RA_BQMall_s256_n33_q37 --version 142 --out docs/experiments/results/r142_mix/writer_c37"
+      ]
+    },
+    "time-d14": {
+      "sha256": "ada1ccd2188eb2704d71bdb07cf57191099923795bcabbe6a5b9726778941ef2",
+      "commands": [
+        "set -eu",
+        "export LEAN_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1",
+        "r=docs/experiments/results/r142_mix",
+        "w=runs/ts_r142",
+        "test -s \"$r/fixed_c15/identity.json\"",
+        "taskset -c 10 python3 -B scripts/ts_r122_lb.py --version 142 --old /home/zhy/HHI/HHI_TS_decoder_r20 --out \"$r/lb_ce7\"",
+        "taskset -c 10 python3 -B scripts/ts_r96_time.py RA_BQMall_s256_n33_q37 RA_BQMall_s256_n33_q32 RA_BQMall_s256_n33_q27 RA_BasketballDrill_s192_n33_q37 RA_PartyScene_s96_n33_q32 RA_RaceHorsesC_s128_n33_q37 RA_BQMall_s256_n33_q22 RA_RaceHorsesC_s128_n33_q32 RA_BasketballDrill_s192_n33_q32 RA_BasketballDrill_s192_n33_q27 RA_BasketballDrill_s192_n33_q22 RA_PartyScene_s96_n33_q37 RA_RaceHorsesC_s128_n33_q27 RA_PartyScene_s96_n33_q27 RA_RaceHorsesC_s128_n33_q22 RA_Cactus_s96_n33_q37 RA_BQMall_s256_n65_q37 --version 142 --programs \"$w/native\" --work \"$w/dec_d14a\" --out \"$r/dec_d14a\"",
+        "taskset -c 10 python3 -B scripts/ts_scope_times.py \"$r/dec_d14a\" --group C --out \"$r/timed_c15_d14\"",
+        "taskset -c 10 python3 -B scripts/ts_scope_times.py \"$r/dec_d14a\" --group B --out \"$r/timed_b1_d14\"",
+        "taskset -c 10 python3 -B scripts/ts_scope_times.py \"$r/dec_d14a\" --group C --frames 65 --out \"$r/timed_c65_d14\""
+      ]
+    },
+    "enc-a26c": {
+      "sha256": "16d88caf07619f0e128799cb7277c67acee3114df08f06157f5cd86333460c6a",
+      "commands": [
+        "set -eu",
+        "export LEAN_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1",
+        "test \"$(cat /proc/sys/kernel/random/boot_id)\" = a26c1cdb-8719-4aab-b238-30841e4ed009",
+        "r=docs/experiments/results/r142_mix",
+        "w=runs/ts_r142",
+        "test -s \"$r/writer_c37/identity.json\"",
+        "test -s \"$r/timed_c65_d14/summary.json\"",
+        "for pair in enc_a26c_ab enc_a26c_ba; do",
+        "    if test \"$pair\" = enc_a26c_ab; then order=\"candidate control\"; else order=\"control candidate\"; fi",
+        "    for arm in $order; do",
+        "        extra=()",
+        "        if test \"$arm\" = candidate; then extra=(--expect-version 142); fi",
+        "        taskset -c 10 python3 -B scripts/ts_r85_point.py \"$arm\" RA BQMall 256 33 37 --bin \"$w/native\" --out \"$w/$pair\" \"${extra[@]}\"",
+        "    done",
+        "    taskset -c 10 python3 -B scripts/ts_r96_time.py RA_BQMall_s256_n33_q37 --encode --version 142 --programs \"$w/native\" --work \"$w/$pair\" --out \"$r/$pair\"",
+        "done",
+        "taskset -c 10 python3 -B scripts/ts_encoder_pairs.py 142 \"$r/enc_a26c_ab\" \"$r/enc_a26c_ba\" --out \"$r/enc_a26c_ba/combined.json\""
+      ]
+    }
+  },
+  "scope": "Use a fresh timing name on another boot. Only signed result folders indicate completed steps. Commands include pending experiments."
+}

@@ -1,0 +1,35 @@
+{
+  "checked": "pictures=63 active=148 fees=-55331 -62441 -87904 -89946",
+  "proof": "a5460e228d192a01f08b66e00c03844cff08bb7681b527380331db2cb2e1e5d2",
+  "checker": "6a70edb293433d75fbbf0a197cade9ace7fe15c2795c26bba045e980082830ee",
+  "receipts": {
+    "RA_BQMall_s256_n65_q37": {
+      "82": {
+        "mirror": "792eeef1c45c1dde3be445af0b1b8e2d8369762d0fd86dbb53e314a682c7737e",
+        "anchor": "e6f420becd9d978b22657a8252192d5516793762c10fb9f70d2ed993e0ff6044",
+        "bitstream": "0c742756bd646b0048500a9dcaf30f3ebd15095adcda9dc76ce394dccbf880e3",
+        "receiver": "955aa6fa99d24bc6d8aaa2d7fd5c16c2f20501abee601fe304e990412a56fc47"
+      },
+      "136": {
+        "mirror": "a45537e47954580dd026704996b25ba174f87f4a045b52ff7ebf8138ab0c5c13",
+        "anchor": "e6f420becd9d978b22657a8252192d5516793762c10fb9f70d2ed993e0ff6044",
+        "bitstream": "4069b380ca1ede6b555a31b044d9d513e7ada9c5fc9d98d921d32fb9b44fb250",
+        "receiver": "dbe32db77ab947595c50af56d83f65eb8c7e2dfdbdb39af91cd8943e2e65ddb3"
+      },
+      "142": {
+        "mirror": "e2d9fff412e3ba56d13416a2f38ad8724e7814c008028017ebd00abcac621d3b",
+        "anchor": "e6f420becd9d978b22657a8252192d5516793762c10fb9f70d2ed993e0ff6044",
+        "bitstream": "fc0df5e00e98fee21c17ae3fe51231f7c2e0a99c154e2582ec5b5728e0326a95",
+        "receiver": "e5ad2c0ec2373d4952fad65579a980d8b5c1ed40c173b0e68be1f1718b27c216",
+        "prior": "5af6cb004938caa43ae553cced2994a4fcbcea032ef3ebda72189a1d2b599e85",
+        "oracle": "c0ad6008a1e9c29e181f682896c71b15f86c325c4fc57e9a966bfb8f1aad94bb"
+      }
+    }
+  },
+  "precheck": "4f929cf61a9852584bafc78be94600964c7c09a5ec81a5ca201f83266a66dcf3",
+  "native": "e50ca3d1554b128dc0a6c15c472c480e60d10a7c645486caee8a4cee6d1e912b",
+  "mirror": "72bd7f6dd973e43f30841e58e32d10a1d9bda47c2672ae12437271a31347eb6f",
+  "mean_abs_error_pp": 0.001486054429086281,
+  "max_abs_error_pp": 0.001486054429086281,
+  "scope": "Independent R142 receiver on fixed Current decisions. Normal search only for normal=1."
+}

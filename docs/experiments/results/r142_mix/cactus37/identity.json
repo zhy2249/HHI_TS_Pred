@@ -1,0 +1,35 @@
+{
+  "checked": "pictures=32 active=741 fees=-330611 -381240 -422785 -435589",
+  "proof": "d092243002d7c9c74562755fef904788b2204e1b0d719181a43a5775463d09c1",
+  "checker": "6a70edb293433d75fbbf0a197cade9ace7fe15c2795c26bba045e980082830ee",
+  "receipts": {
+    "RA_Cactus_s96_n33_q37": {
+      "82": {
+        "mirror": "16af30ce934ea29c4d9223f051ae008c15c646a55f7bbdc820e10575c3068b0c",
+        "anchor": "fe9fe6ada53ddd0bece4b3c5396e6262cf2ad29071a7aa8bb4c28a993418b8c0",
+        "bitstream": "efa41a1954e80bee3200bd2c25f66a0f810a38ff0770510810acb8ddf36064d8",
+        "receiver": "bc5c2fd4270dc42ba56bc2b45508d581a03e4d3940fb8867d881ae5ee0aa82b8"
+      },
+      "136": {
+        "mirror": "4e33ccc4e245ac9415cb9c3fab448ce6854baf4b3b2148df0e43a2563134ae15",
+        "anchor": "fe9fe6ada53ddd0bece4b3c5396e6262cf2ad29071a7aa8bb4c28a993418b8c0",
+        "bitstream": "e5b2e2f736d1e26d163e61c41f8e7a952e2f62b91e1b0064a8f94fe0c9c933d8",
+        "receiver": "b86638b52495c9c73f5e066a720863ca90a05b5b2674431cf88825382a744453"
+      },
+      "142": {
+        "mirror": "d1bad11fecad613f3ec59ed147676d34b425d7c2ac366a0fd56da7c5f384fbe5",
+        "anchor": "fe9fe6ada53ddd0bece4b3c5396e6262cf2ad29071a7aa8bb4c28a993418b8c0",
+        "bitstream": "53132bd3cc0576199de3c290297eeae2f072b3c9cd4c851470d817719d6bd0a4",
+        "receiver": "6386d1ba5fc1faad6e0b2a740ce2a7f56809873ca9ef8704c6d1d27ae039a828",
+        "prior": "4095a91b8e61f67883ed084c8535c04a1f00c0a6a0c5e4e432f8ae5acf819a2e",
+        "oracle": "469b90e152fe3cea28b6c655a26dd124e9080341317692d453b6c1815896c298"
+      }
+    }
+  },
+  "precheck": "4f929cf61a9852584bafc78be94600964c7c09a5ec81a5ca201f83266a66dcf3",
+  "native": "e50ca3d1554b128dc0a6c15c472c480e60d10a7c645486caee8a4cee6d1e912b",
+  "mirror": "72bd7f6dd973e43f30841e58e32d10a1d9bda47c2672ae12437271a31347eb6f",
+  "mean_abs_error_pp": 0.003425443903289027,
+  "max_abs_error_pp": 0.003425443903289027,
+  "scope": "Independent R142 receiver on fixed Current decisions. Normal search only for normal=1."
+}

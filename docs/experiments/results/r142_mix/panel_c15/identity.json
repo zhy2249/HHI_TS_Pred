@@ -1,0 +1,81 @@
+{
+  "sources": {
+    "lb": {
+      "knots": "561862df149ee37cf0d594e8d6033322c46f9499417512199c9d0e97afaf0276",
+      "curves": "8cd0158981b0f0fe8e1f2f2f76a1cbb029177731944707a4c4821a8496be1638",
+      "evidence": "8186004c7b8f6079f196673646da20dbf6a84dce66d65b30b83c9ebd6fd2d359"
+    },
+    "ra": {
+      "knots": "561b9c73deecc1803de6bb1c004d23ced931a5c7a189e5866cbc5b5dbde7b3ee",
+      "curves": "43726d5e73bcbd205eac20349c1c898d0be7dbd63b3eef543ddad485b748dc92",
+      "evidence": "a6a61d170e6054025bfdd213e351641959250482803a0396438833eb3d175b59"
+    }
+  },
+  "checked": "completed_lb=7 completed_ra=3 conditional=true",
+  "proof": "8600e345bba82fd07bcab7518d491dd44fdc380f81a711b75cdb6fda2a4e940e",
+  "missing_lb": 5,
+  "missing_ra": 12,
+  "groups": {
+    "LB": {
+      "B": {
+        "complete_sequences": 0,
+        "total_sequences": 5,
+        "subset_weighted_pct": null,
+        "complete_mean_pct": null
+      },
+      "C": {
+        "complete_sequences": 4,
+        "total_sequences": 4,
+        "subset_weighted_pct": -0.14136340329751534,
+        "complete_mean_pct": -0.14136340329751534
+      },
+      "E": {
+        "complete_sequences": 3,
+        "total_sequences": 3,
+        "subset_weighted_pct": -0.14611178089909962,
+        "complete_mean_pct": -0.14611178089909962
+      },
+      "CE": {
+        "complete_sequences": 7,
+        "total_sequences": 7,
+        "subset_weighted_pct": -0.1433984222696229,
+        "complete_mean_pct": -0.1433984222696229
+      },
+      "BCE": {
+        "complete_sequences": 7,
+        "total_sequences": 12,
+        "subset_weighted_pct": -0.1433984222696229,
+        "complete_mean_pct": null
+      }
+    },
+    "RA": {
+      "A": {
+        "complete_sequences": 0,
+        "total_sequences": 6,
+        "subset_weighted_pct": null,
+        "complete_mean_pct": null
+      },
+      "B": {
+        "complete_sequences": 0,
+        "total_sequences": 5,
+        "subset_weighted_pct": null,
+        "complete_mean_pct": null
+      },
+      "C": {
+        "complete_sequences": 3,
+        "total_sequences": 4,
+        "subset_weighted_pct": -0.15645840771802538,
+        "complete_mean_pct": null
+      },
+      "ABC": {
+        "complete_sequences": 3,
+        "total_sequences": 15,
+        "subset_weighted_pct": -0.15645840771802538,
+        "complete_mean_pct": null
+      }
+    }
+  },
+  "excluded_d_points": 0,
+  "needed_ra_missing_mean_if_lb_mean_unchanged": -0.14013342590752226,
+  "scope": "RA A/B/C, local C primary and B supplementary. LB B/C/E, local C/E primary. D reference only. Equal sequence weights. No missing curves imputed."
+}

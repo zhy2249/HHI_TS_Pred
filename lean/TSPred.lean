@@ -133,3 +133,4 @@ public import TSPred.ForcedBreak
 public import TSPred.BorderRegret
 public import TSPred.BorderMix
 public import TSPred.BorderCompression
+public import TSPred.CurveAttribution

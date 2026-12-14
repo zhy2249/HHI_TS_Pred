@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+当前曲线最佳版本为 R142 a692cee，已签收 17 个独立解码窗口，[三条 RA 曲线](results/r142_mix/fixed_c15/curves.csv)。不重复编译和执行 verify-d14.sh。ts-r142-a26c-paired 自动按顺序处理普通写端、LB 验证、解码和编码计时。
+
 汇总可用 ts_panel_gap.py --ra-extra 追加独立 B 类目录并以 --lb-receiver 指定同版本的接收回执目录。[R136 示例](results/r136_symmetric/cohort_c15_b1/identity.json)。
 
 [R142](TS_Predictor_R141_R142_Mix.md) 源码 a692cee，脚本 b001f81。CPU 10 依次运行 runs/ts_r142/build-d14.sh、verify-d14.sh。临时单元 ts-r142-a26c-paired 在签收后执行 writer-d14.sh、time-d14.sh、enc-a26c.sh，入口 runs/ts_short_lanes/a26c_j142.sh。此前 ts-r136-a26c-party22 和 ts-r136-a26c-party65 分别负责两个补充 C 窗，先检查其状态。

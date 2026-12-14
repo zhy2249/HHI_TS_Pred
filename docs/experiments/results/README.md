@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- R142 [复现信息](r142_mix/build.json) · [RA C 33 帧](r142_mix/fixed_c15/knots.csv) · [曲线](r142_mix/fixed_c15/curves.csv) · [B 33 帧](r142_mix/cactus37/knots.csv) · [C 65 帧](r142_mix/mall65/knots.csv) · [分量归因](r142_mix/attribution_c15/effects.csv)
+
 - [R136 统一覆盖表](r136_symmetric/cohort_c15_b1/coverage.csv) 含 RA B 类辅测单点及 LB 载荷回执核验，D 不计。
 
 - [R141 风险](r141_regret/first/points.csv) · [R142 计分](r142_mix/first/points.csv) · [重写](r142_mix/wire16/points.csv) · [压缩证书](r142_mix/wire16/compressed.txt)
