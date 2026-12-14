@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R133、R134、R135 对 R131 固定决策的 [9 个 C 类 33 帧点和单列 65 帧点](results/r135_joint/c9/points.csv) 只核对 Q15 价格。没有独立 BD-Rate 和时间结果。
+
 [R131 正常编码](results/r131_scale/writer_c37/identity.json)，RA C BQMall 256 QP37，33 帧，对 Current 少 216 位，对 R126 多 8 位，924 个 CTU 搜索相同。单点无 BD-Rate。
 
 [R132 诊断](results/r132_range/first/windows.csv) 基于 R131 已签收 14 个 RA 短窗。无新增码流、无 BD-Rate。

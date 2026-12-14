@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R133 静默机会](r133_trials/c9/points.csv) · [R134 同边和交换](r134_borders/c9/points.csv) · [R135 联合求解](r135_joint/c9/points.csv) · [近似误差](r135_joint/gap/groups.csv)
+
 - R131 [普通编码逐图 J](r131_scale/writer_c37/pictures.csv) · [费用分布](r131_scale/writer_c37/distribution.csv)
 
 - R132 [逐点区间上界](r132_range/first/windows.csv) · [行表](r132_range/first/caps.csv)
