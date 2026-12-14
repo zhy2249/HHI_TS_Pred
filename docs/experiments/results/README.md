@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R136 PartyScene 320 QP37 的 65 帧事前预测](r136_symmetric/party65_prior/forecast.csv)
+
 - R136 [普通编码 J](r136_symmetric/writer_c37/identity.json) · [LB 兼容](r136_symmetric/lb_ce7/receiver.csv) · [PartyScene 27](r136_symmetric/party27/knots.csv)
 
 - [R137 第二票](r137_surplus/first/points.csv) · [R138 条件分解](r138_incidence/first/groups.csv) · [R139、R140 变化下界](r139_breaks/first/points.csv)

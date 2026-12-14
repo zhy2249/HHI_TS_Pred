@@ -9,6 +9,8 @@
 
 ## 2026-12-14 R136
 
+冻结 PartyScene 起点 320 QP37 的 [65 帧盲测预测](results/r136_symmetric/party65_prior/forecast.csv)。以起点 96 的 33 帧作源，使用既有 CheckPhaseForecast 的结构式，按第二组 POC64 为 CRA 估计 R136 对 Current −0.12166%，直接重复首组为 −0.14766%。两种条件都保留。验证按首段、第二段分组，覆盖变化和单次价格变化分别核算。由于起点也不同，不能将两段误差之差全部归给参考结构。
+
 [普通搜索与迁移](TS_Predictor_R136_Symmetric.md#正常搜索lb-兼容和新增-c-样本) R136 正常编码与固定决策逐字节相同，BQMall QP37 924 个 CTU 的搜索状态均匹配 R131，写端 −17.44345 分数位，实发 −8 位。LB 33 点兼容。新增 PartyScene QP27 对 R131 少 64 位。
 
 [独立接收](TS_Predictor_R136_Symmetric.md#独立接收验证) 共 15 个短窗 527 帧次。C 类 33 帧 13 点均较 R131 少发，两条开发序列均值 −0.17855%。未拟合的 RaceHorsesC QP27 较 R131 少 112 位。单个时长压力仍有 0.00669 个百分点落后同序列 LB 的可能。

@@ -1,0 +1,50 @@
+{
+  "source": "RA_PartyScene_s96_n33_q37",
+  "target": "RA_PartyScene_s320_n65_q37",
+  "receipts": {
+    "reference": "878fc521ac108a3922189754196c4ae4d4c1c5ed49d6867d1f482dc9b2529ce0",
+    "131": "980f65198dade04725e26839ff7d365b12cce039f944ac2bea9e4bc26dc730d2",
+    "136": "d59f5ea1df6efa73ab98eb88876ca26fbb193a2935b1e9008ec9abe57558ef07"
+  },
+  "recipe": {
+    "inputs": {
+      "/home/zhy/.codex/worktrees/ts-r85/HHI_TS_pred/scripts/HHI\u6d4b\u8bd5cfg/RAeu/cfg/encoder_randomaccess_nx2High.cfg": "405400d758d6b5c5022beb9638f6510b663cb7bccc80949861c0684eb8adf5f4",
+      "/home/zhy/.codex/worktrees/ts-r85/HHI_TS_pred/scripts/HHI\u6d4b\u8bd5cfg/RAeu/cfg/per-class/classC_randomaccess.cfg": "a622484b22a6af24c5b9623cd482393a0c46b1cb60224f3a88ca06465451cf2e",
+      "/home/zhy/.codex/worktrees/ts-r85/HHI_TS_pred/scripts/HHI\u6d4b\u8bd5cfg/RAeu/cfg/per-sequence/PartyScene.cfg": "8b26d4e761fbc6495db15ed6a9ecf04e0e89bad1ef5d17a63f57a4df951c4bc1",
+      "/home/zhy/videos/classC/PartyScene_832x480_50.yuv": "bcafc28d06a833b4ee360b609fbe999845add90cbc40776988aead08154de452"
+    },
+    "programs": {
+      "EncoderApp": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+      "DecoderApp": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603"
+    },
+    "sequence": "PartyScene",
+    "configuration": "RA",
+    "revision": "0b22a341c7b58a517e5e0b04b990b9e24abf59ad",
+    "qp": 37,
+    "flags": [
+      "-c",
+      "/home/zhy/.codex/worktrees/ts-r85/HHI_TS_pred/scripts/HHI\u6d4b\u8bd5cfg/RAeu/cfg/encoder_randomaccess_nx2High.cfg",
+      "-c",
+      "/home/zhy/.codex/worktrees/ts-r85/HHI_TS_pred/scripts/HHI\u6d4b\u8bd5cfg/RAeu/cfg/per-class/classC_randomaccess.cfg",
+      "-c",
+      "/home/zhy/.codex/worktrees/ts-r85/HHI_TS_pred/scripts/HHI\u6d4b\u8bd5cfg/RAeu/cfg/per-sequence/PartyScene.cfg",
+      "--IntraPeriod=64",
+      "-i",
+      "/home/zhy/videos/classC/PartyScene_832x480_50.yuv",
+      "-q",
+      "37",
+      "-f",
+      "N",
+      "--FrameSkip=S",
+      "--TemporalSubsampleRatio=1",
+      "--PrintHexPSNR=1",
+      "--SEIDecodedPictureHash=1",
+      "-o",
+      "/dev/null"
+    ]
+  },
+  "scope": "A different time range and duration. Prefix and second group errors include content change. No anchor or BD-Rate imputation.",
+  "lean": "forecasts=6 splits=0 verified=0",
+  "proof": "9216f3894e746d05f9236b1dc2102f96b2becfe2781a098f0050e6da43eaa83d",
+  "prediction": "9c766cc4d8d9addd85bacdb62ed8ef01700f0c66ecd46723f611e96f7c5a5e86"
+}

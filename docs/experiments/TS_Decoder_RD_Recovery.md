@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+已冻结 R136 [PartyScene 320 QP37 65 帧预测](results/r136_symmetric/party65_prior/identity.json)。空出的 CPU 4 对应 runs/ts_short_lanes/a26c_party65_v2.sh。只在参考签收后执行 ts_r136_phase.py --validate，勿覆盖预测。
+
 R136 已签收正常搜索、LB 兼容及 PartyScene 27。两路 QP22 以临时单元 ts-r136-a26c-race22 和 ts-r136-a26c-party22 恢复。先用 systemctl --user show 对应单元及 ts_short_status.py 核查。a26c_j136.sh 目前处于解码计时阶段，成功后由 enc-a26c.sh 进行普通编码交叉计时。
 
 [R137 至 R140](TS_Predictor_R137_R140_Transition.md) 使用 R136 的 303235 个真实位置，保留 R139 作受限修正的输入。R136 仍是双端验证版。

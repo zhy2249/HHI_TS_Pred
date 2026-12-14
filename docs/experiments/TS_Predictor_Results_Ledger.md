@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+[PartyScene 320 QP37 的 65 帧预测](results/r136_symmetric/party65_prior/forecast.csv) 只作事前登记，无实测或 BD-Rate。
+
 R136 [BQMall 256 QP37 正常编码](results/r136_symmetric/writer_c37/identity.json) RA 33 帧，相对 Current −224 位。另增 [PartyScene QP27](results/r136_symmetric/party27/knots.csv) RA 33 帧 −0.17904%，单点。[LB 32 帧](results/r136_symmetric/lb_ce7/receiver.csv) 33 点 1056 帧与 R82 码流和重建相同。
 
 [R137](results/r137_surplus/first/points.csv)、[R138](results/r138_incidence/first/points.csv)、[R139、R140](results/r139_breaks/first/points.csv) 使用 R136 的 15 个 RA 短窗，仅为固定决策 Q15。无新增码流、耗时或 BD-Rate。
