@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+**本阶段已完成。** 以 [R142 短窗交付](TS_Predictor_R141_R142_Mix.md#双核复测与阶段交付) 为准。下方运行队列均为历史记录，勿据此重启。当前基准 0b22a34，冻结 R82 ebe9fa1，候选源码 a692cee，分支 codex/ts-r85-ra-support。已完成 C 16 点、补充 B 1 点、独立 65 帧两点及 LB 33 点，所有本轮本地任务均已结束。重现材料见 [短窗签收清单](results/r142_mix/short_release/identity.json)。仅全帧或新证据到达时再扩展，正式均值尚未估计。
+
 LB 正常写端和解码补充时间均已签收。ts-r142-a26c-crossed 负责两个物理核对调，ts-r142-a26c-closecross 调用 ts_r142_crossed.py --reconcile 只读验收原始 wave0.json 和 wave1.json。不得覆盖任一轮回执。
 
 RaceHorsesC 37 的 R136 和 R142 普通写端均已核验。与 BQMall 37 合计两个正常搜索点。

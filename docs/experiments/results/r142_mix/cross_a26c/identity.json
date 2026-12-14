@@ -1,0 +1,54 @@
+{
+  "boot": "a26c1cdb-8719-4aab-b238-30841e4ed009",
+  "build": "e50ca3d1554b128dc0a6c15c472c480e60d10a7c645486caee8a4cee6d1e912b",
+  "streams": {
+    "control": "bae0f5c44289a4a13aabef10e83c2d9a24126d2446c1f5b4f0bdbfb14047f54e",
+    "candidate": "bec78d2ac9a04b1318390e902ee415d36b49932d18d70ae89e2f2ffee85171b2"
+  },
+  "revision": "a692cee4c4fb0164fe53912f098a7919c8d9410c",
+  "cores": [
+    8,
+    10
+  ],
+  "physical": [
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      5
+    ]
+  ],
+  "case": "RA_BQMall_s256_n33_q37",
+  "overlap": [
+    {
+      "wave": 0,
+      "paired_samples": 103,
+      "launch_skew_ms": 0.484401,
+      "paired_cpu_ratio": 100.24673243530107
+    },
+    {
+      "wave": 1,
+      "paired_samples": 105,
+      "launch_skew_ms": 0.471314,
+      "paired_cpu_ratio": 100.22310043223051
+    }
+  ],
+  "cpu_geometric_pct": 100.2349157373124,
+  "cpu_total_pct": 100.23484092072215,
+  "wall_geometric_pct": 100.22890695450528,
+  "wall_total_pct": 100.2286329921626,
+  "cpu_under_101": true,
+  "wall_under_101": true,
+  "checked": "metrics=2",
+  "proof": "08721d1dedee5cb5fbd677ac9f7b1267ea29176830d64b377a8bee623178e0d3",
+  "checker": "343d30e0a3263c5646c3bd92e6584be41b62b9979e84e295eac97ff7925157a0",
+  "waves": [
+    "1bea58d7012b921e5be0b4a85c154c4451efa378812047dd3d2da9c101e06bcd",
+    "55332ddf069d435511bcbfe80dada8b43eb841ad6bbb67ba39c2bb48ed500cbb"
+  ],
+  "reader": "5be432838cd39e527f1e1710afe631a25700d2892c6606b7fe342944870c9f9a",
+  "launcher": "4a1ad068b6f473edd71caa36a2479b5fad822b90f97a5ca9b9ce7f2c9df38cdd",
+  "scope": "Current vs R142. Two simultaneous waves, roles swapped once. Constant multiplicative wave and core effects cancel in the geometric ratio. Not a statistical confidence interval."
+}

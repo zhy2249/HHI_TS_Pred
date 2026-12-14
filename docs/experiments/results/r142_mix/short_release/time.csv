@@ -1,0 +1,6 @@
+kind,method,group,frames,windows,pairs,cpu_ratio,sequence_mean_ratio
+decoder,alternating,C,33,16,128,100.78965526469945,100.79422652855352
+decoder,alternating,C,65,2,16,100.37040696593127,100.38444455941907
+decoder,alternating,B,33,1,8,100.42292016825881,100.42292016825881
+encoder_serial,sequential_variable_load,C,33,1,2,97.90758476104016,97.90758476104016
+encoder,simultaneous_core_swap_geometric,C,33,1,2,100.2349157373124,100.2349157373124

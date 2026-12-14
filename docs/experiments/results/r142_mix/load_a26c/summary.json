@@ -1,0 +1,128 @@
+{
+  "boot": "a26c1cdb-8719-4aab-b238-30841e4ed009",
+  "samples": 1389,
+  "first_ts": 1797213702.4786568,
+  "last_ts": 1797226887.260045,
+  "min_available_mib": 16804.8,
+  "last_available_mib": 22929.7,
+  "largest_simultaneous_rss_mib": 6120.1,
+  "median_system_cpu_pct": 33.46,
+  "max_encoders": 4,
+  "max_compilers": 1,
+  "max_decoders": 2,
+  "oom_kill_delta": 0,
+  "checkpoint_requests": 26,
+  "max_image_generation_overlap": 1,
+  "max_checkpoint_including_seal": 1,
+  "unclosed_requests": 0,
+  "last_sample": 1797226887.260045,
+  "span_s": 14060.4,
+  "last_cpu_pct": 0.11,
+  "last_open_image_writers": [],
+  "last_pressure_full_10": 0.0,
+  "last_event": {
+    "ts": 1797221679.8441103,
+    "mono": 8732.84244388,
+    "phase": "end",
+    "job": "ts_r85/points/RA_PartyScene_s96_n33_q22/reference",
+    "attempt": "attempt_dh33fdim",
+    "session": "session_5mssh3ya",
+    "pid": 15324
+  },
+  "coverage_gaps_s": [
+    157.3
+  ],
+  "concurrent_histogram": [
+    {
+      "encoders": 0,
+      "decoders": 0,
+      "compilers": 0,
+      "samples": 10
+    },
+    {
+      "encoders": 0,
+      "decoders": 1,
+      "compilers": 0,
+      "samples": 16
+    },
+    {
+      "encoders": 0,
+      "decoders": 2,
+      "compilers": 0,
+      "samples": 2
+    },
+    {
+      "encoders": 1,
+      "decoders": 0,
+      "compilers": 0,
+      "samples": 25
+    },
+    {
+      "encoders": 2,
+      "decoders": 0,
+      "compilers": 0,
+      "samples": 242
+    },
+    {
+      "encoders": 2,
+      "decoders": 0,
+      "compilers": 1,
+      "samples": 2
+    },
+    {
+      "encoders": 2,
+      "decoders": 1,
+      "compilers": 0,
+      "samples": 27
+    },
+    {
+      "encoders": 2,
+      "decoders": 1,
+      "compilers": 1,
+      "samples": 4
+    },
+    {
+      "encoders": 2,
+      "decoders": 2,
+      "compilers": 0,
+      "samples": 29
+    },
+    {
+      "encoders": 3,
+      "decoders": 0,
+      "compilers": 0,
+      "samples": 113
+    },
+    {
+      "encoders": 3,
+      "decoders": 0,
+      "compilers": 1,
+      "samples": 123
+    },
+    {
+      "encoders": 3,
+      "decoders": 1,
+      "compilers": 0,
+      "samples": 282
+    },
+    {
+      "encoders": 4,
+      "decoders": 0,
+      "compilers": 0,
+      "samples": 514
+    }
+  ],
+  "peak_monitored_workers": 4,
+  "sources": {
+    "samples.jsonl": "303fd6f632335f03479819d42c033bb4e0556bf25d3d688c750c30d328eca00a",
+    "checkpoints.jsonl": "f73c73c91f5e7555d54104edf6271d874242069488249b9a158f6a1e9583292d"
+  },
+  "notes": [
+    "After the b1d5 reboot the regular checkpoint interval was changed from 900 to 840 seconds. No kernel cause established.",
+    "Two pairs of sessions exited with code 143 on the same boot. The two last QP22 cases resumed in bounded user units without changing worker counts. The sampler has an early gap.",
+    "The launcher originally searched for five path segments while the sampler kept four. The crossed encodes completed successfully. Corrected verification used the original receipts, per-process keys and the monotonic wave boundaries.",
+    "The sampler was manually ended at 13:41:32 local time after all codec workers exited. No further encoding scheduled. No inference between samples."
+  ],
+  "launch_log_sha": "fa0641e22968d97541a3237ef37ecb7633fab5ad731c73de4c69df2c844f4911",
+  "reconcile_log_sha": "49ebfbc0ecc3278068fadf6afe7df3779cb71ddbbb96795de7669b5711c3faaa"
+}

@@ -1,0 +1,3 @@
+name,none_events,none_changed,none_q15,one_events,one_changed,one_q15,two_events,two_changed,two_q15,ctus,search_D,search_R_q15,search_J_per_lambda,affected,wins,losses,ties,delta_q15,delta_J_per_lambda,bits_vs_current,bits_vs_r136
+RA_BQMall_s256_n33_q37,4556,0,0,88,88,-49878,1,1,8230,924,4481432018,5123573882,555577.0384279076,49,23,26,875,-41648,-1.27099609375,-224,0
+RA_RaceHorsesC_s128_n33_q37,13085,0,0,298,298,-156624,2,2,25142,924,12808611862,15056323341,1428371.5726632508,151,64,87,773,-131482,-4.01251220703125,-296,-40

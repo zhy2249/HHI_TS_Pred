@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- **R142 短窗交付** [身份](r142_mix/short_release/identity.json) · [分类](r142_mix/short_release/groups.csv) · [匹配 C 类](r142_mix/short_release/matched.csv) · [逐点](r142_mix/short_release/points.csv) · [J](r142_mix/short_release/normal.csv) · [时间](r142_mix/short_release/time.csv) · [交叉计时](r142_mix/cross_a26c/identity.json) · [负载](r142_mix/load_a26c/summary.json)
+
 - R142 [LB 普通编码](r142_mix/lb_normal/points.csv) · [完整 C 33 解码](r142_mix/timed_c16_a26c/sequences.csv) · [两个 65 帧点](r142_mix/timed_c65_2_a26c/sequences.csv) · [同核编码](r142_mix/enc_a26c_ba/combined.json)
 
 - R142 [RaceHorsesC 普通写端](r142_mix/writer_race37/identity.json) · [CTU 分布](r142_mix/writer_race37/distribution.csv)

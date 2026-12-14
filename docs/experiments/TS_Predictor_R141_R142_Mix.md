@@ -160,12 +160,41 @@ RaceHorsesC 128 QP37 是 C 类 R142 对 Current 收益最小的一个点，未�
 
 [CrossedTime](../../lean/TSPred/CrossedTime.lean) 对每核固定乘数和每轮固定乘数的模型证明，两轮互换后取 CPU 时间比的几何平均可消去这两类乘数。实际调度、缓存争用或其它交互仍可能引起误差。只验证给定观测是否低于 101% 的精确整数比较，不能赋予统计置信含义。脚本 ts_r142_crossed.py 与记录的原命令对齐，按每轮的单调时间戳和进程身份区分两轮，避免按四段截短的采样路径混淆角色。
 
+## 双核复测与阶段交付
+
+所有背景编解码、编译和检查点任务结束后，再按相同配置和输入执行两轮未插桩的编码与独立解码。使用物理核心 4、5，对应逻辑 CPU 8、10。先测 CPU 8 候选和 CPU 10 对照，再交换。控制码流与重训练 Current 匹配，候选码流与 R142 正常编码和固定决策匹配。
+
+| 同时启动轮次 | 候选 CPU 秒 | 对照 CPU 秒 | CPU 比 | 两路同时采样 | 启动时间差 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 968.089 | 965.706 | 100.247% | 103 | 0.484 ms |
+| 2 | 980.311 | 978.129 | 100.223% | 105 | 0.471 ms |
+
+[四次签收](results/r142_mix/cross_a26c/pairs.csv) · [交叉估计](results/r142_mix/cross_a26c/identity.json) · [整数判定](results/r142_mix/cross_a26c/exact.txt)。CPU 比的几何平均 100.234916%，总时间比 100.234841%，墙钟比几何平均 100.228907%。采用此组作为编码时间的主要依据。两轮均无其它编码、解码、检查点或编译采样重叠。程序最初按完整五段路径读取资源名，采样器只存前四段，导致四份编码已成功后负载合并报错。执行 --reconcile 时按原始时间分界、逻辑核心、进程标识和回执哈希重新关联。没有修改测量或补跑编码。该结果只代表一个序列的一个 QP。
+
+[资源记录](results/r142_mix/load_a26c/summary.json) · [按任务采样](results/r142_mix/load_a26c/tasks.csv)。a26c 启动周期共 1389 个采样，最多四个编解码或编译进程，系统 CPU 利用率中位 33.46%，最小可用内存 16804.8 MiB，任务合计驻留峰值 6120.1 MiB。26 个检查点均已签收，图像生成及封存并发峰值均为 1。采样存在约 157 秒间隙。OOM 计数没有增加。早期工具退出与启动标识变化分别记录，没有归因给内存不足。
+
+**短窗支持交付第二条路线的候选 R142。** 已测 C 类 RA 与对应 LB 的增量为 −0.018136 个百分点。R142 保持 LB R82 路径，没有追求 LB 收益增加 50%。正式 A/B/C、B/C/E 尚无全组均值，也没有全帧结果。当前不为两个收尾退化点设置特例。若后续实测偏离，先对齐脚本、码流、重建及帧内刷新位置，再分开检查新内容的命中率、分量价格和封装残差。
+
+### 本地复现入口
+
+在研究仓库根目录运行。以下示例向新目录生成报告。它们复核现存签收材料，不重复启动编码，也不覆盖原始结果。
+
+```bash
+cd lean
+lake build TSPred
+cd ..
+python3 -B scripts/ts_r142_summary.py --out runs/ts_r142/recheck-short
+python3 -B scripts/ts_r142_package.py --patches runs/ts_r142/delivery --summary runs/ts_r142/recheck-short --dst runs/ts_r142/recheck.zip
+```
+
+已交付压缩包位于 `runs/ts_r142/delivery/R142-short-window.zip`，SHA256 为 `6f889248c03a3c1c432a441554bd49787fa71480d4544d4b950215e39ddec936`。包内 23 个校验项全部通过，从签收目录独立重算并重新打包的内容逐字节一致。[分类](results/r142_mix/short_release/groups.csv) · [序列配对](results/r142_mix/short_release/matched.csv) · [逐点](results/r142_mix/short_release/points.csv) · [普通编码](results/r142_mix/short_release/normal.csv) · [计时](results/r142_mix/short_release/time.csv)。项目 Lean 构建和 93 项相关 Python 检查通过。
+
 ## 给脚本窗口的交接单
 
-1. 分支 codex/ts-r85-ra-support，运行目录 ts_r142，脚本 b001f81，源码 a692cee。
-2. 清除旧覆盖后只设 JVET_BJUT_TS_R142=1，自动继承 R136。两端一致，默认 R82 未改变。
-3. 正式参考 Current 0b22a34、LB 起点 R82 ebe9fa1，直接对照 R136 5eb497b。诊断 79cb806，投影校验及选择 6e77119。
-4. RA 33 帧优先 C、B 辅测，RA 65 帧单独登记。LB 32 帧优先 C/E。D 仅参考，全帧不执行。
-5. 复核 ts_r141_regret.py、ts_r142_mix.py、ts_r142_build.py 和 ts_r142_wire.py。双端用 ts_r142_observe.py 与 ts_r142_report.py。
-6. 核对原版逐字节、两端重建、每个计分状态、Q15 与物理分账。普通写端 ts_r123_j.py --version 142，独立计时 ts_r96_time.py --version 142。
-7. 正式表限同一窗口四个 QP，分量先算，D 不补权。诊断点与生产签收分别存入新目录。
+1. 轮次 ts_r142，分支 codex/ts-r85-ra-support，源码 a692cee，接收核对 b001f81，投影证书 6e77119。设计见本文。
+2. 对照后运行 R142，旧覆盖清空，只设 JVET_BJUT_TS_R142=1。RA 两端 compiled=1 enabled=1，LB 关闭 RA 工具、R82 mask=7。
+3. 以重训练 Current 0b22a34 为正式参考，R82 ebe9fa1 为 LB 冻结对照，R136 5eb497b 为增量对照。已有签收按指纹复用。
+4. 本地 RA 33 帧 C 16 点和 B 单点，RA 65 帧两点，LB 32 帧 33 点。序列、起点和 QP 见 [主表](results/r142_mix/cohort_c16_b1/coverage.csv) 与 [两个时段](results/r142_mix/short_release/points.csv)。完整曲线取 QP 22、27、32、37，D 只作历史参考。
+5. 使用 EncoderApp、DecoderApp。普通程序关闭统计，配对观察仅用于 J。保留码流指纹、逐帧 MD5、十六进制 PSNR 和时间顺序。
+6. 按项目脚本规范汇总，Y、U、V 各自计算后取 6:1:1。按序列等权，长度和通道分开，回传原始报告和程序指纹。
+7. 已完成授权短窗。正式范围 RA A/B/C、LB B/C/E。全帧由用户安排，未自动提交。
