@@ -27,6 +27,7 @@ from ts_r125_neighbour import evaluate
 from ts_r126_freeze import HEADER,MODE,WIRE,PREV
 from ts_r126_observe import WORK
 from ts_target_scope import role
+from ts_observer_sources import original_inputs
 
 REG=RESULTS/'r126_envelope'
 
@@ -105,8 +106,9 @@ def report(names,out):
     if len(names)!=len(set(names)):raise ValueError('duplicate case')
     native=load(WORK/'native/identity.json')
     build=load(WORK/'fixed/mirror/build.json')
-    if native['tree']!=build['tree'] or any(sha(Path(f))!=h for f,h in build['hashes'].items()):
-        raise ValueError('source or build changed')
+    if native['tree']!=build['tree']:raise ValueError('source or build changed')
+    original_inputs(build['hashes'],'3257ed1',['scripts/ts_r96_fixed.py','source/Lib/CommonLib/TsTemporal.h',
+                 'source/Lib/CommonLib/TsStrongDelta.h','source/Lib/CommonLib/TsStrongNeighbour.h'])
     receipts={};points=[];knots=[];pairs=[];pics=[];witness=[]
     with tempfile.TemporaryDirectory(dir=WORK) as tmp:
         trace=Path(tmp)/'trace'

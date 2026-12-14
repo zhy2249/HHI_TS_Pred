@@ -21,6 +21,7 @@ from ts_r129_silence import row_set
 from ts_r130_centre import update,base
 from ts_r131_scale import weights
 from ts_r131_build import WORK
+from ts_observer_sources import original_inputs
 
 SOURCE=ROOT/'docs/experiments/results'
 ARMS=('raw','pooled','centre','residual','one_quiet','any_quiet','unseen','per_quiet')
@@ -75,8 +76,9 @@ def measure(name,work,model,params,arm):
 
 def audit(names,work,out):
     if len(names)!=len(set(names)):raise ValueError('repeated window')
-    for f,h in load(work/'mirror/build.json').items():
-        if sha(Path(f))!=h:raise ValueError('observer changed')
+    original_inputs(load(work/'mirror/build.json'),'c68b269',
+        ['source/Lib/CommonLib/TsBracketOdds.h','source/Lib/CommonLib/TsExposure.h',
+         'source/Lib/DecoderLib/CABACReader.cpp','source/Lib/CommonLib/TsTemporal.h'])
     model,params=frozen()
     expected={}
     for tag in ('130_centre','131_scale'):

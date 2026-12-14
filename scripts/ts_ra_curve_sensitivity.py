@@ -115,6 +115,6 @@ def audit(short,long,extra,lowdelay,out,version):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('short','long','extra','lb','out'):p.add_argument('--'+k,type=Path,required=True)
-    p.add_argument('--version',type=int,choices=(123,126),required=True)
+    p.add_argument('--version',type=int,choices=(123,126,131),required=True)
     a=p.parse_args()
     audit(a.short.resolve(),a.long.resolve(),a.extra.resolve(),a.lb.resolve(),a.out.resolve(),a.version)

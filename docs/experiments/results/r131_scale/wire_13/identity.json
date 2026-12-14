@@ -1,0 +1,85 @@
+{
+  "training": [
+    "RA_BQMall_s256_n33_q32",
+    "RA_BasketballDrill_s192_n33_q37"
+  ],
+  "params": {
+    "raw": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pooled": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "centre": [
+      15092,
+      0,
+      0,
+      0,
+      15092,
+      0,
+      0
+    ],
+    "residual": [
+      6007,
+      0,
+      0,
+      0,
+      6007,
+      0,
+      0
+    ],
+    "one_quiet": [
+      0,
+      7148,
+      7148,
+      0,
+      0,
+      7148,
+      0
+    ],
+    "any_quiet": [
+      15092,
+      7148,
+      7148,
+      0,
+      15092,
+      7148,
+      0
+    ],
+    "unseen": [
+      7041,
+      0,
+      7041,
+      0,
+      14082,
+      7041,
+      0
+    ],
+    "per_quiet": [
+      14330,
+      7165,
+      7165,
+      0,
+      14330,
+      7165,
+      0
+    ]
+  },
+  "checked": "n=245680 charges=0 -4502455 -4640893 -5094996 -10850726 -15491619 -12563709 -15463289",
+  "proof": "6b612e47dcbdcce38b40ea771466c9615639f128da11fd9b106d3be2dbb41dfc",
+  "checker": "a09db3acdb3598b4428984ca4256378a434ae6e19c4f19fc4dc360f7a5edcab9",
+  "observer": "de9b536884f871361800dd49f0df1dd34ebbd7f2ac04c93dcfa714424218ee50",
+  "scope": "R126 fixed headers and decisions. Rewritten bytes only. Separate 33 from 65."
+}

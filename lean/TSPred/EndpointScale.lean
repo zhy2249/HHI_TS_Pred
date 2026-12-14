@@ -102,4 +102,56 @@ theorem zeroMult (c : ExposureShift.Centroid) (sites j : Nat) (hj : j<512) :
   unfold response ExposureShift.applyShift
   exact BracketOdds.identity _ _ hj (by simp [ExposureShift.odds]) (by simp [ExposureShift.odds])
 
+/-- At the same prefix and same current row the mean includes the
+    current size. Its rounded increment cannot exceed the size increment. -/
+theorem centeredOrder (c : ExposureShift.Centroid) (u v w : Nat) (p : 0<w) (h : u≤v) :
+    ExposureShift.signal (ExposureShift.add c u w) u ≤
+    ExposureShift.signal (ExposureShift.add c v w) v := by
+  by_cases cut : c.w≥2^49
+  · have a : ExposureShift.add c u w = ExposureShift.add {} u w := by simp [ExposureShift.add,cut]
+    have b : ExposureShift.add c v w = ExposureShift.add {} v w := by simp [ExposureShift.add,cut]
+    rw [a,b,ExposureShift.first _ _ p,ExposureShift.first _ _ p]
+    exact Int.le_refl _
+  let d:=c.w+w
+  have pos : 0<d := by unfold d;omega
+  have inc:=Nat.mul_le_mul_left (v-u) (show w≤d by unfold d;omega)
+  rw [Nat.sub_mul] at inc
+  have step : c.h+v*w+d/2 ≤ c.h+u*w+d/2+(v-u)*d := by omega
+  have bound : (c.h+v*w+d/2)/d ≤ (c.h+u*w+d/2+(v-u)*d)/d :=
+    Nat.div_le_div_right step
+  rw [Nat.add_mul_div_right _ _ pos] at bound
+  unfold d at bound
+  simp only [ExposureShift.add,cut,↓reduceIte,ExposureShift.signal]
+  generalize (c.h+v*w+(c.w+w)/2)/(c.w+w)=y at bound ⊢
+  generalize (c.h+u*w+(c.w+w)/2)/(c.w+w)=x at bound ⊢
+  omega
+
+theorem ratioOrder (a b c d : Nat) (p : 0<b) (q : 0<d) (ord : a*d≤c*b) :
+    a/b ≤ c/d := by
+  apply (Nat.le_div_iff_mul_le q).mpr
+  have bound:=Nat.mul_le_mul_right d (Nat.div_mul_le_self a b)
+  rw [Nat.mul_right_comm] at bound
+  exact Nat.le_of_mul_le_mul_right (Nat.le_trans bound ord) p
+
+theorem rowOrder (j : Nat) (k s t : Int) (hj : j<512) (hk : 0≤k) (h : s≤t) :
+    ExposureShift.applyShift j k s ≤ ExposureShift.applyShift j k t := by
+  have le:=Int.mul_le_mul_of_nonneg_left h hk
+  let a:=ExposureShift.odds (k*s)
+  let b:=ExposureShift.odds (k*t)
+  have up : a.up≤b.up := by unfold a b ExposureShift.odds; simp; omega
+  have down : b.down≤a.down := by unfold a b ExposureShift.odds; simp; omega
+  have pos (x : Int) : 0<BracketOdds.total (ExposureShift.odds x) j := by
+    have m:=Nat.mul_pos (show 0<(ExposureShift.odds x).down by unfold ExposureShift.odds;simp;omega)
+      (show 0<1023-2*j by omega)
+    unfold BracketOdds.total BracketOdds.no
+    omega
+  have x : BracketOdds.yes a j ≤ BracketOdds.yes b j := Nat.mul_le_mul_right _ up
+  have y : BracketOdds.no b j ≤ BracketOdds.no a j := Nat.mul_le_mul_right _ down
+  change BracketOdds.tilt a j ≤ BracketOdds.tilt b j
+  unfold BracketOdds.tilt
+  apply ratioOrder _ _ _ _ (pos _) (pos _)
+  have cross:=Nat.mul_le_mul_left 512 (Nat.mul_le_mul x y)
+  unfold BracketOdds.total
+  grind
+
 end TSPred.EndpointScale

@@ -1,0 +1,2 @@
+name,known,source,events,changed,good,bad,delta,other,one_quiet,two_quiet,renorm,flush,escape,sps,total
+RA_BQMall_s256_n65_q37,1,1d773d4edeb10f697bd7518de3aa94f3ef6137357e93a7d6a9fe95873021f231,8511,3482,1320,2162,-710626,0,-384959,-325667,-19,11,0,0,-8

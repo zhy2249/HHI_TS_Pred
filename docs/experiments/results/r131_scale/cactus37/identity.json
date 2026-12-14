@@ -1,0 +1,48 @@
+{
+  "receipts": {
+    "RA_Cactus_s96_n33_q37": {
+      "82": {
+        "mirror": "16af30ce934ea29c4d9223f051ae008c15c646a55f7bbdc820e10575c3068b0c",
+        "anchor": "fe9fe6ada53ddd0bece4b3c5396e6262cf2ad29071a7aa8bb4c28a993418b8c0",
+        "bitstream": "efa41a1954e80bee3200bd2c25f66a0f810a38ff0770510810acb8ddf36064d8",
+        "receiver": "bc5c2fd4270dc42ba56bc2b45508d581a03e4d3940fb8867d881ae5ee0aa82b8"
+      },
+      "122": {
+        "mirror": "105f4c25eb1cc41327e08a5c2c44f7af84d5523a387647dd657729d783f4b590",
+        "anchor": "fe9fe6ada53ddd0bece4b3c5396e6262cf2ad29071a7aa8bb4c28a993418b8c0",
+        "bitstream": "d057d13c928b525a4fbb99b2f647fe5a6fef79b0f82bfa1046f774547ac6e038",
+        "receiver": "251779ad06166d2c0ca5fc268d1ee1a73754466e7f569cb0f16588c926b12ad5"
+      },
+      "123": {
+        "mirror": "1735e3a2f238f5a23142f6102dbb4dcc4dc312386090bf1a1d8dad93dadd0e6e",
+        "anchor": "fe9fe6ada53ddd0bece4b3c5396e6262cf2ad29071a7aa8bb4c28a993418b8c0",
+        "bitstream": "3e448dca7d9b9d099dcf67fc0cec1365b0dd99d736b18373eb5713ea24afc974",
+        "receiver": "5b9723094a26b4c11ba1fa4b0339637d1135993e878b2f1e0d284801b8adfc23"
+      },
+      "126": {
+        "mirror": "7d854396c36de9ba31d2d1fe14a91b4d91f372d1f304844e5ee1f9379e9fb890",
+        "anchor": "fe9fe6ada53ddd0bece4b3c5396e6262cf2ad29071a7aa8bb4c28a993418b8c0",
+        "bitstream": "7fa17645855bd7b728f8dc9acdf7060f8ab223b8167d116738be78072252c2c9",
+        "receiver": "f813f3bf7046e71dd942b3c31aa62a6405629e55805df329385eb3c0abc58fea"
+      },
+      "131": {
+        "mirror": "0c35c07301d8109e601fa47379b852ed51485d6893bdfdfbbe64bbcca1655fa3",
+        "anchor": "fe9fe6ada53ddd0bece4b3c5396e6262cf2ad29071a7aa8bb4c28a993418b8c0",
+        "bitstream": "879a3bf624e1532691232a5363c33341a5a31c7cd4d3a5714296057983e94f32",
+        "receiver": "487054a16d5f9f086073bbaf9fe2ccfa0e99c54586858ed4ca80475780776969",
+        "prior": "c312a7a216f8c9c5a6aac70bbf83f82cf63206a2e92c9a9dd0e5ce3987f6f5e9",
+        "oracle": "26c8d71e49f9f903ad3e0b7142ddd52ee81ccead3a261fdac32cd3fe3a7a4701"
+      }
+    }
+  },
+  "model": "92ace3d1dc2948bc899e8298c199e7da3f13f1f203a9c4dec9212c2a249dbff4",
+  "checked": "n=23049 changed=7913 delta=-1468878",
+  "proof": "a94b8edea05585de9b31dc5fc503399ab97ed962e71bd8416d0fcf0fc97ae124",
+  "checker": "a8c1aa37e29242e5867038e668410c05eacd6475facf4c3cd9c8b29ca8808f82",
+  "precheck": "dd90b30ce49ddc3bb8e64cc47eaf171f6b019c2fa43747ec788f0b452bbf23da",
+  "native": "3861a24d81a212d58098931f80a12e278d3b9f74d832ee941c549f5b01fefd52",
+  "mirror": "199e7312bfee32eace221b62725d7a246da40841a36a44d98502bacde4140d80",
+  "mean_abs_error_pp": 0.0009291513903658954,
+  "max_abs_error_pp": 0.0009291513903658954,
+  "scope": "Independent decoder on frozen Current decisions vs separate R126 arithmetic. Normal search tested only for normal=1."
+}

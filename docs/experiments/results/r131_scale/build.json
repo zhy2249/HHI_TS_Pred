@@ -1,0 +1,111 @@
+{
+  "revision": "65e17ae4e7ddcc3b8dd0748c1d4d01dadc8d5872",
+  "patches": {
+    "ebe9fa1": {
+      "base": "ebe9fa1c1300bdfef39165a0980312919c74a628",
+      "path": "R131-source.patch",
+      "sha256": "b5b24b5da374bf886ff2ce2b3c4fedc9b1b2423b194f84738034e70f45ff5e87",
+      "tree": "9be47de53fb4cc8847eaa315f813aed16cdeea00",
+      "files": [
+        "source/Lib/CommonLib/ContextModelling.h",
+        "source/Lib/CommonLib/SequenceParameterSet.h",
+        "source/Lib/CommonLib/TsBracketHistory.h",
+        "source/Lib/CommonLib/TsBracketMass.h",
+        "source/Lib/CommonLib/TsBracketOdds.h",
+        "source/Lib/CommonLib/TsCausalGate.h",
+        "source/Lib/CommonLib/TsExposure.h",
+        "source/Lib/CommonLib/TsGroupOdds.h",
+        "source/Lib/CommonLib/TsPrefixScore.h",
+        "source/Lib/CommonLib/TsRankBounds.h",
+        "source/Lib/CommonLib/TsStrongDelta.h",
+        "source/Lib/CommonLib/TsStrongNeighbour.h",
+        "source/Lib/CommonLib/TsSuffixOdds.h",
+        "source/Lib/CommonLib/TsTemporal.h",
+        "source/Lib/CommonLib/TsTemporalEvidence.h",
+        "source/Lib/CommonLib/TsTemporalHistory.h",
+        "source/Lib/CommonLib/TsTemporalOnline.h",
+        "source/Lib/CommonLib/TypeDef.h",
+        "source/Lib/DecoderLib/CABACReader.cpp",
+        "source/Lib/DecoderLib/DecSlice.cpp",
+        "source/Lib/DecoderLib/DecSlice.h",
+        "source/Lib/DecoderLib/VLCReader.cpp",
+        "source/Lib/EncoderLib/CABACWriter.cpp",
+        "source/Lib/EncoderLib/EncLib.cpp",
+        "source/Lib/EncoderLib/EncSlice.cpp",
+        "source/Lib/EncoderLib/EncSlice.h",
+        "source/Lib/EncoderLib/VLCWriter.cpp"
+      ]
+    },
+    "de2720b": {
+      "base": "de2720b49aa1cbfd1c1f3ceca830d9eab21bbfad",
+      "path": "R131-from-R126.patch",
+      "sha256": "729e5d57bb10d90961a8282fb8f06dff854a1250c07b5883fa44c779e92df6c1",
+      "tree": "9be47de53fb4cc8847eaa315f813aed16cdeea00",
+      "files": [
+        "source/Lib/CommonLib/SequenceParameterSet.h",
+        "source/Lib/CommonLib/TsBracketOdds.h",
+        "source/Lib/CommonLib/TsTemporal.h",
+        "source/Lib/CommonLib/TsTemporalHistory.h",
+        "source/Lib/CommonLib/TypeDef.h",
+        "source/Lib/DecoderLib/VLCReader.cpp",
+        "source/Lib/EncoderLib/EncLib.cpp"
+      ]
+    }
+  },
+  "native": {
+    "revision": "65e17ae4e7ddcc3b8dd0748c1d4d01dadc8d5872",
+    "tree": "9be47de53fb4cc8847eaa315f813aed16cdeea00",
+    "programs": {
+      "EncoderApp": "a73a7b86924451a320d066595f41380e892c35ebbf32d58a2f93311394e0188b",
+      "DecoderApp": "6c5346b1ea15adf0dd000861d81213b36fdf287ea643526de7a97bdaa993f784"
+    },
+    "audit": false,
+    "cmake_cache": "418bb3d2f30ea719f91945e3d60b10966e1d91869cbfefa19c47c7e7538d6ed0",
+    "temporal": "5ab4370399352179474b41d1ede4fb3c6d4935a123990363492388e4a37e310b",
+    "masses": "213bb13616d1c3e587573d93ad6e5ced98568a65fab3ed0fb4149f369d8fcc55",
+    "script": "0bd376df44ccff4d44f213144b2fbc546f3460509076c6d3447703fd9b1e9027"
+  },
+  "observed_writer": {
+    "revision": "65e17ae4e7ddcc3b8dd0748c1d4d01dadc8d5872",
+    "tree": "9be47de53fb4cc8847eaa315f813aed16cdeea00",
+    "programs": {
+      "EncoderApp": "0e85246844ae56527886c0a6baf18825fcb8cd08b157835b150c21f348f90345",
+      "DecoderApp": "6c5346b1ea15adf0dd000861d81213b36fdf287ea643526de7a97bdaa993f784"
+    },
+    "audit": true,
+    "cmake_cache": "418bb3d2f30ea719f91945e3d60b10966e1d91869cbfefa19c47c7e7538d6ed0",
+    "temporal": "5ab4370399352179474b41d1ede4fb3c6d4935a123990363492388e4a37e310b",
+    "masses": "213bb13616d1c3e587573d93ad6e5ced98568a65fab3ed0fb4149f369d8fcc55",
+    "script": "0bd376df44ccff4d44f213144b2fbc546f3460509076c6d3447703fd9b1e9027"
+  },
+  "mirror": "385676751a0a09a6f05970bce4181603c0de51e21001910deb25eba60e4a1668",
+  "source": "199e7312bfee32eace221b62725d7a246da40841a36a44d98502bacde4140d80",
+  "commands": [
+    "taskset -c 6 nice -n 10 cmake -S . -B build/r131-d14 -DCMAKE_BUILD_TYPE=Release -DNX2_TOPLEVEL_OUTPUT_DIRS=OFF -DNX2_ENABLE_LINK_TIME_OPT=OFF -DCMAKE_CXX_FLAGS=-DJVET_BJUT_TS_R131=1 >runs/ts_r131/configure-d14.log 2>&1 || { tail -20 runs/ts_r131/configure-d14.log; exit 1; }",
+    "taskset -c 6 nice -n 10 cmake --build build/r131-d14 --target DecoderApp EncoderApp --parallel 1 >runs/ts_r131/build-d14.log 2>&1 || { tail -26 runs/ts_r131/build-d14.log; exit 1; }",
+    "taskset -c 6 python3 -B scripts/ts_r85_j.py --revision 65e17ae4e7ddcc3b8dd0748c1d4d01dadc8d5872 --build build/r131-d14 --dest runs/ts_r131/native",
+    "taskset -c 6 nice -n 10 python3 -B scripts/ts_r131_observe.py --base build/r131-d14",
+    "taskset -c 6 nice -n 10 python3 -B scripts/ts_r85_j.py --revision 65e17ae4e7ddcc3b8dd0748c1d4d01dadc8d5872 --build build/r131-d14 --dest runs/ts_r131/observed_writer --audit --scale",
+    "taskset -c 6 python3 -B scripts/ts_r131_report.py RA_BQMall_s256_n33_q37 RA_BQMall_s256_n33_q32 RA_BQMall_s256_n33_q27 RA_BasketballDrill_s192_n33_q37 RA_PartyScene_s96_n33_q32 RA_RaceHorsesC_s128_n33_q37 RA_BQMall_s256_n33_q22 RA_RaceHorsesC_s128_n33_q32 RA_BasketballDrill_s192_n33_q32 RA_BasketballDrill_s192_n33_q27 RA_BasketballDrill_s192_n33_q22 RA_PartyScene_s96_n33_q37 --out docs/experiments/results/r131_scale/fixed_c12",
+    "taskset -c 6 python3 -B scripts/ts_panel_gap.py --lb docs/experiments/results/r114_budget/lb_ce7 --ra docs/experiments/results/r131_scale/fixed_c12 --version 131 --out docs/experiments/results/r131_scale/panel_c12",
+    "taskset -c 6 python3 -B scripts/ts_r131_report.py RA_Cactus_s96_n33_q37 --out docs/experiments/results/r131_scale/cactus37",
+    "taskset -c 6 python3 -B scripts/ts_r131_report.py RA_BQMall_s256_n65_q37 --out docs/experiments/results/r131_scale/mall65",
+    "taskset -c 6 python3 -B scripts/ts_ra_curve_sensitivity.py --short docs/experiments/results/r131_scale/fixed_c12 --long docs/experiments/results/r131_scale/mall65 --extra docs/experiments/results/r131_scale/cactus37 --lb docs/experiments/results/r114_budget/lb_ce7 --version 131 --out docs/experiments/results/r131_scale/stress_fixed_c12",
+    "taskset -c 8 python3 -B scripts/ts_r85_point.py candidate RA BQMall 256 33 37 --bin runs/ts_r131/observed_writer --out runs/ts_r131/points --expect-version 131",
+    "taskset -c 8 python3 -B scripts/ts_r123_j.py RA_BQMall_s256_n33_q37 --version 131 --out docs/experiments/results/r131_scale/writer_c37"
+  ],
+  "lean": {
+    "SilentExposure": "6e4a26df45d401e6d2782f316bf77a414cada447d0e41c5b0571925eaec2bf31",
+    "SilentCentre": "ff57a83c324702f5341d3f4f325eaf48e69a2b5ffc05012ee7e98aef41df34e2",
+    "EndpointScale": "435c0f1420f576287754adb07466defdfb93947b856e7904c964cceb38ad683c"
+  },
+  "checker": "a8c1aa37e29242e5867038e668410c05eacd6475facf4c3cd9c8b29ca8808f82",
+  "selection": "c68b269485a742af771a81eb167b2e106f1b8672",
+  "coefficients": [
+    286075708306048,
+    171474322755519209472,
+    7165
+  ],
+  "diagnostics": "dd90b30ce49ddc3bb8e64cc47eaf171f6b019c2fa43747ec788f0b452bbf23da",
+  "mode": "R131 per_quiet. Enable JVET_BJUT_TS_R131=1 only. No additional overrides. SPS 131 on RA, SPS 82 on LB."
+}

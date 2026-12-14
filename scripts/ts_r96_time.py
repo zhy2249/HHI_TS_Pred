@@ -91,7 +91,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('names',nargs='+')
     p.add_argument('--programs',type=Path,default=ROOT/'runs/ts_r95/native')
-    p.add_argument('--version',type=int,default=92,choices=(92,100,102,109,114,122,123,126))
+    p.add_argument('--version',type=int,default=92,choices=(92,100,102,109,114,122,123,126,131))
     p.add_argument('--work',required=True,type=Path)
     p.add_argument('--out',required=True,type=Path)
     p.add_argument('--encode',action='store_true',help='verify prior normal ts_r85_point receipts')

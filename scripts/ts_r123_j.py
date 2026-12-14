@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reconcile consecutive R122/R123 or R123/R126 selected CTU prices, RD searches and actual packets."""
+"""Reconcile consecutive R122 through R131 selected CTU prices, RD searches and actual packets."""
 import argparse
 from collections import Counter
 import json
@@ -17,10 +17,10 @@ from ts_r123_report import WORK,R122
 
 
 def run(name,out,version=123):
-    old=122 if version==123 else 123
+    old={123:122,126:123,131:126}[version]
     newer=WORK.parent/f'ts_r{version}'
     older=WORK.parent/f'ts_r{old}'
-    labels=('cb','cr0','cr1') if version==123 else ('intra_pb','other_pb','I')
+    labels={123:('cb','cr0','cr1'),126:('intra_pb','other_pb','I'),131:('other','one_quiet','two_quiet')}[version]
     receipts={};states={};programs={};packets={}
     for v,root in ((old,older),(version,newer)):
         binary=load(root/'observed_writer/identity.json')
@@ -31,7 +31,8 @@ def run(name,out,version=123):
         states[v]=logs(folder)
         for tag in ('R109_FINAL','R114_FINAL','R122_FINAL'):
             states[v][tag]=fields(folder,tag)
-        if version==126:states[v]['R123_FINAL']=fields(folder,'R123_FINAL')
+        if version>=126:states[v]['R123_FINAL']=fields(folder,'R123_FINAL')
+        if version>=131:states[v]['R126_FINAL']=fields(folder,'R126_FINAL')
         programs[v]=sha(root/'observed_writer/identity.json')
         packets[v]=read_packets(root,v,name)
     if states[old]!=states[version]:raise ValueError('earlier syntax or selected search changed')
@@ -82,7 +83,7 @@ def run(name,out,version=123):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('name')
-    p.add_argument('--version',choices=(123,126),type=int,default=123)
+    p.add_argument('--version',choices=(123,126,131),type=int,default=123)
     p.add_argument('--out',type=Path,required=True)
     a=p.parse_args()
     run(a.name,a.out,a.version)
