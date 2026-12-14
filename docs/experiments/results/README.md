@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R133 至 R135 固定 R131 头的算术重写](r135_joint/wire14/points.csv)
+
 - R136 [分窗价格](r136_symmetric/c9/points.csv) · [等价检查](r136_symmetric/c9/identity.json)
 
 - R131 [解码配对](r131_scale/dec_d14a/points.csv) · [C 33 帧](r131_scale/timed_c12_d14/sequences.csv) · [B 33 帧](r131_scale/timed_b1_d14/sequences.csv) · [C 65 帧](r131_scale/timed_c65_d14/sequences.csv) · [LB 兼容](r131_scale/lb_ce7/receiver.csv)

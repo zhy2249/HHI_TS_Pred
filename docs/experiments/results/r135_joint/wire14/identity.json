@@ -1,0 +1,16 @@
+{
+  "checked": "n=261181 charges=0 -6878910 -11194741 -6983985 -11547380 -16984444 -16166261",
+  "proof": "18a29cef93ab6d324015354ff1c48bc7f114b165a3e81c3be6b4a2758110f1e4",
+  "checker": "179ccf54cefb96cb2e14bd58294a88a0b01219d61f064b753c31e8a57782ac3f",
+  "lean": "ada1fe9549b170d46c8273077ef73eecc2d967d97916041dc92d110eb0f4c9fd",
+  "source": "f3b13fafb785d812c9c9059f2413a1ba8d78ae8a1e4cc31b46be79bcd388c287",
+  "mirror": "e0ebb0b881bc99aebca940ce8b7a4fddd657bfd1cc653b87f35fd5d5ade3ad91",
+  "arms": [
+    "raw",
+    "trials",
+    "along",
+    "sum",
+    "joint"
+  ],
+  "scope": "Fixed R131 header, decision and reconstruction. Arithmetic replay only, no independent candidate decode."
+}
