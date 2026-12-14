@@ -1,0 +1,33 @@
+{
+  "base": "ebe9fa1c1300bdfef39165a0980312919c74a628",
+  "source": "a692cee4c4fb0164fe53912f098a7919c8d9410c",
+  "tree": "d800e9a5d5eaa48fb9552d642efc4b6631c19982",
+  "tracked_files": 410,
+  "switch": "source/Lib/CommonLib/TypeDef.h",
+  "definition": "JVET_BJUT_TS_R142 1",
+  "header": "796a2896f9d271c7260a642022ac63daa317174cf6df7fac28a9c92b42d3846d",
+  "targets": [
+    "EncoderApp",
+    "DecoderApp"
+  ],
+  "commands": [
+    "cmake -S . -B build",
+    "cmake --build build --target DecoderApp EncoderApp --parallel 1"
+  ],
+  "programs": {
+    "EncoderApp": "b5f2c2d9bdde9bedb3e186fd613b5c10743180b187686f448094d24a9a9be081",
+    "DecoderApp": "1b4ab021c1e4bc126e776fc035c9b299f8d11708db7114fd701deb37c3cec7c9"
+  },
+  "cmake_cache": "ad195a52cded093cbadabb30e7ead8b821b83a56ea470133cf25a58eee4871ae",
+  "compile": "40ab4d557ecfc290df979faeb0203f9721c78a12d6ae06fedbdcefe265e27bc1",
+  "flags": "CXX_FLAGS = -O3 -DNDEBUG -flto -fno-fat-lto-objects -fPIC -msse4.1 -Wall -Wno-unused-function -Wno-sign-compare -fdiagnostics-show-option -Wno-ignored-attributes -Werror -std=gnu++17",
+  "logs": "macro_qa_mw5s7ll2",
+  "window_count": 52,
+  "picture_count": 1747,
+  "normal": "RA_BQMall_s256_n33_q37",
+  "reference": "855bf013d05361b257c0694a79cdfbd87d000c4248e36e3fa94ae57ccab3fd40",
+  "bitstream": "bec78d2ac9a04b1318390e902ee415d36b49932d18d70ae89e2f2ffee85171b2",
+  "encoder": "701376904804aebb0e53ef8f7a2c583a9ae57f4ed3ec775967c800d1ef899cf3",
+  "decoder": "01e9e95413dd9f8f7417e2fffb28ffcc293012bda0d21946ad6ae1d211e0dbf6",
+  "scope": "Macro-only default build compatibility. Timings excluded."
+}

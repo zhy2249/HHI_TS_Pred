@@ -138,6 +138,12 @@ cmake --build build --target DecoderApp EncoderApp --parallel 1
 
 使用干净环境，尤其不要遗留 TS_R82_MODE=7。该显式值会选择原 R82。在当前默认编译依赖下，正常 RA 应出现 `TS R142 encoder compiled=1 enabled=1`，LB 应为 `enabled=0` 并保持 R82 mask=7。测试同程序的关闭对照时使用 TS_R82_MODE=0，已测对照需匹配重训练 Current 的码流。实验的参考程序本身仍以 0b22a34 登记身份为准。
 
+### 默认构建复核
+
+从 R82 的 Git 内容在独立目录导出构建输入，应用 R142 的纯源码改动。逐文件核对 410 个受控源码后，仅把 TypeDef.h 的 JVET_BJUT_TS_R142 定义改为 1。重新生成的目录与已启用补丁具有相同的源树。默认 CMake 采用 Release 和 LTO，缓存中 CMAKE_CXX_FLAGS 为空，编译器命令没有额外实验宏。编译器串行执行链接时优化。使用 [ts_r142_macro.py](../../scripts/ts_r142_macro.py) 的 prepare 与 verify 分别生成新目录和核验结果，verify 之前在新目录执行上面的两行命令。
+
+默认程序对 [52 个码流](results/r142_mix/macro/receiver.csv) 的 1747 帧次进行独立解码，匹配签收重建。包括 RA 的 19 个 R142 码流和 LB 的 33 个 R82 码流。额外正常编码 BQMall 256 QP37 33 帧，码流、逐帧 MD5、位数和十六进制 PSNR 均与普通搜索计费版一致。[程序和表格指纹](results/r142_mix/macro/identity.json)。该构建仅用于核对默认入口，不混入同构建计时结果。
+
 ## 给脚本窗口的交接单
 
 1. 分支 codex/ts-r85-ra-support，运行目录 ts_r142，脚本 b001f81，源码 a692cee。

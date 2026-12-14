@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- R142 [单宏默认构建](r142_mix/macro/identity.json) · [52 个回读结果](r142_mix/macro/receiver.csv)
+
 - R142 [两个基础版本的增量补丁指纹](r142_mix/enabled_patches.json) · [编码首对](r142_mix/enc_a26c_ab/points.csv)
 
 - R136 [C 33 帧全表](r136_symmetric/timed_c16_a26c/sequences.csv) · [C 65 帧两点](r136_symmetric/timed_c65_2_a26c/sequences.csv) · [编码正反序](r136_symmetric/enc_a26c_ba/combined.json)

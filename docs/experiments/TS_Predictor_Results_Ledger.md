@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R142 [单宏默认构建验证](results/r142_mix/macro/identity.json) 52 个短窗，1747 帧次回读一致，1 个 RA 33 帧写端字节一致。未新增 BD-Rate 或计时样本。
+
 R142 [普通编码首对](results/r142_mix/enc_a26c_ab/points.csv) BQMall 起点 256 QP37 RA 33 帧，CPU 比 99.965%，反序待签收。
 
 R136 [16 个 C 类点](results/r136_symmetric/timed_c16_a26c/sequences.csv)，RA 33 帧解码 CPU 100.945%，[65 帧两点](results/r136_symmetric/timed_c65_2_a26c/sequences.csv) 100.541%。[普通编码](results/r136_symmetric/enc_a26c_ba/combined.json) BQMall 256 QP37 两对 99.418%。
