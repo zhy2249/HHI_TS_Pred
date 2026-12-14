@@ -40,6 +40,9 @@
 #if JVET_BJUT_TS_R126
 #include "TsStrongNeighbour.h"
 #endif
+#if JVET_BJUT_TS_R136
+#include "TsBorderOdds.h"
+#endif
 #if (JVET_BJUT_TS_R74_IMPL & 1)
 #include "TsSupportWords.h"
 #endif
@@ -474,6 +477,10 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
     constexpr int multiplicity[7] = {2,1,1,0,2,1,0};
     row = TsExposure::shifted(state.endpoint[endpoint], row, 64 * logArea, slope * multiplicity[endpoint]);
   }
+#endif
+#if JVET_BJUT_TS_R136
+  if (active.cs->sps->m_tsRaVersion >= 136)
+    row = TsBorderOdds::select(row, id - Ctx::SkipFlag.Offset, state, region);
 #endif
   const unsigned value=emitRow(ctx,id,raw,row,emit);
 #if JVET_BJUT_TS_R114
