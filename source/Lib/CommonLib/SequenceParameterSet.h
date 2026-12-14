@@ -257,25 +257,31 @@ struct SPS
 #if JVET_BJUT_TS_R52
   bool m_tsTerminalSign {false};
 #endif
+#if JVET_BJUT_TS_R82
+  // Both endpoints use the compiled profile for every GOP. The SPS carries
+  // an identity check only and cannot change the tools in this build.
+  static constexpr unsigned tsProfileVersion =
+    JVET_BJUT_TS_R142 ? 142 : JVET_BJUT_TS_R136 ? 136 : JVET_BJUT_TS_R131 ? 131 : JVET_BJUT_TS_R126 ? 126 :
+    JVET_BJUT_TS_R123 ? 123 : JVET_BJUT_TS_R122 ? 122 : JVET_BJUT_TS_R114 ? 114 : JVET_BJUT_TS_R109 ? 109 :
+    JVET_BJUT_TS_R102 ? 102 : JVET_BJUT_TS_R100 ? 100 : JVET_BJUT_TS_R92 ? 92 : JVET_BJUT_TS_R89 ? 89 :
+    JVET_BJUT_TS_R87 ? 87 : JVET_BJUT_TS_R86 ? 86 : JVET_BJUT_TS_R85 ? 85 : 82;
+  static constexpr uint8_t m_tsTemporalMask = 7;
+  static constexpr uint8_t m_tsSignMarginMask = 3;
+  static constexpr bool m_tsOnlineSkip = true;
+  static constexpr bool m_tsTwoReferenceSkip = true;
+#if JVET_BJUT_TS_R72
+  static constexpr bool m_tsRelativeSign = false;
+#if JVET_BJUT_TS_R79
+  static constexpr bool m_tsPictureSignChoice = false;
+#endif
+#endif
+  // R102 substitutes a midpoint for R100. R109 and later use the full correction.
+  static constexpr bool tsRaEnabled(unsigned v) { return v == 102 ? tsProfileVersion == 102 : tsProfileVersion >= v; }
+#else
 #if JVET_BJUT_TS_R66
   uint8_t                     m_tsTemporalMask { 0 };
 #if JVET_BJUT_TS_R69
   bool                        m_tsOnlineSkip { false };
-#if JVET_BJUT_TS_R82
-  bool                        m_tsTwoReferenceSkip { false };
-#if JVET_BJUT_TS_R85
-  // R102 substitutes the midpoint for R100's full correction. R109 uses
-  // the full correction. Zero retains all pre-R85 semantics.
-  uint8_t                     m_tsRaVersion { 0 };
-  static constexpr unsigned   tsRaMaxVersion =
-    JVET_BJUT_TS_R142 ? 142 : JVET_BJUT_TS_R136 ? 136 : JVET_BJUT_TS_R131 ? 131 : JVET_BJUT_TS_R126 ? 126 :
-    JVET_BJUT_TS_R123 ? 123 : JVET_BJUT_TS_R122 ? 122 :
-    JVET_BJUT_TS_R114 ? 114 : JVET_BJUT_TS_R109 ? 109 :
-    JVET_BJUT_TS_R102 ? 102 : JVET_BJUT_TS_R100 ? 100 :
-    JVET_BJUT_TS_R92 ? 92 : JVET_BJUT_TS_R89 ? 89 : JVET_BJUT_TS_R87 ? 87 : JVET_BJUT_TS_R86 ? 86 : 85;
-  bool tsRaEnabled(unsigned v) const { return v == 102 ? m_tsRaVersion == 102 : m_tsRaVersion >= v; }
-#endif
-#endif
 #if JVET_BJUT_TS_R72
   bool                        m_tsRelativeSign { false };
 #if JVET_BJUT_TS_R79
@@ -286,6 +292,7 @@ struct SPS
 #endif
 #if JVET_BJUT_TS_R48
   uint8_t                     m_tsSignMarginMask { 0 };
+#endif
 #endif
 #if JVET_BJUT_TS_R24_MODE
   uint8_t                     m_tsSupportMask { 0 };

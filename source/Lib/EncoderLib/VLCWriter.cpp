@@ -1725,6 +1725,10 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
         {
 #if JVET_BJUT_TS_R48
         case SPS_EXT__TS_SIGN_MARGIN:
+#if JVET_BJUT_TS_R82
+          xWriteCode(SPS::tsProfileVersion, 8, "ts_temporal_version");
+          xWriteCode(SPS::m_tsTemporalMask, 3, "ts_temporal_tools");
+#else
 #if JVET_BJUT_TS_R66
           if(pcSPS->m_tsTemporalMask){
             unsigned version=66;
@@ -1736,12 +1740,6 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
             if(pcSPS->m_tsPictureSignChoice)version=79;
 #endif
 #endif
-#if JVET_BJUT_TS_R82
-            if(pcSPS->m_tsTwoReferenceSkip)version=82;
-#if JVET_BJUT_TS_R85
-            if(pcSPS->m_tsRaVersion)version=pcSPS->m_tsRaVersion;
-#endif
-#endif
 #endif
             xWriteCode(version,8,"ts_temporal_version");
             xWriteCode(pcSPS->m_tsTemporalMask,3,"ts_temporal_tools");
@@ -1750,6 +1748,7 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
 #endif
           xWriteCode(48,8,"ts_sign_margin_version");
           xWriteCode(pcSPS->m_tsSignMarginMask,2,"ts_sign_margin_components");
+#endif
           break;
 #endif
 #if JVET_BJUT_TS_R52

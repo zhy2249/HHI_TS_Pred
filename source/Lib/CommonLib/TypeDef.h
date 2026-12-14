@@ -73,16 +73,18 @@
 #ifndef JVET_BJUT_TS_R79
 #define JVET_BJUT_TS_R79 0
 #endif
-// Set this one switch to 1 for the complete R82 experiment (SPS 82, tool mask 7).
-// Its companion tools below inherit the switch unless explicitly configured.
+// Compile the same profile on both endpoints. R82=1 provides the base
+// tools. With no later version selected it fixes version 82, mask 7.
 #ifndef JVET_BJUT_TS_R82
 #define JVET_BJUT_TS_R82 1
 #endif
 #if JVET_BJUT_TS_R82 != 0 && JVET_BJUT_TS_R82 != 1
 #error "JVET_BJUT_TS_R82 must be 0 or 1"
 #endif
-// R85 is a separate reordered-picture extension of R82. The R82 control
-// and all low-delay configurations keep SPS 82.
+// R142=1 fixes version 142 for every GOP. R142=0 keeps the earlier
+// profile (R82 by default). Set both switches to 0 for Current.
+// TS_R82_MODE cannot override the build. The decoder checks the SPS
+// against this profile and never switches versions at runtime.
 #ifndef JVET_BJUT_TS_R142
 #define JVET_BJUT_TS_R142 0
 #endif

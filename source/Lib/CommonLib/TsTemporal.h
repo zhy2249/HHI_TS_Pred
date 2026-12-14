@@ -114,7 +114,7 @@ struct Stream
     if (!address) current->borderScore = 0;
 #endif
 #if JVET_BJUT_TS_R123
-    if (!address && structure.sps->m_tsRaVersion >= 123 && structure.slice->isIntra())
+    if (!address && SPS::tsProfileVersion >= 123 && structure.slice->isIntra())
       current->survival = {};
 #endif
     const auto &slice=*cs->slice;
@@ -123,7 +123,7 @@ struct Stream
         const auto *r=slice.getRefPic(RefPicList(l),i);
         if(!r || r->m_layerId!=pic.m_layerId)continue;
 #if JVET_BJUT_TS_R85
-        if (structure.sps->m_tsRaVersion >= 85)
+        if (SPS::tsProfileVersion >= 85)
         {
           const auto &h = r->temporalAmplitude;
           if (h.complete && h.poc == r->m_poc && h.width == pic.Y().width && h.height == pic.Y().height)
@@ -279,7 +279,7 @@ struct CtuScope
   {
     active.directionScores = history.begin(slice.m_nuhLayerId, slice.m_uiTLayer,
       slice.m_eNalUnitType == NAL_UNIT_CODED_SLICE_RASL,
-      active.current && active.cs->sps->m_tsRaVersion >= 114,
+      active.current && SPS::tsProfileVersion >= 114,
       slice.isIRAP(), slice.m_eNalUnitType == NAL_UNIT_CODED_SLICE_STSA, address == 0);
   }
 #endif
@@ -327,7 +327,7 @@ struct RankPrefix
   const bool enabled;
 
   explicit RankPrefix(BdpcmMode mode)
-    : enabled(mode == BdpcmMode::NONE && active.current && active.cs->sps->m_tsRaVersion >= 109)
+    : enabled(mode == BdpcmMode::NONE && active.current && SPS::tsProfileVersion >= 109)
   {}
 
   template<class Context, class F>
@@ -352,7 +352,7 @@ struct RankPrefix
 template<class Groups, class F>
 inline unsigned groupPresence(Ctx &ctx, Groups &groups, F emit)
 {
-  if (!active.current || active.cs->sps->m_tsRaVersion < 89 || !groups.noneBeforeCurrent())
+  if (!active.current || SPS::tsProfileVersion < 89 || !groups.noneBeforeCurrent())
     return emit();
   const int k = groups.lastSubSet() - (groups.minSubPos() >> groups.log2CGSize());
   if (k < 1 || k > 63)
@@ -369,7 +369,7 @@ inline unsigned groupPresence(Ctx &ctx, Groups &groups, F emit)
 template<class F>
 inline unsigned suffix(Ctx &ctx, unsigned id, int seen, int k, int budget, F emit)
 {
-  if (seen || k < 1 || k > 15 || budget < k + 4 || !active.current || active.cs->sps->m_tsRaVersion < 87)
+  if (seen || k < 1 || k > 15 || budget < k + 4 || !active.current || SPS::tsProfileVersion < 87)
     return emit();
   const auto &model = static_cast<const CtxStore<BinProbModel_Std> &>(ctx)[id];
   const unsigned base = arithmeticRow(id, model.state_est());
@@ -384,7 +384,7 @@ struct StoppedPrefix
   template<class F>
   unsigned bin(Ctx &ctx, unsigned id, int seen, int k, int budget, F emit)
   {
-    if (!active.current || active.cs->sps->m_tsRaVersion < 100)
+    if (!active.current || SPS::tsProfileVersion < 100)
       return suffix(ctx, id, seen, k, budget, emit);
 
     const auto &model = static_cast<const CtxStore<BinProbModel_Std> &>(ctx)[id];
@@ -400,7 +400,7 @@ struct StoppedPrefix
       });
     }
     const unsigned base = arithmeticRow(id, model.state_est());
-    const unsigned adjusted = TsPrefixScore::project(base, score, active.cs->sps->m_tsRaVersion == 102);
+    const unsigned adjusted = TsPrefixScore::project(base, score, SPS::tsProfileVersion == 102);
     return emitRow(ctx, id, base, adjusted, emit);
   }
 };
@@ -448,7 +448,7 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
   const unsigned bracketRow=active.bracket.select(twoRow,band,region);
 #endif
 #if JVET_BJUT_TS_R86
-  unsigned row=active.cs->sps->m_tsRaVersion >= 86
+  unsigned row=SPS::tsProfileVersion >= 86
       ? TsBracketOdds::edge(bracketRow,id-Ctx::SkipFlag.Offset,state,region) : bracketRow;
 #else
   const unsigned row=bracketRow;
@@ -477,7 +477,7 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
 #if JVET_BJUT_TS_R131
   // At fixed prior evidence, count the completely silent reference
   // regions. Include the current area, never the current skip bin.
-  if (active.cs->sps->m_tsRaVersion >= 131 && endpoint < 7 && n <= 1024)
+  if (SPS::tsProfileVersion >= 131 && endpoint < 7 && n <= 1024)
   {
     constexpr int slope = 7165;
     constexpr int multiplicity[7] = {2,1,1,0,2,1,0};
@@ -488,7 +488,7 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
 #if JVET_BJUT_TS_R142
   unsigned borderIndex = 0;
 #endif
-  if (active.cs->sps->m_tsRaVersion >= 136)
+  if (SPS::tsProfileVersion >= 136)
 #if JVET_BJUT_TS_R142
   {
     // One set of side reads serves the base and the alternative.
@@ -502,7 +502,7 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
 #endif
 #if JVET_BJUT_TS_R142
   const unsigned borderBase = row;
-  const unsigned borderFull = active.cs->sps->m_tsRaVersion >= 142
+  const unsigned borderFull = SPS::tsProfileVersion >= 142
     ? TsForcedBreak::alternative(row, borderIndex) : row;
   if (borderFull != borderBase)
     row = TsTemporalOnline::combine(borderBase, borderFull, state.borderScore);
@@ -555,7 +555,7 @@ template<class F> inline unsigned baseGate(Ctx &ctx,unsigned id,const CompArea &
 template<class F> inline unsigned gate(Ctx &ctx,unsigned id,const CompArea &area,unsigned family,F emit)
 {
 #if JVET_BJUT_TS_R92
-  if (family && active.current && active.cs->sps->m_tsRaVersion >= 92)
+  if (family && active.current && SPS::tsProfileVersion >= 92)
   {
     const unsigned f = std::min(family - 1, 2u);
     const auto region = active.sites(area);
@@ -587,7 +587,7 @@ inline void beginSupport(const TransformUnit &tu, bool intra)
   auto &unit = active.support;
   unit = {};
   const auto &sps = *active.cs->sps;
-  if (sps.m_tsRaVersion < 122 || tu.depth || tu.cu->sbtInfo || !sps.m_transformSkipEnabledFlag)
+  if (SPS::tsProfileVersion < 122 || tu.depth || tu.cu->sbtInfo || !sps.m_transformSkipEnabledFlag)
     return;
   CHECK(unsigned(sps.m_log2MaxTransformSkipBlockSize) > 5, "Unsupported R122 transform-skip size");
   unit.limit = 1u << sps.m_log2MaxTransformSkipBlockSize;
@@ -613,11 +613,11 @@ inline unsigned supportBin(Ctx &ctx, unsigned id, const CompArea &a, BdpcmMode b
     const unsigned areaRow = TsExposure::shifted(s, level, x, TsExposure::slope[group]);
     unsigned row = areaRow;
 #if JVET_BJUT_TS_R123
-    if (group >= 11 && active.cs->sps->m_tsRaVersion >= 123 && CS::isDualITree(*active.cs))
+    if (group >= 11 && SPS::tsProfileVersion >= 123 && CS::isDualITree(*active.cs))
       row = TsExposure::chroma(*active.current, active.sites(a), group - 11, x / 64, areaRow);
 #endif
 #if JVET_BJUT_TS_R126
-    if (active.cs->sps->m_tsRaVersion >= 126 && TsStrongDelta::enabled[group])
+    if (SPS::tsProfileVersion >= 126 && TsStrongDelta::enabled[group])
       row = TsStrongNeighbour::adjust(*active.current, active.sites(a), c, group, row);
 #endif
     y = emitRow(ctx, id, base, row, emit);

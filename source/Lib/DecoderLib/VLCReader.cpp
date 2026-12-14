@@ -2791,16 +2791,13 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
   }
 
   pcSPS->m_tsIntervalRank = false;
+#if JVET_BJUT_TS_R82
+  bool tsProfileSeen = false;
+#else
 #if JVET_BJUT_TS_R66
   pcSPS->m_tsTemporalMask=0;
 #if JVET_BJUT_TS_R69
   pcSPS->m_tsOnlineSkip=false;
-#if JVET_BJUT_TS_R82
-  pcSPS->m_tsTwoReferenceSkip=false;
-#if JVET_BJUT_TS_R85
-  pcSPS->m_tsRaVersion=0;
-#endif
-#endif
 #if JVET_BJUT_TS_R72
   pcSPS->m_tsRelativeSign=false;
 #if JVET_BJUT_TS_R79
@@ -2809,11 +2806,12 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
 #endif
 #endif
 #endif
-#if JVET_BJUT_TS_R52
-  pcSPS->m_tsTerminalSign=false;
-#endif
 #if JVET_BJUT_TS_R48
   pcSPS->m_tsSignMarginMask=0;
+#endif
+#endif
+#if JVET_BJUT_TS_R52
+  pcSPS->m_tsTerminalSign=false;
 #endif
 #if JVET_BJUT_TS_R24_MODE
   pcSPS->m_tsSupportMask = 0;
@@ -2858,23 +2856,15 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
 #endif
           break;
         case SPS_EXT__TS_SIGN_MARGIN:
-#if JVET_BJUT_TS_R48
-          xReadCode(8,uiCode,"ts_sign_margin_version");
 #if JVET_BJUT_TS_R82
-#if JVET_BJUT_TS_R85
-          if (uiCode <= pcSPS->tsRaMaxVersion &&
-              (uiCode == 85 || uiCode == 86 || uiCode == 87 || uiCode == 89 || uiCode == 92 ||
-               uiCode == 100 || uiCode == 102 || uiCode == 109 || uiCode == 114 || uiCode == 122 ||
-               uiCode == 123 || uiCode == 126 || uiCode == 131 || uiCode == 136 || uiCode == 142))
-          {
-            pcSPS->m_tsRaVersion = uint8_t(uiCode);
-            uiCode = 82;
-          }
-#endif
-          // R82 shares the version-69 tool mask and signs.
-          pcSPS->m_tsTwoReferenceSkip=uiCode==82;
-          if(pcSPS->m_tsTwoReferenceSkip)uiCode=69;
-#endif
+          xReadCode(8, uiCode, "ts_temporal_version");
+          CHECK(uiCode != SPS::tsProfileVersion,
+                "TS profile mismatch: decoder R" << SPS::tsProfileVersion << ", stream R" << uiCode);
+          xReadCode(3, uiCode, "ts_temporal_tools");
+          CHECK(uiCode != SPS::m_tsTemporalMask, "TS tool mask mismatch");
+          tsProfileSeen = true;
+#elif JVET_BJUT_TS_R48
+          xReadCode(8,uiCode,"ts_sign_margin_version");
 #if JVET_BJUT_TS_R66
 #if JVET_BJUT_TS_R69
 #if JVET_BJUT_TS_R72
@@ -2895,12 +2885,6 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
 #endif
             xReadCode(3,uiCode,"ts_temporal_tools");
             CHECK(!uiCode,"Empty temporal SPS mask");
-#if JVET_BJUT_TS_R82
-            CHECK(pcSPS->m_tsTwoReferenceSkip && !(uiCode&4),"R82 requires a skip model");
-#if JVET_BJUT_TS_R85
-            CHECK(pcSPS->m_tsRaVersion && uiCode!=7,"RA profile requires all three temporal tools");
-#endif
-#endif
 #if JVET_BJUT_TS_R79
             CHECK(pcSPS->m_tsPictureSignChoice && uiCode!=7,"incomplete R79 SPS mask");
 #endif
@@ -2967,15 +2951,20 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
   }
   xReadRbspTrailingBits();
 #if JVET_BJUT_TS_R82
-  const unsigned r82Mask = pcSPS->m_tsTwoReferenceSkip ? pcSPS->m_tsTemporalMask : 0;
+  CHECK(!tsProfileSeen, "Missing TS profile for decoder R" << SPS::tsProfileVersion);
+  constexpr unsigned r82Mask = SPS::m_tsTemporalMask;
+  msg(INFO, "TS decoder profile=R%u selection=TypeDef.h mask=%u\n", SPS::tsProfileVersion, r82Mask);
 #else
-  const unsigned r82Mask = 0;
+  constexpr unsigned r82Mask = 0;
 #endif
   msg(INFO, "TS R82 decoder compiled=%d enabled=%d mask=%u\n", JVET_BJUT_TS_R82, int(r82Mask != 0), r82Mask);
 #if JVET_BJUT_TS_R85
   for (unsigned v : {85u,86u,87u,89u,92u,100u,102u,109u,114u,122u,123u,126u,131u,136u,142u})
-    if (v <= pcSPS->tsRaMaxVersion)
-      msg(INFO, "TS R%u decoder compiled=1 enabled=%d\n", v, int(pcSPS->tsRaEnabled(v)));
+    if (v <= SPS::tsProfileVersion)
+      msg(INFO, "TS R%u decoder compiled=1 enabled=%d\n", v, int(SPS::tsRaEnabled(v)));
+#endif
+#if !JVET_BJUT_TS_R142
+  msg(INFO, "TS R142 decoder compiled=0 enabled=0\n");
 #endif
 }
 
