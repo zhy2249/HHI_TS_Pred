@@ -178,7 +178,8 @@ def main(out):
         ra_branches='R142 vs retrained Current. Fixed decisions supported by two normal encodes.',
         limitation='Only short windows. Missing official means are blank. Single-point rates do not enter curve averages.',
         tables={q.name:sha(q) for q in sorted(out.glob('*.csv'))},
-        inputs={str(p.relative_to(RESULT)):sha(p) for p in sorted(RESULT.rglob('*.json')) if p.parent!=out})
+        inputs={str(p.relative_to(RESULT)):sha(p) for p in sorted(RESULT.rglob('*.json'))
+                if p.parent not in (out,RESULT/'short_release')})
     publish_text(out/'identity.json',json.dumps(data,indent=2)+'\n')
     print(scope,times)
 
