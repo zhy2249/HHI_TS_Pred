@@ -101,6 +101,9 @@ struct Stream
     support = {};
     if (!address) current->exposure = {};
 #endif
+#if JVET_BJUT_TS_R131
+    if (!address) current->endpoint = {};
+#endif
 #if JVET_BJUT_TS_R123
     if (!address && structure.sps->m_tsRaVersion >= 123 && structure.slice->isIntra())
       current->survival = {};
@@ -421,14 +424,20 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
     reference=TsTemporalOnline::combine(raw,child,active.current->evidence[0][band]);
   }
   auto &state=*active.current;
-  auto &bank=state.skipBanks[band][std::min(10,floorLog2(n))];
+  const int logArea = std::min(10,floorLog2(n));
+  auto &bank=state.skipBanks[band][logArea];
   const auto &t=TsTemporalOnline::Prices::at(raw);
   const unsigned learned=TsTemporalOnline::forecast(bank,t);
   const unsigned baseRow=TsTemporalOnline::combine(reference,learned,state.skipOuter);
 #if JVET_BJUT_TS_R82
   const unsigned twoRow=TsTwoReference::select(baseRow,recentSupport,olderSupport);
 #if JVET_BJUT_TS_R85
+#if JVET_BJUT_TS_R131
+  const unsigned endpoint = active.bracket.group(band, region);
+  const unsigned bracketRow = endpoint < 7 ? TsBracketOdds::rows[endpoint][twoRow] : twoRow;
+#else
   const unsigned bracketRow=active.bracket.select(twoRow,band,region);
+#endif
 #if JVET_BJUT_TS_R86
   unsigned row=active.cs->sps->m_tsRaVersion >= 86
       ? TsBracketOdds::edge(bracketRow,id-Ctx::SkipFlag.Offset,state,region) : bracketRow;
@@ -454,6 +463,16 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
       score = &(*active.directionScores)[original > edgeOnly];
       row = TsTemporalOnline::combine(edgeOnly, original, *score);
     }
+  }
+#endif
+#if JVET_BJUT_TS_R131
+  // At fixed prior evidence, count the completely silent reference
+  // regions. Include the current area, never the current skip bin.
+  if (active.cs->sps->m_tsRaVersion >= 131 && endpoint < 7 && n <= 1024)
+  {
+    constexpr int slope = 7165;
+    constexpr int multiplicity[7] = {2,1,1,0,2,1,0};
+    row = TsExposure::shifted(state.endpoint[endpoint], row, 64 * logArea, slope * multiplicity[endpoint]);
   }
 #endif
   const unsigned value=emitRow(ctx,id,raw,row,emit);

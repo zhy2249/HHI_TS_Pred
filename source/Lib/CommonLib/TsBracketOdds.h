@@ -83,14 +83,20 @@ struct Bracket
   }
 
   template<class Rect>
-  unsigned select(unsigned base, unsigned band, const Rect &r) const
+  unsigned group(unsigned band, const Rect &r) const
   {
     if (!right)
-      return base;
+      return 7;
     // R82 already used the nearer past grid exactly when the spacing is 1.
     const unsigned b = present(*right, r);
-    const unsigned i = band < 5 ? 2 * unsigned(band != 0) + b : 4 + unsigned(present(*left, r)) + b;
-    return rows[i][base];
+    return band < 5 ? 2 * unsigned(band != 0) + b : 4 + unsigned(present(*left, r)) + b;
+  }
+
+  template<class Rect>
+  unsigned select(unsigned base, unsigned band, const Rect &r) const
+  {
+    const unsigned i = group(band,r);
+    return i == 7 ? base : rows[i][base];
   }
 };
 }
