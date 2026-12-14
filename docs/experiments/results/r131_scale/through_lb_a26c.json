@@ -1,0 +1,269 @@
+{
+  "boot": "a26c1cdb-8719-4aab-b238-30841e4ed009",
+  "samples": 166,
+  "first_ts": 1797213702.4786568,
+  "last_ts": 1797215413.094569,
+  "min_available_mib": 16804.8,
+  "last_available_mib": 17933.7,
+  "largest_simultaneous_rss_mib": 6120.1,
+  "median_system_cpu_pct": 33.55,
+  "max_encoders": 4,
+  "max_compilers": 1,
+  "max_decoders": 1,
+  "oom_kill_delta": 0,
+  "jobs": {
+    "ts_r131/points/RA_BQMall_s256_n33_q37/candidate": {
+      "peak_mib": 1368.0,
+      "first_poc": 0,
+      "last_poc": 29,
+      "median_cpu_pct": 95.04
+    },
+    "ts_r85/points/RA_RaceHorsesC_s128_n33_q27/reference": {
+      "peak_mib": 1624.1,
+      "first_poc": 11,
+      "last_poc": 27,
+      "median_cpu_pct": 94.72
+    },
+    "ts_r85/points/RA_RaceHorsesC_s128_n33_q22/reference": {
+      "peak_mib": 1587.6,
+      "first_poc": 2,
+      "last_poc": 13,
+      "median_cpu_pct": 94.8
+    },
+    "ts_r85/points/RA_PartyScene_s96_n33_q27/reference": {
+      "peak_mib": 1584.8,
+      "first_poc": 0,
+      "last_poc": 7,
+      "median_cpu_pct": 94.78
+    },
+    "compile/build": {
+      "peak_mib": 290.4,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v131/RA_BQMall_s256_n33_q37": {
+      "peak_mib": 181.7,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BQMall_s256_n33_q37/reference": {
+      "peak_mib": 121.4,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v131/RA_BQMall_s256_n33_q32": {
+      "peak_mib": 234.3,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BQMall_s256_n33_q27/reference": {
+      "peak_mib": 231.2,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v131/RA_BQMall_s256_n33_q27": {
+      "peak_mib": 196.8,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BasketballDrill_s192_n33_q37/reference": {
+      "peak_mib": 233.4,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v131/RA_BasketballDrill_s192_n33_q37": {
+      "peak_mib": 235.5,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_PartyScene_s96_n33_q32/reference": {
+      "peak_mib": 244.4,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v131/RA_PartyScene_s96_n33_q32": {
+      "peak_mib": 245.1,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_RaceHorsesC_s128_n33_q37/reference": {
+      "peak_mib": 230.6,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v131/RA_BQMall_s256_n33_q22": {
+      "peak_mib": 138.3,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BQMall_s256_n33_q22/reference": {
+      "peak_mib": 240.2,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v131/RA_RaceHorsesC_s128_n33_q32": {
+      "peak_mib": 234.4,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_RaceHorsesC_s128_n33_q32/reference": {
+      "peak_mib": 236.0,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v131/RA_BasketballDrill_s192_n33_q32": {
+      "peak_mib": 235.9,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BasketballDrill_s192_n33_q32/reference": {
+      "peak_mib": 235.9,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BasketballDrill_s192_n33_q27/reference": {
+      "peak_mib": 154.7,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v131/RA_BasketballDrill_s192_n33_q27": {
+      "peak_mib": 247.1,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BasketballDrill_s192_n33_q22/reference": {
+      "peak_mib": 253.8,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v131/RA_BasketballDrill_s192_n33_q22": {
+      "peak_mib": 249.3,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v131/RA_PartyScene_s96_n33_q37": {
+      "peak_mib": 201.2,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_PartyScene_s96_n33_q37/reference": {
+      "peak_mib": 206.8,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_Cactus_s96_n33_q37/reference": {
+      "peak_mib": 484.6,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v131/RA_Cactus_s96_n33_q37": {
+      "peak_mib": 494.2,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v131/RA_BQMall_s256_n65_q37": {
+      "peak_mib": 243.0,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/RA_BQMall_s256_n65_q37/reference": {
+      "peak_mib": 238.8,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v82/LB_BasketballDrill_s192_n32_q22": {
+      "peak_mib": 203.7,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v82/LB_BasketballDrill_s192_n32_q37": {
+      "peak_mib": 223.3,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v82/LB_Johnny_s560_n32_q22": {
+      "peak_mib": 133.3,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v82/LB_PartyScene_s464_n32_q37": {
+      "peak_mib": 225.2,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v82/LB_RaceHorsesC_s128_n32_q32": {
+      "peak_mib": 159.4,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/LB_Cactus_s96_n32_q37/reference": {
+      "peak_mib": 435.3,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r85/points/LB_RaceHorsesC_s128_n32_q22/reference": {
+      "peak_mib": 228.9,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "ts_r131/fixed/v82/LB_PartyScene_s96_n32_q22": {
+      "peak_mib": 246.3,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    }
+  },
+  "checkpoint_requests": 8,
+  "max_image_generation_overlap": 1,
+  "max_checkpoint_including_seal": 1,
+  "unclosed_requests": 0,
+  "last_sample": 1797215413.094569,
+  "span_s": 1800.4,
+  "last_cpu_pct": 33.67,
+  "last_open_image_writers": [],
+  "last_pressure_full_10": 0.0,
+  "last_event": {
+    "ts": 1797215027.072931,
+    "mono": 1648.598877654,
+    "phase": "end",
+    "job": "ts_r85/points/RA_PartyScene_s96_n33_q27/reference",
+    "attempt": "attempt_3fevcma3",
+    "session": "session_0hjrx_j_",
+    "pid": 1688
+  },
+  "coverage": "Through R131 writer, decoder timing, LB verification and beginning R135. Two session exits 143 on same boot and one monitor gap. 840 s periodic checkpoints. No inference from absent samples."
+}

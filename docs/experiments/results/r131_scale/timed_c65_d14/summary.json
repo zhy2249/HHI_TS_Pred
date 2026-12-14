@@ -1,0 +1,37 @@
+{
+  "group": "C",
+  "frames": 65,
+  "sequence_count": 1,
+  "windows": 1,
+  "pairs": 8,
+  "time_ratio_pct": 100.633625332877,
+  "sequence_equal_pct": 100.633625332877,
+  "ignored": [
+    "RA_BQMall_s256_n33_q37",
+    "RA_BQMall_s256_n33_q32",
+    "RA_BQMall_s256_n33_q27",
+    "RA_BasketballDrill_s192_n33_q37",
+    "RA_PartyScene_s96_n33_q32",
+    "RA_RaceHorsesC_s128_n33_q37",
+    "RA_BQMall_s256_n33_q22",
+    "RA_RaceHorsesC_s128_n33_q32",
+    "RA_BasketballDrill_s192_n33_q32",
+    "RA_BasketballDrill_s192_n33_q27",
+    "RA_BasketballDrill_s192_n33_q22",
+    "RA_PartyScene_s96_n33_q37",
+    "RA_Cactus_s96_n33_q37"
+  ],
+  "boot": "a26c1cdb-8719-4aab-b238-30841e4ed009",
+  "core": [
+    8
+  ],
+  "build": "3861a24d81a212d58098931f80a12e278d3b9f74d832ee941c549f5b01fefd52",
+  "encode": false,
+  "sources": [
+    {
+      "points.csv": "e07143e99c532164f8627ca24ec7b20e5e2d565f5401359d04200a6d9ee8daab",
+      "pairs.csv": "a8f27bae3be978710f6328c9923de0bcf53167e2ff9d2c93d565bf4c230b1581",
+      "identity.json": "c69c81e8122ea60977923841cc798b395cacacb6a0425995b17f7dbba93f7840"
+    }
+  ]
+}

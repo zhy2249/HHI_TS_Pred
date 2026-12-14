@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+a26c 的 R131 [解码配对和 LB 接收](TS_Predictor_R131_Endpoint.md#解码复杂度) 已签收。不要再次启动 time-d14.sh。普通编码计时仍缺。后续支撑诊断按 a26c_wire135.sh、a26c_wire136.sh 顺序执行。
+
 [R133 至 R135](TS_Predictor_R133_R135_Borders.md) 以 dc66ec1 的系数和价格为准。a26c_wire135.sh 在 R131 计时及 LB 验证完成后调用 ts_r135_wire.py，raw 必须逐字节一致。未分配新版本。
 
 R131 [BQMall 正常搜索](results/r131_scale/writer_c37/identity.json) 已签收，无需重跑。a26c_timer.sh 在该回执完成后单线程构建 R134 支撑观察器并执行 R131 解码计时、LB 接收检查。
