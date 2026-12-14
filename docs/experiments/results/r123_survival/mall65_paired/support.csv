@@ -1,0 +1,5 @@
+version,assumption,segment,family,expected_events,observed_events,predicted_q15,actual_q15,count_error_bits,price_error_bits
+123,phase,prefix,cbf,794,794,-39123,-39123,0.0,0.0
+123,phase,second,cbf,794,920,-39123,-179728,-0.4703271104033264,-3.820596961862299
+123,repeat,prefix,cbf,794,794,-39123,-39123,0.0,0.0
+123,repeat,second,cbf,0,920,0,-179728,-2.742431640625,-2.742431640625

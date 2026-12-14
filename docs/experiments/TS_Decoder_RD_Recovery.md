@@ -30,7 +30,9 @@
 
 ## 当前研究分支
 
-R126 在 BQMall QP37 的正常搜索及 LB 33 点兼容性已签收。R127、R128 诊断不启用。继续核对 BQMall 65 帧偏差，追加 C 类不同时段的结果前先校验真实起点，65 与 33 不合并。
+BQMall 65 帧已经签收，勿重新启动。R122 与 R123 完成原预测核验，R126 仅有事后实测。[R129 和 R130](TS_Predictor_R129_R130_Silence.md) 已完成真实状态 Q15 回放。正在追加独立 C 类内容，运行目录见 runs/ts_short_lanes/d14_party37.sh、d14_race27.sh 和 d14_race22.sh。
+
+R126 在 BQMall QP37 的正常搜索及 LB 33 点兼容性已签收。R127、R128 诊断不启用。已核对 BQMall 65 帧偏差，追加 C 类不同时段的结果前先校验真实起点，65 与 33 不合并。
 
 当前候选 [R126](TS_Predictor_R125_R126_Edge.md) 为 de2720b。R82 快版补丁 runs/ts_r126/R126-source.patch，R123 补丁 runs/ts_r126/R126-from-R123.patch。只开 JVET_BJUT_TS_R126=1。执行入口见 runs/ts_short_lanes/d14_r126_resume.md、runs/ts_r126/verify-d14.sh、writer-d14.sh 和 time-d14.sh。R126 正式语法已完成 C 类 11 点和 B 类 1 点，下一步先复核计时、正常 J 和 65 帧。始终先检查已有签收和进程。
 

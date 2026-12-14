@@ -1,0 +1,32 @@
+{
+  "source": "RA_BQMall_s256_n33_q37",
+  "target": "RA_BQMall_s256_n65_q37",
+  "receipts": {
+    "reference": "789520575ba2fb0bddb29a17531b1fbc56b25513668a084d580a08a6ab255877",
+    "82": "56def4a74cc2b8a11611357f2847fad87aa1e878e32f56030deb0395bfea981a",
+    "109": "af2c0fd646caa43541b3d261a3eb246c9f00e1ef3a0cea564ee20bbe3ebdef3d",
+    "114": "602645bb38fb306c19a8130c0c5324a1178a77c1fde6c8e893656fa1cc6561b5",
+    "122": "16f2ccbad9fde206b68d34deed219194a690b280779f4db8be7731fad64c632b",
+    "123": "5311aeb7ef0100a205cd6c660969b7e1980a38a6cf81d9de78b469a10278c11b"
+  },
+  "algorithm": "796989e79f46126eb771b3693553efe136aa2c395ff18a28290e0b67de4dd029",
+  "phase": "9e8b36f6d42378b479b4524ffd75c7042851edb07a2493a44adc08c0dc6b64fd",
+  "proof": "7dcf867deda06c5e77343461ddc2fd4ac6a33b72fe395d3618aa2b41931d1b2b",
+  "checker": "e8fa5745f2feeed37cc8fffa354fb31396fe6fdafdb7eead5c9573002fe5f352",
+  "scope": "Current denominator, stage 122 full, stage 123 incremental over R122. RA 65 single point, not BD-Rate.",
+  "verification": {
+    "reference": "e6f420becd9d978b22657a8252192d5516793762c10fb9f70d2ed993e0ff6044",
+    "82": "792eeef1c45c1dde3be445af0b1b8e2d8369762d0fd86dbb53e314a682c7737e",
+    "109": "f62289aab996635c3b128c7f021d67ec4120429df4e94aa71023c9b0f3f78680",
+    "114": "47eee8f507e0473d920275369735728f85b9c1287411391509b86cda8aac3e6d",
+    "122": "3f6977583147d6e19ee9cdb37c38f6b7866f062d1b8e718dc2298d938aba18a4",
+    "123": "5c15c238d3e08ce9024d83312b1865b09f1dc2493d7da04ce83c96056516d6c5"
+  },
+  "prior": "c161fc1ec66d11337d34c1022cd485943e1a135f74afed7aadf371dc12e743d8",
+  "matched_md5": 33,
+  "matched_quality": 33,
+  "matched_rate": 33,
+  "checked": "forecasts=6 splits=80 verified=4",
+  "forecast": "47e75fe5bb5feb05da24cf8d4081db7ca4173ee6411885ab523515773fc044b9",
+  "witness": "911179f90353528430cf53233d6de3ebb9c8d417058271cd29fc2c36da34af7f"
+}

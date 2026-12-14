@@ -1,0 +1,23 @@
+{
+  "training": [
+    "RA_BQMall_s256_n33_q32",
+    "RA_BasketballDrill_s192_n33_q37"
+  ],
+  "params": [
+    [
+      6490432386048,
+      1847070137634725888,
+      15092
+    ],
+    [
+      2788791884160,
+      1993866154046496768,
+      6007
+    ]
+  ],
+  "checked": "n=150301 hits=13595 delta=-3268178 -3618408 -3804169 mean=-152152643060 error=48158933492 variance=12179347212012597388",
+  "source": "301ac7b54aec97d86248c46a26d966463266ec629456f27a8c75ee5efad83947",
+  "checker": "a514f988a7c59d07dfa479300b72f215e06f7f4f39ca5c424d8bf2d26f7c8d1d",
+  "witness": "e7c27a192accfdf1d91c517b11e579d50d7a80aa6aacf7896694b00316313f0e",
+  "scope": "Q15 only. The sum of model variances does not give a confidence bound without conditional calibration. Do not merge overlapping 33 and 65 windows."
+}

@@ -1,0 +1,358 @@
+{
+  "checked": "events=150301 silent=13595 bracket=-55430403 charges=55486 -2353277 -3268178",
+  "proof": "b996dfedd46473d675a9c82fd4028ee21b307d79e7f6ae3ca2dc6b8cbd6da241",
+  "checker": "947f9b4e6b5a2949c0cb672c2293f548cd964afe54912cc872b55b2823f4db91",
+  "models": [
+    {
+      "masses": [
+        [
+          6497,
+          9173
+        ],
+        [
+          3984,
+          4267
+        ],
+        [
+          12391,
+          6406
+        ],
+        [
+          6098,
+          3497
+        ],
+        [
+          9835,
+          6202
+        ],
+        [
+          8128,
+          8934
+        ],
+        [
+          5673,
+          11139
+        ],
+        [
+          5067,
+          10131
+        ],
+        [
+          2885,
+          3505
+        ],
+        [
+          686,
+          1503
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "pools": [
+        [
+          38805,
+          29545
+        ],
+        [
+          38805,
+          29545
+        ],
+        [
+          38805,
+          29545
+        ],
+        [
+          38805,
+          29545
+        ],
+        [
+          38805,
+          29545
+        ],
+        [
+          8128,
+          8934
+        ],
+        [
+          14823,
+          26790
+        ],
+        [
+          14823,
+          26790
+        ],
+        [
+          14823,
+          26790
+        ],
+        [
+          14823,
+          26790
+        ],
+        [
+          14823,
+          26790
+        ]
+      ],
+      "common": [
+        61756,
+        65269
+      ]
+    },
+    {
+      "masses": [
+        [
+          4118,
+          7319
+        ],
+        [
+          1997,
+          3345
+        ],
+        [
+          4364,
+          3503
+        ],
+        [
+          1746,
+          3497
+        ],
+        [
+          2424,
+          2530
+        ],
+        [
+          1382,
+          2530
+        ],
+        [
+          950,
+          1415
+        ],
+        [
+          563,
+          1497
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "pools": [
+        [
+          10479,
+          14167
+        ],
+        [
+          10479,
+          14167
+        ],
+        [
+          10479,
+          14167
+        ],
+        [
+          4170,
+          6027
+        ],
+        [
+          4170,
+          6027
+        ],
+        [
+          4431,
+          6978
+        ],
+        [
+          4431,
+          6978
+        ],
+        [
+          4431,
+          6978
+        ],
+        [
+          4431,
+          6978
+        ],
+        [
+          4431,
+          6978
+        ],
+        [
+          4431,
+          6978
+        ]
+      ],
+      "common": [
+        19080,
+        27172
+      ]
+    },
+    {
+      "masses": [
+        [
+          2891,
+          2366
+        ],
+        [
+          2499,
+          1434
+        ],
+        [
+          8539,
+          3415
+        ],
+        [
+          4864,
+          512
+        ],
+        [
+          7923,
+          4184
+        ],
+        [
+          7258,
+          6916
+        ],
+        [
+          5235,
+          10236
+        ],
+        [
+          5016,
+          9146
+        ],
+        [
+          2885,
+          3505
+        ],
+        [
+          686,
+          1503
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "pools": [
+        [
+          18793,
+          7727
+        ],
+        [
+          18793,
+          7727
+        ],
+        [
+          18793,
+          7727
+        ],
+        [
+          18793,
+          7727
+        ],
+        [
+          7923,
+          4184
+        ],
+        [
+          7258,
+          6916
+        ],
+        [
+          14334,
+          24902
+        ],
+        [
+          14334,
+          24902
+        ],
+        [
+          14334,
+          24902
+        ],
+        [
+          14334,
+          24902
+        ],
+        [
+          14334,
+          24902
+        ]
+      ],
+      "common": [
+        48308,
+        43729
+      ]
+    }
+  ],
+  "training": [
+    "RA_BQMall_s256_n33_q32",
+    "RA_BasketballDrill_s192_n33_q37"
+  ],
+  "receipts": {
+    "RA_BQMall_s256_n33_q32": {
+      "production": "8c38d0cc2566dab6ecb0cdfdc5173ef77ce1826c1755a5495a735310d03510ed",
+      "prior": "81f628f089481990e941a3f2e70f63ef184c5bcd2de3b2c84b2be70d89dfc611",
+      "geometry": "12a2f6cb99323d6556d56ce77ff15240e1364d8150564df8ae45040c050b1d13"
+    },
+    "RA_BasketballDrill_s192_n33_q37": {
+      "production": "4da6b9c68e1612365d871526dafb2f3bb624da9308a876a3a54ffd0e7fbe30c5",
+      "prior": "303aad18bc7017dabff1738e47b96cc0955f04c729b2f1516ede2f8f63a33a6a",
+      "geometry": "7c3ca7b59cd4de8aae8217ad2a24f0f5c28f008ce2f609330b93eb6af7268990"
+    },
+    "RA_BQMall_s256_n33_q37": {
+      "production": "11f6f7a7fbeb9d2bf3f0ea915c1d44db7c005d9a55f0022e838e138ba5904f2f",
+      "prior": "a44124f59a38a3e4659d6d678f79c165605d12dcf631f07e807f8ab6a7f71dc5",
+      "geometry": "b08aa8fd654c17ab67c6829a1c5efbc101bdee1448d103d5f01817d06f031756"
+    },
+    "RA_BQMall_s256_n33_q27": {
+      "production": "8f693be5b96070eddb41824317bb92dcc6a15e383c285c2f759ff4406bdcf367",
+      "prior": "11bd452a6849a7c09246e4670a7885c635df014719a60cb03476f2dc4686d490",
+      "geometry": "038a8207bf922d8d7e8aea4fe916badd4473599a0d256017d96512616c4ecbc4"
+    },
+    "RA_PartyScene_s96_n33_q32": {
+      "production": "749a74e25a1dc0a544b83a427f27f6cfb9fdf7a8a16afa1c584e2dd26114da2d",
+      "prior": "86d1aef72c8f18b7a49689ea91fecfb9c194ad16eac005d02d02ac73449f5c94",
+      "geometry": "c956e1eccc9ca6a4a2c77ebcdcaf2cca5b7c489cd883dad0ba5298d1a52aa417"
+    },
+    "RA_RaceHorsesC_s128_n33_q37": {
+      "production": "6b4d32a2beade8640af02949a375bad46591282594312a1504fd11a622738fe3",
+      "prior": "70a436d5ed0291d92a0c53f013d3ba5332de329761eb54d26b47c6f937cbd8d0",
+      "geometry": "c9c66f8bc7b63a761292f7ad7531a454f14c1d14170c13ec5df5f6c5353b950c"
+    },
+    "RA_BQMall_s256_n33_q22": {
+      "production": "2a21334336538c383236052aaf7271092cbbc018b2fdc3f42285499fec0084a5",
+      "prior": "671b099ebafac9c1e6e15aa2f85f7df247eeeb4d0147225426593cdd0be975a6",
+      "geometry": "fe8a75e415bd78f4b2379faad8d0b56805b4ee46c7b15bd5d8f8b68267f59324"
+    },
+    "RA_RaceHorsesC_s128_n33_q32": {
+      "production": "a217dcb05663b9d87f81bbe78340a6b0eafd7d94da882f6716a54b6e1842b186",
+      "prior": "9918b3b55972f31c1ce191358028a20db07033794596c6fff757ec1c14ae8757",
+      "geometry": "f361cc090172448f1b7551868eae38a8e9b3ddd62d6d2cb880051407945410ab"
+    },
+    "RA_BasketballDrill_s192_n33_q32": {
+      "production": "2d77b0d975e37f3d5842cd6f0cbd29b0afe971f26c1f4cfd17846a446bcf56a7",
+      "prior": "b19cbd18fd5646e4ca93af167366d884283a73914aa241e3e466375de4abe76a",
+      "geometry": "5284ecd17847a194a696547f3e7c63e9a108cd6e850090bd1deacd2afd0330a8"
+    },
+    "RA_BQMall_s256_n65_q37": {
+      "production": "79091237ab62599918b63f3641cedecdca9b78adbcd868df63bce00187714830",
+      "prior": "132b6e9196b1ca17f4c107212a2832264a129d8fcd5616eb8c036b09dee3ef2f",
+      "geometry": "8a15b6349474cc6ed391dc544e52843ee5bc8cd9237cf75a5b369f1961d80c3c"
+    }
+  },
+  "scope": "Per-profile Q15. 33/65 retain separate results, no combined mean. R126 after R114 adaptive mix, unchanged skip syntax."
+}

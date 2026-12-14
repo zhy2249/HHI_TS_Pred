@@ -119,3 +119,5 @@ public import TSPred.StrengthEnvelope
 public import TSPred.StrengthLookup
 public import TSPred.SignedRank
 public import TSPred.RootSufficiency
+public import TSPred.SilentExposure
+public import TSPred.SilentCentre

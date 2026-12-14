@@ -1,0 +1,2 @@
+name,training,source,events,changed,good,bad,base,level,area,delta,I,intra,other,renorm,flush,escape,sps,total
+RA_BQMall_s256_n65_q37,0,535aa3d97124bffcfe88322faa5e82cfe4c68f641ce24503c2d79d6103d09060,11265,10651,5577,5074,226115680,-215736,-2218838,-2434574,-2009773,-278084,-146717,-70,14,0,0,-56

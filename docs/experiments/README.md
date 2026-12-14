@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [R129 和 R130　65 帧实证、双侧静默与面积](TS_Predictor_R129_R130_Silence.md)
+
 - [R127 符号与幅度秩及 R128 已知非空条件](TS_Predictor_R127_R128.md)
 
 - [R126 正式版本、两条短窗曲线与 B 类补充点](TS_Predictor_R125_R126_Edge.md#r126-正式语法的固定轨迹复核)
