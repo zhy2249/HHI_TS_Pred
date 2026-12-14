@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+[R137 至 R140](TS_Predictor_R137_R140_Transition.md) 使用 R136 的 303235 个真实位置，保留 R139 作受限修正的输入。R136 仍是双端验证版。
+
 R136 5eb497b 已完成 [独立接收](TS_Predictor_R136_Symmetric.md#独立接收验证)。当前最强已签收的两条 C 曲线来自 R136。不要重跑 build-d14.sh 和 verify-d14.sh。a26c_j136.sh 顺序执行普通写端和接收计时。R136 的新锚点只在 R131 已签收后用 ts_r136_report.py 加入新目录。
 
 R136 源码 5eb497b，脚本 cf3a492，启动入口 runs/ts_r136/build-d14.sh 和 verify-d14.sh。先核查构建身份及已签收阶段，已签收的程序与结果不重建。新增 [R131 RaceHorsesC 128 QP27](results/r131_scale/race27/identity.json) 已签收，空出的 CPU 0 分配给 PartyScene 96 QP22，a26c_party22.sh。

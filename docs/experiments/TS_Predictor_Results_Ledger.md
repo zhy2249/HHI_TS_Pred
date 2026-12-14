@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+[R137](results/r137_surplus/first/points.csv)、[R138](results/r138_incidence/first/points.csv)、[R139、R140](results/r139_breaks/first/points.csv) 使用 R136 的 15 个 RA 短窗，仅为固定决策 Q15。无新增码流、耗时或 BD-Rate。
+
 R136 5eb497b 对 Current 0b22a34，[13 个 C 类 33 帧点](results/r136_symmetric/fixed_c13/knots.csv)，[分量 Y/U/V/6:1:1](results/r136_symmetric/fixed_c13/curves.csv) BQMall 256 −0.13747/−0.13743/−0.13750/−0.13747%，BasketballDrill 192 −0.21984/−0.21971/−0.21837/−0.21964%。两条等权 −0.17855%，RA 2/15。[B 类 Cactus 96 QP37](results/r136_symmetric/cactus37/knots.csv) −0.17590%、[BQMall 256 65 帧 QP37](results/r136_symmetric/mall65/knots.csv) −0.10511%，均为单点。固定决策，独立接收。
 
 R136 [固定头重写](results/r136_symmetric/wire14/points.csv)，C 类 33 帧 12 点相对 R131 联合 −528 位、相加 −544 位，B 单点 −24/−16 位，65 帧单点均 0 位。无独立曲线。另增 [R131 RaceHorsesC 128 QP27](results/r131_scale/race27/knots.csv)，33 帧相对 Current 少 2112 位，−0.113435%，QP22 未齐。

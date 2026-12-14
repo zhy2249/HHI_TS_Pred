@@ -129,3 +129,4 @@ public import TSPred.JointBorder
 public import TSPred.SymmetricTilt
 public import TSPred.EdgeSurplus
 public import TSPred.VoteIncidence
+public import TSPred.ForcedBreak

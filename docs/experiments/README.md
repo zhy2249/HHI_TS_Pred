@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [R137 至 R140　远端投票饱和与邻边变化](TS_Predictor_R137_R140_Transition.md)
+
 - [R136 对称赔率与中点投影](TS_Predictor_R136_Symmetric.md)
 
 - [R133 至 R135　邻边静默、一致性和联合整数估计](TS_Predictor_R133_R135_Borders.md)
