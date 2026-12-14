@@ -83,8 +83,14 @@
 #endif
 // R85 is a separate reordered-picture extension of R82. The R82 control
 // and all low-delay configurations keep SPS 82.
+#ifndef JVET_BJUT_TS_R126
+#define JVET_BJUT_TS_R126 0
+#endif
 #ifndef JVET_BJUT_TS_R123
-#define JVET_BJUT_TS_R123 0
+#define JVET_BJUT_TS_R123 JVET_BJUT_TS_R126
+#endif
+#if JVET_BJUT_TS_R126 != 0 && (JVET_BJUT_TS_R126 != 1 || !JVET_BJUT_TS_R123)
+#error "JVET_BJUT_TS_R126 must be 0 or 1 and requires JVET_BJUT_TS_R123"
 #endif
 #ifndef JVET_BJUT_TS_R122
 #define JVET_BJUT_TS_R122 JVET_BJUT_TS_R123

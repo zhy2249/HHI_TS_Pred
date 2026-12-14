@@ -37,6 +37,9 @@
 #if JVET_BJUT_TS_R123
 #include "UnitTools.h"
 #endif
+#if JVET_BJUT_TS_R126
+#include "TsStrongNeighbour.h"
+#endif
 #if (JVET_BJUT_TS_R74_IMPL & 1)
 #include "TsSupportWords.h"
 #endif
@@ -554,6 +557,10 @@ inline unsigned supportBin(Ctx &ctx, unsigned id, const CompArea &a, BdpcmMode b
 #if JVET_BJUT_TS_R123
     if (group >= 11 && active.cs->sps->m_tsRaVersion >= 123 && CS::isDualITree(*active.cs))
       row = TsExposure::chroma(*active.current, active.sites(a), group - 11, x / 64, areaRow);
+#endif
+#if JVET_BJUT_TS_R126
+    if (active.cs->sps->m_tsRaVersion >= 126 && TsStrongDelta::enabled[group])
+      row = TsStrongNeighbour::adjust(*active.current, active.sites(a), c, group, row);
 #endif
     y = emitRow(ctx, id, base, row, emit);
     if (child != base)
