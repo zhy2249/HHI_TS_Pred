@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R126 [PartyScene 起点 96 QP37](results/r126_envelope/party37/knots.csv) RA 33 帧对 Current −0.11518%，较 R123 少 32 位。[BQMall 256 QP37 编码单对](results/r126_envelope/enc_d14a_ba/points.csv) CPU 时间 100.802%，墙钟 100.914%。
+
 [R131 Q15 对照](results/r131_scale/phase/points.csv) 仅计价，C 类 9 个 33 帧点每个静默端点共用斜率合计 −311.20 位，BQMall 256 QP37 的 65 帧单列 −21.69 位。无独立语法版本结论。
 
 [RA BQMall 256 QP37 的 65 帧单点](results/r126_envelope/mall65/knots.csv)，同质量相对 Current 的 R122、R123、R126 变化分别为 −0.09090%、−0.09374%、−0.10227%。前 33 帧 MD5、质量与位数相同。长度分开，无 65 帧四点 BD-Rate。[R129](results/r129_silence/phase/points.csv) 与 [R130](results/r130_centre/phase/points.csv) 的 9 个 33 帧点合并有序、直接中心、剩余中心分别 −91.78、−100.61、−104.48 分数位。

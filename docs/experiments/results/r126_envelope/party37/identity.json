@@ -1,0 +1,47 @@
+{
+  "receipts": {
+    "RA_PartyScene_s96_n33_q37": {
+      "82": {
+        "mirror": "9c0c742d472d445a270cdd6258bb183a92fc3a76363c2811c333189f365177ff",
+        "anchor": "878fc521ac108a3922189754196c4ae4d4c1c5ed49d6867d1f482dc9b2529ce0",
+        "bitstream": "24bfeef5eaaa28d8d6b40772a3028352f9aa7c73c6f5c8f9e303cf6a2b6c0510",
+        "receiver": "433ad98de2b7c995fee47beb87bace8b8256b5c31082a5ae72348a04f1a3b868"
+      },
+      "114": {
+        "mirror": "1a13bb4d49c0e38257f0c07d9563fbc4502ceacf0e9b41906d03b5d2b647f886",
+        "anchor": "878fc521ac108a3922189754196c4ae4d4c1c5ed49d6867d1f482dc9b2529ce0",
+        "bitstream": "6111f03e0a4e0c1d05215136e7d63c29cad2cef82ee0335882d0ff72380fbdb2",
+        "receiver": "2bb9dfff408ee8b21adf2dd7fee2f7b47e3f6356cc2266dcd3988f43a9423be3"
+      },
+      "122": {
+        "mirror": "1fabb6bfd069190996d017d811be424a95b6bcec59094f74c08fe7b0ad0fa4d8",
+        "anchor": "878fc521ac108a3922189754196c4ae4d4c1c5ed49d6867d1f482dc9b2529ce0",
+        "bitstream": "3bee57f0719709b3310b88210a19a108ce03b44422e1a542a66438f8b6de98a7",
+        "receiver": "9b01675c97cca19e855d729f439d85d0eb7b424c0d7d7f36aeccc6f2d4af887c"
+      },
+      "123": {
+        "mirror": "8b3e9a9d3c75537ac0e4fb6b45316d17b90371cb2f84cc01ebb85ed560659284",
+        "anchor": "878fc521ac108a3922189754196c4ae4d4c1c5ed49d6867d1f482dc9b2529ce0",
+        "bitstream": "44f0169fed8998b7de30e3e6e5eb6cfef2dfa3d7dbe6dad4602ad3fe14e9b930",
+        "receiver": "005649ac25304ae9d19fbadfac9d6038c98754e8b7fa4b91d2394059e7fbcd93"
+      },
+      "126": {
+        "mirror": "b3c48636fdb9c13f8588309e86d9b5609a2029ee8091964e05c8969f596bee4c",
+        "anchor": "878fc521ac108a3922189754196c4ae4d4c1c5ed49d6867d1f482dc9b2529ce0",
+        "bitstream": "66ae20330e1b9bdbd28c0bab4487f3d9eb1b18f64bc7869ca4e447f54dd9064f",
+        "receiver": "dace917ac0b0ef63d0cdf51a060ff68319827ad595c5337541f081d22cba37d5",
+        "oracle": "6c2fe998021b2ed97981caf4e385af4b2a2fb2d2e0706ca094418ea1f1d023c4",
+        "prior": "42928159d92a84de4ab6b60223d7e88b3f82e634a167672a30fd4e8b9ad4f16e"
+      }
+    }
+  },
+  "table": "b2877641a77e5c28997955fc40e37912fc3eacccfb7fd439c1db0ebe84a08d94",
+  "checked": "events=19822 changed=6574 charges=-991964",
+  "proof": "da8bfe9ef48198da549073e3c93e55dcff9b3a76499a2bab33035efba2002256",
+  "checker": "4953c2f61afcdfb651e806121a2a8dfe463cd0f603880cb10f2e1e0f583a8ee9",
+  "native": "710be6109afea7bb2cf96e4901a2e01e3f75c1047024a873b60c7e37f6c4851a",
+  "mirror": "a9a07325d1229872fe8084c64b03fbdc6920cd866fb08775c00f998e719dfac7",
+  "mean_abs_error_pp": 0.0009581866471820993,
+  "max_abs_error_pp": 0.0009581866471820993,
+  "scope": "R126 direct fixed-decision production vs independent R123 conditional model. Only normal=1 verifies an encoder search."
+}

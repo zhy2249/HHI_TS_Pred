@@ -1,0 +1,27 @@
+{
+  "control": {
+    "samples": 105,
+    "system_cpu_median": 33.52,
+    "core_utilization_median": 94.65,
+    "min_available_mib": 18064.2,
+    "max_rss_mib": 1360.9,
+    "max_workers": 4,
+    "with_decoder": 11,
+    "with_compiler": 0,
+    "with_checkpoint": 3
+  },
+  "candidate": {
+    "samples": 106,
+    "system_cpu_median": 33.49,
+    "core_utilization_median": 94.56,
+    "min_available_mib": 17743.3,
+    "max_rss_mib": 1367.2,
+    "max_workers": 4,
+    "with_decoder": 0,
+    "with_compiler": 0,
+    "with_checkpoint": 6
+  },
+  "cpu_pct": 100.80237244120205,
+  "wall_pct": 100.91360593879119,
+  "scope": "One ordinary pair, control first, core 8. Other background jobs incl. formal checks. No cross-boot reuse."
+}

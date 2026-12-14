@@ -79,6 +79,10 @@
 
 ## 正常写端和低延迟兼容性
 
+R126 后续冻结点 [PartyScene 起点 96 QP37](results/r126_envelope/party37/points.csv)，RA 33 帧，Current 为 527,864 位。R126 少用 608 位，单点 −0.11518%。较 R123 的 19,822 个同轨迹标志中有 6,574 个换行，分数价格低 30.27 位，实发少 32 位。这个点没有参与表拟合或版本选择。尚无同起点四点曲线。
+
+R126 的 [普通编码配对](results/r126_envelope/enc_d14a_ba/pairs.csv) 为 BQMall 起点 256 QP37 的 RA 33 帧，先控制后候选。两臂均使用相同普通二进制，分别复现原 Current 和 R126 字节，CPU 秒为 992.856 和 1,000.823，比值 100.802%，墙钟比 100.914%。两臂均没有同时编译的采样，分别有 3、6 个检查点写入采样，控制臂另有 11 个并行解码采样。[负载明细](results/r126_envelope/enc_d14a_ba/resources.json)。一次同核配对不足以给出稳定的 1% 内保证。
+
 RA BQMall 起点 256、33 帧、QP37 正常编码输出 22,233 字节，与固定决策重写逐字节相同。相对 R123，924 个 CTU 的搜索记录、各前置版本费用、原失真与搜索 J 完全一致。最终写入改变 59 个 CTU 的价格，35 个下降、24 个上升。I 切片少 610,473 个 Q15 单位，非 I 中帧内少 70,093，其它多 5,381。按实际写端费用归一化，ΔJ/λ 为 −675,185/32,768 = −20.60501 位，实际较 R123 少 8 位、较 Current 少 224 位。[签收与程序身份](results/r126_envelope/writer_c37/identity.json) · [逐图](results/r126_envelope/writer_c37/pictures.csv) · [分布](results/r126_envelope/writer_c37/distribution.csv)
 
 R126 低延迟使用 [33 个 32 帧已登记窗口](results/r126_envelope/lb_ce7/receiver.csv)，所有重写均与 R82 逐字节相同，1,056 个图像位置重建相同。实际接收端日志检查了所有 RA 分支均未启用。这个结论限于已验证的语法与固定决策。LB 完整 B 类均值仍然缺失。
