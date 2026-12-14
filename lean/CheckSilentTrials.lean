@@ -1,9 +1,11 @@
-import TSPred.SilentTrials
+import TSPred.BorderMatch
 open TSPred.SilentTrials
 open TSPred.ExposureShift (Moments norm cov)
 
 def main (args : List String) : IO Unit := do
-  let [path]:=args | throw <| IO.userError "state file"
+  let edges := args.drop 1 == ["borders"]
+  unless args.length=1 || (args.length=2 && edges) do throw <| IO.userError "state file"
+  let path:=args[0]!
   let input ← IO.FS.Handle.mk path .read
   let mut price : Array (Int × Int):=#[]
   let mut model : Array Moments:=#[]
@@ -40,11 +42,11 @@ def main (args : List String) : IO Unit := do
     | [4,l,t,k,j,y,a,b,c] =>
       unless -1≤l && l≤3 && -1≤t && t≤3 && 0≤k && k≤2 && 0≤j && j<512 && (y=0 || y=1)
         && slopes.size=3 do throw <| IO.userError "invalid side or bit"
-      let e:=excess l t k.toNat
       let targets:=#[a,b,c]
       let fee (i : Nat) := if y=0 then price[i]!.1 else price[i]!.2
       for arm in [:3] do
-        let g:=cell arm l t k.toNat
+        let e:=if edges then TSPred.BorderMatch.feature arm l t else excess l t k.toNat
+        let g:=cell (if edges then 2 else arm) l t k.toNat
         let index:=arm*28+g
         let q:=row model[index]! slopes[arm]! e j.toNat
         unless g<28 && e≤2 && q<512 && q=targets[arm]! do throw <| IO.userError s!"wrong row {n}"
@@ -58,4 +60,7 @@ def main (args : List String) : IO Unit := do
     let a:=stats[i]!
     let b:=model[i]!
     unless a.w=b.w && a.h=b.h && a.xx=b.xx && a.r=b.r && a.t=b.t do throw <| IO.userError "changed training"
-  IO.println s!"events={n} pool={sums[0]!} trials={sums[1]!} matched={sums[2]!}"
+  if edges then
+    IO.println s!"events={n} along={sums[0]!} swapped={sums[1]!} mean={sums[2]!}"
+  else
+    IO.println s!"events={n} pool={sums[0]!} trials={sums[1]!} matched={sums[2]!}"

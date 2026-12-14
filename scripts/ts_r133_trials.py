@@ -24,6 +24,7 @@ from ts_target_scope import role
 
 WORK=ROOT/'runs/ts_r133'
 ARMS=('pool','trials','matched')
+BORDERS=('along','swapped','mean')
 
 
 def classify(l,t,k):
@@ -34,6 +35,18 @@ def classify(l,t,k):
     m=len(valid)-k
     if k>n:return 0,(0,0,0)
     return n-k,(1,m,(1+9*m+3*k+f) if m else 0)
+
+
+def features(l,t,k,arms):
+    e,labels=classify(l,t,k)
+    if arms==ARMS:return (e,e,e),labels
+    if arms!=BORDERS:raise ValueError('wrong contrast')
+    valid=[v for v in (l,t) if v>=0]
+    near=[v%2 for v in valid];far=[v//2 for v in valid]
+    a=sum(x==y for x,y in zip(near,far,strict=True))
+    b=sum(x==y for x,y in zip(near,reversed(far),strict=True))
+    if (a+b)%2:raise ValueError('non-integral mean')
+    return (a,b,(a+b)//2),(labels[2],)*3
 
 
 def read(name):
@@ -67,13 +80,14 @@ def read(name):
                     edge=sha(src.parent/'ok.json'),v131=sha(path.parent/'ok.json'))
 
 
-def train(data):
-    cells=[[Counter() for _ in range(28)] for _ in ARMS]
+def train(data,arms=ARMS):
+    cells=[[Counter() for _ in range(28)] for _ in arms]
     for name in TRAIN:
         for _,l,t,k,j,y in data[name][0]:
-            e,labels=classify(l,t,k)
-            p=2*j+1;x=64*e;v=p*(1024-p);r=1024*y-p
-            for bank,g in zip(cells,labels,strict=True):
+            inputs,labels=features(l,t,k,arms)
+            p=2*j+1;v=p*(1024-p);r=1024*y-p
+            for e,bank,g in zip(inputs,cells,labels,strict=True):
+                x=64*e
                 if g:bank[g].update(w=v,h=x*v,xx=x*x*v,r=r,t=x*r)
     model=[]
     for bank in cells:
@@ -91,27 +105,29 @@ def response(bank,k,g,e,j):
     return predict(j,k,64*e-bank[g]['c']) if bank[g]['v'] else j
 
 
-def measure(name,data,cells,model,f):
+def measure(name,data,cells,model,f,arms=ARMS):
     print(3,int(name in TRAIN),file=f)
     totals=Counter();detail=defaultdict(Counter)
     for poc,l,t,k,j,y in data:
         e,labels=classify(l,t,k)
-        rows=[response(bank,param[2],g,e,j) for g,bank,param in zip(labels,cells,model,strict=True)]
+        inputs,groups=features(l,t,k,arms)
+        rows=[response(bank,param[2],g,z,j) for z,g,bank,param in zip(inputs,groups,cells,model,strict=True)]
         print(4,l,t,k,j,y,*rows,file=f)
         info=dict(events=1,ones=y,predicted=2*j+1,base=PRICE[j][y],
                   invalid=int(not labels[0]),eligible=int(bool(labels[1])))
-        for key,q in zip(ARMS,rows,strict=True):
+        for key,q in zip(arms,rows,strict=True):
             d=PRICE[q][y]-PRICE[j][y]
             info.update({key:d,key+'_moves':int(j!=q),key+'_good':int(d<0),key+'_bad':int(d>0)})
+        if arms==BORDERS:info['oriented']=int(inputs[0]!=inputs[1] and labels[2]>0)
         totals.update(info);detail[stage(poc),labels[2],e].update(info)
     return dict(name=name,fit=int(name in TRAIN),**totals),[dict(name=name,role=role_,cell=g,silent=e,**z)
                                             for (role_,g,e),z in sorted(detail.items())]
 
 
-def audit(names,out):
+def audit(names,out,arms=ARMS):
     if len(names)!=len(set(names)) or not set(TRAIN)<=set(names):raise ValueError('missing training or duplicate')
     data={n:read(n) for n in names}
-    cells,params=train(data)
+    cells,params=train(data,arms)
     points=[];details=[]
     WORK.mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory(dir=WORK) as tmp:
@@ -122,27 +138,30 @@ def audit(names,out):
                 for a in bank:print(1,*(a[k] for k in ('w','h','xx','r','t')),file=f)
             for p in params:print(2,*p,file=f)
             for name in names:
-                r,extra=measure(name,data[name][0],cells,params,f)
+                r,extra=measure(name,data[name][0],cells,params,f,arms)
                 points.append(r);details+=extra
-        checked=subprocess.check_output(['lake','env','lean','--run','CheckSilentTrials.lean',str(path)],
+        extra=['borders'] if arms==BORDERS else []
+        checked=subprocess.check_output(['lake','env','lean','--run','CheckSilentTrials.lean',str(path),*extra],
                                         cwd=ROOT/'lean',text=True).strip()
-        expect=' '.join(f'{k}={sum(r[k] for r in points)}' for k in ('events',*ARMS))
+        expect=' '.join(f'{k}={sum(r[k] for r in points)}' for k in ('events',*arms))
         if checked!=expect:raise ValueError(checked)
         proof=sha(path)
-    report=dict(arms=ARMS,training=TRAIN,params=params,cells=cells,checked=checked,proof=proof,
+    report=dict(arms=arms,training=TRAIN,params=params,cells=cells,checked=checked,proof=proof,
                 checker=sha(ROOT/'lean/CheckSilentTrials.lean'),lean=sha(ROOT/'lean/TSPred/SilentTrials.lean'),
                 receipts={k:z[1] for k,z in data.items()},
                 scope='Fixed R131 skip rows, actual syntax, Q15 local price differences only. No bytes inferred.')
+    if arms==BORDERS:report['border']=sha(ROOT/'lean/TSPred/BorderMatch.lean')
     out.mkdir(exist_ok=True,parents=True)
     write_csv(out/'points.csv',points);write_csv(out/'cells.csv',details)
     publish_text(out/'identity.json',json.dumps(report,indent=2)+'\n')
     print(checked,[k for _,_,k in params])
-    for r in points:print(r['name'],*(round(r[k]/32768,3) for k in ARMS))
+    for r in points:print(r['name'],*(round(r[k]/32768,3) for k in arms))
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('names',nargs='+')
+    parser.add_argument('--borders',action='store_true')
     parser.add_argument('--out',type=Path,required=True)
     arg=parser.parse_args()
-    audit(arg.names,arg.out.resolve())
+    audit(arg.names,arg.out.resolve(),BORDERS if arg.borders else ARMS)

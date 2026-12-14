@@ -1,7 +1,7 @@
 """Exhaust the observable two-edge and context domain."""
 from itertools import product
 import unittest
-from ts_r133_trials import classify,response
+from ts_r133_trials import ARMS,BORDERS,classify,features,response
 
 
 class Masks(unittest.TestCase):
@@ -25,6 +25,19 @@ class Masks(unittest.TestCase):
         bank=[dict(v=0)]
         for j in range(512):
             self.assertEqual(response(bank,-3900,0,2,j),j)
+
+    def test_persistence(self):
+        for l,t,k in product(range(-1,4),range(-1,4),range(3)):
+            (a,b,c),g=features(l,t,k,BORDERS)
+            self.assertEqual(features(t,l,k,BORDERS),((a,b,c),g))
+            self.assertEqual(a+b,2*c)
+            e,h=classify(l,t,k)
+            self.assertEqual(g,(h[2],)*3)
+            self.assertEqual(features(l,t,k,ARMS),((e,)*3,h))
+            if a!=b:
+                self.assertGreaterEqual(min(l,t),0)
+                self.assertEqual(l%2+t%2,1)
+                self.assertEqual(l//2+t//2,1)
 
     def test_invalid(self):
         for args in [(-2,1,0),(0,4,0),(2,3,3)]:
