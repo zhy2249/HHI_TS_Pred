@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- R142 [RaceHorsesC 普通写端](r142_mix/writer_race37/identity.json) · [CTU 分布](r142_mix/writer_race37/distribution.csv)
+
 - R142 [单宏默认构建](r142_mix/macro/identity.json) · [52 个回读结果](r142_mix/macro/receiver.csv)
 
 - R142 [两个基础版本的增量补丁指纹](r142_mix/enabled_patches.json) · [编码首对](r142_mix/enc_a26c_ab/points.csv)

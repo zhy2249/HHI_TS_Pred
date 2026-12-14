@@ -1,0 +1,48 @@
+{
+  "name": "RA_RaceHorsesC_s128_n33_q37",
+  "receipts": {
+    "136": {
+      "mirror": "429dc79d7ae0f5c36bb31068b7814a70f0c412f2deccb67ef12ae67225dcc03e",
+      "anchor": "3e549f4403af596df0727412c6e4b5d2cf4b8a558f0b1f76fe9d7280c60f5c67",
+      "bitstream": "85dd6c06b655361ca59eef8a8a6817be6078700154d3fb76adc57414f7611b9b",
+      "receiver": "5fb91dff22906b43d1ee4902629a05884fced2bb18bd4cec2c9e227c35005e3e",
+      "normal_encoder": "7f4282ddd98e6f6f2920741611b3abd7fd884aa42e019aedfb0c3fa43a11872f"
+    },
+    "142": {
+      "mirror": "ebbba9299d1c26ce576ff845f9895e3d791be03da951f5b548a5bb6647064448",
+      "anchor": "3e549f4403af596df0727412c6e4b5d2cf4b8a558f0b1f76fe9d7280c60f5c67",
+      "bitstream": "aa86b8dfaa031e9e9e5318c3791726c8e29089dcc8950c9ab77a613dad51d578",
+      "receiver": "f2547cc959548442f06761e97e37bb60c57808a71864fe3dde0e2e79a196537f",
+      "normal_encoder": "cbce310974ecddae1f781eb047baa7ed76614f0b9a1ef27a8e5ef2ab330f5bfc"
+    }
+  },
+  "summary": {
+    "none_events": 13085,
+    "none_changed": 0,
+    "none_q15": 0,
+    "one_events": 298,
+    "one_changed": 298,
+    "one_q15": -156624,
+    "two_events": 2,
+    "two_changed": 2,
+    "two_q15": 25142,
+    "ctus": 924,
+    "search_D": 12808611862,
+    "search_R_q15": 15056323341,
+    "search_J_per_lambda": 1428371.5726632508,
+    "affected": 151,
+    "wins": 64,
+    "losses": 87,
+    "ties": 773,
+    "delta_q15": -131482,
+    "delta_J_per_lambda": -4.01251220703125,
+    "bits_vs_current": -296,
+    "bits_vs_r136": -40
+  },
+  "writers": {
+    "136": "20b31152fd52908f87174b340daed084601ea4a22e7a12de7189a005459d6444",
+    "142": "ca4ec3be1dd11fe81d34ee57a0c9d682401427a41feba4cc426dee5e102cee07"
+  },
+  "search_equal": true,
+  "scope": "R142 minus R136 actual final CTUs, prior syntax and search equal. Timing excluded."
+}

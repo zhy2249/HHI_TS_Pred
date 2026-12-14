@@ -144,6 +144,12 @@ cmake --build build --target DecoderApp EncoderApp --parallel 1
 
 默认程序对 [52 个码流](results/r142_mix/macro/receiver.csv) 的 1747 帧次进行独立解码，匹配签收重建。包括 RA 的 19 个 R142 码流和 LB 的 33 个 R82 码流。额外正常编码 BQMall 256 QP37 33 帧，码流、逐帧 MD5、位数和十六进制 PSNR 均与普通搜索计费版一致。[程序和表格指纹](results/r142_mix/macro/identity.json)。该构建仅用于核对默认入口，不混入同构建计时结果。
 
+## 独立序列的普通搜索与封装偏差
+
+RaceHorsesC 128 QP37 是 C 类 R142 对 Current 收益最小的一个点，未贡献拟合数据。使用 [两版普通编码的同键 CTU](results/r142_mix/writer_race37/identity.json) 直接复核该点。R136、R142 在 924 个 CTU 的搜索 D、R、缩放和 J 相同，D 合计 12808611862。每个版本实际输出都等于固定决策重写。151 个 CTU 换行，64 处改善、87 处退化，另 773 处相同。[逐图](results/r142_mix/writer_race37/pictures.csv) · [分布](results/r142_mix/writer_race37/distribution.csv)。
+
+298 个 m=1 事件贡献 −156624 个 Q15 单位，2 个 m=2 事件贡献 +25142 个单位。局部费用相对 R136 为 −4.01251 位。实际比 R136 少 40 位、比 Current 少 296 位。额外的重归一化 −5、收尾 −19、转义 −16 位解释了差异。不能把节省的 40 位都归给更准的概率估计。两个正常搜索点均没有改变失真或搜索轨迹。
+
 ## 给脚本窗口的交接单
 
 1. 分支 codex/ts-r85-ra-support，运行目录 ts_r142，脚本 b001f81，源码 a692cee。

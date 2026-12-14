@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R142 [RaceHorsesC 起点 128 QP37 普通编码](results/r142_mix/writer_race37/identity.json)，RA 33 帧，比 Current 少 296 位，较 R136 少 40 位，重建和回放相同，属于已有同一曲线点。
+
 R142 [单宏默认构建验证](results/r142_mix/macro/identity.json) 52 个短窗，1747 帧次回读一致，1 个 RA 33 帧写端字节一致。未新增 BD-Rate 或计时样本。
 
 R142 [普通编码首对](results/r142_mix/enc_a26c_ab/points.csv) BQMall 起点 256 QP37 RA 33 帧，CPU 比 99.965%，反序待签收。

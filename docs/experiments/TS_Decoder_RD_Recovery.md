@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+RaceHorsesC 37 的 R136 和 R142 普通写端均已核验。与 BQMall 37 合计两个正常搜索点。
+
 单宏构建、回读和正常写端均已完成。核验目录为 runs/ts_r142/macro，状态见 [签收](results/r142_mix/macro/identity.json)。不要在同一目录覆盖编译。
 
 R142 仅源文件补丁在 runs/ts_r142/delivery。重建入口 ts_r142_macro.py prepare 和 ts_r142_delivery.py，基础及校验见 [已启用树](results/r142_mix/enabled_patches.json)。ts-r142-a26c-macrocheck 和 ts-r142-a26c-lbnormal 分别核对默认构建、两个 LB 原生短窗。验收后用 ts_r142_lb_normal.py 与 ts_r142_summary.py 签收。
