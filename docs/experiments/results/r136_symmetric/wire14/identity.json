@@ -1,0 +1,11 @@
+{
+  "checked": "states=76800 events=261181 old=-16984444,-16166261 new=-17230047,-16754284",
+  "proof": "551ed09a046cbd34ce09ce8b78ed3894027493bbc713119c98f8ae0dddf28eee",
+  "checker": "be068935a3e740f562323a0a4e9b99b99f701de2b7d618f11f579260e6531fef",
+  "lean": "90e90563f0c2b82abea6f5a3d90d0edcbbf236c3c7349b30dd6a4565f4f509a9",
+  "base": "f3b13fafb785d812c9c9059f2413a1ba8d78ae8a1e4cc31b46be79bcd388c287",
+  "control": "526743b5f5f04001bf6a15bb1bd2f36e6ab27265be68b32773045ef40d543967",
+  "raw": "b4180fee1ea32195d197bef5f8890f1b3654d3e36d31f50a53f2adbff9036e8a",
+  "method": "1ac239cdd1bb673dc49abbf4dd9727d54c49e6ac89258577b479577e4ea0283b",
+  "scope": "R131 fixed header and decisions. New arithmetic payloads only. No independently decoded new version."
+}

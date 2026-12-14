@@ -1,0 +1,42 @@
+{
+  "receipts": {
+    "RA_RaceHorsesC_s128_n33_q27": {
+      "82": {
+        "mirror": "1a3b4ffa9bc260d6146f59bae8b220f80a556a78eadb681f4f62fa16979aaf1c",
+        "anchor": "97f2419c834ca46bb8a9c94ef3311cc1f710531322a78bf6eb07afc3c5c8ec8e",
+        "bitstream": "985fb1d74180ffa84c58b8e45e2f4e0cf2a95d9583e72d1b2c9a1f68e8a723fe",
+        "receiver": "a75e76afc91fb62cfe80c98c42b945112bf2d8d33e1b23c2630b55d27cdbff00"
+      },
+      "114": {
+        "mirror": "8746413586da9d338c3f26d2c0c9aeba61f3afde15cd965e3a88b10661bff5a5",
+        "anchor": "97f2419c834ca46bb8a9c94ef3311cc1f710531322a78bf6eb07afc3c5c8ec8e",
+        "bitstream": "441b6a0ae2163731f0e4abe0a024694653cc2bb376a3b5f397bc3341c4babd36",
+        "receiver": "35ab4039e421e23cb2c3c0a304e799a1ab3a00118df3a93da3899b074479ef41"
+      },
+      "122": {
+        "mirror": "5fc34800bff871099bd0284c942dda871d4d6553fe7af90a5a6621950f96d539",
+        "anchor": "97f2419c834ca46bb8a9c94ef3311cc1f710531322a78bf6eb07afc3c5c8ec8e",
+        "bitstream": "ca66608652cf5725133e7dc72d30a696d1ebf40fd6e7afcbf74ce9ec7edb17cf",
+        "receiver": "265a5aff1e3f3bdd3ae0e103a611b9f2a72a17ec8e3376d900ee38c3ee9a9b0b"
+      },
+      "123": {
+        "mirror": "4bc30b8a908c475fbb121b0872323daa589e77e1c7c3269c5cecb1ec1492c31a",
+        "anchor": "97f2419c834ca46bb8a9c94ef3311cc1f710531322a78bf6eb07afc3c5c8ec8e",
+        "bitstream": "171f3dda09e2d03086c29ad2213715e3f027b1deab3fe98ee81938a9cbb3ec8f",
+        "receiver": "d20a2cc34232c568c1d62c3313c8b880e389bc21fe8039f2bdccb4756af54861",
+        "strong": "8d447eeaac0296175f191b3982d05bbf68c1428b57d1108fa8f7bde8929baaf7"
+      }
+    }
+  },
+  "proof": "ab41aeec0e078032ae9d86ca2e9bbaa1d38e3fadb77140d88d732ab8535fd791",
+  "proof_points": "949a77c5efda1972979db956b031ff39e10887753db68d8d42e0043f58bce19c",
+  "matches": 3222,
+  "sites": 87552,
+  "rolling_q15": -495690,
+  "bytes_delta": -2,
+  "native": "4f9ad265bec1144e9374de242fcc2cb67953f716317273c1066be3dbe68b1da5",
+  "mirror": "28c4434c0072b6275675e6ba0cf6b852cbb101b6645828abbdc405c9c76a66ed",
+  "mean_abs_error_pp": 0.0007227047748545046,
+  "max_abs_error_pp": 0.0007227047748545046,
+  "scope": "Independent R123 production arithmetic vs signed strong-only intervention. Fixed Current decisions unless normal=1."
+}

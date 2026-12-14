@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R136 [固定头重写](results/r136_symmetric/wire14/points.csv)，C 类 33 帧 12 点相对 R131 联合 −528 位、相加 −544 位，B 单点 −24/−16 位，65 帧单点均 0 位。无独立曲线。另增 [R131 RaceHorsesC 128 QP27](results/r131_scale/race27/knots.csv)，33 帧相对 Current 少 2112 位，−0.113435%，QP22 未齐。
+
 [R133 至 R135 固定头重写](results/r135_joint/wire14/points.csv) C 类 33 帧 12 点，R133、R134、R135 相加及联合对 R131 分别少发 200、360、584、464 位。B 33 帧与 C 65 帧单列。无新语法 BD-Rate。
 
 [R136 映射](results/r136_symmetric/c9/points.csv) 重用 R135 的 9 个 C 类 33 帧点和 1 个 C 类 65 帧点，只作 Q15 诊断，无新增 BD-Rate。

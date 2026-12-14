@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+R136 源码 5eb497b，脚本 cf3a492，启动入口 runs/ts_r136/build-d14.sh 和 verify-d14.sh。先核查构建身份及已签收阶段，已签收的程序与结果不重建。新增 [R131 RaceHorsesC 128 QP27](results/r131_scale/race27/identity.json) 已签收，空出的 CPU 0 分配给 PartyScene 96 QP22，a26c_party22.sh。
+
 R135 [wire14](results/r135_joint/wire14/identity.json) 完成。无需重复产生 70 个签收。
 
 [R136 对称赔率](TS_Predictor_R136_Symmetric.md) 使用 35f404f 的价格与等价表，复用 R134 观察器。R131 旧回执的可变输入按 3ca7d67 源对象校验。

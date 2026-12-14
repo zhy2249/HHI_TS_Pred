@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- R136 [固定 R131 头重写](r136_symmetric/wire14/points.csv) · [RaceHorsesC 27 的 R131 点](r131_scale/race27/knots.csv)
+
 - [R133 至 R135 固定 R131 头的算术重写](r135_joint/wire14/points.csv)
 
 - R136 [分窗价格](r136_symmetric/c9/points.csv) · [等价检查](r136_symmetric/c9/identity.json)
