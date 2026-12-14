@@ -21,6 +21,7 @@ from ts_r139_breaks import PRICE,SOURCE,key,read
 from ts_r141_regret import tables
 from ts_r142_build import WORK
 from ts_r142_mix import ARMS as GATES,measure
+from ts_observer_sources import original_inputs
 
 ARMS=('raw','restored','robust',*GATES)
 
@@ -84,7 +85,9 @@ def verify_prior(name,raw):
 
 def audit(names,out):
     if not names or len(names)!=len(set(names)):raise ValueError('empty or repeated names')
-    if any(sha(Path(f))!=v for f,v in load(WORK/'mirror/build.json').items()):raise ValueError('observer inputs')
+    original_inputs(load(WORK/'mirror/build.json'),'79cb806',
+        ['source/Lib/CommonLib/TsBorderOdds.h','source/Lib/CommonLib/TsTemporalEvidence.h',
+         'source/Lib/CommonLib/TsTemporal.h','source/Lib/DecoderLib/CABACReader.cpp','scripts/ts_r85_mirror.py'])
     model,tab,rows=freeze()
     with (SOURCE/'r142_mix/first/points.csv').open() as f:
         prior={r['name']:r for r in csv.DictReader(f)}

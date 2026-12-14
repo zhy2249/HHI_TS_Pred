@@ -1,0 +1,8 @@
+{
+  "checked": "pictures=540 active=12516 fees=-7356534 -7249886 -8263304 -8231819",
+  "proof": "0b1713522e062155ded01f330ce6676a7345c0d113a2c372233c3f28c756dc91",
+  "checker": "6a70edb293433d75fbbf0a197cade9ace7fe15c2795c26bba045e980082830ee",
+  "mirror": "5f1ebaa4002f96fe52848432162dc9e009d368904319b6e40cdb314a5d98af0a",
+  "initial": "04d4113ae550ad1289731943f09bddd7bdea671baeef605f7f03221069e1dde0",
+  "scope": "Fixed R136 decisions and header, no production decoder claimed. New transfers marked initial=0."
+}

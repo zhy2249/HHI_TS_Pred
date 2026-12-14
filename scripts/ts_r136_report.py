@@ -28,6 +28,7 @@ from ts_r135_wire import frozen,replay,match
 from ts_r136_observe import WORK,REV
 from ts_r136_symmetric import header,measure,verify as check
 from ts_target_scope import role
+from ts_observer_sources import original_inputs
 
 SOURCE=RESULTS/'r136_symmetric'
 COHORT=SOURCE/'wire14'
@@ -82,8 +83,11 @@ def report(names,out):
     programs=load(WORK/'native/identity.json')
     mirror=load(WORK/'fixed/mirror/build.json')
     if (programs['revision']!=REV or programs['tree']!=mirror['tree'] or
-        mirror['tree']!=git('rev-parse',REV+':source') or any(sha(Path(k))!=h for k,h in mirror['hashes'].items())):
+        mirror['tree']!=git('rev-parse',REV+':source')):
         raise ValueError('program identity')
+    original_inputs(mirror['hashes'],'cf3a492',
+        ['scripts/ts_r96_fixed.py','source/Lib/CommonLib/TsTemporal.h','source/Lib/CommonLib/TsTemporalHistory.h',
+         'source/Lib/CommonLib/TsBorderOdds.h','source/Lib/CommonLib/TsBracketOdds.h','source/Lib/CommonLib/TsExposure.h'])
     with (COHORT/'points.csv').open() as f:
         expected={r['name']:r['receipt'] for r in csv.DictReader(f) if r['arm']=='symmetric_joint'}
     _,m=frozen()
