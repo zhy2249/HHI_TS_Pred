@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R126 对 Current，[RA C 类 33 帧固定决策曲线](results/r126_envelope/fixed_c11/curves.csv)。BQMall 起点 256 Y/U/V 及 6:1:1 为 −0.12575%、−0.12569%、−0.12574%、−0.12574%。BasketballDrill 起点 192 分别为 −0.21051%、−0.21037%、−0.20890%、−0.21029%。两条等权 −0.16802%。[B 类 Cactus](results/r126_envelope/cactus37/knots.csv) 仅起点 96 QP37 单点 −0.16769%，未计入均值。
+
 2026-12-14，[R123 新增 BasketballDrill QP22](results/r123_survival/fixed_c11/knots.csv)，起点 192，RA 33 帧，Y/U/V 和加权分别为 −0.20666%、−0.20641%、−0.20512%、−0.20643%。[两条 C 类曲线](results/r123_survival/fixed_c11/curves.csv) 等权 −0.16185%，同起点 LB 为 −0.14913%。[RA 2/15，LB 7/12](results/r123_survival/panel_c11/coverage.csv)。早期 10 点保留。
 
 R123 在 [BQMall 256 QP37 正常写端](results/r123_survival/writer_c37/identity.json) 相对 R122 少 8 位，相对 Current 少 216 位，33 帧重建一致。R126 [同头算术对照](results/r126_envelope/wire_c10/points.csv) RA 33 帧 C 类 10 窗有序、加包络分别为 −272、−232 位。未计作正式双端收益。

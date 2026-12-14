@@ -1,0 +1,36 @@
+{
+  "receipts": {
+    "RA_Cactus_s96_n33_q37": {
+      "82": {
+        "mirror": "16af30ce934ea29c4d9223f051ae008c15c646a55f7bbdc820e10575c3068b0c",
+        "anchor": "fe9fe6ada53ddd0bece4b3c5396e6262cf2ad29071a7aa8bb4c28a993418b8c0",
+        "bitstream": "efa41a1954e80bee3200bd2c25f66a0f810a38ff0770510810acb8ddf36064d8",
+        "receiver": "bc5c2fd4270dc42ba56bc2b45508d581a03e4d3940fb8867d881ae5ee0aa82b8"
+      },
+      "114": {
+        "mirror": "4c81c91894df2eb45f64d4244710b315830336a182df984c14c927915fae1a3e",
+        "anchor": "fe9fe6ada53ddd0bece4b3c5396e6262cf2ad29071a7aa8bb4c28a993418b8c0",
+        "bitstream": "5bd6b95f1c7923a713cf4c607d1db7320eaed3a55caa1cd70f4103c5e5250107",
+        "receiver": "6f6d19ca0e45cda33a36ea181b0ea3e38efee9155e7f76ccf7c3c487ce68bd06"
+      },
+      "122": {
+        "mirror": "c7bc749253ebb1a8ea66e92f39ab260590d1a89ee627d3c9e767629d5648cc61",
+        "anchor": "fe9fe6ada53ddd0bece4b3c5396e6262cf2ad29071a7aa8bb4c28a993418b8c0",
+        "bitstream": "d057d13c928b525a4fbb99b2f647fe5a6fef79b0f82bfa1046f774547ac6e038",
+        "receiver": "ea71be7b12651aa1661575ed3cd7bae81adfb36494d147649e2aa335e5f72b20"
+      }
+    }
+  },
+  "checked": "events=28320 level=-176688 total=-2937743",
+  "proof": "49b6941aac60e0be50738df6c48bf3c2a845fa8e96cc28b5a9666dbc381589ea",
+  "checker": "192df0b1e3fcb4a54bbd3b4f51d948497732755e03531f6023bcae20b3371ad9",
+  "native": "4f90ecc0c3f40f9180e8cd6c20fa50b3d52d44c953fd1ad8fcd175e3000e38d3",
+  "observer": "5895f063963d332fda4680cb3e66343a60c0edc30812a9eab720af51a93821ba",
+  "preimplementation": [
+    "fb14d0f718a51b22b9c2c3131e4f9e4b4eb7dd6ce0e4093919d3f1244412c298",
+    "07623418def001cb41f46bdc3b35a62524d0d6263a4c7ddf70a2c29caa935a85"
+  ],
+  "mean_abs_error_pp": 0.006449484815069212,
+  "max_abs_error_pp": 0.006449484815069212,
+  "scope": "Recoded Current at fixed decisions and validated decodes. Normal encoder matches marked explicitly."
+}

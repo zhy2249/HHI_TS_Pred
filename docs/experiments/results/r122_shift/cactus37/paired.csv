@@ -1,0 +1,2 @@
+name,training,source,events,changed,good,bad,base,level,area,delta,I,intra,other,renorm,flush,escape,sps,total
+RA_Cactus_s96_n33_q37,0,18cd3521de82ac16eb2beb177d625763008ccc9ee82764a4ddf791ab04aee29c,28320,23797,14228,9569,435781726,-176688,-2761055,-2937743,-1101404,-1837907,1568,-89,-7,0,0,-96

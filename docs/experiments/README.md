@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [R126 正式版本、两条短窗曲线与 B 类补充点](TS_Predictor_R125_R126_Edge.md#r126-正式语法的固定轨迹复核)
+
 - [R125 与 R126　邻域强幅度条件和概率修正](TS_Predictor_R125_R126_Edge.md)
 
 - [R124 映射后奇偶位的概率次序与静态表反例](TS_Predictor_R124_Parity.md)

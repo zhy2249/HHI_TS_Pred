@@ -30,7 +30,9 @@
 
 ## 当前研究分支
 
-[R125、R126](TS_Predictor_R125_R126_Edge.md) 分别有 10 窗原始算术和逐事件定价记录，R126 算术入口在 runs/ts_short_lanes/b1d5_d14_126.sh。两种方法目前只在 R123 固定决策上验证。
+当前候选 [R126](TS_Predictor_R125_R126_Edge.md) 为 de2720b。R82 快版补丁 runs/ts_r126/R126-source.patch，R123 补丁 runs/ts_r126/R126-from-R123.patch。只开 JVET_BJUT_TS_R126=1。执行入口见 runs/ts_short_lanes/d14_r126_resume.md、runs/ts_r126/verify-d14.sh、writer-d14.sh 和 time-d14.sh。R126 正式语法已完成 C 类 11 点和 B 类 1 点，下一步先复核计时、正常 J 和 65 帧。始终先检查已有签收和进程。
+
+[R125、R126](TS_Predictor_R125_R126_Edge.md) 分别有 10 窗原始算术和逐事件定价记录，R126 算术入口在 runs/ts_short_lanes/b1d5_d14_126.sh。另有 R126 正式版本与镜像逐项配对，见上。
 
 2026-12-14 在同一启动期 b1d5ef02 恢复，入口 runs/ts_short_lanes/b1d5_d14_resume.md。暂停前的 R122 编码计时无效。R123 独立解码计时和 LB 兼容性已签收。R125 诊断在 runs/ts_short_lanes/b1d5_d14_r125.sh，只处理 R123 轨迹，先检查镜像和结果是否存在。
 
