@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+[R142 正常搜索与 LB 接收](TS_Predictor_R141_R142_Mix.md#正常编码和低延迟验证) 均已签收。ts-r142-a26c-paired 继续未插桩计时。
+
 脚本 ts_r142_codec.py 已完成初始 17 窗的 R136 到 R142 逐事件检查。补齐 PartyScene 22 后按 runs/ts_r142/finish-c16.sh 聚合，另一个 65 帧窗口按 finish-party65.sh 单列，不重复计入重叠短窗。
 
 当前曲线最佳版本为 R142 a692cee，已签收 17 个独立解码窗口，[三条 RA 曲线](results/r142_mix/fixed_c15/curves.csv)。不重复编译和执行 verify-d14.sh。ts-r142-a26c-paired 自动按顺序处理普通写端、LB 验证、解码和编码计时。

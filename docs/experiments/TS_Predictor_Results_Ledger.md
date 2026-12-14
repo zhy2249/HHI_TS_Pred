@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R142 [BQMall 256 RA 33 帧 QP37 普通编码](results/r142_mix/writer_c37/identity.json)，对 Current 少 224 位，对 R136 持平。[LB 32 帧 33 点](results/r142_mix/lb_ce7/receiver.csv) 对 R82 码流相同，1056 帧重建相同。C/E 七条 −0.14340%。
+
 [R142 直接核验](results/r142_mix/direct17/points.csv) 17 个既有短窗的所有 skip 状态。没有新增曲线。
 
 [R142 a692cee](results/r142_mix/build.json) 固定决策对 Current 0b22a34，[RA 33 帧 C 类 15 点](results/r142_mix/fixed_c15/knots.csv) 中 [BQMall / BasketballDrill / RaceHorsesC](results/r142_mix/fixed_c15/curves.csv) 分别 −0.13928 / −0.22213 / −0.10796%。三条等权 Y/U/V/6:1:1 −0.15629/−0.15704/−0.15687/−0.15646%。[B 类 Cactus 37](results/r142_mix/cactus37/knots.csv) −0.17824%，[BQMall 65 帧 37](results/r142_mix/mall65/knots.csv) −0.10795%，均为单点。

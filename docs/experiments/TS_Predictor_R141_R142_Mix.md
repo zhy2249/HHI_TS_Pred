@@ -80,6 +80,12 @@ Price 使用原生 Q15 表。G 是两项仿射函数的最大值。对区间内�
 
 [直接核验](../../scripts/ts_r142_codec.py) 从另行签收的 R136 读取输入行、边码、位置和实际标志，[Lean 检查器](../../lean/CheckBorderCodec.lean) 逐事件与 R142 原生读路径中的变化次数、强校正行、混合行、更新前后分数和价格比较。包括旁路在内的 [17 窗 424859 个位置](results/r142_mix/direct17/points.csv) 全部相符。其中 15759 处备选行不同，15704 处输出行改变。此总数只用于实现核对，未混合帧长计算收益。lake build TSPred 通过，paired 只使用 propext、Classical.choice、Quot.sound，countAgreement 无公理依赖。87 项 Python 测试通过。
 
+## 正常编码和低延迟验证
+
+[写端回执](results/r142_mix/writer_c37/identity.json) · [逐图](results/r142_mix/writer_c37/pictures.csv) · [分布](results/r142_mix/writer_c37/distribution.csv)。BQMall 256 QP37 的 33 帧普通搜索与 R136 的 924 个 CTU 逐项相同，搜索 D=4481432018，累计 R=5123573882 个 Q15 单位，J/λ 合计 555577.0384。最终 4645 个显式 skip 位置中，4556 个不介入，88 个 m=1 贡献 −49878，1 个 m=2 贡献 +8230。共 −41648 个 Q15 单位，即 −1.270996 位。CTU 中 23 个改善、26 个退化、875 个相同。新码流和预先的回放逐字节相同。相对 R136 长度持平，相对 Current 少 224 位。计费版的耗时不纳入性能验收。
+
+[LB 独立接收](results/r142_mix/lb_ce7/receiver.csv) 33 个点分别来自 B 类 1、C 类 18、E 类 14。R142 程序在无重排时发送 82，RA 分支未启用。相同决策的 LB 码流与冻结 R82 完全相同，1056 帧重建与 Current 一致。没有逐点重跑普通 LB 搜索。[分组核验](results/r142_mix/cohort_c15_b1/coverage.csv) 同时检查 33 个原始回执和 B 类辅助窗口。LB C/E 七条等权 −0.14340%，B 类 Cactus 只有一个 QP，正式 B/C/E 仍不计算。
+
 ## 给脚本窗口的交接单
 
 1. 分支 codex/ts-r85-ra-support，运行目录 ts_r142，脚本 b001f81，源码 a692cee。
