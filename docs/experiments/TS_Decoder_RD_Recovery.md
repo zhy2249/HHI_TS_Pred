@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+R142 解码 17 点及 R136 普通编码首对已签收。R142 正在进行未插桩编码交叉计时。PartyScene 两路队列各自完成时，由临时任务 ts-r136-a26c-race37writer 和 ts-r142-a26c-race37writer 分别补一个 RA 33 帧非开发普通搜索点，入口 a26c_race37_writer136.sh 和 a26c_race37_writer142.sh，最多四个重负载进程同时运行。
+
 [R142 正常搜索与 LB 接收](TS_Predictor_R141_R142_Mix.md#正常编码和低延迟验证) 均已签收。ts-r142-a26c-paired 继续未插桩计时。
 
 脚本 ts_r142_codec.py 已完成初始 17 窗的 R136 到 R142 逐事件检查。补齐 PartyScene 22 后按 runs/ts_r142/finish-c16.sh 聚合，另一个 65 帧窗口按 finish-party65.sh 单列，不重复计入重叠短窗。

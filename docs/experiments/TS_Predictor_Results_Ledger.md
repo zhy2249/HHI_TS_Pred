@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R142 [解码时间](results/r142_mix/dec_d14a/points.csv) C 类 33 帧 15 点 120 对 CPU 比 100.758%，B 33 帧 8 对 100.423%，C 65 帧 8 对 100.450%。[R136 编码首对](results/r136_symmetric/enc_a26c_ab/points.csv) 99.176%，反序待签收。
+
 R142 [BQMall 256 RA 33 帧 QP37 普通编码](results/r142_mix/writer_c37/identity.json)，对 Current 少 224 位，对 R136 持平。[LB 32 帧 33 点](results/r142_mix/lb_ce7/receiver.csv) 对 R82 码流相同，1056 帧重建相同。C/E 七条 −0.14340%。
 
 [R142 直接核验](results/r142_mix/direct17/points.csv) 17 个既有短窗的所有 skip 状态。没有新增曲线。

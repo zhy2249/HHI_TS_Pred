@@ -86,6 +86,12 @@ Price 使用原生 Q15 表。G 是两项仿射函数的最大值。对区间内�
 
 [LB 独立接收](results/r142_mix/lb_ce7/receiver.csv) 33 个点分别来自 B 类 1、C 类 18、E 类 14。R142 程序在无重排时发送 82，RA 分支未启用。相同决策的 LB 码流与冻结 R82 完全相同，1056 帧重建与 Current 一致。没有逐点重跑普通 LB 搜索。[分组核验](results/r142_mix/cohort_c15_b1/coverage.csv) 同时检查 33 个原始回执和 B 类辅助窗口。LB C/E 七条等权 −0.14340%，B 类 Cactus 只有一个 QP，正式 B/C/E 仍不计算。
 
+## 首批未插桩解码计时
+
+同一个 R142 解码程序，CPU 10，对匹配的 Current 和候选码流各预热一次，每点再测双向各 4 对。[逐次](results/r142_mix/dec_d14a/pairs.csv) · [逐点](results/r142_mix/dec_d14a/points.csv)。C 类 33 帧 [15 点共 120 对](results/r142_mix/timed_c15_d14/summary.json) 累计 CPU 比 100.758%，四序列等权 100.759%。BQMall 4 点、BasketballDrill 4 点、PartyScene 3 点、RaceHorsesC 4 点分别为 100.815%、100.893%、100.631%、100.696%。以总 CPU 计算，超过 101% 的单点为 BQMall QP37、32，BasketballDrill QP32 和 RaceHorsesC QP27，最高 101.652%。另列 [Cactus 33 帧](results/r142_mix/timed_b1_d14/summary.json) 100.423%、[BQMall 65 帧](results/r142_mix/timed_c65_d14/summary.json) 100.450%。这批不覆盖后来补测的 PartyScene 两点。R136 与 R142 使用不同 CPU 核和不完全相同的样本，不据此认定新机制加快了解码。
+
+R136 [普通编码首对](results/r136_symmetric/enc_a26c_ab/points.csv) 先候选后对照，在 BQMall 256 QP37 的 33 帧 CPU 比为 99.176%。有单线程编译重叠。反序完成后统一复算。R142 同样独立配对，均与本版本关闭实验的程序比较，控制码流需与重训练 Current 相同。
+
 ## 给脚本窗口的交接单
 
 1. 分支 codex/ts-r85-ra-support，运行目录 ts_r142，脚本 b001f81，源码 a692cee。
