@@ -75,6 +75,14 @@ R136 双端源码 5eb497b，脚本 cf3a492。[共享实现](../../source/Lib/Com
 
 [全部配对](results/r136_symmetric/dec_d14a/pairs.csv) 用同一未插桩程序解码匹配的 Current 和 R136 码流，在 CPU 8 每点预热一对并以两个顺序各实测 4 对。与先前 C 类 13 点的读端范围对应。计时不含新到的 PartyScene 27 和 RaceHorsesC 22。C 类 33 帧 [104 对](results/r136_symmetric/timed_c13_d14/summary.json) 累计 CPU 比 100.870%，四条序列等权 100.907%。BQMall、BasketballDrill、PartyScene 和 RaceHorsesC 分别 100.600%、100.874%、101.308%、100.846%。[单点](results/r136_symmetric/dec_d14a/points.csv) 超过 101% 的有 PartyScene 32、37，RaceHorsesC 37，BasketballDrill 22、27。B 类 Cactus QP37 为 100.445%，BQMall 65 帧 QP37 为 101.271%。不能保证所有点的增加都小于 1%。与 R131 的测次和覆盖有差别。
 
+## PartyScene 非重叠区间
+
+2026-12-14。起点 96 的 33 帧作为预测源，起点 320 的 65 帧作为测试，均为 50 fps、QP37、IP64。目标开始前冻结于 0c22db8。[预测](results/r136_symmetric/party65_prior/forecast.csv) · [逐项差异](results/r136_symmetric/party65_validation/error.csv) · [分组费用](results/r136_symmetric/party65_validation/families.csv) · [实测](results/r136_symmetric/party65/points.csv)。首段 33 帧加入 POC64 的 CRA 和另 31 个普通帧作为结构模型。直接重复模型则将 POC32 视作再次出现的普通端点。以相同的原生费用单位重算。
+
+R136 结构预测为 Current 983248 位，节省 1196.25 位，−0.12166%。实际 Current 694328 位，节省 1040 位，−0.14979%。实际节省数量偏少但比例增大。位差占比的偏差 −0.02812 个百分点，可分为覆盖量变化 +0.08045、单位价格变化 −0.05637、区间费用 −0.00071、收尾 −0.00086 和基数 −0.05063。skip 事件数从预测 28257 缩减至 13122，按对称分解增加 460.47 分数位，单位响应改善抵消 238.33 位。结构预测的首段和第二段价格分别低估 81.27 和 85.90 位。直接重复模型的比例 −0.14766% 更接近观测，但未计第二帧内组新增的 24 位版本开销，其基数也高估 84960 位。不同时间段有内容差异，不能据这一点否定 CRA 结构。
+
+本轮 [Lean 核对](results/r136_symmetric/party65_validation/identity.json) 使用 CheckPhaseForecast 重算 6 个结构字段，80 个覆盖及响应分解和 4 个归一化误差恒等式。没有将 65 帧结果混入 33 帧曲线。
+
 ## 给脚本窗口的交接单
 
 1. 目录 ts_r134 复用观察器，ts_r136 独立派生，分支 codex/ts-r85-ra-support。

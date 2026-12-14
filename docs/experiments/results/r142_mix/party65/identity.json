@@ -1,0 +1,35 @@
+{
+  "checked": "pictures=63 active=322 fees=-217380 -233780 -301980 -302967",
+  "proof": "4ee61a29a09eb3b82b9a52db845ae08137ba626cb85ce9c814c3ebaec1c7fbff",
+  "checker": "6a70edb293433d75fbbf0a197cade9ace7fe15c2795c26bba045e980082830ee",
+  "receipts": {
+    "RA_PartyScene_s320_n65_q37": {
+      "82": {
+        "mirror": "47f20fac70ea7148627a8a5d08117b07f256422c66a42cf2e41ccdff6047c861",
+        "anchor": "071f7527e493774a739c57ce10acfd483074349773c929b39e30370f500f9aa1",
+        "bitstream": "532ea74eba8f9f5f4709c9ec96c400b1b206b9512d900848f10a5f6ba0a0c6c5",
+        "receiver": "29533c1f6d20f486e5b55d43c0bb2a7cfa7aa1d4170379fd745b65900c9d4e89"
+      },
+      "136": {
+        "mirror": "1160530e32831570a1ff9b5d83f8cbd97cefbf6f7a78a5d0506f04e3a2a61ddb",
+        "anchor": "071f7527e493774a739c57ce10acfd483074349773c929b39e30370f500f9aa1",
+        "bitstream": "05b07fab81b674156ab5679ab973374a7c0a177b23641ec98ee6829308931875",
+        "receiver": "fc4055e81cab1df86c10249bf4ae7483a0e596754947ab65871e4da891fa5eed"
+      },
+      "142": {
+        "mirror": "a89e33f536053343f00c1611f69a459e24989ec079b0fed88ce19a417bb8913c",
+        "anchor": "071f7527e493774a739c57ce10acfd483074349773c929b39e30370f500f9aa1",
+        "bitstream": "8f534e885d21cd7094189b5cc4012fc99a9551a5bd202a5dffae901119058e6e",
+        "receiver": "524b15f5997b17dfcb69de496db52a59278527c792183a97be1a85d0f212e842",
+        "prior": "b473a4510175a3dd2cafaffefb5aa61decf5ce43d064d204fe2cfadf3e383ed7",
+        "oracle": "a1320bb5dca2b7c59fd4540e7615974763045bb596cc89e5bc7d1aad2549e756"
+      }
+    }
+  },
+  "precheck": "4f929cf61a9852584bafc78be94600964c7c09a5ec81a5ca201f83266a66dcf3",
+  "native": "e50ca3d1554b128dc0a6c15c472c480e60d10a7c645486caee8a4cee6d1e912b",
+  "mirror": "72bd7f6dd973e43f30841e58e32d10a1d9bda47c2672ae12437271a31347eb6f",
+  "mean_abs_error_pp": 0.0029216446865373003,
+  "max_abs_error_pp": 0.0029216446865373003,
+  "scope": "Independent R142 receiver on fixed Current decisions. Normal search only for normal=1."
+}

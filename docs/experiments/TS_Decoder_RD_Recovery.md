@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+PartyScene 起点 320 的 65 帧已完成 [R136 预测核对](results/r136_symmetric/party65_validation/identity.json) 和 [R142 状态核对](results/r142_mix/direct_party65/identity.json)，不需再跑。CPU 4 用于非开发 RaceHorsesC QP37 的 R136 正常搜索。
+
 R142 解码 17 点及 R136 普通编码首对已签收。R142 正在进行未插桩编码交叉计时。PartyScene 两路队列各自完成时，由临时任务 ts-r136-a26c-race37writer 和 ts-r142-a26c-race37writer 分别补一个 RA 33 帧非开发普通搜索点，入口 a26c_race37_writer136.sh 和 a26c_race37_writer142.sh，最多四个重负载进程同时运行。
 
 [R142 正常搜索与 LB 接收](TS_Predictor_R141_R142_Mix.md#正常编码和低延迟验证) 均已签收。ts-r142-a26c-paired 继续未插桩计时。

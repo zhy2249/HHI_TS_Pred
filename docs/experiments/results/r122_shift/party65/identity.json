@@ -1,0 +1,36 @@
+{
+  "receipts": {
+    "RA_PartyScene_s320_n65_q37": {
+      "82": {
+        "mirror": "47f20fac70ea7148627a8a5d08117b07f256422c66a42cf2e41ccdff6047c861",
+        "anchor": "071f7527e493774a739c57ce10acfd483074349773c929b39e30370f500f9aa1",
+        "bitstream": "532ea74eba8f9f5f4709c9ec96c400b1b206b9512d900848f10a5f6ba0a0c6c5",
+        "receiver": "29533c1f6d20f486e5b55d43c0bb2a7cfa7aa1d4170379fd745b65900c9d4e89"
+      },
+      "114": {
+        "mirror": "8a725b8c2e27ed67bddbc3a65bd8031e39377b16e7b256112219be4d0aae6638",
+        "anchor": "071f7527e493774a739c57ce10acfd483074349773c929b39e30370f500f9aa1",
+        "bitstream": "ba8be08446c9b9f74a3e55793a387747d3926e6f76c87095356744c2ee21cfd5",
+        "receiver": "65e685de5fe10032cea240e18ac283193929e48ab5c2c3521410c1c5112b9f9d"
+      },
+      "122": {
+        "mirror": "da794619144e00c56f776ae96c1b5f143085fadaee2e70f16c38bc3e1ea38f83",
+        "anchor": "071f7527e493774a739c57ce10acfd483074349773c929b39e30370f500f9aa1",
+        "bitstream": "e7ac064fa48041fbb1afe93073dbbc67d270c3a0011ced41fc101e1355d598f4",
+        "receiver": "26fdd13b78b94ff45ce82927fd8cbdf93099c2d278764856c94ede459c32ebe8"
+      }
+    }
+  },
+  "checked": "events=22277 level=278283 total=-2056627",
+  "proof": "472630e120a9adb01ecf977669284305de48ac07341544505c855d00a77b7624",
+  "checker": "192df0b1e3fcb4a54bbd3b4f51d948497732755e03531f6023bcae20b3371ad9",
+  "native": "4f90ecc0c3f40f9180e8cd6c20fa50b3d52d44c953fd1ad8fcd175e3000e38d3",
+  "observer": "5895f063963d332fda4680cb3e66343a60c0edc30812a9eab720af51a93821ba",
+  "preimplementation": [
+    "fb14d0f718a51b22b9c2c3131e4f9e4b4eb7dd6ce0e4093919d3f1244412c298",
+    "07623418def001cb41f46bdc3b35a62524d0d6263a4c7ddf70a2c29caa935a85"
+  ],
+  "mean_abs_error_pp": 0.0008064526087859514,
+  "max_abs_error_pp": 0.0008064526087859514,
+  "scope": "Recoded Current at fixed decisions and validated decodes. Normal encoder matches marked explicitly."
+}

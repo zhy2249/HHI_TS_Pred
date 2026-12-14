@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- PartyScene 320 QP37 65 帧 [预测误差](r136_symmetric/party65_validation/error.csv) · [R136](r136_symmetric/party65/points.csv) · [R142](r142_mix/party65/points.csv)
+
 - R142 [解码逐点](r142_mix/dec_d14a/points.csv) · [C 33 帧](r142_mix/timed_c15_d14/sequences.csv) · [B 辅测](r142_mix/timed_b1_d14/sequences.csv) · [C 65 帧](r142_mix/timed_c65_d14/sequences.csv) · [R136 编码首对](r136_symmetric/enc_a26c_ab/points.csv)
 
 - R142 [正常编码 J](r142_mix/writer_c37/identity.json) · [LB 逐点](r142_mix/lb_ce7/receiver.csv) · [含 B 辅测的覆盖表](r142_mix/cohort_c15_b1/coverage.csv)
