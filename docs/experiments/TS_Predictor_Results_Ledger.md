@@ -22,6 +22,14 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-14 · ATG-E4 HHI 短窗
+
+|方法及范围|Y %|U %|V %|6:1:1 %|完整性与来源|
+|---|---:|---:|---:|---:|---|
+|E4.1-d4 LB_HIGH 筛查，BQMall 256、FourPeople 352，32 帧|−0.50286|−0.50255|−0.50175|−0.50268|2 条完整四点，按 HHI 计费。RaceHorsesC 仅 27/32/37，未并入。[明细](results/atg_e4_20261214/README.md)|
+|E4.1-d4 LB_HIGH 拟合，BasketballDrill 192、KristenAndSara 256，32 帧|−0.82899|−0.82914|−0.82779|−0.82886|2 条完整四点，仅拟合集。[分组](results/atg_e4_20261214/average.csv)|
+|E4.1-d4 D 类 LB 32 帧、RA 33 帧快检|—|—|—|—|原生各 1 个点，不积分。[逐点](results/atg_e4_20261214/points.csv)|
+
 ## 2026-12-14 · ATG-E3 独立闭环与 HHI BO
 
 E3V1，8 bit 4:2:0，全帧，QP 标签 22、27、32、37，主方法 fluma 对独立参考 apair。主试验 224/224 点。含开发、连续长流、固定重建重放共 420 条登记，175 条四点比较完整。700 条单 QP 替换中 697 条有效，V1 single 对 explicit 的三条非单调诊断留空。无补点。下表单位为 %，单 QP 列只替换该点。另有 HHI 的 235 帧 BO 实验，相对 E2 ac32-mid 共 662,115 → 662,103 字节，无 HHI BD-rate。

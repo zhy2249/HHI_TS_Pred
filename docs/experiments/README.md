@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [ATG-E4 跨上下文历史与有限状态（2026-12-14）](ATG_E4_Theory_20261214.md) · [HHI 集成、短帧验证和交接](ATG_E4_HHI_20261214.md) · [逐项费用、四点曲线与状态界](results/atg_e4_20261214/README.md)
+
 - [ATG-E3 从描述到重建对象的联合编码（2026-12-14）](ATG_E3_Observable_Theory_20261214.md) · [异长路径、完整视频实验和交接](ATG_E3_Video_System_20261214.md) · [独立系统的 420 个点及 HHI 等价核验](results/atg_e3_20261214/README.md)
 
 - [ATG-E2 有限状态熵编码与跨段容量（2026-12-14）](ATG_Entropy_Theory_20261214.md) · [可逆系统、235 帧核验和交接](ATG_Entropy_System_20261214.md) · [逐流、逐子流与归因](results/atg_entropy_20261214/README.md)
