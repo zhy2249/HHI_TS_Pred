@@ -20,7 +20,7 @@ BASE=ROOT/'docs/experiments/results/r114_budget/lb_ce7'
 
 def audit(old,out,version=122):
     work=WORK.parent/f'ts_r{version}'
-    checks=tuple(v for v in (85,86,87,89,92,100,102,109,114,122,123,126,131) if v<=version)
+    checks=tuple(v for v in (85,86,87,89,92,100,102,109,114,122,123,126,131,136) if v<=version)
     archive=old/'docs/experiments/results/r82_target/normal_receiver/identity.json'
     entries={x['name']:x for x in load(archive)['points']}
     with (BASE/'points.csv').open() as fp:approved=list(csv.DictReader(fp))
@@ -54,6 +54,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--old',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True)
-    p.add_argument('--version',type=int,choices=(122,123,126,131),default=122)
+    p.add_argument('--version',type=int,choices=(122,123,126,131,136),default=122)
     a=p.parse_args()
     audit(a.old.resolve(),a.out.resolve(),a.version)

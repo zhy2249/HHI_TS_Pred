@@ -31,7 +31,7 @@ def seal(dest,encoder,decoder,rev,extra):
                  programs=progs,**extra),indent=2)+'\n')
 
 
-def link_writer(src_root,base,out,*,joint=False,causal=False,prefix=False,rank=False,budget=False,exposure=False,survival=False,neighbour=False,scale=False):
+def link_writer(src_root,base,out,*,joint=False,causal=False,prefix=False,rank=False,budget=False,exposure=False,survival=False,neighbour=False,scale=False,borders=False):
     temp=(src_root/'CommonLib/TsTemporal.h').read_text()
     temp=re.sub(r'^#include "(\w+.h)"',r'#include "CommonLib/\1"',temp,flags=re.M)
     tag='inline thread_local Stream active;'
@@ -173,13 +173,27 @@ inline thread_local JPair paired;
   charge[1]+=Price::at(priorScale,value);
   charge[2]+=Price::at(row,value);
   charge[3]+=(row!=priorScale);""")
+    if borders:
+        tag='  uint64_t footprint[3][4]{};'
+        temp=insert_once(temp,tag,tag+'\n  uint64_t border[3][4]{};')
+        tag='  if (active.cs->sps->m_tsRaVersion >= 136)'
+        temp=insert_once(temp,tag,'  const unsigned beforeBorder = row;\n'+tag)
+        temp=insert_once(temp,'  charge[2]+=Price::at(row,value);\n  charge[3]+=(row!=priorScale);',r"""  charge[2]+=Price::at(beforeBorder,value);
+  charge[3]+=(beforeBorder!=priorScale);
+  const unsigned skips=id-Ctx::SkipFlag.Offset;
+  CHECK(skips>2,"unexpected native skip vote count");
+  auto &border=paired.border[skips];
+  ++border[0];
+  border[1]+=Price::at(beforeBorder,value);
+  border[2]+=Price::at(row,value);
+  border[3]+=(row!=beforeBorder);""")
     header=out/'ObservedTemporal.h'
     publish_text(header,temp)
     flags=(base/'source/Lib/EncoderLib/CMakeFiles/EncoderLib.dir/flags.make').read_text().splitlines()
     cc=['c++']
     for k in ('CXX_DEFINES','CXX_INCLUDES','CXX_FLAGS'):
         cc+=shlex.split(next(line.split('=',1)[1] for line in flags if line.startswith(k+' =')))
-    profile=131 if scale else 126 if neighbour else 123 if survival else 122 if exposure else 114 if budget else 109 if rank else 102 if prefix else 92 if causal else 89 if joint else 85
+    profile=136 if borders else 131 if scale else 126 if neighbour else 123 if survival else 122 if exposure else 114 if budget else 109 if rank else 102 if prefix else 92 if causal else 89 if joint else 85
     if f'-DJVET_BJUT_TS_R{profile}=1' not in cc:
         raise ValueError('audit requires joint build')
     objects=[]
@@ -287,6 +301,15 @@ inline thread_local JPair paired;
         for (int i=1;i<=2;++i) std::fprintf(stderr," %.17g",m_pcRdCost->calcRdCost(group[i],0));
       }
       std::fprintf(stderr,"\n");""")
+            if borders:
+                token='      const auto &p=TsTemporal::paired;'
+                src=insert_once(src,token,token+r"""
+      std::fprintf(stderr,"R136_FINAL %d %u",pic->m_poc,ctuRsAddr);
+      for (const auto &group : p.border) {
+        for (const auto number : group) std::fprintf(stderr," %llu",(unsigned long long)number);
+        for (int i=1;i<=2;++i) std::fprintf(stderr," %.17g",m_pcRdCost->calcRdCost(group[i],0));
+      }
+      std::fprintf(stderr,"\n");""")
         cpp=out/(k+'.cpp')
         publish_text(cpp,src)
         obj=cpp.with_suffix('.o')
@@ -315,8 +338,10 @@ def main():
     p.add_argument('--survival',action='store_true',help='audit R123 luma evidence on R122 support conditions')
     p.add_argument('--neighbour',action='store_true',help='audit R126 edge charges relative to R123')
     p.add_argument('--scale',action='store_true',help='audit R131 footprint charges relative to R126')
+    p.add_argument('--borders',action='store_true',help='audit R136 border charges relative to R131')
     p.add_argument('--revision',required=True)
     a=p.parse_args()
+    if a.borders:a.scale=True
     if a.scale:a.neighbour=True
     if a.neighbour:a.survival=True
     if a.survival:a.exposure=True
@@ -335,7 +360,7 @@ def main():
         work.mkdir(exist_ok=True)
         encoder=link_writer(root,base,work,joint=a.joint or a.causal or a.prefix,
                             causal=a.causal or a.prefix,prefix=a.prefix,rank=a.rank,budget=a.budget,
-                            exposure=a.exposure,survival=a.survival,neighbour=a.neighbour,scale=a.scale)
+                            exposure=a.exposure,survival=a.survival,neighbour=a.neighbour,scale=a.scale,borders=a.borders)
     seal(a.dest.resolve(),encoder,base/'bin/DecoderApp',rev,dict(audit=a.audit,
          cmake_cache=sha(base/'CMakeCache.txt'),temporal=sha(root/'CommonLib/TsTemporal.h'),
          masses=sha(root/'CommonLib/TsBracketMass.h'),script=sha(Path(__file__))))

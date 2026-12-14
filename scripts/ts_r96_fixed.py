@@ -21,7 +21,7 @@ from ts_r85_probe import AREA
 from ts_wire_replay import add_flags
 
 WORK=ROOT/'runs/ts_r96/ordered'
-PROFILES=(82,85,86,87,89,92,100,102,109,114,122,123,126,131)
+PROFILES=(82,85,86,87,89,92,100,102,109,114,122,123,126,131,136)
 
 
 def patch(lib,src,trace):
@@ -47,7 +47,8 @@ def patch(lib,src,trace):
   CHECK(!target, "missing fixed-decision target");
   const unsigned version=unsigned(std::atoi(target));
   CHECK(version!=82 && version!=85 && version!=86 && version!=87 && version!=89 && version!=92 &&
-        version!=100 && version!=102 && version!=109 && version!=114 && version!=122 && version!=123 && version!=126 && version!=131,
+        version!=100 && version!=102 && version!=109 && version!=114 && version!=122 && version!=123 &&
+        version!=126 && version!=131 && version!=136,
         "unknown fixed decision target");
   CHECK(version>pcSPS->tsRaMaxVersion,"target unavailable in this mirror");
   pcSPS->m_tsTemporalMask=7;
@@ -150,24 +151,30 @@ def replay(name,version,decoder,work=WORK,check=True,archived=None):
                for v in PROFILES if v<=max(version,92) or f'TS R{v} decoder compiled=1' in log):
             raise ValueError('unexpected syntax at receiver')
         files=[out/k for k in ('stream.bin','pictures.csv','account.log','current.log','decode.log')]
-        if version in (122,123,126,131):
+        if version in (122,123,126,131,136):
             events=''.join(t[len('R122_CBF '):]+'\n' for t in trace if t.startswith('R122_CBF '))
             if not events:raise ValueError('R122 requires a support observer')
             (out/'events.gz').write_bytes(gzip.compress(events.encode(),mtime=0))
             files.append(out/'events.gz')
-        if version in (123,126,131):
+        if version in (123,126,131,136):
             extra=''.join(t[len('R123_STATE '):]+'\n' for t in trace if t.startswith('R123_STATE '))
             (out/'survival.gz').write_bytes(gzip.compress(extra.encode(),mtime=0))
             files.append(out/'survival.gz')
-        if version in (126,131):
+        if version in (126,131,136):
             edges=''.join(t[len('R126_STATE '):]+'\n' for t in trace if t.startswith('R126_STATE '))
             if not edges:raise ValueError('R126 requires its edge observer')
             (out/'neighbours.gz').write_bytes(gzip.compress(edges.encode(),mtime=0))
             files.append(out/'neighbours.gz')
-        if version==131:
+        if version in (131,136):
             footprint=''.join(t[len('R131_STATE '):]+'\n' for t in trace if t.startswith('R131_STATE '))
+            if not footprint:raise ValueError('missing footprint')
             (out/'footprint.gz').write_bytes(gzip.compress(footprint.encode(),mtime=0))
             files.append(out/'footprint.gz')
+        if version==136:
+            borders=''.join(t[len('R136_STATE '):]+'\n' for t in trace if t.startswith('R136_STATE '))
+            if not borders:raise ValueError('missing border state')
+            (out/'borders.gz').write_bytes(gzip.compress(borders.encode(),mtime=0))
+            files.append(out/'borders.gz')
         sync_files(files)
         delta=8*(len(payload)-ref['file_bytes'])
         publish_text(dest/'ok.json',json.dumps(dict(inputs=inputs,frames=n,attempt=out.name,
