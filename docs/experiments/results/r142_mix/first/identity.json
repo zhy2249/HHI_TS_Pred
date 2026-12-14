@@ -1,0 +1,9 @@
+{
+  "prior": "66c41eb90a412983d6e122264f3487bc1a1b3e51f916f08f8dc4f104653ce1c0",
+  "source": "93df832af5bd7b7dddb496c4e56f03e45b9f8a88c8d0adbd74787095dcc82176",
+  "checker": "6a70edb293433d75fbbf0a197cade9ace7fe15c2795c26bba045e980082830ee",
+  "lean": "e7e29443c9f96a297b280f1463247a5aac05e4daa904b2e5eb357d60fba0084e",
+  "checked": "pictures=508 active=10653 fees=-7266650 -7185217 -8302469 -8293862",
+  "proof": "e5a5eb0e62c5ba3a3678570a5b2053411fd03bf469ab33f5aea3131bd2e55e3b",
+  "scope": "Q15 only. Per-picture trial states. Pictures with no explicit skip events are not counted."
+}

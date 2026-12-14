@@ -1,0 +1,8 @@
+{
+  "source": "024af2a9673ab70aace8c97f8ab453e0c313440cb515cbf4676c4187a6d47f68",
+  "proof": "1e1910b9ed9fb069cdfc09bd3e5baa8b7b40b0eaf6a66a40eccde45f921f9279",
+  "checked": "events=303235 active=10653 old=-8446114 fee=-6721920 risk=2550671821",
+  "lean": "f6e4ca767175fa830cbc7168679385e0572b0acec123e28f67b9358647b644c1",
+  "checker": "23dabb87ab69ddc271a6b3f48491a34d87e8ac34b3f74e5883fd5afb76fdcb7d",
+  "scope": "Risk in 1024 times Q15, calibrated endpoint interval required. Conditional expectation only. Observations in Q15."
+}

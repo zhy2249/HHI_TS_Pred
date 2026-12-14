@@ -130,3 +130,5 @@ public import TSPred.SymmetricTilt
 public import TSPred.EdgeSurplus
 public import TSPred.VoteIncidence
 public import TSPred.ForcedBreak
+public import TSPred.BorderRegret
+public import TSPred.BorderMix
