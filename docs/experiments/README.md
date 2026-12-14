@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [ATG-E2 有限状态熵编码与跨段容量（2026-12-14）](ATG_Entropy_Theory_20261214.md) · [可逆系统、235 帧核验和交接](ATG_Entropy_System_20261214.md) · [逐流、逐子流与归因](results/atg_entropy_20261214/README.md)
+
 - [算术张量几何与视频编码推导（2026-12-14）](ATG_Video_Coding_Theory_20261214.md) · [HIGH 符号预测、算法及交接](ATG_Sign_Coding_20261214.md) · [数学检查与未量化样本，非 RD](results/atg_sign_20261214/README.md)
 
 - [重训练 CABAC 新基线、四组短码流与低延迟 P 解码复核（2026-12-11）](TS_Predictor_Retrained_CABAC_Anchor_20261211.md) · [逐 POC 与指纹](results/retrained_cabac_anchor_20261211.json)
