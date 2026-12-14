@@ -121,3 +121,4 @@ public import TSPred.SignedRank
 public import TSPred.RootSufficiency
 public import TSPred.SilentExposure
 public import TSPred.SilentCentre
+public import TSPred.EndpointScale

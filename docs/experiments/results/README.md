@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R131 静默数控制](r131_scale/phase/points.csv) · [分参考组](r131_scale/phase/roles.csv) · [R126 条件区间](r126_envelope/stress_fixed_c11/weighted.csv) · [R123 条件区间](r123_survival/stress_fixed_c11/weighted.csv)
+
 - [R122 两组预测误差](r122_shift/mall65_paired/error.csv) · [R123 额外覆盖](r123_survival/mall65_paired/support.csv) · [R126 65 帧点](r126_envelope/mall65/points.csv) · [R129 费用拆分](r129_silence/phase/roles.csv) · [R130](r130_centre/phase/points.csv)
 
 - [R126 正常写码 J](r126_envelope/writer_c37/identity.json) · [普通解码](r126_envelope/decoded_c11b_d14/points.csv) · [LB 兼容](r126_envelope/lb_ce7/receiver.csv) · [R127 符号](r127_rank/c11b/points.csv) · [R128 条件](r128_root/c11b/points.csv)

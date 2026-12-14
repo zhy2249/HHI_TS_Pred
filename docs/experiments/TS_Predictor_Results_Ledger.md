@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+[R131 Q15 对照](results/r131_scale/phase/points.csv) 仅计价，C 类 9 个 33 帧点每个静默端点共用斜率合计 −311.20 位，BQMall 256 QP37 的 65 帧单列 −21.69 位。无独立语法版本结论。
+
 [RA BQMall 256 QP37 的 65 帧单点](results/r126_envelope/mall65/knots.csv)，同质量相对 Current 的 R122、R123、R126 变化分别为 −0.09090%、−0.09374%、−0.10227%。前 33 帧 MD5、质量与位数相同。长度分开，无 65 帧四点 BD-Rate。[R129](results/r129_silence/phase/points.csv) 与 [R130](results/r130_centre/phase/points.csv) 的 9 个 33 帧点合并有序、直接中心、剩余中心分别 −91.78、−100.61、−104.48 分数位。
 
 [R126 正常写端](results/r126_envelope/writer_c37/identity.json) BQMall RA 256 QP37 33 帧相对 Current −224 位，逐图重建相同。R126 普通解码 [C 类](results/r126_envelope/timed_c11_d14/sequences.csv) 88 对按序列等权 100.869%，[Cactus](results/r126_envelope/timed_b1_d14/sequences.csv) 8 对 100.214%。[LB 33 点](results/r126_envelope/lb_ce7/receiver.csv) 逐字节等于 R82。R123 [首对编码 CPU](results/r123_survival/enc_d14a_ab/points.csv) 101.356%。[R127](results/r127_rank/c11b/points.csv) 分三组的实发差为 0、−8、−24 位，[R128](results/r128_root/c11b/points.csv) 为 0 位，均为固定头部诊断。

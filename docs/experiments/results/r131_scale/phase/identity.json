@@ -1,0 +1,38 @@
+{
+  "source": "301ac7b54aec97d86248c46a26d966463266ec629456f27a8c75ee5efad83947",
+  "training": [
+    "RA_BQMall_s256_n33_q32",
+    "RA_BasketballDrill_s192_n33_q37"
+  ],
+  "parameters": [
+    [
+      6490432386048,
+      1847070137634725888,
+      15092
+    ],
+    [
+      273094843533952,
+      164086042204980305920,
+      7148
+    ],
+    [
+      427883258302720,
+      960486057966770421760,
+      1913
+    ],
+    [
+      286075708306048,
+      171474322755519209472,
+      7165
+    ],
+    [
+      277760437919104,
+      169428370480704819200,
+      7041
+    ]
+  ],
+  "checked": "n=150301 active=131465 charges=-3618408 -7303896 668721 -10907866 -9369546",
+  "proof": "f8a9cc7330b6b1a732ff4d3cd968277a19c810e5e676ae7e0bab85e4e7fbb5fa",
+  "checker": "8175db115b9df5c9619c69a0fc098af3ebdb5a4bc3d8f8c5986b3bb54bcbc8fa",
+  "scope": "Per-position skip Q15 using actual R126 final rows. No physical stream claim."
+}

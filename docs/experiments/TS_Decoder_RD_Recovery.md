@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+[R131 静默端点面积模型](TS_Predictor_R131_Endpoint.md) 完成 Lean 和分数费用校验。实发入口 runs/ts_short_lanes/d14_r131.sh，已有签收时跳过构建。R126 为当前双端候选。
+
 BQMall 65 帧已经签收，勿重新启动。R122 与 R123 完成原预测核验，R126 仅有事后实测。[R129 和 R130](TS_Predictor_R129_R130_Silence.md) 已完成真实状态 Q15 回放。正在追加独立 C 类内容，运行目录见 runs/ts_short_lanes/d14_party37.sh、d14_race27.sh 和 d14_race22.sh。
 
 R126 在 BQMall QP37 的正常搜索及 LB 33 点兼容性已签收。R127、R128 诊断不启用。已核对 BQMall 65 帧偏差，追加 C 类不同时段的结果前先校验真实起点，65 与 33 不合并。
