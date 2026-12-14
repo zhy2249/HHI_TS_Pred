@@ -125,3 +125,4 @@ public import TSPred.EndpointScale
 public import TSPred.RangeStep
 public import TSPred.SilentTrials
 public import TSPred.BorderMatch
+public import TSPred.JointBorder
