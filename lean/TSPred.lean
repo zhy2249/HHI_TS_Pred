@@ -117,3 +117,4 @@ public import TSPred.ParityOrder
 public import TSPred.StrongNeighbour
 public import TSPred.StrengthEnvelope
 public import TSPred.StrengthLookup
+public import TSPred.SignedRank

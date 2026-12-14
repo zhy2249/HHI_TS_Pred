@@ -79,7 +79,7 @@ def sample(name,work,arm='raw',model=None,*,cell=None,project_row=mapped,parse=h
            serialized=None,counter=None,version=114):
     if GROUPS[name.split('_')[1]] not in ('B','C'):raise ValueError('local RA B/C only')
     m,origin,sig,pics,rd=paired(name,'reference')
-    if version not in (114,122,123):raise ValueError('missing arithmetic profile')
+    if version not in (114,122,123,126):raise ValueError('missing arithmetic profile')
     record,base=verify(ROOT/f'runs/ts_r{version}/fixed/v{version}'/name)
     if record['inputs']['version']!=version or record['inputs']['reference_receipt']!=sha(origin.parent/'ok.json'):
         raise ValueError('wrong trajectory')
