@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+R131 [BQMall 正常搜索](results/r131_scale/writer_c37/identity.json) 已签收，无需重跑。a26c_timer.sh 在该回执完成后单线程构建 R134 支撑观察器并执行 R131 解码计时、LB 接收检查。
+
 [R132 单步宽度核验](TS_Predictor_R132_Range.md) 完成，仅保留诊断。正式区间保持原实现。
 
 [R131 静默端点面积模型](TS_Predictor_R131_Endpoint.md) 是当前双端候选，源码 65e17ae，默认开关不变。[构建、程序和补丁](results/r131_scale/build.json)。已签收 14 个固定决策窗。RA 33 帧已齐两条，LB R82 32 帧已齐七条，[分组与缺口](results/r131_scale/panel_c12/identity.json)。B 类 Cactus 33 帧和 C 类 BQMall 65 帧的 QP37 分开登记。
