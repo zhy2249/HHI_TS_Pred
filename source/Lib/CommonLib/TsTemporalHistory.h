@@ -39,6 +39,9 @@ struct History
 #if JVET_BJUT_TS_R131
   std::array<Centroid, 7> endpoint{};
 #endif
+#if JVET_BJUT_TS_R142
+  int64_t borderScore = 0;
+#endif
 #if JVET_BJUT_TS_R69
   bool online=false;
   std::array<std::array<std::array<int64_t,7>,11>,6> skipBanks{};

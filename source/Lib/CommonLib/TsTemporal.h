@@ -43,6 +43,9 @@
 #if JVET_BJUT_TS_R136
 #include "TsBorderOdds.h"
 #endif
+#if JVET_BJUT_TS_R142
+#include "TsForcedBreak.h"
+#endif
 #if (JVET_BJUT_TS_R74_IMPL & 1)
 #include "TsSupportWords.h"
 #endif
@@ -106,6 +109,9 @@ struct Stream
 #endif
 #if JVET_BJUT_TS_R131
     if (!address) current->endpoint = {};
+#endif
+#if JVET_BJUT_TS_R142
+    if (!address) current->borderScore = 0;
 #endif
 #if JVET_BJUT_TS_R123
     if (!address && structure.sps->m_tsRaVersion >= 123 && structure.slice->isIntra())
@@ -479,13 +485,39 @@ template<class F> inline unsigned onlineSkip(Ctx &ctx,unsigned id,const CompArea
   }
 #endif
 #if JVET_BJUT_TS_R136
+#if JVET_BJUT_TS_R142
+  unsigned borderIndex = 0;
+#endif
   if (active.cs->sps->m_tsRaVersion >= 136)
+#if JVET_BJUT_TS_R142
+  {
+    // One set of side reads serves the base and the alternative.
+    const unsigned skip = id - Ctx::SkipFlag.Offset;
+    if (skip <= 2) borderIndex = TsBorderOdds::index(state, region, skip);
+    if (skip < 2) row = TsBorderOdds::project(row, TsBorderOdds::table[borderIndex]);
+  }
+#else
     row = TsBorderOdds::select(row, id - Ctx::SkipFlag.Offset, state, region);
+#endif
+#endif
+#if JVET_BJUT_TS_R142
+  const unsigned borderBase = row;
+  const unsigned borderFull = active.cs->sps->m_tsRaVersion >= 142
+    ? TsForcedBreak::alternative(row, borderIndex) : row;
+  if (borderFull != borderBase)
+    row = TsTemporalOnline::combine(borderBase, borderFull, state.borderScore);
 #endif
   const unsigned value=emitRow(ctx,id,raw,row,emit);
 #if JVET_BJUT_TS_R114
   if (score)
     *score = TsTemporalEvidence::advance(*score, Price::at(edgeOnly,value)-Price::at(original,value));
+#endif
+#if JVET_BJUT_TS_R142
+  // The decision uses only earlier bins. Update both expert costs
+  // with the actual skip value, independently of the blended row.
+  if (borderFull != borderBase)
+    state.borderScore = TsTemporalEvidence::advance(state.borderScore,
+      Price::at(borderBase, value) - Price::at(borderFull, value));
 #endif
   if(band<5)state.evidence[0][band]=TsTemporalEvidence::advance(state.evidence[0][band],Price::at(raw,value)-Price::at(child,value));
   TsTemporalOnline::update(bank,t,value);
