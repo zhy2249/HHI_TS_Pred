@@ -59,11 +59,15 @@ def audit(short,long,extra,lowdelay,out,version):
         return math.log(float(r[v])/float(r['Current']))
     shift=ratio(row)-ratio(ra[key])
     g=abs(shift)
-    outside={k:r for k,r in {**ra,**more}.items() if k[0] not in ('BQMall','BasketballDrill')}
-    arith=max(abs(math.log(float(r[v])/float(r[v+'pred']))) for r in outside.values())
     curves=defaultdict(list)
     for (s,start,qp),point in ra.items():curves[s,start].append(point)
     eligible={k:r for k,r in curves.items() if sorted(int(v['qp']) for v in r)==[22,27,32,37]}
+    # Once a transfer sequence has a complete curve, do not use its
+    # own knot errors to set the envelope for that same curve.
+    used={'BQMall','BasketballDrill'}|{s for s,_ in eligible}
+    outside={k:r for k,r in {**ra,**more}.items() if k[0] not in used}
+    if not outside:raise ValueError('separate pricing witnesses required')
+    arith=max(abs(math.log(float(r[v])/float(r[v+'pred']))) for r in outside.values())
     lb={(r['sequence'],int(r['start'])):float(r['weighted']) for r in read(lowdelay/'curves.csv')
         if r['method']=='R82' and r['against']=='Current' and int(r['frames'])==32 and role('LB',r['sequence'])=='primary'}
     prior={(r['sequence'],int(r['start'])):r for r in read(short/'curves.csv') if r['method']==v}
@@ -115,6 +119,6 @@ def audit(short,long,extra,lowdelay,out,version):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for k in ('short','long','extra','lb','out'):p.add_argument('--'+k,type=Path,required=True)
-    p.add_argument('--version',type=int,choices=(123,126,131,136),required=True)
+    p.add_argument('--version',type=int,choices=(123,126,131,136,142),required=True)
     a=p.parse_args()
     audit(a.short.resolve(),a.long.resolve(),a.extra.resolve(),a.lb.resolve(),a.out.resolve(),a.version)
