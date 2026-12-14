@@ -26,6 +26,7 @@ from ts_r123_build import WORK as DIAG
 from ts_r123_observe import WORK
 from ts_r123_survival import PRICE,TRAIN
 from ts_target_scope import role
+from ts_observer_sources import original_inputs
 
 
 def events(path,file='events.gz'):
@@ -85,8 +86,10 @@ def report(names,source,out):
     initial=load(RESULTS/'r123_survival/c9/identity.json')
     if (shadow['models']!=initial['models'] or shadow['training']!=list(TRAIN) or
         shadow['mirror']!=initial['mirror'] or shadow['checker']!=initial['checker'] or
-        native['tree']!=build['tree'] or any(sha(Path(f))!=h for f,h in build['hashes'].items())):
+        native['tree']!=build['tree']):
         raise ValueError('changed profile or model')
+    original_inputs(build['hashes'],'a49bab6',
+        ['source/Lib/CommonLib/TsTemporal.h','source/Lib/CommonLib/TsExposure.h','scripts/ts_r96_fixed.py'])
     with (source/'points.csv').open() as f:
         checked={r['name']:r['receipt'] for r in csv.DictReader(f) if r['arm']=='strong'}
     receipts={};points=[];knots=[];pairs=[];pics=[];witness=[]

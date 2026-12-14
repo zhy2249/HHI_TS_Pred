@@ -19,6 +19,7 @@ from ts_r115_remainder import TRAIN
 from ts_r118_selection import sample
 from ts_r123_observe import WORK as R123
 from ts_r125_build import WORK
+from ts_observer_sources import original_inputs
 
 ARMS=('shared','split','joint')
 SLOTS=((0,0),(1,0),(1,1),(2,0),(2,1),(2,2))
@@ -103,8 +104,8 @@ def evaluate(name,work,arm,rows):
 
 
 def audit(names,work,out):
-    for path,digest in load(work/'mirror/build.json').items():
-        if sha(Path(path))!=digest:raise ValueError('different mirror')
+    original_inputs(load(work/'mirror/build.json'),'c072dd7',
+        ['source/Lib/CommonLib/TsTemporal.h','source/Lib/CommonLib/TsExposure.h','source/Lib/DecoderLib/CABACReader.cpp'])
     keys=list(dict.fromkeys([*TRAIN,*names]))
     identity=table([None]*14,'raw')
     raw={n:evaluate(n,work,'raw',identity) for n in keys}

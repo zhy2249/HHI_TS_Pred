@@ -116,3 +116,4 @@ public import TSPred.LumaSurvival
 public import TSPred.ParityOrder
 public import TSPred.StrongNeighbour
 public import TSPred.StrengthEnvelope
+public import TSPred.StrengthLookup

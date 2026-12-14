@@ -1,0 +1,10 @@
+{
+  "arm": "positive_envelope",
+  "digest": "3399d0894eddb5e586128e7a68a61a9a675f85a6dfbaa5d347f5f8237e53fd52",
+  "rows": 29,
+  "max_shift": 53,
+  "row_count": 43008,
+  "header": "4d7e7990af5902bf692f037b8b951ff39338c63f5079e081bd2505f6eb70d049",
+  "source": "6b4ae79bcc5337a82844b1422f72b9eb7e2c9e2ad09d5d38b46a7e0d552cb176",
+  "checker": "1560c4163e19ebe7c5153805e50c891c53d0f5d77f6d7658c88d9b7ceaad164d"
+}

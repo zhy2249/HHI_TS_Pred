@@ -1,0 +1,116 @@
+{
+  "revision": "de2720b49aa1cbfd1c1f3ceca830d9eab21bbfad",
+  "patches": {
+    "ebe9fa1": {
+      "base": "ebe9fa1c1300bdfef39165a0980312919c74a628",
+      "path": "R126-source.patch",
+      "sha256": "5184b8f1248e5bf5af728d4112031789034394757338bb3e83a41180515de6eb",
+      "tree": "25bb9d33fb6c8d012f5853419dbeb05cd344ece3",
+      "files": [
+        "source/Lib/CommonLib/ContextModelling.h",
+        "source/Lib/CommonLib/SequenceParameterSet.h",
+        "source/Lib/CommonLib/TsBracketHistory.h",
+        "source/Lib/CommonLib/TsBracketMass.h",
+        "source/Lib/CommonLib/TsBracketOdds.h",
+        "source/Lib/CommonLib/TsCausalGate.h",
+        "source/Lib/CommonLib/TsExposure.h",
+        "source/Lib/CommonLib/TsGroupOdds.h",
+        "source/Lib/CommonLib/TsPrefixScore.h",
+        "source/Lib/CommonLib/TsRankBounds.h",
+        "source/Lib/CommonLib/TsStrongDelta.h",
+        "source/Lib/CommonLib/TsStrongNeighbour.h",
+        "source/Lib/CommonLib/TsSuffixOdds.h",
+        "source/Lib/CommonLib/TsTemporal.h",
+        "source/Lib/CommonLib/TsTemporalEvidence.h",
+        "source/Lib/CommonLib/TsTemporalHistory.h",
+        "source/Lib/CommonLib/TsTemporalOnline.h",
+        "source/Lib/CommonLib/TypeDef.h",
+        "source/Lib/DecoderLib/CABACReader.cpp",
+        "source/Lib/DecoderLib/DecSlice.cpp",
+        "source/Lib/DecoderLib/DecSlice.h",
+        "source/Lib/DecoderLib/VLCReader.cpp",
+        "source/Lib/EncoderLib/CABACWriter.cpp",
+        "source/Lib/EncoderLib/EncLib.cpp",
+        "source/Lib/EncoderLib/EncSlice.cpp",
+        "source/Lib/EncoderLib/EncSlice.h",
+        "source/Lib/EncoderLib/VLCWriter.cpp"
+      ]
+    },
+    "7f2c179": {
+      "base": "7f2c17913cdd41c2d7825b41088a1f692bbadb6a",
+      "path": "R126-from-R123.patch",
+      "sha256": "3e16a24f9ca7957ec47eef8b4bc4b351ca3496f5059208cb6d9d69c969ccd8b3",
+      "tree": "25bb9d33fb6c8d012f5853419dbeb05cd344ece3",
+      "files": [
+        "source/Lib/CommonLib/SequenceParameterSet.h",
+        "source/Lib/CommonLib/TsStrongDelta.h",
+        "source/Lib/CommonLib/TsStrongNeighbour.h",
+        "source/Lib/CommonLib/TsTemporal.h",
+        "source/Lib/CommonLib/TypeDef.h",
+        "source/Lib/DecoderLib/VLCReader.cpp",
+        "source/Lib/EncoderLib/EncLib.cpp"
+      ]
+    }
+  },
+  "native": {
+    "revision": "de2720b49aa1cbfd1c1f3ceca830d9eab21bbfad",
+    "tree": "25bb9d33fb6c8d012f5853419dbeb05cd344ece3",
+    "programs": {
+      "EncoderApp": "5e8eea5b060b0a7383ab3ed17685aefd851bdd4d139af2cfcd9a6a6894923776",
+      "DecoderApp": "46c308cb1ebbfebe0e81ff2369c92b21b7d8ac957fcbe8fb307a6a7c44e8ac18"
+    },
+    "audit": false,
+    "cmake_cache": "1f09613f118b11b7498d5f3e46b6c575c91cb35bacb03dcb4ba7268466a92d39",
+    "temporal": "148dc3375e35c54b826b91c162b61c5c5d3507c0289607e339c0f037742f6d24",
+    "masses": "213bb13616d1c3e587573d93ad6e5ced98568a65fab3ed0fb4149f369d8fcc55",
+    "script": "69011dd54091b8697c12819499526d451f19891df471c938ad3f5cb64f7c1fa7"
+  },
+  "observed_writer": {
+    "revision": "de2720b49aa1cbfd1c1f3ceca830d9eab21bbfad",
+    "tree": "25bb9d33fb6c8d012f5853419dbeb05cd344ece3",
+    "programs": {
+      "EncoderApp": "f910c028a2ef8d81690aafccdce8e1b30224ef8558afb573d0824b6fa350b868",
+      "DecoderApp": "46c308cb1ebbfebe0e81ff2369c92b21b7d8ac957fcbe8fb307a6a7c44e8ac18"
+    },
+    "audit": true,
+    "cmake_cache": "1f09613f118b11b7498d5f3e46b6c575c91cb35bacb03dcb4ba7268466a92d39",
+    "temporal": "148dc3375e35c54b826b91c162b61c5c5d3507c0289607e339c0f037742f6d24",
+    "masses": "213bb13616d1c3e587573d93ad6e5ced98568a65fab3ed0fb4149f369d8fcc55",
+    "script": "69011dd54091b8697c12819499526d451f19891df471c938ad3f5cb64f7c1fa7"
+  },
+  "mirror": "f5871cf03b58fb3df0bcf2b12768cb4f64a70d9c9d392c8add96f1a15fd76fff",
+  "source": "a9a07325d1229872fe8084c64b03fbdc6920cd866fb08775c00f998e719dfac7",
+  "commands": [
+    "taskset -c 4 python3 -B scripts/ts_r126_freeze.py --full runs/ts_r126/d14-rows.txt",
+    "taskset -c 4 nice -n 10 c++ -std=c++17 -Wall -Wextra -O2 -Isource/Lib/CommonLib scripts/ts_r126_table_check.cpp -o runs/ts_r126/d14-check",
+    "taskset -c 4 runs/ts_r126/d14-check runs/ts_r126/d14-rows.txt >runs/ts_r126/d14-check.log",
+    "taskset -c 4,6 nice -n 10 cmake -S . -B build/r126-d14 -DCMAKE_BUILD_TYPE=Release -DNX2_TOPLEVEL_OUTPUT_DIRS=OFF -DNX2_ENABLE_LINK_TIME_OPT=OFF -DCMAKE_CXX_FLAGS=-DJVET_BJUT_TS_R126=1 >runs/ts_r126/configure-d14.log 2>&1 || { tail -20 runs/ts_r126/configure-d14.log; exit 1; }",
+    "taskset -c 4,6 nice -n 10 cmake --build build/r126-d14 --target DecoderApp EncoderApp --parallel 1 >runs/ts_r126/build-d14.log 2>&1 || { tail -26 runs/ts_r126/build-d14.log; exit 1; }",
+    "taskset -c 4 python3 -B scripts/ts_r85_j.py --revision de2720b49aa1cbfd1c1f3ceca830d9eab21bbfad --build build/r126-d14 --dest runs/ts_r126/native",
+    "taskset -c 4 nice -n 10 python3 -B scripts/ts_r126_observe.py --base build/r126-d14",
+    "taskset -c 4 nice -n 10 python3 -B scripts/ts_r85_j.py --revision de2720b49aa1cbfd1c1f3ceca830d9eab21bbfad --build build/r126-d14 --dest runs/ts_r126/observed_writer --audit --neighbour",
+    "taskset -c 4 python3 -B scripts/ts_r126_report.py RA_BQMall_s256_n33_q37 RA_BQMall_s256_n33_q32 RA_BQMall_s256_n33_q27 RA_BasketballDrill_s192_n33_q37 RA_PartyScene_s96_n33_q32 RA_RaceHorsesC_s128_n33_q37 RA_BQMall_s256_n33_q22 RA_RaceHorsesC_s128_n33_q32 RA_BasketballDrill_s192_n33_q32 RA_BasketballDrill_s192_n33_q27 RA_BasketballDrill_s192_n33_q22 --out docs/experiments/results/r126_envelope/fixed_c11",
+    "taskset -c 4 python3 -B scripts/ts_panel_gap.py --lb docs/experiments/results/r114_budget/lb_ce7 --ra docs/experiments/results/r126_envelope/fixed_c11 --version 126 --out docs/experiments/results/r126_envelope/panel_c11",
+    "taskset -c 0 python3 -B scripts/ts_r85_point.py candidate RA BQMall 256 33 37 --bin runs/ts_r126/observed_writer --out runs/ts_r126/points --expect-version 126",
+    "taskset -c 0 python3 -B scripts/ts_r123_j.py RA_BQMall_s256_n33_q37 --version 126 --out docs/experiments/results/r126_envelope/writer_c37"
+  ],
+  "lean": {
+    "StrongNeighbour": "6a3b81d7be5c1949cccecf7162b5c4475cadf21cb0a42ae9f4b8867d98936cf0",
+    "StrengthEnvelope": "7a416ba6251c60ecf7043f6d97762e79ada1a59778e7ee0aa134cad4c90e68f7",
+    "StrengthLookup": "54739d06e8a6a65b5794fe4cba01d1bc941775a025b21fdf243d7b7d5397fc41"
+  },
+  "checker": "4953c2f61afcdfb651e806121a2a8dfe463cd0f603880cb10f2e1e0f583a8ee9",
+  "selection": "867baa569328ac3bbdb82d232c333af1b3e93e4e",
+  "table": {
+    "arm": "positive_envelope",
+    "digest": "3399d0894eddb5e586128e7a68a61a9a675f85a6dfbaa5d347f5f8237e53fd52",
+    "rows": 29,
+    "max_shift": 53,
+    "row_count": 43008,
+    "header": "4d7e7990af5902bf692f037b8b951ff39338c63f5079e081bd2505f6eb70d049",
+    "source": "6b4ae79bcc5337a82844b1422f72b9eb7e2c9e2ad09d5d38b46a7e0d552cb176",
+    "checker": "1560c4163e19ebe7c5153805e50c891c53d0f5d77f6d7658c88d9b7ceaad164d"
+  },
+  "cpp_test": "rows=43008 neighbourhoods=196608 excluded=589824",
+  "mode": "R126 positive envelope. Enable JVET_BJUT_TS_R126=1 only, no TS environment overrides. Reordered streams use SPS 126. Low-delay remains R82."
+}

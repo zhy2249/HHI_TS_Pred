@@ -89,7 +89,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--lb',type=Path,default=RESULTS/'r102_prefix/lb_with_cactus')
     p.add_argument('--ra',type=Path,default=RESULTS/'r109_contrast/checked17')
-    p.add_argument('--version',choices=(109,114,122,123),type=int,default=109)
+    p.add_argument('--version',choices=(109,114,122,123,126),type=int,default=109)
     p.add_argument('--frames',choices=(33,65),type=int,default=33)
     p.add_argument('--out',type=Path,required=True)
     a=p.parse_args()
