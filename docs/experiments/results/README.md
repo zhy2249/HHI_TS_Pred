@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R141 风险](r141_regret/first/points.csv) · [R142 计分](r142_mix/first/points.csv) · [重写](r142_mix/wire16/points.csv) · [压缩证书](r142_mix/wire16/compressed.txt)
+
 - R136 [C 类 15 点](r136_symmetric/fixed_c15/knots.csv) · [三条曲线](r136_symmetric/fixed_c15/curves.csv) · [压力测试](r136_symmetric/stress_fixed_c15/scenarios.csv) · [解码配对](r136_symmetric/dec_d14a/points.csv)
 
 - [R136 PartyScene 320 QP37 的 65 帧事前预测](r136_symmetric/party65_prior/forecast.csv)

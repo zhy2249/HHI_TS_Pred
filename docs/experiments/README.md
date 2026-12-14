@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [R141、R142　离散区间风险与图内计分](TS_Predictor_R141_R142_Mix.md)
+
 - [R137 至 R140　远端投票饱和与邻边变化](TS_Predictor_R137_R140_Transition.md)
 
 - [R136 对称赔率与中点投影](TS_Predictor_R136_Symmetric.md)
