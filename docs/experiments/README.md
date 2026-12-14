@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [ATG-E3 从描述到重建对象的联合编码（2026-12-14）](ATG_E3_Observable_Theory_20261214.md) · [异长路径、完整视频实验和交接](ATG_E3_Video_System_20261214.md) · [独立系统的 420 个点及 HHI 等价核验](results/atg_e3_20261214/README.md)
+
 - [ATG-E2 有限状态熵编码与跨段容量（2026-12-14）](ATG_Entropy_Theory_20261214.md) · [可逆系统、235 帧核验和交接](ATG_Entropy_System_20261214.md) · [逐流、逐子流与归因](results/atg_entropy_20261214/README.md)
 
 - [算术张量几何与视频编码推导（2026-12-14）](ATG_Video_Coding_Theory_20261214.md) · [HIGH 符号预测、算法及交接](ATG_Sign_Coding_20261214.md) · [数学检查与未量化样本，非 RD](results/atg_sign_20261214/README.md)
