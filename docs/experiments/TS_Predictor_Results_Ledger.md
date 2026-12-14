@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+[R132 诊断](results/r132_range/first/windows.csv) 基于 R131 已签收 14 个 RA 短窗。无新增码流、无 BD-Rate。
+
 R131 65e17ae 固定决策实发对 Current 0b22a34，RA 33 帧 [C 类 12 点](results/r131_scale/fixed_c12/knots.csv)，[四点齐全](results/r131_scale/fixed_c12/curves.csv) 的 BQMall 256 为 Y/U/V/6:1:1 −0.12889/−0.12877/−0.12917/−0.12891%，BasketballDrill 192 为 −0.21389/−0.21370/−0.21221/−0.21365%。两条等权 −0.17128%，RA 2/15。其余 C 类曲线未齐。[B 类 Cactus 96 QP37](results/r131_scale/cactus37/knots.csv) 和 [C 类 65 帧 BQMall 256 QP37](results/r131_scale/mall65/knots.csv) 为单点，分别 −0.17238% 和 −0.10511%，均无 BD-Rate。
 
 R126 [PartyScene 起点 96 QP37](results/r126_envelope/party37/knots.csv) RA 33 帧对 Current −0.11518%，较 R123 少 32 位。[BQMall 256 QP37 编码单对](results/r126_envelope/enc_d14a_ba/points.csv) CPU 时间 100.802%，墙钟 100.914%。

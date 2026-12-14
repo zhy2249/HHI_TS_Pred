@@ -1,0 +1,8 @@
+{
+  "source": "77ba32dda407fcff7cc6f3f0d8960244b7f43135280e08248935ee700bc698e6",
+  "small_extra_units": 195260,
+  "checked": "rows=114432 windows=14 changed=82463 units=250085759",
+  "proof": "613d48204aff5bc780700885beae4c4eaf2b7a3e2c4fe4336c553758d515f34f",
+  "checker": "5d35f667eedfb8e1a5720b4a9a4dcdf4d81c288df8ff373f690b660d25bbe9b2",
+  "scope": "Applied to skip bins with R131 row changes only. Fixed histories, current midpoint as the true conditional probability, width change at most one unit. No bound on changed histories, actual bytes or BD-Rate."
+}
