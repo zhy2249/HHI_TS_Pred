@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- R142 [LB 普通编码](r142_mix/lb_normal/points.csv) · [完整 C 33 解码](r142_mix/timed_c16_a26c/sequences.csv) · [两个 65 帧点](r142_mix/timed_c65_2_a26c/sequences.csv) · [同核编码](r142_mix/enc_a26c_ba/combined.json)
+
 - R142 [RaceHorsesC 普通写端](r142_mix/writer_race37/identity.json) · [CTU 分布](r142_mix/writer_race37/distribution.csv)
 
 - R142 [单宏默认构建](r142_mix/macro/identity.json) · [52 个回读结果](r142_mix/macro/receiver.csv)

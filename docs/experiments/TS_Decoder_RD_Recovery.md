@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+LB 正常写端和解码补充时间均已签收。ts-r142-a26c-crossed 负责两个物理核对调，ts-r142-a26c-closecross 调用 ts_r142_crossed.py --reconcile 只读验收原始 wave0.json 和 wave1.json。不得覆盖任一轮回执。
+
 RaceHorsesC 37 的 R136 和 R142 普通写端均已核验。与 BQMall 37 合计两个正常搜索点。
 
 单宏构建、回读和正常写端均已完成。核验目录为 runs/ts_r142/macro，状态见 [签收](results/r142_mix/macro/identity.json)。不要在同一目录覆盖编译。

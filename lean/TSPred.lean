@@ -135,3 +135,4 @@ public import TSPred.BorderMix
 public import TSPred.BorderCompression
 public import TSPred.CurveAttribution
 public import TSPred.BorderCodec
+public import TSPred.CrossedTime

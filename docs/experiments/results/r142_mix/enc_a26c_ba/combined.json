@@ -1,0 +1,74 @@
+{
+  "boot": "a26c1cdb-8719-4aab-b238-30841e4ed009",
+  "core": [
+    10
+  ],
+  "build": "e50ca3d1554b128dc0a6c15c472c480e60d10a7c645486caee8a4cee6d1e912b",
+  "streams": {
+    "control": "bae0f5c44289a4a13aabef10e83c2d9a24126d2446c1f5b4f0bdbfb14047f54e",
+    "candidate": "bec78d2ac9a04b1318390e902ee415d36b49932d18d70ae89e2f2ffee85171b2"
+  },
+  "revision": "a692cee4c4fb0164fe53912f098a7919c8d9410c",
+  "case": "RA_BQMall_s256_n33_q37",
+  "samples": [
+    {
+      "run": "enc_a26c_ab",
+      "arm": "candidate",
+      "samples": 110,
+      "cpu_pct": 93.35,
+      "peak_mib": 1367.3,
+      "min_available_mib": 17575.2,
+      "max_encoders": 4,
+      "compiler_samples": 0,
+      "decoding_samples": 18,
+      "image_samples": 5
+    },
+    {
+      "run": "enc_a26c_ab",
+      "arm": "control",
+      "samples": 110,
+      "cpu_pct": 93.33,
+      "peak_mib": 1361.1,
+      "min_available_mib": 17848.9,
+      "max_encoders": 4,
+      "compiler_samples": 38,
+      "decoding_samples": 35,
+      "image_samples": 0
+    },
+    {
+      "run": "enc_a26c_ba",
+      "arm": "control",
+      "samples": 109,
+      "cpu_pct": 93.29,
+      "peak_mib": 1361.1,
+      "min_available_mib": 17876.3,
+      "max_encoders": 4,
+      "compiler_samples": 9,
+      "decoding_samples": 9,
+      "image_samples": 0
+    },
+    {
+      "run": "enc_a26c_ba",
+      "arm": "candidate",
+      "samples": 105,
+      "cpu_pct": 93.31,
+      "peak_mib": 1367.2,
+      "min_available_mib": 18557.0,
+      "max_encoders": 4,
+      "compiler_samples": 0,
+      "decoding_samples": 0,
+      "image_samples": 0
+    }
+  ],
+  "cpu": {
+    "candidate": 2003.498253,
+    "control": 2046.315674
+  },
+  "wall": {
+    "candidate": 2147.5117462670014,
+    "control": 2194.069089113
+  },
+  "cpu_pct": 97.90758476104016,
+  "wall_pct": 97.87803660891917,
+  "scope": "Same ordinary build and hardware thread, matched stream hashes. Background overlap is sampled."
+}

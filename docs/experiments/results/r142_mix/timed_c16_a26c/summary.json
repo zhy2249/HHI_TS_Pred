@@ -1,0 +1,32 @@
+{
+  "group": "C",
+  "frames": 33,
+  "sequence_count": 4,
+  "windows": 16,
+  "pairs": 128,
+  "time_ratio_pct": 100.78965526469945,
+  "sequence_equal_pct": 100.79422652855352,
+  "ignored": [
+    "RA_Cactus_s96_n33_q37",
+    "RA_BQMall_s256_n65_q37",
+    "RA_PartyScene_s320_n65_q37"
+  ],
+  "boot": "a26c1cdb-8719-4aab-b238-30841e4ed009",
+  "core": [
+    10
+  ],
+  "build": "e50ca3d1554b128dc0a6c15c472c480e60d10a7c645486caee8a4cee6d1e912b",
+  "encode": false,
+  "sources": [
+    {
+      "points.csv": "22f65032057229701e5e0682b3fd55f6dda1123b9edbe30f104d6aa5ab047a08",
+      "pairs.csv": "02610faf71c5708a9b95f4e95b623d5fddcac8c04abd88bfe1c5db6be9912d80",
+      "identity.json": "1733cababe88346459067cf6e9d1907ed35c07664b01359cad3e388a71d4a366"
+    },
+    {
+      "points.csv": "226f57d54418dc49b08e614b839bd9c2fbb9cb5b046fbfb3e8265ff9fcfa2274",
+      "pairs.csv": "c4379cd38f12f0745a1e35239393080f37bfd0e1132058ff47a9ce7ed3a860b1",
+      "identity.json": "562cfeb904b5bad75383be6ef7a07d88d2d826bd5c36479711425d2ff53a377d"
+    }
+  ]
+}

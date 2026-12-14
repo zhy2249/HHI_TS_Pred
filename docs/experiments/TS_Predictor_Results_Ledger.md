@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R142 [LB C/E 两个正常写端](results/r142_mix/lb_normal/points.csv) 对 R82 字节相同。[完整 C 33 帧 128 对](results/r142_mix/timed_c16_a26c/summary.json) 解码 CPU 比 100.790%，[65 帧 16 对](results/r142_mix/timed_c65_2_a26c/summary.json) 100.370%。[同核编码两对](results/r142_mix/enc_a26c_ba/combined.json) 97.908%，背景负载不同。
+
 R142 [RaceHorsesC 起点 128 QP37 普通编码](results/r142_mix/writer_race37/identity.json)，RA 33 帧，比 Current 少 296 位，较 R136 少 40 位，重建和回放相同，属于已有同一曲线点。
 
 R142 [单宏默认构建验证](results/r142_mix/macro/identity.json) 52 个短窗，1747 帧次回读一致，1 个 RA 33 帧写端字节一致。未新增 BD-Rate 或计时样本。

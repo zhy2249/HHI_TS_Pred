@@ -1,0 +1,105 @@
+{
+  "encode": false,
+  "checks": {
+    "RA_PartyScene_s96_n33_q22": {
+      "core": [
+        10
+      ],
+      "boot": "a26c1cdb-8719-4aab-b238-30841e4ed009",
+      "build": "e50ca3d1554b128dc0a6c15c472c480e60d10a7c645486caee8a4cee6d1e912b",
+      "streams": {
+        "control": "68e446dd0ab175e7725aaa966eece89ac79d7e027bc698ddafa97e0d7904ee8b",
+        "candidate": "894356cc1c9c515576471fc22ed23317fd94ce4199da8066712540ea1febd036"
+      },
+      "revision": "a692cee4c4fb0164fe53912f098a7919c8d9410c",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    },
+    "RA_PartyScene_s320_n65_q37": {
+      "core": [
+        10
+      ],
+      "boot": "a26c1cdb-8719-4aab-b238-30841e4ed009",
+      "build": "e50ca3d1554b128dc0a6c15c472c480e60d10a7c645486caee8a4cee6d1e912b",
+      "streams": {
+        "control": "56e31a6e9be9a8d02cce79c82fd49a91806c11367e16c69d08ffe11c5348acc0",
+        "candidate": "8f534e885d21cd7094189b5cc4012fc99a9551a5bd202a5dffae901119058e6e"
+      },
+      "revision": "a692cee4c4fb0164fe53912f098a7919c8d9410c",
+      "order": [
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "control",
+          "candidate"
+        ],
+        [
+          "candidate",
+          "control"
+        ]
+      ]
+    }
+  }
+}

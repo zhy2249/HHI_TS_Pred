@@ -12,6 +12,7 @@ from ts_r20_window import ROOT,sha,git
 from ts_r85_point import load,verify
 from ts_r142_macro import RESULT,WORK,BASE,REV
 from ts_r142_delivery import CURRENT
+from ts_r142_crossed import pair_ratio
 from ts_target_scope import GROUPS,validate_roster,role
 from ts_ra_curve_sensitivity import load_signed
 from ts_panel_gap import panel,join_ra,receiver,summary
@@ -133,7 +134,7 @@ def timing():
     for group,n in [('C',33),('C',65),('B',33)]:
         rows,stats=aggregate(dirs,n,group)
         if stats['build']!=sha(WORK/'native/identity.json') or stats['encode']:raise ValueError('wrong program')
-        times.append(dict(kind='decoder',group=group,frames=n,windows=stats['windows'],pairs=stats['pairs'],
+        times.append(dict(kind='decoder',method='alternating',group=group,frames=n,windows=stats['windows'],pairs=stats['pairs'],
                      cpu_ratio=stats['time_ratio_pct'],sequence_mean_ratio=stats['sequence_equal_pct']))
     ab=load(RESULT/'enc_a26c_ba/combined.json')
     if ab['build']!=sha(WORK/'native/identity.json') or ab['revision']!=REV:raise ValueError('encoder signature')
@@ -141,8 +142,26 @@ def timing():
         labels=load(RESULT/folder/'identity.json')['checks'][ab['case']]
         if labels['order']!=order or any(labels[k]!=ab[k] for k in ('boot','core','revision','build','streams')):
             raise ValueError('order or source')
-    times.append(dict(kind='encoder',group='C',frames=33,windows=1,pairs=2,cpu_ratio=ab['cpu_pct'],
+    times.append(dict(kind='encoder_serial',method='sequential_variable_load',group='C',frames=33,windows=1,pairs=2,cpu_ratio=ab['cpu_pct'],
                       sequence_mean_ratio=ab['cpu_pct']))
+    folder=RESULT/'cross_a26c'
+    crossed=load(folder/'identity.json')
+    if (any(crossed[k]!=ab[k] for k in ('boot','build','case','revision','streams')) or
+        sha(folder/'exact.txt')!=crossed['proof'] or crossed['checked']!='metrics=2'):
+        raise ValueError('different matched build, host or point')
+    rows=read(folder/'pairs.csv')
+    for q in rows:
+        q.update(core=int(q['core']),wave=int(q['wave']),cpu=float(q['cpu']),wall=float(q['wall']))
+        target=WORK/'cross_a26c'/f"cpu{q['core']}"/crossed['case']/q['arm']
+        m,path=verify(target)
+        if (m['boot']!=crossed['boot'] or m['affinity']!=[q['core']] or (path/'checkpoints').exists()
+            or sha(target/'ok.json')!=q['receipt'] or m['outputs']['stream.bin']!=crossed['streams'][q['arm']]
+            or any(m['times']['encode'][key]!=q[key] for key in ('cpu','wall'))):
+            raise ValueError('different crossed encode')
+    if any(abs(crossed[k]-v)>1e-10 for k,v in pair_ratio(rows).items()):
+        raise ValueError('timing ratio mismatch')
+    times.append(dict(kind='encoder',method='simultaneous_core_swap_geometric',group='C',frames=33,
+                      windows=1,pairs=2,cpu_ratio=crossed['cpu_geometric_pct'],sequence_mean_ratio=crossed['cpu_geometric_pct']))
     return times
 
 
