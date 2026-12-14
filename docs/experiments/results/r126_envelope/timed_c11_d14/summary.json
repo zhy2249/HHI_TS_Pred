@@ -1,0 +1,25 @@
+{
+  "group": "C",
+  "frames": 33,
+  "sequence_count": 4,
+  "windows": 11,
+  "pairs": 88,
+  "time_ratio_pct": 100.90438909561087,
+  "sequence_equal_pct": 100.86931984308987,
+  "ignored": [
+    "RA_Cactus_s96_n33_q37"
+  ],
+  "boot": "b1d5ef02-1b17-4794-aadc-21b101bf47dd",
+  "core": [
+    2
+  ],
+  "build": "710be6109afea7bb2cf96e4901a2e01e3f75c1047024a873b60c7e37f6c4851a",
+  "encode": false,
+  "sources": [
+    {
+      "points.csv": "9b0db29c2f6833a0224634c1044cab56a41790b54cc65d4026ed02096684237d",
+      "pairs.csv": "c2a2941ed1bc3e3c1751dffdc9f9875fc9cd539a8ed4b3d5f532347485403eef",
+      "identity.json": "2821782027a308eea101ee821115012f4a7d7e0687a4a526858a86025102a83c"
+    }
+  ]
+}

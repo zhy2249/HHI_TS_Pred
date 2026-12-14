@@ -1,0 +1,7 @@
+{
+  "source": "b2877641a77e5c28997955fc40e37912fc3eacccfb7fd439c1db0ebe84a08d94",
+  "proof": "3affea172c337a7ba2a7da86ecc10e9d1b55e60c469afd989a0b0d75dc733478",
+  "checked": "events=339098 affected=1493 delta=-580386",
+  "checker": "ad381587c20a9cdbcccca965924e3dde8ead1382e2ec9b07607e0ce979748cf5",
+  "scope": "Against R126 on fixed R123 headers. Mask active if support is already established. I slices must use dual-tree ordering."
+}

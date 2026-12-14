@@ -151,4 +151,12 @@ theorem signLaw (positive negative : StrongNeighbour.Votes)
         StrongNeighbour.total,StrongNeighbour.correction]
   grind
 
+/-- With no observed disagreement in either population the weight of a
+    disagreeing sign is determined by the prior and group totals only.
+    The training data cannot estimate the interaction on this cell. -/
+theorem emptyMismatch (s x y : Nat) :
+    multiplier ⟨s,x⟩ ⟨s,y⟩ 2 = ⟨s*(s+y),s*(s+x)⟩ := by
+  simp [multiplier,StrongNeighbour.law,StrongNeighbour.independent,
+        StrongNeighbour.total,StrongNeighbour.correction]
+
 end TSPred.SignedRank

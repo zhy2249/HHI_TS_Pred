@@ -118,3 +118,4 @@ public import TSPred.StrongNeighbour
 public import TSPred.StrengthEnvelope
 public import TSPred.StrengthLookup
 public import TSPred.SignedRank
+public import TSPred.RootSufficiency

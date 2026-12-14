@@ -1,0 +1,37 @@
+{
+  "training": [
+    "RA_BQMall_s256_n33_q32",
+    "RA_BasketballDrill_s192_n33_q37"
+  ],
+  "counts": [
+    [
+      2091,
+      49305
+    ],
+    [
+      2158,
+      41304
+    ],
+    [
+      895,
+      3618
+    ],
+    [
+      512,
+      3742
+    ],
+    [
+      512,
+      32610
+    ],
+    [
+      512,
+      28222
+    ]
+  ],
+  "checked": "events=16762 oriented=9658 charges=6107 -134544 -164676",
+  "proof": "b1950adf34406dd75db6fef77c869ad6d380cec9ddd699480e4009d48eca2187",
+  "binary": "96d1c10bef4bb7e34207077c62d5bc7f33eb95f512cb94c194018960a575ed6b",
+  "checker": "2252e6b948f801a34223e37cee101897550f150d9800c5e92ca6a7f7f1e53006",
+  "scope": "R126 original header, independent gt1 interventions. Non-BDPCM regular first pass only."
+}

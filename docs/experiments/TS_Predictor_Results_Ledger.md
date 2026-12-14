@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+[R126 正常写端](results/r126_envelope/writer_c37/identity.json) BQMall RA 256 QP37 33 帧相对 Current −224 位，逐图重建相同。R126 普通解码 [C 类](results/r126_envelope/timed_c11_d14/sequences.csv) 88 对按序列等权 100.869%，[Cactus](results/r126_envelope/timed_b1_d14/sequences.csv) 8 对 100.214%。[LB 33 点](results/r126_envelope/lb_ce7/receiver.csv) 逐字节等于 R82。R123 [首对编码 CPU](results/r123_survival/enc_d14a_ab/points.csv) 101.356%。[R127](results/r127_rank/c11b/points.csv) 分三组的实发差为 0、−8、−24 位，[R128](results/r128_root/c11b/points.csv) 为 0 位，均为固定头部诊断。
+
 R126 对 Current，[RA C 类 33 帧固定决策曲线](results/r126_envelope/fixed_c11/curves.csv)。BQMall 起点 256 Y/U/V 及 6:1:1 为 −0.12575%、−0.12569%、−0.12574%、−0.12574%。BasketballDrill 起点 192 分别为 −0.21051%、−0.21037%、−0.20890%、−0.21029%。两条等权 −0.16802%。[B 类 Cactus](results/r126_envelope/cactus37/knots.csv) 仅起点 96 QP37 单点 −0.16769%，未计入均值。
 
 2026-12-14，[R123 新增 BasketballDrill QP22](results/r123_survival/fixed_c11/knots.csv)，起点 192，RA 33 帧，Y/U/V 和加权分别为 −0.20666%、−0.20641%、−0.20512%、−0.20643%。[两条 C 类曲线](results/r123_survival/fixed_c11/curves.csv) 等权 −0.16185%，同起点 LB 为 −0.14913%。[RA 2/15，LB 7/12](results/r123_survival/panel_c11/coverage.csv)。早期 10 点保留。

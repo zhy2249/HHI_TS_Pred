@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R126 正常写码 J](r126_envelope/writer_c37/identity.json) · [普通解码](r126_envelope/decoded_c11b_d14/points.csv) · [LB 兼容](r126_envelope/lb_ce7/receiver.csv) · [R127 符号](r127_rank/c11b/points.csv) · [R128 条件](r128_root/c11b/points.csv)
+
 - [R126 双端 C 类](r126_envelope/fixed_c11/points.csv) · [同窗曲线](r126_envelope/fixed_c11/curves.csv) · [B 类 Cactus](r126_envelope/cactus37/points.csv) · [代码和程序指纹](r126_envelope/build.json)
 
 - [R123 十一点配对](r123_survival/fixed_c11/paired.csv) · [两条完整短窗曲线](r123_survival/fixed_c11/curves.csv) · [覆盖和缺点](r123_survival/panel_c11/coverage.csv)
