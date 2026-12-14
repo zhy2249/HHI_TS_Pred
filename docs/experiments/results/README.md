@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- R136 [分窗价格](r136_symmetric/c9/points.csv) · [等价检查](r136_symmetric/c9/identity.json)
+
 - R131 [解码配对](r131_scale/dec_d14a/points.csv) · [C 33 帧](r131_scale/timed_c12_d14/sequences.csv) · [B 33 帧](r131_scale/timed_b1_d14/sequences.csv) · [C 65 帧](r131_scale/timed_c65_d14/sequences.csv) · [LB 兼容](r131_scale/lb_ce7/receiver.csv)
 
 - [R133 静默机会](r133_trials/c9/points.csv) · [R134 同边和交换](r134_borders/c9/points.csv) · [R135 联合求解](r135_joint/c9/points.csv) · [近似误差](r135_joint/gap/groups.csv)

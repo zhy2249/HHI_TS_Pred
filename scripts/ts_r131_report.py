@@ -29,6 +29,7 @@ from ts_r131_build import WORK as PROBE
 from ts_r131_observe import WORK
 from ts_r131_wire import frozen,measure
 from ts_target_scope import role
+from ts_observer_sources import original_inputs
 
 COHORT=RESULTS/'r131_scale/wire_13'
 MODEL=RESULTS/'r131_scale/phase/identity.json'
@@ -90,8 +91,11 @@ def report(names,out):
     if len(names)!=len(set(names)):raise ValueError('duplicate case')
     native=load(WORK/'native/identity.json')
     build=load(WORK/'fixed/mirror/build.json')
-    if native['tree']!=build['tree'] or any(sha(Path(f))!=h for f,h in build['hashes'].items()):
+    if native['tree']!=build['tree']:
         raise ValueError('source or build changed')
+    original_inputs(build['hashes'],'3ca7d67',
+        ['scripts/ts_r96_fixed.py','source/Lib/CommonLib/TsTemporal.h','source/Lib/CommonLib/TsExposure.h',
+         'source/Lib/CommonLib/TsBracketOdds.h','source/Lib/CommonLib/TsTemporalHistory.h'])
     with (COHORT/'points.csv').open() as f:
         registered={r['name']:r['receipt'] for r in csv.DictReader(f) if r['arm']=='per_quiet'}
     models=frozen()

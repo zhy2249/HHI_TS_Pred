@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+[R136 映射](results/r136_symmetric/c9/points.csv) 重用 R135 的 9 个 C 类 33 帧点和 1 个 C 类 65 帧点，只作 Q15 诊断，无新增 BD-Rate。
+
 R131 65e17ae [LB 兼容性](results/r131_scale/lb_ce7/receiver.csv) 通过 33 个 32 帧点，B/C/E 各 1/18/14 点，[C/E 七曲线](results/r114_budget/lb_ce7/curves.csv) 与 R82 相同，6:1:1 −0.14340%。[解码配对](results/r131_scale/dec_d14a/points.csv) RA C 33 帧共 96 对 100.606%，B Cactus 33 帧 8 对 100.603%，C BQMall 65 帧 8 对 100.634%。
 
 R133、R134、R135 对 R131 固定决策的 [9 个 C 类 33 帧点和单列 65 帧点](results/r135_joint/c9/points.csv) 只核对 Q15 价格。没有独立 BD-Rate 和时间结果。

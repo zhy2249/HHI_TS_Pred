@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [R136 对称赔率与中点投影](TS_Predictor_R136_Symmetric.md)
+
 - [R133 至 R135　邻边静默、一致性和联合整数估计](TS_Predictor_R133_R135_Borders.md)
 
 - [R132 单次 CABAC 宽度调整的条件上界](TS_Predictor_R132_Range.md)

@@ -30,6 +30,8 @@
 
 ## 当前研究分支
 
+[R136 对称赔率](TS_Predictor_R136_Symmetric.md) 使用 35f404f 的价格与等价表，复用 R134 观察器。R131 旧回执的可变输入按 3ca7d67 源对象校验。
+
 a26c 的 R131 [解码配对和 LB 接收](TS_Predictor_R131_Endpoint.md#解码复杂度) 已签收。不要再次启动 time-d14.sh。普通编码计时仍缺。后续支撑诊断按 a26c_wire135.sh、a26c_wire136.sh 顺序执行。
 
 [R133 至 R135](TS_Predictor_R133_R135_Borders.md) 以 dc66ec1 的系数和价格为准。a26c_wire135.sh 在 R131 计时及 LB 验证完成后调用 ts_r135_wire.py，raw 必须逐字节一致。未分配新版本。
