@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+2026-12-14，R123 同程序对照，RA C 类 33 帧 10 窗 [普通解码 80 对](results/r123_survival/decoded_c10_d14/points.csv)。按序列等权 100.450%，总 CPU 比 100.463%。LB 32 帧 [33 点](results/r123_survival/lb_ce7/receiver.csv) 逐字节匹配 R82，1,056 帧重建一致。
+
 [R124 静态对照](results/r124_parity/c9/points.csv) 仅 9 个 RA C 类 33 帧已签收轨迹，窗口内最优常数表对单行 −60.44 分数位，冻结常数表对冻结单行 +10.05 分数位。未测原生自适应增量、码流和 BD-Rate。
 
 R123 对 Current，RA C 类 33 帧 [10 点固定决策独立解码](results/r123_survival/fixed_c10/knots.csv)。BQMall 起点 256 的 [Y/U/V 和 6:1:1](results/r123_survival/fixed_c10/curves.csv) 为 −0.11725%、−0.11710%、−0.11750%、−0.11726%。相对 R122 共 9 点减少、1 点增加，合计少 240 位。[覆盖](results/r123_survival/panel_c10/coverage.csv) 为 RA 1/15、LB 7/12。

@@ -1,5 +1,7 @@
 # 实验结果明细
 
+- [R123 解码 80 对](r123_survival/decoded_c10_d14/points.csv) · [序列汇总](r123_survival/timed_c10_d14/sequences.csv) · [LB 接收端](r123_survival/lb_ce7/receiver.csv) · [65 帧预测](r123_survival/mall65_prior/forecast.csv)
+
 - [R124 奇偶位逐窗静态价格](r124_parity/c9/points.csv) · [幅度分布](r124_parity/c9/histogram.csv)
 
 - [R123 双端码率和 PSNR](r123_survival/fixed_c10/knots.csv) · [四点曲线](r123_survival/fixed_c10/curves.csv) · [实际增量与反例](r123_survival/fixed_c10/paired.csv) · [后续点和诊断](r123_survival/c10/points.csv)

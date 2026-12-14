@@ -47,6 +47,16 @@
 
 [程序和补丁签收](results/r123_survival/build.json)。从 R82 快版和 R122 分别应用 runs/ts_r123/R123-source.patch 和 runs/ts_r123/R123-from-R122.patch 到临时索引，得到相同源码树 0cd70b446e39d5621bba2be08c3cf4408470035c。默认宏仍为 R82。切换到 R123 只需启用 JVET_BJUT_TS_R123，其余宏沿用默认继承，清空旧 TS 环境变量。已通过 48 项测试和 Lean 库构建。兼容性与复杂度按不同证据分别登记。
 
+## 恢复后的配对验证
+
+新接收端在 [LB 33 点](results/r123_survival/lb_ce7/receiver.csv) 已独立解码 1,056 个图像位置，其中 C 18 点、E 14 点、B 1 点。所有 RA 扩展开关均关闭，冻结 R82 的字节和重建逐项相同。该结果验证语法兼容和固定路径上的 LB 无损保持，尚未覆盖全部 B 类或正常编码计时。
+
+2026-12-14 恢复时内核启动编号未变。此前挂起的全部进程都已退出。BasketballDrill 22 与 Cactus 37 的 RA 33 帧任务从有效镜像恢复，正常写端单独重新运行。R122 的编码计时跨暂停中断，不计入复杂度。只开放四个编解码及 C++ 编译并发位置，镜像写入继续串行。
+
+R123 的 [10 窗 80 对普通解码计时](results/r123_survival/decoded_c10_d14/points.csv) 使用同一程序、同一个 CPU 和同一启动期。BQMall、BasketballDrill、PartyScene、RaceHorsesC 的时间比分别为 100.290%、100.971%、100.714%、99.826%，[四条序列等权](results/r123_survival/timed_c10_d14/sequences.csv) 为 100.450%，按全部 CPU 秒之和为 100.463%。BQMall QP32 为 101.055%，BasketballDrill QP32 和 QP27 分别为 101.099% 和 101.336%。有后台编码和文件写入，不能据此保证每个点的开销都小于 1%。
+
+在启动 BQMall 起点 256 QP37 的 RA 65 帧编码前，[冻结 R123 额外费用预测](results/r123_survival/mall65_prior/forecast.csv)。R122 作为整条路径，R123 独立统计 I 切片内实际改变的语法费用。33 帧该点只在 POC 0 有额外费用，模型将它用于估计 POC 64，另保留直接重复对照。预计 R123 相对 Current 的单点码率变化为 −0.10947%，直接重复为 −0.13565%。真实 65 帧需复核前缀和新访问点，并按事件数、条件价格、实际区间、末尾和头部逐一归因。
+
 ## 给脚本窗口的交接单
 
 1. 目录 ts_r123，诊断源 b3eee53，双端源码 7f2c179。分支 codex/ts-r85-ra-support。
