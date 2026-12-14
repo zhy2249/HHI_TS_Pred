@@ -1,0 +1,34 @@
+{
+  "training": [
+    "RA_BQMall_s256_n33_q32",
+    "RA_BasketballDrill_s192_n33_q37"
+  ],
+  "params": [
+    [
+      [
+        166180,
+        200292
+      ],
+      [
+        40014,
+        32991
+      ]
+    ],
+    [
+      [
+        72039,
+        46209
+      ],
+      [
+        5217,
+        2003
+      ]
+    ]
+  ],
+  "checked": "n=303235 selected=30676 level=-2636276 shape=-1795798 both=-4874018",
+  "proof": "612d1b94a3bf637f1ec8782b462a6e8fc90efca1c3f924e84a4447b9daf7cdc7",
+  "checker": "5627ca37e03d6071c453079761abb5179a53621c866d8c9c44e488aae24dd886",
+  "lean": "da40f2674ad6217cd3c9558c61a5ff4f823acd27902e7c5158d17036d481a60a",
+  "control": "8e9cf7fc936a746101795f4a61fb664abd31310c20afdf19e0e6bc8b5c3c5759",
+  "scope": "Three fixed-decision prices within each of two disjoint native contexts. No physical rate inference."
+}

@@ -1,0 +1,57 @@
+{
+  "checked": "events=303235 active=3970 raw=-2005903 shared=-1935804 split=-2025663",
+  "proof": "c2d4cc93a7db6ae58f88f5e55b09ced68af3557f43762fa522890dacb5839753",
+  "checker": "ae39e8a4af0a3b60d7a1b2a95858a0e8ff47c6b49c50deea52e211896c804a55",
+  "lean": "d8e33d9813007a7677eafebd1cf759c5be8ead5aeec5cc8e75ba5ae58443760a",
+  "training": [
+    "RA_BQMall_s256_n33_q32",
+    "RA_BasketballDrill_s192_n33_q37"
+  ],
+  "source": "61999088ed7ff30953f34517fb8b7ce763f699b25604cfe88bdbf06c67a1e441",
+  "raw": [
+    [
+      44719,
+      34482
+    ],
+    [
+      40014,
+      32991
+    ],
+    [
+      5217,
+      2003
+    ]
+  ],
+  "fitted": [
+    [
+      44719,
+      34482
+    ],
+    [
+      40014,
+      32991
+    ],
+    [
+      670308,
+      473672
+    ]
+  ],
+  "receipts": {
+    "RA_BQMall_s256_n33_q37": "affba5a306bd64474235d027870d13dd51fb38790b84aab3040791620d9b6f91",
+    "RA_BQMall_s256_n33_q32": "d074b91f95c34fad37ef3e1d93af1a9be83a588399e94a62945dc85dfab83783",
+    "RA_BQMall_s256_n33_q27": "d69aec469510b5d875763a1d4bcc00d22aa103e84bcad23d45caf2ef7c2558b3",
+    "RA_BasketballDrill_s192_n33_q37": "662c7975007ac72fefc84d986ab5630924eea9792d6d0472610f39010cf9d12a",
+    "RA_PartyScene_s96_n33_q32": "061e985f66e2ec475955f262f1933ab6e7ea3e9a0d58815770b5dc1cb1211f15",
+    "RA_RaceHorsesC_s128_n33_q37": "429dc79d7ae0f5c36bb31068b7814a70f0c412f2deccb67ef12ae67225dcc03e",
+    "RA_BQMall_s256_n33_q22": "25eb7a73655a616c6fac348d1dd446c8820baacee82500392c9b8559e1bd628c",
+    "RA_RaceHorsesC_s128_n33_q32": "39b68e430861f99000773cab7f95dd084285368d1bae9b414520bb8940f5d98e",
+    "RA_BasketballDrill_s192_n33_q32": "d03add4446f1f97f847641159f35a7fe60e8e6a35f48e146890ce519478ccb78",
+    "RA_BasketballDrill_s192_n33_q27": "5d005411df1e21fb42b22020fe3a9cbd49b833b3b26c2c04c13299441148c48f",
+    "RA_BasketballDrill_s192_n33_q22": "6966bf1a243c5b8adab4f62bfb98933600e5bd846732e1449178eab9f8654f41",
+    "RA_PartyScene_s96_n33_q37": "d59f5ea1df6efa73ab98eb88876ca26fbb193a2935b1e9008ec9abe57558ef07",
+    "RA_RaceHorsesC_s128_n33_q27": "dcd6eee80d7f3f0feba2eb2523735d98baaf0543642e274959190dc5ea87b5c3",
+    "RA_Cactus_s96_n33_q37": "4095a91b8e61f67883ed084c8535c04a1f00c0a6a0c5e4e432f8ae5acf819a2e",
+    "RA_BQMall_s256_n65_q37": "5af6cb004938caa43ae553cced2994a4fcbcea032ef3ebda72189a1d2b599e85"
+  },
+  "scope": "Q15 on the unchanged R136 syntax only, reported by duration and class."
+}
