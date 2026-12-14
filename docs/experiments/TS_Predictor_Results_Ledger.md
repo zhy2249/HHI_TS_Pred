@@ -26,6 +26,7 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 
 |方法及范围|Y %|U %|V %|6:1:1 %|完整性与来源|
 |---|---:|---:|---:|---:|---|
+|E4.1-d4 首批 18 点，B 窗的 BQMall、FourPeople、RaceHorsesC|−0.44640|−0.44305|−0.44077|−0.44528|3 条完整四点，含新增的 RaceHorsesC QP22，非完整 CE。[历史快照](results/atg_e4_20261214/pilot18/README.md)|
 |E4.1-d4 LB_HIGH 筛查，BQMall 256、FourPeople 352，32 帧|−0.50286|−0.50255|−0.50175|−0.50268|2 条完整四点，按 HHI 计费。RaceHorsesC 仅 27/32/37，未并入。[明细](results/atg_e4_20261214/README.md)|
 |E4.1-d4 LB_HIGH 拟合，BasketballDrill 192、KristenAndSara 256，32 帧|−0.82899|−0.82914|−0.82779|−0.82886|2 条完整四点，仅拟合集。[分组](results/atg_e4_20261214/average.csv)|
 |E4.1-d4 D 类 LB 32 帧、RA 33 帧快检|—|—|—|—|原生各 1 个点，不积分。[逐点](results/atg_e4_20261214/points.csv)|
