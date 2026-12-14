@@ -1,5 +1,7 @@
 # R141、R142　变化证据与条件风险
 
+> 本文记录旧版 a692cee。当前程序采用 [b1da4df 的编译期固定版本](TS_Predictor_R142_Compiled.md)。下文的环境变量切换、LB 回退到 R82、跨版本接收和对应结果仅适用于旧版。
+
 2026-12-14，分支 codex/ts-r85-ra-support。重训练 Current 0b22a34，冻结 LB R82 ebe9fa1，直接比较 R136 5eb497b。此前的 [R139 受迫变化](TS_Predictor_R137_R140_Transition.md) 在 C 类 33 帧 13 个点累计降低 242.70 个分数位，但 PartyScene QP32 费用增加 10.05 位。这一窗口中 k=1 的命中超出了两个候选的预测均值，需要检验固定模型的风险。
 
 ## R141　离散区间上的最坏额外代价

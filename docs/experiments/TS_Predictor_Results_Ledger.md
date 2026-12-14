@@ -1,5 +1,7 @@
 # TS predictor 实验结果台账
 
+R142 编译期版本 b1da4df [开关与解码检查](results/r142_compiled/checks.json)，R82、R142 分别回读已有 BQMall 256 QP37 RA 33 帧，哈希各 33/33 匹配。未重测 LB，无新增编码效率或运行时间数据。下列 a692cee 结果为旧版配置。
+
 **R142 已签收短窗**　[RA C 4 条、LB C/E 7 条](results/r142_mix/short_release/groups.csv)，6:1:1 为 −0.15950% 和 −0.14340%。[匹配 LB C](results/r142_mix/short_release/matched.csv) −0.14136%。[双核交叉](results/r142_mix/cross_a26c/identity.json) BQMall 256 QP37 33 帧编码 CPU 比 100.235%。[计时总表](results/r142_mix/short_release/time.csv) C 33 帧解码 100.790%，C 65 帧 100.370%，B 33 帧 100.423%。正式 A/B/C 4/15、B/C/E 7/12，无完整均值。D 不纳入。
 
 R142 [LB C/E 两个正常写端](results/r142_mix/lb_normal/points.csv) 对 R82 字节相同。[完整 C 33 帧 128 对](results/r142_mix/timed_c16_a26c/summary.json) 解码 CPU 比 100.790%，[65 帧 16 对](results/r142_mix/timed_c65_2_a26c/summary.json) 100.370%。[同核编码两对](results/r142_mix/enc_a26c_ba/combined.json) 97.908%，背景负载不同。

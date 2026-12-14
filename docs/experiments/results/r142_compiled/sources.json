@@ -1,0 +1,29 @@
+{
+  "implementation": "b1da4dfc7afe0b5a1f268b1c012575dea5c88b57",
+  "predecessor": "a692cee4c4fb0164fe53912f098a7919c8d9410c",
+  "header": "source/Lib/CommonLib/TypeDef.h",
+  "macros": {
+    "JVET_BJUT_TS_R82": 1,
+    "JVET_BJUT_TS_R142": 1
+  },
+  "changed_files": [
+    "source/Lib/CommonLib/SequenceParameterSet.h",
+    "source/Lib/CommonLib/TsTemporal.h",
+    "source/Lib/CommonLib/TypeDef.h",
+    "source/Lib/DecoderLib/VLCReader.cpp",
+    "source/Lib/EncoderLib/EncLib.cpp",
+    "source/Lib/EncoderLib/VLCWriter.cpp"
+  ],
+  "packages": {
+    "R142-compiled-source.zip": {
+      "files": 410,
+      "bytes": 20968188,
+      "sha256": "473f5a2e66f02afe88e3ede265686de13546c85cb329cc23206767db9bc228e9"
+    },
+    "R142-compiled-update.zip": {
+      "files": 6,
+      "bytes": 137132,
+      "sha256": "8f615ec368ad2df7ab5147820dfbb958c3b34669d996a95c0f761fcd48d7d317"
+    }
+  }
+}

@@ -85,7 +85,7 @@ def main():
     p.add_argument('frames',type=int)
     p.add_argument('qp',type=int,choices=[22,27,32,37])
     p.add_argument('--bin',type=Path,required=True)
-    p.add_argument('--expect-version',type=int,choices=(85,86,87,89,92,100,102,109,114,122,123,126,131,136,142),
+    p.add_argument('--expect-version',type=int,choices=(82,85,86,87,89,92,100,102,109,114,122,123,126,131,136,142),
                    help='require a specific built candidate profile on both endpoints')
     p.add_argument('--videos',type=Path,default=Path.home()/'videos')
     p.add_argument('--out',type=Path,default=ROOT/'runs/ts_r85/points')
@@ -198,17 +198,12 @@ def main():
         for label in ('encode','decode'):
             if a.role=='r82' and f'TS R82 {label}r compiled=1 enabled=1 mask=7' not in (trial/(label+'.log')).read_text():
                 raise ValueError('R82 not active')
-            if a.role=='candidate':
-                text=(trial/(label+'.log')).read_text()
-                if (f'TS R82 {label}r compiled=1 enabled=1 mask=7' not in text or
-                    f'TS R85 {label}r compiled=1 enabled={int(a.config=="RA")}' not in text):
-                    raise ValueError('wrong temporal profile')
             if a.role=='control':
                 text=(trial/(label+'.log')).read_text()
                 if (f'TS R82 {label}r compiled=1 enabled=0 mask=0' not in text or
                     f'TS R89 {label}r compiled=1 enabled=0' not in text):
                     raise ValueError('joint timing control is active')
-        if a.expect_version:
+        if a.role=='candidate':
             require_profile(trial,a.config,a.expect_version)
         outputs=[trial/k for k in ('plan.json','stream.bin','encode.log','encode.stderr','decode.log','decode.stderr')]
         sync_files(outputs)
@@ -219,29 +214,39 @@ def main():
 
 
 def require_profile(folder,config,version):
+    logs={label:(folder/(label+'.log')).read_text() for label in ('encode','decode')}
+    # The fixed-profile build identifies itself on both endpoints. Only
+    # archived builds without the marker used a GOP-dependent selection.
+    fixed=any('selection=TypeDef.h mask=' in text for text in logs.values())
+    if fixed:
+        selected=set()
+        for label,text in logs.items():
+            found=set(re.findall(rf'^TS {label}r profile=R(\d+) selection=TypeDef\.h mask=7$',text,re.M))
+            if len(found)!=1:raise ValueError('missing or inconsistent compiled TS profile')
+            selected.update(map(int,found))
+        if len(selected)!=1 or (version is not None and version not in selected):
+            raise ValueError('compiled TS profile mismatch')
+        version=selected.pop()
+    enabled=int(fixed or config=='RA')
     for label in ('encode','decode'):
-        text=(folder/(label+'.log')).read_text()
-        if f'TS R{version} {label}r compiled=1 enabled={int(config=="RA")}' not in text:
+        text=logs[label]
+        if f'TS R82 {label}r compiled=1 enabled=1 mask=7' not in text:
+            raise ValueError('missing temporal base tools')
+        if version!=82 and f'TS R85 {label}r compiled=1 enabled={enabled}' not in text:
+            raise ValueError('wrong temporal profile')
+        if version is None:continue
+        if version!=82 and f'TS R{version} {label}r compiled=1 enabled={enabled}' not in text:
             raise ValueError(f'R{version} syntax mismatch')
         if any(f'TS R{v} {label}r compiled=1 enabled=1' in text
                for v in (85,86,87,89,92,100,102,109,114,122,123,126,131,136,142) if v>version):
             raise ValueError('a later profile was active')
         if version>=109 and (f'TS R102 {label}r compiled=1 enabled=0' not in text or
-            any(f'TS R{v} {label}r compiled=1 enabled={int(config=="RA")}' not in text
+            any(f'TS R{v} {label}r compiled=1 enabled={enabled}' not in text
                 for v in (85,86,87,89,92,100,109))):
             raise ValueError('R109 and later require the full R100 correction and no R102 midpoint')
-        if version>=122 and f'TS R114 {label}r compiled=1 enabled={int(config=="RA")}' not in text:
-            raise ValueError('R122 requires R114 on reordered pictures')
-        if version>=123 and f'TS R122 {label}r compiled=1 enabled={int(config=="RA")}' not in text:
-            raise ValueError('R123 requires R122 on reordered pictures')
-        if version>=126 and f'TS R123 {label}r compiled=1 enabled={int(config=="RA")}' not in text:
-            raise ValueError('R126 requires R123 on reordered pictures')
-        if version>=131 and f'TS R126 {label}r compiled=1 enabled={int(config=="RA")}' not in text:
-            raise ValueError('R131 requires R126 on reordered pictures')
-        if version>=136 and f'TS R131 {label}r compiled=1 enabled={int(config=="RA")}' not in text:
-            raise ValueError('R136 requires R131 on reordered pictures')
-        if version>=142 and f'TS R136 {label}r compiled=1 enabled={int(config=="RA")}' not in text:
-            raise ValueError('R142 requires R136 on reordered pictures')
+        for prior in (114,122,123,126,131,136):
+            if version>prior and f'TS R{prior} {label}r compiled=1 enabled={enabled}' not in text:
+                raise ValueError(f'R{version} requires R{prior}')
 
 
 if __name__=='__main__':

@@ -1,5 +1,7 @@
 # 实验文档索引
 
+- [当前 R142 编译期固定版本](TS_Predictor_R142_Compiled.md)　RA 和 LB 同版编解码。旧版 R142 短窗结果保留原配置。
+
 - [R142 短窗交付、编码负载复核和复现命令](TS_Predictor_R141_R142_Mix.md#双核复测与阶段交付) · [全部曲线覆盖](results/r142_mix/short_release/groups.csv)
 
 - [R141、R142　离散区间风险与图内计分](TS_Predictor_R141_R142_Mix.md)

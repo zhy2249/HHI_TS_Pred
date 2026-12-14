@@ -1,0 +1,58 @@
+{
+  "boot": "ba304300-badc-4513-900c-0d7d4dcd3d16",
+  "samples": 689,
+  "first_ts": 1797242981.305936,
+  "last_ts": 1797244266.6021712,
+  "min_available_mib": 12528.6,
+  "last_available_mib": 13368.5,
+  "largest_simultaneous_rss_mib": 1712.0,
+  "median_system_cpu_pct": 67.08,
+  "max_encoders": 1,
+  "max_compilers": 2,
+  "max_decoders": 1,
+  "oom_kill_delta": 0,
+  "jobs": {
+    "compile/build": {
+      "peak_mib": 1712.0,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": 92.4
+    },
+    "ts_r142/fixed/v142/RA_BQMall_s256_n33_q37": {
+      "peak_mib": 232.2,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": 26.97
+    },
+    "ts_r142_unified/check-142-1/legacy.bin": {
+      "peak_mib": 355.5,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    },
+    "compile/runs": {
+      "peak_mib": 258.5,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": 27.46
+    },
+    "ts_r114/fixed/v82/RA_BQMall_s256_n33_q37": {
+      "peak_mib": 232.0,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": 35.96
+    },
+    "compile/.": {
+      "peak_mib": 251.7,
+      "first_poc": null,
+      "last_poc": null,
+      "median_cpu_pct": null
+    }
+  },
+  "checkpoint_requests": 0,
+  "max_image_generation_overlap": null,
+  "max_checkpoint_including_seal": null,
+  "unclosed_requests": 0,
+  "last_sample": 1797244266.6021712,
+  "scope": "Isolated worktree workers only. System CPU and available memory include other tasks. No checkpoints created by this check. Stopped the local monitor after tests."
+}

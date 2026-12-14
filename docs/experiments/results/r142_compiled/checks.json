@@ -1,0 +1,112 @@
+{
+  "revision": "b1da4dfc7afe0b5a1f268b1c012575dea5c88b57",
+  "fixture": "RA_BQMall_s256_n33_q37",
+  "source_root": "80f1d0ddf53467a4d6f46a87b736fb0dde52653c",
+  "original_receipts": "4ce013476a088c528b154478db95201034049a63d97b0d88474bc5dda4c6ccd5",
+  "checks": {
+    "82": {
+      "version": 82,
+      "fixture": "RA_BQMall_s256_n33_q37",
+      "programs": {
+        "EncoderApp": "684d933b6f5c89de8ede7db0ffe67ad00f4adb8fe7674194a5453d91dbf12ce7",
+        "DecoderApp": "f067151589250f0401b5667e5030775458b7953530e852a3b6e46b9aff94b9aa"
+      },
+      "commands": {
+        "encode": {},
+        "mode7": {
+          "TS_R82_MODE": "7"
+        },
+        "mode0": {
+          "TS_R82_MODE": "0"
+        },
+        "legacy": {
+          "TS_R48_MODE": "1",
+          "TS_R66_MODE": "1",
+          "TS_R69_MODE": "1",
+          "TS_R82_MODE": "4"
+        }
+      },
+      "stream": "53ed889002f1e6950d1f3a7a7b069d1732ec569bc51bd155df9ce4b5a8be11ce",
+      "matched_pictures": 33,
+      "sps_roundtrip": true,
+      "rejected": [
+        142,
+        "mask",
+        "missing"
+      ],
+      "stale_env_ignored": true,
+      "scope": "RA SPS startup, header round trip and RA decode only. No LB test and no new video encode.",
+      "evidence": {
+        "mode7.log": "1da6b9778468ab673c268511508ca8aaeaf906b82042f06aec789245e609e40b",
+        "sps_wrong.log": "4d6493cf0220fc5c52cab32945b4712a76393ce4b1a307bba08ccc6f82af9382",
+        "sps_mask.log": "52aedf2a0a750d9b8d7720c91b79b391880b285c4e60949b98b2e0dfd67f3e81",
+        "mismatch.log": "2d27820e9d70a5bf46626d3c3acd9922e623459aa5300344e53a465d6a32fdfc",
+        "mode0.log": "e30db4e8788d3d8dea79030a74d113e95ff329fb6b7c02c9a6dc2d5a6eb6515b",
+        "encode.log": "cfa2c3f5030907de18635f40a7e07447180924e2f6a986bb1cbd57b9adc6630f",
+        "legacy.log": "b2e1cb5166131370d648bcaa25ef9a35d0578ea54fd42e4a7707c359b7da4f14",
+        "sps_match.log": "648ebd6c8a695f9fdc1b68d81d7141d26ba6260031c139d12c28a2a2ab9338d5",
+        "decode.log": "541cf4a1020502bbe95d7967544478e614ce7174e735f8b688a98d2ab47da58c",
+        "sps_absent.log": "f4c910e54e5a6a17c7a70f62691ea688964330138f51ea20392f7e5b0cdfbe6c",
+        "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "header_sha256": "1aaa75b3b5516500e0c23aa5d9ae8256bdf959597f600943346e6295e8b2cf99",
+      "cmake_cache": "ad20f1fdac4040ca5af2918199a2554d41af76044104f73c3b557c1371fa3c76",
+      "build_log": "17592d1aa906ee8f86aa150b4eaa1bc833686badbd2b9c68a90128d21c4402ce",
+      "attempt": "check-82-1"
+    },
+    "142": {
+      "version": 142,
+      "fixture": "RA_BQMall_s256_n33_q37",
+      "programs": {
+        "EncoderApp": "40ea0c864e3add9ad408a0b1a11bec0fb875b10474974f7caab49bc0f609c413",
+        "DecoderApp": "630001c034097b40a68022bd157c0548250eb0fd03bce1e3dc1cd5bad8934546"
+      },
+      "commands": {
+        "encode": {},
+        "mode7": {
+          "TS_R82_MODE": "7"
+        },
+        "mode0": {
+          "TS_R82_MODE": "0"
+        },
+        "legacy": {
+          "TS_R48_MODE": "1",
+          "TS_R66_MODE": "1",
+          "TS_R69_MODE": "1",
+          "TS_R82_MODE": "4"
+        }
+      },
+      "stream": "bec78d2ac9a04b1318390e902ee415d36b49932d18d70ae89e2f2ffee85171b2",
+      "matched_pictures": 33,
+      "sps_roundtrip": true,
+      "rejected": [
+        82,
+        "mask",
+        "missing"
+      ],
+      "stale_env_ignored": true,
+      "scope": "RA SPS startup, header round trip and RA decode only. No LB test and no new video encode.",
+      "evidence": {
+        "mode7.log": "cc218bfe326a0a8dda7a15b304e9f1de01d45211f412b7866c894874076cfeb0",
+        "sps_wrong.log": "3400853d839a2937b9ab8b1468d5a2e696bd5948e7574f1f00d64e4bbde2f4cb",
+        "sps_mask.log": "37d69a06b152fc49d90da2da6718a5ed8bac475d47260c4b1d277c90971f38f7",
+        "mismatch.log": "f57b177e180f69aeeebfa0026734d4aaf067ffca87efa860ad8bff580a8ca07d",
+        "mode0.log": "52f263227fda61b431dca20ea36792ec9535672374b1563a93a8f2798a727990",
+        "encode.log": "6dc3c921aa17b2e49b4b7bc97f529f57ba8a9eb044cf0b617cf34424d7d1a867",
+        "legacy.log": "221771999227bd42e630d8e12e221efad570cfd0aa0efdf4537075a9006638fe",
+        "sps_match.log": "cc694e89d0dc02646cb9810c4cebdab3fd356f1434a7440607a85972cb47c475",
+        "decode.log": "25915c6c259ea394ba7e9b224f5e1fc2cf156cdcb7d29b7bd6a1e7155e99c792",
+        "sps_absent.log": "27b521bc9e99eba8918247d4a3f50e92ea2845b162d3b4f69f6f66fb2731ac58",
+        "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "header_sha256": "fdf73a05acb60f1cd069ac2ac896011d3c3991ff42afa829d945e98341508309",
+      "cmake_cache": "dfc85e282573148d68037b4e5b93740c46053863aceaea41e5d3f0c927613064",
+      "build_log": "83a58c26c65d84236d9ed0dd970e0308ad053a4b331fbaf8dd1b30639b322384",
+      "attempt": "check-142-3"
+    }
+  },
+  "current": "Syntax-only check of EncLib.cpp, VLCWriter.cpp and VLCReader.cpp with both R82 and R142 disabled.",
+  "compile": "Release -O3 -g1 -DNDEBUG, LTO off, single build worker on CPU 11. R142 uses the enabled export, R82 uses the checkout.",
+  "script": "f326dad734308a8d444de9259723e65cb79aeeb633acc2905b891811d29b026a",
+  "sps_test": "eccb8e6aa189ed3a275089e3796ffdab03e76f129272d5807377d76e79acd285"
+}
