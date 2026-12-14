@@ -114,3 +114,4 @@ public import TSPred.ConditionalSupport
 public import TSPred.ExposureShift
 public import TSPred.LumaSurvival
 public import TSPred.ParityOrder
+public import TSPred.StrongNeighbour
