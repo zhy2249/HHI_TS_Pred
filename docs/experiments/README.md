@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [E6-A1　变换系数的无损表示与有限预测记忆（2026-12-15）](atg_e6_a1/README.md) · [总报告](atg_e6_a1/01_theory.md) · [显著性图极限](atg_e6_a1/04_support.md) · [数学与离线核对](atg_e6_a1/05_checks.md) · [候选算法](atg_e6_a1/07_candidates.md)
+
 - [ATG 第五阶段　可逐级遗忘的信息表示（2026-12-15）](atg_e5/README.md) · [总报告](atg_e5/01_theory.md) · [数学证明](atg_e5/02_proofs.md) · [形式化与数值核验](atg_e5/06_verification.md) · [31 个视频编码候选方向](atg_e5/video_research_directions.md)
 
 - [ATG-E4 跨上下文历史与有限状态（更新于 2026-12-15）](ATG_E4_Theory_20261214.md) · [HHI 双位置短测](ATG_E4_HHI_20261214.md) · [终止区间选择](ATG_E42_Terminal_20261214.md) · [两套方案的逐点与分组数据](results/atg_e4_20261214/README.md)
