@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [ATG 第五阶段　可逐级遗忘的信息表示（2026-12-15）](atg_e5/README.md) · [总报告](atg_e5/01_theory.md) · [数学证明](atg_e5/02_proofs.md) · [形式化与数值核验](atg_e5/06_verification.md)
+
 - [ATG-E4 跨上下文历史与有限状态（更新于 2026-12-15）](ATG_E4_Theory_20261214.md) · [HHI 双位置短测](ATG_E4_HHI_20261214.md) · [终止区间选择](ATG_E42_Terminal_20261214.md) · [两套方案的逐点与分组数据](results/atg_e4_20261214/README.md)
 
 - [ATG-E3 从描述到重建对象的联合编码（2026-12-14）](ATG_E3_Observable_Theory_20261214.md) · [异长路径、完整视频实验和交接](ATG_E3_Video_System_20261214.md) · [独立系统的 420 个点及 HHI 等价核验](results/atg_e3_20261214/README.md)
