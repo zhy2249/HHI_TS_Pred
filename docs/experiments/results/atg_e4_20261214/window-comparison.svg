@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 530" role="img" aria-labelledby="title text">
+<title id="title">两个连续 32 帧起点的 6 比 1 比 1 BD-rate</title>
+<desc id="text">固定四级方案与 Current 比较。横轴单位为百分数，数值越靠左表示节省越多。</desc>
+<rect width="1100" height="530" rx="14" fill="#F7FAFC"/>
+<text x="24.00" y="39.00" fill="#102E43" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="26" font-weight="700" text-anchor="start">两处短窗逐序列对照</text>
+<circle cx="454.00" cy="32" r="7.7" fill="#00796E" stroke="white" stroke-width="1.5"/>
+<text x="472.00" y="39.00" fill="#00796E" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="start">位置 A</text>
+<path d="M607.00 23.4l8.6 8.6 -8.6 8.6 -8.6 -8.6Z" fill="#FFF6ED" stroke="#B54B18" stroke-width="3"/>
+<text x="625.00" y="39.00" fill="#B54B18" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="start">位置 B</text>
+<line x1="769.00" y1="33" x2="810.00" y2="33" stroke="#425C6A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 5"/>
+<text x="825.00" y="39.00" fill="#425C6A" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="start">目标  −0.20%</text>
+<text x="27.00" y="81.00" fill="#425C6A" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">序列</text>
+<text x="225.00" y="81.00" fill="#425C6A" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">6:1:1 BD-rate（%）</text>
+<text x="972.00" y="81.00" fill="#00796E" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="700" text-anchor="end">A</text>
+<text x="1070.00" y="81.00" fill="#B54B18" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="700" text-anchor="end">B</text>
+<rect x="16" y="97" width="1068" height="52" rx="4" fill="#EDF3F7"/>
+<rect x="16" y="203" width="1068" height="52" rx="4" fill="#EDF3F7"/>
+<rect x="16" y="309" width="1068" height="52" rx="4" fill="#EDF3F7"/>
+<rect x="16" y="415" width="1068" height="52" rx="4" fill="#EDF3F7"/>
+<line x1="19.00" y1="94" x2="1082.00" y2="94" stroke="#C6D7E2" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="225.00" y1="96" x2="225.00" y2="469" stroke="#C8D6DD" stroke-width="1.1" stroke-linecap="round"/>
+<text x="225.00" y="499.00" fill="#425C6A" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="middle">−0.8</text>
+<line x1="304.00" y1="96" x2="304.00" y2="469" stroke="#C8D6DD" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="383.00" y1="96" x2="383.00" y2="469" stroke="#C8D6DD" stroke-width="1.1" stroke-linecap="round"/>
+<text x="383.00" y="499.00" fill="#425C6A" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="middle">−0.6</text>
+<line x1="462.00" y1="96" x2="462.00" y2="469" stroke="#C8D6DD" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="541.00" y1="96" x2="541.00" y2="469" stroke="#C8D6DD" stroke-width="1.1" stroke-linecap="round"/>
+<text x="541.00" y="499.00" fill="#425C6A" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="middle">−0.4</text>
+<line x1="620.00" y1="96" x2="620.00" y2="469" stroke="#C8D6DD" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="699.00" y1="96" x2="699.00" y2="469" stroke="#425C6A" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="699.00" y="499.00" fill="#425C6A" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="middle">−0.2</text>
+<line x1="778.00" y1="96" x2="778.00" y2="469" stroke="#C8D6DD" stroke-width="1.1" stroke-linecap="round"/>
+<line x1="857.00" y1="96" x2="857.00" y2="469" stroke="#C8D6DD" stroke-width="1.1" stroke-linecap="round"/>
+<text x="857.00" y="499.00" fill="#425C6A" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="middle">0</text>
+<text x="28.00" y="130.00" fill="#425C6A" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start">C</text>
+<text x="56.00" y="130.00" fill="#102E43" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">BasketballDrill</text>
+<line x1="309.64" y1="116" x2="324.23" y2="130" stroke="#73919B" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="309.64" cy="116" r="7.7" fill="#00796E" stroke="white" stroke-width="1.5"/>
+<path d="M324.23 121.4l8.6 8.6 -8.6 8.6 -8.6 -8.6Z" fill="#FFF6ED" stroke="#B54B18" stroke-width="3"/>
+<text x="972.00" y="130.00" fill="#00796E" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="end">−0.693</text>
+<text x="1070.00" y="130.00" fill="#B54B18" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="end">−0.674</text>
+<text x="28.00" y="183.00" fill="#425C6A" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start">C</text>
+<text x="56.00" y="183.00" fill="#102E43" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">BQMall</text>
+<line x1="535.96" y1="169" x2="520.04" y2="183" stroke="#73919B" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="535.96" cy="169" r="7.7" fill="#00796E" stroke="white" stroke-width="1.5"/>
+<path d="M520.04 174.4l8.6 8.6 -8.6 8.6 -8.6 -8.6Z" fill="#FFF6ED" stroke="#B54B18" stroke-width="3"/>
+<text x="972.00" y="183.00" fill="#00796E" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="end">−0.406</text>
+<text x="1070.00" y="183.00" fill="#B54B18" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="end">−0.427</text>
+<text x="28.00" y="236.00" fill="#425C6A" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start">C</text>
+<text x="56.00" y="236.00" fill="#102E43" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">PartyScene</text>
+<line x1="519.32" y1="222" x2="560.91" y2="236" stroke="#73919B" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="519.32" cy="222" r="7.7" fill="#00796E" stroke="white" stroke-width="1.5"/>
+<path d="M560.91 227.4l8.6 8.6 -8.6 8.6 -8.6 -8.6Z" fill="#FFF6ED" stroke="#B54B18" stroke-width="3"/>
+<text x="972.00" y="236.00" fill="#00796E" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="end">−0.427</text>
+<text x="1070.00" y="236.00" fill="#B54B18" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="end">−0.375</text>
+<text x="28.00" y="289.00" fill="#425C6A" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start">C</text>
+<text x="56.00" y="289.00" fill="#102E43" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">RaceHorsesC</text>
+<line x1="663.19" y1="275" x2="595.92" y2="289" stroke="#73919B" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="663.19" cy="275" r="7.7" fill="#00796E" stroke="white" stroke-width="1.5"/>
+<path d="M595.92 280.4l8.6 8.6 -8.6 8.6 -8.6 -8.6Z" fill="#FFF6ED" stroke="#B54B18" stroke-width="3"/>
+<text x="972.00" y="289.00" fill="#00796E" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="end">−0.245</text>
+<text x="1070.00" y="289.00" fill="#B54B18" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="end">−0.330</text>
+<text x="28.00" y="342.00" fill="#425C6A" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start">E</text>
+<text x="56.00" y="342.00" fill="#102E43" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">FourPeople</text>
+<line x1="402.83" y1="328" x2="399.73" y2="342" stroke="#73919B" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="402.83" cy="328" r="7.7" fill="#00796E" stroke="white" stroke-width="1.5"/>
+<path d="M399.73 333.4l8.6 8.6 -8.6 8.6 -8.6 -8.6Z" fill="#FFF6ED" stroke="#B54B18" stroke-width="3"/>
+<text x="972.00" y="342.00" fill="#00796E" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="end">−0.575</text>
+<text x="1070.00" y="342.00" fill="#B54B18" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="end">−0.579</text>
+<text x="28.00" y="395.00" fill="#425C6A" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start">E</text>
+<text x="56.00" y="395.00" fill="#102E43" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">Johnny</text>
+<line x1="282.45" y1="381" x2="363.96" y2="395" stroke="#73919B" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="282.45" cy="381" r="7.7" fill="#00796E" stroke="white" stroke-width="1.5"/>
+<path d="M363.96 386.4l8.6 8.6 -8.6 8.6 -8.6 -8.6Z" fill="#FFF6ED" stroke="#B54B18" stroke-width="3"/>
+<text x="972.00" y="395.00" fill="#00796E" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="end">−0.727</text>
+<text x="1070.00" y="395.00" fill="#B54B18" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="end">−0.624</text>
+<text x="28.00" y="448.00" fill="#425C6A" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="start">E</text>
+<text x="56.00" y="448.00" fill="#102E43" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="19" font-weight="400" text-anchor="start">KristenAndSara</text>
+<line x1="344.86" y1="434" x2="368.12" y2="448" stroke="#73919B" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="344.86" cy="434" r="7.7" fill="#00796E" stroke="white" stroke-width="1.5"/>
+<path d="M368.12 439.4l8.6 8.6 -8.6 8.6 -8.6 -8.6Z" fill="#FFF6ED" stroke="#B54B18" stroke-width="3"/>
+<text x="972.00" y="448.00" fill="#00796E" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="end">−0.648</text>
+<text x="1070.00" y="448.00" fill="#B54B18" font-family="Noto Sans CJK SC,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="end">−0.619</text>
+<line x1="19.00" y1="309" x2="1082.00" y2="309" stroke="#B8C9D3" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,2 @@
+bits0,bits4,bits5,better,equal,worse,activation,costlier_than_current,marker_delta_bits,mask0,mask1,mask2,mask3,mask4,mask5,mask6,mask7,mask8,mask9,mask10,mask11,mask12,mask13,mask14,mask15,streams,frames,min_width,Jknown,J5_better,J5_vs4_better,J5_vs4_worse,selector_saving,matched_saving,same_mask_raw_extra,different_mask,prefix_better,prefix_equal
+51729904,51537944,51530000,340,1452,0,1344,0,0,1452,23,140,22,82,3,46,19,3,0,0,0,0,0,0,2,56,1792,256,45,45,40,0,7184,8576,8488,343,1,895

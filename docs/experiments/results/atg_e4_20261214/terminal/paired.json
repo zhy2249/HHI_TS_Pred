@@ -1,0 +1,22 @@
+{
+  "case": "LB_BQMall_s64_f4_q32",
+  "frames": 4,
+  "bits": [
+    154136,
+    153784
+  ],
+  "rate": [
+    2312.04,
+    2306.76
+  ],
+  "selectors": [
+    0,
+    0,
+    2,
+    0
+  ],
+  "decoded_sha": "cd64e5200757174977bf36bb1993d651b884cec07dc2d491212919b893659b04",
+  "current_sha": "3299d7c97138b1a40c7c325379bc49a2ef61d2ac847e0368392d98857de9823e",
+  "test_sha": "7f3f947e5bedb3e0c0d1be35bc0aec8bffcb71c77c4a305aed299a787894c66b",
+  "tree_and_cut_lines": 252
+}
