@@ -1,0 +1,50 @@
+{
+  "off/bin": {
+    "EncoderApp": "c4b2f9e11a8954bc66b62d662942e7039f8cb9de5ef5e41e132cd4af5cf30a9a",
+    "DecoderApp": "09e3215636f05e355bd094aa1b617e16066c1441931ea63d80384dedefed684a"
+  },
+  "on/bin": {
+    "EncoderApp": "8affd6938496c18da665a98002f045992297fcf18b6e892119250e9d53c8ade3",
+    "DecoderApp": "d23b9c7304e62fd694cf685e83b56fe560eb750540986d48347bd4f5678dbaef"
+  },
+  "clean/bin": {
+    "EncoderApp": "f12dc67c03e655bbed5aca80c0a6ff9d0fa86262e6ae042430395c860845d746",
+    "DecoderApp": "f9e37ffe37d8296d4d19df1752ba95dbe592c7802bd6463d8b899204c8c3d4cb"
+  },
+  "clean-active/bin": {
+    "EncoderApp": "4cab230fac0b9acf366ba8b5c0da211a715505e4b9571b67850e1c740cb1b07d",
+    "DecoderApp": "d2eb420a3e708264649597bab2cf4b8b5f56b96561980ea6322c312164e0ebc1"
+  },
+  "release/bin": {
+    "EncoderApp": "7661b10689dca8ea03a197775d50f0d817edf53e70aa79a2e2d63ee913708c29",
+    "DecoderApp": "d152f35354ae5d646f4eba7a4abb56c9406cdcab48026547ac06df7e20183d38"
+  },
+  "fast": {
+    "EncoderApp": "98596e79e905c3317c9ab4e64010608103832a2380f0ee56d50d0d604eafe9f7",
+    "DecoderApp": "9a705cbd23efffa2f65d624b532d845a7e926ac7977cc13417e23bddc2b641c1"
+  },
+  "legacy": "8feab7937c50459a951f1823f39f5f4c415fc1aaada813515349662da03a94dc",
+  "inputs": {
+    "cfg/encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+    "cfg/encoder_randomaccess_nx2High.cfg": "405400d758d6b5c5022beb9638f6510b663cb7bccc80949861c0684eb8adf5f4",
+    "scripts/atg_e81/e8.tbl": "0aefa3d73722dcebdbd0badec778804e2fc898ef899eed64087aa2f9cb2e9d6a",
+    "scripts/atg_e81/selected.tbl": "64eecc25fe32cf2c551739aafe13062ed278f03437d301f6bd51249f37e72c15",
+    "scripts/atg_e81/generated/AtgPath.cpp": "e8433752681fb3bcb020736fc779eda51d7b3370361964adf0e4386ad4ec4c0c",
+    "source/Lib/CommonLib/AtgE4.h": "32333c472a71879fdb78c8839d78b43bd8717f1c9e5b8b65550920649ad7f57d",
+    "source/Lib/CommonLib/AtgE4Table.inc": "0010de20de7feda5177b883c8e20e37cb98ec7ac080b8578897a7823f5be7a87",
+    "source/Lib/CommonLib/AtgPath.cpp": "b67f3ee25d9df1d904f6515aedbd55f450a8b7c3177b67ae03317cf596befa4c",
+    "source/Lib/CommonLib/AtgPath.h": "b2738f4885625711b9ecebf0d17a3d2286008fac8eb63cd01729dc3d43582e1a",
+    "source/Lib/CommonLib/AtgPathConfig.h": "102799cdce7ff108fca7e718502124f635392bf2f6072c9485212dc2a77579ea",
+    "source/Lib/CommonLib/AtgPathGeometry.h": "6a4e8087869f9e290250a90ba8d2f41c859dbe8dcc66daaabdd14e5820144496",
+    "source/Lib/CommonLib/AtgPathShare.h": "a584837277690950c0e742df5ea47fe6c3b2b6aad8f9b788ff37598676fc4f61",
+    "source/Lib/CommonLib/AtgPathTable.inc": "37d581480dbb0db81eb4ac30f22a579f3206e44ccccd2f9a9800ecdf53604651"
+  },
+  "manifest": "8ca06b0128fa527cb2b7e627a5625c7e971ba57d6a7b9c49b28369401d8b177a",
+  "control": {
+    "invalid_mode": 2,
+    "malformed": 2,
+    "compiled_out": 2,
+    "unknown_sps": 1,
+    "disabled_sps": 1
+  }
+}

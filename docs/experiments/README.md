@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [ATG-E8.1　跨上下文预测原生编解码实现（2026-12-15）](atg_e81/README.md) · [结论](atg_e81/01_summary.md) · [模型](atg_e81/02_model.md) · [整数混合证明](atg_e81/03_integer.md) · [三帧与归档](atg_e81/04_validation.md) · [复核和交接](atg_e81/05_reproduction.md) · [明细](results/atg_e81_20261215/README.md)
+
 - [E8　编码路径中的隐含信息与跨上下文预测（2026-12-15）](atg_e8/README.md) · [总报告](atg_e8/01_theory.md) · [机制与验证](atg_e8/06_evidence.md) · [逐点价格](atg_e8/tables/points.csv) · [候选方法](atg_e8/07_candidates.md)
 
 - [E7-A1　变换系数编码的预测信息选择与联合表示（2026-12-15）](atg_e7_a1/README.md) · [总报告](atg_e7_a1/01_theory.md) · [动态选择与表示](atg_e7_a1/02_dynamic.md) · [核对结果](atg_e7_a1/07_checks.md) · [候选方案](atg_e7_a1/09_candidates.md)

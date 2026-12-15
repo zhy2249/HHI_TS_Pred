@@ -1,0 +1,17 @@
+impl,case,current,e41,e8,selected,share
+packed,lowdelay_FourPeople_s448_f3_q22,0.522,0.521,0.614,0.598,0.619
+packed,lowdelay_FourPeople_s448_f3_q27,0.458,0.469,0.529,0.517,0.518
+packed,lowdelay_FourPeople_s448_f3_q32,0.351,0.338,0.356,0.38,0.376
+packed,lowdelay_FourPeople_s448_f3_q37,0.293,0.31,0.312,0.322,0.326
+packed,lowdelay_RaceHorsesC_s160_f3_q22,0.385,0.383,0.454,0.5,0.504
+packed,lowdelay_RaceHorsesC_s160_f3_q27,0.319,0.317,0.366,0.375,0.371
+packed,lowdelay_RaceHorsesC_s160_f3_q32,0.284,0.291,0.307,0.306,0.316
+packed,lowdelay_RaceHorsesC_s160_f3_q37,0.23,0.231,0.228,0.238,0.239
+fast,lowdelay_FourPeople_s448_f3_q22,0.515,0.513,0.582,0.599,0.567
+fast,lowdelay_FourPeople_s448_f3_q27,0.478,0.459,0.492,0.511,0.496
+fast,lowdelay_FourPeople_s448_f3_q32,0.343,0.347,0.355,0.363,0.353
+fast,lowdelay_FourPeople_s448_f3_q37,0.307,0.311,0.311,0.319,0.319
+fast,lowdelay_RaceHorsesC_s160_f3_q22,0.393,0.393,0.425,0.421,0.442
+fast,lowdelay_RaceHorsesC_s160_f3_q27,0.323,0.334,0.341,0.341,0.345
+fast,lowdelay_RaceHorsesC_s160_f3_q32,0.297,0.299,0.305,0.309,0.313
+fast,lowdelay_RaceHorsesC_s160_f3_q37,0.23,0.235,0.24,0.235,0.243

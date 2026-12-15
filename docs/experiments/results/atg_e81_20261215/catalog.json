@@ -1,0 +1,15 @@
+{
+ "study":"ATG-E8.1",
+ "base":"5a1da1081eed4dd2ccb509cb8128e53527b5b6e3",
+ "config":"cfg/encoder_lowdelay_nx2High.cfg",
+ "classes":{"RaceHorsesC":"C","FourPeople":"E"},
+ "fps":{"RaceHorsesC":30,"FourPeople":60},
+ "qp":[22,27,32,37],
+ "modes":["Current","E4.1","E8-P","E8.1","E8.1-M"],
+ "sets":{
+   "native":{"kind":"EncoderApp","frames":3,"positions":{"RaceHorsesC":160,"FourPeople":448},"modes":[0,1,2,3]},
+   "main":{"kind":"fixed","frames":3,"positions":{"RaceHorsesC":160,"FourPeople":448},"modes":[0,1,2,3,4]},
+   "archive":{"kind":"fixed","frames":32,"positions":{"RaceHorsesC":32,"FourPeople":96},"modes":[0,1,2,3,4]}
+ },
+ "controls":{"fit":"develop.txt, fit only","select":"devonly.txt","transfer":"hold.txt","smoke":"BasketballPass s96 f2 q37"}
+}

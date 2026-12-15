@@ -1,6 +1,6 @@
 # 实验结果明细
 
-更新时间：2026-12-01。仅数据登记，不含实验分析。
+更新时间为 2026-12-15。仅数据登记，不含实验分析。
 
 [返回总结果台账](../TS_Predictor_Results_Ledger.md)
 
@@ -17,6 +17,10 @@ CSV 的空字段和 Markdown 的“—”均为缺失/不可计算，不是零�
 逐序列/类别 CSV 的 measured_points 为收到的数值点数，包含该类排除点；是否纳入以 status/scope_status 为准。
 CSV 主来源按 catalog 精确指定文件，行号保留为 CSV!B行:E行；不会据此声称存在独立的工作簿 Reference 核对。
 这里只核验表内数值、指定 Current Reference 和可用配套 CSV；不认证服务器宏、帧范围或解码 hash。
+
+## 2026-12-15 · ATG-E8.1 独立短窗
+
+[本轮明细](atg_e81_20261215/README.md) · [32 个原生点](atg_e81_20261215/native_points.csv) · [逐序列 BD-rate](atg_e81_20261215/native_curves.csv) · [单点替换](atg_e81_20261215/native_qp.csv)。固定路径与单点另列，未并入历史正式曲线。
 
 ## 查询文件
 
