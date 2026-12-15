@@ -1,0 +1,40 @@
+{
+  "scope": "long",
+  "cycles": 3,
+  "logical_cpu": 10,
+  "manifest": "4de809dca6d8e78ce77faaad578c610e094ea66759bc8ea0f04fa3cc4bae257e",
+  "programs": {
+    "current": [
+      0,
+      1,
+      "42c32918cdc69b21636f9a1dd320cd39f5f2014e4040ca66f85b7ee057a5712a"
+    ],
+    "original": [
+      3,
+      0,
+      "42c32918cdc69b21636f9a1dd320cd39f5f2014e4040ca66f85b7ee057a5712a"
+    ],
+    "sameCurrent": [
+      0,
+      11,
+      "42c32918cdc69b21636f9a1dd320cd39f5f2014e4040ca66f85b7ee057a5712a"
+    ],
+    "sameOriginal": [
+      3,
+      10,
+      "42c32918cdc69b21636f9a1dd320cd39f5f2014e4040ca66f85b7ee057a5712a"
+    ],
+    "candidate": [
+      3,
+      11,
+      "42c32918cdc69b21636f9a1dd320cd39f5f2014e4040ca66f85b7ee057a5712a"
+    ],
+    "s2": [
+      3,
+      1,
+      "42c32918cdc69b21636f9a1dd320cd39f5f2014e4040ca66f85b7ee057a5712a"
+    ]
+  },
+  "cycle_resampling_05": 102.93083235638922,
+  "cycle_resampling_95": 103.75752814873003
+}

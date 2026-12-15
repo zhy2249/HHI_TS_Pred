@@ -1,0 +1,47 @@
+{
+  "encoder_control": {
+    "case": "lowdelay_RaceHorsesC_s160_f3_q37",
+    "stream": "caac8adf76f99a341a4bf53d0b82263bc74cd8c2c0e755d92218722a55bc5127",
+    "reconstruction": "aa01b5af6e4604318ee77b43fd5fbbe2c469f825113a4ba326ff528aa9566caa",
+    "encoder_original": "7661b10689dca8ea03a197775d50f0d817edf53e70aa79a2e2d63ee913708c29",
+    "encoder_s2": "37669593619c8f14d8cef570da0539b363870c67c2b168e5ee65d1949f4709d6"
+  },
+  "base": "518e1b0e80bca0aac3004fd86d80b0fefe990835",
+  "build_inputs_sha256": "8bd147e7a90d2cec82d810f42a9536409e08f7aa16d6825bdc1d962e3f37a011",
+  "inputs_sha256": "4de809dca6d8e78ce77faaad578c610e094ea66759bc8ea0f04fa3cc4bae257e",
+  "source": {
+    "source/Lib/CommonLib/Atg82.h": "f258b1abd55290679304b4f5d28d223af86928aab64660c61e20e441397d1195",
+    "source/Lib/CommonLib/AtgE4.h": "32333c472a71879fdb78c8839d78b43bd8717f1c9e5b8b65550920649ad7f57d",
+    "source/Lib/CommonLib/AtgE4Table.inc": "0010de20de7feda5177b883c8e20e37cb98ec7ac080b8578897a7823f5be7a87",
+    "source/Lib/CommonLib/AtgPath.cpp": "e8433752681fb3bcb020736fc779eda51d7b3370361964adf0e4386ad4ec4c0c",
+    "source/Lib/CommonLib/AtgPath.h": "228f47e5fce663d54a206fe4879aba0a00ba8426c5ca41437a6979cc3a6d4a7e",
+    "source/Lib/CommonLib/AtgPathConfig.h": "47dd73268a214043a01a3896fc962010c1cc4b8212d95a60821d438e35d244ac",
+    "source/Lib/CommonLib/AtgPathGeometry.h": "6a4e8087869f9e290250a90ba8d2f41c859dbe8dcc66daaabdd14e5820144496",
+    "source/Lib/CommonLib/AtgPathShare.h": "a584837277690950c0e742df5ea47fe6c3b2b6aad8f9b788ff37598676fc4f61",
+    "source/Lib/CommonLib/AtgPathTable.inc": "37d581480dbb0db81eb4ac30f22a579f3206e44ccccd2f9a9800ecdf53604651"
+  },
+  "executable": {
+    "S1bin": "90580456009bc7e0fb5407dc6a006ed930761becdaa393e07a8dcd2e9f0b1450",
+    "ref/bin": "b879660790226dabb6a473cdad4f5b7104681561dee1c6d776595850e9e6ce43",
+    "off/bin": "760c0a0a7c2f29a375f8e079feb2793cc206946c4aa41b24f8fe32e15973ba5f",
+    "on/bin": "6eda88856ca8c96f42baeb1a268393de579ae8a6d0f10e0a9dd792f1e8ab1055",
+    "standalone/bin": "073b4ae187850f4cc1a7aca98bf47ff219567203e9007e3ce6bd64159337d779",
+    "shared": "42c32918cdc69b21636f9a1dd320cd39f5f2014e4040ca66f85b7ee057a5712a"
+  },
+  "kernel_tests": [
+    "16777216 transitions match",
+    "915456 boundary cases match"
+  ],
+  "film_grain_test": [
+    "max coefficient 91",
+    "max coefficient 91",
+    "0 2076672 3f5081bb4239aa09576b9dd72f52e10bdfa5e849cbb01a78916bf25761063562",
+    "1 2076672 3f5081bb4239aa09576b9dd72f52e10bdfa5e849cbb01a78916bf25761063562"
+  ],
+  "controls": {
+    "malformed": 2,
+    "unsupported": 2,
+    "compiled_out": 2
+  },
+  "previous_binary": "9a705cbd23efffa2f65d624b532d845a7e926ac7977cc13417e23bddc2b641c1"
+}

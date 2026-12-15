@@ -1,0 +1,35 @@
+{
+  "scope": "long",
+  "cycles": 5,
+  "logical_cpu": 10,
+  "manifest": "4de809dca6d8e78ce77faaad578c610e094ea66759bc8ea0f04fa3cc4bae257e",
+  "programs": {
+    "current": [
+      0,
+      null,
+      "b879660790226dabb6a473cdad4f5b7104681561dee1c6d776595850e9e6ce43"
+    ],
+    "original": [
+      3,
+      null,
+      "b879660790226dabb6a473cdad4f5b7104681561dee1c6d776595850e9e6ce43"
+    ],
+    "sameCurrent": [
+      0,
+      1,
+      "90580456009bc7e0fb5407dc6a006ed930761becdaa393e07a8dcd2e9f0b1450"
+    ],
+    "sameOriginal": [
+      3,
+      0,
+      "90580456009bc7e0fb5407dc6a006ed930761becdaa393e07a8dcd2e9f0b1450"
+    ],
+    "candidate": [
+      3,
+      1,
+      "90580456009bc7e0fb5407dc6a006ed930761becdaa393e07a8dcd2e9f0b1450"
+    ]
+  },
+  "cycle_resampling_05": 104.84311938549669,
+  "cycle_resampling_95": 105.43790849673204
+}

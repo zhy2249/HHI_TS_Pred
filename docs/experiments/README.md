@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [ATG-E8.2　E8.1 原码流解码时间优化（2026-12-15）](atg_e82/README.md) · [主结果](atg_e82/01_result.md) · [热点与等价性](atg_e82/02_engine.md) · [公共初始化对照](atg_e82/03_shared.md) · [构建复核与交接](atg_e82/04_delivery.md) · [逐点计时](results/atg_e82_20261215/README.md)
+
 - [ATG-E8.1　跨上下文预测原生编解码实现（2026-12-15）](atg_e81/README.md) · [结论](atg_e81/01_summary.md) · [模型](atg_e81/02_model.md) · [整数混合证明](atg_e81/03_integer.md) · [三帧与归档](atg_e81/04_validation.md) · [复核和交接](atg_e81/05_reproduction.md) · [明细](results/atg_e81_20261215/README.md)
 
 - [E8　编码路径中的隐含信息与跨上下文预测（2026-12-15）](atg_e8/README.md) · [总报告](atg_e8/01_theory.md) · [机制与验证](atg_e8/06_evidence.md) · [逐点价格](atg_e8/tables/points.csv) · [候选方法](atg_e8/07_candidates.md)

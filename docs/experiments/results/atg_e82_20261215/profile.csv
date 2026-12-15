@@ -1,0 +1,12 @@
+mode,total,symbol,n,pct
+current,2790,outside,389,13.9427
+current,2790,SEIFilmGrainSynthesizer::dataBaseGen(),240,8.6022
+current,2790,TBinDecoder<BinProbModel_Std>::decodeBin(unsigned int),46,1.6487
+current,2790,"CABACReader::residual_coding_subblock(CoeffCodingContext&, int*, unsigned long, int&)",13,0.4659
+e81,2796,outside,405,14.485
+e81,2796,SEIFilmGrainSynthesizer::dataBaseGen(),227,8.1187
+e81,2796,"AtgPath::(anonymous namespace)::fused(AtgPath::State const&, unsigned int, unsigned int, unsigned int, int, bool)",73,2.6109
+e81,2796,TBinDecoder<BinProbModel_Std>::decodeBin(unsigned int),44,1.5737
+e81,2796,"AtgPath::State::push(unsigned int, unsigned int, unsigned int)",34,1.216
+e81,2796,"AtgPath::State::row(unsigned int, unsigned int, unsigned int)",17,0.608
+e81,2796,"CABACReader::residual_coding_subblock(CoeffCodingContext&, int*, unsigned long, int&)",12,0.4292

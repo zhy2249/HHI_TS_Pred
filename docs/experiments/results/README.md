@@ -18,6 +18,10 @@ CSV 的空字段和 Markdown 的“—”均为缺失/不可计算，不是零�
 CSV 主来源按 catalog 精确指定文件，行号保留为 CSV!B行:E行；不会据此声称存在独立的工作簿 Reference 核对。
 这里只核验表内数值、指定 Current Reference 和可用配套 CSV；不认证服务器宏、帧范围或解码 hash。
 
+## 2026-12-15 · ATG-E8.2 解码耗时
+
+[数据清单与字段](atg_e82_20261215/README.md) · [三帧主测](atg_e82_20261215/S2-short/summary.csv) · [32 帧补充](atg_e82_20261215/S2-long/summary.csv) · [重建](atg_e82_20261215/recon.csv)。固定原流，无新增 RD 点。
+
 ## 2026-12-15 · ATG-E8.1 独立短窗
 
 [本轮明细](atg_e81_20261215/README.md) · [32 个原生点](atg_e81_20261215/native_points.csv) · [逐序列 BD-rate](atg_e81_20261215/native_curves.csv) · [单点替换](atg_e81_20261215/native_qp.csv)。固定路径与单点另列，未并入历史正式曲线。

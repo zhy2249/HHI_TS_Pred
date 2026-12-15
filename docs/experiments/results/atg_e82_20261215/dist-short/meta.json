@@ -1,0 +1,35 @@
+{
+  "scope": "short",
+  "cycles": 5,
+  "logical_cpu": 10,
+  "manifest": "4de809dca6d8e78ce77faaad578c610e094ea66759bc8ea0f04fa3cc4bae257e",
+  "programs": {
+    "current": [
+      0,
+      null,
+      "9a705cbd23efffa2f65d624b532d845a7e926ac7977cc13417e23bddc2b641c1"
+    ],
+    "original": [
+      3,
+      null,
+      "9a705cbd23efffa2f65d624b532d845a7e926ac7977cc13417e23bddc2b641c1"
+    ],
+    "sameCurrent": [
+      0,
+      1,
+      "073b4ae187850f4cc1a7aca98bf47ff219567203e9007e3ce6bd64159337d779"
+    ],
+    "sameOriginal": [
+      3,
+      0,
+      "073b4ae187850f4cc1a7aca98bf47ff219567203e9007e3ce6bd64159337d779"
+    ],
+    "candidate": [
+      3,
+      1,
+      "073b4ae187850f4cc1a7aca98bf47ff219567203e9007e3ce6bd64159337d779"
+    ]
+  },
+  "cycle_resampling_05": 101.08191653786709,
+  "cycle_resampling_95": 103.91923990498813
+}

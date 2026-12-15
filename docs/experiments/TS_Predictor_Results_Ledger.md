@@ -22,6 +22,12 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-15 · ATG-E8.2 解码计时
+
+LB_HIGH，沿用 E8.1 的两个片名各四个 QP 三帧，以及四个 32 帧历史窗口。12 组、152 帧，逐帧 MD5 和逐字节重建核验完整。原分支及 S2 各自读取相同标记流。仅计时与原流回归，无新增 BD-rate 点或补点，Y/U/V/6:1:1 沿用上一轮原生结果。
+
+[范围及数据来源](results/atg_e82_20261215/README.md) · [三帧计时](results/atg_e82_20261215/S2-short/points.csv) · [32 帧计时](results/atg_e82_20261215/S2-long/points.csv) · [重建核验](results/atg_e82_20261215/recon.csv)
+
 ## 2026-12-15 · ATG-E8.1 跨上下文预测短窗
 
 LB_HIGH，RaceHorsesC 起点 160、FourPeople 起点 448，各 3 帧，QP 22、27、32、37，每方法 8 点，均完整。32 个原生点无补点。按片名等权。另列同一输入和历史起点 32、96 各 32 帧的固定路径结果。
