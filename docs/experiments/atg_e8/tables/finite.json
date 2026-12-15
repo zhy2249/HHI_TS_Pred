@@ -1,0 +1,38 @@
+{
+  "continuous": {
+    "chains": 5,
+    "assignments": 16739
+  },
+  "discrete": [
+    {
+      "m": 1,
+      "policies": 81,
+      "improving": 1,
+      "labels": 2,
+      "margin": 0.125
+    },
+    {
+      "m": 2,
+      "policies": 531441,
+      "improving": 1,
+      "labels": 4,
+      "margin": 0.125
+    }
+  ],
+  "cycle": {
+    "additive_gap": 0.0454290847,
+    "logit_cycle": -2.5762808097,
+    "xor": 0.4564355568
+  },
+  "transfer": {
+    "common_gain": 0.0063492883,
+    "step_checks": 1584
+  },
+  "partial": {
+    "odd_cycle_colorings": [
+      0,
+      0,
+      30
+    ]
+  }
+}

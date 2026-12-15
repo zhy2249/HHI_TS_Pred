@@ -1,0 +1,294 @@
+{
+  "banks": [
+    "0\tB\tctx",
+    "1\tB\trow",
+    "2\tB\tinter",
+    "3\tB\tQP",
+    "4\tD\te4shift",
+    "5\tD\te4row",
+    "6\tS\tsite",
+    "7\tS\tphase",
+    "8\tS\tchannel",
+    "9\tS\tarea",
+    "10\tS\tratio",
+    "11\tS\twidth",
+    "12\tS\theight",
+    "13\tS\tdepth",
+    "14\tS\tqt",
+    "15\tS\tbt",
+    "16\tS\tparent",
+    "17\tS\tchild",
+    "18\tS\tallowed",
+    "19\tS\tchoices",
+    "20\tS\tcolQt",
+    "21\tS\tleftH",
+    "22\tS\taboveW",
+    "23\tS\tleftW",
+    "24\tS\taboveH",
+    "25\tS\tleft",
+    "26\tS\tabove",
+    "27\tS\tnearCBF",
+    "28\tS\tnearSkip",
+    "29\tS\tnearSize",
+    "30\tS\timplicit",
+    "31\tS\tmode",
+    "32\tS\tskip",
+    "33\tS\tmerge",
+    "34\tS\taffine",
+    "35\tS\ttuDepth",
+    "36\tS\tcbf",
+    "37\tS\tyLast",
+    "38\tS\tcLast",
+    "39\tS\tyBand",
+    "40\tS\tcBand",
+    "41\tS\tplane",
+    "42\tS\tsub",
+    "43\tS\tx",
+    "44\tS\ty",
+    "45\tS\tfreq",
+    "46\tS\tscan",
+    "47\tS\tlocal",
+    "48\tS\tnz",
+    "49\tS\tgt",
+    "50\tS\tdq",
+    "51\tS\tns",
+    "52\tS\tlastGroup",
+    "53\tS\tinferred",
+    "54\tS\tnewNode",
+    "55\tS\tnewTU",
+    "56\tS\tnodeAge",
+    "57\tS\ttuAge",
+    "58\tS\tprevPhase",
+    "59\tP\tsrc1",
+    "60\tP\tsrc2",
+    "61\tP\tsrc3",
+    "62\tP\tsrc4",
+    "63\tP\ttype1",
+    "64\tP\ttype2",
+    "65\tP\ttype3",
+    "66\tP\ttype4",
+    "67\tP\tbits4",
+    "68\tP\tval",
+    "69\tP\tprev2",
+    "70\tT\tbypassN",
+    "71\tT\tbypassTail",
+    "72\tT\tsameRun",
+    "73\tT\texitType",
+    "74\tT\texitBit",
+    "75\tT\tprevP",
+    "76\tT\tsurprise",
+    "77\tT\texitP",
+    "78\tT\treturnAge",
+    "79\tT\tgroupAge0",
+    "80\tT\tgroupAge1",
+    "81\tT\tskipAge",
+    "82\tT\tresAge",
+    "83\tT\tsplitAge",
+    "84\tT\tsigAge",
+    "85\tT\tlevelAge",
+    "86\tT\twinning"
+  ],
+  "cohorts": {
+    "fit": {
+      "units": 104,
+      "reg": 4968801.0,
+      "changed": 0.0,
+      "nll": 3296364.2764911605,
+      "integer": 3296858.227647899,
+      "ep": 919423.0,
+      "terminal": 776.1851094087499,
+      "shifts": 4216954.0,
+      "pad": 398.0,
+      "bits": 4217560.0,
+      "first": 3019520,
+      "tail": 1198040.0
+    },
+    "dev": {
+      "units": 16,
+      "reg": 725547.0,
+      "changed": 0.0,
+      "nll": 479841.8562726853,
+      "integer": 479902.00375660294,
+      "ep": 135429.0,
+      "terminal": 117.90589835444803,
+      "shifts": 615433.0,
+      "pad": 55.0,
+      "bits": 615520.0,
+      "first": 462560,
+      "tail": 152960.0
+    },
+    "test": {
+      "units": 32,
+      "reg": 1410886.0,
+      "changed": 0.0,
+      "nll": 904885.1821587135,
+      "integer": 905097.7155263048,
+      "ep": 270048.0,
+      "terminal": 244.1037836395344,
+      "shifts": 1175358.0,
+      "pad": 98.0,
+      "bits": 1175520.0,
+      "first": 800064,
+      "tail": 375456.0
+    },
+    "move": {
+      "units": 80,
+      "reg": 3146970.0,
+      "changed": 0.0,
+      "nll": 2090844.017045544,
+      "integer": 2091176.2095069673,
+      "ep": 595439.0,
+      "terminal": 599.3387679512394,
+      "shifts": 2687135.0,
+      "pad": 265.0,
+      "bits": 2687560.0,
+      "first": 1902640,
+      "tail": 784920.0
+    },
+    "combined": {
+      "units": 112,
+      "reg": 4557856.0,
+      "changed": 0.0,
+      "nll": 2995729.199204257,
+      "integer": 2996273.925033274,
+      "ep": 865487.0,
+      "terminal": 843.4425515907742,
+      "shifts": 3862493.0,
+      "pad": 363.0,
+      "bits": 3863080.0,
+      "first": 2702704,
+      "tail": 1160376.0
+    }
+  },
+  "projection": {
+    "n": 8270414.0,
+    "saved": 28257.873437391394,
+    "avg_saved": 26425.410525340572,
+    "avg_equal": 6371707.0,
+    "avg_kl": 3643.4306846252894,
+    "avg_work": -1810.967772574473,
+    "map_saved": 24546.103068864002,
+    "map_equal": 7388137.0,
+    "map_kl": 5474.834521387325,
+    "map_work": -1763.0641528599424
+  },
+  "frontier": {
+    "test": {
+      "ncells": 40,
+      "models": {
+        "current": 0.0,
+        "e41": 3401.8544607,
+        "e8": 6187.6296976
+      },
+      "prices": {
+        "oracle": 6533.9199591,
+        "mixture": 6308.1066303,
+        "regret_bound": 265.1742648
+      },
+      "restricted": {
+        "current": {
+          "oracle": 893.7302624,
+          "mixture": 719.5930163,
+          "regret_bound": 201.7757648
+        },
+        "e41": {
+          "oracle": 4001.6817493,
+          "mixture": 3832.7899037,
+          "regret_bound": 201.7757648
+        },
+        "e8": {
+          "oracle": 6412.1164972,
+          "mixture": 6246.4975044,
+          "regret_bound": 201.7757648
+        }
+      },
+      "robust": {
+        "titles": [
+          "FourPeople",
+          "RaceHorsesC"
+        ],
+        "adversarial_first": 0.0,
+        "certified_upper_pct": 0.226151463,
+        "common_e8_pct": [
+          0.415276617,
+          0.131028769
+        ]
+      }
+    },
+    "move": {
+      "ncells": 40,
+      "models": {
+        "current": 0.0,
+        "e41": 10322.3664361,
+        "e8": 18316.2449841
+      },
+      "prices": {
+        "oracle": 18464.8425352,
+        "mixture": 18223.7137544,
+        "regret_bound": 265.1742648
+      },
+      "restricted": {
+        "current": {
+          "oracle": 2315.8658314,
+          "mixture": 2131.8222816,
+          "regret_bound": 201.7757648
+        },
+        "e41": {
+          "oracle": 11839.2416021,
+          "mixture": 11659.2507639,
+          "regret_bound": 201.7757648
+        },
+        "e8": {
+          "oracle": 18449.7210338,
+          "mixture": 18271.2058657,
+          "regret_bound": 201.7757648
+        }
+      }
+    }
+  },
+  "storage": {
+    "bytes": 6798,
+    "nodes": 1669,
+    "tables": 59,
+    "splits": 805,
+    "sha": "48797e7630a975c7edafe31fbb5e7b4cda3e3405a2a2c648e2907b3a41ef948c"
+  },
+  "identity": {
+    "primary": "e8",
+    "models": {
+      "current": "0ccdb5a77ba5bf7687f2565a8ed97dfb9c1af45503c496fb646312239fab5101",
+      "e41": "f4a8ae8e74ddfb896a256de4e3099911dcaa6a9302591713898069b0bcd6e3d7",
+      "e8": "0aefa3d73722dcebdbd0badec778804e2fc898ef899eed64087aa2f9cb2e9d6a",
+      "cal": "9879654e6c7a3e628f5c9bd1ce0a97334f2a85b079a5e85924fbd4f6203f7f63",
+      "ids": "3f99136a02fcabf2e42aa9954980cf9287a22e6052f5fdb8f8040fc091c0b0d1",
+      "semantic": "46914d2ed2303060614e3c0ab64274f4c70f80558a39ecaa7ab12733dbea63c9",
+      "recal": "f6729083500af748c169adb5a9c2acae3d7e7495a71784880b67f203c241a0d2",
+      "sequence": "be33dddabe1cccfb4a0a519d2b1cd7279f901821b42910894f6bd9c6de4a7948",
+      "branch": "37a861943d12f935810229156dec197465d717843a26287bdacfcb58206a931b",
+      "joined": "fdeb5b02711dd01b1a90c66677dcd3e1ee57bdfa8403dd00d752cf2a34513d73",
+      "pooled": "218467f8830603e4a482ae15c670c5149cf1724189590dbcf98ce0523a2b6003",
+      "lateral": "3be59fc50182595d599b62bc73b942d0ed9be19e8c502b39ac401cb7e9f973b1",
+      "noNear": "96dbc5e4b664d2f0f6c2aa25ef6b3c6424d563039c4337a7d7406160f64c4c7e",
+      "past4": "c50d3d2e013d7642a1276906507670ed72cf3eec931918c9f0e0c240525902b0",
+      "emerged": "5063dcdfe201878322ecdf11e7757d72373234169dde22ad4e059fe441672c53",
+      "emptyC": "4516f6eaaa675488778d6ca333df14bc68c27fb7d7b8015073220d4571aa9c51",
+      "emptyE": "f447e635ef60d86f4591ef150e99d027d79600a624955da19c447d2e7f957fc8"
+    },
+    "scripts": {
+      "model.hpp": "a3514253b83ef988335fd7c5fbf4b41d7d4272182fde5dc9a1176737d503fb50",
+      "probe.hpp": "7954eb580ac46f2936af442f1b3ee75f1bf12cb7a9aa9157f5a03997d4beacd5",
+      "build_probe.py": "337821dd117ccad0ca2b9c1b719e481f1df4d4556b303cf0cd5ecb406dc5c7c4",
+      "learn.cpp": "812465d2b75449812970ba9a46bcd08ebc037246ef41f4a63e490e84650a5e84",
+      "score.cpp": "5a3644d47217c5bc3eb71a64b746be6c1baecff052a187fd0d10c9505e70894b",
+      "streams.py": "6e64c9f59432d855cc9c5f54470f8f99418ccad59e092f3fc025a47e804d9bb8",
+      "native.py": "29bb5713cd50381609e8c45a4d00a1a1767d708927e90a8e9a6061fbfe217e38",
+      "specs.txt": "c80e2c8991b1c80daf86c8f1c6cd9e53bdcb723fb6054e6fb34adc707db73fad",
+      "controls.txt": "3fac0c7db1d5766bc141d071d381dcf9a8f2c6a39cbd19c5e1a1e5d4dcef91c8"
+    },
+    "base": "1cdec9f678407f72e87eb73e92536c4576d37f844f44193db8acb14173b62de2",
+    "scope": {
+      "plan.md": "c54515e6353f917027c1f2212dba44c6af0dba0c9116e8fcb468d68e27baa89b",
+      "lock.md": "f13c2778715e5570d45f0f84d8cf42fb73b59545a56c4beb650b036f3e1720c1"
+    }
+  }
+}

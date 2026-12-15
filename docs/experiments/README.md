@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [E8　编码路径中的隐含信息与跨上下文预测（2026-12-15）](atg_e8/README.md) · [总报告](atg_e8/01_theory.md) · [机制与验证](atg_e8/06_evidence.md) · [逐点价格](atg_e8/tables/points.csv) · [候选方法](atg_e8/07_candidates.md)
+
 - [E7-A1　变换系数编码的预测信息选择与联合表示（2026-12-15）](atg_e7_a1/README.md) · [总报告](atg_e7_a1/01_theory.md) · [动态选择与表示](atg_e7_a1/02_dynamic.md) · [核对结果](atg_e7_a1/07_checks.md) · [候选方案](atg_e7_a1/09_candidates.md)
 
 - [E6-A1　变换系数的无损表示与有限预测记忆（2026-12-15）](atg_e6_a1/README.md) · [总报告](atg_e6_a1/01_theory.md) · [显著性图极限](atg_e6_a1/04_support.md) · [数学与离线核对](atg_e6_a1/05_checks.md) · [候选算法](atg_e6_a1/07_candidates.md)
