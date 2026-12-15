@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [E7-A1　变换系数编码的预测信息选择与联合表示（2026-12-15）](atg_e7_a1/README.md) · [总报告](atg_e7_a1/01_theory.md) · [动态选择与表示](atg_e7_a1/02_dynamic.md) · [核对结果](atg_e7_a1/07_checks.md) · [候选方案](atg_e7_a1/09_candidates.md)
+
 - [E6-A1　变换系数的无损表示与有限预测记忆（2026-12-15）](atg_e6_a1/README.md) · [总报告](atg_e6_a1/01_theory.md) · [显著性图极限](atg_e6_a1/04_support.md) · [数学与离线核对](atg_e6_a1/05_checks.md) · [候选算法](atg_e6_a1/07_candidates.md)
 
 - [ATG 第五阶段　可逐级遗忘的信息表示（2026-12-15）](atg_e5/README.md) · [总报告](atg_e5/01_theory.md) · [数学证明](atg_e5/02_proofs.md) · [形式化与数值核验](atg_e5/06_verification.md) · [31 个视频编码候选方向](atg_e5/video_research_directions.md)

@@ -1,0 +1,809 @@
+{
+  "finite": {
+    "dynamic": {
+      "transition_pairs": 352,
+      "positive_common_intervals": 656,
+      "all_maps": 256
+    },
+    "gap": [
+      {
+        "read_bits": 3,
+        "memory_bits": 1,
+        "partitions": 128,
+        "total_gain": 1.0
+      },
+      {
+        "read_bits": 3,
+        "memory_bits": 2,
+        "partitions": 2795,
+        "total_gain": 3.0
+      }
+    ],
+    "masked": {
+      "rank_at_most_2": 2795,
+      "separate_affine": 0.0943609378,
+      "joint_affine": 2,
+      "separate_nonlinear": 2,
+      "joint_nonlinear": 2
+    },
+    "triggers": {
+      "plans": 64,
+      "affine_cases": 40,
+      "alternating_mask": {
+        "000": 2.288495126,
+        "001": 1.882856064,
+        "010": 1.677421284,
+        "011": 1.2160017,
+        "100": 1.608458593,
+        "101": 1.227217001,
+        "110": 0.625,
+        "111": 0.0
+      },
+      "affine_last_cost": [
+        0.896038233,
+        0.477217001,
+        0.202819531,
+        0.125,
+        0.0
+      ]
+    },
+    "cuts": 465,
+    "prices": {
+      "feasible": 275,
+      "points": 408650,
+      "code_sequences": 256,
+      "integer_pairs": 13.501124149
+    }
+  },
+  "menu": {
+    "menu": {
+      "size": 128,
+      "free_best": [
+        15,
+        51,
+        85
+      ],
+      "menu_best": [
+        23,
+        43,
+        77,
+        113
+      ],
+      "free": [
+        0.6627099334,
+        0.4285546877
+      ],
+      "menu": [
+        0.2758677453,
+        0.3439695646
+      ]
+    },
+    "integer": {
+      "average": [
+        [
+          1,
+          3.0625,
+          3.090942383,
+          16.0,
+          16.0,
+          0.0
+        ],
+        [
+          4,
+          11.249069214,
+          11.232878688,
+          24.0,
+          24.000003286,
+          -3.286e-06
+        ],
+        [
+          16,
+          43.98487277,
+          42.99993092,
+          56.002208581,
+          55.932199627,
+          0.070008955
+        ],
+        [
+          32,
+          87.673641366,
+          85.437636588,
+          100.821827954,
+          97.695821709,
+          3.126006244
+        ],
+        [
+          64,
+          174.86867752,
+          170.455953581,
+          186.968773722,
+          183.321955964,
+          3.646817758
+        ],
+        [
+          128,
+          349.151259049,
+          340.468108507,
+          360.837287298,
+          352.75777856,
+          8.079508739
+        ]
+      ],
+      "short_decodes": 144
+    },
+    "branching": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1.0,
+        3
+      ],
+      [
+        2,
+        1.0,
+        6
+      ],
+      [
+        3,
+        1.25,
+        13
+      ],
+      [
+        4,
+        1.25,
+        29
+      ],
+      [
+        5,
+        1.3125,
+        65
+      ],
+      [
+        6,
+        1.3125,
+        145
+      ],
+      [
+        7,
+        1.328125,
+        321
+      ],
+      [
+        8,
+        1.328125,
+        705
+      ],
+      [
+        9,
+        1.33203125,
+        1537
+      ]
+    ],
+    "noise": {
+      "full_B": 0.943609378,
+      "rate_tenth_B": 0.122782264,
+      "price": [
+        0.596877304,
+        61,
+        61
+      ],
+      "grid": 64
+    }
+  },
+  "trace": {
+    "ctx_hash": "714e0d706c58b39f066bac62fae0fd10ae2ac987950a6fd3a629f7936fbd969f",
+    "train": {
+      "key": "PartyScene_s96_q32/0",
+      "events": 457628,
+      "ev": "ad8e55d7050c48a1f263ecc4b872346db983e26f6a715f52751f24fbc407811e",
+      "rbsp": "43721bd61111aec72c866a4777b9ccf6dfa36b208b63dc8b3d31f4402f1312eb"
+    },
+    "fit": {
+      "locked": {
+        "current": {
+          "mode": "base",
+          "states": 1,
+          "bias": [
+            0,
+            0,
+            0
+          ],
+          "loss32768": 658267060
+        },
+        "calibration": {
+          "mode": "base",
+          "states": 1,
+          "bias": [
+            0,
+            -1,
+            -2
+          ],
+          "loss32768": 657968248
+        },
+        "entry": {
+          "mode": "entry",
+          "states": 2,
+          "bias": [
+            0,
+            1,
+            -1,
+            -2
+          ],
+          "loss32768": 657960324
+        },
+        "snapshot": {
+          "mode": "pair",
+          "states": 4,
+          "pair": [
+            0,
+            1
+          ],
+          "bias": [
+            0,
+            0,
+            8,
+            -3,
+            -3,
+            0,
+            3,
+            -3,
+            0,
+            0,
+            -16,
+            -2
+          ],
+          "loss32768": 657523067
+        },
+        "single": {
+          "mode": "machine",
+          "states": 2,
+          "ops": [
+            3,
+            0,
+            0
+          ],
+          "bias": [
+            -1,
+            0,
+            0,
+            -2,
+            -3,
+            -2
+          ],
+          "loss32768": 657782884
+        },
+        "affine": {
+          "mode": "machine",
+          "states": 2,
+          "ops": [
+            3,
+            0,
+            2
+          ],
+          "bias": [
+            2,
+            -1,
+            -2,
+            0,
+            -3,
+            0
+          ],
+          "loss32768": 657714234
+        },
+        "separated": {
+          "mode": "machine",
+          "states": 2,
+          "ops": [
+            5,
+            1,
+            0
+          ],
+          "bias": [
+            0,
+            -3,
+            0,
+            -3,
+            0,
+            -2
+          ],
+          "loss32768": 657726884
+        },
+        "joint": {
+          "mode": "machine",
+          "states": 2,
+          "ops": [
+            5,
+            0,
+            6
+          ],
+          "bias": [
+            0,
+            0,
+            0,
+            -4,
+            -1,
+            -3
+          ],
+          "loss32768": 657640655
+        }
+      },
+      "snapshot": [
+        {
+          "mode": "pair",
+          "states": 4,
+          "pair": [
+            0,
+            1
+          ],
+          "bias": [
+            0,
+            0,
+            8,
+            -3,
+            -3,
+            0,
+            3,
+            -3,
+            0,
+            0,
+            -16,
+            -2
+          ],
+          "loss32768": 657523067
+        },
+        {
+          "mode": "pair",
+          "states": 4,
+          "pair": [
+            0,
+            2
+          ],
+          "bias": [
+            1,
+            -1,
+            16,
+            3,
+            -3,
+            -1,
+            -15,
+            3,
+            -12,
+            -2,
+            -16,
+            -3
+          ],
+          "loss32768": 657752847
+        },
+        {
+          "mode": "pair",
+          "states": 4,
+          "pair": [
+            1,
+            2
+          ],
+          "bias": [
+            0,
+            -1,
+            7,
+            10,
+            0,
+            -2,
+            6,
+            -13,
+            0,
+            -2,
+            0,
+            -3
+          ],
+          "loss32768": 657709073
+        }
+      ],
+      "compressed": [
+        {
+          "mode": "machine",
+          "states": 2,
+          "ops": [
+            5,
+            1,
+            0
+          ],
+          "bias": [
+            0,
+            -3,
+            0,
+            -3,
+            0,
+            -2
+          ],
+          "loss32768": 657726884
+        },
+        {
+          "mode": "machine",
+          "states": 2,
+          "ops": [
+            5,
+            0,
+            6
+          ],
+          "bias": [
+            0,
+            0,
+            0,
+            -4,
+            -1,
+            -3
+          ],
+          "loss32768": 657640655
+        },
+        {
+          "mode": "machine",
+          "states": 2,
+          "ops": [
+            0,
+            3,
+            4
+          ],
+          "bias": [
+            1,
+            -1,
+            0,
+            -2,
+            -2,
+            -2
+          ],
+          "loss32768": 657716801
+        }
+      ],
+      "candidates": 127,
+      "fitting_count": 32768
+    },
+    "locked_hash": "411f4f09bc7d6e8195f7ccb6d84911ae49f87b237f8d562cfaf487726e4015f5",
+    "streams": [
+      {
+        "key": "RaceHorsesC_s128_q32/0",
+        "events": 488199,
+        "ev": "3f3654958d395c017e81281ffe3f6985ab467e3b427443cdba8e287b9223829c",
+        "rbsp": "104606674bd8e0f3b164825b88f553e7a7a08469b77956288f6d6d2b407c0f0a",
+        "entry_counts": [
+          4578,
+          100226
+        ],
+        "current": {
+          "targets": 275555,
+          "group_counts": [
+            147777,
+            104804,
+            22974
+          ],
+          "changed": 0,
+          "model": 148521.2620868,
+          "class_costs": [
+            76129.5058417,
+            56436.7253778,
+            15955.0308674
+          ],
+          "interval": 319932.9943534,
+          "k": 319932,
+          "pre_stop_width": 502,
+          "rbsp_bits": 319936,
+          "output_hash": "104606674bd8e0f3b164825b88f553e7a7a08469b77956288f6d6d2b407c0f0a"
+        },
+        "calibration": {
+          "targets": 275555,
+          "group_counts": [
+            147777,
+            104804,
+            22974
+          ],
+          "changed": 118199,
+          "model": 148397.6090606,
+          "class_costs": [
+            76129.5058417,
+            56412.2399773,
+            15855.8632417
+          ],
+          "interval": 319806.9943534,
+          "k": 319806,
+          "pre_stop_width": 432,
+          "rbsp_bits": 319808,
+          "output_hash": "f7153e210887b2debfcd3e3d4d8a0f3f7e87be40be7b30bc02d98f34d226d075"
+        },
+        "entry": {
+          "targets": 275555,
+          "group_counts": [
+            147777,
+            104804,
+            22974
+          ],
+          "changed": 118199,
+          "model": 148397.9407473,
+          "class_costs": [
+            76129.5058417,
+            56412.571664,
+            15855.8632417
+          ],
+          "interval": 319804.9943534,
+          "k": 319804,
+          "pre_stop_width": 426,
+          "rbsp_bits": 319808,
+          "output_hash": "b0937ca088d20b87f8d985cc869871b4cab815af1168b9012d84b226dfd22e5f"
+        },
+        "snapshot": {
+          "targets": 275555,
+          "group_counts": [
+            147777,
+            104804,
+            22974
+          ],
+          "changed": 52396,
+          "model": 148428.3784802,
+          "class_costs": [
+            76157.2064533,
+            56414.4895844,
+            15856.6824427
+          ],
+          "interval": 319835.9943534,
+          "k": 319835,
+          "pre_stop_width": 328,
+          "rbsp_bits": 319840,
+          "output_hash": "7e6dc12f356f1376d80c06db07826d9193a62cf7b242852b5fd0b7f7f35a6ba7"
+        },
+        "single": {
+          "targets": 275555,
+          "group_counts": [
+            147777,
+            104804,
+            22974
+          ],
+          "changed": 121054,
+          "model": 148409.636694,
+          "class_costs": [
+            76142.8196564,
+            56427.7615731,
+            15839.0554646
+          ],
+          "interval": 319820.9943534,
+          "k": 319820,
+          "pre_stop_width": 282,
+          "rbsp_bits": 319824,
+          "output_hash": "c37872b8b2c15c2021c42721750b4737f59003646d4fdab9fe50bd8e741c229c"
+        },
+        "affine": {
+          "targets": 275555,
+          "group_counts": [
+            147777,
+            104804,
+            22974
+          ],
+          "changed": 167440,
+          "model": 148421.6288708,
+          "class_costs": [
+            76173.2457931,
+            56401.4061583,
+            15846.9769195
+          ],
+          "interval": 319828.9943534,
+          "k": 319828,
+          "pre_stop_width": 384,
+          "rbsp_bits": 319832,
+          "output_hash": "a4dd4a7a3f5231c5ee1ea057f26a32fcfb5d0d1e46bf4ed04242fd38cad44bd6"
+        },
+        "separated": {
+          "targets": 275555,
+          "group_counts": [
+            147777,
+            104804,
+            22974
+          ],
+          "changed": 44645,
+          "model": 148420.4955723,
+          "class_costs": [
+            76144.3267797,
+            56420.3055509,
+            15855.8632417
+          ],
+          "interval": 319834.9943534,
+          "k": 319834,
+          "pre_stop_width": 257,
+          "rbsp_bits": 319840,
+          "output_hash": "59409f3c17a63dfc30497234bc7ec5c499e53dfb24f7eefed85f3587073d5045"
+        },
+        "joint": {
+          "targets": 275555,
+          "group_counts": [
+            147777,
+            104804,
+            22974
+          ],
+          "changed": 33337,
+          "model": 148408.6601196,
+          "class_costs": [
+            76129.5058417,
+            56431.1262018,
+            15848.0280762
+          ],
+          "interval": 319823.9943534,
+          "k": 319823,
+          "pre_stop_width": 446,
+          "rbsp_bits": 319832,
+          "output_hash": "c58b769023d8d329f2c0c8d3719fe414f97dd419e31dfc41475ff52feb8c5835"
+        }
+      },
+      {
+        "key": "FourPeople_s352_q32/0",
+        "events": 240536,
+        "ev": "c305adf502c73e61c5a315714afee2dc61956b4944a618cc77c82ad79fc2346d",
+        "rbsp": "1b6f67ebba64b19c3afa42ac719ce5705185eb38eb468cd0d4d3ae4624bee249",
+        "entry_counts": [
+          5145,
+          26656
+        ],
+        "current": {
+          "targets": 89245,
+          "group_counts": [
+            39989,
+            31801,
+            17455
+          ],
+          "changed": 0,
+          "model": 55549.4446575,
+          "class_costs": [
+            19937.5289158,
+            20845.5505434,
+            14766.3651983
+          ],
+          "interval": 173996.9943534,
+          "k": 173996,
+          "pre_stop_width": 258,
+          "rbsp_bits": 174000,
+          "output_hash": "1b6f67ebba64b19c3afa42ac719ce5705185eb38eb468cd0d4d3ae4624bee249"
+        },
+        "calibration": {
+          "targets": 89245,
+          "group_counts": [
+            39989,
+            31801,
+            17455
+          ],
+          "changed": 45737,
+          "model": 55585.7857311,
+          "class_costs": [
+            19937.5289158,
+            20857.0353617,
+            14791.2214536
+          ],
+          "interval": 174033.9943534,
+          "k": 174033,
+          "pre_stop_width": 267,
+          "rbsp_bits": 174040,
+          "output_hash": "b2169cdb7e7f2ba0d0e669080559262b34514275f1b546bb419da66188ab6b55"
+        },
+        "entry": {
+          "targets": 89245,
+          "group_counts": [
+            39989,
+            31801,
+            17455
+          ],
+          "changed": 45737,
+          "model": 55588.3801602,
+          "class_costs": [
+            19937.5289158,
+            20859.6297908,
+            14791.2214536
+          ],
+          "interval": 174035.9943534,
+          "k": 174035,
+          "pre_stop_width": 267,
+          "rbsp_bits": 174040,
+          "output_hash": "a564d4ffe4bc4453e2bc7dea6cbc9f4db8bae6022f1897f882cef03756027533"
+        },
+        "snapshot": {
+          "targets": 89245,
+          "group_counts": [
+            39989,
+            31801,
+            17455
+          ],
+          "changed": 31877,
+          "model": 55602.1607302,
+          "class_costs": [
+            19951.4020405,
+            20858.2972899,
+            14792.4613997
+          ],
+          "interval": 174046.9943534,
+          "k": 174046,
+          "pre_stop_width": 432,
+          "rbsp_bits": 174048,
+          "output_hash": "d4eaabbfdf1c77247e210ad299b65b1b950c177e80cefb8c67f420c6b48782b5"
+        },
+        "single": {
+          "targets": 89245,
+          "group_counts": [
+            39989,
+            31801,
+            17455
+          ],
+          "changed": 45555,
+          "model": 55604.1680712,
+          "class_costs": [
+            19936.7759453,
+            20866.0611641,
+            14801.3309619
+          ],
+          "interval": 174051.9943534,
+          "k": 174051,
+          "pre_stop_width": 345,
+          "rbsp_bits": 174056,
+          "output_hash": "4510de75a3a11329248b017cc1595d9ac2f6e47e5ff2889d59939a8536f7c76b"
+        },
+        "affine": {
+          "targets": 89245,
+          "group_counts": [
+            39989,
+            31801,
+            17455
+          ],
+          "changed": 57357,
+          "model": 55617.5335487,
+          "class_costs": [
+            19947.0179472,
+            20859.134337,
+            14811.3812646
+          ],
+          "interval": 174063.9943534,
+          "k": 174063,
+          "pre_stop_width": 338,
+          "rbsp_bits": 174072,
+          "output_hash": "1d0f5fa18fe0efe6a962ea4567dd6a527aa9b5755a4f3e4e9dda451e5981f786"
+        },
+        "separated": {
+          "targets": 89245,
+          "group_counts": [
+            39989,
+            31801,
+            17455
+          ],
+          "changed": 28833,
+          "model": 55594.2444585,
+          "class_costs": [
+            19944.3034505,
+            20858.7195544,
+            14791.2214536
+          ],
+          "interval": 174038.9943534,
+          "k": 174038,
+          "pre_stop_width": 338,
+          "rbsp_bits": 174040,
+          "output_hash": "d1c7d8ff82734ddd5a659f6474c9127c06da722bd1b38a1cf1968a0ec5102c11"
+        },
+        "joint": {
+          "targets": 89245,
+          "group_counts": [
+            39989,
+            31801,
+            17455
+          ],
+          "changed": 27256,
+          "model": 55603.8042105,
+          "class_costs": [
+            19937.5289158,
+            20865.4927044,
+            14800.7825903
+          ],
+          "interval": 174051.9943534,
+          "k": 174051,
+          "pre_stop_width": 321,
+          "rbsp_bits": 174056,
+          "output_hash": "292f12929a7c762e637638269461108744b5766bc29b3181d1cddff1d4a51273"
+        }
+      }
+    ]
+  },
+  "plan_sha256": "35ddfdf54c7c4a3371435908079f05b1f414aaf168282c03bef6ad3f119c3692"
+}
