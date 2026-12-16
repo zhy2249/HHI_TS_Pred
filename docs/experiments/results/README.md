@@ -18,6 +18,10 @@ CSV 的空字段和 Markdown 的“—”均为缺失/不可计算，不是零�
 CSV 主来源按 catalog 精确指定文件，行号保留为 CSV!B行:E行；不会据此声称存在独立的工作簿 Reference 核对。
 这里只核验表内数值、指定 Current Reference 和可用配套 CSV；不认证服务器宏、帧范围或解码 hash。
 
+## 2026-12-16 · E85-ClassB-1 短窗
+
+[身份与来源](atg_e85_classb_20261216/README.md) · [原方法](atg_e85_classb_20261216/points.csv) · [T 和 M](atg_e85_classb_20261216/cp3_points.csv) · [BQTerrace](atg_e85_classb_20261216/bqterrace.csv) · [CP3 计时](atg_e85_classb_20261216/time3/points.csv)。Class B 两片各三帧四点，另含第三片名一个 QP。实际编码和固定路径重写分别登记。
+
 ## 2026-12-16 · ATG-E8.5 固定决策的新码流
 
 [来源与口径](atg_e85_20261216/README.md) · [原生三帧](atg_e85_20261216/main_points.csv) · [保留位置](atg_e85_20261216/hold_points.csv) · [长窗](atg_e85_20261216/history_points.csv) · [跨位置](atg_e85_20261216/transfer_points.csv) · [补充组](atg_e85_20261216/supplement_points.csv) · [程序和数据指纹](atg_e85_20261216/catalog.json)

@@ -1,0 +1,160 @@
+{
+  "test": "E85-ClassB-1",
+  "branch": "codex/atg-e85-model",
+  "input_commit": "d340d89b7665dadbceabe927fce9174ed7c787fd",
+  "jobs": [
+    [
+      "lowdelay_Cactus_s96_f3_q22",
+      0
+    ],
+    [
+      "lowdelay_BasketballDrive_s192_f3_q22",
+      0
+    ],
+    [
+      "lowdelay_Cactus_s96_f3_q27",
+      0
+    ],
+    [
+      "lowdelay_BasketballDrive_s192_f3_q27",
+      0
+    ],
+    [
+      "lowdelay_Cactus_s96_f3_q32",
+      0
+    ],
+    [
+      "lowdelay_BasketballDrive_s192_f3_q32",
+      0
+    ],
+    [
+      "lowdelay_Cactus_s96_f3_q37",
+      0
+    ],
+    [
+      "lowdelay_BasketballDrive_s192_f3_q37",
+      0
+    ],
+    [
+      "lowdelay_Cactus_s96_f3_q37",
+      8
+    ]
+  ],
+  "methods": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    8,
+    9
+  ],
+  "primary": "H",
+  "reference": "Current",
+  "secondary": "E8.2",
+  "ce": "main and hold three frames",
+  "gate": "within 0.10 pp of three-frame CE on Current and 0.05 pp on E8.2 or better; look at individual titles; no tuning if already met",
+  "claims": "short development windows only",
+  "compiled": {
+    "CP1": {
+      "Encoder": "c420819636f159bb364ea74caf7abb4600245efbad0565c19706ae08a16ee800",
+      "Decoder": "d8de285e782525d2624c24359f3b3070698229769e86afb99bd23d19c7ca3b27"
+    },
+    "cold": {
+      "Encoder": "75f05acbe73a9099a61495e932281a21fa9ce5a92ec9713b18ca6c6927094dfd",
+      "Decoder": "df4a491e05dcc731778364c7f5df41b4860fb4234c2b07fe2e2c8a1e62709afb"
+    },
+    "off": {
+      "Encoder": "a684b5e638cd1681380b65b6c0808e65f41b03757cdeeb2e53388a919f194238",
+      "Decoder": "27d3b9be926457206b63a782b06bf8c2a19d9c67db4da0d96c49e739f210e101"
+    },
+    "H-default": {
+      "Encoder": "1935bd2324717d3c8e9e47b04e62cc648f1b7b299f66e772c187993016dce008",
+      "Decoder": "efb3829d27ea5c9dfdbbc5cd03de0ac7b35d5ee28031b50a3c4bc611c39b2710"
+    },
+    "CP2": {
+      "Encoder": "a3a8f0edc1252e0ffb9df1d5667602f2e5a57491a7a2cffab3b90b7623092b25",
+      "Decoder": "469164b2ea57ba5f1516c5dd6657cac046d6ec1814155a638db988740f781244"
+    }
+  },
+  "decoder_anchors": {
+    "Current": "6eda88856ca8c96f42baeb1a268393de579ae8a6d0f10e0a9dd792f1e8ab1055",
+    "E4.1": "6eda88856ca8c96f42baeb1a268393de579ae8a6d0f10e0a9dd792f1e8ab1055",
+    "E8.2": "6eda88856ca8c96f42baeb1a268393de579ae8a6d0f10e0a9dd792f1e8ab1055",
+    "J1": "69dde99d9f05a975b4462778528af23145389def7c0a63a5562a06c5f20b0cb6",
+    "F2": "38c7589a82f9b07836a45fcf62d22e6b5721754df86315af65202c3a4ab3e102"
+  },
+  "build_cp1": "752aaa8ed6e3af42707e141d17df0d8f161bfda7e3bafdaa2f8dfe9791ff34d7",
+  "build_cp2": "384d152a8800ee814f986181e7831ca98fe90b35395934d63b62a869fd140e84",
+  "source_config": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+  "observer": "b28e2cba1cdffa56b5bcbf82914ef0c23247e1fa1a277e5a401d61ad87d30c1f",
+  "price": "4876dc7ac2614bcfdbc15d2905b3057f4d6c1f8ceded02f3c135d607819cfd9a",
+  "archive": {
+    "receipt": "a9d2d6be54efa9491f02b428ab6bb39d9b8e1d04b373c03d940885986e387fb0",
+    "stream": "b90c0b447d6344ce15171477b0a744b7842ff5eba22ecc7fb9f46d95ba32d16b",
+    "log": "f22502c21737d792cd38cc3a4deb7c075f2a75ae64b6235a52cb6c7959f7ce73"
+  },
+  "cases": "365eda152175460173162a9fcccbe19e8a089b64adb33a799929affb2d24fd88",
+  "verification": "all 7 paths independently decoded by SPS and checked against Current full reconstruction + per-frame MD5",
+  "tools": {
+    "guard.py": "9b52bef1183eefd74e6fbc9b9fd45648dc9bccc7b31119d7734426b8363625fb",
+    "evaluate.py": "0ba9afeefa5adfcb5ce4922f5a9871b9be6b8e646274c50851c68066de00e33d",
+    "audit.py": "f56aa06f980b88acb50efde966d35bfa3edb20bbabd3b23ba6a2dc38759fab55",
+    "clock_classb.py": "494ffdbfd9e5788e0d36e92c12c982261fcd1247ae91851478d7b2d00bee0fcc",
+    "start.py": "57914307bc9a0759eb761229f748b898fa2e969c9ebcd88d023341cfbc8d6f53",
+    "encode.py": "9f35ab92ab7874ee9fd6f76ff23a199261e1384d8d9396cb7bc241dd8f1b89d2",
+    "collect_classb.py": "777307c098ab519c21e1dfebebe72cdc06a4baa30647db1ebc1540338ddec662"
+  },
+  "build_cp3": "ebed01cc4a708ddbf23bf2025a581d5949f8dbaea67f2650960ba86ff7406836",
+  "cp3": {
+    "EncoderApp": "6731fa38776035a5dfb6a7c0060f8ff12fd41be73ba1ad30471430150ecd6750",
+    "DecoderApp": "df696f9ded1e70590ba83997ad9dce9aba39a9403d81178e7fbee2d685b145e6",
+    "DecoderAnalyserApp": "bb50976dff326d06788438f5bf45221604ef440cc36d6e12fae346f5277b9b3d"
+  },
+  "methods_cp3": {
+    "T": {
+      "profile": 4,
+      "mode": 10,
+      "sps": "0xe854"
+    },
+    "M": {
+      "profile": 5,
+      "mode": 11,
+      "sps": "0xe855"
+    }
+  },
+  "test3": "lowdelay_BQTerrace_s256_f3_q37",
+  "new_encoder_modes": [
+    0,
+    10,
+    11
+  ],
+  "sources": {
+    "AtgPath.h": "bc2652a50858643157a500d013e71ec0cbd86ac39005828e1dc1f9105972228f",
+    "Atg85.h": "bf1bd93101e04a08c301b0f5e5dbc6d2a741ac7784e7aceedde4dce15634818c",
+    "Atg85Config.h": "3caf66ff8b8c2c74eae01f24b40ad66bdda3b1bca71f1d47fa206750b47cdff9"
+  },
+  "cases3": "090a70c5d7f971dc41610f66da0d79e77cbe203abf8e366794ea3b0af2e0d8a2",
+  "original_ce": {
+    "main": [
+      "RaceHorsesC 224",
+      "FourPeople 512"
+    ],
+    "hold": [
+      "RaceHorsesC 160",
+      "FourPeople 448"
+    ]
+  },
+  "comparison": "no extra shared optimizations, LB_HIGH 3 frames / step 1, 6-1-1, mean of two titles",
+  "notes": "Class B Cactus and BasketballDrive both development. CE-only table fitting, additional diagnosis on Cactus. BQTerrace held out single point.",
+  "candidate_tools": {
+    "mkcp3.py": "c6371ea18a61b725d930b4a2313077173c1b93ac1e87c9579941ce7a74fc65aa",
+    "residual.txt": "e416cea50932c7d6c2389f08985d2276604c08bc17e89b110f821894eed59fb2",
+    "response.cpp": "f1379fbfcdbc9f418f73a6e64e9e6e1acd804ad7874cc4018adfbee29769599f",
+    "refine.cpp": "fed2eece48ad3d9b32eaa58037b759d1c7247b317e49d9439c4f15407785069f",
+    "tilt.spec": "0572be85e759a409e55ae96b3d86c7e184eb955d2196a502fc9da05118e5b18c",
+    "measure3.py": "813ba8c0ffa912d0e6fbdc7a1d57c398995b1490eece19fed636c9c52c66bd14",
+    "finish3.py": "084da70a607dbf57f3ddb2db5ffbc133e96b8793a14c019334225109ad4c6600",
+    "audit_release.py": "179f51bd3312e37b9f8201befd4150b36db2540d5c776771af195ecb067e5e37"
+  }
+}

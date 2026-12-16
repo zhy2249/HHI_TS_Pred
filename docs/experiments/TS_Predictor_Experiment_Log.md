@@ -6,6 +6,14 @@
 仅数值查询见 [实验结果台账](TS_Predictor_Results_Ledger.md) 和 [逐序列/逐 QP 明细](results/README.md)：记录码率、PSNR 与 BD-rate，不含分析。
 本文件继续记录实验过程、来源核验、分析与决策；收到新结果时同步更新结果台账。
 
+## 2026-12-16 · E85-ClassB-1　短窗与微调
+
+[结论](atg_e85/09_classb.md) · [模型和适用边界](atg_e85/10_cp3.md) · [原生核验及开关](atg_e85/11_classb_validation.md) · [结果来源](results/atg_e85_classb_20261216/README.md)
+
+新编码 Cactus 96、BasketballDrive 192 三帧四点 Current，保留 E8.5 的原有搜索和重建。H 对 Current 为 −0.77328%，与原 C/E 主测 H 相差 0.13490 个百分点。相对 E8.2 的直接增量仍有 −0.29793%。低 QP 集中出现修正方向过强的问题。以 S 为基础按语法族在线收缩，T 和 M 对 Current 为 −0.81859%、−0.83548%。M 再用原 C/E 拟合小表。在同版 M 上，Class B 与 C/E 主测仍相差 0.11500 个百分点。
+
+两条主测的 T、M 均为固定路径重写及原生解码。版本冻结后以 BQTerrace 256 三帧 QP37 做 Current、T、M 原生对比，重建一致且与整数重写逐字节相同。M 单点对 Current 为 −1.09268%。CP3 同轮解码四点 M 为 104.40%，同轮 H 为 103.59%，M 在 QP22 最高 106.04%。推荐压缩优先时评估 M，保留原 H 作开销对照。未经正式全帧验证。
+
 ## 2026-12-16 · ATG-E8.5 低复杂度预测模型
 
 [设计与结论](atg_e85/README.md) · [状态和码长](atg_e85/03_proof.md) · [语法归因](atg_e85/05_attribution.md) · [补充方案](atg_e85/06_extension.md) · [时间与局限](atg_e85/07_time.md) · [交接单](atg_e85/08_delivery.md) · [逐点结果](results/atg_e85_20261216/README.md)

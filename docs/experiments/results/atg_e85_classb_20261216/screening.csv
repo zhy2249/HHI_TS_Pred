@@ -1,0 +1,4 @@
+probe,scope,ce_payload_bits,b_vs_current_611_pct,n
+S,offline,4295240,-0.7811103670841628,8
+core,offline,4294808,-0.7888145362552546,8
+wide,offline,4294816,-0.7895575312847238,8

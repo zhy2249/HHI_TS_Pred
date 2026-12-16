@@ -1,0 +1,30 @@
+{
+  "cpu": [
+    10
+  ],
+  "cycles": 5,
+  "scope": "pilot",
+  "revision": "mixed",
+  "inputs": "090a70c5d7f971dc41610f66da0d79e77cbe203abf8e366794ea3b0af2e0d8a2",
+  "hashes": {
+    "Current": "6eda88856ca8c96f42baeb1a268393de579ae8a6d0f10e0a9dd792f1e8ab1055",
+    "F2": "38c7589a82f9b07836a45fcf62d22e6b5721754df86315af65202c3a4ab3e102",
+    "E85-H": "d8de285e782525d2624c24359f3b3070698229769e86afb99bd23d19c7ca3b27",
+    "E85-T": "df696f9ded1e70590ba83997ad9dce9aba39a9403d81178e7fbee2d685b145e6",
+    "E85-M": "df696f9ded1e70590ba83997ad9dce9aba39a9403d81178e7fbee2d685b145e6"
+  },
+  "mode": {
+    "Current": 0,
+    "F2": 5,
+    "E85-H": 8,
+    "E85-T": 10,
+    "E85-M": 11
+  },
+  "compiled": {
+    "Current": "E8.2",
+    "F2": "E8.4",
+    "E85-H": "CP1",
+    "E85-T": "CP3",
+    "E85-M": "CP3"
+  }
+}

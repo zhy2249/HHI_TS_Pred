@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [E85-ClassB-1　Class B 三帧验证及 CP3 微调（2026-12-16）](atg_e85/09_classb.md) · [原理](atg_e85/10_cp3.md) · [程序与交接](atg_e85/11_classb_validation.md) · [明细](results/atg_e85_classb_20261216/README.md)
+
 - [ATG-E8.5　低复杂度跨语法概率预测（2026-12-16）](atg_e85/README.md) · [原生码率](atg_e85/04_rates.md) · [逐组消融](atg_e85/05_attribution.md) · [解码时间](atg_e85/07_time.md) · [版本与交接](atg_e85/08_delivery.md) · [数值与来源](results/atg_e85_20261216/README.md)
 
 - [ATG-E8.4　E8.3-F 的等价解码加速（2026-12-16）](atg_e84/README.md) · [CPU 时间](atg_e84/01_time.md) · [等价证明](atg_e84/02_mechanism.md) · [筛选过程](atg_e84/03_research.md) · [构建与回退](atg_e84/04_delivery.md) · [逐次数据](results/atg_e84_20261216/README.md)
