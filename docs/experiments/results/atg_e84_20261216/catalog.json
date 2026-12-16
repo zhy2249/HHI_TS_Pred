@@ -1,0 +1,42 @@
+{
+  "parent": "037c678ff287d3ec74c110ec9a036696e9256a97",
+  "programs": {
+    "Current": "6eda88856ca8c96f42baeb1a268393de579ae8a6d0f10e0a9dd792f1e8ab1055",
+    "J1": "69dde99d9f05a975b4462778528af23145389def7c0a63a5562a06c5f20b0cb6",
+    "OffF": "38c7589a82f9b07836a45fcf62d22e6b5721754df86315af65202c3a4ab3e102",
+    "OldCurrent": "69dde99d9f05a975b4462778528af23145389def7c0a63a5562a06c5f20b0cb6",
+    "F2": "38c7589a82f9b07836a45fcf62d22e6b5721754df86315af65202c3a4ab3e102",
+    "SelfCurrent": "38c7589a82f9b07836a45fcf62d22e6b5721754df86315af65202c3a4ab3e102",
+    "Solo": "8e8e3869438c53568afed25cdd4f43d83dcf5129fb1b923c7b3e9be1ecd07524"
+  },
+  "inputs": {
+    "source/Lib/CommonLib/Atg84.h": "89f6e32fa8806e8e7b06c45487cb4917909cce107ef6068012f07f48d7c6505c",
+    "source/Lib/CommonLib/Atg84Control.h": "0d839e4a52520ba99a657e50bc0f18f543105f16dc817a5b91fd87f72dacad63",
+    "source/Lib/DecoderLib/BinDecoder.cpp": "7ad048fa46ce562b2b6efbc50dc3cf60354d931e395765779a60efbed1481791",
+    "source/Lib/DecoderLib/BinDecoder.h": "87c9bf9b37c397966ea9dbc80a422cc5df1cd9b2a05d34eb6fca4431f7162bda",
+    "source/Lib/DecoderLib/VLCReader.cpp": "6a7ca1138a1ad67c0cf56ea5715f97359dec7915fd3fddc1d843b541a87ae8ca",
+    "source/App/DecoderApp/decmain.cpp": "9f7a668c3749000d60d4b9ce02319ff58b76a229b47a1005c7361ad1563cc3bc",
+    "source/Lib/CommonLib/Atg83Direct.h": "1f197334f286718044137aa8c3388929a3f531c5bd57e8b22f8563e60fb7d9c1",
+    "source/Lib/CommonLib/Atg82.h": "f258b1abd55290679304b4f5d28d223af86928aab64660c61e20e441397d1195",
+    "source/Lib/CommonLib/AtgE4Table.inc": "0010de20de7feda5177b883c8e20e37cb98ec7ac080b8578897a7823f5be7a87",
+    "source/Lib/CommonLib/CodingStructure.cpp": "3ff5505cf3d1cdd8e7859d8bf95f0201a11e2f721579c4d931e508cbe3395b9b",
+    "source/Lib/CommonLib/SampleAdaptiveOffset.cpp": "0ab8afe56db232c20bce859941053125ddf783f4f11398076e798303f36e699e",
+    "source/Lib/CommonLib/x86/AdaptiveLoopFilterEcmX86.h": "242b5443c196c9a5c4511c9136e36020137eb572c9d4cba6b8b4b18618173ad3",
+    "scripts/atg_e84/fit_counts.csv": "b771a3892e2ad02a7e82d14d53cf63f66d1146391477b8f6d0fd724e345087d5",
+    "cfg/encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e"
+  },
+  "manifest": "5d4e95e4c8bef3842f77ab03595cf0d246c641d9b4afbb682c34086cbfab91cb",
+  "streams": "4a6112a6761b5263c9c738867132c8b87c83dba99576896135e424a739f6f99a",
+  "common_kernels": false,
+  "machine": "WSL2 x86-64 Intel Core i7-12700KF",
+  "target": "GCC 11.4.0 Release LTO off AVX2, CPU 10",
+  "count_checks": 2085888,
+  "stages": [
+    "main",
+    "history",
+    "extra",
+    "confirmation/all32",
+    "confirmation/main"
+  ],
+  "source_selection": "fit 13 x 2 pictures. No timing content in fitting. Eight main points reused for screening. Four extra CPU cases held out until F2."
+}

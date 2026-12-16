@@ -1,0 +1,27 @@
+{
+  "cpu": [
+    10
+  ],
+  "scope": "all32",
+  "cycles": 4,
+  "study": "joint",
+  "hashes": {
+    "Current": "6eda88856ca8c96f42baeb1a268393de579ae8a6d0f10e0a9dd792f1e8ab1055",
+    "J1": "69dde99d9f05a975b4462778528af23145389def7c0a63a5562a06c5f20b0cb6",
+    "F2": "38c7589a82f9b07836a45fcf62d22e6b5721754df86315af65202c3a4ab3e102",
+    "SelfCurrent": "38c7589a82f9b07836a45fcf62d22e6b5721754df86315af65202c3a4ab3e102"
+  },
+  "mask": {
+    "Current": null,
+    "J1": null,
+    "F2": null,
+    "SelfCurrent": null
+  },
+  "profile": {
+    "Current": 0,
+    "J1": 5,
+    "F2": 5,
+    "SelfCurrent": 0
+  },
+  "data": "4a6112a6761b5263c9c738867132c8b87c83dba99576896135e424a739f6f99a"
+}

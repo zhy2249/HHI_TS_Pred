@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [ATG-E8.4　E8.3-F 的等价解码加速（2026-12-16）](atg_e84/README.md) · [CPU 时间](atg_e84/01_time.md) · [等价证明](atg_e84/02_mechanism.md) · [筛选过程](atg_e84/03_research.md) · [构建与回退](atg_e84/04_delivery.md) · [逐次数据](results/atg_e84_20261216/README.md)
+
 - [ATG-E8.3　接触边的频率覆盖与跨语法预测（2026-12-16）](atg_e83/README.md) · [码率与时间](atg_e83/01_summary.md) · [边界测度](atg_e83/02_model.md) · [整数校准](atg_e83/03_calibration.md) · [消融](atg_e83/04_evidence.md) · [构建与交接](atg_e83/05_delivery.md) · [数据](results/atg_e83_20261216/README.md)
 
 - [ATG-E8.2　E8.1 原码流解码时间优化（2026-12-15）](atg_e82/README.md) · [主结果](atg_e82/01_result.md) · [热点与等价性](atg_e82/02_engine.md) · [公共初始化对照](atg_e82/03_shared.md) · [构建复核与交接](atg_e82/04_delivery.md) · [逐点计时](results/atg_e82_20261215/README.md)

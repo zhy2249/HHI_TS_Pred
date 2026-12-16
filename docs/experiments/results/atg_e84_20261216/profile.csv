@@ -1,0 +1,866 @@
+method,symbol,n,pct
+Current,"void simdFilter9x9BlkExtDbResi<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, UnitBuf<short> const&, AreaBuf<short const> const&, AreaBuf<short const> const&, UnitBuf<short const> const&, Area const&, Area const&, CompID, signed char const*, short const*, short const*, ClpRng const&, AdaptiveLoopFilter::EnumBasedBufArray<AdaptiveLoopFilter::LineAccessAreaStorage<short>, AdaptiveLoopFilterEcm::FixFiltIdx, (AdaptiveLoopFilterEcm::FixFiltIdx)0, (AdaptiveLoopFilterEcm::FixFiltIdx)1> const&, AdaptiveLoopFilter::EnumBasedBufArray<AdaptiveLoopFilter::LineAccessAreaStorage<short>, AdaptiveLoopFilterEcm::FixFiltIdx, (AdaptiveLoopFilterEcm::FixFiltIdx)0, (AdaptiveLoopFilterEcm::FixFiltIdx)1> const&, AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, bool, AdaptiveLoopFilterEcm::FixFiltSetCand)",351,7.7535
+Current,outside,334,7.378
+Current,"void simdFixFilter9x9Db9Blk<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AreaBuf<short const> const&, AreaBuf<short const> const&, Area const&, AdaptiveLoopFilter::LineAccessAreaStorage<short>&, Area const&, int, unsigned int, ClpRng const&, std::array<short, 4ul> const&)",227,5.0144
+Current,"SampleAdaptiveOffset::offsetBlockCcSaoNoClipEdge(CompID, ChromaFormat, int, ClpRng const&, unsigned short, unsigned short, unsigned short, unsigned short, unsigned short, short const*, short const*, short const*, short const*, short*, long, long, long, long, int, int, bool, bool, bool, bool, bool, bool, bool, bool)",169,3.7332
+Current,"void simdFixFilter13x13Db9Blk<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AreaBuf<short const> const&, AreaBuf<short const> const&, AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, Area const&, AdaptiveLoopFilter::LineAccessAreaStorage<short>&, Area const&, int, unsigned int, ClpRng const&, std::array<short, 4ul> const&)",156,3.446
+Current,"MD5Transform(unsigned int*, unsigned int const*)",142,3.1367
+Current,"void simdFilterResi9x9Db9Blk<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AreaBuf<short const> const&, Area const&, Area const&, AdaptiveLoopFilter::LineAccessAreaStorage<short>&, int, unsigned int, short const (&) [7168], ClpRng const&, std::array<short, 4ul> const&)",94,2.0764
+Current,TBinDecoder<BinProbModel_Std>::decodeBin(unsigned int),86,1.8997
+Current,"simdFixFilter13x13Db9Blk<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AreaBuf<short const> const&, AreaBuf<short const> const&, AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, Area const&, AdaptiveLoopFilter::LineAccessAreaStorage<short>&, Area const&, int, unsigned int, ClpRng const&, std::array<short, 4ul> const&)::{lambda(int, short const*, short const*, short const*, short const*)#1}::operator()(int, short const*, short const*, short const*, short const*) const",79,1.7451
+Current,"void simdInvNsptNxN<(X86_VEXT)4>(int*, int*, unsigned int, unsigned int, unsigned int, int, int, int, int, int)",77,1.7009
+Current,"void simdCalcClassGradBasedFixedFilt<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short>&, Area const&, Area const&, AdaptiveLoopFilterEcm::ClsWndwSize, int, AdaptiveLoopFilter::LaplacianBuf<unsigned int, 144ul, 133ul, AdaptiveLoopFilterEcm::Direction> const&)",70,1.5463
+Current,"InterPrediction::xPredInterBlk(CompID, CodingUnit const&, Picture const*, Mv const&, UnitBuf<short>&, bool, ClpRng const&, bool, bool, RefPicList, ScalingRatio)",62,1.3696
+Current,SEIFilmGrainSynthesizer::dataBaseGen(),59,1.3033
+Current,"IntraPrediction::buildHistogram(short const*, int, unsigned int, unsigned int, int*, bool, bool)",57,1.2591
+Current,"void simdGaussFiltering<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short>&, AreaBuf<short const> const&, Area const&, Area const&, ClpRng const&, std::array<short, 4ul> const&)",49,1.0824
+Current,CodingStructure::setSplitPred(),49,1.0824
+Current,"AreaBuf<short>::rspSignal(std::vector<short, std::allocator<short> > const&)",46,1.0161
+Current,"void simdFilter<(X86_VEXT)4, 6, false, true, false, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",46,1.0161
+Current,"DQIntern::Quantizer::dequantBlock(TransformUnit const&, CompID, QpParam const&, AreaBuf<int>&, bool, int*, unsigned long) const",41,0.9057
+Current,"CodingStructure::getCU(Position const&, ChannelType) const [clone .localalias]",40,0.8836
+Current,"CodingStructure::getTU(Position const&, ChannelType) const [clone .localalias]",38,0.8394
+Current,"TrQuant::xCalcSignPredCosts(TransformUnit&, CompID, std::vector<Position, std::allocator<Position> > const&, std::vector<short, std::allocator<short> > const*)",38,0.8394
+Current,"void simdInterpolateHorM4_12tap<(X86_VEXT)4, 12, false>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .constprop.0]",35,0.7731
+Current,"void simdFilter<(X86_VEXT)4, 12, false, true, false, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",34,0.751
+Current,"InterPrediction::xPredInterBi(CodingUnit&, UnitBuf<short>&, bool, bool, UnitBuf<short>*)",33,0.729
+Current,"CABACReader::residual_coding_subblock(CoeffCodingContext&, int*, unsigned long, int&)",33,0.729
+Current,CodingUnit::CodingUnit(CodingUnit const&),32,0.7069
+Current,"DeblockingFilter::xGetBoundaryStrengthSingle(CodingUnit const&, DeblockingFilter::EdgeDir, Position const&, ChannelType) const",31,0.6848
+Current,"UnitArea::UnitArea(ChromaFormat, Area const&)",31,0.6848
+Current,"void simdFilter9x9Blk<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, UnitBuf<short> const&, UnitBuf<short const> const&, Area const&, Area const&, CompID, signed char const*, short const*, short const*, ClpRng const&, AdaptiveLoopFilter::EnumBasedBufArray<AdaptiveLoopFilter::LineAccessAreaStorage<short>, AdaptiveLoopFilterEcm::FixFiltIdx, (AdaptiveLoopFilterEcm::FixFiltIdx)0, (AdaptiveLoopFilterEcm::FixFiltIdx)1> const&) [clone .isra.0]",30,0.6627
+Current,"DeblockingFilter::xEdgeFilterLuma(CodingUnit const&, DeblockingFilter::EdgeDir, int)",29,0.6406
+Current,"AdaptiveLoopFilterEcm::filterBlkCcAlf(AreaBuf<short> const&, UnitBuf<short const> const&, UnitBuf<short const> const&, Area const&, Area const&, CompID, short const*, ClpRngs const&, CodingStructure&)",29,0.6406
+Current,"DeblockingFilter::deblockCu(CodingUnit&, DeblockingFilter::EdgeDir)",29,0.6406
+Current,"void roundClip_SSE<(X86_VEXT)4, 8>(int*, unsigned int, unsigned int, unsigned int, int, int, int, int)",28,0.6185
+Current,"void (anonymous namespace)::calculateCorrelationMatrix<(X86_VEXT)4>(int, int, int, short const**, long*, int)",28,0.6185
+Current,"PU::getColocatedMVP(CodingUnit const&, RefPicList const&, Position const&, Mv&, int const&, bool)",28,0.6185
+Current,"void BilateralFilter::simdFilterDiamond5x5<(X86_VEXT)4>(unsigned int, unsigned int, short*, short*, ClpRng const&, short*, long, int, int, int, int, bool, signed char const*, bool, int)",27,0.5964
+Current,"InterPrediction::xObmcFetchPred(CodingUnit const&, UnitBuf<short>&, bool const*)",27,0.5964
+Current,"simdDeriveClassificationLaplacian(AreaBuf<short const> const&, Area const&, AdaptiveLoopFilter::LaplacianBuf<unsigned int, 144ul, 133ul, AdaptiveLoopFilterEcm::Direction>&, int)",26,0.5743
+Current,"InterPrediction::xPredInterUni(CodingUnit const&, RefPicList const&, UnitBuf<short>&, bool, bool, bool, bool, bool)",25,0.5522
+Current,"SampleAdaptiveOffset::clipCTU(CodingStructure&, UnitBuf<short>&, UnitArea const&, CompID)",23,0.5081
+Current,"InterPrediction::xObmcCheckSkip(CodingUnit const&, CompID, UnitBuf<short> const&, UnitBuf<short>&)",23,0.5081
+Current,"void fastInv_SSE<(X86_VEXT)4, 32u>(short const*, int const*, int*, unsigned int, unsigned int, unsigned int)",22,0.486
+Current,"AdaptiveLoopFilterEcm::calcClassBandBased(AdaptiveLoopFilter::LineAccessAreaStorage<short>&, Area const&, Area const&, AreaBuf<short const> const&, int, int, AreaBuf<short const> const&, unsigned int (&) [133][144])",22,0.486
+Current,DecLib::DecLib(),21,0.4639
+Current,"InterPrediction::obmcFilter(CodingUnit const&, UnitBuf<short>&, bool, bool)",21,0.4639
+Current,"CodingStructure::getCURestricted(Position const&, CodingUnit const&, ChannelType) const",21,0.4639
+Current,"void simdDeriveVariance<(X86_VEXT)4>(AreaBuf<short const> const&, Area const&, AdaptiveLoopFilter::LaplacianBuf<unsigned int, 144ul, 133ul, AdaptiveLoopFilterEcm::Direction>&)",20,0.4418
+Current,"PU::getInterMergeCandidates(CodingUnit const&, MergeCtx&, int, int const&, int)",20,0.4418
+Current,initROM(),19,0.4197
+Current,"void simdInterpolateVerM2<(X86_VEXT)4, 6, true>(short const*, long, short*, long, int, int, int, ClpRng const&, short const*) [clone .isra.0]",19,0.4197
+Current,CU::traverseTUs(CodingUnit&),19,0.4197
+Current,"CccmCovariance::gaussElimination(long (*) [11], long*, long*, long*, long*, int, int, int, bool)",19,0.4197
+Current,"InterPrediction::xObmcSubBlockBlend(CodingUnit const&, UnitBuf<short>&, CompID, int const (*) [2][4])",19,0.4197
+Current,LoopFilterCccm::lfCccmFiltersConvolution(),18,0.3976
+Current,"IntraPrediction::xFillReferenceSamples(AreaBuf<short const> const&, short*, CompArea const&, CodingUnit const&)",18,0.3976
+Current,UnitArea::contains(UnitArea const&) const,18,0.3976
+Current,"TrQuant::xGetSignPredTemplate(TransformUnit const&, CompID)",17,0.3755
+Current,createPdpFilters(),16,0.3534
+Current,"Quant::getSignPosPredArea(TransformUnit const&, CompID, std::vector<Position, std::allocator<Position> >&)",16,0.3534
+Current,"DeblockingFilter::xPelFilterLuma(short*, long, int, bool, bool, bool, int, bool, bool, ClpRng const&, bool, bool, DeblockingFilter::FilterLenPair)",16,0.3534
+Current,"void fastInv_SSE<(X86_VEXT)4, 128u>(short const*, int const*, int*, unsigned int, unsigned int, unsigned int)",15,0.3313
+Current,"void cpyResi_SSE<(X86_VEXT)4, 8>(int const*, short*, long, unsigned int, unsigned int)",15,0.3313
+Current,"void copyClip_SSE<(X86_VEXT)4, 8>(short const*, long, short*, long, int, int, ClpRng const&)",15,0.3313
+Current,"DeblockingFilter::xEdgeFilterChroma(CodingUnit const&, DeblockingFilter::EdgeDir, int)",14,0.3093
+Current,"bool simdPredIntraOpt<(X86_VEXT)4>(AreaBuf<short>&, CodingUnit const&, unsigned int, ClpRng const&, short*, short*)",13,0.2872
+Current,"Picture::getBuf(CompArea const&, PictureType const&) const",13,0.2872
+Current,"InterPrediction::xPredAffineBlk(CompID const&, CodingUnit const&, Picture const*, Mv const*, UnitBuf<short>&, bool, ClpRng const&, RefPicList, bool, ScalingRatio, bool)",13,0.2872
+Current,"Picture::getBuf(CompID, PictureType const&) const",13,0.2872
+Current,"simdFixFilter13x13Db9Blk<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AreaBuf<short const> const&, AreaBuf<short const> const&, AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, Area const&, AdaptiveLoopFilter::LineAccessAreaStorage<short>&, Area const&, int, unsigned int, ClpRng const&, std::array<short, 4ul> const&)::{lambda(int, short const*, short const*, short const*, short const*)#2}::operator()(int, short const*, short const*, short const*, short const*) const",13,0.2872
+Current,"CU::isSameSlice(CodingUnit const&, CodingUnit const&)",13,0.2872
+Current,"PU::getInterMergeSubPuMvpCand(CodingUnit const&, AffineMergeCtx&, int)",13,0.2872
+Current,"SampleAdaptiveOffset::offsetBlockCcSaoNoClip(CompID, ChromaFormat, int, ClpRng const&, unsigned short, unsigned short, unsigned short, unsigned short, short const*, short const*, short const*, short const*, short*, long, long, long, long, int, int, bool, bool, bool, bool, bool, bool, bool, bool)",12,0.2651
+Current,"void simdInterpolateVerM4_12tap<(X86_VEXT)4, 12, true>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .isra.0]",12,0.2651
+Current,"PU::getSameMotionNeighbor(CodingUnit const&, int, int, int, MotionInfo&, MotionInfo&, CodingUnit const*&, bool&)",12,0.2651
+Current,"InterpolationFilter::filterHor(CompID, short const*, long, short*, long, int, int, int, bool, ClpRng const&, InterpolationFilter::Filter) const",12,0.2651
+Current,"InterpolationFilter::filterVer(CompID, short const*, long, short*, long, int, int, int, bool, bool, ClpRng const&, InterpolationFilter::Filter) const",12,0.2651
+Current,"IntraPrediction::xPredTimdIntraAng(AreaBuf<short const> const&, ClpRng const&, short*, long, int, int, TemplateType, int, int, unsigned int)",11,0.243
+Current,"void fastInv_SSE<(X86_VEXT)4, 64u>(short const*, int const*, int*, unsigned int, unsigned int, unsigned int)",11,0.243
+Current,"void fastInv_SSE<(X86_VEXT)4, 16u>(short const*, int const*, int*, unsigned int, unsigned int, unsigned int)",11,0.243
+Current,CodingUnit::initPuData(),11,0.243
+Current,"LoopFilterCccm::lfCccmSumStatisticsDecoder(int&, short const*, short const*, short const*, short const*, short const*, int, int, int)",11,0.243
+Current,"AreaBuf<short>::addAvg(AreaBuf<short const> const&, AreaBuf<short const> const&, ClpRng const&, bool**, int, bool*)",11,0.243
+Current,"InterPrediction::xObmcSubBlock(CodingUnit const&, CodingUnit&, UnitBuf<short>&, bool const*, bool const*, bool, bool)",10,0.2209
+Current,"QpParam::QpParam(int, CompID, int, int, int, ChromaFormat, int, SPS const*)",10,0.2209
+Current,"void simdInterpolate4x4_12tap<false>(ClpRng const&, short const*, long, short*, long, int, int, short const*, short const*)",10,0.2209
+Current,"clipMvInPic(Mv&, Position const&, Size const&, SPS const&, PPS const&)",10,0.2209
+Current,"void simdInvLfnstNxN<(X86_VEXT)4>(int*, int*, unsigned int, unsigned int, unsigned int, int, int)",10,0.2209
+Current,QTBTPartitioner::updateMaxMttDepth(CodingStructure const&),10,0.2209
+Current,"AreaBuf<short>::linearTransform(int, int, int, bool, ClpRng const&)",10,0.2209
+Current,"IntraPrediction::xIntraPredTimdAngLuma(short*, long, short*, int, int, int, int, ClpRng const&, int, int)",10,0.2209
+Current,CodingStructure::getMotionInfo(Position const&),9,0.1988
+Current,"void InterPrediction::mcFramePadOneSide<(boundaryDirection)2>(Picture*, Slice&, CodingUnit*, PelStorage*, UnitArea, PelStorage*)",9,0.1988
+Current,"InterPrediction::xObmcOverlap(CodingUnit const&, int, UnitBuf<short>&, UnitBuf<short>&, bool const*)",9,0.1988
+Current,"void simdFilter<(X86_VEXT)4, 12, true, false, true, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",9,0.1988
+Current,"QTBTPartitioner::canSplit(CodingStructure const&, bool&, bool&, bool&, bool&, bool&, bool&)",9,0.1988
+Current,"QpParam::QpParam(TransformUnit const&, CompID const&, int)",9,0.1988
+Current,"TrQuant::recCoeffSigns(TransformUnit&, CompID, std::vector<short, std::allocator<short> > const*)",9,0.1988
+Current,"void simdFilterCopy<(X86_VEXT)4, true, true>(ClpRng const&, short const*, long, short*, long, int, int, bool)",8,0.1767
+Current,"void simdFilter<(X86_VEXT)4, 6, true, false, false, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",8,0.1767
+Current,"AreaBuf<short>::addMirrorExtension(unsigned int, unsigned int)",8,0.1767
+Current,"InterPrediction::xLicPredBlk(CodingUnit const&, CompID, Picture const*, Mv const*, bool, AreaBuf<short>, RefPicList)",8,0.1767
+Current,"divideRMVF(long, long, int, bool)",8,0.1767
+Current,"void simdFilter<(X86_VEXT)4, 6, false, true, true, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",8,0.1767
+Current,PPS::getSubPicFromCU(CodingUnit const&) const,8,0.1767
+Current,DecCu::xDeriveCuMvs(CodingUnit&),8,0.1767
+Current,AreaBuf<short>::copyFrom(AreaBuf<short const> const&),8,0.1767
+Current,"CodingStructure::addCU(UnitArea const&, ChannelType)",7,0.1546
+Current,"simdFixFilter9x9Db9Blk<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AreaBuf<short const> const&, AreaBuf<short const> const&, Area const&, AdaptiveLoopFilter::LineAccessAreaStorage<short>&, Area const&, int, unsigned int, ClpRng const&, std::array<short, 4ul> const&)::{lambda(int, short const*, short const*, short const*, short const*)#1}::operator()(int, short const*, short const*, short const*, short const*) const",7,0.1546
+Current,"DeblockingFilter::xFilteringPandQ(short*, long, DeblockingFilter::FilterLenPair, int)",7,0.1546
+Current,AreaBuf<MotionInfo>::fill(MotionInfo const&),7,0.1546
+Current,Picture::extendMcPaddedBorder(int),7,0.1546
+Current,"void linTf_SSE_entry<(X86_VEXT)4, 4>(short const*, long, short*, long, int, int, int, int, int, ClpRng const&, bool)",7,0.1546
+Current,"Picture::getRecoBuf(CompArea const&, bool) const",7,0.1546
+Current,"void md5_plane<2u>(MD5&, short const*, unsigned int, unsigned int, long)",7,0.1546
+Current,InterPrediction::xFillIBCBuffer(CodingUnit&),7,0.1546
+Current,"IntraPrediction::deriveTimdMode(AreaBuf<short const> const&, CompArea const&, CodingUnit&, IntraPrediction::TimdDerivationMethod)",7,0.1546
+Current,"void reco_SSE<(X86_VEXT)4, 8>(short const*, long, short const*, long, short*, long, int, int, ClpRng const&)",7,0.1546
+Current,"void InterpolationFilter::filterCopy<true, true>(ClpRng const&, short const*, long, short*, long, int, int, bool)",7,0.1546
+Current,"DecCu::decompressCtu(CodingStructure&, UnitArea const&)",7,0.1546
+Current,LoopFilterCccm::lfCccmFillDownsampledLumaBuffers(CodingStructure const&),7,0.1546
+Current,"SampleAdaptiveOffset::SAOProcess(CodingStructure&, SAOBlkParam*)",6,0.1325
+Current,MD5Update,6,0.1325
+Current,CodingStructure::getRecoBuf(UnitArea const&),6,0.1325
+Current,"void simdFilterCopy<(X86_VEXT)4, true, false>(ClpRng const&, short const*, long, short*, long, int, int, bool)",6,0.1325
+Current,DecCu::xDecodeInterTexture(CodingUnit&),6,0.1325
+Current,"void simdInterpolateHorM8_AVX2<(X86_VEXT)4, 6, false>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .constprop.0]",6,0.1325
+Current,"TrQuant::getTrTypes(TransformUnit const&, CompID, TransType&, TransType&)",6,0.1325
+Current,"void copyClip_SSE<(X86_VEXT)4, 4>(short const*, long, short*, long, int, int, ClpRng const&)",6,0.1325
+Current,"DeriveCtx::CtxSplit(CodingStructure const&, Partitioner&, unsigned int&, unsigned int&, unsigned int&, unsigned int&, unsigned int&, bool*) const",6,0.1325
+Current,"CoeffCodingContext::CoeffCodingContext(TransformUnit const&, CompID, bool, BdpcmMode)",6,0.1325
+Current,"CodingStructure::isDecomp(Position const&, ChannelType) const",6,0.1325
+Current,"void InterPrediction::mcFramePadOneSide<(boundaryDirection)3>(Picture*, Slice&, CodingUnit*, PelStorage*, UnitArea, PelStorage*)",6,0.1325
+Current,"IntraPrediction::getCurEipCands(CodingUnit const&, static_vector<EipModels, 9ul>&, CompID)",6,0.1325
+Current,BinDecoderBase::decodeBinsEP(unsigned int),6,0.1325
+Current,"CodingStructure::addMiToLut(static_vector<MotionInfo, 5ul>&, MotionInfo const&)",6,0.1325
+Current,"void simdFilter<(X86_VEXT)4, 6, true, false, true, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",6,0.1325
+Current,"PU::getRMVFAffineGuideCand(CodingUnit const&, CodingUnit const&, AffineMergeCtx&, std::vector<RMVFInfo, std::allocator<RMVFInfo> > (*) [4], int)",6,0.1325
+Current,PPS::getSubPicFromPos(Position const&) const,5,0.1104
+Current,"simdDeriveClassificationLaplacianBig(Area const&, AdaptiveLoopFilter::LaplacianBuf<unsigned int, 144ul, 133ul, AdaptiveLoopFilterEcm::Direction>&)",5,0.1104
+Current,CodingUnit::initCuData(),5,0.1104
+Current,PU::checkRprLicCondition(CodingUnit const&),5,0.1104
+Current,UnitBuf<short>::subBuf(UnitArea const&),5,0.1104
+Current,"CccmCovariance::solve3(long (*) [11], long*, long*, int, int, int, CccmModel&, CccmModel&, bool)",5,0.1104
+Current,"CodingStructure::createInternals(UnitArea const&, bool, bool, bool)",5,0.1104
+Current,"TrQuant::xInvLfnst(TransformUnit const&, CompID)",5,0.1104
+Current,"Slice::setNewClipRange(bool, std::vector<short, std::allocator<short> >*, CompID)",5,0.1104
+Current,"DeriveCtx::setNeighbourCus(CodingStructure const&, UnitArea const&, ChannelType)",5,0.1104
+Current,"void simdInterpolateHorM4<(X86_VEXT)4, 6, false>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .constprop.0]",5,0.1104
+Current,"CodingStructure::traverseCUs(UnitArea const&, ChannelType)",5,0.1104
+Current,"IntraPrediction::deriveIpmForTransform(AreaBuf<short const>, CodingUnit&)",5,0.1104
+Current,"CccmCovariance::gaussBacksubstitution(long*, int, int, int, int)",5,0.1104
+Current,"void xWeightedGeoBlk_SSE<(X86_VEXT)4>(CodingUnit const&, unsigned int, unsigned int, CompID, unsigned char, unsigned char, UnitBuf<short>&, UnitBuf<short>&, UnitBuf<short>&)",5,0.1104
+Current,"Picture::getBuf(CompArea const&, PictureType const&)",4,0.0884
+Current,"CodingStructure::addTU(UnitArea const&, ChannelType)",4,0.0884
+Current,"IntraPrediction::geneWeightedPred(AreaBuf<short>&, CodingUnit const&, short const*, CompID)",4,0.0884
+Current,CodingStructure::getPredBuf(UnitArea const&),4,0.0884
+Current,CodingStructure::getRecoBuf(CompArea const&),4,0.0884
+Current,"void simdFilter<(X86_VEXT)4, 12, false, true, true, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",4,0.0884
+Current,"IntraPrediction::xPredIntraAng(AreaBuf<short const> const&, AreaBuf<short>&, ChannelType, ClpRng const&, bool)",4,0.0884
+Current,"PU::getIntraMPMs(CodingUnit const&, unsigned char*, unsigned char*)",4,0.0884
+Current,"CodingStructure::getBuf(CompArea const&, PictureType const&)",4,0.0884
+Current,CS::saveTemporalEipModel(CodingStructure&),4,0.0884
+Current,"void InterPrediction::mcFramePadOneSide<(boundaryDirection)0>(Picture*, Slice&, CodingUnit*, PelStorage*, UnitArea, PelStorage*)",4,0.0884
+Current,"void simdInterpolateVerM8_AVX2<(X86_VEXT)4, 6, true>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .isra.0]",4,0.0884
+Current,"InterPrediction::xWeightedAverage(CodingUnit const&, bool, int, UnitBuf<short const> const&, UnitBuf<short const> const&, UnitBuf<short>&, bool, bool, bool, UnitBuf<short>*, bool**, int, bool**, int, bool*, bool, bool, int)",4,0.0884
+Current,"IntraPrediction::xIntraPredTimdAngGradPdpc(short*, long, short*, short*, int, int, int, int, int, int, int, ClpRng const&)",4,0.0884
+Current,unsigned long RdCost::xGetHADs_SIMD<(X86_VEXT)4>(DistParam const&),4,0.0884
+Current,"TrQuant::xIT(TransformUnit const&, CompID const&, AreaBuf<int const> const&, AreaBuf<short>&)",4,0.0884
+Current,"PU::getObicNeighbours(CodingUnit const&, std::vector<CodingUnit const*, std::allocator<CodingUnit const*> >&)",4,0.0884
+Current,"IntraPrediction::xGetLumaRecPixels(CodingUnit const&, CompArea, bool)",4,0.0884
+Current,"AdaptiveLoopFilterEcm::copyAddInputsBeforeDBF(CodingStructure const&, TrQuant&)",4,0.0884
+Current,"void simdInterpolateVerM16_12tap<(X86_VEXT)4, 12, false>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .constprop.0]",4,0.0884
+Current,"void applyPROF_SSE<(X86_VEXT)4>(short*, long, short const*, long, int, int, short const*, short const*, long, int const*, int const*, long, bool, int, short, ClpRng const&)",4,0.0884
+Current,"CABACReader::last_sig_coeff(CoeffCodingContext&, TransformUnit&, CompID)",4,0.0884
+Current,"IntraPrediction::deriveSgpmModeOrdered(AreaBuf<short const> const&, CompArea const&, CodingUnit&, static_vector<SgpmInfo, 16ul>&, static_vector<double, 16ul>&, IPMFusionData<signed char, 6> const&)",4,0.0884
+Current,"InterPrediction::xObmcIsSkip(CodingUnit const&, UnitBuf<short> const&, bool*)",4,0.0884
+Current,"void simdFilter<(X86_VEXT)4, 12, true, true, true, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",4,0.0884
+Current,"InterPrediction::xGetSublkTemplate(CodingUnit const&, CompID, Picture const&, Mv const&, int, int, int, int, bool*, short*, short*, short*, short*)",4,0.0884
+Current,"DecSlice::decompressSlice(Slice*, InputBitstream*, int)",4,0.0884
+Current,"TU::getCbf(TransformUnit const&, CompID const&)",4,0.0884
+Current,CS::isDualITree(CodingStructure const&),4,0.0884
+Current,"DeblockingFilter::xSetEdgefilterMultiple(CodingUnit const&, DeblockingFilter::EdgeDir, Area const&, bool, bool)",4,0.0884
+Current,"buildRegressionMatrixCore(std::vector<RMVFInfo, std::allocator<RMVFInfo> >&, long (*) [3][3], long (*) [3], unsigned short)",4,0.0884
+Current,"void simdInterpolateHorM4<(X86_VEXT)4, 6, true>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*)",4,0.0884
+Current,"getNonAdjAvailableAffineNeighboursByDistance(CodingUnit const&, CodingUnit const**, AffineMergeCtx&, int, int)",4,0.0884
+Current,"TrQuant::xInvNspt(TransformUnit const&, int const*, int*, CompID, int, int)",4,0.0884
+Current,BinDecoderBase::decodeBinEP(),4,0.0884
+Current,"IntraPrediction::reorderEipCands(CodingUnit const&, static_vector<EipModels, 12ul>&, CompID)",3,0.0663
+Current,"TU::getNstIdx(TransformUnit const&, CompID const&)",3,0.0663
+Current,"IntraPrediction::xCccmGetLumaVal(CodingUnit const&, AreaBuf<short const>, int, int, int) const",3,0.0663
+Current,"CABACReader::coding_tree(CodingStructure&, Partitioner&, CUCtx&, Partitioner*, CUCtx*) [clone .localalias]",3,0.0663
+Current,CompArea::xRecalcLumaToChroma(),3,0.0663
+Current,"void simdInterpolateVerM4<(X86_VEXT)4, 6, true>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .isra.0]",3,0.0663
+Current,"InterPrediction::xSubPuMC(CodingUnit&, UnitBuf<short>&, RefPicList const&, bool, bool)",3,0.0663
+Current,"void std::__merge_adaptive<__gnu_cxx::__normal_iterator<Quant::{unnamed type#1}*, std::vector<{unnamed type#1}, std::allocator<{unnamed type#1}> > >, long, Quant::{unnamed type#1}, __gnu_cxx::__ops::_Iter_comp_iter<Quant::getSignPosPredArea(TransformUnit const&, CompID, Quant::{unnamed type#1}*<Position, std::allocator<CompID> >&)::{lambda({unnamed type#1} const&, {unnamed type#1} const)#1}> >(__gnu_cxx::__normal_iterator<Quant::{unnamed type#1}*, std::vector<{unnamed type#1}, std::allocator<{unnamed type#1}> > >, __gnu_cxx::__ops::_Iter_comp_iter<Quant::getSignPosPredArea(TransformUnit const&, CompID, Quant::{unnamed type#1}*<Position, std::allocator<CompID> >&)::{lambda({unnamed type#1} const&, {unnamed type#1} const)#1}>, __gnu_cxx::__ops::_Iter_comp_iter<Quant::getSignPosPredArea(TransformUnit const&, CompID, Quant::{unnamed type#1}*<Position, std::allocator<CompID> >&)::{lambda({unnamed type#1} const&, {unnamed type#1} const)#1}>, long, __gnu_cxx::__normal_iterator<Quant::{unnamed type#1}*, std::vector<{unnamed type#1}, std::allocator<{unnamed type#1}> > >, Quant::{unnamed type#1}, __gnu_cxx::__normal_iterator<Quant::{unnamed type#1}*, std::vector<{unnamed type#1}, std::allocator<{unnamed type#1}> > >, __gnu_cxx::__ops::_Iter_comp_iter<Quant::getSignPosPredArea(TransformUnit const&, CompID, Quant::{unnamed type#1}*<Position, std::allocator<CompID> >&)::{lambda({unnamed type#1} const&, {unnamed type#1} const)#1}>) [clone .isra.0]",3,0.0663
+Current,"void addAvg_SSE<(X86_VEXT)4, 4>(short const*, long, short const*, long, short*, long, int, int, int, int, ClpRng const&, bool**, int, bool*)",3,0.0663
+Current,"void simdInterpolateVerM8_AVX2<(X86_VEXT)4, 6, false>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .constprop.0]",3,0.0663
+Current,"DeblockingFilter::xSetMaxFilterLengthPQForCodingSubBlocks(DeblockingFilter::EdgeDir, CodingUnit const&, CodingUnit const&, bool const&, Area const&)",3,0.0663
+Current,"_byteStreamNALUnit(InputByteStream&, std::vector<unsigned char, std::allocator<unsigned char> >&, AnnexBStats&)",3,0.0663
+Current,"int xSgpmSadTM_SSE<(X86_VEXT)4>(CodingUnit const&, int, int, int, int, CompID, unsigned char, AreaBuf<short>&)",3,0.0663
+Current,"PU::getAffineMergeCand(CodingUnit const&, AffineMergeCtx&, int, bool)",3,0.0663
+Current,"CodingStructure::getCURestricted(Position const&, Position, unsigned int, unsigned int, ChannelType) const",3,0.0663
+Current,"PU::getGeoMergeCandidates(CodingUnit const&, MergeCtx&)",3,0.0663
+Current,"DecCu::xDecodeInterTU(TransformUnit&, CompID)",3,0.0663
+Current,"Picture::getRecoBuf(CompID, bool) const",3,0.0663
+Current,"CodingStructure::getTU(Position const&, ChannelType)",3,0.0663
+Current,"BilateralFilter::blockBilateralFilterDiamond5x5(unsigned int, unsigned int, short*, short*, ClpRng const&, short*, long, int, int, int, int, bool, signed char const*, bool, int)",3,0.0663
+Current,"DeblockingFilter::xSetMaxFilterLengthPQFromTransformSizes(DeblockingFilter::EdgeDir, CodingUnit const&, TransformUnit const&, int)",3,0.0663
+Current,"getBcwWeight(unsigned char, unsigned char)",3,0.0663
+Current,DecCu::xReconIntraQT(CodingUnit&),3,0.0663
+Current,"computeDeltaAndShiftCore(Position, Mv, std::vector<RMVFInfo, std::allocator<RMVFInfo> >&)",3,0.0663
+Current,"SignPred::_predLeft(AreaBuf<short const> const&, AreaBuf<short const> const&, std::vector<short, std::allocator<short> > const*, short*)",3,0.0663
+Current,"DecCu::xIntraRecBlk(TransformUnit&, CompID)",3,0.0663
+Current,"IntraPrediction::xPredTimdIntraPlanar(AreaBuf<short const> const&, short*, long, int, int, TemplateType, int, int)",3,0.0663
+Current,"BilateralFilter::getApplyBIF(TransformUnit const&, CompID)",3,0.0663
+Current,"IntraPrediction::deriveDimdMode(IPMFusionData<signed char, 6>&, AreaBuf<short const> const&, CompArea const&, CodingUnit const&)",2,0.0442
+Current,"PU::setAllAffineMv(CodingUnit&, Mv, Mv, Mv, RefPicList, bool)",2,0.0442
+Current,"IntraPrediction::initIntraEip(CodingUnit&, CompArea const&)",2,0.0442
+Current,DeblockingFilter::xSetDeblockingFilterParam(CodingUnit const&),2,0.0442
+Current,"clipColPos(int&, int&, CodingUnit const&)",2,0.0442
+Current,"computeDeltaAndShiftCoreAddi(Position, Mv, std::vector<RMVFInfo, std::allocator<RMVFInfo> >&, std::vector<RMVFInfo, std::allocator<RMVFInfo> >&)",2,0.0442
+Current,CU::saveModelsInHCCP(CodingUnit const&),2,0.0442
+Current,"void simdFilter<(X86_VEXT)4, 6, true, true, false, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",2,0.0442
+Current,"Position& std::vector<Position, std::allocator<Position> >::emplace_back<Position>(Position&&)",2,0.0442
+Current,"QTBTPartitioner::nextPart(CodingStructure const&, bool)",2,0.0442
+Current,"fastInverseDCT2_B16(int const*, int*, int, int, int, int, int, int)",2,0.0442
+Current,"PartitionerImpl::getSbtTuTiling(UnitArea const&, CodingStructure const&, PartSplit)",2,0.0442
+Current,"void simdInterpolateVerM8_12tap<(X86_VEXT)4, 12, true>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .isra.0]",2,0.0442
+Current,CodingStructure::getPredBuf(CompArea const&),2,0.0442
+Current,"IntraPrediction::xGetLMParameters_LMS(CodingUnit const&, CompID, CompArea const&, CclmModel&)",2,0.0442
+Current,CodingStructure::clearTUs(),2,0.0442
+Current,"InterPrediction::xLocalIlluComp(CodingUnit const&, CompID, Picture const*, Mv const*, bool, AreaBuf<short>&, RefPicList)",2,0.0442
+Current,"CABACReader::nst_idx(TransformUnit&, CUCtx&)",2,0.0442
+Current,PU::isLMCMode(unsigned int),2,0.0442
+Current,"IntraPrediction::predIntraAng(CompID, AreaBuf<short>&, CodingUnit const&, bool, bool)",2,0.0442
+Current,unsigned long RdCost::xGetMRSAD_SIMD<(X86_VEXT)4>(DistParam const&),2,0.0442
+Current,"void toLast_SSE<(X86_VEXT)4, 2>(short*, long, int, int, int, int, ClpRng const&)",2,0.0442
+Current,"QTBTPartitioner::splitCurrArea(PartSplit, CodingStructure const&)",2,0.0442
+Current,CodingStructure::getResiBuf(CompArea const&),2,0.0442
+Current,TsFixedPrediction::mode(),2,0.0442
+Current,"TU::getSignPredArea(TransformUnit const&, CompID)",2,0.0442
+Current,"CABACReader::split_cu_mode(CodingStructure&, Partitioner&)",2,0.0442
+Current,"void linTf_SSE_entry<(X86_VEXT)4, 8>(short const*, long, short*, long, int, int, int, int, int, ClpRng const&, bool)",2,0.0442
+Current,"SignPred::_predTop(AreaBuf<short const> const&, AreaBuf<short const> const&, std::vector<short, std::allocator<short> > const*, short*)",2,0.0442
+Current,createMostProbableModeListWithDCVerHor(CodingUnit const&),2,0.0442
+Current,InterPrediction::xCheckIdenticalMotion(CodingUnit const&),2,0.0442
+Current,"TU::isTSAllowed(TransformUnit const&, CompID const&)",2,0.0442
+Current,"CABACReader::residual_coding_subblockTS(CoeffCodingContext&, int*, int)",2,0.0442
+Current,"CoeffCodingContext::initSubblock(int, bool)",2,0.0442
+Current,initGeoTemplate(),2,0.0442
+Current,void Picture::TemplateMatchingPadding<(boundaryDirection)3>(Area) [clone .isra.0],2,0.0442
+Current,"IntraPrediction::predIntraDimd(AreaBuf<short>&, CodingUnit&, CompArea const&)",2,0.0442
+Current,"void simdFilter<(X86_VEXT)4, 12, true, false, false, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",2,0.0442
+Current,"CS::getArea(CodingStructure const&, UnitArea const&, ChannelType)",2,0.0442
+Current,"void addAvg_SSE<(X86_VEXT)4, 8>(short const*, long, short const*, long, short*, long, int, int, int, int, ClpRng const&, bool**, int, bool*)",2,0.0442
+Current,"CABACReader::transform_tree(CodingStructure&, Partitioner&, CUCtx&) [clone .localalias]",2,0.0442
+Current,"TrQuant::invTransformNxN(TransformUnit&, CompID const&, AreaBuf<short>&, QpParam const&, bool)",2,0.0442
+Current,"IntraPrediction::xIntraPredTimdAngPdpc(short*, long, short*, int, int, int, int, int, int)",2,0.0442
+Current,"PU::convertNonAdjAffineBlkPos(Position const&, int, int)",2,0.0442
+Current,"PU::getNSPTMatrixDim(int, int)",2,0.0442
+Current,"TsR13DecoderDiagnostic::observeCu(CodingUnit const&, bool)",2,0.0442
+Current,"PU::fillMvpCand(CodingUnit&, RefPicList const&, int const&, AMVPInfo&)",2,0.0442
+Current,"IntraPrediction::xFillTimdReferenceSamples(AreaBuf<short const> const&, short*, CompArea const&, CodingUnit const&, int, int)",2,0.0442
+Current,"IntraPrediction::eipPred(CodingUnit const&, AreaBuf<short>&, CompID)",2,0.0442
+Current,"SampleAdaptiveOffset::offsetBlockNoClip(int, ClpRng const&, SAOModeNewTypes, int*, short const*, short*, long, long, int, int, bool, bool, bool, bool, bool, bool, bool, bool, int*, int*, int, int)",2,0.0442
+Current,"TrQuant::getNsptMatrix(unsigned int, unsigned int, unsigned int, int, int)",2,0.0442
+Current,DeblockingFilter::clearFilterLengthAndTransformEdge(),2,0.0442
+Current,"fastInverseKLT0_B8(int const*, int*, int, int, int, int, int, int)",2,0.0442
+Current,"PU::getFinalIntraModesTrafo(TransformUnit const&, CompID)",2,0.0442
+Current,"CABACReader::residual_coding_sign(TransformUnit&, CompID)",2,0.0442
+Current,"IntraPrediction::xIntraPredTimdPlanarDcPdpc(AreaBuf<short const> const&, short*, long, int, int, TemplateType, int, int)",2,0.0442
+Current,"BilateralFilter::isCrossedByVirtualBoundaries(CodingStructure const&, int, int, int, int, bool&, bool&, bool&, bool&, int&, int&, int*, int*, bool)",2,0.0442
+Current,"CodingStructure::setDecomp(CompArea const&, bool)",2,0.0442
+Current,"CABACReader::transform_unit_last(TransformUnit&, CUCtx&, Partitioner&)",2,0.0442
+Current,"TU::getCbfAtDepth(TransformUnit const&, CompID const&, unsigned int const&)",2,0.0442
+Current,"PU::checkLastAffineMergeCandRedundancy(CodingUnit const&, AffineMergeCtx&)",2,0.0442
+Current,"CodingStructure::getCU(Position const&, ChannelType)",2,0.0442
+Current,"int BilateralFilter::simdCalcMAD<(X86_VEXT)4>(short*, long, int, int, int)",2,0.0442
+Current,"void toLast_SSE<(X86_VEXT)4, 4>(short*, long, int, int, int, int, ClpRng const&)",2,0.0442
+Current,"CoeffCodingContext::deriveRice(int, int const*, int)",2,0.0442
+Current,CABACReader::prediction_unit(CodingUnit&),2,0.0442
+Current,"TransformUnit::init(int**, unsigned char**, EnumArray<short*, ChannelType>&, EnumArray<bool*, ChannelType>&)",2,0.0442
+Current,"void xWeightedSgpm_SSE<(X86_VEXT)4>(CodingUnit const&, unsigned int, unsigned int, CompID, unsigned char, AreaBuf<short>&, AreaBuf<short>&, AreaBuf<short>&)",1,0.0221
+Current,"void IntraPrediction::xCccmApplyModelsTemplate<(ConvModelType)1, false>(CodingUnit const&, CrossCompModels const&, AreaBuf<short>&, AreaBuf<short>&, bool, bool) const",1,0.0221
+Current,"IntraPrediction::setAndPredCcMergeCand(CodingUnit&, CrossCompModels&, AreaBuf<short>&, AreaBuf<short>&)",1,0.0221
+Current,"PU::getLMSymbolList(CodingUnit const&, int*)",1,0.0221
+Current,"PreCalcValues::getMaxBtSize(Slice const&, ChannelType) const",1,0.0221
+Current,PU::interpretLumaIntraMode(CodingUnit&),1,0.0221
+Current,"PU::collectNeiMotionInfo(std::vector<RMVFInfo, std::allocator<RMVFInfo> > (*) [4], CodingUnit const&)",1,0.0221
+Current,"AdaptiveLoopFilterEcm::deriveFixedFilterResultsBlkChroma(AreaBuf<short const> const&, AreaBuf<short const> const&, Area const&, Area const&, int, int, CompID)",1,0.0221
+Current,TransformUnit::getChromaAdj() const,1,0.0221
+Current,"MergeCtx::setMergeInfo(CodingUnit&, int) const",1,0.0221
+Current,"AreaBuf<short>::copyFromFill(AreaBuf<short const> const&, int, int, short) [clone .constprop.0]",1,0.0221
+Current,"TU::nsptApplyCond(TransformUnit const&, CompID, bool)",1,0.0221
+Current,"TU::isNSPTAllowed(int, int)",1,0.0221
+Current,"void weightedAvg3_SSE<(X86_VEXT)4>(short const*, long, short const*, long, short const*, long, short*, long, signed char, signed char, signed char, int, int, int, int, ClpRng const&)",1,0.0221
+Current,DecLib::xCheckParameterSetConstraints(int),1,0.0221
+Current,CodingUnit::hasSameLicParameters(CodingUnit const&) const,1,0.0221
+Current,CodingUnit::getMotionInfo(Position const&) const,1,0.0221
+Current,"fastInverseDCT8_B64(int const*, int*, int, int, int, int, int, int)",1,0.0221
+Current,"void InterpolationFilter::filterCopy<true, false>(ClpRng const&, short const*, long, short*, long, int, int, bool)",1,0.0221
+Current,"DecLib::xDecodeSlice(InputNALUnit&, int&, int)",1,0.0221
+Current,convertMvFixedToFloat(int),1,0.0221
+Current,"AdaptiveLoopFilterEcm::create(int, int, ChromaFormat, int, int, int, EnumArray<int, ChannelType> const&)",1,0.0221
+Current,"std::_Function_handler<unsigned long (DistParam const&), unsigned long (*)(DistParam const&)>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)",1,0.0221
+Current,"void simdIntraAnglePDPC<(X86_VEXT)4>(short*, long, short const*, int, int, int, int)",1,0.0221
+Current,"BilateralFilter::calcMAD(short*, long, int, int, int)",1,0.0221
+Current,"void simdIntraPredAngleChroma<(X86_VEXT)4>(short const*, short*, int, int, long, int, int)",1,0.0221
+Current,Partitioner::setCUData(CodingUnit&),1,0.0221
+Current,"void reco_SSE<(X86_VEXT)4, 4>(short const*, long, short const*, long, short*, long, int, int, ClpRng const&)",1,0.0221
+Current,"PU::xReturnMvpVec(std::vector<RMVFInfo, std::allocator<RMVFInfo> > (*) [4], CodingUnit const&, Position const&)",1,0.0221
+Current,CABACReader::merge_idx(CodingUnit&),1,0.0221
+Current,"PU::spanMotionInfo(CodingUnit&, AffineMergeCtx const*)",1,0.0221
+Current,"void simdInterpolateHorM4_12tap<(X86_VEXT)4, 12, true>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*)",1,0.0221
+Current,"bool isMvOOB_SSE<(X86_VEXT)4>(Mv const&, Position, Size, SPS const*, PPS const*, bool*, bool*, bool, ChromaFormat)",1,0.0221
+Current,"int xSadTM_SSE<(X86_VEXT)4>(CodingUnit const&, int, int, int, int, CompID, AreaBuf<short>&, AreaBuf<short>&, AreaBuf<short>&)",1,0.0221
+Current,"void simdFilter<(X86_VEXT)4, 12, true, true, false, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",1,0.0221
+Current,"IntraPrediction::predIntraObic(AreaBuf<short>&, CodingUnit&, CompArea const&, bool)",1,0.0221
+Current,"BilateralFilter::getFilterLutParameters(short*, long, int, int, PredMode, int, int&, int)",1,0.0221
+Current,CodingUnit::checkAllowedSbt() const,1,0.0221
+Current,Reshape::constructReshaper(),1,0.0221
+Current,"InterPrediction::xGetLICParamGeneral(CodingUnit const&, CompID, bool const*, short*, short*, short*, short*, int&, int&)",1,0.0221
+Current,"void gradFilter_SSE<(X86_VEXT)4>(short*, long, int, int, long, short*, short*, int)",1,0.0221
+Current,"UnitBuf<short>::copyClip(UnitBuf<short const> const&, ClpRngs const&, bool, bool)",1,0.0221
+Current,"InterPrediction::motionCompensation(CodingUnit&, UnitBuf<short>&, RefPicList, bool, bool, UnitBuf<short>*, bool)",1,0.0221
+Current,CABACReader::merge_flag(CodingUnit&),1,0.0221
+Current,"BilateralFilter::bilateralFilterDiamond5x5(CompID, UnitBuf<short const> const&, UnitBuf<short>&, int, ClpRng const&, TransformUnit&, bool, bool, int*, int*, int, int, bool, bool, bool, bool)",1,0.0221
+Current,CABACReader::dimd_flag(CodingUnit&),1,0.0221
+Current,"PU::isDiffMER(Position const&, Position const&, unsigned int)",1,0.0221
+Current,CU::saveMotionForHmvp(CodingUnit const&),1,0.0221
+Current,"bool isMvOOBSubBlk_SSE<(X86_VEXT)4>(Mv const&, Position, Size, SPS const*, PPS const*, bool*, int, bool*, int, bool, ChromaFormat)",1,0.0221
+Current,CU::hasAffineNb(CodingUnit const&),1,0.0221
+Current,"checkCoeffInRange(CoeffCodingContext const&, int)",1,0.0221
+Current,PU::restrictBiPredMergeCandsOne(CodingUnit&),1,0.0221
+Current,"AreaBuf<short>::scaleSignal(int, bool, ClpRng const&)",1,0.0221
+Current,"IntraPrediction::predIntraChromaLM(CompID, AreaBuf<short>&, CodingUnit&, CompArea const&, int, bool)",1,0.0221
+Current,Reshape::getPWLIdxInv(int),1,0.0221
+Current,"InterpolationFilter::weightedGeoBlk(CodingUnit const&, unsigned int, unsigned int, CompID, unsigned char, unsigned char, UnitBuf<short>&, UnitBuf<short>&, UnitBuf<short>&)",1,0.0221
+Current,"RdCost::setTimdDistParam(DistParam&, short const*, short const*, long, long, int, CompID, int, int, int, int, int)",1,0.0221
+Current,"AdaptiveLoopFilterEcm::reconstructCoeffAPSs(CodingStructure&, bool, bool, bool)",1,0.0221
+Current,"TU::lfnstAllowed(TransformUnit const&, CompID const&)",1,0.0221
+Current,"Quant::dequant(TransformUnit const&, AreaBuf<int>&, CompID const&, QpParam const&)",1,0.0221
+Current,CodingStructure::addEmptyTUs(Partitioner&) [clone .localalias],1,0.0221
+Current,"PU::getNonAdjAffParaDivFun(int, int)",1,0.0221
+Current,"IntraPrediction::xPredTimdIntraDc(CodingUnit const&, AreaBuf<short const> const&, short*, long, int, int, TemplateType, int, int)",1,0.0221
+Current,"RdCost::xCalcHADs2x2(short const*, short const*, long, long, int)",1,0.0221
+Current,"std::__detail::_Map_base<int, std::pair<int const, int>, std::allocator<std::pair<int const, int> >, std::__detail::_Select1st, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, false, true>, true>::operator[](int const&)",1,0.0221
+Current,"IntraPrediction::locDepBlending(short*, long, short*, long, short*, long, short*, long, int, int, int, int, int, int, int)",1,0.0221
+Current,CABACReader::sbt_mode(CodingUnit&),1,0.0221
+Current,Quant::xInitScalingList(Quant const*),1,0.0221
+Current,DeriveCtx::CtxAffineFlag(CodingUnit const&) const,1,0.0221
+Current,"CABACReader::bdpcm_mode(CodingUnit&, CompID)",1,0.0221
+Current,"CodingStructure::setDecomp(UnitArea const&, bool)",1,0.0221
+Current,"void xWeightedGeoBlkRounded_SSE<(X86_VEXT)4>(CodingUnit const&, unsigned int, unsigned int, CompID, unsigned char, unsigned char, UnitBuf<short>&, UnitBuf<short>&, UnitBuf<short>&)",1,0.0221
+Current,PelStorage::PelStorage(),1,0.0221
+Current,Slice::lfCccmClearControlInformation(int),1,0.0221
+Current,"CABACReader::mts_idx(TransformUnit&, CUCtx&)",1,0.0221
+Current,"void IntraPrediction::xCccmApplyModelsTemplate<(ConvModelType)3, true>(CodingUnit const&, CrossCompModels const&, AreaBuf<short>&, AreaBuf<short>&, bool, bool) const",1,0.0221
+Current,PU::getIntraDirLuma(CodingUnit const&),1,0.0221
+Current,"PU::fillAffineMvpCand(CodingUnit&, RefPicList const&, int const&, AffineAMVPInfo&)",1,0.0221
+Current,"void simdIntraHorVerPDPC<(X86_VEXT)4>(short*, long, short*, int, int, int, short const*, ClpRng const&)",1,0.0221
+Current,"void simdInterpolateVerM4_12tap<(X86_VEXT)4, 12, false>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .constprop.0]",1,0.0221
+Current,"void InterPrediction::mcFramePadOneSide<(boundaryDirection)1>(Picture*, Slice&, CodingUnit*, PelStorage*, UnitArea, PelStorage*)",1,0.0221
+Current,DecLib::executeLoopFilters(),1,0.0221
+Current,"DecApp::xWriteOutput(std::__cxx11::list<Picture*, std::allocator<Picture*> >*, unsigned int)",1,0.0221
+Current,"void simdInterpolateHorM8_AVX2<(X86_VEXT)4, 6, true>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*)",1,0.0221
+Current,"MergeCtx::getMmvdDeltaMv(Slice const&, MmvdIdx, Mv*) const",1,0.0221
+Current,DecApp::writeLineToOutputLog(Picture*),1,0.0221
+Current,DeblockingFilter::create(unsigned int),1,0.0221
+Current,"IntraPrediction::initPredTimdIntraParams(CodingUnit const&, CompArea, int, bool)",1,0.0221
+Current,AreaBuf<int>::computeAbsSum() const,1,0.0221
+Current,"ApsAlfParamHelper<AlfParameters::AlfParamBase, AlfParametersVtm::AlfParam, AlfParametersEcm::AlfParam>::ApsAlfParamHelper(ApsAlfParamHelper<AlfParameters::AlfParamBase, AlfParametersVtm::AlfParam, AlfParametersEcm::AlfParam> const&)",1,0.0221
+Current,"PU::isMIP(CodingUnit const&, ChannelType)",1,0.0221
+Current,"simdFixFilter9x9Db9Blk<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AreaBuf<short const> const&, AreaBuf<short const> const&, Area const&, AdaptiveLoopFilter::LineAccessAreaStorage<short>&, Area const&, int, unsigned int, ClpRng const&, std::array<short, 4ul> const&)::{lambda(int, short const*, short const*, short const*, short const*)#2}::operator()(int, short const*, short const*, short const*, short const*) const",1,0.0221
+Current,"AdaptiveLoopFilterEcm::deriveClassificationAndFixFilterResultsBlk(AreaBuf<short const> const&, bool, AreaBuf<short const> const&, AreaBuf<short const> const&, unsigned char, Area const&, Area const&, CodingStructure&, int, int)",1,0.0221
+Current,CABACReader::cu_pred_data(CodingUnit&),1,0.0221
+Current,roundMvComp(int),1,0.0221
+Current,"SampleAdaptiveOffset::reconstructBlkSAOParam(SAOBlkParam&, EnumArray<SAOBlkParam*, SAOModeMergeTypes>&)",1,0.0221
+Current,PU::bvgCccmModeAvail(CodingUnit const&),1,0.0221
+Current,"void IntraPrediction::xCccmApplyModelsTemplate<(ConvModelType)1, true>(CodingUnit const&, CrossCompModels const&, AreaBuf<short>&, AreaBuf<short>&, bool, bool) const",1,0.0221
+Current,"isNeighbourAvailable(CodingUnit const&, CodingUnit const&, PPS const&)",1,0.0221
+Current,PU::storeAffParas(int*),1,0.0221
+Current,"PU::addAMVPHMVPCand(CodingUnit const&, RefPicList, int, AMVPInfo&)",1,0.0221
+Current,"fastInverseDCT2_B4(int const*, int*, int, int, int, int, int, int)",1,0.0221
+Current,"PartLevel::PartLevel(PartSplit, std::vector<UnitArea, std::allocator<UnitArea> >&&)",1,0.0221
+Current,"void cpyResi_SSE<(X86_VEXT)4, 4>(int const*, short*, long, unsigned int, unsigned int)",1,0.0221
+Current,"MergeCtx::checkSimilarMotion(int, unsigned int) const",1,0.0221
+Current,"void invTransformCbCr<-2>(AreaBuf<short>&, AreaBuf<short>&)",1,0.0221
+Current,"IntraPrediction::predTimdIntraAng(CompID, CodingUnit const&, unsigned int, short*, long, unsigned int, unsigned int, TemplateType, int, int)",1,0.0221
+Current,TransformUnit::getCoeffs(CompID) const,1,0.0221
+Current,"CABACReader::transform_unit_sign(TransformUnit&, Partitioner&)",1,0.0221
+Current,RdCost::xGetSAD(DistParam const&),1,0.0221
+Current,"SampleAdaptiveOffset::getMergeList(CodingStructure&, int, SAOBlkParam*, EnumArray<SAOBlkParam*, SAOModeMergeTypes>&)",1,0.0221
+Current,"IntraPrediction::xIntraPredTimdHorVerPdpc(short*, long, short*, int, int, int, int, int, short const*, ClpRng const&)",1,0.0221
+Current,"void simdIntraAngleGradPDPC<(X86_VEXT)4>(short*, long, short const*, short const*, int, int, int, int, int, ClpRng const&, bool)",1,0.0221
+Current,"void std::__stable_sort_adaptive<std::pair<unsigned long, int>*, std::pair<unsigned long, int>*, long, __gnu_cxx::__ops::_Iter_less_iter>(std::pair<unsigned long, int>*, std::pair<unsigned long, int>*, std::pair<unsigned long, int>*, long, __gnu_cxx::__ops::_Iter_less_iter) [clone .isra.0]",1,0.0221
+Current,PU::checkBDMVRCondition(CodingUnit const&),1,0.0221
+Current,"LoopFilterCccm::lfCccmCollectData2(short const*, short const*, short const*, int, int)",1,0.0221
+Current,"ApsAlfParamHelper<AlfParameters::CcAlfFilterParamBase, AlfParametersVtm::CcAlfFilterParam, AlfParametersEcm::CcAlfFilterParam>::~ApsAlfParamHelper()",1,0.0221
+Current,"AreaBuf<short>::reconstruct(AreaBuf<short const> const&, AreaBuf<short const> const&, ClpRng const&)",1,0.0221
+Current,"IntraPrediction::findDecoderDerivedCcpModel(CodingUnit&, CrossCompModels&, CrossCompModels&)",1,0.0221
+Current,PU::getNSPTBucket(TransformUnit const&),1,0.0221
+Current,"void IntraPrediction::xCccmCalcModelsTemplate<(ConvModelType)4, 0>(CodingUnit&, ConvModel&, ConvModel&, int, int, int)",1,0.0221
+Current,"SignPred::getBestPattern(static_vector<unsigned int, 256ul> const&, unsigned int, unsigned int)",1,0.0221
+Current,"void fastInv_SSE<(X86_VEXT)4, 8u>(short const*, int const*, int*, unsigned int, unsigned int, unsigned int)",1,0.0221
+Current,"TU::getICTMode(TransformUnit const&, int)",1,0.0221
+Current,"void simdFilter<(X86_VEXT)4, 8, true, true, true, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",1,0.0221
+Current,CodingStructure::getQtDepthInfo(Position const&),1,0.0221
+Current,"void fastInv_SSE<(X86_VEXT)4, 4u>(short const*, int const*, int*, unsigned int, unsigned int, unsigned int)",1,0.0221
+Current,"void simdFilter<(X86_VEXT)4, 6, true, true, true, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",1,0.0221
+Current,"PartitionerImpl::getCUSubPartitions(UnitArea const&, CodingStructure const&, PartSplit)",1,0.0221
+Current,"PU::xCalcRMVFParameters(std::vector<RMVFInfo, std::allocator<RMVFInfo> >&, long (*) [4], long (*) [3][3], long (*) [3], unsigned char, unsigned short)",1,0.0221
+Current,CU::canUseGPM(CodingUnit const&),1,0.0221
+Current,AreaBuf<short>::transposedFrom(AreaBuf<short const> const&),1,0.0221
+Current,"LeastSquaresSolver::gaussElimination(long (*) [17], long*, long*, int, int)",1,0.0221
+Current,"TU::getMaxLog2SignPredArea(TransformUnit const&, CompID)",1,0.0221
+Current,"IntraPrediction::predIntraTimd(AreaBuf<short>&, CodingUnit&, CompArea const&, bool, IntraPrediction::TimdMode, bool)",1,0.0221
+Current,Slice::Slice(),1,0.0221
+Current,"IntraPrediction::initIntraPatternChType(CodingUnit const&, CompArea const&, bool, int)",1,0.0221
+Current,AdaptiveLoopFilterEcm::ALFProcess(CodingStructure&),1,0.0221
+Current,"AreaBuf<short>::copyClip(AreaBuf<short const> const&, ClpRng const&)",1,0.0221
+Current,"CABACReader::readAlfCtuAlternative(CodingStructure const&, int, CompID)",1,0.0221
+Current,TransformUnit::checkNSTApplied(CompID) const,1,0.0221
+Current,"void simdInterpolateVerM16_12tap<(X86_VEXT)4, 12, true>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*)",1,0.0221
+Current,"void std::vector<EipModels, std::allocator<EipModels> >::_M_realloc_insert<EipModels const&>(__gnu_cxx::__normal_iterator<EipModels*, std::vector<EipModels, std::allocator<EipModels> > >, EipModels const&)",1,0.0221
+Current,"IntraPrediction::getModifiedWideAngle(int, int, int)",1,0.0221
+Current,"IntraPrediction::initPredIntraParams(CodingUnit const&, CompArea, SPS const&)",1,0.0221
+Current,"PU::xInheritedAffineMv(CodingUnit const&, CodingUnit const*, RefPicList, Mv*)",1,0.0221
+Current,"InterPrediction::xLicCopyPredBeforeLic(CodingUnit&, UnitBuf<short>&, bool, bool, UnitBuf<short>*, bool*)",1,0.0221
+Current,"AdaptiveLoopFilterEcm::calcCtuBoundaryCalcAndPadAreas(Area const&, unsigned int, unsigned int, unsigned int, unsigned int, bool) const",1,0.0221
+Current,SampleAdaptiveOffset::CCSAOProcess(CodingStructure&),1,0.0221
+Current,CodingStructure::getMotionBuf(Area const&),1,0.0221
+Current,"PU::xCPMVSimCheck(CodingUnit const&, AffineMergeCtx&, Mv (*) [3], unsigned char, signed char*, AffineModel, int, bool)",1,0.0221
+F,"void simdFilter9x9BlkExtDbResi<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, UnitBuf<short> const&, AreaBuf<short const> const&, AreaBuf<short const> const&, UnitBuf<short const> const&, Area const&, Area const&, CompID, signed char const*, short const*, short const*, ClpRng const&, AdaptiveLoopFilter::EnumBasedBufArray<AdaptiveLoopFilter::LineAccessAreaStorage<short>, AdaptiveLoopFilterEcm::FixFiltIdx, (AdaptiveLoopFilterEcm::FixFiltIdx)0, (AdaptiveLoopFilterEcm::FixFiltIdx)1> const&, AdaptiveLoopFilter::EnumBasedBufArray<AdaptiveLoopFilter::LineAccessAreaStorage<short>, AdaptiveLoopFilterEcm::FixFiltIdx, (AdaptiveLoopFilterEcm::FixFiltIdx)0, (AdaptiveLoopFilterEcm::FixFiltIdx)1> const&, AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, bool, AdaptiveLoopFilterEcm::FixFiltSetCand)",336,7.4967
+F,outside,335,7.4743
+F,"void simdFixFilter9x9Db9Blk<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AreaBuf<short const> const&, AreaBuf<short const> const&, Area const&, AdaptiveLoopFilter::LineAccessAreaStorage<short>&, Area const&, int, unsigned int, ClpRng const&, std::array<short, 4ul> const&)",186,4.1499
+F,"SampleAdaptiveOffset::offsetBlockCcSaoNoClipEdge(CompID, ChromaFormat, int, ClpRng const&, unsigned short, unsigned short, unsigned short, unsigned short, unsigned short, short const*, short const*, short const*, short const*, short*, long, long, long, long, int, int, bool, bool, bool, bool, bool, bool, bool, bool)",163,3.6368
+F,"void simdFixFilter13x13Db9Blk<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AreaBuf<short const> const&, AreaBuf<short const> const&, AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, Area const&, AdaptiveLoopFilter::LineAccessAreaStorage<short>&, Area const&, int, unsigned int, ClpRng const&, std::array<short, 4ul> const&)",162,3.6145
+F,"MD5Transform(unsigned int*, unsigned int const*)",135,3.012
+F,"void simdFilterResi9x9Db9Blk<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AreaBuf<short const> const&, Area const&, Area const&, AdaptiveLoopFilter::LineAccessAreaStorage<short>&, int, unsigned int, short const (&) [7168], ClpRng const&, std::array<short, 4ul> const&)",119,2.6551
+F,"Atg83Direct::decision(AtgPath::State&, unsigned int, unsigned int, unsigned int, Atg83Direct::Pending&)",113,2.5212
+F,TBinDecoder<BinProbModel_Std>::decodeBin(unsigned int),109,2.432
+F,"void simdInvNsptNxN<(X86_VEXT)4>(int*, int*, unsigned int, unsigned int, unsigned int, int, int, int, int, int)",84,1.8742
+F,"simdFixFilter13x13Db9Blk<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AreaBuf<short const> const&, AreaBuf<short const> const&, AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, Area const&, AdaptiveLoopFilter::LineAccessAreaStorage<short>&, Area const&, int, unsigned int, ClpRng const&, std::array<short, 4ul> const&)::{lambda(int, short const*, short const*, short const*, short const*)#1}::operator()(int, short const*, short const*, short const*, short const*) const",72,1.6064
+F,"void simdCalcClassGradBasedFixedFilt<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short>&, Area const&, Area const&, AdaptiveLoopFilterEcm::ClsWndwSize, int, AdaptiveLoopFilter::LaplacianBuf<unsigned int, 144ul, 133ul, AdaptiveLoopFilterEcm::Direction> const&)",61,1.361
+F,CodingStructure::setSplitPred(),55,1.2271
+F,SEIFilmGrainSynthesizer::dataBaseGen(),52,1.1602
+F,"CodingStructure::getTU(Position const&, ChannelType) const [clone .localalias]",52,1.1602
+F,"AreaBuf<short>::rspSignal(std::vector<short, std::allocator<short> > const&)",49,1.0933
+F,"Atg82::family12(AtgPath::State&, unsigned int, unsigned int, unsigned int) [clone .constprop.0]",48,1.071
+F,"IntraPrediction::buildHistogram(short const*, int, unsigned int, unsigned int, int*, bool, bool)",41,0.9148
+F,"CodingStructure::getCU(Position const&, ChannelType) const [clone .localalias]",41,0.9148
+F,"InterPrediction::xPredInterBlk(CompID, CodingUnit const&, Picture const*, Mv const&, UnitBuf<short>&, bool, ClpRng const&, bool, bool, RefPicList, ScalingRatio)",41,0.9148
+F,"void simdFilter9x9Blk<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, UnitBuf<short> const&, UnitBuf<short const> const&, Area const&, Area const&, CompID, signed char const*, short const*, short const*, ClpRng const&, AdaptiveLoopFilter::EnumBasedBufArray<AdaptiveLoopFilter::LineAccessAreaStorage<short>, AdaptiveLoopFilterEcm::FixFiltIdx, (AdaptiveLoopFilterEcm::FixFiltIdx)0, (AdaptiveLoopFilterEcm::FixFiltIdx)1> const&) [clone .isra.0]",37,0.8255
+F,"void simdInterpolateHorM4_12tap<(X86_VEXT)4, 12, false>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .constprop.0]",37,0.8255
+F,"void simdGaussFiltering<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short>&, AreaBuf<short const> const&, Area const&, Area const&, ClpRng const&, std::array<short, 4ul> const&)",37,0.8255
+F,"CABACReader::residual_coding_subblock(CoeffCodingContext&, int*, unsigned long, int&)",37,0.8255
+F,"TrQuant::xCalcSignPredCosts(TransformUnit&, CompID, std::vector<Position, std::allocator<Position> > const&, std::vector<short, std::allocator<short> > const*)",36,0.8032
+F,"DeblockingFilter::xEdgeFilterLuma(CodingUnit const&, DeblockingFilter::EdgeDir, int)",35,0.7809
+F,"DQIntern::Quantizer::dequantBlock(TransformUnit const&, CompID, QpParam const&, AreaBuf<int>&, bool, int*, unsigned long) const",33,0.7363
+F,"InterPrediction::xPredInterBi(CodingUnit&, UnitBuf<short>&, bool, bool, UnitBuf<short>*)",32,0.714
+F,"void simdFilter<(X86_VEXT)4, 12, false, true, false, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",31,0.6917
+F,"void simdFilter<(X86_VEXT)4, 6, false, true, false, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",30,0.6693
+F,"InterPrediction::xObmcFetchPred(CodingUnit const&, UnitBuf<short>&, bool const*)",29,0.647
+F,"UnitArea::UnitArea(ChromaFormat, Area const&)",29,0.647
+F,"DeblockingFilter::xGetBoundaryStrengthSingle(CodingUnit const&, DeblockingFilter::EdgeDir, Position const&, ChannelType) const",29,0.647
+F,"void roundClip_SSE<(X86_VEXT)4, 8>(int*, unsigned int, unsigned int, unsigned int, int, int, int, int)",28,0.6247
+F,"AdaptiveLoopFilterEcm::filterBlkCcAlf(AreaBuf<short> const&, UnitBuf<short const> const&, UnitBuf<short const> const&, Area const&, Area const&, CompID, short const*, ClpRngs const&, CodingStructure&)",28,0.6247
+F,"Atg82::family13(AtgPath::State&, unsigned int, unsigned int, unsigned int) [clone .constprop.0]",26,0.5801
+F,"simdDeriveClassificationLaplacian(AreaBuf<short const> const&, Area const&, AdaptiveLoopFilter::LaplacianBuf<unsigned int, 144ul, 133ul, AdaptiveLoopFilterEcm::Direction>&, int)",25,0.5578
+F,"CccmCovariance::gaussElimination(long (*) [11], long*, long*, long*, long*, int, int, int, bool)",25,0.5578
+F,DecLib::DecLib(),22,0.4909
+F,"PU::getColocatedMVP(CodingUnit const&, RefPicList const&, Position const&, Mv&, int const&, bool)",22,0.4909
+F,CodingStructure::getMotionInfo(Position const&),21,0.4685
+F,"InterPrediction::obmcFilter(CodingUnit const&, UnitBuf<short>&, bool, bool)",21,0.4685
+F,"IntraPrediction::xIntraPredTimdAngLuma(short*, long, short*, int, int, int, int, ClpRng const&, int, int)",21,0.4685
+F,"void fastInv_SSE<(X86_VEXT)4, 32u>(short const*, int const*, int*, unsigned int, unsigned int, unsigned int)",20,0.4462
+F,"DeblockingFilter::deblockCu(CodingUnit&, DeblockingFilter::EdgeDir)",20,0.4462
+F,"CodingStructure::getCURestricted(Position const&, CodingUnit const&, ChannelType) const",20,0.4462
+F,CodingUnit::CodingUnit(CodingUnit const&),19,0.4239
+F,"Picture::getBuf(CompID, PictureType const&) const",18,0.4016
+F,"Quant::getSignPosPredArea(TransformUnit const&, CompID, std::vector<Position, std::allocator<Position> >&)",18,0.4016
+F,"TrQuant::xGetSignPredTemplate(TransformUnit const&, CompID)",17,0.3793
+F,"void simdDeriveVariance<(X86_VEXT)4>(AreaBuf<short const> const&, Area const&, AdaptiveLoopFilter::LaplacianBuf<unsigned int, 144ul, 133ul, AdaptiveLoopFilterEcm::Direction>&)",17,0.3793
+F,initROM(),16,0.357
+F,"SampleAdaptiveOffset::clipCTU(CodingStructure&, UnitBuf<short>&, UnitArea const&, CompID)",16,0.357
+F,"SampleAdaptiveOffset::offsetBlockCcSaoNoClip(CompID, ChromaFormat, int, ClpRng const&, unsigned short, unsigned short, unsigned short, unsigned short, short const*, short const*, short const*, short const*, short*, long, long, long, long, int, int, bool, bool, bool, bool, bool, bool, bool, bool)",16,0.357
+F,"DeblockingFilter::xEdgeFilterChroma(CodingUnit const&, DeblockingFilter::EdgeDir, int)",16,0.357
+F,"void (anonymous namespace)::calculateCorrelationMatrix<(X86_VEXT)4>(int, int, int, short const**, long*, int)",16,0.357
+F,"Atg83::open(Atg83::Evidence&, CodingUnit const*, CodingUnit const*, CodingStructure const&, Partitioner const&)",15,0.3347
+F,"InterPrediction::xObmcSubBlock(CodingUnit const&, CodingUnit&, UnitBuf<short>&, bool const*, bool const*, bool, bool)",15,0.3347
+F,"Atg82::family10(AtgPath::State&, unsigned int, unsigned int, unsigned int) [clone .constprop.0]",14,0.3124
+F,"void fastInv_SSE<(X86_VEXT)4, 16u>(short const*, int const*, int*, unsigned int, unsigned int, unsigned int)",14,0.3124
+F,"void BilateralFilter::simdFilterDiamond5x5<(X86_VEXT)4>(unsigned int, unsigned int, short*, short*, ClpRng const&, short*, long, int, int, int, int, bool, signed char const*, bool, int)",14,0.3124
+F,"InterpolationFilter::filterVer(CompID, short const*, long, short*, long, int, int, int, bool, bool, ClpRng const&, InterpolationFilter::Filter) const",14,0.3124
+F,"AreaBuf<short>::addAvg(AreaBuf<short const> const&, AreaBuf<short const> const&, ClpRng const&, bool**, int, bool*)",14,0.3124
+F,"AdaptiveLoopFilterEcm::calcClassBandBased(AdaptiveLoopFilter::LineAccessAreaStorage<short>&, Area const&, Area const&, AreaBuf<short const> const&, int, int, AreaBuf<short const> const&, unsigned int (&) [133][144])",14,0.3124
+F,"LoopFilterCccm::lfCccmSumStatisticsDecoder(int&, short const*, short const*, short const*, short const*, short const*, int, int, int)",14,0.3124
+F,"void copyClip_SSE<(X86_VEXT)4, 8>(short const*, long, short*, long, int, int, ClpRng const&)",14,0.3124
+F,"Picture::getBuf(CompArea const&, PictureType const&) const",14,0.3124
+F,"CABACReader::split_cu_mode(CodingStructure&, Partitioner&)",14,0.3124
+F,LoopFilterCccm::lfCccmFiltersConvolution(),14,0.3124
+F,createPdpFilters(),13,0.29
+F,"bool simdPredIntraOpt<(X86_VEXT)4>(AreaBuf<short>&, CodingUnit const&, unsigned int, ClpRng const&, short*, short*)",13,0.29
+F,"void cpyResi_SSE<(X86_VEXT)4, 8>(int const*, short*, long, unsigned int, unsigned int)",13,0.29
+F,"InterPrediction::xObmcOverlap(CodingUnit const&, int, UnitBuf<short>&, UnitBuf<short>&, bool const*)",13,0.29
+F,"PU::getInterMergeSubPuMvpCand(CodingUnit const&, AffineMergeCtx&, int)",13,0.29
+F,"InterPrediction::xObmcCheckSkip(CodingUnit const&, CompID, UnitBuf<short> const&, UnitBuf<short>&)",13,0.29
+F,"PU::getInterMergeCandidates(CodingUnit const&, MergeCtx&, int, int const&, int)",13,0.29
+F,UnitArea::contains(UnitArea const&) const,13,0.29
+F,"void fastInv_SSE<(X86_VEXT)4, 64u>(short const*, int const*, int*, unsigned int, unsigned int, unsigned int)",12,0.2677
+F,"InterPrediction::xLicPredBlk(CodingUnit const&, CompID, Picture const*, Mv const*, bool, AreaBuf<short>, RefPicList)",12,0.2677
+F,"InterPrediction::xPredInterUni(CodingUnit const&, RefPicList const&, UnitBuf<short>&, bool, bool, bool, bool, bool)",12,0.2677
+F,"AreaBuf<short>::copyClip(AreaBuf<short const> const&, ClpRng const&)",12,0.2677
+F,BinDecoderBase::decodeBinsEP(unsigned int),11,0.2454
+F,"void fastInv_SSE<(X86_VEXT)4, 128u>(short const*, int const*, int*, unsigned int, unsigned int, unsigned int)",11,0.2454
+F,"void simdInvLfnstNxN<(X86_VEXT)4>(int*, int*, unsigned int, unsigned int, unsigned int, int, int)",11,0.2454
+F,"simdFixFilter13x13Db9Blk<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AreaBuf<short const> const&, AreaBuf<short const> const&, AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, Area const&, AdaptiveLoopFilter::LineAccessAreaStorage<short>&, Area const&, int, unsigned int, ClpRng const&, std::array<short, 4ul> const&)::{lambda(int, short const*, short const*, short const*, short const*)#2}::operator()(int, short const*, short const*, short const*, short const*) const",11,0.2454
+F,"void simdInterpolate4x4_12tap<false>(ClpRng const&, short const*, long, short*, long, int, int, short const*, short const*)",11,0.2454
+F,"TransformUnit::init(int**, unsigned char**, EnumArray<short*, ChannelType>&, EnumArray<bool*, ChannelType>&)",11,0.2454
+F,"void InterpolationFilter::filterCopy<true, true>(ClpRng const&, short const*, long, short*, long, int, int, bool)",11,0.2454
+F,"PU::getSameMotionNeighbor(CodingUnit const&, int, int, int, MotionInfo&, MotionInfo&, CodingUnit const*&, bool&)",11,0.2454
+F,"InterPrediction::xObmcSubBlockBlend(CodingUnit const&, UnitBuf<short>&, CompID, int const (*) [2][4])",10,0.2231
+F,AreaBuf<MotionInfo>::fill(MotionInfo const&),9,0.2008
+F,"void simdInterpolateVerM2<(X86_VEXT)4, 6, true>(short const*, long, short*, long, int, int, int, ClpRng const&, short const*) [clone .isra.0]",9,0.2008
+F,DecCu::xDecodeInterTexture(CodingUnit&),9,0.2008
+F,"void simdFilter<(X86_VEXT)4, 6, true, false, false, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",9,0.2008
+F,"Picture::getRecoBuf(CompID, bool) const",9,0.2008
+F,AreaBuf<short>::copyFrom(AreaBuf<short const> const&),9,0.2008
+F,"InterpolationFilter::filterHor(CompID, short const*, long, short*, long, int, int, int, bool, ClpRng const&, InterpolationFilter::Filter) const",9,0.2008
+F,"TU::getCbf(TransformUnit const&, CompID const&)",9,0.2008
+F,"Atg82::family6(AtgPath::State&, unsigned int, unsigned int, unsigned int) [clone .constprop.0]",9,0.2008
+F,"TrQuant::recCoeffSigns(TransformUnit&, CompID, std::vector<short, std::allocator<short> > const*)",9,0.2008
+F,"void simdFilterCopy<(X86_VEXT)4, true, true>(ClpRng const&, short const*, long, short*, long, int, int, bool)",9,0.2008
+F,"DeblockingFilter::xPelFilterLuma(short*, long, int, bool, bool, bool, int, bool, bool, ClpRng const&, bool, bool, DeblockingFilter::FilterLenPair)",8,0.1785
+F,"QpParam::QpParam(int, CompID, int, int, int, ChromaFormat, int, SPS const*)",8,0.1785
+F,"AreaBuf<short>::linearTransform(int, int, int, bool, ClpRng const&)",8,0.1785
+F,"InterPrediction::xSubPuMC(CodingUnit&, UnitBuf<short>&, RefPicList const&, bool, bool)",8,0.1785
+F,CompArea::xRecalcLumaToChroma(),8,0.1785
+F,"DeriveCtx::CtxSplit(CodingStructure const&, Partitioner&, unsigned int&, unsigned int&, unsigned int&, unsigned int&, unsigned int&, bool*) const",8,0.1785
+F,"void simdInterpolateVerM4_12tap<(X86_VEXT)4, 12, true>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .isra.0]",8,0.1785
+F,"PU::getRMVFAffineGuideCand(CodingUnit const&, CodingUnit const&, AffineMergeCtx&, std::vector<RMVFInfo, std::allocator<RMVFInfo> > (*) [4], int)",8,0.1785
+F,"TU::getCbfAtDepth(TransformUnit const&, CompID const&, unsigned int const&)",8,0.1785
+F,DecCu::xDeriveCuMvs(CodingUnit&),8,0.1785
+F,"CU::isSameSlice(CodingUnit const&, CodingUnit const&)",8,0.1785
+F,"QpParam::QpParam(TransformUnit const&, CompID const&, int)",7,0.1562
+F,QTBTPartitioner::updateMaxMttDepth(CodingStructure const&),7,0.1562
+F,"simdFixFilter9x9Db9Blk<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AreaBuf<short const> const&, AreaBuf<short const> const&, Area const&, AdaptiveLoopFilter::LineAccessAreaStorage<short>&, Area const&, int, unsigned int, ClpRng const&, std::array<short, 4ul> const&)::{lambda(int, short const*, short const*, short const*, short const*)#1}::operator()(int, short const*, short const*, short const*, short const*) const",7,0.1562
+F,"void simdFilter<(X86_VEXT)4, 12, true, false, true, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",7,0.1562
+F,"QTBTPartitioner::canSplit(CodingStructure const&, bool&, bool&, bool&, bool&, bool&, bool&)",7,0.1562
+F,"IntraPrediction::xFillReferenceSamples(AreaBuf<short const> const&, short*, CompArea const&, CodingUnit const&)",7,0.1562
+F,"divideRMVF(long, long, int, bool)",7,0.1562
+F,"IntraPrediction::deriveSgpmModeOrdered(AreaBuf<short const> const&, CompArea const&, CodingUnit&, static_vector<SgpmInfo, 16ul>&, static_vector<double, 16ul>&, IPMFusionData<signed char, 6> const&)",6,0.1339
+F,"IntraPrediction::xPredTimdIntraAng(AreaBuf<short const> const&, ClpRng const&, short*, long, int, int, TemplateType, int, int, unsigned int)",6,0.1339
+F,"void reco_SSE<(X86_VEXT)4, 8>(short const*, long, short const*, long, short*, long, int, int, ClpRng const&)",6,0.1339
+F,UnitBuf<short>::subBuf(UnitArea const&),6,0.1339
+F,"void md5_plane<2u>(MD5&, short const*, unsigned int, unsigned int, long)",6,0.1339
+F,MD5Update,6,0.1339
+F,"IntraPrediction::xGetLumaRecPixels(CodingUnit const&, CompArea, bool)",6,0.1339
+F,"void InterPrediction::mcFramePadOneSide<(boundaryDirection)2>(Picture*, Slice&, CodingUnit*, PelStorage*, UnitArea, PelStorage*)",6,0.1339
+F,"InterPrediction::xPredAffineBlk(CompID const&, CodingUnit const&, Picture const*, Mv const*, UnitBuf<short>&, bool, ClpRng const&, RefPicList, bool, ScalingRatio, bool)",6,0.1339
+F,CodingUnit::initPuData(),6,0.1339
+F,BinDecoderBase::decodeBinEP(),6,0.1339
+F,CU::traverseTUs(CodingUnit&),6,0.1339
+F,"DecCu::xDecodeInterTU(TransformUnit&, CompID)",6,0.1339
+F,LoopFilterCccm::lfCccmFillDownsampledLumaBuffers(CodingStructure const&),6,0.1339
+F,"Atg82::family16(AtgPath::State&, unsigned int, unsigned int, unsigned int) [clone .constprop.0]",5,0.1116
+F,"IntraPrediction::xCccmGetLumaVal(CodingUnit const&, AreaBuf<short const>, int, int, int) const",5,0.1116
+F,"void InterPrediction::mcFramePadOneSide<(boundaryDirection)0>(Picture*, Slice&, CodingUnit*, PelStorage*, UnitArea, PelStorage*)",5,0.1116
+F,"void simdFilterCopy<(X86_VEXT)4, true, false>(ClpRng const&, short const*, long, short*, long, int, int, bool)",5,0.1116
+F,"void simdInterpolateHorM8_AVX2<(X86_VEXT)4, 6, false>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .constprop.0]",5,0.1116
+F,"InterPrediction::motionCompensation(CodingUnit&, UnitBuf<short>&, RefPicList, bool, bool, UnitBuf<short>*, bool)",5,0.1116
+F,"DecCu::decompressCtu(CodingStructure&, UnitArea const&)",5,0.1116
+F,Picture::extendMcPaddedBorder(int),5,0.1116
+F,convertMvFixedToFloat(int),5,0.1116
+F,unsigned long RdCost::xGetHADs_SIMD<(X86_VEXT)4>(DistParam const&),5,0.1116
+F,"CodingStructure::isDecomp(Position const&, ChannelType) const",5,0.1116
+F,"clipMvInPic(Mv&, Position const&, Size const&, SPS const&, PPS const&)",5,0.1116
+F,"AreaBuf<short>::addMirrorExtension(unsigned int, unsigned int)",5,0.1116
+F,"IntraPrediction::xIntraPredTimdAngGradPdpc(short*, long, short*, short*, int, int, int, int, int, int, int, ClpRng const&)",5,0.1116
+F,"void simdInterpolateHorM4<(X86_VEXT)4, 6, false>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .constprop.0]",5,0.1116
+F,"DecCu::xIntraRecBlk(TransformUnit&, CompID)",5,0.1116
+F,CodingUnit::initCuData(),5,0.1116
+F,PPS::getSubPicFromPos(Position const&) const,5,0.1116
+F,"MergeCtx::checkSimilarMotion(int, unsigned int) const",5,0.1116
+F,"CodingStructure::createInternals(UnitArea const&, bool, bool, bool)",4,0.0892
+F,"void simdInterpolateVerM4_12tap<(X86_VEXT)4, 12, false>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .constprop.0]",4,0.0892
+F,InterPrediction::xCheckIdenticalMotion(CodingUnit const&),4,0.0892
+F,"CodingStructure::addCU(UnitArea const&, ChannelType)",4,0.0892
+F,"PU::getIntraMPMs(CodingUnit const&, unsigned char*, unsigned char*)",4,0.0892
+F,"IntraPrediction::xPredIntraAng(AreaBuf<short const> const&, AreaBuf<short>&, ChannelType, ClpRng const&, bool)",4,0.0892
+F,"AdaptiveLoopFilterEcm::copyAddInputsBeforeDBF(CodingStructure const&, TrQuant&)",4,0.0892
+F,"_byteStreamNALUnit(InputByteStream&, std::vector<unsigned char, std::allocator<unsigned char> >&, AnnexBStats&)",4,0.0892
+F,"void simdFilter<(X86_VEXT)4, 6, true, false, true, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",4,0.0892
+F,"CccmCovariance::gaussBacksubstitution(long*, int, int, int, int)",4,0.0892
+F,CodingStructure::getRecoBuf(UnitArea const&),4,0.0892
+F,"CoeffCodingContext::CoeffCodingContext(TransformUnit const&, CompID, bool, BdpcmMode)",4,0.0892
+F,"TrQuant::getTrTypes(TransformUnit const&, CompID, TransType&, TransType&)",4,0.0892
+F,"CodingStructure::setDecomp(UnitArea const&, bool)",4,0.0892
+F,"CABACReader::residual_coding_coef(TransformUnit&, CompID, CUCtx&)",4,0.0892
+F,"CodingStructure::addTU(UnitArea const&, ChannelType)",4,0.0892
+F,InterPrediction::xFillIBCBuffer(CodingUnit&),4,0.0892
+F,PPS::getSubPicFromCU(CodingUnit const&) const,4,0.0892
+F,"void simdFilter<(X86_VEXT)4, 6, false, true, true, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",4,0.0892
+F,"LeastSquaresSolver::gaussElimination(long (*) [17], long*, long*, int, int)",4,0.0892
+F,"void fastInv_SSE<(X86_VEXT)4, 8u>(short const*, int const*, int*, unsigned int, unsigned int, unsigned int)",4,0.0892
+F,"void std::vector<RMVFInfo, std::allocator<RMVFInfo> >::_M_realloc_insert<RMVFInfo>(__gnu_cxx::__normal_iterator<RMVFInfo*, std::vector<RMVFInfo, std::allocator<RMVFInfo> > >, RMVFInfo&&)",3,0.0669
+F,"InterPrediction::xObmcIsSkip(CodingUnit const&, UnitBuf<short> const&, bool*)",3,0.0669
+F,"TrQuant::xInvNspt(TransformUnit const&, int const*, int*, CompID, int, int)",3,0.0669
+F,"CABACReader::residual_coding_sign(TransformUnit&, CompID)",3,0.0669
+F,"void simdPredIntraPlanar<(X86_VEXT)4>(AreaBuf<short const> const&, AreaBuf<short>&, PlanarDirType const&)",3,0.0669
+F,"QTBTPartitioner::splitCurrArea(PartSplit, CodingStructure const&)",3,0.0669
+F,"bool isMvOOB_SSE<(X86_VEXT)4>(Mv const&, Position, Size, SPS const*, PPS const*, bool*, bool*, bool, ChromaFormat)",3,0.0669
+F,"void simdInterpolateVerM8_AVX2<(X86_VEXT)4, 6, true>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .isra.0]",3,0.0669
+F,"DeblockingFilter::xFilteringPandQ(short*, long, DeblockingFilter::FilterLenPair, int)",3,0.0669
+F,"InterPrediction::xLocalIlluComp(CodingUnit const&, CompID, Picture const*, Mv const*, bool, AreaBuf<short>&, RefPicList)",3,0.0669
+F,"BilateralFilter::getApplyBIF(TransformUnit const&, CompID)",3,0.0669
+F,"IntraPrediction::xIntraPredTimdAngPdpc(short*, long, short*, int, int, int, int, int, int)",3,0.0669
+F,"PU::getAffineMergeCand(CodingUnit const&, AffineMergeCtx&, int, bool)",3,0.0669
+F,"TrQuant::xIT(TransformUnit const&, CompID const&, AreaBuf<int const> const&, AreaBuf<short>&)",3,0.0669
+F,CodingStructure::getPredBuf(CompArea const&),3,0.0669
+F,"SampleAdaptiveOffset::SAOProcess(CodingStructure&, SAOBlkParam*)",3,0.0669
+F,"IntraPrediction::reorderEipCands(CodingUnit const&, static_vector<EipModels, 12ul>&, CompID)",3,0.0669
+F,"QTBTPartitioner::canSplit(PartSplit, CodingStructure const&)",3,0.0669
+F,"void InterPrediction::mcFramePadOneSide<(boundaryDirection)3>(Picture*, Slice&, CodingUnit*, PelStorage*, UnitArea, PelStorage*)",3,0.0669
+F,"TU::getMaxLog2SignPredArea(TransformUnit const&, CompID)",3,0.0669
+F,"simdDeriveClassificationLaplacianBig(Area const&, AdaptiveLoopFilter::LaplacianBuf<unsigned int, 144ul, 133ul, AdaptiveLoopFilterEcm::Direction>&)",3,0.0669
+F,"void simdFilter<(X86_VEXT)4, 12, true, false, false, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",3,0.0669
+F,"LeastSquaresSolver::solve(IntraPrediction const&, int, short const*, int, int, short const*, int, ConvModel*, short const*, int, ConvModel*)",3,0.0669
+F,"CABACReader::residual_coding_subblockTS(CoeffCodingContext&, int*, int)",3,0.0669
+F,"void simdFilter4x4_N6<(X86_VEXT)4, true>(ClpRng const&, short const*, long, short*, long, int, int, short const*, short const*)",3,0.0669
+F,"DeblockingFilter::xSetEdgefilterMultiple(CodingUnit const&, DeblockingFilter::EdgeDir, Area const&, bool, bool)",3,0.0669
+F,"IntraPrediction::xCccmCreateLumaRef(CodingUnit const&, int)",3,0.0669
+F,"CccmCovariance::solve3(long (*) [11], long*, long*, int, int, int, CccmModel&, CccmModel&, bool)",3,0.0669
+F,"void simdFilter<(X86_VEXT)4, 12, false, true, true, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",3,0.0669
+F,"void simdFilter4x4_N6<(X86_VEXT)4, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*, short const*)",3,0.0669
+F,"void InterPrediction::mcFramePadOneSide<(boundaryDirection)1>(Picture*, Slice&, CodingUnit*, PelStorage*, UnitArea, PelStorage*)",3,0.0669
+F,"LoopFilterCccm::lfCccmCollectData2(short const*, short const*, short const*, int, int)",3,0.0669
+F,"IntraPrediction::reorderCCPCandidates(CodingUnit&, CrossCompModels*, int, int*)",2,0.0446
+F,"void simdIntraAnglePDPC<(X86_VEXT)4>(short*, long, short const*, int, int, int, int)",2,0.0446
+F,AreaBuf<short>::transposedFrom(AreaBuf<short const> const&),2,0.0446
+F,"DeblockingFilter::xSetMaxFilterLengthPQFromTransformSizes(DeblockingFilter::EdgeDir, CodingUnit const&, TransformUnit const&, int)",2,0.0446
+F,"PU::xCalcRMVFParameters(std::vector<RMVFInfo, std::allocator<RMVFInfo> >&, long (*) [4], long (*) [3][3], long (*) [3], unsigned char, unsigned short)",2,0.0446
+F,CABACReader::merge_idx(CodingUnit&),2,0.0446
+F,"void linTf_SSE_entry<(X86_VEXT)4, 4>(short const*, long, short*, long, int, int, int, int, int, ClpRng const&, bool)",2,0.0446
+F,AreaBuf<int>::computeAbsSum() const,2,0.0446
+F,PU::checkRprLicCondition(CodingUnit const&),2,0.0446
+F,"PU::addSpatialAffineMergeHMVPCand(CodingUnit const&, AffineMergeCtx&, static_vector<AffineMotionInfo, 7ul>*, int, CodingUnit const**, Position*, int, int)",2,0.0446
+F,"TU::getICTMode(TransformUnit const&, int)",2,0.0446
+F,"CodingStructure::getCURestricted(Position const&, Position, unsigned int, unsigned int, ChannelType) const",2,0.0446
+F,"isNeighbourAvailable(CodingUnit const&, CodingUnit const&, PPS const&)",2,0.0446
+F,CodingUnit::getMotionInfo(Position const&) const,2,0.0446
+F,"void simdFilter<(X86_VEXT)4, 6, true, true, true, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",2,0.0446
+F,"void linTf_SSE_entry<(X86_VEXT)4, 8>(short const*, long, short*, long, int, int, int, int, int, ClpRng const&, bool)",2,0.0446
+F,"PU::spanMotionInfo(CodingUnit&, AffineMergeCtx const*)",2,0.0446
+F,createMipFilters(),2,0.0446
+F,"PU::getFinalIntraMode(CodingUnit const&, ChannelType const&)",2,0.0446
+F,"QTBTPartitioner::nextPart(CodingStructure const&, bool)",2,0.0446
+F,"IntraPrediction::xIntraPredTimdHorVerPdpc(short*, long, short*, int, int, int, int, int, short const*, ClpRng const&)",2,0.0446
+F,"PU::getGeoMergeCandidates(CodingUnit const&, MergeCtx&)",2,0.0446
+F,"Picture::getRecoBuf(CompArea const&, bool) const",2,0.0446
+F,"void simdIntraPredSampleFilter<(X86_VEXT)4>(AreaBuf<short const> const&, AreaBuf<short>&)",2,0.0446
+F,"TU::getNstIdx(TransformUnit const&, CompID const&)",2,0.0446
+F,"void simdInterpolateHorM4_12tap<(X86_VEXT)4, 12, true>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*)",2,0.0446
+F,"DepQuant::dequant(TransformUnit const&, AreaBuf<int>&, CompID const&, QpParam const&)",2,0.0446
+F,"DeriveCtx::setNeighbourCus(CodingStructure const&, UnitArea const&, ChannelType)",2,0.0446
+F,CodingStructure::getPredBuf(UnitArea const&),2,0.0446
+F,DeriveCtx::CtxAffineFlag(CodingUnit const&) const,2,0.0446
+F,"void addAvg_SSE<(X86_VEXT)4, 8>(short const*, long, short const*, long, short*, long, int, int, int, int, ClpRng const&, bool**, int, bool*)",2,0.0446
+F,CU::saveMotionForHmvp(CodingUnit const&),2,0.0446
+F,"void reco_SSE<(X86_VEXT)4, 4>(short const*, long, short const*, long, short*, long, int, int, ClpRng const&)",2,0.0446
+F,CS::saveTemporalEipModel(CodingStructure&),2,0.0446
+F,"void simdIntraAngleGradPDPC<(X86_VEXT)4>(short*, long, short const*, short const*, int, int, int, int, int, ClpRng const&, bool)",2,0.0446
+F,DeblockingFilter::deblockingFilterPic(CodingStructure&),2,0.0446
+F,"CodingStructure::getCU(Position const&, ChannelType)",2,0.0446
+F,"PU::getNSPTMatrixDim(int, int)",2,0.0446
+F,"SampleAdaptiveOffset::offsetBlockNoClip(int, ClpRng const&, SAOModeNewTypes, int*, short const*, short*, long, long, int, int, bool, bool, bool, bool, bool, bool, bool, bool, int*, int*, int, int)",2,0.0446
+F,"CABACReader::cbf_comp(CompArea const&, unsigned int, bool, BdpcmMode)",2,0.0446
+F,"fastInverseDCT2_B8(int const*, int*, int, int, int, int, int, int)",2,0.0446
+F,"IntraPrediction::eipPred(CodingUnit const&, AreaBuf<short>&, CompID)",2,0.0446
+F,"RdCost::xCalcHADs2x2(short const*, short const*, long, long, int)",2,0.0446
+F,CABACReader::intra_luma_pred_mode(CodingUnit&),2,0.0446
+F,"void simdInterpolateVerM16_12tap<(X86_VEXT)4, 12, true>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*)",2,0.0446
+F,"Picture::getBuf(CompArea const&, PictureType const&)",2,0.0446
+F,"void simdIntraPredAngleLuma<(X86_VEXT)4>(short const*, short*, int, int, long, int, int, ClpRng const&, bool, bool)",2,0.0446
+F,"PU::convertNonAdjAffineBlkPos(Position const&, int, int)",2,0.0446
+F,"CodingStructure::traverseCUs(UnitArea const&, ChannelType)",2,0.0446
+F,CodingStructure::addEmptyTUs(Partitioner&) [clone .localalias],2,0.0446
+F,"IntraPrediction::deriveIpmForTransform(AreaBuf<short const>, CodingUnit&)",2,0.0446
+F,PU::checkBDMVRCondition(CodingUnit const&),2,0.0446
+F,"IntraPrediction::locDepBlending(short*, long, short*, long, short*, long, short*, long, int, int, int, int, int, int, int)",2,0.0446
+F,"CABACReader::last_sig_coeff(CoeffCodingContext&, TransformUnit&, CompID)",2,0.0446
+F,"DecSlice::decompressSlice(Slice*, InputBitstream*, int)",2,0.0446
+F,"void xWeightedGeoBlk_SSE<(X86_VEXT)4>(CodingUnit const&, unsigned int, unsigned int, CompID, unsigned char, unsigned char, UnitBuf<short>&, UnitBuf<short>&, UnitBuf<short>&)",2,0.0446
+F,"IntraPrediction::predIntraDimd(AreaBuf<short>&, CodingUnit&, CompArea const&)",2,0.0446
+F,"IntraPrediction::getNeighborsEipCands(CodingUnit const&, static_vector<EipModels, 12ul>&, CompID)",2,0.0446
+F,"IntraPrediction::xFillTimdReferenceSamples(AreaBuf<short const> const&, short*, CompArea const&, CodingUnit const&, int, int)",2,0.0446
+F,"void applyPROF_SSE<(X86_VEXT)4>(short*, long, short const*, long, int, int, short const*, short const*, long, int const*, int const*, long, bool, int, short, ClpRng const&)",2,0.0446
+F,AdaptiveLoopFilterEcm::ALFProcess(CodingStructure&),2,0.0446
+F,"Reshape::calculateChromaAdjVpduNei(TransformUnit&, CompArea const&)",2,0.0446
+F,TransformUnit::initData(),2,0.0446
+F,PU::isBMMergeFlagCoded(CodingUnit const&),2,0.0446
+F,"PU::xCPMVSimCheck(CodingUnit const&, AffineMergeCtx&, Mv (*) [3], unsigned char, signed char*, AffineModel, int, bool)",2,0.0446
+F,"IntraPrediction::xPredTimdIntraPlanar(AreaBuf<short const> const&, short*, long, int, int, TemplateType, int, int)",2,0.0446
+F,CodingUnit::operator=(CodingUnit const&),2,0.0446
+F,"UnitBuf<short>::copyClip(UnitBuf<short const> const&, ClpRngs const&, bool, bool)",2,0.0446
+F,"TrQuant::xGetUniTransformIdx(TransformUnit const&, CompID)",2,0.0446
+F,"IntraPrediction::geneWeightedPred(AreaBuf<short>&, CodingUnit const&, short const*, CompID)",2,0.0446
+F,"IntraPrediction::initIntraEip(CodingUnit&, CompArea const&)",2,0.0446
+F,"InterPrediction::xWeightedAverage(CodingUnit const&, bool, int, UnitBuf<short const> const&, UnitBuf<short const> const&, UnitBuf<short>&, bool, bool, bool, UnitBuf<short>*, bool**, int, bool**, int, bool*, bool, bool, int)",2,0.0446
+F,CABACReader::sbt_mode(CodingUnit&),2,0.0446
+F,"void simdFilter<(X86_VEXT)4, 8, true, false, true, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",1,0.0223
+F,CS::isDualITree(CodingStructure const&),1,0.0223
+F,"IntraPrediction::getCurEipCands(CodingUnit const&, static_vector<EipModels, 9ul>&, CompID)",1,0.0223
+F,"void IntraPrediction::xCccmApplyModelsTemplate<(ConvModelType)4, false>(CodingUnit const&, CrossCompModels const&, AreaBuf<short>&, AreaBuf<short>&, bool, bool) const",1,0.0223
+F,"void simdInterpolateVerM16_12tap<(X86_VEXT)4, 12, false>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .constprop.0]",1,0.0223
+F,Reshape::getPWLIdxInv(int),1,0.0223
+F,CABACReader::affine_amvr_mode(CodingUnit&),1,0.0223
+F,"PartLevel::PartLevel(PartSplit, std::vector<UnitArea, std::allocator<UnitArea> >&&)",1,0.0223
+F,"AdaptiveLoopFilterEcm::calcCtuBoundaryCalcAndPadAreas(Area const&, unsigned int, unsigned int, unsigned int, unsigned int, bool) const",1,0.0223
+F,"DecLib::finishPicture(int&, std::__cxx11::list<Picture*, std::allocator<Picture*> >*&, MsgLevel, bool)",1,0.0223
+F,"void cpyResi_SSE<(X86_VEXT)4, 4>(int const*, short*, long, unsigned int, unsigned int)",1,0.0223
+F,"void xWeightedSgpm_SSE<(X86_VEXT)4>(CodingUnit const&, unsigned int, unsigned int, CompID, unsigned char, AreaBuf<short>&, AreaBuf<short>&, AreaBuf<short>&)",1,0.0223
+F,"std::vector<unsigned char, std::allocator<unsigned char> >::_M_fill_insert(__gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, std::allocator<unsigned char> > >, unsigned long, unsigned char const&)",1,0.0223
+F,"void simdInterpolateVerM8_AVX2<(X86_VEXT)4, 6, false>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .constprop.0]",1,0.0223
+F,PartLevel::PartLevel(),1,0.0223
+F,"CABACReader::coding_tree_unit(CodingStructure&, UnitArea const&, EnumArray<int, ChannelType>&, unsigned int)",1,0.0223
+F,roundMvComp(int),1,0.0223
+F,"SignPred::_predTop(AreaBuf<short const> const&, AreaBuf<short const> const&, std::vector<short, std::allocator<short> > const*, short*)",1,0.0223
+F,CABACReader::initCtxModels(Slice&),1,0.0223
+F,"IntraPrediction::findDecoderDerivedCcpModel(CodingUnit&, CrossCompModels&, CrossCompModels&)",1,0.0223
+F,"CU::getSplitAtDepth(CodingUnit const&, unsigned int)",1,0.0223
+F,void Picture::TemplateMatchingPadding<(boundaryDirection)3>(Area) [clone .isra.0],1,0.0223
+F,"InterPrediction::xLicCopyPredBeforeLic(CodingUnit&, UnitBuf<short>&, bool, bool, UnitBuf<short>*, bool*)",1,0.0223
+F,"IntraPrediction::initPredIntraParams(CodingUnit const&, CompArea, SPS const&)",1,0.0223
+F,"AreaBuf<short>::reconstruct(AreaBuf<short const> const&, AreaBuf<short const> const&, ClpRng const&)",1,0.0223
+F,"computeDeltaAndShiftCore(Position, Mv, std::vector<RMVFInfo, std::allocator<RMVFInfo> >&)",1,0.0223
+F,CABACReader::prediction_unit(CodingUnit&),1,0.0223
+F,"buildRegressionMatrixCore(std::vector<RMVFInfo, std::allocator<RMVFInfo> >&, long (*) [3][3], long (*) [3], unsigned short)",1,0.0223
+F,"CU::isSameSubPic(CodingUnit const&, CodingUnit const&)",1,0.0223
+F,CodingStructure::clearTUs(),1,0.0223
+F,"void IntraPrediction::xCccmApplyModelsTemplate<(ConvModelType)1, true>(CodingUnit const&, CrossCompModels const&, AreaBuf<short>&, AreaBuf<short>&, bool, bool) const",1,0.0223
+F,"Slice::setNewClipRange(bool, std::vector<short, std::allocator<short> >*, CompID)",1,0.0223
+F,"roundAffineMv(int&, int&, int)",1,0.0223
+F,"void toLast_SSE<(X86_VEXT)4, 4>(short*, long, int, int, int, int, ClpRng const&)",1,0.0223
+F,"CABACReader::cu_residual(CodingUnit&, Partitioner&, CUCtx&)",1,0.0223
+F,"TU::getDelayedSignCoding(TransformUnit const&, CompID)",1,0.0223
+F,"IntraPrediction::predIntraObic(AreaBuf<short>&, CodingUnit&, CompArea const&, bool)",1,0.0223
+F,"TrQuant::xInvLfnst(TransformUnit const&, CompID)",1,0.0223
+F,"std::_Function_handler<unsigned long (DistParam const&), unsigned long (*)(DistParam const&)>::_M_manager(std::_Any_data&, std::_Any_data const&, std::_Manager_operation)",1,0.0223
+F,"CABACReader::readAlfCtuFilterIndex(CodingStructure&, unsigned int)",1,0.0223
+F,"computeDeltaAndShiftCoreAddi(Position, Mv, std::vector<RMVFInfo, std::allocator<RMVFInfo> >&, std::vector<RMVFInfo, std::allocator<RMVFInfo> >&)",1,0.0223
+F,"TrQuant::invTransformNxN(TransformUnit&, CompID const&, AreaBuf<short>&, QpParam const&, bool)",1,0.0223
+F,"InterPrediction::motionCompensationGeo(CodingUnit&, MergeCtx const (&) [4], IntraPrediction*, std::vector<short, std::allocator<short> >*)",1,0.0223
+F,"PU::getUseLFNST16(int, int)",1,0.0223
+F,CABACReader::mvd_coding(Mv&),1,0.0223
+F,SampleAdaptiveOffset::CCSAOProcess(CodingStructure&),1,0.0223
+F,"IntraPrediction::predIntraAng(CompID, AreaBuf<short>&, CodingUnit const&, bool, bool)",1,0.0223
+F,"CoeffCodingContext::deriveRice(int, int const*, int)",1,0.0223
+F,"CABACReader::transform_tree(CodingStructure&, Partitioner&, CUCtx&) [clone .localalias]",1,0.0223
+F,"void IntraPrediction::xCccmApplyModelsTemplate<(ConvModelType)1, false>(CodingUnit const&, CrossCompModels const&, AreaBuf<short>&, AreaBuf<short>&, bool, bool) const",1,0.0223
+F,"void licRemoveWeightHighFreq_SSE<(X86_VEXT)4, 4>(short const*, short const*, short*, int, int, int, int, ClpRng const&)",1,0.0223
+F,"PartitionerImpl::getSbtTuTiling(UnitArea const&, CodingStructure const&, PartSplit)",1,0.0223
+F,DecLib::executeLoopFilters(),1,0.0223
+F,"void simdInterpolateHorN6<(X86_VEXT)4, 6, true>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*)",1,0.0223
+F,"CU::targetSbtAllowed(unsigned char, unsigned char)",1,0.0223
+F,unsigned long RdCost::xGetMRSAD_SIMD<(X86_VEXT)4>(DistParam const&),1,0.0223
+F,"PU::deriveMVsFromAffineParameters(CodingUnit const&, Mv*, int*, Mv const&, Position const&)",1,0.0223
+F,"void std::__insertion_sort<std::pair<unsigned long, int>*, __gnu_cxx::__ops::_Iter_less_iter>(std::pair<unsigned long, int>*, std::pair<unsigned long, int>*, __gnu_cxx::__ops::_Iter_less_iter) [clone .isra.0]",1,0.0223
+F,"void weightedAvg_SSE<(X86_VEXT)4>(short const*, long, short const*, long, short*, long, signed char, signed char, int, int, int, int, ClpRng const&)",1,0.0223
+F,AreaBuf<short>::computeAvg() const,1,0.0223
+F,"CS::getArea(CodingStructure const&, UnitArea const&, ChannelType)",1,0.0223
+F,"simdFixFilter9x9Db9Blk<(X86_VEXT)4>(AdaptiveLoopFilter::LineAccessAreaStorage<short> const&, AreaBuf<short const> const&, AreaBuf<short const> const&, Area const&, AdaptiveLoopFilter::LineAccessAreaStorage<short>&, Area const&, int, unsigned int, ClpRng const&, std::array<short, 4ul> const&)::{lambda(int, short const*, short const*, short const*, short const*)#2}::operator()(int, short const*, short const*, short const*, short const*) const",1,0.0223
+F,"PartitionerImpl::getCUSubPartitions(UnitArea const&, CodingStructure const&, PartSplit)",1,0.0223
+F,"void simdInterpolateHorM8_AVX2<(X86_VEXT)4, 6, true>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*)",1,0.0223
+F,PPS::getChromaQpOffsetListEntry(int) const,1,0.0223
+F,"UnitBuf<short>::addAvg(UnitBuf<short const> const&, UnitBuf<short const> const&, ClpRngs const&, bool, bool, bool**, int, bool**, int, bool*)",1,0.0223
+F,"PU::isMIP(CodingUnit const&, ChannelType)",1,0.0223
+F,"PreCalcValues::getMaxTtSize(Slice const&, ChannelType) const",1,0.0223
+F,"void simdInterpolate4x4_12tap<true>(ClpRng const&, short const*, long, short*, long, int, int, short const*, short const*)",1,0.0223
+F,"BinDecoderBase::decodeRemAbsEP(unsigned int, unsigned int, int)",1,0.0223
+F,AreaBuf<short>::copyTranspose(AreaBuf<short const> const&),1,0.0223
+F,"void simdIntraHorVerPDPC<(X86_VEXT)4>(short*, long, short*, int, int, int, short const*, ClpRng const&)",1,0.0223
+F,"IntraPrediction::xCccmApplyModels(CodingUnit const&, CrossCompModels const&, AreaBuf<short>&, AreaBuf<short>&, bool, bool) const",1,0.0223
+F,"IntraPrediction::filterPredInside(CompID, AreaBuf<short>&, CodingUnit const&)",1,0.0223
+F,"int BilateralFilter::simdCalcMAD<(X86_VEXT)4>(short*, long, int, int, int)",1,0.0223
+F,"void fastInv_SSE<(X86_VEXT)4, 4u>(short const*, int const*, int*, unsigned int, unsigned int, unsigned int)",1,0.0223
+F,"PU::getNonAdjAffParaDivFun(int, int)",1,0.0223
+F,CodingStructure::createCoeffs(bool),1,0.0223
+F,AreaBuf<short>::subtract(AreaBuf<short const> const&),1,0.0223
+F,"AdaptiveLoopFilter::reconstructCoeffSingleFilter(short const*, short const*, short*, short*, std::array<short, 4ul> const&, unsigned long, bool, bool, short)",1,0.0223
+F,CU::hasAffineNb(CodingUnit const&),1,0.0223
+F,"CodingStructure::addAffMiToLut(static_vector<AffineMotionInfo, 7ul>*, AffineMotionInfo const*, int*)",1,0.0223
+F,SampleAdaptiveOffset::jointClipSaoBifCcSao(CodingStructure&),1,0.0223
+F,"TU::isTSAllowed(TransformUnit const&, CompID const&)",1,0.0223
+F,"void IntraPrediction::xCccmApplyModelsTemplate<(ConvModelType)6, true>(CodingUnit const&, CrossCompModels const&, AreaBuf<short>&, AreaBuf<short>&, bool, bool) const",1,0.0223
+F,"IntraPrediction::deriveTimdMode(AreaBuf<short const> const&, CompArea const&, CodingUnit&, IntraPrediction::TimdDerivationMethod)",1,0.0223
+F,"IntraPrediction::cccmCreateLumaRefs(CodingUnit const&, bool, ConvModelType)",1,0.0223
+F,PU::getNSPTBucket(TransformUnit const&),1,0.0223
+F,"void InterpolationFilter::filterCopy<true, false>(ClpRng const&, short const*, long, short*, long, int, int, bool)",1,0.0223
+F,convertMvFloatToFixed(int),1,0.0223
+F,"PU::setAllAffineMv(CodingUnit&, Mv, Mv, Mv, RefPicList, bool)",1,0.0223
+F,"void simdInterpolateVerM8_12tap<(X86_VEXT)4, 12, true>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .isra.0]",1,0.0223
+F,DeblockingFilter::clearFilterLengthAndTransformEdge(),1,0.0223
+F,Slice::Slice(),1,0.0223
+F,Slice::~Slice(),1,0.0223
+F,"CtxStore<BinProbModel_Std>::savePStates(std::vector<std::pair<unsigned short, unsigned short>, std::allocator<std::pair<unsigned short, unsigned short> > >&) const",1,0.0223
+F,PelStorage::destroy(),1,0.0223
+F,"void IntraPrediction::xCccmApplyModelsTemplate<(ConvModelType)5, true>(CodingUnit const&, CrossCompModels const&, AreaBuf<short>&, AreaBuf<short>&, bool, bool) const",1,0.0223
+F,"IntraPrediction::xIntraPredTimdPlanarDcPdpc(AreaBuf<short const> const&, short*, long, int, int, TemplateType, int, int)",1,0.0223
+F,"void IntraPrediction::xCccmApplyModelsTemplate<(ConvModelType)3, true>(CodingUnit const&, CrossCompModels const&, AreaBuf<short>&, AreaBuf<short>&, bool, bool) const",1,0.0223
+F,"SEIReader::parseSEImessage(InputBitstream*, std::__cxx11::list<SEI*, std::allocator<SEI*> >&, NalUnitType, unsigned int, unsigned int, VPS const*, SPS const*, HRD&, std::ostream*)",1,0.0223
+F,"void simdInterpolateVerM8_12tap<(X86_VEXT)4, 12, false>(short const*, long, short*, long, int, int, int, int, ClpRng const&, short const*) [clone .constprop.0]",1,0.0223
+F,"IntraPrediction::initPredTimdIntraParams(CodingUnit const&, CompArea, int, bool)",1,0.0223
+F,"CABACReader::transform_unit_coef(TransformUnit&, CUCtx&, Partitioner&)",1,0.0223
+F,IntraPrediction::xCccmCalcRefArea(CodingUnit const&),1,0.0223
+F,"void xWeightedGeoBlkRounded_SSE<(X86_VEXT)4>(CodingUnit const&, unsigned int, unsigned int, CompID, unsigned char, unsigned char, UnitBuf<short>&, UnitBuf<short>&, UnitBuf<short>&)",1,0.0223
+F,"TU::isMTSAllowed(TransformUnit const&, CompID const&)",1,0.0223
+F,"CABACReader::transform_unit_sign(TransformUnit&, Partitioner&)",1,0.0223
+F,"void copyClip_SSE<(X86_VEXT)4, 4>(short const*, long, short*, long, int, int, ClpRng const&)",1,0.0223
+F,TrQuant::getTransposeFlag(unsigned int),1,0.0223
+F,"IntraPrediction::deriveDimdMode(IPMFusionData<signed char, 6>&, AreaBuf<short const> const&, CompArea const&, CodingUnit const&)",1,0.0223
+F,"CABACReader::nst_idx(TransformUnit&, CUCtx&)",1,0.0223
+F,"PU::getAffineControlPointCand(CodingUnit const&, MotionInfo*, bool*, int*, signed char, int, int, AffineMergeCtx&)",1,0.0223
+F,"IntraPrediction::setEipInputVector(AreaBuf<short>&, int, int, int, short*)",1,0.0223
+F,"IntraPrediction::initIntraPatternChType(CodingUnit const&, CompArea const&, bool, int)",1,0.0223
+F,Slice::setRefRefIdxList(),1,0.0223
+F,"std::vector<Position, std::allocator<Position> >::reserve(unsigned long)",1,0.0223
+F,"xFillReferenceSamplesL(AreaBuf<short const> const&, short*, int, int, int, int, int)",1,0.0223
+F,"InterPrediction::xLicBiApply(CodingUnit const&, bool, bool)",1,0.0223
+F,"SignPred::getBestPattern(static_vector<unsigned int, 256ul> const&, unsigned int, unsigned int)",1,0.0223
+F,"CodingStructure::getTU(Position const&, ChannelType)",1,0.0223
+F,"fastInverseKLT0_B4(int const*, int*, int, int, int, int, int, int)",1,0.0223
+F,"BilateralFilter::getFilterLutParameters(short*, long, int, int, PredMode, int, int&, int)",1,0.0223
+F,PU::isBiPredFromDifferentDirEqDistPoc(CodingUnit const&),1,0.0223
+F,"PU::isBiPredFromDifferentDirEqDistPoc(Slice const&, int, int)",1,0.0223
+F,"TsR13DecoderDiagnostic::observeCu(CodingUnit const&, bool)",1,0.0223
+F,"LoopFilterCccm::lfCccmSetWindows(int, int)",1,0.0223
+F,"PU::getFinalIntraModesTrafo(TransformUnit const&, CompID)",1,0.0223
+F,BinDecoderBase::finish(),1,0.0223
+F,"int xSgpmSadTM_SSE<(X86_VEXT)4>(CodingUnit const&, int, int, int, int, CompID, unsigned char, AreaBuf<short>&)",1,0.0223
+F,"InterpolationFilter::filter4x4(CompID, short const*, long, short*, long, int, int, int, int, bool, ChromaFormat, ClpRng const&)",1,0.0223
+F,"CU::getCCPModelCandidateList(CodingUnit const&, CrossCompModels*, int)",1,0.0223
+F,CU::saveModelsInHCCP(CodingUnit const&),1,0.0223
+F,CodingStructure::getRecoBuf(CompArea const&),1,0.0223
+F,"ApsAlfParamHelper<AlfParameters::AlfParamBase, AlfParametersVtm::AlfParam, AlfParametersEcm::AlfParam>::ApsAlfParamHelper()",1,0.0223
+F,"BinProbModel_Std::init(int, int)",1,0.0223
+F,CU::isBcwIdxCoded(CodingUnit const&),1,0.0223
+F,Atg83::residual(CodingUnit const&),1,0.0223
+F,"void std::vector<unsigned char, std::allocator<unsigned char> >::_M_realloc_insert<unsigned char>(__gnu_cxx::__normal_iterator<unsigned char*, std::vector<unsigned char, std::allocator<unsigned char> > >, unsigned char&&)",1,0.0223
+F,"unsigned long RdCost::xGetSAD_NxN_SIMD<8, (X86_VEXT)4>(DistParam const&)",1,0.0223
+F,"CoeffCodingContext::initSubblock(int, bool)",1,0.0223
+F,"BilateralFilter::isCrossedByVirtualBoundaries(CodingStructure const&, int, int, int, int, bool&, bool&, bool&, bool&, int&, int&, int*, int*, bool)",1,0.0223
+F,DecCu::xReconInter(CodingUnit&),1,0.0223
+F,"InterPrediction::xGetSublkTemplate(CodingUnit const&, CompID, Picture const&, Mv const&, int, int, int, int, bool*, short*, short*, short*, short*)",1,0.0223
+F,"std::vector<CodingUnit const*, std::allocator<CodingUnit const*> >::_M_default_append(unsigned long)",1,0.0223
+F,"AdaptiveLoopFilter::isCrossedBySubPicBoundaries(CodingStructure const&, int, int, int, int, bool&, bool&, bool&, bool&, int&)",1,0.0223
+F,"CABACReader::transform_unit_last(TransformUnit&, CUCtx&, Partitioner&)",1,0.0223
+F,"TrQuant::getNsptMatrix(unsigned int, unsigned int, unsigned int, int, int)",1,0.0223
+F,CABACReader::cu_skip_flag(CodingUnit&),1,0.0223
+F,"fastInverseDCT2_B16(int const*, int*, int, int, int, int, int, int)",1,0.0223
+F,"void simdFilter<(X86_VEXT)4, 12, true, true, false, false>(ClpRng const&, short const*, long, short*, long, int, int, short const*)",1,0.0223
+F,"Quant::dequant(TransformUnit const&, AreaBuf<int>&, CompID const&, QpParam const&)",1,0.0223
+F,"InputBitstream::read(unsigned int, unsigned int&)",1,0.0223

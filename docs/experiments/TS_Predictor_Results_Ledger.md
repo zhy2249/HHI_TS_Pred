@@ -22,6 +22,20 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-16 · ATG-E8.4 原流解码时间
+
+LB_HIGH，原始 Current 与 E8.3-F 两份对应输入，同轮固定核。三帧起点 RaceHorsesC 224、FourPeople 512。32 帧起点 RaceHorsesC 32、FourPeople 96。八点为两片名各 QP22、27、32、37。原长窗四点为 RaceHorsesC 22、27 和 FourPeople 27、37，另四点为互补组。所有下列计时关闭公共优化。各行分别统计。
+
+|范围|轮次|Current 秒|原 F 秒|F2 秒|原 F / Current|F2 / Current|F2 / 原 F|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|[三帧主测八点](results/atg_e84_20261216/main/summary.csv)|6|2.5970|2.7455|2.7425|105.72%|105.60%|99.89%|
+|[32 帧原四点](results/atg_e84_20261216/history/summary.csv)|4|7.6345|8.2135|8.1425|107.58%|106.65%|99.14%|
+|[32 帧补充四点](results/atg_e84_20261216/extra/summary.csv)|4|7.0940|7.3215|7.2765|103.21%|102.57%|99.39%|
+|[32 帧统一八点](results/atg_e84_20261216/confirmation/all32/summary.csv)|4|14.9145|15.7215|15.5745|105.41%|104.43%|99.06%|
+|[三帧附加八点](results/atg_e84_20261216/confirmation/main/summary.csv)|5|2.6180|2.7740|2.7690|105.96%|105.77%|99.82%|
+
+逐次结果均完整，无补点。统一八点只登记重跑完成的批次。90/90 份码流的 1,425 帧重建核对通过。RaceHorsesC 224 QP37 三帧重编码字节一致。未测全帧，未新增四点 RD 结果。原流分量与 6:1:1 沿用 [E8.3 登记](results/atg_e83_20261216/README.md)。[输入、逐点、逐次与正确性来源](results/atg_e84_20261216/README.md)。
+
 ## 2026-12-16 · ATG-E8.3 固定重建的五方法对照
 
 LB_HIGH，QP 22、27、32、37，步长 1。主测 RaceHorsesC 224、FourPeople 512 各三帧，五方法原生编码 40/40 点。历史组 RaceHorsesC 32、FourPeople 96 各 32 帧，既有 Current 及固定路径重写 40/40 点。两组分开登记，片名等权。下表单位为 %。无补点，无全帧结果。
