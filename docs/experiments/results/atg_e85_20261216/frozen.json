@@ -1,0 +1,30 @@
+{
+  "revision": "CP1",
+  "frozen": "2026-12-16 15:34:14 +0800",
+  "inputs": {
+    "scripts/atg_e85/final.spec": "6411cb71d1c990c76e9030dc736c6d9c673afc2df0c515180f8d18a2ad35e1a0",
+    "scripts/atg_e85/factors.txt": "b683023ef4fb674b1f35cae85f539f31474acb7503cc6c1df6cb4bd592922625",
+    "scripts/atg_e85/binary.txt": "45e4a4c6ddacf1531f90f0816c81835b6d8a8ce735c69d1f9d4fce908f402d82",
+    "scripts/atg_e85/logits.txt": "5cc5936b00a02b8a2ca78924d0ee51ed85e2486ef4aca4f6f6dcb85a0ae4e1b3",
+    "scripts/atg_e85/fields.txt": "fb4068f5a2278f3c2ddb2303b5e09469815742f78e221a0a88898c11601204d8",
+    "scripts/atg_e85/build_law.py": "783636a3c65169981d10482b4aaa7a12ac2cd93693d2de3bc4836d74f9da2be7",
+    "scripts/atg_e85/price.cpp": "ae2f93468235c3c33128eb23d6e577b205abd28d14debf03ed3f6cb720184dac",
+    "scripts/atg_e85/observed.hpp": "0431fb05c4b1d090d702eecdf83a1a1518e11aa506806caf96966092292366c7",
+    "scripts/atg_e85/learn.cpp": "6edc5931016dd01732e5cdf708c292cda99986a7b7b00186b93e3564df3cfe7e",
+    "scripts/atg_e85/splitfit.cpp": "c55325719e5691f096d440e2152ac2570f7cd1e301a6a907f7c1395984a100bd",
+    "scripts/atg_e85/fused.cpp": "04ffc251c1a79168509f651426c7104a8258940a44e1d92b0c16100d012f0d70",
+    "source/Lib/CommonLib/Atg85.h": "eed2d78a8807f75328eeed0fe710f47df432e7e884b298f1a44390d93349a011",
+    "source/Lib/CommonLib/Atg85Config.h": "d6e0bdb6e1908e3fff3cddbe8594832d8fbb4d9579e068937ed2ea00d156d4bc"
+  },
+  "profiles": {
+    "7": "E85-B",
+    "8": "E85-H"
+  },
+  "sets": {
+    "training": "fit",
+    "development": "stability,main,complex",
+    "independent_positions": "hold",
+    "transfer": "history except complex,ra",
+    "native": "main,smoke"
+  }
+}

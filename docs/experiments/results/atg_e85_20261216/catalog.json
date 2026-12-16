@@ -1,0 +1,110 @@
+{
+  "base": "cf19f93fa944c39f9bf456b52d533d47fce9790a",
+  "phase": "E8.5",
+  "machine": "WSL2 Intel Core i7-12700KF GCC 11.4 AVX2 CMake 3.22.1 Release LTO off",
+  "primary": "CP1",
+  "supplement": "CP2",
+  "common": false,
+  "manifest": "752aaa8ed6e3af42707e141d17df0d8f161bfda7e3bafdaa2f8dfe9791ff34d7",
+  "supplement_manifest": "384d152a8800ee814f986181e7831ca98fe90b35395934d63b62a869fd140e84",
+  "freeze": "649b7d517a44fd3334f0acc6ad24d1ea5ed018e134676463c31dfbd1d93f2c0a",
+  "src": {
+    "source/Lib/CommonLib/Atg85.h": "eed2d78a8807f75328eeed0fe710f47df432e7e884b298f1a44390d93349a011",
+    "source/Lib/CommonLib/Atg85Config.h": "d6e0bdb6e1908e3fff3cddbe8594832d8fbb4d9579e068937ed2ea00d156d4bc",
+    "source/Lib/CommonLib/AtgE4Table.inc": "0010de20de7feda5177b883c8e20e37cb98ec7ac080b8578897a7823f5be7a87",
+    "source/Lib/CommonLib/CodingStructure.cpp": "3ff5505cf3d1cdd8e7859d8bf95f0201a11e2f721579c4d931e508cbe3395b9b",
+    "source/Lib/CommonLib/SampleAdaptiveOffset.cpp": "0ab8afe56db232c20bce859941053125ddf783f4f11398076e798303f36e699e",
+    "source/Lib/CommonLib/x86/AdaptiveLoopFilterEcmX86.h": "242b5443c196c9a5c4511c9136e36020137eb572c9d4cba6b8b4b18618173ad3",
+    "source/Lib/EncoderLib/BinEncoder.cpp": "80805032796384cd5cf3988ebb9e2d171f9049da177af9640bbf023381745d7c",
+    "source/Lib/DecoderLib/BinDecoder.cpp": "ab259bb7fe400b4b1337edf26ebf74a56a63a64f7cb12c6c6cb2bb3946a46c63",
+    "cfg/encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+    "cfg/encoder_randomaccess_nx2High.cfg": "405400d758d6b5c5022beb9638f6510b663cb7bccc80949861c0684eb8adf5f4",
+    "scripts/atg_e85/final.spec": "6411cb71d1c990c76e9030dc736c6d9c673afc2df0c515180f8d18a2ad35e1a0",
+    "scripts/atg_e85/factors.txt": "b683023ef4fb674b1f35cae85f539f31474acb7503cc6c1df6cb4bd592922625",
+    "scripts/atg_e85/binary.txt": "45e4a4c6ddacf1531f90f0816c81835b6d8a8ce735c69d1f9d4fce908f402d82",
+    "scripts/atg_e85/logits.txt": "5cc5936b00a02b8a2ca78924d0ee51ed85e2486ef4aca4f6f6dcb85a0ae4e1b3",
+    "scripts/atg_e85/fields.txt": "fb4068f5a2278f3c2ddb2303b5e09469815742f78e221a0a88898c11601204d8",
+    "scripts/atg_e85/fields.inc": "1ee984565112e6398b4be60938089e21ec8c848c1548ec13cadfca27841ce366",
+    "scripts/atg_e85/build_law.py": "783636a3c65169981d10482b4aaa7a12ac2cd93693d2de3bc4836d74f9da2be7",
+    "scripts/atg_e85/price.cpp": "ae2f93468235c3c33128eb23d6e577b205abd28d14debf03ed3f6cb720184dac",
+    "scripts/atg_e85/observed.hpp": "0431fb05c4b1d090d702eecdf83a1a1518e11aa506806caf96966092292366c7",
+    "scripts/atg_e85/timing.sh": "fb1af5abad13e1ec8ec46bc4cac7edd54506c9eb28d1e247dd27eb16e6dff4bf",
+    "scripts/atg_e85/time85.py": "400913e823567737f4b3ade776af2f60f17d8e1166a06e0eacbd963abf93f02e",
+    "scripts/atg_e85/summary.py": "d563eb7134eefb8f86f5fe6406a3f98ec8a0c6e6b2b9653d6634138ee65b2ad4"
+  },
+  "bins": {
+    "Current": "6eda88856ca8c96f42baeb1a268393de579ae8a6d0f10e0a9dd792f1e8ab1055",
+    "E4.1": "6eda88856ca8c96f42baeb1a268393de579ae8a6d0f10e0a9dd792f1e8ab1055",
+    "E8.2": "6eda88856ca8c96f42baeb1a268393de579ae8a6d0f10e0a9dd792f1e8ab1055",
+    "J1": "69dde99d9f05a975b4462778528af23145389def7c0a63a5562a06c5f20b0cb6",
+    "F2": "38c7589a82f9b07836a45fcf62d22e6b5721754df86315af65202c3a4ab3e102"
+  },
+  "programs": {
+    "CP1": {
+      "Encoder": "c420819636f159bb364ea74caf7abb4600245efbad0565c19706ae08a16ee800",
+      "Decoder": "d8de285e782525d2624c24359f3b3070698229769e86afb99bd23d19c7ca3b27"
+    },
+    "cold": {
+      "Encoder": "75f05acbe73a9099a61495e932281a21fa9ce5a92ec9713b18ca6c6927094dfd",
+      "Decoder": "df4a491e05dcc731778364c7f5df41b4860fb4234c2b07fe2e2c8a1e62709afb"
+    },
+    "off": {
+      "Encoder": "a684b5e638cd1681380b65b6c0808e65f41b03757cdeeb2e53388a919f194238",
+      "Decoder": "27d3b9be926457206b63a782b06bf8c2a19d9c67db4da0d96c49e739f210e101"
+    },
+    "H-default": {
+      "Encoder": "1935bd2324717d3c8e9e47b04e62cc648f1b7b299f66e772c187993016dce008",
+      "Decoder": "efb3829d27ea5c9dfdbbc5cd03de0ac7b35d5ee28031b50a3c4bc611c39b2710"
+    },
+    "CP2": {
+      "Encoder": "a3a8f0edc1252e0ffb9df1d5667602f2e5a57491a7a2cffab3b90b7623092b25",
+      "Decoder": "469164b2ea57ba5f1516c5dd6657cac046d6ec1814155a638db988740f781244"
+    }
+  },
+  "input_manifest": {
+    "streams": "376c6514f934e14260953657a2922220fef432b8e62f3b2044a0df6980a255e9",
+    "s-streams": "3cafcd5f00177020e64029dbeb9d20ecf78167bc8e3f1a36774ef2e645c58128"
+  },
+  "analysis": "de139dcd7d81d353aacc2398b63ffead26da71fe2701ce74b472ac0a344ad27f",
+  "cp2_analysis": "3d925ac6e9efaea41dda25f6f70872972e9155678643d452941ec68626e8bf61",
+  "cases": {
+    "main": 8,
+    "hold": 8,
+    "history": 8,
+    "transfer": 8,
+    "extra": 4,
+    "ra": 1,
+    "smoke": 1
+  },
+  "modes": {
+    "0": "Current",
+    "1": "E4.1",
+    "3": "E8.2",
+    "5": "E8.3-F",
+    "7": "E85-B",
+    "8": "E85-H",
+    "9": "E85-S"
+  },
+  "qp": [
+    22,
+    27,
+    32,
+    37
+  ],
+  "rate_engine": "scripts/ts_results_ledger.py",
+  "files": [
+    "main",
+    "hold",
+    "history",
+    "transfer",
+    "supplement"
+  ],
+  "controls": [
+    "controls.csv",
+    "profile_checks.csv",
+    "native.csv",
+    "supplement_native.csv",
+    "encoding_time.csv"
+  ],
+  "verified_inputs": "1196ac1f646c0c8572d19e033e4957f149b938205f7dd1cbdc67e5c32c3f7134"
+}

@@ -18,6 +18,12 @@ CSV 的空字段和 Markdown 的“—”均为缺失/不可计算，不是零�
 CSV 主来源按 catalog 精确指定文件，行号保留为 CSV!B行:E行；不会据此声称存在独立的工作簿 Reference 核对。
 这里只核验表内数值、指定 Current Reference 和可用配套 CSV；不认证服务器宏、帧范围或解码 hash。
 
+## 2026-12-16 · ATG-E8.5 固定决策的新码流
+
+[来源与口径](atg_e85_20261216/README.md) · [原生三帧](atg_e85_20261216/main_points.csv) · [保留位置](atg_e85_20261216/hold_points.csv) · [长窗](atg_e85_20261216/history_points.csv) · [跨位置](atg_e85_20261216/transfer_points.csv) · [补充组](atg_e85_20261216/supplement_points.csv) · [程序和数据指纹](atg_e85_20261216/catalog.json)
+
+LB_HIGH，三帧和 32 帧分别计价。每片名四个 QP。原生、固定路径重写与不同批次的额外归档单列。CP1 三组、CP2 两组同核计时共 1,000 条。没有正式全帧数据。
+
 ## 2026-12-16 · ATG-E8.4 关闭公共优化的等价解码
 
 [来源与字段](atg_e84_20261216/README.md) · [三帧八点](atg_e84_20261216/main/points.csv) · [统一 32 帧八点](atg_e84_20261216/confirmation/all32/points.csv) · [原流重建](atg_e84_20261216/reconstruction.csv) · [事件等价](atg_e84_20261216/equivalence.csv) · [编码文件](atg_e84_20261216/encoder.csv)

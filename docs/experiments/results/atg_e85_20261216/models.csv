@@ -1,0 +1,81 @@
+method,phase,group,name,rule,terms,tests,signed_bytes,adaptive,history,terms_used
+E85-B,intra,0,Split,X71,7,42,448,1,4,tab_X_0_0 tab_X_0_1 tab_X_0_2 tab_X_0_3 tab_X_0_4 tab_X_0_5 tab_X_0_6
+E85-B,intra,1,SplitType,X70,7,42,448,0,4,tab_X_1_0 tab_X_1_1 tab_X_1_2 tab_X_1_3 tab_X_1_4 tab_X_1_5 tab_X_1_6
+E85-B,intra,2,Skip,X50,3,18,192,0,4,tab_X_2_0 tab_X_2_1 tab_X_2_2
+E85-B,intra,3,MergeFlag,X20,2,12,128,0,4,tab_X_3_0 tab_X_3_1
+E85-B,intra,4,MergeIdx,X20,2,12,128,0,4,tab_X_4_0 tab_X_4_1
+E85-B,intra,5,InterTools,Z50,5,25,160,0,4,tab_Z_5_0 tab_Z_5_1 tab_Z_5_2 tab_Z_5_3 tab_Z_5_4
+E85-B,intra,6,IntraMode,J50,5,25,160,0,4,tab_J_6_0 tab_J_6_1 tab_J_6_2 tab_J_6_3 tab_J_6_4
+E85-B,intra,7,Motion,K00,0,0,0,0,4,
+E85-B,intra,8,RootCBF,U10,1,4,16,0,4,tab_U_8_0
+E85-B,intra,9,CBF,X70,7,42,448,0,4,tab_X_9_0 tab_X_9_1 tab_X_9_2 tab_X_9_3 tab_X_9_4 tab_X_9_5 tab_X_9_6
+E85-B,intra,10,Last,X71,7,42,448,1,4,tab_X_10_0 tab_X_10_1 tab_X_10_2 tab_X_10_3 tab_X_10_4 tab_X_10_5 tab_X_10_6
+E85-B,intra,11,Group,X20,2,12,128,0,4,tab_X_11_0 tab_X_11_1
+E85-B,intra,12,Sig,K00,0,0,0,0,4,
+E85-B,intra,13,Level,X21,2,12,128,1,4,tab_X_13_0 tab_X_13_1
+E85-B,intra,14,LFNST,X10,1,6,64,0,4,tab_X_14_0
+E85-B,intra,15,MTS,Z30,3,15,96,0,4,tab_Z_15_0 tab_Z_15_1 tab_Z_15_2
+E85-B,intra,16,Sign,G10,1,0,216,0,4,tab_G_16_0
+E85-B,intra,17,TS,R10,1,0,60,0,4,tab_R_17_0
+E85-B,intra,18,Filter,K00,0,0,0,0,4,
+E85-B,intra,19,Other,U10,1,4,16,0,4,tab_U_19_0
+E85-B,inter,0,Split,Z71,7,35,224,1,4,tab_Z_0_0 tab_Z_0_1 tab_Z_0_2 tab_Z_0_3 tab_Z_0_4 tab_Z_0_5 tab_Z_0_6
+E85-B,inter,1,SplitType,X50,5,30,320,0,4,tab_X_1_0 tab_X_1_1 tab_X_1_2 tab_X_1_3 tab_X_1_4
+E85-B,inter,2,Skip,X30,3,18,192,0,4,tab_X_2_0 tab_X_2_1 tab_X_2_2
+E85-B,inter,3,MergeFlag,X20,2,12,128,0,4,tab_X_3_0 tab_X_3_1
+E85-B,inter,4,MergeIdx,G10,1,0,64,0,4,tab_G_4_0
+E85-B,inter,5,InterTools,K00,0,0,0,0,4,
+E85-B,inter,6,IntraMode,Z30,3,15,96,0,4,tab_Z_6_0 tab_Z_6_1 tab_Z_6_2
+E85-B,inter,7,Motion,K00,0,0,0,0,4,
+E85-B,inter,8,RootCBF,U10,1,4,16,0,4,tab_U_8_0
+E85-B,inter,9,CBF,Z50,5,25,160,0,4,tab_Z_9_0 tab_Z_9_1 tab_Z_9_2 tab_Z_9_3 tab_Z_9_4
+E85-B,inter,10,Last,J51,5,25,160,1,4,tab_J_10_0 tab_J_10_1 tab_J_10_2 tab_J_10_3 tab_J_10_4
+E85-B,inter,11,Group,I00,0,0,0,0,0,
+E85-B,inter,12,Sig,I00,0,0,0,0,0,
+E85-B,inter,13,Level,G31,3,0,36,1,4,tab_G_13_0 tab_G_13_1 tab_G_13_2
+E85-B,inter,14,LFNST,U20,2,8,32,0,4,tab_U_14_0 tab_U_14_1
+E85-B,inter,15,MTS,J20,2,10,64,0,4,tab_J_15_0 tab_J_15_1
+E85-B,inter,16,Sign,G10,1,0,216,0,4,tab_G_16_0
+E85-B,inter,17,TS,K00,0,0,0,0,4,
+E85-B,inter,18,Filter,K00,0,0,0,0,4,
+E85-B,inter,19,Other,U10,1,4,16,0,4,tab_U_19_0
+E85-H,intra,0,Split,X71,7,42,448,1,4,tab_X_0_0 tab_X_0_1 tab_X_0_2 tab_X_0_3 tab_X_0_4 tab_X_0_5 tab_X_0_6
+E85-H,intra,1,SplitType,X70,7,42,448,0,4,tab_X_1_0 tab_X_1_1 tab_X_1_2 tab_X_1_3 tab_X_1_4 tab_X_1_5 tab_X_1_6
+E85-H,intra,2,Skip,X50,3,18,192,0,4,tab_X_2_0 tab_X_2_1 tab_X_2_2
+E85-H,intra,3,MergeFlag,X20,2,12,128,0,4,tab_X_3_0 tab_X_3_1
+E85-H,intra,4,MergeIdx,X20,2,12,128,0,4,tab_X_4_0 tab_X_4_1
+E85-H,intra,5,InterTools,Z50,5,25,160,0,4,tab_Z_5_0 tab_Z_5_1 tab_Z_5_2 tab_Z_5_3 tab_Z_5_4
+E85-H,intra,6,IntraMode,X70,6,36,384,0,4,tab_X_6_0 tab_X_6_1 tab_X_6_2 tab_X_6_3 tab_X_6_4 tab_X_6_5
+E85-H,intra,7,Motion,K00,0,0,0,0,4,
+E85-H,intra,8,RootCBF,U10,1,4,16,0,4,tab_U_8_0
+E85-H,intra,9,CBF,X70,7,42,448,0,4,tab_X_9_0 tab_X_9_1 tab_X_9_2 tab_X_9_3 tab_X_9_4 tab_X_9_5 tab_X_9_6
+E85-H,intra,10,Last,X71,7,42,448,1,4,tab_X_10_0 tab_X_10_1 tab_X_10_2 tab_X_10_3 tab_X_10_4 tab_X_10_5 tab_X_10_6
+E85-H,intra,11,Group,X30,3,18,192,0,4,tab_X_11_0 tab_X_11_1 tab_X_11_2
+E85-H,intra,12,Sig,X21,2,12,128,1,4,tab_X_12_0 tab_X_12_1
+E85-H,intra,13,Level,X51,5,30,320,1,4,tab_X_13_0 tab_X_13_1 tab_X_13_2 tab_X_13_3 tab_X_13_4
+E85-H,intra,14,LFNST,X30,3,18,192,0,4,tab_X_14_0 tab_X_14_1 tab_X_14_2
+E85-H,intra,15,MTS,Z50,5,25,160,0,4,tab_Z_15_0 tab_Z_15_1 tab_Z_15_2 tab_Z_15_3 tab_Z_15_4
+E85-H,intra,16,Sign,Z30,3,15,96,0,4,tab_Z_16_0 tab_Z_16_1 tab_Z_16_2
+E85-H,intra,17,TS,R10,1,0,60,0,4,tab_R_17_0
+E85-H,intra,18,Filter,K00,0,0,0,0,4,
+E85-H,intra,19,Other,U10,1,4,16,0,4,tab_U_19_0
+E85-H,inter,0,Split,X71,7,42,448,1,4,tab_X_0_0 tab_X_0_1 tab_X_0_2 tab_X_0_3 tab_X_0_4 tab_X_0_5 tab_X_0_6
+E85-H,inter,1,SplitType,X70,7,42,448,0,4,tab_X_1_0 tab_X_1_1 tab_X_1_2 tab_X_1_3 tab_X_1_4 tab_X_1_5 tab_X_1_6
+E85-H,inter,2,Skip,X30,3,18,192,0,4,tab_X_2_0 tab_X_2_1 tab_X_2_2
+E85-H,inter,3,MergeFlag,X20,2,12,128,0,4,tab_X_3_0 tab_X_3_1
+E85-H,inter,4,MergeIdx,G10,1,0,64,0,4,tab_G_4_0
+E85-H,inter,5,InterTools,K00,0,0,0,0,4,
+E85-H,inter,6,IntraMode,X30,3,18,192,0,4,tab_X_6_0 tab_X_6_1 tab_X_6_2
+E85-H,inter,7,Motion,K00,0,0,0,0,4,
+E85-H,inter,8,RootCBF,U10,1,4,16,0,4,tab_U_8_0
+E85-H,inter,9,CBF,Z50,5,25,160,0,4,tab_Z_9_0 tab_Z_9_1 tab_Z_9_2 tab_Z_9_3 tab_Z_9_4
+E85-H,inter,10,Last,J51,5,25,160,1,4,tab_J_10_0 tab_J_10_1 tab_J_10_2 tab_J_10_3 tab_J_10_4
+E85-H,inter,11,Group,I00,0,0,0,0,0,
+E85-H,inter,12,Sig,D00,0,0,0,0,1,
+E85-H,inter,13,Level,U21,2,8,32,1,4,tab_U_13_0 tab_U_13_1
+E85-H,inter,14,LFNST,U20,2,8,32,0,4,tab_U_14_0 tab_U_14_1
+E85-H,inter,15,MTS,J30,3,15,96,0,4,tab_J_15_0 tab_J_15_1 tab_J_15_2
+E85-H,inter,16,Sign,U10,1,4,16,0,4,tab_U_16_0
+E85-H,inter,17,TS,K00,0,0,0,0,4,
+E85-H,inter,18,Filter,K00,0,0,0,0,4,
+E85-H,inter,19,Other,U10,1,4,16,0,4,tab_U_19_0

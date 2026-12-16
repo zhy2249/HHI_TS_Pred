@@ -1,0 +1,23 @@
+{
+  "cpu": [
+    10
+  ],
+  "cycles": 3,
+  "scope": "pilot",
+  "revision": "dev-B",
+  "inputs": "dc33be68414936aa1e1bccf978402e4d8c3151a9b6048d172759556110fd12c1",
+  "hashes": {
+    "Current": "6eda88856ca8c96f42baeb1a268393de579ae8a6d0f10e0a9dd792f1e8ab1055",
+    "F2": "38c7589a82f9b07836a45fcf62d22e6b5721754df86315af65202c3a4ab3e102",
+    "ix0": "f66fe4e5122727ef3ff6b60e4f8cd105ad5fb9d73777803589f144ba73c5cd9f",
+    "hot3": "f66fe4e5122727ef3ff6b60e4f8cd105ad5fb9d73777803589f144ba73c5cd9f",
+    "mid0": "f66fe4e5122727ef3ff6b60e4f8cd105ad5fb9d73777803589f144ba73c5cd9f"
+  },
+  "mode": {
+    "Current": 0,
+    "F2": 5,
+    "ix0": 7,
+    "hot3": 8,
+    "mid0": 9
+  }
+}
