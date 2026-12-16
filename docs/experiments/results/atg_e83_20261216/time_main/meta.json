@@ -1,0 +1,18 @@
+{
+  "cpu": [
+    10
+  ],
+  "scope": "main",
+  "cycles": 8,
+  "hashes": {
+    "Current": "6eda88856ca8c96f42baeb1a268393de579ae8a6d0f10e0a9dd792f1e8ab1055",
+    "E41": "6eda88856ca8c96f42baeb1a268393de579ae8a6d0f10e0a9dd792f1e8ab1055",
+    "E82": "6eda88856ca8c96f42baeb1a268393de579ae8a6d0f10e0a9dd792f1e8ab1055",
+    "JCurrent": "69dde99d9f05a975b4462778528af23145389def7c0a63a5562a06c5f20b0cb6",
+    "F": "0a212e32832193f79b58d93e1482a3fbb6fda1ad82a4e8899b00de37bf8f10e8",
+    "L": "0a212e32832193f79b58d93e1482a3fbb6fda1ad82a4e8899b00de37bf8f10e8",
+    "JF": "69dde99d9f05a975b4462778528af23145389def7c0a63a5562a06c5f20b0cb6",
+    "JL": "69dde99d9f05a975b4462778528af23145389def7c0a63a5562a06c5f20b0cb6"
+  },
+  "data": "f270ba2cfe950d09334a35e0a573a74d1b8271a5eb9b25654cabdf9c3a9532e8"
+}

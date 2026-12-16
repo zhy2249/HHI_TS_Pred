@@ -1,0 +1,20 @@
+{
+  "cpu": [
+    10
+  ],
+  "scope": "main",
+  "cycles": 5,
+  "hashes": {
+    "Current": "6eda88856ca8c96f42baeb1a268393de579ae8a6d0f10e0a9dd792f1e8ab1055",
+    "E82": "6eda88856ca8c96f42baeb1a268393de579ae8a6d0f10e0a9dd792f1e8ab1055",
+    "j1-F": "69dde99d9f05a975b4462778528af23145389def7c0a63a5562a06c5f20b0cb6",
+    "j1-L": "69dde99d9f05a975b4462778528af23145389def7c0a63a5562a06c5f20b0cb6",
+    "opt-E-F": "386414c5c7f544cec43c3db062dd103206f96f485eb8b36a12e143ab1649c696",
+    "opt-E-L": "386414c5c7f544cec43c3db062dd103206f96f485eb8b36a12e143ab1649c696",
+    "opt-EA-F": "6fa8cdb0ab5b4b85c91c907dd32997f334573ed4d70002089ccdda79a92dd0b5",
+    "opt-EA-L": "6fa8cdb0ab5b4b85c91c907dd32997f334573ed4d70002089ccdda79a92dd0b5",
+    "opt-EB-F": "3ce0c146c0e0735a306ef07343d92a823a67020a58437b4fbd41c20d9f2c5a1f",
+    "opt-EB-L": "3ce0c146c0e0735a306ef07343d92a823a67020a58437b4fbd41c20d9f2c5a1f"
+  },
+  "data": "f270ba2cfe950d09334a35e0a573a74d1b8271a5eb9b25654cabdf9c3a9532e8"
+}

@@ -1,6 +1,6 @@
 # 实验结果明细
 
-更新时间为 2026-12-15。仅数据登记，不含实验分析。
+更新时间为 2026-12-16。仅数据登记，不含实验分析。
 
 [返回总结果台账](../TS_Predictor_Results_Ledger.md)
 
@@ -17,6 +17,10 @@ CSV 的空字段和 Markdown 的“—”均为缺失/不可计算，不是零�
 逐序列/类别 CSV 的 measured_points 为收到的数值点数，包含该类排除点；是否纳入以 status/scope_status 为准。
 CSV 主来源按 catalog 精确指定文件，行号保留为 CSV!B行:E行；不会据此声称存在独立的工作簿 Reference 核对。
 这里只核验表内数值、指定 Current Reference 和可用配套 CSV；不认证服务器宏、帧范围或解码 hash。
+
+## 2026-12-16 · ATG-E8.3 接触边的频率覆盖与跨语法预测
+
+[来源与字段](atg_e83_20261216/README.md) · [主测原生 40 点](atg_e83_20261216/native_points.csv) · [逐序列](atg_e83_20261216/native_curves.csv) · [逐 QP 替换](atg_e83_20261216/native_qp.csv) · [历史 32 帧固定路径](atg_e83_20261216/history_points.csv) · [RA 单点](atg_e83_20261216/ra.csv) · [同核解码](atg_e83_20261216/time_main/summary.csv)
 
 ## 2026-12-15 · ATG-E8.2 解码耗时
 

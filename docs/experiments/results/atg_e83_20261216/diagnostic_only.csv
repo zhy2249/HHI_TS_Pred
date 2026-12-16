@@ -1,0 +1,21 @@
+scope,stage,method,median_sum_s,pct
+concurrent-load exploratory only,pilot,Current,1.845,100.0
+concurrent-load exploratory only,pilot,E82,1.883,102.05962059620599
+concurrent-load exploratory only,pilot,F,1.954,105.9078590785908
+concurrent-load exploratory only,pilot,L,1.949,105.6368563685637
+concurrent-load exploratory only,precost,Current,1.9945,100.0
+concurrent-load exploratory only,precost,v1-F,2.1765,109.12509400852343
+concurrent-load exploratory only,precost,v1-L,2.16,108.29781900225619
+concurrent-load exploratory only,precost,opt-C-F,2.177,109.15016294810731
+concurrent-load exploratory only,precost,opt-C-L,2.164,108.49837051892705
+concurrent-load exploratory only,precost,opt-CP-F,2.1745,109.02481825018803
+concurrent-load exploratory only,precost,opt-CP-L,2.1215,106.36751065429932
+concurrent-load exploratory only,precost,opt-CPK-F,2.181,109.35071446477814
+concurrent-load exploratory only,precost,opt-CPK-L,2.1375,107.16971672098269
+concurrent-load exploratory only,fuse-test,Current,2.283,100.0
+concurrent-load exploratory only,fuse-test,v1-F,2.504,109.68024529128338
+concurrent-load exploratory only,fuse-test,v1-L,2.4885,109.00131406044677
+concurrent-load exploratory only,fuse-test,opt-J-F,2.368,103.72317126587824
+concurrent-load exploratory only,fuse-test,opt-J-L,2.3965,104.97152869031974
+concurrent-load exploratory only,fuse-test,opt-CJ-F,2.377,104.11738939991237
+concurrent-load exploratory only,fuse-test,opt-CJ-L,2.4425,106.98642137538324
