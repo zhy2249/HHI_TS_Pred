@@ -1,0 +1,135 @@
+{
+  "S2": {
+    "source": "4dbb9c4db92bfe6d08ada3cf163c981818dc4af45f258ca7c3010318e10d3fd8",
+    "apps": {
+      "EncoderApp": "3c914e5c14e9d9eadb7e0c6d4089c7b58d48b8335bd2e7ec72a6ca1b2d6318cd",
+      "DecoderApp": "6f98dbcaeee45590495baaab13bf7c89002ba5ff64b4ea51029e208d3164d792",
+      "DecoderAnalyserApp": "218825c78faddfae43bd6d9d2d3d802d98075b0514e0b2c94466911f48501b99"
+    }
+  },
+  "reference": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+  "reference_encoder": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+  "M": "df696f9ded1e70590ba83997ad9dce9aba39a9403d81178e7fbee2d685b145e6",
+  "encoder_M": "6731fa38776035a5dfb6a7c0060f8ff12fd41be73ba1ad30471430150ecd6750",
+  "calculation": "scripts/ts_results_ledger.py",
+  "clock": "pinned 10 AVX2 GCC 11.4 Release LTO off",
+  "input": "retrained Current",
+  "new_shared": false,
+  "S3": {
+    "source": "03ddebae7bac656a0ec89037f5f4a09dac3fdaea1984007097b330a14a61b382",
+    "apps": {
+      "EncoderApp": "f88c0b1adafa452071f8c760a16944ac3aaefcca03b1bcbccf983b6d95aed84d",
+      "DecoderApp": "18dc50aeeee58871e9c18d968fd04133a58fb22645b9287fe2f90f65e233c2ca",
+      "DecoderAnalyserApp": "6f629e1382cd8155a384ccb2a175a9205547a653ef7edf31cbeb258342da7016"
+    }
+  },
+  "frozen": "5276b0656d1c253748b63e63450311b3201d84232e4d1e732a30ea0258c1d039",
+  "versions": {
+    "s8_fused_hi": 12,
+    "s10_pair": 18,
+    "s10_pairLite": 20,
+    "s13_high": 22,
+    "s13_high_intra": 23,
+    "s13_lite": 24,
+    "s13_full": 25
+  },
+  "markers": "0xe910 + profile",
+  "active_inputs": 1373,
+  "cohorts": {
+    "CE3": [
+      "main"
+    ],
+    "B3": [
+      "classB"
+    ],
+    "CE32": [
+      "history",
+      "dev32",
+      "unseen32"
+    ],
+    "CE3alt": [
+      "hold"
+    ],
+    "C32alt": [
+      "extra"
+    ],
+    "B8": [
+      "freshB"
+    ]
+  },
+  "implementation": {
+    "radius13.hpp": "408c49d85cc247fd3fefd65ee24a8280ae15fb3784ab9f2b9b29ddcacf112edc",
+    "hazard13.hpp": "66e2be62dc5416268641aa34a7a2562be9656748a4f18a40c539df146307aa75",
+    "fit13.cpp": "36d40e29d8adffadb186dd08bc2c8544f5ab09fe74573cf1c5d24cdc818faf80",
+    "fit13b.cpp": "bbb5c8b4aeea63cf28cb9e4c9b35f3f06fc1f8d9248c74e6af8b468f03b94055",
+    "price13.cpp": "0be020c373da66021c86b97222cfa4b23099990a4386c046135771cdbd7be80c",
+    "price13b.cpp": "5263a7a0c230e10ce90b3dfb4c626769e55f5938ec2cf59e380cd03dc7ecabaf",
+    "price13c.cpp": "5c51ebd599bfc674e7d5aae8b9dc2ed9b9bcfea79570ac640ce38051a9dba898",
+    "model13.py": "b70c3b2934aa2dcc3f7db571df818784f926612ccec97eab1d7820daa7827394",
+    "native13.py": "af79d017bb49068f45fdf8dbfd77168dc53f046cfa7da47f8a077d6d9d7e85a6",
+    "actual13r.py": "8b8e2d32f2ee8dab03b660e49f95a8d47aa938dcee0aa86594964b687b7641ef",
+    "data13.py": "c53e7d19884ff29d74f0b79ed4752b7f145d2dc343d7838b2ec62f8dbcb5fa7a",
+    "record13.py": "9509d4d6319c6fa2d970c3b47e622848cff63256d7933bbe9b9da9f5c5199ed2",
+    "gates13.py": "fe51cb5aec98ce18d0f19654ca8da8cf37d8611fda956a20470080a88cf7c5d4",
+    "clock13.py": "e75a7906e95acd8a62e3bf8b7ca43d37682ea2898bb3a89b307e2ae2b58c914b",
+    "fix13.py": "45a11df6d920dd536f66166a28a5da9514140e012d8af1461f139d583dbc8ab5"
+  },
+  "S8": {
+    "source": "b9886891f35e4f71b0f665e247f5c52800902b4659996bd0b7b87893fe1a0cbb",
+    "apps": {
+      "EncoderApp": "2bb092f4ac1a2176338b498b2baf612cd1692cbb2053c51c95ed127aa32dc9ab",
+      "DecoderApp": "d69e148067bad862d1fa49775f3e3f838667e984bb5d41578dfeec2e7f4b84d5",
+      "DecoderAnalyserApp": "e9277e6238d8d07786dc6da93cac07f8002cba64c0fbf53313d7152fc0381f18"
+    }
+  },
+  "training": [
+    "fit",
+    "transfer"
+  ],
+  "screen": [
+    "main",
+    "classB",
+    "history",
+    "dev32"
+  ],
+  "source_scope": "fixed-path",
+  "S9": {
+    "source": "2e6b68e84447210efcba0ddf07118473a0c4ed8f8382a56b2d8311b23fd44225",
+    "apps": {
+      "EncoderApp": "726fbcb885818e852d2a76db03024898eed18282390f325fdf448921f840e4fb",
+      "DecoderApp": "fbae5963e6f740ed08be223f465625d700f6c9418f2a915b0d0ec5e9f9c0572a",
+      "DecoderAnalyserApp": "46d74cd892a4250779454895f5b2d525fed54e8b1c57e3bd8b13811dfa36d15c"
+    }
+  },
+  "S10": {
+    "source": "296722b5f1713cf015d19c5814c85a6288d00918f8a02aae491668b65c08cae9",
+    "apps": {
+      "EncoderApp": "5b271f32a79d5d36005ace059683c3eac35f345a064c088bd8c8c9b5820a3f1f",
+      "DecoderApp": "5ab8c4aae23452f13cb797d016787935f47f8e31848187375fdc8db577de4759",
+      "DecoderAnalyserApp": "bf909e8b08341288c02dd190d6d80f88ee2ddfc03e88605d0157596608e64fe9"
+    }
+  },
+  "S13R1": {
+    "source": "1e045a500d5f4dc033f860cf2896d9196dd23663092859a1ff86e6468ddf39dd",
+    "apps": {
+      "EncoderApp": "324ad9f55f8254eab185c1abd7a28e7b03a15c2c625786fc39bc84080daf091c",
+      "DecoderApp": "74658a06a6758b0f680705cdac85eb5726997b9b9c9f6b18d4e466be26707ec5",
+      "DecoderAnalyserApp": "c8b458bcc1bfb7268df74de1e89d648fbd810df688228d8be2173058ee362b6b"
+    }
+  },
+  "validation": [
+    "hold",
+    "extra",
+    "unseen32",
+    "market",
+    "freshB"
+  ],
+  "S13_failed": {
+    "source": "b6b5ccdad7d143f8ea0ef282b3141ddf9821fe932bf34e004d37c0e3a02a48f1",
+    "apps": {
+      "EncoderApp": "ba20bd56973afbbe147c8f79eb228da2be9e819b188e224a688a258b767ec54e",
+      "DecoderApp": "b302efd856f48dfa9aa3bdae8ee62c2f8132a7adcfafbec0e5b6bad19cb1ee23",
+      "DecoderAnalyserApp": "bd3bfb7753a22adefa65ff818beadb4eff8d204afee203babd6edf31b2be7be5"
+    }
+  }
+}

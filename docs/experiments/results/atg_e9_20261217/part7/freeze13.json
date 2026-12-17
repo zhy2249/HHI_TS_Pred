@@ -1,0 +1,60 @@
+{
+  "version": "S13",
+  "primary": [
+    22,
+    24
+  ],
+  "controls": [
+    23,
+    25
+  ],
+  "profiles": {
+    "22": "high",
+    "23": "high_intra",
+    "24": "lite",
+    "25": "full"
+  },
+  "parent": {
+    "22": "s8_fused_hi",
+    "23": "s8_fused_hi",
+    "24": "s10_pairLite",
+    "25": "s10_pair"
+  },
+  "train": [
+    "fit",
+    "transfer"
+  ],
+  "selection": [
+    "history",
+    "dev32",
+    "main",
+    "classB"
+  ],
+  "validation": [
+    "hold",
+    "extra",
+    "unseen32",
+    "freshB",
+    "market"
+  ],
+  "known_prior_version_evidence": true,
+  "hashes": {
+    "scripts/atg_e9/native13.py": "af79d017bb49068f45fdf8dbfd77168dc53f046cfa7da47f8a077d6d9d7e85a6",
+    "scripts/atg_e9/model13.py": "b70c3b2934aa2dcc3f7db571df818784f926612ccec97eab1d7820daa7827394",
+    "scripts/atg_e9/radius13.hpp": "408c49d85cc247fd3fefd65ee24a8280ae15fb3784ab9f2b9b29ddcacf112edc",
+    "scripts/atg_e9/hazard13.hpp": "66e2be62dc5416268641aa34a7a2562be9656748a4f18a40c539df146307aa75",
+    "scripts/atg_e9/gate13.py": "5491167996192da81b4b63e8b7409ed7375b9b2c501c4bb3082406384c261655",
+    "scripts/atg_e9/price13c.cpp": "5c51ebd599bfc674e7d5aae8b9dc2ed9b9bcfea79570ac640ce38051a9dba898",
+    "scripts/atg_e9/fit13b.cpp": "bbb5c8b4aeea63cf28cb9e4c9b35f3f06fc1f8d9248c74e6af8b468f03b94055",
+    "runs/atg_e9_20261217/spectrum13.h": "56bb2f5eac14afbe2f5c5cf952748da62dca282e8b4eceb96fff2b4a4e431462",
+    "runs/atg_e9_20261217/freeze10.json": "da34c0f8180a187c2ad801c3b4d9f0f1f8442682ab6b83163944b6a0fee488a7",
+    "runs/atg_e9_20261217/halo13A/12.fit": "bf9335e207093c70392fddd7332a28a6e82e51105d1c307eb475d2f7a7190bb0",
+    "runs/atg_e9_20261217/halo13A/13.fit": "1ad5036f641e3a08a9e310dd43a858d95e16c8104a9a79ef62b2e3660f6cb879",
+    "runs/atg_e9_20261217/halo13B/12.fit": "0b72c82fd4c35263138d8179c54c99fa2c93af6bc69fea61d02d132305b6fff8",
+    "runs/atg_e9_20261217/halo13B/13.fit": "b1ebd26691e5e920bb1011d8dcae407035ed5a27c3cfce63103617c23b57b8a7",
+    "runs/atg_e9_20261217/halo13C/12.fit": "5050e3984c1a139fd53c2a08bc4bbbdc2afbc3709c8dcb3327706b19a5b20214",
+    "runs/atg_e9_20261217/halo13C/13.fit": "3a2b063425f52ed24f0222bc1995d52f2e7ae3f03ae66cbbac7160e4d09a2870",
+    "runs/atg_e9_20261217/halo13D/12.fit": "f29f6b3cb7256abe282189fcb65a975075faa735c4634e6877244ba597a9dd36",
+    "runs/atg_e9_20261217/halo13D/13.fit": "2031e126b09c49f34feaf66d59502e33ef1eeae194ffbf1a176c55ca10090d62"
+  }
+}

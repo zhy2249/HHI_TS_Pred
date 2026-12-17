@@ -1,0 +1,21 @@
+{
+  "cpu": [
+    10
+  ],
+  "cases": [
+    "LB_RaceHorsesC_s32_f32_q22",
+    "LB_FourPeople_s96_f32_q27",
+    "LB_PartyScene_s320_f32_q32",
+    "LB_KristenAndSara_s448_f32_q37"
+  ],
+  "repeats": 6,
+  "programs": {
+    "Current": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+    "E85-M": "df696f9ded1e70590ba83997ad9dce9aba39a9403d81178e7fbee2d685b145e6",
+    "S8-12": "d69e148067bad862d1fa49775f3e3f838667e984bb5d41578dfeec2e7f4b84d5",
+    "S13-22": "74658a06a6758b0f680705cdac85eb5726997b9b9c9f6b18d4e466be26707ec5",
+    "ref": "6293b8bae33cea66a7fce03928d4f7bb5dc072d1e9e0737fb89e99bd8d409fd2",
+    "product": "d307e142ffefbaa3ff8e51929cefb4e9b9e044f2a954bfe4ec34d66dc97e22ea"
+  },
+  "boot": "1f0b2326-d72b-4a0b-9530-bf9a2fedc98f"
+}

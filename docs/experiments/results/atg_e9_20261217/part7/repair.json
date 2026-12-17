@@ -1,0 +1,15 @@
+{
+  "case": "lowdelay_RaceHorsesC_s224_f3_q37",
+  "changed": [
+    "source/Lib/CommonLib/Atg85Config.h",
+    "source/Lib/CommonLib/Atg9Paired.h"
+  ],
+  "input": "8b37236aa17b70ff4ca02a38fdf927ccaa8ef66370011a68839e5c2c3c65aa7a",
+  "prior_frames": 1,
+  "repaired_frames": 3,
+  "initial_ticks": [
+    9,
+    11,
+    15
+  ]
+}

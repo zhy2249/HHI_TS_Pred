@@ -1,0 +1,12 @@
+{
+  "ref": {
+    "source": "56bb2f5eac14afbe2f5c5cf952748da62dca282e8b4eceb96fff2b4a4e431462",
+    "bin": "6293b8bae33cea66a7fce03928d4f7bb5dc072d1e9e0737fb89e99bd8d409fd2",
+    "base": "1e045a500d5f4dc033f860cf2896d9196dd23663092859a1ff86e6468ddf39dd"
+  },
+  "product": {
+    "source": "5d29f18787b04991d8c990cf42e4b8a10bf6166f6588bbc5263e04602fbf4368",
+    "bin": "d307e142ffefbaa3ff8e51929cefb4e9b9e044f2a954bfe4ec34d66dc97e22ea",
+    "base": "1e045a500d5f4dc033f860cf2896d9196dd23663092859a1ff86e6468ddf39dd"
+  }
+}

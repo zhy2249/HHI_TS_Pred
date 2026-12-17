@@ -1,0 +1,21 @@
+{
+  "cpu": [
+    10
+  ],
+  "cases": [
+    "lowdelay_RaceHorsesC_s224_f3_q22",
+    "lowdelay_FourPeople_s512_f3_q32",
+    "lowdelay_BasketballDrive_s192_f3_q27",
+    "lowdelay_Cactus_s96_f3_q37"
+  ],
+  "repeats": 6,
+  "programs": {
+    "Current": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+    "E85-M": "df696f9ded1e70590ba83997ad9dce9aba39a9403d81178e7fbee2d685b145e6",
+    "S8-12": "d69e148067bad862d1fa49775f3e3f838667e984bb5d41578dfeec2e7f4b84d5",
+    "S10-20": "5ab8c4aae23452f13cb797d016787935f47f8e31848187375fdc8db577de4759",
+    "S13-22": "74658a06a6758b0f680705cdac85eb5726997b9b9c9f6b18d4e466be26707ec5",
+    "S13-24": "74658a06a6758b0f680705cdac85eb5726997b9b9c9f6b18d4e466be26707ec5"
+  },
+  "boot": "1f0b2326-d72b-4a0b-9530-bf9a2fedc98f"
+}
