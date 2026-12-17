@@ -1,0 +1,3 @@
+row,shifts,remaining,bits,interval_bits
+255,8,510,24,8.0
+511,23,64,32,25.9943534368589

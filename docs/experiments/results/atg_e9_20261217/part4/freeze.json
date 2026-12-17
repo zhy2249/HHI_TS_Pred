@@ -1,0 +1,25 @@
+{
+  "source": "S9",
+  "primary": 14,
+  "secondary": 16,
+  "modes": {
+    "14": "pressure",
+    "15": "early",
+    "16": "adaptive",
+    "17": "node64"
+  },
+  "held": [
+    "unseen32",
+    "freshB"
+  ],
+  "training": "unchanged S8",
+  "hashes": {
+    "scripts/atg_e9/node9.cpp": "c1cddf94273f6dc9b6ae90ffd19d870a06ff286afdf4b6b0153205884a0df95a",
+    "scripts/atg_e9/native9b.py": "004b321752c06077151934bf951d9c1e65725883819c0630da791c85a90e9f3f",
+    "runs/atg_e9_20261217/freeze8.json": "470e14b2f5d00d64d3381e2ce54c46045352af5a9e0283a981ec7e2aba0dd9c2",
+    "source/Lib/CommonLib/Atg9Observe.h": "67d61a40b722f4d85734f74ab9b5c96d8116cb5e52b8463bb274facfa22afb79",
+    "source/Lib/CommonLib/Atg85.h": "63df50220c67b32a74fec54725ace396532ba7f3cfdbe609e1de37a07e7148c0",
+    "source/Lib/CommonLib/Atg9Paired.h": "4f7fa8879b0440b9e683e9520a2260bf722cab8f599a2976d6c7722fd2ed1e32",
+    "source/Lib/CommonLib/AtgPath.h": "16ccf9ab6f81947bda457b413886c346e3f6e305dea37c911c9d0df3816b5f84"
+  }
+}
