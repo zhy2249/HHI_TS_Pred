@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [E9.1–2　参考图信息与有限条件表](atg_e9/03_temporal.md) · [数据和来源](results/atg_e9_20261217/part1/README.md)
+
 - [E9　统一信息表示与视频编码（2026-12-17）](atg_e9/README.md) · [可见性与价格诊断](atg_e9/01_probe.md) · [固定路径数据](results/atg_e9_20261217/part0/README.md)
 
 - [E85-ClassB-1　Class B 三帧验证及 CP3 微调（2026-12-16）](atg_e85/09_classb.md) · [原理](atg_e85/10_cp3.md) · [程序与交接](atg_e85/11_classb_validation.md) · [明细](results/atg_e85_classb_20261216/README.md)

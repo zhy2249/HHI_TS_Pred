@@ -1,0 +1,126 @@
+{
+  "R0": {
+    "source": "098fb13ee689fa97b5157773407e1397ab049a9b1cb264ab4c45704b58d1dded",
+    "apps": {
+      "EncoderApp": "5812f9469605612a251f157ca3cabbdcae6b81a51713b53370fb658850b67242",
+      "DecoderApp": "1fb00f55299ff85a83068b12f1b502cd7d6786198c525e48adbcceeed28e93fb",
+      "DecoderAnalyserApp": "aaccfec2b373bb5043acf1e2b84cba0fd1234290609dcce4bd9a8f94568359b4"
+    }
+  },
+  "S1": {
+    "source": "de06ed8fbac6a15c6a0d1076e2d3d64a0be3e65f2808f22fac8e59332e469cd6",
+    "apps": {
+      "EncoderApp": "36cf450fec18fb55a10f77d7a24e9eacc07a2b49bbe56bde430f9dbc5590b0a1",
+      "DecoderApp": "b2d11757b5c4b632269c87574c7b6fb837dede96c2a9b65e5fe2c493d5556580",
+      "DecoderAnalyserApp": "0a6005bd97d9fd136ede0055f95f04a8c72c790b918f3cd7b6fa823379a90e31"
+    }
+  },
+  "S2": {
+    "source": "4dbb9c4db92bfe6d08ada3cf163c981818dc4af45f258ca7c3010318e10d3fd8",
+    "apps": {
+      "EncoderApp": "3c914e5c14e9d9eadb7e0c6d4089c7b58d48b8335bd2e7ec72a6ca1b2d6318cd",
+      "DecoderApp": "6f98dbcaeee45590495baaab13bf7c89002ba5ff64b4ea51029e208d3164d792",
+      "DecoderAnalyserApp": "218825c78faddfae43bd6d9d2d3d802d98075b0514e0b2c94466911f48501b99"
+    }
+  },
+  "reference": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+  "reference_encoder": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+  "M": "df696f9ded1e70590ba83997ad9dce9aba39a9403d81178e7fbee2d685b145e6",
+  "encoder_M": "6731fa38776035a5dfb6a7c0060f8ff12fd41be73ba1ad30471430150ecd6750",
+  "prepare": "618db0f6469b50c1edefddb347a4513091a52a98",
+  "input": "retrained Current",
+  "versions": {
+    "R0": 1,
+    "s1_full": 2,
+    "s1_med": 3,
+    "s1_lite": 4,
+    "s2_high": 5,
+    "s2_med": 6,
+    "s2_lite": 7
+  },
+  "markers": "0xe910 + profile",
+  "new_shared": false,
+  "clock": "pinned 10 AVX2 GCC 11.4 Release LTO off",
+  "ground": "8aef0ad8efff1de94634057258de7dc90b81e608ceadb2d7e9d362623820bd38",
+  "freeze": "3bcbd9be6dd508f6b52a3928ce405651cd2b951091f509effe1a595cfbf4f446",
+  "calculation": "scripts/ts_results_ledger.py",
+  "source": {
+    "alternate.py": "24773cff7ba898efb30cd26fc612f10c32e08a6096f03ab94357d87f1654da7f",
+    "reader9.cpp": "0a53fde4a21f3d7da39299c7661d141ac896a0473fef08f3d3b927726e96f13e",
+    "reindex.py": "cd7ec3944c9c938c2df945f076567df89ba083f8927028522016c6ec397373fc",
+    "land2.hpp": "29c2a55565fb5e47be8c64f376aae6d5b213e56a437a9454210059eecf95978a",
+    "price9.py": "aeb389f8c280106959612837b26439f2f46a1a47070c6343d5890fe2275f050f",
+    "learn.py": "64e9b05c43e1840231d6f4b6e8064f58673d761e53c6015c8de5aae0ec7c6567",
+    "restricted.py": "b5d9acf8ed5137faf63b6e9c15ada2f43e87883ca180550d4110f76853a2e647",
+    "check_native.py": "c9b746ab60ee07ca10a864d251dc7c0a016add3ebb4239ad404bbaa7f9382e79",
+    "native9.py": "1c34e1a3b2ed000cd29300a5c1756bcdb12ba2ca1bfb02e0f0decd7044cadafe",
+    "gates2.py": "8e3c94401170977757cf2f5317866978e64c3a8cc12721856c50bed0149f3f3e",
+    "review1.py": "aa9f6e9f57f63b44c8d24a826edb2d7d03dfddc476ae2d5b2226a6e07650a384",
+    "emitT.py": "05b2851f7b91df9f09cf9b678ae82e1bd8c77f736b96b1de5314358e426e1d2e",
+    "spatial.hpp": "22091a87b457ba74bcd04aef5a29af3ad60a30263ec5234650e1258a0da939aa",
+    "s2native.py": "8b43f0ebf1ce53e18c25d3b111404e0d8ea1fed1c4aaa25ceea997161279a864",
+    "branches.cpp": "71c396f004b20592468eadeb830573d1e136c447936bbaa8f82ea22b891ae0f2",
+    "timeS2.py": "9881f7a081f647f2eeeaeee16376899fbb89d72934c8a255b843ce17643c04d2",
+    "special.py": "005f968f0d1e971c1c10f41b9eb5095de0af683d85ad923131147388baf0557d",
+    "more.py": "068b9d322194293bff2b47bf1664ca4021b534ee2ad233df65ddde2b860beb7d",
+    "stage_data.py": "f7f8785cd621d793bf8f171975f2e97e462fef1d8a652e3c4d88c3da17cb3da4",
+    "project.cpp": "e3d8c072144a2dfeb066fcbadba09bad7184298f2065d06deeb306712054ecd2",
+    "land.py": "a379738bf0453fe63a94d7e138f8516ba0bcaca582ec3819c54394b9774525ed",
+    "land2.py": "e33b57c91b328f2152de3830134851ee72faba0b3ef458e5489a05901c45b30f",
+    "temporal9.cpp": "c28a5291f1eb2620fe7ea92b6a8bd3e033ea4280057b30846c91492e7f6e7179",
+    "sign_probe.py": "225c7ac7e56bd2d4a45cb0332f6929b337cba293bb92a656f6f100604387fb08",
+    "depths.cpp": "b417846f502e4e73c0ac680d59ece9dce79e93f646d1eb6053846b4e19e8f760",
+    "export_small.py": "73f336604d2c8c988bd520bb83dd1cdbbfd1cc9a42aaa2ef7ea89108d0e5fd8d",
+    "combine.py": "724c3f7d32754e9efb517053ed96bd330db46f36f6bd1a2c986ddeb2162b5f6b",
+    "sign_data.py": "f78733b37b3b2f8fb769bbf8c7eb885807f7092d05caa9ece0d68ab7baf0fade",
+    "thin.cpp": "d99d113c435a03b062ef717e9ada659b11c87ca225e6685bef83d858e1a10d1b",
+    "export_geo.py": "237343d8e85de21088de8976c173c7cb1d99a24ee6299a84fee0856fa7c8d2e1",
+    "branches.py": "f9cf3a79610e4fb3de6138ef58ff00a55a729b6da66c3997cf54b7ccc52693e3",
+    "context.cpp": "cafddbc437fa4396c90c852bda02561336fab543606debcc94df73d5c18d72e2",
+    "forest.py": "d2a37bf019d368747eed0116a9694b5f00a4f06158529ea5514db0e82df4069d",
+    "intervals.py": "2eedd4cf8e87fff6a5ef42585d5bfeb5d05199b5bec4fa4ea83ef2b2d81edca4",
+    "ground.py": "865219fd9cb165b91b30db7c9c070aafcb68d0b341407cc9265b6a6dbbf7f7d2",
+    "fresh.py": "a6ca7a9851018342b38e53a65fce528f4beb4820e97489e36ce84b875c71eb3e",
+    "picture.py": "878d481735e3956dfbed3037ff7c6818d31de0ce9bb1b9d3bc990aca03056cbb",
+    "land.hpp": "8e566c1205cf7941e67cdcc14c101f46b5e1b0adbe9aeecb8f96f66e57f2afde",
+    "temp.cpp": "8257732f4b205d84bcf632500a597d3e89e1ecdbb2db627a9824312897f608c3",
+    "run2.py": "4bc83968cb575212b4d8c4dd0ba655f2ca388fe5d39abfdd5ef91fe6c910cfef",
+    "basis.cpp": "f773e13d650094286033f499612124b62a49b164b752a92165b9a1daf8c92edc",
+    "clocks.py": "0049f002a0dddfc7a6e32ebaa0ccef36084c03282b0fc7d7d8a20c0e86641bd5",
+    "record0.py": "c726982ef36b3bec778f769108e9a674526d0badb26d6e6729b6cc3834d7f99e",
+    "features.hpp": "5808bb681b11dd2a2d684380403c858d8ee62f6ec72c065ddd82ec51059b09e0",
+    "emitR.py": "1f196a687ccde3ec0f7789cf94c50935b950fc1f05f11c9df430a1983f1c6913",
+    "forest.cpp": "6b8a2b0ded563a1f4db8299d996df7d3e91649f2ea22390053e0965323806364",
+    "extend.py": "af1e5ccbe3cd7b3cea4a6f5e32004e240083f9150de09a547fd94c93d134490a",
+    "lab.hpp": "de497d436ab8e38bc84871bcaf8c4e0696c5353d6d558b49e7cee7afc1f6d485",
+    "mask2.inc": "5ad19567315d8e2d94334a024961cf5642e6a486e2b45eb6d9abdfb3c3146802",
+    "geo_engine.py": "9b4b8e92c9151921c733d6f131c386ba7b85d1cfae90c7b2edafcaf92b87e46c",
+    "thin.py": "d2a0c96f9ae00701e4ca46aff87d2bec93a6f09e8b8fe3c715ebc9aeaf2bdb5c",
+    "collect_land.cpp": "3ea78ac9195b6f2029b10a64bb3861701b849492ecd5ace553a26f90741c19d1",
+    "capacity.py": "e71c05ee61ad8f5b02701cb4ddc9795d4bc56889016f59bc24eddcde161a3041",
+    "geo.cpp": "31bb01d92d971f6a70c2f8506d1dcd19ea01efa3aeb789db0e9378c0d4afeb6d",
+    "emitS.py": "c7f1eb873a6b6e112900a01322258cc2aed02c0c89c179f858041ab943c34f55",
+    "buildR.py": "611b130e609b89b30d7cd50d97981e6b7b76a7bd1b5325a8d84210ddbc3401f9",
+    "fresh_read.py": "e0f3299e9b9c6124d6cc783c6ae5db2f6404f7bea14dab59f7fda4cd4f79f87d",
+    "foundation.py": "0d76fc434ca359f2dee2e62eb3406f997819b489e4d5b86d70e3aeac47c774b7",
+    "ep_baseline.py": "04b26e73b4274490af47a85bae14e7baa5a5a50a37ad1a7697e2fb0c4f0bc820",
+    "freeze.py": "2cdf3476767efaa208b0a67e58a0ef82fb18d9208fe8b0b347f98ae45ff8b99a"
+  },
+  "cohorts": {
+    "CE3": [
+      "main"
+    ],
+    "B3": [
+      "classB"
+    ],
+    "CE32": [
+      "history",
+      "dev32",
+      "unseen32"
+    ],
+    "CE32-dev": [
+      "history",
+      "dev32"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "cpu": [
+    10
+  ],
+  "cases": [
+    "lowdelay_RaceHorsesC_s224_f3_q22",
+    "lowdelay_FourPeople_s512_f3_q32",
+    "lowdelay_BasketballDrive_s192_f3_q27",
+    "lowdelay_Cactus_s96_f3_q37"
+  ],
+  "repeats": 3,
+  "programs": {
+    "Current": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+    "E85-M": "df696f9ded1e70590ba83997ad9dce9aba39a9403d81178e7fbee2d685b145e6",
+    "R0": "1fb00f55299ff85a83068b12f1b502cd7d6786198c525e48adbcceeed28e93fb"
+  },
+  "boot": "d0b9fd05-a6a7-4ec3-b89d-889ddea642bb"
+}
