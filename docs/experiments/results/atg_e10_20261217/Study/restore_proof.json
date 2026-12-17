@@ -1,0 +1,39 @@
+{
+  "archive": "66ec260785bfcd7674e95f0d20cccbf0a45305b18713eae29173b666b455c2c0",
+  "header": "7e1da84f8e2cd8f35314b653b4e8b4c25b06c0438c09850eef016f11e0b0d3ec",
+  "apps": {
+    "EncoderApp": "61271f627ff93846c6ffae510947ca7a27d0c307e8be95101fdb42b91c77a7c1",
+    "DecoderApp": "06c5178314a026565c647960e088bf2567210cbeefb24a9a12afe1dc6fc3d79e",
+    "DecoderAnalyserApp": "7353ce89fcfd8852284465a978e6a589a57e34c8bcc5d0e337a42d9e440bef2b"
+  },
+  "fallback": [
+    {
+      "case": "lowdelay_RaceHorsesC_s224_f3_q37",
+      "profile": -1,
+      "input": "db431bd30b8fa939544499b3a8fe1731ebb5c94bfa6ed6228f4dae122c4bd10b",
+      "decoder": "06c5178314a026565c647960e088bf2567210cbeefb24a9a12afe1dc6fc3d79e",
+      "frames": 3,
+      "md5": 3,
+      "samples": "b0420738f01d854e39ae1cf071466217aa512236239c5b9876fa3e60a7d62774",
+      "current": "b0420738f01d854e39ae1cf071466217aa512236239c5b9876fa3e60a7d62774",
+      "cpu": 0.292142,
+      "reported": 0.269,
+      "rss": 179640
+    },
+    {
+      "case": "LB_Johnny_s64_f32_q27",
+      "profile": -1,
+      "input": "761436e09352eae1a8da8eec0437c786d4d1e7fdaa859d9adbfd46588cde8105",
+      "decoder": "06c5178314a026565c647960e088bf2567210cbeefb24a9a12afe1dc6fc3d79e",
+      "frames": 32,
+      "md5": 32,
+      "samples": "561616ecadaa4f582a7a264f614225b59f19a50a895ff245acb6042db8c68d1c",
+      "current": "561616ecadaa4f582a7a264f614225b59f19a50a895ff245acb6042db8c68d1c",
+      "cpu": 1.7272399999999999,
+      "reported": 1.696,
+      "rss": 302732
+    }
+  ],
+  "invalid_profiles": 3,
+  "reject_unsupported": true
+}

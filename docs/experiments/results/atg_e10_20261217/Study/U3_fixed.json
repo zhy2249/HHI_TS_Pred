@@ -1,0 +1,42 @@
+{
+  "fit": [
+    "fit",
+    "transfer"
+  ],
+  "dev": [
+    "main"
+  ],
+  "assessment": [
+    "history",
+    "dev32",
+    "unseen32"
+  ],
+  "check": [
+    "hold",
+    "extra"
+  ],
+  "files": {
+    "frontier.cpp": "b52e864b84e5b70381c5904fad8f36f07299abd7790c2fd2c13c453ae1437c95",
+    "dictfit.py": "8eb89fac6240a2364989728895e99044cd515ff0ab6bd262325f2d51085624ff",
+    "frontier.py": "2a3f813e18a717fbf38eb295129beb0c778ccaa47937a5dbdc3e0a34a22f05ba"
+  },
+  "dictionary": "ee96ea1f7144d64a8799dd634618a6ae346f6fa3383252d7e72ae36c8e35871b",
+  "profiles": [
+    "deep",
+    "budget",
+    "light",
+    "syntax"
+  ],
+  "markers": [
+    "0x6d01",
+    "0x6d02",
+    "0x6d03",
+    "0x6d04"
+  ],
+  "budgets": [
+    21,
+    10,
+    5,
+    null
+  ]
+}

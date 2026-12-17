@@ -1,0 +1,46 @@
+{
+ "cases": {
+  "lowdelay_BasketballDrive_s192_f3_q22": "b2fa32c41a7a4185847fce4572f35c2bb3432fabb009c4c8264751f3db499d83",
+  "lowdelay_BasketballDrive_s192_f3_q27": "a0545769e7075f6f4f90f4f983e53d1fd1eb7fbfb3af5e2ca60f225258bc0459",
+  "lowdelay_BasketballDrive_s192_f3_q32": "200bfd896a8221dd3754d6986e6ecb86dea8ca97a63b2f43be87dbf48081e0c8",
+  "lowdelay_BasketballDrive_s192_f3_q37": "45bb291cad8aa41495ced53d0409d78a8b8181547e988c030560fc51d43b4387",
+  "lowdelay_Cactus_s96_f3_q22": "e8884995091dc0b6633fbc958a6a6827ad29ce89d2016bc814137cb9efea2bd3",
+  "lowdelay_Cactus_s96_f3_q27": "50eb43dad5a20c857cf099d0245f1730992610f534e0b923186eb33fd8b60e74",
+  "lowdelay_Cactus_s96_f3_q32": "75b4cca3b57c29f46858859ef3e4ecbc8c4dc5b47e54319e60522f9eda8e6627",
+  "lowdelay_Cactus_s96_f3_q37": "6b7a4b485e4179875ec7dafdef39b94e9166d5377c15cc8b8949ecc045fe3210",
+  "lowdelay_RitualDance_s256_f8_q22": "ff2e0791120a9a6c5f779c062dd860114c8af2420f3834a4601c1b17a5aacd64",
+  "lowdelay_RitualDance_s256_f8_q27": "1809b84da6a843460fe32e1610c03ac00648325ab255a63149024d47c350eb08",
+  "lowdelay_RitualDance_s256_f8_q32": "ddaa46efaaa99af231d0dbbc2b40d373804c314517f5d0922c96eae94b32f729",
+  "lowdelay_RitualDance_s256_f8_q37": "503e286dd20792e0b6c5007a9ca7e5ef30681df66d87dd79a1c54cf014b480b0"
+ },
+ "tests": [
+  [
+   "U2",
+   2,
+   "cap",
+   27650
+  ],
+  [
+   "U3",
+   1,
+   "deep",
+   27905
+  ],
+  [
+   "U3",
+   2,
+   "budget",
+   27906
+  ],
+  [
+   "U3",
+   4,
+   "syntax",
+   27908
+  ]
+ ],
+ "weights": {
+  "U2": "7c2fe44452809f43299b6a9e93a7a8fd92780d17f93eadf38718f17fa0a51e28",
+  "U3": "9d2d99dd2ca3370693b140d7d2e04b3af424411490adfefba802e078a56f9209"
+ }
+}

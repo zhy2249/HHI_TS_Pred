@@ -1,0 +1,10 @@
+{
+  "tag": "U3",
+  "pack": "66ec260785bfcd7674e95f0d20cccbf0a45305b18713eae29173b666b455c2c0",
+  "base": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "apps": {
+    "DecoderApp": "0f9dd301e219e17b9fb763d0434ee63031e75ed8e62510da2cf79f99d6a8507e",
+    "EncoderApp": "cc9059b2307caaf33b2883caa309516836a946546518cc20fccb80908ec88327",
+    "DecoderAnalyserApp": "38ace306965cbe8babc15020c4097e07b1cc9db5950cd5297004ea40d45da49d"
+  }
+}

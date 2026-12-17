@@ -1,0 +1,10 @@
+{
+  "tag": "U2",
+  "pack": "537d86145f596108cf8d3e4f1fb7cc83773a2370b24ed23a708f19795fea2909",
+  "base": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "apps": {
+    "DecoderApp": "ec33bd6392cc664c95981ba232a3c2da952a32c2717b7a6d17f46d715cf9044d",
+    "EncoderApp": "695e7f24eeae06f304f765cc990c9daccea72ad5bd4be898c19d15b10f02de8c",
+    "DecoderAnalyserApp": "e1956881e83419015789eb75bd18881d7a7b7ca28b9f2e57bf700783c656cfca"
+  }
+}

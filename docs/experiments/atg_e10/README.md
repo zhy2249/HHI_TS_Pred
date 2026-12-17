@@ -6,6 +6,14 @@
 - [E10 A0　分离各类预测信息](01_sources.md) · [数据](../results/atg_e10_20261217/A0/README.md)
 <!-- E10 A0 -->
 
+<!-- E10 Study -->
+- [E10 U1 至 U3　统一预测状态与资源分配](04_study.md) · [数据](../results/atg_e10_20261217/Study/README.md)
+<!-- E10 Study -->
+
+<!-- E10 math -->
+- [数学原理与证明](02_math.md) · [来源与贡献边界](03_related.md)
+<!-- E10 math -->
+
 ## 约定
 
 记录保留独立技术、同条件对照和不利结果，C/E 七片等权。

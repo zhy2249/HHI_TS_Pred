@@ -1,0 +1,2 @@
+exact search 80 nonconvex matrices, 14068880 assignments checked
+9700000 direct states and 9600000 boundary tests matched

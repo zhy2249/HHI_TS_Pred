@@ -1,0 +1,14 @@
+{
+  "bins": 32291633,
+  "reads": 668362950,
+  "saved": 3767940,
+  "clipped_calls": 6525458,
+  "reset_calls": 108249,
+  "merged_central": 8835904,
+  "merged_all": 1358249,
+  "order_changes": 5589635,
+  "bounds_changes": 5172838,
+  "additive_changes": 5173244,
+  "physical_bound_changes": 5058496,
+  "physical_local_shift": 4220579
+}

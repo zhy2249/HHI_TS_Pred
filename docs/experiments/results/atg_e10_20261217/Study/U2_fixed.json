@@ -1,0 +1,36 @@
+{
+  "fit": [
+    "fit",
+    "transfer"
+  ],
+  "dev": [
+    "main"
+  ],
+  "assessment": [
+    "history",
+    "dev32",
+    "unseen32"
+  ],
+  "check": [
+    "hold",
+    "extra"
+  ],
+  "files": {
+    "boundfit.h": "3018c33a5d0433202f7a10fc4a8369dd94982162b3c228d8e57b17436a7af774",
+    "dictfit.py": "8eb89fac6240a2364989728895e99044cd515ff0ab6bd262325f2d51085624ff",
+    "boundfit.cpp": "ce67da4c273065f9873be3c3e3bde73dfa6495f07e35f348936418147a9554b1"
+  },
+  "dictionary": "ee96ea1f7144d64a8799dd634618a6ae346f6fa3383252d7e72ae36c8e35871b",
+  "profiles": [
+    "wide",
+    "cap",
+    "thin",
+    "edge"
+  ],
+  "markers": [
+    "0x6c01",
+    "0x6c02",
+    "0x6c03",
+    "0x6c04"
+  ]
+}

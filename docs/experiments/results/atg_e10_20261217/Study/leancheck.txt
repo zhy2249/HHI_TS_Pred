@@ -1,0 +1,7 @@
+'ATGE10.compose' depends on axioms: [propext, Quot.sound]
+'ATGE10.assoc' depends on axioms: [propext, Quot.sound]
+'ATGE10.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ATGE10.head_irrelevant' depends on axioms: [propext, Quot.sound]
+'ATGE10.criterion' depends on axioms: [propext, Quot.sound]
+'ATGE10.sum_decompose' depends on axioms: [propext, Quot.sound]
+'ATGE10.prefix_minimum' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,16 @@
+{
+  "profiles": [
+    "tied",
+    "fixed"
+  ],
+  "markers": [
+    "0x6e01",
+    "0x6e02"
+  ],
+  "address": "9d2d99dd2ca3370693b140d7d2e04b3af424411490adfefba802e078a56f9209",
+  "fit": [
+    "fit",
+    "transfer"
+  ],
+  "file": "e60c18b4ab0002886134d55ff12b685efa11f3b8b3089d837d85b291226feafd"
+}
