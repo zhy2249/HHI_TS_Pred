@@ -1,0 +1,16 @@
+{
+ "EncoderApp": {
+  "built": "20cfc555290947fde633d9f7dcc428de502403f5725889b4d4d4d41353ebe9b0",
+  "frozen": "15ddd25f14694c8dfba136c98b0204cd0099a535bd4dde81a4c6567cad96ecdb"
+ },
+ "DecoderApp": {
+  "built": "46e55d53f9d350ba3de976f054bbce7ffeb2e325200146e741cf1a1f7e8cbf0b",
+  "frozen": "ab195a5fefab72d1c4a1ae65d1c86a6b9d118943cf17744aa71dff68b82263c0",
+  "samples": "b0420738f01d854e39ae1cf071466217aa512236239c5b9876fa3e60a7d62774"
+ },
+ "DecoderAnalyserApp": {
+  "built": "9cc41a98f70774ecc4223d18e7ade25792f51646ff77d215647aa1247af538ab",
+  "frozen": "267d6d60523ae79a03d454657c17f2b8806eaa01f096aa0bc6dcdbd366efcc5c",
+  "samples": "b0420738f01d854e39ae1cf071466217aa512236239c5b9876fa3e60a7d62774"
+ }
+}

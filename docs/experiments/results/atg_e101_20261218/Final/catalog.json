@@ -1,0 +1,29 @@
+{
+ "experiment": "ATG E10.1",
+ "group": "Final",
+ "config": "LB_HIGH",
+ "QPs": [
+  22,
+  27,
+  32,
+  37
+ ],
+ "anchor": "e25ebd60e3df3680aa1dcb394b9f1078ea0d84da",
+ "metrics": "ts_results_ledger.sequence_result, 6:1:1",
+ "sources": {
+  "README.md": "107c2998d461a88bf74d5a0c596c1698c9dc00dc1cfb5aaa707948c1286d7a96",
+  "fromzip_ready.json": "7115e6ac8d1f097777c57ce2d42d300f97ba001491c8aaf5953367c041d63eca",
+  "fromzip_reencode.json": "18a10a6ed11396229bb90da65f8805dfaeea897e2364430934dd27e24d2a0bd8",
+  "independent_scope.json": "d44a46aa4c8836e2bbf4a83d2bae70fe3a0d02bc980242710fc1519c8c9ce434",
+  "native_curves.csv": "53b7ef36bbe9a9ba24f0667080c2ab8618d95b943d9055dd337619a0bd5a83aa",
+  "native_means.csv": "3fa36bd6c7e784a2e3f7156a8a6a1113e4fb698e322a391ecde447d4e5f72938",
+  "native_points.csv": "85efaa6b11cd9dbfe7c8b1500a9b52f10b93d6873247e470ee7c75d7c11ca892",
+  "off_proof.json": "5cf1207b879ec7dbba044a1efa195c0bff2e7e849239f323a6bcbad2499cd474",
+  "physical.csv": "c895661396a99bb822f96ad4a9f9a5c98a232937a6ff62b28b0c563a6855de0b",
+  "segments_test.csv": "cbfc51e3402d334dd935a1233a8c41a0a10126e080e7ec08c7934b7e8745b824",
+  "serial_check.csv": "1273dfc88d032daa56eafc23315a5cd44cef7594ea453a61a130fa91534edd64",
+  "serial_summary.csv": "67b872c3f9105e3668d8e829b1c54ace9116f1e5620cc5a8113baaeaf8112fa2",
+  "timing.csv": "a4fb326b5d6d2d3e3341843b86804b693ba94bbd0a11e71150bab7f9398a5850",
+  "timing_summary.csv": "6925fc8658d3b1f5f1ddafadb457774caf124b93b28305f14f393dfaf155e2b6"
+ }
+}
