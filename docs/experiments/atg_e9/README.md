@@ -1,0 +1,9 @@
+# E9　统一信息表示与实际编码效率
+
+2026-12-17 启动。阶段目标为相对重训练 Current 的 B/C/E 综合 6:1:1 BD-rate 不高于 −1.5%，挑战 −2%。−1.2% 为研发节点。速度以同轮同条件的原始 Current 为 100%，关注平均 105% 和 103% 两档以及低 QP 重负荷点。E85-M 是增量对照。
+
+主评价采用 LB_HIGH、NumSignPred=4、QP22/27/32/37、步长 1。正式全帧需另获用户授权。若获批准，固定从帧零开始，B 为 MarketPlace、RitualDance、Cactus、BasketballDrive、BQTerrace，C 为 BasketballDrill、BQMall、PartyScene、RaceHorsesC，E 为 FourPeople、Johnny、KristenAndSara。按完整序列各自 Y/U/V 公共质量区间的 PCHIP 对数码率积分计算三项 BD-rate，按 (6Y+U+V)/8 加权，最后十二片名等权。每个参考各自直接积分。项目另有站点默认抽样口径，禁止与全帧混合。缺失点不补，不把不同位置拼成单条曲线。额外配置独立登记。按 HHI 汇总口径排除画面哈希 SEI，另记文件总长，计入算法信令、载荷、转义和结束。编解码共同优化须对双方同时启用或均关闭。
+
+[第一轮诊断](01_probe.md) · [原始比较明细](../results/atg_e9_20261217/part0/README.md)
+
+当前仅有阶段证据，未完成正式目标。所有新增源码与运行文件位于 E9 隔离工作树，在程序身份冻结前不作为正式测试版本。

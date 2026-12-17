@@ -6,6 +6,10 @@
 仅数值查询见 [实验结果台账](TS_Predictor_Results_Ledger.md) 和 [逐序列/逐 QP 明细](results/README.md)：记录码率、PSNR 与 BD-rate，不含分析。
 本文件继续记录实验过程、来源核验、分析与决策；收到新结果时同步更新结果台账。
 
+## 2026-12-17 · E9.0
+
+[统一口径](atg_e9/README.md) · [机制与限制](atg_e9/01_probe.md) · [明细](results/atg_e9_20261217/part0/README.md)。已核对重训练 Current 与 CP3。20 个语法组的两种容量模型均有离线增量，完整树规模较大。仅旁路分表和重建时符号置信度的跨内容净潜力有限。尚未进行正式全帧测试。
+
 ## 2026-12-16 · E85-ClassB-1　短窗与微调
 
 [结论](atg_e85/09_classb.md) · [模型和适用边界](atg_e85/10_cp3.md) · [原生核验及开关](atg_e85/11_classb_validation.md) · [结果来源](results/atg_e85_classb_20261216/README.md)

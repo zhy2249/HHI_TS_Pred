@@ -1,0 +1,50 @@
+{
+  "scope": "E9.0",
+  "source": "a6955cfff80e75c1a434721dbfd0cd0cf4ecda76",
+  "current": "e25ebd60e3df3680aa1dcb394b9f1078ea0d84da",
+  "binaries": {
+    "EncoderApp": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+    "DecoderApp": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603"
+  },
+  "M": "ebed01cc4a708ddbf23bf2025a581d5949f8dbaea67f2650960ba86ff7406836",
+  "model": {
+    "ft2": "877e28c2472a837386d3c0a6715057d5f6c0e1faf9ee4c0194334e913382d9fa",
+    "ftC": "6066b8e4b55101dde7ae4d84d0f6746b4924c1d6d8e76859d7afe86e667fca6a"
+  },
+  "implementation": {
+    "price9.py": "aeb389f8c280106959612837b26439f2f46a1a47070c6343d5890fe2275f050f",
+    "learn.py": "64e9b05c43e1840231d6f4b6e8064f58673d761e53c6015c8de5aae0ec7c6567",
+    "sign_probe.py": "225c7ac7e56bd2d4a45cb0332f6929b337cba293bb92a656f6f100604387fb08",
+    "sign_data.py": "f78733b37b3b2f8fb769bbf8c7eb885807f7092d05caa9ece0d68ab7baf0fade",
+    "context.cpp": "cafddbc437fa4396c90c852bda02561336fab543606debcc94df73d5c18d72e2",
+    "forest.py": "d2a37bf019d368747eed0116a9694b5f00a4f06158529ea5514db0e82df4069d",
+    "picture.py": "878d481735e3956dfbed3037ff7c6818d31de0ce9bb1b9d3bc990aca03056cbb",
+    "basis.cpp": "f773e13d650094286033f499612124b62a49b164b752a92165b9a1daf8c92edc",
+    "record0.py": "3678a3865d0ba4731572ab00ab2090584449146a6bea96bea2371db149df3de7",
+    "features.hpp": "5808bb681b11dd2a2d684380403c858d8ee62f6ec72c065ddd82ec51059b09e0",
+    "forest.cpp": "6b8a2b0ded563a1f4db8299d996df7d3e91649f2ea22390053e0965323806364",
+    "lab.hpp": "de497d436ab8e38bc84871bcaf8c4e0696c5353d6d558b49e7cee7afc1f6d485",
+    "capacity.py": "e71c05ee61ad8f5b02701cb4ddc9795d4bc56889016f59bc24eddcde161a3041",
+    "foundation.py": "0d76fc434ca359f2dee2e62eb3406f997819b489e4d5b86d70e3aeac47c774b7",
+    "ep_baseline.py": "04b26e73b4274490af47a85bae14e7baa5a5a50a37ad1a7697e2fb0c4f0bc820"
+  },
+  "sign_probe": "9c2dbf6a2632e775a875f3bcde50964f71b976e577dc9f0beac77540ae72e0af",
+  "sources": {
+    "fit": 13,
+    "transfer": 8,
+    "stability": 8,
+    "main": 8,
+    "classB": 8,
+    "history": 8
+  },
+  "compiled": [
+    "basis",
+    "context",
+    "forest"
+  ],
+  "packages": {
+    "lightgbm": "4.6.0",
+    "scipy": "1.15.3",
+    "numpy": "2.2.6"
+  }
+}
