@@ -11,6 +11,10 @@
 
 - [E9.3　研究包、构建与预检交接](atg_e9/05_build.md)
 
+- [E9.4–8　多源预测与原生核验](atg_e9/08_fusion.md) · [数据和来源](results/atg_e9_20261217/part3/README.md)
+
+- [E9.4–7　信息来源与消融](atg_e9/07_sources.md) · [E9.8 构建与交接](atg_e9/09_build.md)
+
 - [E9　统一信息表示与视频编码（2026-12-17）](atg_e9/README.md) · [可见性与价格诊断](atg_e9/01_probe.md) · [固定路径数据](results/atg_e9_20261217/part0/README.md)
 
 - [E85-ClassB-1　Class B 三帧验证及 CP3 微调（2026-12-16）](atg_e85/09_classb.md) · [原理](atg_e85/10_cp3.md) · [程序与交接](atg_e85/11_classb_validation.md) · [明细](results/atg_e85_classb_20261216/README.md)

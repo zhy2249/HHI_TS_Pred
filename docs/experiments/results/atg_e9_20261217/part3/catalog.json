@@ -1,0 +1,95 @@
+{
+  "S2": {
+    "source": "4dbb9c4db92bfe6d08ada3cf163c981818dc4af45f258ca7c3010318e10d3fd8",
+    "apps": {
+      "EncoderApp": "3c914e5c14e9d9eadb7e0c6d4089c7b58d48b8335bd2e7ec72a6ca1b2d6318cd",
+      "DecoderApp": "6f98dbcaeee45590495baaab13bf7c89002ba5ff64b4ea51029e208d3164d792",
+      "DecoderAnalyserApp": "218825c78faddfae43bd6d9d2d3d802d98075b0514e0b2c94466911f48501b99"
+    }
+  },
+  "reference": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+  "reference_encoder": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+  "M": "df696f9ded1e70590ba83997ad9dce9aba39a9403d81178e7fbee2d685b145e6",
+  "encoder_M": "6731fa38776035a5dfb6a7c0060f8ff12fd41be73ba1ad30471430150ecd6750",
+  "calculation": "scripts/ts_results_ledger.py",
+  "clock": "pinned 10 AVX2 GCC 11.4 Release LTO off",
+  "input": "retrained Current",
+  "new_shared": false,
+  "S3": {
+    "source": "03ddebae7bac656a0ec89037f5f4a09dac3fdaea1984007097b330a14a61b382",
+    "apps": {
+      "EncoderApp": "f88c0b1adafa452071f8c760a16944ac3aaefcca03b1bcbccf983b6d95aed84d",
+      "DecoderApp": "18dc50aeeee58871e9c18d968fd04133a58fb22645b9287fe2f90f65e233c2ca",
+      "DecoderAnalyserApp": "6f629e1382cd8155a384ccb2a175a9205547a653ef7edf31cbeb258342da7016"
+    }
+  },
+  "frozen": "470e14b2f5d00d64d3381e2ce54c46045352af5a9e0283a981ec7e2aba0dd9c2",
+  "versions": {
+    "s2_med": 6,
+    "s3_synth": 8,
+    "s3_rich": 9,
+    "s8_joint": 10,
+    "s8_fused": 11,
+    "s8_fused_hi": 12,
+    "s8_leaf": 13
+  },
+  "markers": "0xe910 + profile",
+  "active_inputs": 1371,
+  "cohorts": {
+    "CE3": [
+      "main"
+    ],
+    "B3": [
+      "classB"
+    ],
+    "CE32": [
+      "history",
+      "dev32",
+      "unseen32"
+    ]
+  },
+  "implementation": {
+    "score4.hpp": "6b1dec2707d517f858f644c9507e395d5cf39ffd151270a27ce08ef8b8bd29ec",
+    "tilt4.cpp": "9d0e16f80efbb175a14dddce383b4b2624fd215ff3efddccd60bf475a42d8552",
+    "land5.hpp": "879cfb10dce03e334ad4915d4045053f6a8a7c4cf875e6a1a376cd49746ae237",
+    "warp5.inc": "8c904b1d37f6973f5fed32c5bb90b94f14b7e898fc67cb0c22c6afe3d10d5633",
+    "motion5.cpp": "1e0d3c0caa5531b2e0197b5321c5df63a4d181df8c09d682b03107f06892f79e",
+    "learn5.cpp": "c4b6750315b0ad2cc9d7e0178cafed557329646be3f37f56ca8d854035aca2b0",
+    "tag6.inc": "58357a2f99882f824520eff5bf86506598fe625f25949981cb4598c5f8cac591",
+    "land6.hpp": "864f15f722487d9a4d712ab4abce13f3d9c06fb42bff64a89adf63ba18e54498",
+    "learn6.cpp": "1c43a66ec110f2f16baf729663a41919a86f076699f2f7ba877ffd6a54e648ea",
+    "leaf6.cpp": "0949a997f39e4d0f3523765d015eefb8e6438559380fe867909c672cba6fefac",
+    "survival7.hpp": "f02571e347087e485d81a4f5ef8c4de717a40c2fccd3c2c9a436ce18fb40424c",
+    "survival7.cpp": "274606491fa4b286b606837418517363dd492ee2309c0cc635cc0c2efaf4b3dc",
+    "learn8.cpp": "b035be5a964ed157718dd799bdeec0febe10b5adad0fd35bc89dc95f545593c3",
+    "union8run.cpp": "b2e7eb9797273126e146125de27c49450b8528c18ed43f27cf2e086f577753dc",
+    "emit8.py": "20c310943306c693bccad8b2467a2ec56492e0291d22d2bd823b930a78723970",
+    "native8.py": "5d95d953e88b8f171b2856ddaf3a5f34249920a8811408c340ea4a0c5dd197c3",
+    "actual8.py": "7e516523b4633222ed08f1a6cab09cb78d8360dc22a7bb83d5813c32dc852d93",
+    "test_native8.py": "d0869b24a8a16b5366559cb9b75f63a02eacb281e6974537e0e3658c67112fa8",
+    "data8.py": "305d02d58d44fe08fa33402fa59b0cb3b068d0b55508c245b2943ca5591fe42d",
+    "time8.py": "37fe440640c6932baf56e75b128d07c9ce2101928ce19eb780880e6e815fcdcf",
+    "clocks.py": "0049f002a0dddfc7a6e32ebaa0ccef36084c03282b0fc7d7d8a20c0e86641bd5",
+    "compare456.py": "d10da7d17002eabe1cecdfd2f6b29c3a9fea4cc5f49d192fde600660905cb894",
+    "record8.py": "05c78fc9d4731248abda998a8d2d0c0d2e102dd5102135c4d74aba8aa111c93a"
+  },
+  "S8": {
+    "source": "b9886891f35e4f71b0f665e247f5c52800902b4659996bd0b7b87893fe1a0cbb",
+    "apps": {
+      "EncoderApp": "2bb092f4ac1a2176338b498b2baf612cd1692cbb2053c51c95ed127aa32dc9ab",
+      "DecoderApp": "d69e148067bad862d1fa49775f3e3f838667e984bb5d41578dfeec2e7f4b84d5",
+      "DecoderAnalyserApp": "e9277e6238d8d07786dc6da93cac07f8002cba64c0fbf53313d7152fc0381f18"
+    }
+  },
+  "training": [
+    "fit",
+    "transfer"
+  ],
+  "screen": [
+    "main",
+    "classB",
+    "history",
+    "dev32"
+  ],
+  "source_scope": "fixed-path"
+}
