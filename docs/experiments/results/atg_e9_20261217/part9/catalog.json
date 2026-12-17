@@ -1,0 +1,54 @@
+{
+  "reference": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+  "M": "df696f9ded1e70590ba83997ad9dce9aba39a9403d81178e7fbee2d685b145e6",
+  "S14": {
+    "source": "bd8c84bfb171d7db66a972159082b936994c9cfeb5935928d55c1793a4965856",
+    "apps": {
+      "EncoderApp": "a0676646c0ab1e2f2b9b0c80942a3171c85709b8a6eba520a24b426923951be7",
+      "DecoderApp": "130d12891e76117a084e1c7934433d1c2f01e0c68c51721cc4f8444289d50753",
+      "DecoderAnalyserApp": "4cc5ebb4f243c125991c5eed7d2a0b8965313fc8ee162bfbebd5c07526b182e8"
+    }
+  },
+  "decoder_probe": "3dc183e6e451e72f1ec566a40cc948bc08ae139ee9cc76661ed7ff42e8c9ba4c",
+  "groups": {
+    "CE3": [
+      "main"
+    ],
+    "B3": [
+      "classB"
+    ],
+    "CE32": [
+      "history",
+      "dev32",
+      "unseen32"
+    ],
+    "CE3alt": [
+      "hold"
+    ],
+    "C32alt": [
+      "extra"
+    ],
+    "B8": [
+      "freshB"
+    ]
+  },
+  "exhaustive": 243,
+  "reader_checks": 4524,
+  "markers": {
+    "ep15_full": "0xead0",
+    "ep15_large": "0xead1",
+    "ep15_pairs": "0xead2"
+  },
+  "signed_training_inputs": 57,
+  "rice_events": 198067,
+  "implementation": {
+    "read15.cpp": "5e5b03d011362c33ec929d6c8fe4835e5309534d27b10fc3a9396fc7ce7c66ad",
+    "tree15.py": "73b0a5bdd375e57a3c640a00c213cf462c25049fe901f5944f20a513317d2be4",
+    "map15.py": "8db211cd6460e8de38ed65b70259b0912ee793246ecaf4976aa00d9a7950040a",
+    "data15.py": "6c7336716ef9775879da4fed54288086556121979d8c168604364a4b029b7b56",
+    "collect15.py": "f7cb331acb90a6032b3de907ff1fb5e48d9543ec6afb9ce920e2fad190e606af",
+    "phase15.cpp": "6185cc2a361123e89e1429062930150320c4158173f83bebec5fd3f359c8f5c5",
+    "price15.py": "650515a94e9ecd1b104ef79064df0ae65aa6b24abbd27e787a5cb0f5981c5550",
+    "score15.py": "f916d7289448409a0eee0b1b3c08d45a2540da90aa55f72b0d327ad1a5617b10"
+  }
+}

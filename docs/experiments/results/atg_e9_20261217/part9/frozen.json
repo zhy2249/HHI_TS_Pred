@@ -1,0 +1,35 @@
+{
+  "reference": "S14-26",
+  "fit": [
+    "fit",
+    "transfer"
+  ],
+  "selection": [
+    "main",
+    "classB",
+    "history",
+    "dev32"
+  ],
+  "validation": [
+    "hold",
+    "extra",
+    "unseen32",
+    "freshB",
+    "market"
+  ],
+  "versions": [
+    "full",
+    "large",
+    "pairs"
+  ],
+  "hashes": {
+    "scripts/atg_e9/phase15.cpp": "6185cc2a361123e89e1429062930150320c4158173f83bebec5fd3f359c8f5c5",
+    "scripts/atg_e9/collect15.py": "f7cb331acb90a6032b3de907ff1fb5e48d9543ec6afb9ce920e2fad190e606af",
+    "scripts/atg_e9/integer15.cpp": "ba4b7a6eb59791e73dc0b6b7a5e4ad3130dd35c0887cee420dde0c4c7fbdac22",
+    "scripts/atg_e9/score15.py": "f916d7289448409a0eee0b1b3c08d45a2540da90aa55f72b0d327ad1a5617b10",
+    "scripts/atg_e9/orientation15.cpp": "788d7c1deb5ada9a1b3542dd119defbc109890a1e0bbe82b4e18a96f738ba78c",
+    "scripts/atg_e9/price15.py": "650515a94e9ecd1b104ef79064df0ae65aa6b24abbd27e787a5cb0f5981c5550",
+    "runs/atg_e9_20261217/sign15/p0_45.model": "0ff0091127d99c93bb232e7f2ca972c57cd2d39d756b3d4105de5b141a372eb0",
+    "runs/atg_e9_20261217/sign15/p0_95.model": "3db82d727088eed285ccb6225d070306488c43e098c0a612d267d6fceab9023b"
+  }
+}
