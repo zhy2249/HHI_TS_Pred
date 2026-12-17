@@ -1,0 +1,64 @@
+{
+  "S2": {
+    "source": "4dbb9c4db92bfe6d08ada3cf163c981818dc4af45f258ca7c3010318e10d3fd8",
+    "apps": {
+      "EncoderApp": "3c914e5c14e9d9eadb7e0c6d4089c7b58d48b8335bd2e7ec72a6ca1b2d6318cd",
+      "DecoderApp": "6f98dbcaeee45590495baaab13bf7c89002ba5ff64b4ea51029e208d3164d792",
+      "DecoderAnalyserApp": "218825c78faddfae43bd6d9d2d3d802d98075b0514e0b2c94466911f48501b99"
+    }
+  },
+  "reference": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+  "reference_encoder": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+  "M": "df696f9ded1e70590ba83997ad9dce9aba39a9403d81178e7fbee2d685b145e6",
+  "encoder_M": "6731fa38776035a5dfb6a7c0060f8ff12fd41be73ba1ad30471430150ecd6750",
+  "calculation": "scripts/ts_results_ledger.py",
+  "clock": "pinned 10 AVX2 GCC 11.4 Release LTO off",
+  "input": "retrained Current",
+  "new_shared": false,
+  "S3": {
+    "source": "03ddebae7bac656a0ec89037f5f4a09dac3fdaea1984007097b330a14a61b382",
+    "apps": {
+      "EncoderApp": "f88c0b1adafa452071f8c760a16944ac3aaefcca03b1bcbccf983b6d95aed84d",
+      "DecoderApp": "18dc50aeeee58871e9c18d968fd04133a58fb22645b9287fe2f90f65e233c2ca",
+      "DecoderAnalyserApp": "6f629e1382cd8155a384ccb2a175a9205547a653ef7edf31cbeb258342da7016"
+    }
+  },
+  "frozen": "d73c328fc78b34d54f81ff03f13804854f0f947c64a0bdf73b8ca35079d4ca14",
+  "versions": {
+    "s2_med": 6,
+    "s2_high": 5,
+    "s3_synth": 8,
+    "s3_rich": 9
+  },
+  "markers": "0xe910 + profile",
+  "active_inputs": 1369,
+  "cohorts": {
+    "CE3": [
+      "main"
+    ],
+    "B3": [
+      "classB"
+    ],
+    "CE32": [
+      "history",
+      "dev32",
+      "unseen32"
+    ]
+  },
+  "implementation": {
+    "scale3.py": "9ca9eed1914e74448fe81c512365fadabdd62ca3f6ab64055f26ce67d0f5d666",
+    "learn3.cpp": "51913c63e2cd43047c8e4b1ba674ba59a8bc59da11ce7ab593ff86e685ba83d6",
+    "scale3.hpp": "0c2e55e1ae704b71bb6f44cb7d06b908f9832f6094bd9cf9e0dbde2e5efd4bd6",
+    "mix3.cpp": "10e864da3a24842757689871b988cc3df68727f3ae893f551609a872eb4f7d47",
+    "mix3.py": "514b0927f2488cfdccc441fbf27cb5e16b14ccafff34d180294a3041ce3ed24f",
+    "emit3.py": "68f47a0ef88d4cd8bb13f5bf222186f8e8450fee48ab49f26d08450b3915fb93",
+    "freeze.py": "2cdf3476767efaa208b0a67e58a0ef82fb18d9208fe8b0b347f98ae45ff8b99a",
+    "actual3.py": "c4321ab0f0d29d6f60d7cec1aa35df80f6b790b3d6e0217d377618d586b3fa58",
+    "gates3.py": "3a227307ae5629d7de0988159fa4098842bed04d354751333c4b0e5ab0b13277",
+    "smoke3.py": "0d5958bba17455d5aebfa04e48c853ab3027c5f4d5a849e45025712c57854059",
+    "time3.py": "4182b4838766292111c49b5d930b20ef5539f29d4e984ac971309ccd6a03c30e",
+    "clocks.py": "0049f002a0dddfc7a6e32ebaa0ccef36084c03282b0fc7d7d8a20c0e86641bd5",
+    "data3.py": "c14655f7c3bad339fa993fb55e9386749b1744adf8004abcf588b3df941d56f8",
+    "stage3.py": "0069ed77f0f1ff72f148e7c683aa33d13ad8a8912e38cc47790cb7abc0c9f4d9"
+  }
+}
