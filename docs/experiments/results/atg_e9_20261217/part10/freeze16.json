@@ -1,0 +1,58 @@
+{
+  "version": "S16",
+  "profiles": {
+    "31": "main",
+    "32": "batch",
+    "33": "light",
+    "34": "expand",
+    "35": "expandB"
+  },
+  "reference": "retrained Current",
+  "decoder_reference_percent": 108,
+  "secondary_percent": [
+    105,
+    103
+  ],
+  "scope": "existing short windows only",
+  "fit": [
+    "fit",
+    "transfer"
+  ],
+  "selection": [
+    "main",
+    "classB",
+    "history",
+    "dev32"
+  ],
+  "later": [
+    "hold",
+    "extra",
+    "unseen32",
+    "freshB",
+    "market"
+  ],
+  "prior_results_known": true,
+  "hashes": {
+    "scripts/atg_e9/native16.py": "2fff949addc3263a22b11e89ea147b13753311f448c3af442d210e6631a5d495",
+    "scripts/atg_e9/engine16.hpp": "a0ced337616be415e67eb44eef1d09a553ed9749f09d300a1c4ef371c7de4f29",
+    "scripts/atg_e9/Atg9FilterWeights.inc": "98271013f321ae8af5bfa317b8433df7b46c9b2fe49e9911e3cf77e395b0dd0d",
+    "scripts/atg_e9/inverse16.inc": "735ab90c89441420f0261eb1b046f7f8ae9d8c6c582e714a6813db7389c6c185",
+    "scripts/atg_e9/filter16.py": "0b888a83d0248383876737ceff876a0766e584e1fc0d31e0e8d6c4f846197560",
+    "scripts/atg_e9/range16.cpp": "acf9cb68c8b5971bd4ee17a42ec46ecb79736881229a3b02838780413554354a",
+    "scripts/atg_e9/innovation16.hpp": "6e53f7eb9a67a2e877705af18b65ee069ec85863c633ba6d4e145a4e99497757",
+    "scripts/atg_e9/smooth16.cpp": "0644cb92dcb725df37c372dd91c74a980ade2292cd571ba5e3fa0544d3f1d041",
+    "scripts/atg_e9/smooth16.py": "c139a11e8e9a47f08e52ba20284f6be0e6fcbc1f441659e8e2aa72970da2349a",
+    "scripts/atg_e9/facts16.cpp": "5141a113d14013600b2004f47e37ac308a6e5c6f6fd1b017b06c5a91e9c43dfd",
+    "scripts/atg_e9/facts16.hpp": "e3d0d340d65fc92ebe18e7c1dd645750572f69b298771f68d9b0381a58344fb4",
+    "scripts/atg_e9/bank16.hpp": "f167fb12ea4039a98ba6a8766dbd812456a43945028f2f320c23f1cbb10eaf83",
+    "scripts/atg_e9/project16.cpp": "06d2c99fee1c594189d8762f09bd55a1293a3976f69760633bd086c557a615bf",
+    "scripts/atg_e9/project16.py": "1eadb0dae0cce8c0d64edba1c6b0805cb951314a2bc1c3bf2157fc37537311bc",
+    "scripts/atg_e9/ledger16.py": "0cf302d97660e9928b18a47dbc83ad97474d858b9a92afb3b6bd285d8a90a46d",
+    "runs/atg_e9_20261217/forecast16/lin26.i16": "0113a57302ebcdb97f755683391a2f3f4bc84b728a2a43d616807b538c69073c",
+    "runs/atg_e9_20261217/forecast16/lin28.i16": "cd1cde009e4f50898fe5ad6fb088298f35ee91a931e12e5d9fa65e1a9f64460a",
+    "runs/atg_e9_20261217/forecast16/lin30.i16": "80b8269e8e955fcfda5dc989e6ab5c8dff4d0e61aaad7041ffc6ef4790719164",
+    "runs/atg_e9_20261217/bounds16.csv": "7d08ede56aba59c00a02852752293b040195000b9b33918dbf09c806cd90b18c",
+    "runs/atg_e9_20261217/freeze14.json": "fe44208248b23d9e28dbc601153a1790796564f841f01ff229350de193b8ef68",
+    "runs/atg_e9_20261217/versions/S14/HHI/E9-SHA256SUMS": "bd8c84bfb171d7db66a972159082b936994c9cfeb5935928d55c1793a4965856"
+  }
+}

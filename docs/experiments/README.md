@@ -37,6 +37,10 @@
 
 - [E9.15　旁路位与符号关系](atg_e9/23_bypass.md) · [数据和来源](results/atg_e9_20261217/part9/README.md)
 
+- [E9.16　共享预测误差和分批更新](atg_e9/25_score.md) · [数据和来源](results/atg_e9_20261217/part10/README.md)
+
+- [E9.16　多时钟误差证明](atg_e9/24_drift.md) · [编译和预检](atg_e9/26_build.md)
+
 - [E9　统一信息表示与视频编码（2026-12-17）](atg_e9/README.md) · [可见性与价格诊断](atg_e9/01_probe.md) · [固定路径数据](results/atg_e9_20261217/part0/README.md)
 
 - [E85-ClassB-1　Class B 三帧验证及 CP3 微调（2026-12-16）](atg_e85/09_classb.md) · [原理](atg_e85/10_cp3.md) · [程序与交接](atg_e85/11_classb_validation.md) · [明细](results/atg_e85_classb_20261216/README.md)
