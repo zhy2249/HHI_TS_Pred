@@ -37,6 +37,13 @@
 
 #include "CommonLib/Contexts.h"
 #include "CABACWriter.h"
+#if JVET_BJUT_ATG_E81
+#include "CommonLib/AtgPathGeometry.h"
+#if JVET_BJUT_ATG_E83
+#include "CommonLib/Atg83Observe.h"
+#include "CommonLib/Atg9Observe.h"
+#endif
+#endif
 #if JVET_BJUT_TS_FIXED_PREDICTOR
 #include "CommonLib/TsR15CodecStats.h"
 #endif
@@ -244,6 +251,19 @@ void CABACWriter::coding_tree_unit(CodingStructure &cs, const UnitArea &area, En
   QTBTPartitioner partitioner;
 
   partitioner.initCtu(area, ChannelType::LUMA, cs);
+#if JVET_BJUT_ATG_E81
+  if (m_path)
+  {
+    auto &p = *m_path;
+    auto &a = p.a;
+    a = {};
+    a.inter = !cs.slice->isIntra();
+    a.qp = cs.slice->m_iSliceQp + 64;
+#if JVET_BJUT_ATG_E83
+    if (p.mode >= 5) p.evidence={};
+#endif
+  }
+#endif
 
 #if ENABLE_NNLF
   if (!skipNnlf && cs.sps->m_nnlf && !cs.picHeader->m_nnlfDisabled && ctuRsAddr == 0)
@@ -599,6 +619,15 @@ void CABACWriter::coding_tree(const CodingStructure &cs, Partitioner &partitione
   const PartSplit splitMode = CU::getSplitAtDepth(cu, partitioner.currDepth);
 
   split_cu_mode(splitMode, cs, partitioner);
+#if JVET_BJUT_ATG_E81
+  if (m_path)
+  {
+    auto &p = *m_path;
+    auto &a = p.a;
+    a.sm = unsigned(splitMode) + 1;
+    a.phase = 2;
+  }
+#endif
 
   CHECK(!partitioner.canSplit(splitMode, cs), "The chosen split mode is invalid!");
 
@@ -681,6 +710,9 @@ void CABACWriter::coding_tree(const CodingStructure &cs, Partitioner &partitione
 
   // coding unit
   coding_unit(cu, partitioner, cuCtx);
+#if JVET_BJUT_ATG_E9
+  if (m_path && m_path->mode>=21) Atg9::capture(cu);
+#endif
 
   if (m_binEncoder.getBinBuffer()) // done with the data collection for this CU
   {
@@ -698,6 +730,34 @@ void CABACWriter::split_cu_mode(const PartSplit split, const CodingStructure &cs
   partitioner.canSplit(cs, canNo, canQt, canBh, canBv, canTh, canTv);
 
   bool canSpl[6] = { canNo, canQt, canBh, canBv, canTh, canTv };
+#if JVET_BJUT_ATG_E81
+  if (m_path)
+  {
+    const unsigned ch = to_underlying(partitioner.chType);
+    AtgPath::splitView(*m_path, cs, partitioner, canSpl, cuRestrictedLeft[ch], cuRestrictedAbove[ch]);
+#if JVET_BJUT_ATG_E83
+    auto &path83 = *m_path;
+    if (path83.mode >= 5)
+      Atg83::open(path83.evidence,cuRestrictedLeft[ch],cuRestrictedAbove[ch],cs,partitioner);
+#if JVET_BJUT_ATG_E9
+    if (path83.mode>=Atg9::first)
+    {
+      unsigned sampleMode=path83.mode;
+      if (sampleMode>=25)
+      {
+        const auto &block=partitioner.currArea().block(partitioner.chType);
+        path83.budget9.enter(path83.mode,block.x,block.y,block.area());
+        sampleMode=path83.budget9.tier==3 ? 23:19;
+      }
+      if(path83.mode>=29 && sampleMode==19)
+        Atg9::compactSample(cs,partitioner,path83.texture9,path83.budget9.tier);
+      else
+        Atg9::sample(cs,partitioner,path83.texture9,sampleMode);
+    }
+#endif
+#endif
+  }
+#endif
 
   unsigned ctxSplit = 0, ctxQtSplit = 0, ctxBttHV = 0, ctxBttH12 = 0, ctxBttV12;
   DeriveCtx::CtxSplit(cs, partitioner, ctxSplit, ctxQtSplit, ctxBttHV, ctxBttH12, ctxBttV12, canSpl);
@@ -724,6 +784,9 @@ void CABACWriter::split_cu_mode(const PartSplit split, const CodingStructure &cs
     {
       currentSplitPred  = pColPic->m_cs->getQtDepthInfo(centerPos);
       colSplitPredExist = true;
+#if JVET_BJUT_ATG_E81
+      if (m_path) m_path->a.col = 1 + std::clamp(6 + int(currentSplitPred.qtDepth) - int(partitioner.currQtDepth), 0, 12);
+#endif
     }
 
     if (colSplitPredExist && (partitioner.currQtDepth < currentSplitPred.qtDepth))
@@ -817,6 +880,9 @@ void CABACWriter::coding_unit(const CodingUnit &cu, Partitioner &partitioner, CU
   if ((!cs.slice->isIntra() || cs.slice->m_ibcFlag) && cu.Y().valid())
   {
     cu_skip_flag(cu);
+#if JVET_BJUT_ATG_E81
+    if (m_path) m_path->a.skip = 1 + unsigned(cu.skip);
+#endif
   }
 
   // skip data
@@ -831,6 +897,15 @@ void CABACWriter::coding_unit(const CodingUnit &cu, Partitioner &partitioner, CU
 
   // prediction mode and partitioning data
   pred_mode(cu);
+#if JVET_BJUT_ATG_E81
+  if (m_path)
+  {
+    auto &p = *m_path;
+    auto &a = p.a;
+    a.mode = 1 + unsigned(cu.predMode);
+    a.phase = 3;
+  }
+#endif
   if (CU::isPLT(cu))
   {
     if (CS::isDualITree(cs))
@@ -1601,6 +1676,23 @@ void CABACWriter::cccmFlag(const CodingUnit &cu)
 
 void CABACWriter::cu_residual(const CodingUnit &cu, Partitioner &partitioner, CUCtx &cuCtx)
 {
+#if JVET_BJUT_ATG_E81
+  if (m_path)
+  {
+    auto &p = *m_path;
+    auto &a = p.a;
+    a.phase = 5;
+#if JVET_BJUT_ATG_E83
+#if JVET_BJUT_ATG_E85
+    if (p.mode >= 7) p.evidence.prediction=Atg83::typeOf(cu);
+    else
+#endif
+    if (p.mode >= 5) Atg83::predict(p.evidence,cu);
+#endif
+    a.merge = 1 + unsigned(cu.mergeFlag);
+    a.affine = 1 + unsigned(cu.affine);
+  }
+#endif
   if (!CU::isIntra(cu))
   {
     if (!cu.mergeFlag)
@@ -2093,6 +2185,15 @@ Pel CABACWriter::writePLTIndex(const CodingUnit &cu, uint32_t idx, PelBuf &palet
 
 void CABACWriter::prediction_unit(const CodingUnit &cu)
 {
+#if JVET_BJUT_ATG_E81
+  if (m_path)
+  {
+    auto &p = *m_path;
+    auto &a = p.a;
+    a.phase = 4;
+    a.mode = 1 + unsigned(cu.predMode);
+  }
+#endif
   if (cu.skip)
   {
     CHECK(!cu.mergeFlag, "merge_flag must be true for skipped CUs");
@@ -3067,9 +3168,31 @@ void CABACWriter::transform_tree(const CodingStructure &cs, Partitioner &partiti
   }
   else
   {
+#if JVET_BJUT_ATG_E81
+    if (m_path) m_path->enterTU(trDepth);
+#endif
     transform_unit_last(tu, cuCtx, partitioner);
+#if JVET_BJUT_ATG_E81
+    if (m_path)
+    {
+      auto &p = *m_path;
+      auto &a = p.a;
+      a.phase = 7;
+      a.plane = 0;
+    }
+#endif
     nst_idx(tu, cuCtx);
     transform_unit_coef(tu, cuCtx, partitioner);
+#if JVET_BJUT_ATG_E81
+    if (m_path)
+    {
+      auto &p = *m_path;
+      auto &a = p.a;
+      a.phase = 9;
+      a.plane = 0;
+      a.clearCoeff();
+    }
+#endif
     mts_idx(tu, cuCtx);
     transform_unit_sign(tu, partitioner);
   }
@@ -3285,6 +3408,9 @@ void CABACWriter::transform_unit_last(const TransformUnit &tu, CUCtx &cuCtx, Par
     }
     cbfChroma = (cbf[COMP_Cb] || cbf[COMP_Cr]);
   }
+#if JVET_BJUT_ATG_E81
+    if (m_path) m_path->a.mask = 8 + cbfLuma + (!lumaOnly && cbf[COMP_Cb] ? 2 : 0) + (!lumaOnly && cbf[COMP_Cr] ? 4 : 0);
+#endif
 
   if ((cu.lwidth() > MAX_TB_SIZEY || cu.lheight() > MAX_TB_SIZEY || cbfLuma || cbfChroma) &&
       (!CS::isDualITree(*cu.cs) || isLuma(tu.chType)))
@@ -3448,6 +3574,9 @@ void CABACWriter::joint_cb_cr(const TransformUnit &tu, const int cbfMask)
 
 void CABACWriter::residual_coding_last(const TransformUnit &tu, CompID compID, CUCtx *cuCtx)
 {
+#if JVET_BJUT_ATG_E81
+  if (m_path) m_path->a.enterPlane(6, unsigned(compID));
+#endif
   const CodingUnit &cu = *tu.cu;
   DTRACE(g_trace_ctx, D_SYNTAX, "residual_coding_last() etype=%d pos=(%d,%d) size=%dx%d predMode=%d\n",
          tu.blocks[compID].compID, tu.blocks[compID].x, tu.blocks[compID].y, tu.blocks[compID].width,
@@ -3516,10 +3645,16 @@ void CABACWriter::residual_coding_last(const TransformUnit &tu, CompID compID, C
 
   // code last coeff position
   last_sig_coeff(cctx, tu, compID);
+#if JVET_BJUT_ATG_E81
+  if (m_path) (compID == COMP_Y ? m_path->a.ypos : compID == COMP_Cb ? m_path->a.bpos : m_path->a.rpos) = unsigned(cctx.scanPosLast()) + 1;
+#endif
 }
 
 void CABACWriter::residual_coding_coef(const TransformUnit &tu, CompID compID, CUCtx *cuCtx)
 {
+#if JVET_BJUT_ATG_E81
+  if (m_path) m_path->a.enterPlane(8, unsigned(compID));
+#endif
   const CodingUnit &cu = *tu.cu;
   DTRACE(g_trace_ctx, D_SYNTAX, "residual_coding_coef() etype=%d pos=(%d,%d) size=%dx%d predMode=%d\n",
          tu.blocks[compID].compID, tu.blocks[compID].x, tu.blocks[compID].y, tu.blocks[compID].width,
@@ -3562,6 +3697,18 @@ void CABACWriter::residual_coding_coef(const TransformUnit &tu, CompID compID, C
   }
   CHECK(tu.lastPos[compID] < 0, "Coefficient coding called for empty TU");
   cctx.setScanPosLast(tu.lastPos[compID]);
+#if JVET_BJUT_ATG_E9
+  {
+    auto *sp13=m_path;
+    if (sp13 && sp13->mode>=33)
+    {
+      sp13->spectra[0]=uint16_t(cctx.posX(cctx.scanPosLast())+1);
+      sp13->spectra[1]=uint16_t(cctx.posY(cctx.scanPosLast())+1);
+      // At the last position the entire causal stencil consists of zeros.
+      sp13->spectra[2]=sp13->spectra[3]=0;
+    }
+  }
+#endif
 
   // code subblocks
   const uint64_t stateTransTab = g_stateTransTab[tu.cs->slice->m_depQuantEnabledIdc];
@@ -3584,12 +3731,27 @@ void CABACWriter::residual_coding_coef(const TransformUnit &tu, CompID compID, C
   {
     cctx.initSubblock(subSetId, sigGroupFlags[subSetId]);
 
+#if JVET_BJUT_ATG_E81
+    if (m_path)
+    {
+      auto &p = *m_path;
+      auto &a = p.a;
+      a.sub = subSetId + 1;
+      a.group = cctx.isLast() + 1;
+    }
+#endif
     residual_coding_subblock(cctx, coeff, stateTransTab, state);
+#if JVET_BJUT_ATG_E81
+    if (m_path) m_path->a.clearCoeff();
+#endif
   }
 }
 
 void CABACWriter::residual_coding_sign(const TransformUnit &tu, CompID compID)
 {
+#if JVET_BJUT_ATG_E81
+  if (m_path) m_path->a.enterPlane(10, unsigned(compID));
+#endif
   if (!TU::getDelayedSignCoding(tu, compID) || (compID == COMP_Cr && tu.jointCbCr == 3))
   {
     return;
@@ -3607,16 +3769,31 @@ void CABACWriter::residual_coding_sign(const TransformUnit &tu, CompID compID)
   //----- signs inside pred area -----
   const int numPredSignsGt1 = std::min<int>(maxNumPredSigns, tu.numPredAreaSigns[compID] >> 16);
   const int numPredSigns    = std::min<int>(maxNumPredSigns, numSignsPredArea);
+#if JVET_BJUT_ATG_E81
+  if (m_path)
+  {
+    auto &p = *m_path;
+    auto &a = p.a;
+    a.ns = numPredSigns;
+    a.nz = numSignsPredArea;
+  }
+#endif
 
   DTRACE(g_trace_ctx, D_SYNTAX, "residual_coding_sign() size=%dx%d signsGt1=%d signsEq1=%d signsMax=%d\n",
          signPredArea.width, signPredArea.height, numPredSignsGt1, maxNumPredSigns, maxNumPredSigns);
 
   for (int k = 0; k < numPredSignsGt1; k++)
   {
+#if JVET_BJUT_ATG_E81
+    if (m_path) m_path->a.step = k + 1;
+#endif
     m_binEncoder.encodeBin(signsPredArea[k], ctxIdxGt1);
   }
   for (int k = numPredSignsGt1; k < numPredSigns; k++)
   {
+#if JVET_BJUT_ATG_E81
+    if (m_path) m_path->a.step = k + 1;
+#endif
     m_binEncoder.encodeBin(signsPredArea[k], ctxIdxEq1);
   }
   for (int k = numPredSigns; k < numSignsPredArea; k++)
@@ -3760,22 +3937,51 @@ void CABACWriter::last_sig_coeff(CoeffCodingContext &cctx, const TransformUnit &
     groupIdxY = g_groupIdx[posY];
   }
 
+#if JVET_BJUT_ATG_E83
+  auto *ep83 = m_path && m_path->mode >= 5 ? &m_path->evidence : nullptr;
+  if (ep83)
+  {
+    ep83->hx=ep83->hy=0;
+    ep83->axis=1;
+    ep83->mx=maxLastPosX;
+    ep83->my=maxLastPosY;
+    ep83->rev=tu.cu->slice->m_reverseLastSigCoeffFlag;
+  }
+#endif
   for (ctxLast = 0; ctxLast < groupIdxX; ctxLast++)
   {
+#if JVET_BJUT_ATG_E83
+    if (ep83) ep83->hx=ctxLast;
+#endif
     m_binEncoder.encodeBin(1, cctx.lastXCtxId(ctxLast));
   }
   if (groupIdxX < maxLastPosX)
   {
+#if JVET_BJUT_ATG_E83
+    if (ep83) ep83->hx=ctxLast;
+#endif
     m_binEncoder.encodeBin(0, cctx.lastXCtxId(ctxLast));
   }
+#if JVET_BJUT_ATG_E83
+  if (ep83) { ep83->axis=2; ep83->hx=groupIdxX; }
+#endif
   for (ctxLast = 0; ctxLast < groupIdxY; ctxLast++)
   {
+#if JVET_BJUT_ATG_E83
+    if (ep83) ep83->hy=ctxLast;
+#endif
     m_binEncoder.encodeBin(1, cctx.lastYCtxId(ctxLast));
   }
   if (groupIdxY < maxLastPosY)
   {
+#if JVET_BJUT_ATG_E83
+    if (ep83) ep83->hy=ctxLast;
+#endif
     m_binEncoder.encodeBin(0, cctx.lastYCtxId(ctxLast));
   }
+#if JVET_BJUT_ATG_E83
+  if (ep83) { ep83->axis=3; ep83->hy=groupIdxY; }
+#endif
   if (groupIdxX > 3)
   {
     const int  log2Width        = floorLog2(cctx.width());
@@ -3814,6 +4020,9 @@ void CABACWriter::last_sig_coeff(CoeffCodingContext &cctx, const TransformUnit &
       }
     }
   }
+#if JVET_BJUT_ATG_E83
+  if (ep83) ep83->axis=4;
+#endif
   if (groupIdxY > 3)
   {
     const int  log2Height       = floorLog2(cctx.height());
@@ -3889,21 +4098,51 @@ void CABACWriter::residual_coding_subblock(CoeffCodingContext &cctx, const TCoef
   int       remRegBins      = cctx.remRegBins;
   int       firstPos2ndPass = minSubPos - 1;
 
+#if JVET_BJUT_ATG_E9
+  uint16_t *spectral13=nullptr;
+  {
+    auto *sp13=m_path;
+    if (sp13 && sp13->mode>=33 && (!sp13->a.inter || sp13->mode==33 || sp13->mode==36 || sp13->mode==37 || sp13->mode==41 || (sp13->mode>=42 && sp13->mode!=44 && sp13->mode!=49)))
+      spectral13=sp13->spectra;
+  }
+#endif
   for (; nextSigPos >= minSubPos && remRegBins >= MAX_REG_BINS; nextSigPos--)
   {
     const TCoeff level   = coeff[cctx.blockPos(nextSigPos)];
     unsigned     sigFlag = (level != 0);
+#if JVET_BJUT_ATG_E81
+    if (m_path)
+    {
+      auto &p = *m_path;
+      auto &a = p.a;
+      a.x = cctx.posX(nextSigPos) + 1;
+      a.y = cctx.posY(nextSigPos) + 1;
+      a.step = nextSigPos - minSubPos + 1;
+      a.nz = numNonZero + 1;
+      a.kind = 0;
+      a.state = state;
+      a.ptr = nextSigPos + 1;
+      a.edge = (!numNonZero && nextSigPos == inferSigPos) ? 1 + (nextSigPos == cctx.scanPosLast()) : 0;
+    }
+#endif
     if (numNonZero || nextSigPos != inferSigPos)
     {
-      const unsigned sigCtxId = cctx.sigCtxIdAbs(nextSigPos, coeff, state);
+      const unsigned sigCtxId = cctx.sigCtxIdAbs(nextSigPos, coeff, state
+#if JVET_BJUT_ATG_E9
+                       , spectral13
+#endif
+                       );
       m_binEncoder.encodeBin(sigFlag, sigCtxId);
       DTRACE(g_trace_ctx, D_SYNTAX_RESI, "sig_bin() bin=%d ctx=%d\n", sigFlag, sigCtxId);
       remRegBins--;
     }
     else if (nextSigPos != cctx.scanPosLast())
     {
-      cctx.sigCtxIdAbs(nextSigPos, coeff,
-                       state);   // required for setting variables that are needed for gtx/par context selection
+      cctx.sigCtxIdAbs(nextSigPos, coeff, state
+#if JVET_BJUT_ATG_E9
+                       , spectral13
+#endif
+                       );   // required for setting variables that are needed for gtx/par context selection
     }
 
     if (sigFlag)
@@ -3928,6 +4167,9 @@ void CABACWriter::residual_coding_subblock(CoeffCodingContext &cctx, const TCoef
       for (int k = 1; k <= GTN && gtX; k++)
       {
         unsigned ctxId = cctx.greaterXCtxIdAbs(k, ctxOff);
+#if JVET_BJUT_ATG_E81
+        if (m_path) m_path->a.kind = k;
+#endif
         gtX            = !!(--remAbsLevel);
         m_binEncoder.encodeBin(gtX, ctxId);
         DTRACE(g_trace_ctx, D_SYNTAX_RESI, "gt%d_flag() bin=%d ctx=%d\n", k, gtX, ctxId);

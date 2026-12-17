@@ -114,9 +114,21 @@ int getProcStatusValue(const char *key)
 // ====================================================================================================================
 
 #include "CommonLib/TsFixedPrediction.h"
+#include "CommonLib/AtgPathConfig.h"
 int main(int argc, char *argv[])
 {
   TsFixedPrediction::announce();
+  const int pathMode = AtgPath::encoderMode();
+  fprintf(stdout,"ATG E9 encoder compiled=%d revision=%s mode=%d\n",int(JVET_BJUT_ATG_E9),Atg9::revision,pathMode);
+  fprintf(stdout, "ATG E8.3 encoder compiled=%d profile=%d\n", int(JVET_BJUT_ATG_E83), pathMode > 4 && pathMode < 7 ? pathMode-4 : 0);
+  fprintf(stdout, "ATG E8.5 encoder compiled=%d profile=%d revision=%s\n", int(JVET_BJUT_ATG_E85),
+          pathMode >= 7 && pathMode < 12 ? pathMode-6 : 0, Atg85::revision);
+  if (pathMode < 0 || (pathMode && !JVET_BJUT_ATG_E81))
+  {
+    fprintf(stderr, "Invalid, conflicting or unavailable HHI_ATG_E81/HHI_ATG_E83/HHI_ATG_E85/HHI_ATG_E9 mode.\n");
+    return 2;
+  }
+  fprintf(stdout, "ATG E8.1 encoder compiled=%d mode=%d\n", int(JVET_BJUT_ATG_E81), pathMode);
   // print information
   fprintf(stdout, "\n");
   fprintf(stdout, "NextSoftware2: Encoder Version %s ", NX2_VERSION);

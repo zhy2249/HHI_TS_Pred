@@ -292,6 +292,9 @@ struct SPS
   bool                 m_scalingListEnabledFlag { false };
   bool                 m_depQuantEnabledFlag { false };   // dependent quantization enabled flag
   bool                 m_signDataHidingEnabledFlag { false };   // sign data hiding enabled flag
+#if JVET_BJUT_ATG_E81
+  unsigned             m_atgPathMode { 0 };
+#endif
   int                  m_numPredSign { 0 };   // Number of predicted transform coefficient signs
   int                  m_log2SignPredArea { 0 };   // Log2 of width/height of area for sign prediction
   bool                 m_tempCabacInitMode { true };

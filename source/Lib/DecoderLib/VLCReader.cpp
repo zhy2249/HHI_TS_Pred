@@ -39,6 +39,7 @@
 //! \{
 
 #include "VLCReader.h"
+#include "CommonLib/Atg84Control.h"
 
 #include "CommonLib/CommonDef.h"
 #include "AlfParameters.h"
@@ -2789,6 +2790,9 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
     parseVUI(&pcSPS->m_vuiParameters, pcSPS);
   }
 
+#if JVET_BJUT_ATG_E81
+  pcSPS->m_atgPathMode = 0;
+#endif
   xReadFlag(uiCode, "sps_extension_present_flag");
 
   if (uiCode)
@@ -2817,6 +2821,18 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
     {
       if (sps_extension_flags[i])
       {
+        if (i == 7)
+        {
+#if JVET_BJUT_ATG_E81
+          CHECK(bSkipTrailingExtensionBits, "ambiguous path SPS extension");
+          xReadCode(16, uiCode, "atg_path_identity");
+          pcSPS->m_atgPathMode = AtgPath::fromCode(uiCode);
+          CHECK(!pcSPS->m_atgPathMode, "unknown ATG path model");
+          continue;
+#else
+          THROW("experimental SPS flag 7 requires E8.1 support");
+#endif
+        }
         switch (SPSExtensionFlagIndex(i))
         {
         case SPS_EXT__REXT:
@@ -2853,6 +2869,16 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
     }
   }
   xReadRbspTrailingBits();
+#if JVET_BJUT_ATG_E81
+  msg(INFO, "ATG E8.1 SPS mode=%u\n", pcSPS->m_atgPathMode);
+  msg(INFO, "ATG E8.3 SPS profile=%u\n", pcSPS->m_atgPathMode > 4 && pcSPS->m_atgPathMode < 7 ? pcSPS->m_atgPathMode-4 : 0);
+  msg(INFO, "ATG E9 SPS profile=%u\n", pcSPS->m_atgPathMode>=12 ? pcSPS->m_atgPathMode-11 : 0);
+  msg(INFO, "ATG E8.5 SPS profile=%u\n", pcSPS->m_atgPathMode >= 7 && pcSPS->m_atgPathMode < 12 ? pcSPS->m_atgPathMode-6 : 0);
+#if JVET_BJUT_ATG_E82
+  msg(INFO, "ATG E8.4 SPS active=%d\n", int(pcSPS->m_atgPathMode == 5 && Atg84::requested() == 1));
+  msg(INFO, "ATG E8.2 SPS active=%d\n", int((pcSPS->m_atgPathMode == 3 || pcSPS->m_atgPathMode >= 5) && AtgPath::decoderVersion() == 1));
+#endif
+#endif
 }
 
 void HLSyntaxReader::parseOPI(OPI *opi)

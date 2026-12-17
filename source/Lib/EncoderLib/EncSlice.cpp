@@ -2012,6 +2012,9 @@ void EncSlice::encodeSlice(Picture *pic, OutputBitstream *pcSubstreams, uint32_t
   CodingStructure &cs = *pic->m_cs;
   cs.slice            = pcSlice;
   // initialise entropy coder for the slice
+#if JVET_BJUT_ATG_E81
+  m_CABACWriter->setPathMode(pcSlice->m_sps->m_atgPathMode);
+#endif
   m_CABACWriter->initCtxModels(*pcSlice);
 
   DTRACE(g_trace_ctx, D_HEADER, "=========== POC: %d ===========\n", pcSlice->m_poc);
@@ -2136,6 +2139,9 @@ void EncSlice::encodeSlice(Picture *pic, OutputBitstream *pcSubstreams, uint32_t
     }
   }   // CTU-loop
 
+#if JVET_BJUT_ATG_E81
+  m_CABACWriter->setPathMode(0);
+#endif
   // decide cabac initidx
   if (pcSlice->m_pps->m_cabacInitPresentFlag)
   {

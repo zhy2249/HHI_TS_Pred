@@ -35,6 +35,7 @@
     \brief    encoder class
 */
 #include "EncLib.h"
+#include "CommonLib/AtgPathConfig.h"
 
 #include "EncModeCtrl.h"
 #include "AQp.h"
@@ -1979,6 +1980,12 @@ void EncLib::xInitSPS(SPS &sps)
   {
     sps.m_signDataHidingEnabledFlag = false;
   }
+#if JVET_BJUT_ATG_E81
+  const int pathMode = AtgPath::encoderMode();
+  CHECK(pathMode < 0, "Invalid HHI_ATG_E81");
+  CHECK(pathMode && m_encCfg.m_RCEnableRateControl, "E8.1 fixed-decision profile excludes rate control");
+  sps.m_atgPathMode = unsigned(pathMode);
+#endif
   sps.m_numPredSign       = m_encCfg.m_numPredSign;
   sps.m_log2SignPredArea  = m_encCfg.m_log2SignPredArea;
   sps.m_pdpEnabledFlag    = m_encCfg.m_pdp;

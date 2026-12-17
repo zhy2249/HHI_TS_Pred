@@ -56,6 +56,46 @@
 #include "CommonDef.h"
 
 // clang-format off
+// E8.3 fixed-decision residual prediction. 0 = no new profiles,
+// 1 = full correction, 2 = reduced correction. A nonzero build supports both profiles.
+// Set HHI_ATG_E83=0/1/2 to override the encoder. Decoders read the SPS.
+#ifndef JVET_BJUT_ATG_E83
+#define JVET_BJUT_ATG_E83 1
+#endif
+#if JVET_BJUT_ATG_E83 < 0 || JVET_BJUT_ATG_E83 > 2
+#error "Invalid ATG E8.3 default"
+#endif
+#if JVET_BJUT_ATG_E83
+#ifndef JVET_BJUT_ATG_E81
+#define JVET_BJUT_ATG_E81 3
+#endif
+#ifndef JVET_BJUT_ATG_E82
+#define JVET_BJUT_ATG_E82 1
+#endif
+#if !JVET_BJUT_ATG_E81
+#error "E8.3 requires E8.1 model support"
+#endif
+#endif
+
+// Final arithmetic emission. 0 = Current only, 1 = E4.1, 2 = E8-P, 3 = E8.1, 4 = E8.1-M.
+// Nonzero builds include all profiles. HHI_ATG_E81 overrides the encoder default.
+// The receiver reads the profile exclusively from the experimental SPS extension.
+#ifndef JVET_BJUT_ATG_E81
+#define JVET_BJUT_ATG_E81 0
+#endif
+#if JVET_BJUT_ATG_E81 < 0 || JVET_BJUT_ATG_E81 > 4 || (JVET_BJUT_ATG_E81 && !CABAC_RETRAINED_INIT)
+#error "E8.1 requires a profile in 0..4 and the frozen retrained context layout"
+#endif
+
+// E8.2 accelerates the E8.1 fixed-profile engine, also used in E8.3.
+// Keep the original path for the reference, E4.1, E8-P and E8.1-M.
+#ifndef JVET_BJUT_ATG_E82
+#define JVET_BJUT_ATG_E82 0
+#endif
+#if JVET_BJUT_ATG_E82 < 0 || JVET_BJUT_ATG_E82 > 1 || (JVET_BJUT_ATG_E82 && !JVET_BJUT_ATG_E81)
+#error "E8.2 must be 0 or 1 and requires E8.1 when enabled"
+#endif
+
 // TS predictor 实验开关：直接修改本文件，CMake 不选择算法。
 // 以下 *_MODE 是各轮的公开实验编号，不是内部 policy ID；各轮不能叠加启用。
 // 总开关=1且所有实验模式=0 -> Current=max(|L|,|U|)，唯一正式 anchor。

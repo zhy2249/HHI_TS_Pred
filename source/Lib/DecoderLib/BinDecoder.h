@@ -38,11 +38,15 @@
 #pragma once
 
 #include "CommonLib/Contexts.h"
+#if JVET_BJUT_ATG_E81
+#include "CommonLib/AtgPath.h"
+#include "CommonLib/Atg84Control.h"
+#endif
 #include "CommonLib/BitStream.h"
 #include "tsaudit/BinTrace.h"
 
 #if RExt__DECODER_DEBUG_BIT_STATISTICS
-class CodingStatisticsClassType;
+#include "CommonLib/CodingStatistics.h"
 #endif
 
 class BinDecoderBase : public Ctx, public BinBufferer
@@ -54,6 +58,31 @@ public:
   ~BinDecoderBase() {}
 
 public:
+#if JVET_BJUT_ATG_E81
+  AtgPath::State path;
+#if JVET_BJUT_ATG_E82
+  bool usePath82 = false;
+#if JVET_BJUT_ATG_E84
+  bool usePath84 = false;
+#endif
+#endif
+  void setPathMode(unsigned mode)
+  {
+    CHECK(mode > Atg9::limit || (mode && Ctx::NumberOfContexts != 1362), "Incompatible ATG context layout");
+#if JVET_BJUT_ATG_E82
+    const int version = AtgPath::decoderVersion();
+    CHECK(version < 0, "Invalid E8.2 decoder implementation");
+    usePath82 = (mode == 3 || mode >= 5) && version == 1;
+#endif
+#if JVET_BJUT_ATG_E84
+    const int version84 = Atg84::requested();
+    CHECK(version84 < 0, "Invalid E8.4 decoder implementation");
+    usePath84 = usePath82 && mode == 5 && version84 == 1;
+#endif
+    path.mode = mode;
+    path.start();
+  }
+#endif
   void init(InputBitstream *bitstream);
   void uninit();
   void start();
@@ -61,7 +90,7 @@ public:
   void reset(int qp, int initId);
   void riceStatReset(int bitDepth, bool persistentRiceAdaptationEnabledFlag);
 #if RExt__DECODER_DEBUG_BIT_STATISTICS
-  void set(const CodingStatisticsClassType &type) { ptype = &type; }
+  void set(const CodingStatisticsClassType &type) { m_statisticsType = type; }
 #endif
 
 public:
@@ -86,7 +115,7 @@ protected:
   uint32_t        m_value;
   int32_t         m_bitsNeeded;
 #if RExt__DECODER_DEBUG_BIT_STATISTICS
-  const CodingStatisticsClassType *ptype;
+  CodingStatisticsClassType m_statisticsType{ STATS__CABAC_BITS__OTHER }; // Store a value, never a caller-local address.
 #endif
 };
 

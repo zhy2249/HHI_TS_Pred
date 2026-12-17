@@ -36,6 +36,13 @@
  */
 
 #include "CABACReader.h"
+#if JVET_BJUT_ATG_E81
+#include "CommonLib/AtgPathGeometry.h"
+#if JVET_BJUT_ATG_E83
+#include "CommonLib/Atg83Observe.h"
+#include "CommonLib/Atg9Observe.h"
+#endif
+#endif
 #include "tsaudit/Manager.h"
 
 #include "CommonLib/AlfParameters.h"
@@ -107,6 +114,9 @@ void CABACReader::initCtxModels(Slice &slice)
     sliceType = L_SLICE;
   }
 
+#if JVET_BJUT_ATG_E81
+  m_binDecoder.setPathMode(slice.m_sps->m_atgPathMode);
+#endif
   m_binDecoder.reset(qp, (int)sliceType);
   m_binDecoder.setBaseLevel(slice.m_riceBaseLevelValue);
   m_binDecoder.riceStatReset(slice.m_sps->m_bitDepths[ChannelType::LUMA],
@@ -178,6 +188,19 @@ void CABACReader::coding_tree_unit(CodingStructure &cs, const UnitArea &area, En
   QTBTPartitioner partitioner;
 
   partitioner.initCtu(area, ChannelType::LUMA, cs);
+#if JVET_BJUT_ATG_E81
+  if (m_binDecoder.path.mode >= 2)
+  {
+    auto &p = m_binDecoder.path;
+    auto &a = p.a;
+    a = {};
+    a.inter = !cs.slice->isIntra();
+    a.qp = cs.slice->m_iSliceQp + 64;
+#if JVET_BJUT_ATG_E83
+    if (p.mode >= 5) p.evidence={};
+#endif
+  }
+#endif
 
 #if ENABLE_NNLF
   if (cs.sps->m_nnlf && !cs.picHeader->m_nnlfDisabled && ctuRsAddr == 0)
@@ -491,10 +514,10 @@ void CABACReader::ccAlfFilterControlIdc(CodingStructure &cs, const CompID compID
 
 void CABACReader::lfCccm(CodingStructure &cs, const uint32_t ctuRsAddr)
 {
+  RExt__DECODER_DEBUG_BIT_STATISTICS_CREATE_SET(STATS__CABAC_BITS__OTHER);
   if (!cs.sps->m_lfCccmEnabledFlag)
-  {
-    return;
-  }
+  { return; }
+
   if (!cs.slice->m_lfCccmEnabledFlag)
   {
     return;
@@ -862,6 +885,15 @@ void CABACReader::coding_tree(CodingStructure &cs, Partitioner &partitioner, CUC
   DeriveCtx::setNeighbourCus(cs, partitioner.currArea(), partitioner.chType);
 
   const PartSplit splitMode = split_cu_mode(cs, partitioner);
+#if JVET_BJUT_ATG_E81
+  if (m_binDecoder.path.mode >= 2)
+  {
+    auto &p = m_binDecoder.path;
+    auto &a = p.a;
+    a.sm = unsigned(splitMode) + 1;
+    a.phase = 2;
+  }
+#endif
 
   CHECK(!partitioner.canSplit(splitMode, cs), "Got an invalid split!");
 
@@ -1000,6 +1032,9 @@ void CABACReader::coding_tree(CodingStructure &cs, Partitioner &partitioner, CUC
 
   // coding unit
   coding_unit(cu, partitioner, cuCtx);
+#if JVET_BJUT_ATG_E9
+  if (m_binDecoder.path.mode>=21) Atg9::capture(cu);
+#endif
 
   if (m_binDecoder.getBinBuffer())   // done with the data collection for this CU
   {
@@ -1047,6 +1082,34 @@ PartSplit CABACReader::split_cu_mode(CodingStructure &cs, Partitioner &partition
   partitioner.canSplit(cs, canNo, canQt, canBh, canBv, canTh, canTv);
 
   bool canSpl[6] = { canNo, canQt, canBh, canBv, canTh, canTv };
+#if JVET_BJUT_ATG_E81
+  if (m_binDecoder.path.mode >= 2)
+  {
+    const unsigned ch = to_underlying(partitioner.chType);
+    AtgPath::splitView(m_binDecoder.path, cs, partitioner, canSpl, cuRestrictedLeft[ch], cuRestrictedAbove[ch]);
+#if JVET_BJUT_ATG_E83
+    auto &path83 = m_binDecoder.path;
+    if (path83.mode >= 5)
+      Atg83::open(path83.evidence,cuRestrictedLeft[ch],cuRestrictedAbove[ch],cs,partitioner);
+#if JVET_BJUT_ATG_E9
+    if (path83.mode>=Atg9::first)
+    {
+      unsigned sampleMode=path83.mode;
+      if (sampleMode>=25)
+      {
+        const auto &block=partitioner.currArea().block(partitioner.chType);
+        path83.budget9.enter(path83.mode,block.x,block.y,block.area());
+        sampleMode=path83.budget9.tier==3 ? 23:19;
+      }
+      if(path83.mode>=29 && sampleMode==19)
+        Atg9::compactSample(cs,partitioner,path83.texture9,path83.budget9.tier);
+      else
+        Atg9::sample(cs,partitioner,path83.texture9,sampleMode);
+    }
+#endif
+#endif
+  }
+#endif
 
   unsigned ctxSplit = 0, ctxQtSplit = 0, ctxBttHV = 0, ctxBttH12 = 0, ctxBttV12;
   DeriveCtx::CtxSplit(cs, partitioner, ctxSplit, ctxQtSplit, ctxBttHV, ctxBttH12, ctxBttV12, canSpl);
@@ -1072,6 +1135,9 @@ PartSplit CABACReader::split_cu_mode(CodingStructure &cs, Partitioner &partition
     {
       currentSplitPred  = pColPic->m_cs->getQtDepthInfo(centerPos);
       colSplitPredExist = true;
+#if JVET_BJUT_ATG_E81
+      if (m_binDecoder.path.mode >= 2) m_binDecoder.path.a.col = 1 + std::clamp(6 + int(currentSplitPred.qtDepth) - int(partitioner.currQtDepth), 0, 12);
+#endif
     }
 
     if (colSplitPredExist && (partitioner.currQtDepth < currentSplitPred.qtDepth))
@@ -1194,6 +1260,9 @@ void CABACReader::coding_unit(CodingUnit &cu, Partitioner &partitioner, CUCtx &c
   if ((!cs.slice->isIntra() || cs.slice->m_ibcFlag) && cu.Y().valid())
   {
     cu_skip_flag(cu);
+#if JVET_BJUT_ATG_E81
+    if (m_binDecoder.path.mode >= 2) m_binDecoder.path.a.skip = 1 + unsigned(cu.skip);
+#endif
   }
 
   // skip data
@@ -1208,6 +1277,15 @@ void CABACReader::coding_unit(CodingUnit &cu, Partitioner &partitioner, CUCtx &c
 
   // prediction mode and partitioning data
   pred_mode(cu);
+#if JVET_BJUT_ATG_E81
+  if (m_binDecoder.path.mode >= 2)
+  {
+    auto &p = m_binDecoder.path;
+    auto &a = p.a;
+    a.mode = 1 + unsigned(cu.predMode);
+    a.phase = 3;
+  }
+#endif
   if (CU::isPLT(cu))
   {
     cs.addTU(cu, partitioner.chType);
@@ -2120,6 +2198,23 @@ void CABACReader::cccmFlag(CodingUnit &cu)
 
 void CABACReader::cu_residual(CodingUnit &cu, Partitioner &partitioner, CUCtx &cuCtx)
 {
+#if JVET_BJUT_ATG_E81
+  if (m_binDecoder.path.mode >= 2)
+  {
+    auto &p = m_binDecoder.path;
+    auto &a = p.a;
+    a.phase = 5;
+#if JVET_BJUT_ATG_E83
+#if JVET_BJUT_ATG_E85
+    if (p.mode >= 7) p.evidence.prediction=Atg83::typeOf(cu);
+    else
+#endif
+    if (p.mode >= 5) Atg83::predict(p.evidence,cu);
+#endif
+    a.merge = 1 + unsigned(cu.mergeFlag);
+    a.affine = 1 + unsigned(cu.affine);
+  }
+#endif
   if (!CU::isIntra(cu))
   {
     if (!cu.mergeFlag)
@@ -2656,6 +2751,15 @@ void CABACReader::xAdjustPLTIndex(CodingUnit &cu, Pel curLevel, uint32_t idx, Pe
 
 void CABACReader::prediction_unit(CodingUnit &cu)
 {
+#if JVET_BJUT_ATG_E81
+  if (m_binDecoder.path.mode >= 2)
+  {
+    auto &p = m_binDecoder.path;
+    auto &a = p.a;
+    a.phase = 4;
+    a.mode = 1 + unsigned(cu.predMode);
+  }
+#endif
   if (cu.skip)
   {
     cu.mergeFlag = true;
@@ -3489,9 +3593,31 @@ void CABACReader::transform_tree(CodingStructure &cs, Partitioner &partitioner, 
     }
     tu.depth = trDepth;
 
+#if JVET_BJUT_ATG_E81
+    if (m_binDecoder.path.mode >= 2) m_binDecoder.path.enterTU(trDepth);
+#endif
     transform_unit_last(tu, cuCtx, partitioner);
+#if JVET_BJUT_ATG_E81
+    if (m_binDecoder.path.mode >= 2)
+    {
+      auto &p = m_binDecoder.path;
+      auto &a = p.a;
+      a.phase = 7;
+      a.plane = 0;
+    }
+#endif
     nst_idx(tu, cuCtx);
     transform_unit_coef(tu, cuCtx, partitioner);
+#if JVET_BJUT_ATG_E81
+    if (m_binDecoder.path.mode >= 2)
+    {
+      auto &p = m_binDecoder.path;
+      auto &a = p.a;
+      a.phase = 9;
+      a.plane = 0;
+      a.clearCoeff();
+    }
+#endif
     mts_idx(tu, cuCtx);
     transform_unit_sign(tu, partitioner);
   }
@@ -3700,6 +3826,9 @@ void CABACReader::transform_unit_last(TransformUnit &tu, CUCtx &cuCtx, Partition
   bool lumaOnly  = !isChromaEnabled(cu.chromaFormat) || !tu.blocks[COMP_Cb].valid();
   bool cbfLuma   = (tu.cbf[COMP_Y] != 0);
   bool cbfChroma = (lumaOnly ? false : (chromaCbfs.Cb || chromaCbfs.Cr));
+#if JVET_BJUT_ATG_E81
+  if (m_binDecoder.path.mode >= 2) m_binDecoder.path.a.mask = 8 + cbfLuma + (!lumaOnly && chromaCbfs.Cb ? 2 : 0) + (!lumaOnly && chromaCbfs.Cr ? 4 : 0);
+#endif
 
   if ((cu.lwidth() > MAX_TB_SIZEY || cu.lheight() > MAX_TB_SIZEY || cbfLuma || cbfChroma) &&
       (!CS::isDualITree(*cu.cs) || isLuma(tu.chType)))
@@ -3865,6 +3994,9 @@ void CABACReader::joint_cb_cr(TransformUnit &tu, const int cbfMask)
 
 void CABACReader::residual_coding_last(TransformUnit &tu, CompID compID, CUCtx &cuCtx)
 {
+#if JVET_BJUT_ATG_E81
+  if (m_binDecoder.path.mode >= 2) m_binDecoder.path.a.enterPlane(6, unsigned(compID));
+#endif
   const CodingUnit &cu = *tu.cu;
   DTRACE(g_trace_ctx, D_SYNTAX, "residual_coding_last() etype=%d pos=(%d,%d) size=%dx%d predMode=%d\n",
          tu.blocks[compID].compID, tu.blocks[compID].x, tu.blocks[compID].y, tu.blocks[compID].width,
@@ -3891,6 +4023,9 @@ void CABACReader::residual_coding_last(TransformUnit &tu, CompID compID, CUCtx &
   // parse last coeff position
   cctx.setScanPosLast(last_sig_coeff(cctx, tu, compID));
   tu.lastPos[compID] = cctx.scanPosLast();
+#if JVET_BJUT_ATG_E81
+  if (m_binDecoder.path.mode >= 2) (compID == COMP_Y ? m_binDecoder.path.a.ypos : compID == COMP_Cb ? m_binDecoder.path.a.bpos : m_binDecoder.path.a.rpos) = unsigned(cctx.scanPosLast()) + 1;
+#endif
 
   if (tu.mtsIdx[compID] != MtsType::SKIP && tu.blocks[compID].height >= 4 && tu.blocks[compID].width >= 4)
   {
@@ -3914,6 +4049,9 @@ void CABACReader::residual_coding_last(TransformUnit &tu, CompID compID, CUCtx &
 
 void CABACReader::residual_coding_coef(TransformUnit &tu, CompID compID, CUCtx &cuCtx)
 {
+#if JVET_BJUT_ATG_E81
+  if (m_binDecoder.path.mode >= 2) m_binDecoder.path.a.enterPlane(8, unsigned(compID));
+#endif
   const CodingUnit &cu = *tu.cu;
   DTRACE(g_trace_ctx, D_SYNTAX, "residual_coding_coef() etype=%d pos=(%d,%d) size=%dx%d predMode=%d\n",
          tu.blocks[compID].compID, tu.blocks[compID].x, tu.blocks[compID].y, tu.blocks[compID].width,
@@ -3939,6 +4077,18 @@ void CABACReader::residual_coding_coef(TransformUnit &tu, CompID compID, CUCtx &
 
   // set last coeff position
   cctx.setScanPosLast(tu.lastPos[compID]);
+#if JVET_BJUT_ATG_E9
+  {
+    auto *sp13=&m_binDecoder.path;
+    if (sp13 && sp13->mode>=33)
+    {
+      sp13->spectra[0]=uint16_t(cctx.posX(cctx.scanPosLast())+1);
+      sp13->spectra[1]=uint16_t(cctx.posY(cctx.scanPosLast())+1);
+      // At the last position the entire causal stencil consists of zeros.
+      sp13->spectra[2]=sp13->spectra[3]=0;
+    }
+  }
+#endif
 
   // parse subblocks
   const uint64_t stateTransTab = g_stateTransTab[tu.cs->slice->m_depQuantEnabledIdc];
@@ -3961,7 +4111,19 @@ void CABACReader::residual_coding_coef(TransformUnit &tu, CompID compID, CUCtx &
   {
     cctx.initSubblock(subSetId);
 
+#if JVET_BJUT_ATG_E81
+    if (m_binDecoder.path.mode >= 2)
+    {
+      auto &p = m_binDecoder.path;
+      auto &a = p.a;
+      a.sub = subSetId + 1;
+      a.group = cctx.isLast() + 1;
+    }
+#endif
     residual_coding_subblock(cctx, coeff, stateTransTab, state);
+#if JVET_BJUT_ATG_E81
+    if (m_binDecoder.path.mode >= 2) m_binDecoder.path.a.clearCoeff();
+#endif
   }
   tu.numPredAreaSigns[compID] = cctx.numSignsPredArea();
   if (isLuma(compID) && tu.mtsIdx[compID] != MtsType::SKIP)
@@ -3972,6 +4134,9 @@ void CABACReader::residual_coding_coef(TransformUnit &tu, CompID compID, CUCtx &
 
 void CABACReader::residual_coding_sign(TransformUnit &tu, CompID compID)
 {
+#if JVET_BJUT_ATG_E81
+  if (m_binDecoder.path.mode >= 2) m_binDecoder.path.a.enterPlane(10, unsigned(compID));
+#endif
   RExt__DECODER_DEBUG_BIT_STATISTICS_CREATE_SET_SIZE2(STATS__CABAC_BITS__SIGN_BIT, tu.cu->block(compID).lumaSize(),
                                                       compID);
   const CtxSet  &ctx              = Ctx::SignPredFlag[to_underlying(toChannelType(compID))];
@@ -3987,16 +4152,31 @@ void CABACReader::residual_coding_sign(TransformUnit &tu, CompID compID)
   //----- signs inside pred area -----
   const int numPredSignsGt1 = std::min<int>(maxNumPredSigns, tu.numPredAreaSigns[compID] >> 16);
   const int numPredSigns    = std::min<int>(maxNumPredSigns, numSignsPredArea);
+#if JVET_BJUT_ATG_E81
+  if (m_binDecoder.path.mode >= 2)
+  {
+    auto &p = m_binDecoder.path;
+    auto &a = p.a;
+    a.ns = numPredSigns;
+    a.nz = numSignsPredArea;
+  }
+#endif
 
   DTRACE(g_trace_ctx, D_SYNTAX, "residual_coding_sign() size=%dx%d signsGt1=%d signsEq1=%d signsMax=%d\n",
          signPredArea.width, signPredArea.height, numPredSignsGt1, maxNumPredSigns, maxNumPredSigns);
 
   for (int k = 0; k < numPredSignsGt1; k++)
   {
+#if JVET_BJUT_ATG_E81
+    if (m_binDecoder.path.mode >= 2) m_binDecoder.path.a.step = k + 1;
+#endif
     signsPredArea[k] = m_binDecoder.decodeBin(ctxIdxGt1);
   }
   for (int k = numPredSignsGt1; k < numPredSigns; k++)
   {
+#if JVET_BJUT_ATG_E81
+    if (m_binDecoder.path.mode >= 2) m_binDecoder.path.a.step = k + 1;
+#endif
     signsPredArea[k] = m_binDecoder.decodeBin(ctxIdxEq1);
   }
   for (int k = numPredSigns; k < numSignsPredArea; k++)
@@ -4152,20 +4332,43 @@ int CABACReader::last_sig_coeff(CoeffCodingContext &cctx, TransformUnit &tu, Com
   unsigned zoTbWdith   = getNonzeroTuSize(cctx.width());
   unsigned zoTbHeight  = getNonzeroTuSize(cctx.height());
 
+#if JVET_BJUT_ATG_E83
+  auto *ep83 = m_binDecoder.path.mode >= 5 ? &m_binDecoder.path.evidence : nullptr;
+  if (ep83)
+  {
+    ep83->hx=ep83->hy=0;
+    ep83->axis=1;
+    ep83->mx=maxLastPosX;
+    ep83->my=maxLastPosY;
+    ep83->rev=tu.cu->slice->m_reverseLastSigCoeffFlag;
+  }
+#endif
   for (; posLastX < maxLastPosX; posLastX++)
   {
+#if JVET_BJUT_ATG_E83
+    if (ep83) ep83->hx=posLastX;
+#endif
     if (!m_binDecoder.decodeBin(cctx.lastXCtxId(posLastX)))
     {
       break;
     }
   }
+#if JVET_BJUT_ATG_E83
+  if (ep83) { ep83->axis=2; ep83->hx=posLastX; }
+#endif
   for (; posLastY < maxLastPosY; posLastY++)
   {
+#if JVET_BJUT_ATG_E83
+    if (ep83) ep83->hy=posLastY;
+#endif
     if (!m_binDecoder.decodeBin(cctx.lastYCtxId(posLastY)))
     {
       break;
     }
   }
+#if JVET_BJUT_ATG_E83
+  if (ep83) { ep83->axis=3; ep83->hy=posLastY; }
+#endif
   if (posLastX > 3)
   {
     const int  log2Width        = floorLog2(cctx.width());
@@ -4208,6 +4411,9 @@ int CABACReader::last_sig_coeff(CoeffCodingContext &cctx, TransformUnit &tu, Com
       posLastX = g_minInGroup[posLastX] + temp;
     }
   }
+#if JVET_BJUT_ATG_E83
+  if (ep83) ep83->axis=4;
+#endif
   if (posLastY > 3)
   {
     const int  log2Height       = floorLog2(cctx.height());
@@ -4327,22 +4533,52 @@ void CABACReader::residual_coding_subblock(CoeffCodingContext &cctx, TCoeff *coe
   int       firstPosMode2 = minSubPos - 1;
   int       sigBlkPos[1 << MLS_CG_SIZE];
 
+#if JVET_BJUT_ATG_E9
+  uint16_t *spectral13=nullptr;
+  {
+    auto *sp13=&m_binDecoder.path;
+    if (sp13 && sp13->mode>=33 && (!sp13->a.inter || sp13->mode==33 || sp13->mode==36 || sp13->mode==37 || sp13->mode==41 || (sp13->mode>=42 && sp13->mode!=44 && sp13->mode!=49)))
+      spectral13=sp13->spectra;
+  }
+#endif
   for (; nextSigPos >= minSubPos && remRegBins >= MAX_REG_BINS; nextSigPos--)
   {
     int      blkPos  = cctx.blockPos(nextSigPos);
     unsigned sigFlag = (!numNonZero && nextSigPos == inferSigPos);
+#if JVET_BJUT_ATG_E81
+    if (m_binDecoder.path.mode >= 2)
+    {
+      auto &p = m_binDecoder.path;
+      auto &a = p.a;
+      a.x = cctx.posX(nextSigPos) + 1;
+      a.y = cctx.posY(nextSigPos) + 1;
+      a.step = nextSigPos - minSubPos + 1;
+      a.nz = numNonZero + 1;
+      a.kind = 0;
+      a.state = state;
+      a.ptr = nextSigPos + 1;
+      a.edge = (!numNonZero && nextSigPos == inferSigPos) ? 1 + (nextSigPos == cctx.scanPosLast()) : 0;
+    }
+#endif
     if (!sigFlag)
     {
       RExt__DECODER_DEBUG_BIT_STATISTICS_SET(ctype_map);
-      const unsigned sigCtxId = cctx.sigCtxIdAbs(nextSigPos, coeff, state);
+      const unsigned sigCtxId = cctx.sigCtxIdAbs(nextSigPos, coeff, state
+#if JVET_BJUT_ATG_E9
+                       , spectral13
+#endif
+                       );
       sigFlag                 = m_binDecoder.decodeBin(sigCtxId);
       DTRACE(g_trace_ctx, D_SYNTAX_RESI, "sig_bin() bin=%d ctx=%d\n", sigFlag, sigCtxId);
       remRegBins--;
     }
     else if (nextSigPos != cctx.scanPosLast())
     {
-      cctx.sigCtxIdAbs(nextSigPos, coeff,
-                       state);   // required for setting variables that are needed for gtx/par context selection
+      cctx.sigCtxIdAbs(nextSigPos, coeff, state
+#if JVET_BJUT_ATG_E9
+                       , spectral13
+#endif
+                       );   // required for setting variables that are needed for gtx/par context selection
     }
 
     if (sigFlag)
@@ -4363,6 +4599,9 @@ void CABACReader::residual_coding_subblock(CoeffCodingContext &cctx, TCoeff *coe
                                                  : k == 3 ? ctype_gt3
                                                           : ctype_gt4);
         unsigned ctxId = cctx.greaterXCtxIdAbs(k, ctxOff);
+#if JVET_BJUT_ATG_E81
+        if (m_binDecoder.path.mode >= 2) m_binDecoder.path.a.kind = k;
+#endif
         gtX            = m_binDecoder.decodeBin(ctxId);
         DTRACE(g_trace_ctx, D_SYNTAX_RESI, "gt%d_flag() bin=%d ctx=%d\n", k, gtX, ctxId);
         sumGtX += gtX;

@@ -63,6 +63,16 @@ else
     BUILD_PRESET_RELWITHDEBINFO := xcode-rd
   endif
   ifeq ($(UNAME_S),Linux)
+    # Configure without a Ninja dependency when only GNU Make is available.
+    ifeq ($(shell command -v ninja 2>/dev/null),)
+      CONFIG_OPTIONS += -G "Unix Makefiles"
+    endif
+    ifeq ($(enable-lto),)
+      CONFIG_OPTIONS += -DNX2_ENABLE_LINK_TIME_OPT=OFF
+    endif
+    # A bare make -j has no job limit. Bound concurrent C++ jobs on the host.
+    HHI_JOBS ?= $(if $(CMAKE_BUILD_PARALLEL_LEVEL),$(CMAKE_BUILD_PARALLEL_LEVEL),5)
+    HHI_PARALLEL := --parallel $(HHI_JOBS)
     CONFIG_PRESET_RELEASE := vscode-r
     CONFIG_PRESET_DEBUG := vscode-d
     CONFIG_PRESET_RELWITHDEBINFO := vscode-rd
@@ -77,7 +87,7 @@ DEFAULT_BUILD_TARGETS := $(DEFAULT_BUILD_TARGETS_STATIC)
 
 ifeq ($(CMAKE_MCONFIG),)
 release: configure-release
-	cmake --build --preset $(BUILD_PRESET_RELEASE)
+	cmake --build --preset $(BUILD_PRESET_RELEASE) $(HHI_PARALLEL)
 
 debug: configure-debug
 	cmake --build --preset $(BUILD_PRESET_DEBUG)
@@ -86,7 +96,7 @@ relwithdebinfo: configure-relwithdebinfo
 	cmake --build --preset $(BUILD_PRESET_RELWITHDEBINFO)
 else
 release: configure-static
-	cmake --build --preset $(BUILD_PRESET_RELEASE)
+	cmake --build --preset $(BUILD_PRESET_RELEASE) $(HHI_PARALLEL)
 
 debug: configure-static
 	cmake --build --preset $(BUILD_PRESET_DEBUG)

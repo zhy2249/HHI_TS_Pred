@@ -82,6 +82,7 @@ int getProcStatusValue(const char *key)
 #endif
 
 #include "CommonLib/TsFixedPrediction.h"
+#include "CommonLib/Atg84Control.h"
 #include "DecoderLib/tsaudit/Offline.h"
 int main(int argc, char *argv[])
 {
@@ -105,6 +106,26 @@ int main(int argc, char *argv[])
 #endif
 
   TsFixedPrediction::announce();
+  fprintf(stdout, "ATG E8.1 decoder compiled=%d selection=SPS\n", int(JVET_BJUT_ATG_E81));
+  fprintf(stdout, "ATG E8.3 decoder compiled=%d source=SPS base=J1\n", int(JVET_BJUT_ATG_E83));
+  const int version82 = AtgPath::decoderVersion();
+  if (version82 < 0)
+  {
+    fprintf(stderr, "Invalid or unavailable HHI_ATG_E82 decoder implementation.\n");
+    return 2;
+  }
+  fprintf(stdout, "ATG E8.2 decoder compiled=%d requested=%d implementation=S2\n", int(JVET_BJUT_ATG_E82), version82);
+  const int version84 = Atg84::requested();
+  if (version84 < 0)
+  {
+    fprintf(stderr, "Invalid or unavailable HHI_ATG_E84 decoder implementation.\n");
+    return 2;
+  }
+  fprintf(stdout, "ATG E8.4 decoder compiled=%d requested=%d implementation=F2 common=off\n",
+          int(JVET_BJUT_ATG_E84), version84);
+  fprintf(stdout,"ATG E9 decoder compiled=%d revision=%s source=SPS\n",int(JVET_BJUT_ATG_E9),Atg9::revision);
+  fprintf(stdout, "ATG E8.5 decoder compiled=%d revision=%s source=SPS common=off\n",
+          int(JVET_BJUT_ATG_E85), Atg85::revision);
   int returnCode = EXIT_SUCCESS;
 
   // print information
