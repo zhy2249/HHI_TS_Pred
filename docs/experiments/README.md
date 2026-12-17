@@ -4,6 +4,12 @@
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
 <!-- E10 index -->
+<!-- E101 main -->
+## E10.1　非时域统一熵编码
+
+[研究与交付](atg_e101/README.md) · [分量和逐点记录](results/atg_e101_20261218/README.md)
+<!-- E101 main -->
+
 ## ATG E10 · 统一视频熵编码
 
 [研究索引](atg_e10/README.md) · [逐点和曲线](results/atg_e10_20261217/README.md)

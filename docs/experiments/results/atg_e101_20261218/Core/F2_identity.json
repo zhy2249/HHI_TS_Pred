@@ -1,0 +1,10 @@
+{
+  "tag": "F2",
+  "pack": "031a8a09f9586a788032e08458523b660f961c4f4e397c68f09580a7c1483816",
+  "base": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "apps": {
+    "DecoderApp": "306a72143bc90e4556185593c491e4f5fd21e446d06d3b28131840738918de7b",
+    "EncoderApp": "d9bbaffb5d04d88cb703a2f6c50ac376af9df845b1176deee4389e01915da49d",
+    "DecoderAnalyserApp": "136cbf7b1568fb4b6783fc77b46608a73d56ed11080aba5a52c8b9cecd617bb0"
+  }
+}

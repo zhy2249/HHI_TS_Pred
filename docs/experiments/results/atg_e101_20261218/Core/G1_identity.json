@@ -1,0 +1,10 @@
+{
+  "tag": "G1",
+  "pack": "c268ca8773a35c607e036aecccb6f04dd666c573e42a48cef5e29515feafc57e",
+  "base": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "apps": {
+    "DecoderApp": "a515e1df60f61958b33bb0b616d5dfc8b752bed080bb361f37aa84c4ce32a582",
+    "EncoderApp": "b41d9e231ac042da4e84043b6c20a2fb9bbf0864fbb87b11683872b6c2f71dc9",
+    "DecoderAnalyserApp": "86ea7bb14025c9ccb31a54cede5faf907f9681c8efacc664620875d68fd85921"
+  }
+}

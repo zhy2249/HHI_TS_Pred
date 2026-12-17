@@ -1,0 +1,10 @@
+{
+  "tag": "E1",
+  "pack": "fb13ab9c572047999f507e3da3dc1cffec01850681affd699b64767970a389f8",
+  "base": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "apps": {
+    "DecoderApp": "aa10ff928b3782cef20c4c30e0f38db1b895dc438024269cd6f70c5a07c28080",
+    "EncoderApp": "cff2e0d4414b3363798aeddb45c73e7d38c4ae798edfa117f167f88afbeb8bb1",
+    "DecoderAnalyserApp": "67f2445e09cbe879abce6006592e009defef73db2fd3a9cecf3e5c10bd718991"
+  }
+}

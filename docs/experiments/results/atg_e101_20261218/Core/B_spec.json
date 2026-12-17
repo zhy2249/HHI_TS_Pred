@@ -1,0 +1,37 @@
+{
+ "methods": [
+  "peak",
+  "mid",
+  "fast",
+  "small"
+ ],
+ "fit": [
+  "fit",
+  "transfer"
+ ],
+ "dev": [
+  "main"
+ ],
+ "assessment": [
+  "history",
+  "dev32",
+  "unseen32"
+ ],
+ "check": [
+  "hold",
+  "extra"
+ ],
+ "code": {
+  "scoreB.cpp": "d091b5c9468aa07f83c98a9d794db8f4dc3956332926c0351b3bf928db2dcb6d",
+  "dictionary.py": "49d2783998158f1bb67e7a36b2e28d899421fde97358a4af1eb63db2442f2b69",
+  "features.cpp": "bbbb3c36187f2f5e851de8e468e40e6ad26ce852f4b43b84e2c3d54132b4d806",
+  "fitB.py": "95c9223d5dce23dacaa586235c3667381bc835632811566f55994b9705d724d7"
+ },
+ "dictionary": "e7873bf63c36ce74a66dda8afb53ead6454a7d089decb6e1f51f5c18e30fedff",
+ "tags": [
+  "0x7301",
+  "0x7302",
+  "0x7303",
+  "0x7304"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "methods": [
+  "edge",
+  "center",
+  "short",
+  "bound"
+ ],
+ "active": [
+  5,
+  5,
+  5,
+  5
+ ],
+ "ids": [
+  29953,
+  29954,
+  29955,
+  29956
+ ],
+ "assign": "99cf8009fda7bacf0d58b4683f169c5cc77491875edbb7b57d518dab6ba0913c",
+ "costs": "66f2b3bda0a11990c33ab701f90ccf8dba64e91d193cdf71a349689981927c78",
+ "labels": [
+  "fit",
+  "transfer"
+ ]
+}

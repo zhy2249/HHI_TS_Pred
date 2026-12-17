@@ -1,0 +1,7 @@
+log_den=15 cap=32 comparisons=33280 max_row_gap=24 same_as_logistic=6694 max_gap=0.047707399
+log_den=16 cap=48 comparisons=49664 max_row_gap=32 same_as_logistic=8268 max_gap=0.062280641
+log_den=17 cap=96 comparisons=98816 max_row_gap=32 same_as_logistic=16388 max_gap=0.062280641
+counterexample to 193: r=85 base=-1572864 slope=0 count=199
+tight unrestricted 433
+tight nonnegative 241
+checked 181760 moves, 25088 innovation pairs, 243200 full columns, observed maximum 433 labels

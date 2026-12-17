@@ -19,6 +19,12 @@ CSV 主来源按 catalog 精确指定文件，行号保留为 CSV!B行:E行；�
 这里只核验表内数值、指定 Current Reference 和可用配套 CSV；不认证服务器宏、帧范围或解码 hash。
 
 <!-- E10 index -->
+<!-- E101 main -->
+## E10.1　非时域统一熵编码
+
+[E10.1 实验查询](atg_e101_20261218/README.md)
+<!-- E101 main -->
+
 ## ATG E10 · 统一视频熵编码
 
 [E10 逐点、分量、曲线与计时](atg_e10_20261217/README.md)

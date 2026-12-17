@@ -1,0 +1,10 @@
+{
+  "tag": "C1",
+  "pack": "278ea35ec6fb834f55d8addf3dfa81fa78d309b1d0bd628d4fe66b57b7bc365a",
+  "base": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "apps": {
+    "DecoderApp": "9778735cb0afee80469274e95e75716a1d9a4cbcc6a6de46317e334205b13e64",
+    "EncoderApp": "b44d2f6aacea46e59f1cf48304b4c48db79927edaee529efc3d4361413acf674",
+    "DecoderAnalyserApp": "1d6c830ce3d9f10671429fe28d9822e2dfa863c98e22c17eaa0b3acfd17cb4d1"
+  }
+}

@@ -1,0 +1,41 @@
+{
+ "methods": [
+  "one",
+  "pair",
+  "exact",
+  "lean",
+  "pulses",
+  "bypass"
+ ],
+ "fit": [
+  "fit",
+  "transfer"
+ ],
+ "dev": [
+  "main"
+ ],
+ "assessment": [
+  "history",
+  "dev32",
+  "unseen32"
+ ],
+ "check": [
+  "hold",
+  "extra"
+ ],
+ "code": {
+  "scoreA.cpp": "637943a9c26f3aa852f812f42c193e0ec561efb22236b25d27b7d830ad815092",
+  "dictionary.py": "49d2783998158f1bb67e7a36b2e28d899421fde97358a4af1eb63db2442f2b69",
+  "features.cpp": "bbbb3c36187f2f5e851de8e468e40e6ad26ce852f4b43b84e2c3d54132b4d806",
+  "observe101.py": "44ede424b15b6de1c04a1c694f20f9209cf6c0a104f30ff2bdcbaa18b67a2112"
+ },
+ "dictionary": "e7873bf63c36ce74a66dda8afb53ead6454a7d089decb6e1f51f5c18e30fedff",
+ "tags": [
+  "0x7101",
+  "0x7102",
+  "0x7103",
+  "0x7104",
+  "0x7105",
+  "0x7106"
+ ]
+}

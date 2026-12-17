@@ -1,0 +1,83 @@
+{
+  "methods": [
+    "deep",
+    "partial",
+    "live",
+    "delay",
+    "orient",
+    "sign",
+    "strong",
+    "slow",
+    "economy",
+    "cheap"
+  ],
+  "plan": [
+    [
+      "deep",
+      "peak",
+      0
+    ],
+    [
+      "partial",
+      "mid",
+      0
+    ],
+    [
+      "live",
+      "peak",
+      1
+    ],
+    [
+      "delay",
+      "peak",
+      2
+    ],
+    [
+      "orient",
+      "peak",
+      3
+    ],
+    [
+      "sign",
+      "peak",
+      4
+    ],
+    [
+      "strong",
+      "peak",
+      5
+    ],
+    [
+      "slow",
+      "peak",
+      6
+    ],
+    [
+      "economy",
+      "mid",
+      2
+    ],
+    [
+      "cheap",
+      "fast",
+      2
+    ]
+  ],
+  "ids": [
+    29696,
+    29697,
+    29698,
+    29699,
+    29700,
+    29701,
+    29702,
+    29703,
+    29704,
+    29705
+  ],
+  "base": "36195033b82202003995fe023175fd39b95d7d380e83f8d4c1b23ef897c106ff",
+  "inputs": {
+    "adapt101.h": "91e102d6f766dca0580fe08e40a6848a14a68f8a3fef29233a846855cc076e7b",
+    "probeC.cpp": "7d27e18eebf16437ce30c2f1ab971f0cfaa2a5b5a4d5c38386c78a35bb41715c"
+  }
+}

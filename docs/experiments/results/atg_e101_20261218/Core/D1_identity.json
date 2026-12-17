@@ -1,0 +1,10 @@
+{
+  "tag": "D1",
+  "pack": "39d15bd9bee07d6e1b3de21fb5b0ac25832196b60720097febd5c48d90867bcc",
+  "base": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "apps": {
+    "DecoderApp": "c735457b825df6a4c9ba65c0861f7b632bf137039215e70231e73295fac1b1d3",
+    "EncoderApp": "98181cf979007d03b98f6af6cfe38e73bb6a5d6f2877b5481923ce26d53dce2a",
+    "DecoderAnalyserApp": "878e6842fcf188e095efaeeba759637a34a02504ae962199b0e59a3e06f2ff66"
+  }
+}

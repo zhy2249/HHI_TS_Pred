@@ -1,0 +1,10 @@
+{
+  "tag": "E2",
+  "pack": "17b048d19587636c0d5a5d4a1d41f9bee2607015190aabd551f8cddf7a54f383",
+  "base": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "apps": {
+    "DecoderApp": "ab195a5fefab72d1c4a1ae65d1c86a6b9d118943cf17744aa71dff68b82263c0",
+    "EncoderApp": "15ddd25f14694c8dfba136c98b0204cd0099a535bd4dde81a4c6567cad96ecdb",
+    "DecoderAnalyserApp": "267d6d60523ae79a03d454657c17f2b8806eaa01f096aa0bc6dcdbd366efcc5c"
+  }
+}

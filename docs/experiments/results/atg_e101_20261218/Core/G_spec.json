@@ -1,0 +1,47 @@
+{
+ "methods": [
+  "width",
+  "compact",
+  "quick",
+  "limit",
+  "open"
+ ],
+ "active": [
+  5,
+  5,
+  5,
+  5,
+  0
+ ],
+ "ids": [
+  30721,
+  30722,
+  30723,
+  30724,
+  30725
+ ],
+ "train": [
+  "fit",
+  "transfer"
+ ],
+ "development": [
+  "main"
+ ],
+ "main": [
+  "history",
+  "dev32",
+  "unseen32"
+ ],
+ "extra": [
+  "hold",
+  "extra"
+ ],
+ "source": {
+  "scoreG.cpp": "01e7085796df5feec3a6e8413ebc6bd7adf664ba3d586be66aee9c0bd266ec18",
+  "probeG.cpp": "8f816823edbd19300c60f19264127b40684c41817bdfa512fc5e8454b9d9201f",
+  "trail.h": "7d58e1bd8816095940c477de6010d3edb94f6c6d109f3a2dd10dc50aee1c04bb",
+  "trainsup.cpp": "eb197ef96a6571cb7771308d0f96790fe4b02d6e8ca0548b6e75a0f03622b387",
+  "extended.py": "eaad670dfabbd5712530cf6bd26436276158da6731bee5f2da48f1fe349e7520"
+ },
+ "structure": "228d1619b441bc3a17b96ec19b43487080c5316b3248e028add63de85ec8715b"
+}

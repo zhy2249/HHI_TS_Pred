@@ -1,0 +1,10 @@
+{
+  "tag": "A1",
+  "pack": "4c1600d9e0cbb2df1c5671d55516408f6d3e95e7f270ede689bd978e5b158a94",
+  "base": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "apps": {
+    "DecoderApp": "bcf1a98247cdfc8f063dc914b54d6ec9266d818b0c1db19a101fe3b8e1627a26",
+    "EncoderApp": "ec3a833857d863fb1ad2e1735d45d9840a462ab22e47e50c90c2377667cfab61",
+    "DecoderAnalyserApp": "79eb1f7d62be5d9026d4506d8a73de213fbe1d0ae9672bad36373b7cd3553f78"
+  }
+}
