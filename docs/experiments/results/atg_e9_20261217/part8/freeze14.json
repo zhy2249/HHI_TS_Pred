@@ -1,0 +1,54 @@
+{
+  "version": "S14",
+  "profiles": {
+    "26": "merge",
+    "27": "both",
+    "28": "plain",
+    "29": "delta",
+    "30": "peak"
+  },
+  "fit": [
+    "fit",
+    "transfer"
+  ],
+  "development": [
+    "main",
+    "classB",
+    "history",
+    "dev32"
+  ],
+  "later_check": [
+    "extra",
+    "hold",
+    "unseen32",
+    "freshB",
+    "market"
+  ],
+  "previously_seen_in_other_generations": true,
+  "hashes": {
+    "scripts/atg_e9/emit14.py": "51e1e2d4c3d11c296d3097787f3f1b306fd0b48a368f85c77d7b491803e08cce",
+    "scripts/atg_e9/learn14.cpp": "7620103aeb29ea4ee4af20167ef22326ddadbb52d59056ee806e3e4e49901f89",
+    "scripts/atg_e9/learn14c.cpp": "ad6dbf414cc8c5cc794549b3ef32e18c8301419e7cb0f97a5fb87da6d923e1d8",
+    "scripts/atg_e9/learn14d.cpp": "088ad952e12d85c6e530c191a59337dc5d8083f24a533d9c8f87b931234410b6",
+    "scripts/atg_e9/coherence14.h": "28d13984d100a3921dbfb3e12983e3ec079310904c952a361b4ff94356042895",
+    "scripts/atg_e9/price14.cpp": "cfc6867527e7fbae45f1600fc947fd513037c74162c5f61549a86e51aa663cbc",
+    "scripts/atg_e9/price14b.cpp": "ef74730447dc6ffcbafd8c087628cc2b97d663d62112f6744302a38afe3f3278",
+    "scripts/atg_e9/price14c.cpp": "e28b071f75cc4c31f7ffe3f5252839ab9fbe34106bb72fe0662ab1be47da6a7a",
+    "scripts/atg_e9/price14d.cpp": "accc88cba2a8a790237353874b9746dcfe98eb8f95e1ab496dec8fa9eddbb502",
+    "scripts/atg_e9/radius13.hpp": "408c49d85cc247fd3fefd65ee24a8280ae15fb3784ab9f2b9b29ddcacf112edc",
+    "scripts/atg_e9/hazard13.hpp": "66e2be62dc5416268641aa34a7a2562be9656748a4f18a40c539df146307aa75",
+    "scripts/atg_e9/model13.py": "b70c3b2934aa2dcc3f7db571df818784f926612ccec97eab1d7820daa7827394",
+    "runs/atg_e9_20261217/freeze13.json": "5276b0656d1c253748b63e63450311b3201d84232e4d1e732a30ea0258c1d039",
+    "runs/atg_e9_20261217/table14.csv": "712bddaf165d87b8bd48973d15a52bfe586d77ae594a0c59ff2e440483e10d0e",
+    "source/Lib/CommonLib/Atg9Joint.h": "78cfed43155ee4caad58b03eae782071f45e145cb63c6fad88703e39dd39f9bd",
+    "runs/atg_e9_20261217/compact14B/12.fit": "33ccf8cacc2e4a6c5a153175fccb7a7f665fccfb4198a81451033bcb8e104b69",
+    "runs/atg_e9_20261217/compact14B/13.fit": "85061129ad1f02e1fd7f60fb732b9eacd5abe105140fc2acdbc4023a58310581",
+    "runs/atg_e9_20261217/center14/0.fit": "62e846240d1d11b0a22eba12d35964780a5f9f22a83e26000fb1699b24ce721c",
+    "runs/atg_e9_20261217/center14/1.fit": "37019a662705e8ae2227106dbea5b2714292cbe358b1db37fd3f768ed33adf6b",
+    "runs/atg_e9_20261217/center14/10.fit": "add4f6c63d44e49f09166263b808d3092bc61178a6af5ff5adf483aed6955a06",
+    "runs/atg_e9_20261217/center14/2.fit": "c26381d3413406c47bb4adc86e68595095cf33f37a9476b5e607704a83fc7397",
+    "runs/atg_e9_20261217/center14/3.fit": "7b4f1c194ac31f37d37816aeaf717f2fd70fa1bcac2bc58c3b9571fba60aba52",
+    "runs/atg_e9_20261217/residual14A/12.fit": "2ac140ddde01384ebce53b1c19f70a976a6b99f79542ceed26095b6797083521",
+    "runs/atg_e9_20261217/residual14A/13.fit": "e85f67af0d04fee8954b7e7ccd67c0e3e34ecdf3c399a7de407126dbbdd54f93"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "exhaustive_matrices": 19683,
+  "sharp_cases": 45,
+  "bound": 1864236859840790528,
+  "signed_limit": 9223372036854775807,
+  "state_tests": 24001
+}
