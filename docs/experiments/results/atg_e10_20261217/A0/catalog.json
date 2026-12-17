@@ -1,0 +1,44 @@
+{
+ "experiment": "E10 A0　分离各类预测信息",
+ "reference": "retrained e25ebd6",
+ "cfg": "LB_HIGH",
+ "QPs": [
+  22,
+  27,
+  32,
+  37
+ ],
+ "weights": [
+  6,
+  1,
+  1
+ ],
+ "interpolation": "scripts/ts_results_ledger.py sequence_result",
+ "sources": {
+  "A0_curves.csv": "73f434514e1d7002ce1add3fca118860d1b67975be4ac8242c8750445e760ae2",
+  "A0_decoded.csv": "7d6dcf36dc90af73d4e853e2762bd24f5bcbd1259fa465ed66519e26e896f7e3",
+  "A0_families.csv": "cdb32903db136b61b040c8d527c6c28541558b90d896bdae7e7fc1a5cc743016",
+  "A0_means.csv": "8cbd8d0c5e9f81ada3b6aa23d45f29e5422dad9b1822da04888c94fdb56530df",
+  "A0_points.csv": "25e43764babbea6c6ae16e85a57d8c9b47e942a62d7721551943977cdb3e7dc9",
+  "A0_qp.csv": "a0b5eb5020ff78713ff56b3246ac21e57d09991eeb3fe2929566163c58d1f8b8",
+  "A0_segments.csv": "80bf3297eff3c5e4646973dfc2bb2afe3c80c8b758f7c47b8e8e1916cc253c20",
+  "README.md": "cbca5929295731b2dee39a41e4319af6b4ffefc3a011f1ad1dae204526b95f2d",
+  "cases.csv": "4fb04ae4d165409bf971624786fa238aa6c896d0ed2470a590f03510a4ece5bc",
+  "clock_base_clock.csv": "0ba337887ebc187d3fd88891f426206854959f82e20f21d4dc4c3edd693102f0",
+  "clock_base_means.csv": "d82e3a23f0e2d032056095839296f9f23559c11ecc19023b6ea5f02d3428d965",
+  "fit_coverage.csv": "bb4ceee93aee523782218c9aa86454e621aa7c92eee90334ffffc12c90d95bea",
+  "fixed.json": "fd22376f59f355d19b162fd9c07a45276cd15e06b530e37a4a58c35738703c52",
+  "history_curves.csv": "641c2bf891893685133d5157765a3368bdbd251821434e427ab561a3b0680d1f",
+  "history_decoded.csv": "f936538a49f753195f19349e7ac9af0c171b261c59e75eaee59d012e33292807",
+  "history_means.csv": "313dc7d68c7335797c977e75f229b5bdd50f5355c6c679ea0300fabbf2b4e119",
+  "history_points.csv": "ccfa4d6168b33ff422565d398802a2dc6090adf50f97933021964fdb50796368",
+  "history_qp.csv": "1151cc4b7019bcf09ab53f38a94a09c77b5e16e458459ea705915f62e00b6dff",
+  "history_segments.csv": "4b6bc5ab3f9d0f42a51593dd47ea0a7d837786b4c33f558e9d38524d470d5c47",
+  "identity.json": "ea427f02ed007dfabd5e4fb2230f956fada2e840125298fe36890e97a211304c",
+  "interaction.csv": "094691a91577f4ef9c53388d81c7502d7d82b11004d6d011507e06043cf6c2d2",
+  "native_full_lowdelay_RaceHorsesC_s224_f3_q37_verified.json": "126c52f68c3fe00363e97ff0feb2a6b5321d5eb2ed1e3d427391f4022549860d",
+  "program_identity.json": "272955037e4137d05f14c1348609dc36f9325875630cb1e8b968e6b301bab062",
+  "sizes.csv": "3e7b989ab267ff5ec608cc778e43836c372d471c9f730ffc77f94873595a1b9b",
+  "weights.json": "7eeeb0769839eda139019d778f06d574903b3a6ca5e8b4ec4cd7260d233488c5"
+ }
+}

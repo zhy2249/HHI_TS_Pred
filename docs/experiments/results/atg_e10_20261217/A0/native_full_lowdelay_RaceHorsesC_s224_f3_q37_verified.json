@@ -1,0 +1,21 @@
+{
+  "case": "lowdelay_RaceHorsesC_s224_f3_q37",
+  "profile": 17,
+  "input": "7976aab34fa286f4bbbb00c5a95fdbb1198b8b75a005e34c7ef4dc7a2e0c67bb",
+  "decoder": "b878f3cc18869a39d33e778d6a8639d0e757c0a959b2e2e67044a696168001ce",
+  "frames": 3,
+  "md5": 3,
+  "samples": "b0420738f01d854e39ae1cf071466217aa512236239c5b9876fa3e60a7d62774",
+  "current": "b0420738f01d854e39ae1cf071466217aa512236239c5b9876fa3e60a7d62774",
+  "cpu": 0.34987399999999996,
+  "reported": 0.328,
+  "rss": 179776,
+  "encoder": "d0d02716e5c282cb65ac7047a74232c7dd305068ce547afb49a301336fd16987",
+  "enc_cpu": 136.442935,
+  "enc_rss": 958868,
+  "bits": 76888,
+  "file_bytes": 9785,
+  "expected": "7976aab34fa286f4bbbb00c5a95fdbb1198b8b75a005e34c7ef4dc7a2e0c67bb",
+  "enc_samples": "b0420738f01d854e39ae1cf071466217aa512236239c5b9876fa3e60a7d62774",
+  "label": "full"
+}

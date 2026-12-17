@@ -3,6 +3,12 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+<!-- E10 index -->
+## ATG E10 · 统一视频熵编码
+
+[研究索引](atg_e10/README.md) · [逐点和曲线](results/atg_e10_20261217/README.md)
+<!-- E10 index -->
+
 ## 常用入口
 
 - [ATG-E3 从描述到重建对象的联合编码（2026-12-14）](ATG_E3_Observable_Theory_20261214.md) · [异长路径、完整视频实验和交接](ATG_E3_Video_System_20261214.md) · [独立系统的 420 个点及 HHI 等价核验](results/atg_e3_20261214/README.md)

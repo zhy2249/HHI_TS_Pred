@@ -18,6 +18,12 @@ CSV 的空字段和 Markdown 的“—”均为缺失/不可计算，不是零�
 CSV 主来源按 catalog 精确指定文件，行号保留为 CSV!B行:E行；不会据此声称存在独立的工作簿 Reference 核对。
 这里只核验表内数值、指定 Current Reference 和可用配套 CSV；不认证服务器宏、帧范围或解码 hash。
 
+<!-- E10 index -->
+## ATG E10 · 统一视频熵编码
+
+[E10 逐点、分量、曲线与计时](atg_e10_20261217/README.md)
+<!-- E10 index -->
+
 ## 查询文件
 
 - [逐 QP 数据 CSV](rd_points.csv)：含实验、配置、序列、QP、两组 RD 值、来源单元格和补点状态。
