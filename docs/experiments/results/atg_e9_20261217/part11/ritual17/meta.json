@@ -1,0 +1,21 @@
+{
+  "cpu": [
+    10
+  ],
+  "cases": [
+    "lowdelay_RitualDance_s256_f8_q22",
+    "lowdelay_RitualDance_s256_f8_q27",
+    "lowdelay_RitualDance_s256_f8_q32",
+    "lowdelay_RitualDance_s256_f8_q37"
+  ],
+  "repeats": 6,
+  "programs": {
+    "Current": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+    "E85-M": "df696f9ded1e70590ba83997ad9dce9aba39a9403d81178e7fbee2d685b145e6",
+    "S16-35": "8b0a8ddf65b9ae3fc8b19f3e1bb12275e6a30a8eef45d3a063cdd2282c47e753",
+    "S17-36": "a4b1e8b061bd24ca4e5b62aac0dca17846b4a86dd50d7f3a551906a651f32f77",
+    "S17-37": "a4b1e8b061bd24ca4e5b62aac0dca17846b4a86dd50d7f3a551906a651f32f77",
+    "S17-38": "a4b1e8b061bd24ca4e5b62aac0dca17846b4a86dd50d7f3a551906a651f32f77"
+  },
+  "boot": "8fb08a44-c77d-47ca-b374-23f2c7b35414"
+}

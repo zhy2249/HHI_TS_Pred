@@ -1,0 +1,35 @@
+{
+  "version": "S17",
+  "profiles": {
+    "36": "cut",
+    "37": "budget",
+    "38": "coeff"
+  },
+  "train": "frozen S16 weights",
+  "selection": [
+    "main",
+    "classB",
+    "history",
+    "dev32"
+  ],
+  "validation": [
+    "unseen32",
+    "freshB",
+    "hold",
+    "extra",
+    "market"
+  ],
+  "scope": "short windows only",
+  "decoder_reference_percent": 108,
+  "threshold": 2048,
+  "prior_results_known": true,
+  "hashes": {
+    "scripts/atg_e9/stopping17.cpp": "5efa13f09eeb4353d613e31b5868a26a1ed19b0037f81c363f8f78483172f997",
+    "scripts/atg_e9/stop17.py": "dfa42ffcc121ac968d731ce4b10903b6d4dbfb2e489f6fe7082a0a6c3f970d54",
+    "scripts/atg_e9/native17.py": "86c664e3b03db5160f3dd3a64e1599b7e83e3cd14714e4f7a6a75e01b082d44b",
+    "scripts/atg_e9/inverse16.inc": "735ab90c89441420f0261eb1b046f7f8ae9d8c6c582e714a6813db7389c6c185",
+    "scripts/atg_e9/facts16.hpp": "e3d0d340d65fc92ebe18e7c1dd645750572f69b298771f68d9b0381a58344fb4",
+    "runs/atg_e9_20261217/versions/S16/HHI/E9-SHA256SUMS": "4957745c0558893900602effc26d57dd6fbad51ca46f498a5af93750317efd7a",
+    "runs/atg_e9_20261217/freeze16.json": "6b0809ab7f7172cbbaf1ff4777536b5e657570ae4ae3db5549cc1bd0ff353aef"
+  }
+}
