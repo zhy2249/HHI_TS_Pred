@@ -1,0 +1,34 @@
+{
+ "experiment": "E10　实际编解码与等价实现",
+ "config": "LB_HIGH",
+ "QPs": [
+  22,
+  27,
+  32,
+  37
+ ],
+ "sequences": {
+  "BQMall": 416,
+  "Johnny": 224
+ },
+ "frames": 3,
+ "reference": "e25ebd6",
+ "sources": {
+  "README.md": "fb92169099bacf470ab79d9041672fb94a0b3d8bf38692830a3b10b9da2cccd7",
+  "U3p_cross.csv": "91410662168f191019dc9727df619d3e6c1f954dc3da7ff225aff799a1a51739",
+  "U3p_identity.json": "2c5ecb5e0f0c5a086eae2de2e17624f98da3ffd23e94f99f6f447b31f3473a3b",
+  "U3p_native_verified.json": "49495755f4529ac821bff8bf8848b5eede57419a4ee9a0d85ebc317b7190e020",
+  "U3p_plans.csv": "02d752bdf49896fd35a961b592495a5a8cc5f9244538c986bf590045e27cbda3",
+  "U3p_summary.csv": "52dd85248bbad7e0258f1b3ff80aa2b99213cd1baf2e313a1a60db4b8d0b5e1a",
+  "U3p_time.csv": "b61e49f7e39cee4cf884ecc660c2ce634377252ee9044412ee022348b64e5e59",
+  "U3p_verified.csv": "a4369ea98d7a74168b2a41f71c9861da42bb5d806ca680791b0d2b3b26f9a3f4",
+  "native_curves.csv": "f657a6aca64d1419a7e9a8daa4e3db64b1d1bc9072bef3b851ec0a68df803ef8",
+  "native_freeze3.json": "08aa467234c008dea756a082e31473096116302d736741d074207f39cd258d6e",
+  "native_means.csv": "a58574322993c1916406dc614a91a39b67e3d28cda23089638d5d25d466c4988",
+  "native_points.csv": "8c31b23f3b23ecaf7ab8a91037dd8f3eeb350042342c7aa25dee7417aa913cb7",
+  "native_scope.json": "4e50ca7e8bb235dfde09260c3dd6bf7525d3432f22704f6836980bb0b697d699",
+  "paired_detail.csv": "284f76a2d9d28b47c73a750cc995706912e778bd01437aaac252acf2ce068ed6",
+  "paired_summary.csv": "d78ffd0dc5e939d3722e959a04aa2bb8aaf60b481dcbfb920e14de3083c09b45",
+  "paired_time.csv": "f51f0faa6d396080bc2c5f6cc7fe8fabdecdbd43ce339000054f335a58b5e257"
+ }
+}

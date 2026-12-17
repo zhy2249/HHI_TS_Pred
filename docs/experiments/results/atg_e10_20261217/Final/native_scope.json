@@ -1,0 +1,111 @@
+{
+ "role": "test only, no further fitting",
+ "cases": [
+  {
+   "case": "LB_BQMall_s416_f3_q22",
+   "title": "BQMall",
+   "start": 416,
+   "frames": 3,
+   "qp": 22,
+   "category": "C",
+   "cpu_id": 0,
+   "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+   "sequence": "ab085b8d50fef85c6f64ebe66854c796e7a39664baeca5be1cd5e18d00f21b4d",
+   "samples": "2eec0a364dc083de6e87192c5c53d179a308f56ce317c28dbd5f3457b325b6b3"
+  },
+  {
+   "case": "LB_BQMall_s416_f3_q27",
+   "title": "BQMall",
+   "start": 416,
+   "frames": 3,
+   "qp": 27,
+   "category": "C",
+   "cpu_id": 2,
+   "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+   "sequence": "ab085b8d50fef85c6f64ebe66854c796e7a39664baeca5be1cd5e18d00f21b4d",
+   "samples": "2eec0a364dc083de6e87192c5c53d179a308f56ce317c28dbd5f3457b325b6b3"
+  },
+  {
+   "case": "LB_BQMall_s416_f3_q32",
+   "title": "BQMall",
+   "start": 416,
+   "frames": 3,
+   "qp": 32,
+   "category": "C",
+   "cpu_id": 6,
+   "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+   "sequence": "ab085b8d50fef85c6f64ebe66854c796e7a39664baeca5be1cd5e18d00f21b4d",
+   "samples": "2eec0a364dc083de6e87192c5c53d179a308f56ce317c28dbd5f3457b325b6b3"
+  },
+  {
+   "case": "LB_BQMall_s416_f3_q37",
+   "title": "BQMall",
+   "start": 416,
+   "frames": 3,
+   "qp": 37,
+   "category": "C",
+   "cpu_id": 8,
+   "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+   "sequence": "ab085b8d50fef85c6f64ebe66854c796e7a39664baeca5be1cd5e18d00f21b4d",
+   "samples": "2eec0a364dc083de6e87192c5c53d179a308f56ce317c28dbd5f3457b325b6b3"
+  },
+  {
+   "case": "LB_Johnny_s224_f3_q22",
+   "title": "Johnny",
+   "start": 224,
+   "frames": 3,
+   "qp": 22,
+   "category": "E",
+   "cpu_id": 0,
+   "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+   "sequence": "7abba20cae8b2a52f2d1172845a246b5b44424bab062b9be51f286354bf1ef55",
+   "samples": "1f8b44dace3f76b64abeb63833b1e98256a2bf6cc84e97a026395fe3e8e03e67"
+  },
+  {
+   "case": "LB_Johnny_s224_f3_q27",
+   "title": "Johnny",
+   "start": 224,
+   "frames": 3,
+   "qp": 27,
+   "category": "E",
+   "cpu_id": 2,
+   "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+   "sequence": "7abba20cae8b2a52f2d1172845a246b5b44424bab062b9be51f286354bf1ef55",
+   "samples": "1f8b44dace3f76b64abeb63833b1e98256a2bf6cc84e97a026395fe3e8e03e67"
+  },
+  {
+   "case": "LB_Johnny_s224_f3_q32",
+   "title": "Johnny",
+   "start": 224,
+   "frames": 3,
+   "qp": 32,
+   "category": "E",
+   "cpu_id": 6,
+   "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+   "sequence": "7abba20cae8b2a52f2d1172845a246b5b44424bab062b9be51f286354bf1ef55",
+   "samples": "1f8b44dace3f76b64abeb63833b1e98256a2bf6cc84e97a026395fe3e8e03e67"
+  },
+  {
+   "case": "LB_Johnny_s224_f3_q37",
+   "title": "Johnny",
+   "start": 224,
+   "frames": 3,
+   "qp": 37,
+   "category": "E",
+   "cpu_id": 8,
+   "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+   "sequence": "7abba20cae8b2a52f2d1172845a246b5b44424bab062b9be51f286354bf1ef55",
+   "samples": "1f8b44dace3f76b64abeb63833b1e98256a2bf6cc84e97a026395fe3e8e03e67"
+  }
+ ],
+ "reference": {
+  "EncoderApp": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+  "DecoderApp": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603"
+ },
+ "candidates": {
+  "U2": {
+   "weights": "7c2fe44452809f43299b6a9e93a7a8fd92780d17f93eadf38718f17fa0a51e28",
+   "preferred": 2
+  }
+ }
+}

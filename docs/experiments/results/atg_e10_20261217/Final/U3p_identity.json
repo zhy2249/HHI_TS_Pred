@@ -1,0 +1,9 @@
+{
+  "tag": "U3p",
+  "pack": "fb92b51e9dc4b95d364526b8e9a5f1903f114d0c9328d3a51b4a4e801370352c",
+  "apps": {
+    "EncoderApp": "0716d7035137d8bdb4b66ffd9cc92cd73a9f62fe2e8e2327cc8ae2e6ee9686e2",
+    "DecoderApp": "8bd0dec9b2f8bbc46f8cd2889c7f3da3deda04cc339c6a45b355554db249b4f8",
+    "DecoderAnalyserApp": "6f29aebb2693c54d1a99a1df8b3c83ea651a7f9ce8889eb0e386d340bbd71942"
+  }
+}
