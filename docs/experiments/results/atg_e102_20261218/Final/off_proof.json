@@ -1,0 +1,71 @@
+{
+  "inputs": "f0d1648bc4c2170cd46b79a5c81a761efc5f39733dd28dd7ccc4812071c96279",
+  "control": "8c644454840228d564104221dc253b6a29ea250f81bba7285b364d58d09b822a",
+  "modes": [
+    {
+      "bin": "8be5d227b43d544cb81b7a744a856886edbb6e19fd5021d074c5c87ca4d4509c",
+      "compiled": "1",
+      "env": {},
+      "selected": "1",
+      "rc": 1
+    },
+    {
+      "bin": "8be5d227b43d544cb81b7a744a856886edbb6e19fd5021d074c5c87ca4d4509c",
+      "compiled": "1",
+      "env": {
+        "HHI_ATG_E102": "0"
+      },
+      "selected": "0",
+      "rc": 1
+    },
+    {
+      "bin": "8be5d227b43d544cb81b7a744a856886edbb6e19fd5021d074c5c87ca4d4509c",
+      "compiled": "1",
+      "env": {
+        "HHI_ATG_E102": "1"
+      },
+      "selected": "1",
+      "rc": 1
+    },
+    {
+      "bin": "8be5d227b43d544cb81b7a744a856886edbb6e19fd5021d074c5c87ca4d4509c",
+      "compiled": "1",
+      "env": {
+        "HHI_ATG_E102": "2"
+      },
+      "selected": "-1",
+      "rc": 2
+    },
+    {
+      "bin": "8be5d227b43d544cb81b7a744a856886edbb6e19fd5021d074c5c87ca4d4509c",
+      "compiled": "1",
+      "env": {
+        "HHI_ATG_E10": "4"
+      },
+      "selected": "-1",
+      "rc": 2
+    },
+    {
+      "bin": "8c32560cadde57b05a69f321e5d7954329e976f8300fbee45f74163ce1ee5a34",
+      "compiled": "0",
+      "env": {
+        "HHI_ATG_E102": "1"
+      },
+      "selected": "-1",
+      "rc": 2
+    },
+    {
+      "bin": "8c32560cadde57b05a69f321e5d7954329e976f8300fbee45f74163ce1ee5a34",
+      "compiled": "0",
+      "env": {},
+      "selected": "0",
+      "rc": 1
+    }
+  ],
+  "reject_wrong": 2,
+  "apps": {
+    "EncoderApp": "8c32560cadde57b05a69f321e5d7954329e976f8300fbee45f74163ce1ee5a34",
+    "DecoderApp": "02907b73457d0d8bec4d303fb667f83ae6916a63dbbff5b2425a1f505cadeecb",
+    "DecoderAnalyserApp": "f261eb07e55afc13d67e63cff12e857eea1309284f63d4be6382e11b73b17602"
+  }
+}

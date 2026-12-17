@@ -1,0 +1,10 @@
+{
+  "tag": "W2",
+  "pack": "839ac7dc2a1be00c85e7b75c4be31e0d8495afdc0b55d72b3199eebdeb343f05",
+  "base": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "apps": {
+    "DecoderApp": "146f6c7810eaec2d6ccc1b683ae89592193d5ad848e30288f796d6b044e3eaa0",
+    "EncoderApp": "da058852e81397ef2612a68df1a05bcdce18fb2f8101bfb41b9f9915c94c8f7b",
+    "DecoderAnalyserApp": "bbb22d6fa2955b8ab324d9bdf02fcf35da6c7c2cccd354714d015003f2ce61a0"
+  }
+}

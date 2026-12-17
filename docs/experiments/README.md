@@ -5,6 +5,12 @@
 
 <!-- E10 index -->
 <!-- E101 main -->
+<!-- E102 begin -->
+## E10.2　硬件友好的统一概率引擎
+
+[研究与交付](atg_e102/README.md) · [逐点与复算](results/atg_e102_20261218/README.md)
+<!-- E102 end -->
+
 ## E10.1　非时域统一熵编码
 
 [研究与交付](atg_e101/README.md) · [分量和逐点记录](results/atg_e101_20261218/README.md)

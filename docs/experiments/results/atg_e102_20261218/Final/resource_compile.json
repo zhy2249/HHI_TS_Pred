@@ -1,0 +1,46 @@
+{
+ "source": [
+  "-DENABLE_CABAC_DUMP=0",
+  "-DENABLE_TRACING=0",
+  "-DTARGET_SIMD_X86",
+  "-O3",
+  "-DNDEBUG",
+  "-fPIC",
+  "-msse4.1",
+  "-fdiagnostics-show-option",
+  "-std=gnu++17"
+ ],
+ "off": [
+  "-DENABLE_CABAC_DUMP=0",
+  "-DENABLE_TRACING=0",
+  "-DTARGET_SIMD_X86",
+  "-O3",
+  "-DNDEBUG",
+  "-fPIC",
+  "-msse4.1",
+  "-fdiagnostics-show-option",
+  "-std=gnu++17"
+ ],
+ "clean": [
+  "-DENABLE_CABAC_DUMP=0",
+  "-DENABLE_TRACING=0",
+  "-DTARGET_SIMD_X86",
+  "-O3",
+  "-DNDEBUG",
+  "-fPIC",
+  "-msse4.1",
+  "-fdiagnostics-show-option",
+  "-std=gnu++17"
+ ],
+ "refbuild": [
+  "-DENABLE_CABAC_DUMP=0",
+  "-DENABLE_TRACING=0",
+  "-DTARGET_SIMD_X86",
+  "-O3",
+  "-DNDEBUG",
+  "-fPIC",
+  "-msse4.1",
+  "-fdiagnostics-show-option",
+  "-std=gnu++17"
+ ]
+}

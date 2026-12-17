@@ -1,0 +1,15 @@
+{
+ "tag": "P2",
+ "selection": "C/E development, held-out positions only used for verification",
+ "apps": {
+  "tag": "P2",
+  "pack": "4a5f8c2f9d768a487a622cf92654d7381321265a687b8ecb7991b61e8579b6a4",
+  "base": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "apps": {
+   "DecoderApp": "5c57b82852af51c7cedbc5038f423540ab01e7ef7257e9a8e1350a46f0485405",
+   "EncoderApp": "4b4fe13ac4757d48b9289dedd00c0aaa1152710d89356c327ef7f59c02ec4821",
+   "DecoderAnalyserApp": "2bc90a40c147ba5fdab2691e5d32a2880688d323b6d0d71585f14ed4df57bbf5"
+  }
+ },
+ "scope": "310b0c2316def8d961526d56bd060eabdb7905b9890b3dca1acfb27b29076b58"
+}

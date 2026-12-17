@@ -1,0 +1,12 @@
+{
+  "commit": "e25ebd60e3df3680aa1dcb394b9f1078ea0d84da",
+  "tree": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "reference": {
+    "EncoderApp": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+    "DecoderApp": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603"
+  },
+  "contexts": "5727217405b10f60cbd792cdbe1bdef73a370f13c627bd708062b0f12a715f93",
+  "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+  "prior": "7eaa61f247f5d34ec548658f6b7d9a6a545c192b",
+  "objective": "9bdb2faf955176e387c56e07b83e0a200cbf7927c9d4048cef1d461f5156111e"
+}
