@@ -1,0 +1,15 @@
+{
+ "tag": "L1",
+ "selection": "C/E development, held-out positions only used for verification",
+ "apps": {
+  "tag": "L1",
+  "pack": "cb84c428fdd54d954e8447830bf123e793d8db4967b4cfb3c3c6aa05233b654f",
+  "base": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "apps": {
+   "DecoderApp": "317d62f4af4c96735fe09cf8999d5081cf07eecbdb51bcfcc218d410bb2ae38a",
+   "EncoderApp": "6ede9cc76911a6954bb10c8d7ba9bf1e251d754a2d61d7b8b497d1810b98b230",
+   "DecoderAnalyserApp": "f13e69deeda7cf057e36b894c560377e4be60db40e6e259b46dc69c4c5ec3007"
+  }
+ },
+ "scope": "081479b7a74d628b638c76db020040c8bffd8243f2550d75ff4d5d2c7c797887"
+}

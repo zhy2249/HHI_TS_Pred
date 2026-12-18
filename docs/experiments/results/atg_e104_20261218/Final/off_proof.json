@@ -1,0 +1,100 @@
+{
+  "inputs": "cb84c428fdd54d954e8447830bf123e793d8db4967b4cfb3c3c6aa05233b654f",
+  "control": "b530f8c1b5639fc6c5d3005c48f8f22be1bd91bf52f0f46257735a2b92c09f3e",
+  "modes": [
+    {
+      "bin": "6ede9cc76911a6954bb10c8d7ba9bf1e251d754a2d61d7b8b497d1810b98b230",
+      "compiled": "1",
+      "env": {},
+      "selected": "1",
+      "rc": 1
+    },
+    {
+      "bin": "6ede9cc76911a6954bb10c8d7ba9bf1e251d754a2d61d7b8b497d1810b98b230",
+      "compiled": "1",
+      "env": {
+        "HHI_ATG_E104": "0"
+      },
+      "selected": "0",
+      "rc": 1
+    },
+    {
+      "bin": "6ede9cc76911a6954bb10c8d7ba9bf1e251d754a2d61d7b8b497d1810b98b230",
+      "compiled": "1",
+      "env": {
+        "HHI_ATG_E104": "1"
+      },
+      "selected": "1",
+      "rc": 1
+    },
+    {
+      "bin": "6ede9cc76911a6954bb10c8d7ba9bf1e251d754a2d61d7b8b497d1810b98b230",
+      "compiled": "1",
+      "env": {
+        "HHI_ATG_E104": "2"
+      },
+      "selected": "-1",
+      "rc": 2
+    },
+    {
+      "bin": "6ede9cc76911a6954bb10c8d7ba9bf1e251d754a2d61d7b8b497d1810b98b230",
+      "compiled": "1",
+      "env": {
+        "HHI_ATG_E10": "4"
+      },
+      "selected": "-1",
+      "rc": 2
+    },
+    {
+      "bin": "1a9371078353091435de9b25dcc9c447aeab701415b955887b496c654c71529c",
+      "compiled": "0",
+      "env": {
+        "HHI_ATG_E104": "1"
+      },
+      "selected": "-1",
+      "rc": 2
+    },
+    {
+      "bin": "1a9371078353091435de9b25dcc9c447aeab701415b955887b496c654c71529c",
+      "compiled": "0",
+      "env": {},
+      "selected": "0",
+      "rc": 1
+    },
+    {
+      "bin": "6ede9cc76911a6954bb10c8d7ba9bf1e251d754a2d61d7b8b497d1810b98b230",
+      "env": {
+        "HHI_ATG_E104_RDO": "7"
+      },
+      "rc": 2
+    },
+    {
+      "bin": "6ede9cc76911a6954bb10c8d7ba9bf1e251d754a2d61d7b8b497d1810b98b230",
+      "env": {
+        "HHI_ATG_E104": "0",
+        "HHI_ATG_E104_RDO": "2"
+      },
+      "rc": 2
+    },
+    {
+      "bin": "1a9371078353091435de9b25dcc9c447aeab701415b955887b496c654c71529c",
+      "env": {
+        "HHI_ATG_E104_RDO": "2"
+      },
+      "rc": 2
+    },
+    {
+      "bin": "6ede9cc76911a6954bb10c8d7ba9bf1e251d754a2d61d7b8b497d1810b98b230",
+      "env": {
+        "HHI_ATG_E103": "1"
+      },
+      "rc": 2
+    }
+  ],
+  "reject_wrong": 2,
+  "apps": {
+    "EncoderApp": "1a9371078353091435de9b25dcc9c447aeab701415b955887b496c654c71529c",
+    "DecoderApp": "2c3f0d91c4fae15146d0d430e7fce6846df950a8540594fb669c28d54e1866fd",
+    "DecoderAnalyserApp": "cbd15db180473a7ab8e0ec591d410db63851c2a32b969ec18b7b6e408fbbd99a"
+  }
+}

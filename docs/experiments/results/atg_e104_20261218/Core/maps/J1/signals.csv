@@ -1,0 +1,58 @@
+signal,kind,tests,fields,groups,used_by
+a.axis,syntax,13,2,2,146 174
+a.c,context,186,7,15,0 35 193 194 195 202 203
+a.first,context,84,3,17,102 105 205
+a.groupIndex,syntax,3,1,1,136
+a.hx,syntax,62,9,7,147 173 174 175 221 222 223 224 225
+a.hy,syntax,59,9,6,148 173 174 175 221 222 223 224 225
+a.mask,syntax,25,2,3,12 238
+a.mass,syntax,20,4,4,143 160 161 166
+a.maxX,syntax,17,2,2,149 174
+a.maxY,syntax,11,1,2,174
+a.nz,syntax,3,1,1,133
+a.occupied,syntax,17,3,4,160 161 166
+a.one,context,57,1,11,99
+a.plane,syntax,7,2,2,5 238
+a.position,syntax,16,3,2,137 158 159
+a.prediction,syntax,16,1,2,10
+a.qtdepth,syntax,12,1,5,231
+a.rate,context,22,1,8,96
+a.second,context,97,3,20,103 105 205
+a.skip,syntax,3,1,2,7
+a.span,syntax,17,5,3,138 158 159 227 236
+a.step,syntax,6,1,2,132
+a.weight,context,25,1,5,97
+a.x,syntax,18,6,2,152 154 156 168 217 219
+a.xEnd,syntax,21,6,4,153 156 168 215 219 237
+a.y,syntax,18,7,2,140 152 154 157 168 217 219
+a.yEnd,syntax,17,6,4,153 157 168 215 219 237
+a.zero,context,29,1,10,98
+n.geo[6],geometry,1,1,1,58
+n.geo[7],geometry,3,1,1,59
+n.geo[9],geometry,5,1,1,61
+n.size[0],node,90,4,17,13 184 185 224
+n.size[10],geometry,187,6,18,48 70 72 76 190 191
+n.size[11],geometry,177,6,18,49 70 73 76 190 191
+n.size[12],geometry,197,5,17,71 74 77 190 191
+n.size[13],geometry,214,6,17,51 71 75 77 190 191
+n.size[16],node,6,1,2,52
+n.size[2],node,345,17,19,40 68 69 72 74 76 77 176 177 184 185 191 221 225 231 236 237
+n.size[3],node,343,16,19,41 68 69 73 75 76 77 177 184 185 191 221 225 231 236 237
+n.size[4],node,34,4,10,42 176 177 231
+n.size[5],node,2,1,1,43
+n.size[6],node,6,1,2,44
+n.size[7],node,6,1,2,45
+n.size[8],node,11,1,3,46
+n.size[9],node,36,1,9,47
+n.spectrum[0],frequency,54,4,7,80 179 222 227
+n.spectrum[14],frequency,6,1,3,94
+n.spectrum[15],frequency,11,1,5,95
+n.spectrum[1],frequency,57,4,7,81 179 223 227
+n.spectrum[2],frequency,9,1,3,82
+n.spectrum[3],frequency,6,1,2,83
+p.last,history,16,1,5,32
+p.tick,history,32,1,10,39
+prev[1],history,85,4,12,35 38 192 202
+prev[2],history,68,5,13,38 192 193 202 203
+prev[3],history,27,3,10,25 194 203
+prev[4],history,45,3,10,29 195 203

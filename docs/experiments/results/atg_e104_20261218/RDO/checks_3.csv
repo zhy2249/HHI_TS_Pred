@@ -1,0 +1,9 @@
+case,policy,frame0,frame1,frame2,equal_bits,equal_samples,bits_fixed,bits_feedback,delta
+lowdelay_RaceHorsesC_s224_f3_q22,J1R3,0,0,0,0,0,553952,553960,8
+lowdelay_RaceHorsesC_s224_f3_q27,J1R3,0,0,0,0,0,266552,266672,120
+lowdelay_RaceHorsesC_s224_f3_q32,J1R3,0,0,0,0,0,142152,142128,-24
+lowdelay_RaceHorsesC_s224_f3_q37,J1R3,0,0,0,0,0,77120,77776,656
+lowdelay_FourPeople_s512_f3_q22,J1R3,0,0,0,0,0,479960,478568,-1392
+lowdelay_FourPeople_s512_f3_q27,J1R3,0,0,0,0,0,293432,294496,1064
+lowdelay_FourPeople_s512_f3_q32,J1R3,0,0,0,0,0,180568,181040,472
+lowdelay_FourPeople_s512_f3_q37,J1R3,0,0,0,0,0,112296,112256,-40

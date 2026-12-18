@@ -1,0 +1,33 @@
+{
+ "phase": "E10.4",
+ "inputs": {
+  "baseline": "a48a91e5b13c5780eb2fff649866d8136017eef2c708e2c8c0f13b57625f7da0",
+  "registry": "b08740babbacb3e00960b57539ab086be39bb81cb8ff0dc368f59a78311939eb"
+ },
+ "sources": {
+  "clock.csv": "0b3aeb68ede9673e2b0d9d5f6e8f31118b82960f8535de9106fc32c04f3ce244",
+  "compilation.json": "60751c455b3e67e24020469deda24106444da59f9047a008b7f10cf004309d72",
+  "enc.csv": "e33d11138e8d5334e9aead84358d5c0d850ff4b2757beb0ffc5bdd3b75b32343",
+  "fromzip_ready.json": "1894008a65955c6306e68a987f0fb8bc6c1c79f52dd75015d38a7755fdccfad2",
+  "native_curves.csv": "1dafc03c38b9ce4bcfc45b5289d98abe4bdc7bc27bc4368f2c688277160e4259",
+  "native_freeze_L1.json": "d9134f03221a45127acb361a5b52368174ffa39c223dff0dbf0d0ee715f8ee29",
+  "native_means.csv": "35af6d179d83e54b542a959ad6b8f3d50ffe718b4ed3ba68c5f27c50c62836f9",
+  "native_points.csv": "947fe863b4eb1ec4a0744444f0e88d96e343e592091849b8a4cbf9001c42d734",
+  "native_qp.csv": "35f21364c102f09d49feb1edcf0fc0171629b7707488b152931da8cc78438096",
+  "native_scope.json": "081479b7a74d628b638c76db020040c8bffd8243f2550d75ff4d5d2c7c797887",
+  "off_LB_FourPeople_s96_f32_q22.json": "cd190b266a1634aa5f3cfd953d2cdd0d31d100103a6f3c448b05da0ae316ae5f",
+  "off_lowdelay_RaceHorsesC_s224_f3_q37.json": "c80907d435a49f399e8c79692ceab637ded72d847b34c168defc30202bda4f00",
+  "off_proof.json": "9fd3c38b75bd86d676d145fafe24c94adc52f83cd2ee845d3c5e6cd98eee2226",
+  "per_point.csv": "d75ae38e7fc125debc77bf5e946e973547bf92b6bb3505c9cb8da365646c5fe2",
+  "reencode.json": "bc0bff127f5d165938f841f5d13d11a61ff4d0d76dd9977a5261eb57a3c9ca9e",
+  "releases.csv": "12a2901f329a546544200c5d11b00707817dc34b34a4b98d23bdc63c17ed778a",
+  "replica.json": "e39d7fccd7ebb505b10ae60f1336348328d79b75b30ba967e065c18604ec7399",
+  "replica_clock.csv": "0514db4a05d2d4c924f49a58476f3443e66da9ac7e8c12cca1bcf3a66fd6f93f",
+  "replica_design.json": "31241f69f352032de38b5eaa7ed44264d21270c5aac10582c0d6cb460d80ce53",
+  "replica_points.csv": "b3d7b52c0a904dd227833846f4e7f6b2ea91dd353eaf57f9eab8c83b89af89c8",
+  "replica_totals.csv": "f2b9b3893034f0b04f725534029d9789be3cc40180e6cb39c5b3e6a75c5222b6",
+  "resource_abi.csv": "35b00fa4bf14d179d0510a1afe053b85162a50cb8602f0e325f6700581b22ff6",
+  "serial.csv": "fbd21f078235db49e69a6aea79d21d216212c3d2c159e07c436726d963f61c87",
+  "time.csv": "24cf51065d5026bbc4e993f18ba4430d739cccbade44627378ec9edcb48636a0"
+ }
+}

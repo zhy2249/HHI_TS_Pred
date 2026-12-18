@@ -5,6 +5,12 @@
 
 <!-- E10 index -->
 <!-- E101 main -->
+<!-- E104 begin -->
+## E10.4　极简概率建模与编码决策一致性
+
+[阶段报告与交接](atg_e104/README.md) · [实验台账](results/atg_e104_20261218/README.md)
+<!-- E104 end -->
+
 <!-- E103 begin -->
 ## E10.3　基础信息与低依赖 CABAC
 

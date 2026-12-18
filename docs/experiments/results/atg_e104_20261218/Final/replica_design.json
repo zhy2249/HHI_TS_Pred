@@ -1,0 +1,12 @@
+{
+ "methods": [
+  "Current",
+  "K2",
+  "K2_0"
+ ],
+ "points": 28,
+ "cycles": 2,
+ "core": 4,
+ "anchor": "da4d240b40239cde06a97208b9b7ec53a851afb79c84d3d9ae8d7f688f3f7cc6",
+ "selection": "all main points, only near-threshold K2 and its own fallback, original main results unchanged"
+}

@@ -1,0 +1,861 @@
+group,packet,order,field,threshold,active,signals,formula
+0,0,0,182,0,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+0,0,1,191,32,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+0,0,2,103,248,1,a.second,a.second>>6
+0,0,3,47,4,1,n.size[9],n.size[9]
+0,0,4,79,2,1,n.geo[2] n.geo[3],"clip(std::max(n.geo[2],n.geo[3]))"
+0,1,0,191,30,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+0,1,1,179,4,1,n.spectrum[0] n.spectrum[1],"clip(std::max(n.spectrum[0],n.spectrum[1]))"
+0,1,2,68,7,1,n.size[2] n.size[3],clip(w+h)
+0,1,3,73,16,1,n.size[11] n.size[3],clip(lh?16+h-lh:0)
+0,1,4,191,34,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+0,2,0,67,2,1,n.geo[15],n.geo[15]
+0,2,1,103,375,1,a.second,a.second>>6
+0,2,2,44,1,1,n.size[6],n.size[6]
+0,2,3,63,5,1,n.geo[11],n.geo[11]
+0,2,4,79,3,1,n.geo[2] n.geo[3],"clip(std::max(n.geo[2],n.geo[3]))"
+0,3,0,71,13,1,n.size[12] n.size[13],clip(aw+ah)
+0,3,1,47,4,1,n.size[9],n.size[9]
+0,3,2,182,9,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+0,3,3,68,9,1,n.size[2] n.size[3],clip(w+h)
+0,3,4,103,175,1,a.second,a.second>>6
+0,4,0,40,6,1,n.size[2],n.size[2]
+0,4,1,47,11,1,n.size[9],n.size[9]
+0,4,2,191,35,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+0,4,3,102,393,1,a.first,a.first>>6
+0,4,4,75,15,1,n.size[13] n.size[3],clip(ah?16+h-ah:0)
+0,5,0,72,15,1,n.size[10] n.size[2],clip(lw?16+w-lw:0)
+0,5,1,102,235,1,a.first,a.first>>6
+0,5,2,79,2,1,n.geo[2] n.geo[3],"clip(std::max(n.geo[2],n.geo[3]))"
+0,5,3,86,9,1,n.spectrum[6],n.spectrum[6]
+0,5,4,185,114,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+0,6,0,44,2,1,n.size[6],n.size[6]
+0,6,1,75,17,1,n.size[13] n.size[3],clip(ah?16+h-ah:0)
+0,6,2,87,5,1,n.spectrum[7],n.spectrum[7]
+0,6,3,102,323,1,a.first,a.first>>6
+0,6,4,176,17,1,n.size[2] n.size[4],clip(16+int(n.size[2])-int(n.size[4]))
+0,7,0,103,457,1,a.second,a.second>>6
+0,7,1,66,2,1,n.geo[14],n.geo[14]
+0,7,2,86,3,1,n.spectrum[6],n.spectrum[6]
+0,7,3,191,39,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+0,7,4,49,7,1,n.size[11],n.size[11]
+0,8,0,103,121,1,a.second,a.second>>6
+0,8,1,189,15,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+0,8,2,44,1,1,n.size[6],n.size[6]
+0,8,3,76,32,1,n.size[10] n.size[11] n.size[2] n.size[3],clip(lw?32+w+h-lw-lh:0)
+0,8,4,46,0,1,n.size[8],n.size[8]
+0,9,0,86,11,1,n.spectrum[6],n.spectrum[6]
+0,9,1,68,9,1,n.size[2] n.size[3],clip(w+h)
+0,9,2,185,110,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+0,9,3,99,136,1,a.one,a.one
+0,9,4,45,2,1,n.size[7],n.size[7]
+0,10,0,233,29,1,n.geo[2] n.geo[3],clip(32+int(n.geo[2])-int(n.geo[3]))
+0,10,1,190,20,1,n.size[10] n.size[11] n.size[12] n.size[13],clip(32+lw+lh-aw-ah)
+0,10,2,102,98,1,a.first,a.first>>6
+0,10,3,75,15,1,n.size[13] n.size[3],clip(ah?16+h-ah:0)
+0,10,4,189,1,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+0,11,0,87,11,1,n.spectrum[7],n.spectrum[7]
+0,11,1,191,28,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+0,11,2,74,15,1,n.size[12] n.size[2],clip(aw?16+w-aw:0)
+0,11,3,71,11,1,n.size[12] n.size[13],clip(aw+ah)
+0,11,4,49,6,1,n.size[11],n.size[11]
+0,12,0,96,88,1,a.rate,a.rate
+0,12,1,72,17,1,n.size[10] n.size[2],clip(lw?16+w-lw:0)
+0,12,2,189,3,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+0,12,3,191,33,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+0,12,4,67,7,1,n.geo[15],n.geo[15]
+0,13,0,102,447,1,a.first,a.first>>6
+0,13,1,182,4,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+0,13,2,46,1,1,n.size[8],n.size[8]
+0,13,3,44,0,1,n.size[6],n.size[6]
+0,13,4,190,32,1,n.size[10] n.size[11] n.size[12] n.size[13],clip(32+lw+lh-aw-ah)
+0,14,0,189,15,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+0,14,1,68,10,1,n.size[2] n.size[3],clip(w+h)
+0,14,2,68,12,1,n.size[2] n.size[3],clip(w+h)
+0,14,3,185,102,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+0,14,4,191,32,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+0,15,0,91,4,1,n.spectrum[11],n.spectrum[11]
+0,15,1,74,15,1,n.size[12] n.size[2],clip(aw?16+w-aw:0)
+0,15,2,76,30,1,n.size[10] n.size[11] n.size[2] n.size[3],clip(lw?32+w+h-lw-lh:0)
+0,15,3,90,2,1,n.spectrum[10],n.spectrum[10]
+0,15,4,190,30,1,n.size[10] n.size[11] n.size[12] n.size[13],clip(32+lw+lh-aw-ah)
+0,16,0,44,1,1,n.size[6],n.size[6]
+0,16,1,75,14,1,n.size[13] n.size[3],clip(ah?16+h-ah:0)
+0,16,2,102,199,1,a.first,a.first>>6
+0,16,3,46,0,1,n.size[8],n.size[8]
+0,16,4,48,5,1,n.size[10],n.size[10]
+0,17,0,49,7,1,n.size[11],n.size[11]
+0,17,1,47,14,1,n.size[9],n.size[9]
+0,17,2,103,106,1,a.second,a.second>>6
+0,17,3,44,0,1,n.size[6],n.size[6]
+0,17,4,189,17,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+0,18,0,99,136,1,a.one,a.one
+0,18,1,48,4,1,n.size[10],n.size[10]
+0,18,2,68,10,1,n.size[2] n.size[3],clip(w+h)
+0,18,3,185,108,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+0,18,4,91,2,1,n.spectrum[11],n.spectrum[11]
+0,19,0,179,0,1,n.spectrum[0] n.spectrum[1],"clip(std::max(n.spectrum[0],n.spectrum[1]))"
+0,19,1,91,2,1,n.spectrum[11],n.spectrum[11]
+0,19,2,67,2,1,n.geo[15],n.geo[15]
+0,19,3,71,13,1,n.size[12] n.size[13],clip(aw+ah)
+0,19,4,74,15,1,n.size[12] n.size[2],clip(aw?16+w-aw:0)
+0,20,0,102,447,1,a.first,a.first>>6
+0,20,1,86,5,1,n.spectrum[6],n.spectrum[6]
+0,20,2,190,32,1,n.size[10] n.size[11] n.size[12] n.size[13],clip(32+lw+lh-aw-ah)
+0,20,3,87,0,1,n.spectrum[7],n.spectrum[7]
+0,20,4,71,11,1,n.size[12] n.size[13],clip(aw+ah)
+1,0,0,69,15,1,n.size[2] n.size[3],clip(16+w-h)
+1,0,1,79,3,1,n.geo[2] n.geo[3],"clip(std::max(n.geo[2],n.geo[3]))"
+1,0,2,0,15,1,a.c,a.c
+1,0,3,41,5,1,n.size[3],n.size[3]
+1,0,4,103,245,1,a.second,a.second>>6
+1,1,0,61,4,1,n.geo[9],n.geo[9]
+1,1,1,0,15,1,a.c,a.c
+1,1,2,41,5,1,n.size[3],n.size[3]
+1,1,3,102,185,1,a.first,a.first>>6
+1,1,4,79,2,1,n.geo[2] n.geo[3],"clip(std::max(n.geo[2],n.geo[3]))"
+1,2,0,69,15,1,n.size[2] n.size[3],clip(16+w-h)
+1,2,1,98,120,1,a.zero,a.zero
+1,2,2,69,16,1,n.size[2] n.size[3],clip(16+w-h)
+1,2,3,0,19,1,a.c,a.c
+1,2,4,99,100,1,a.one,a.one
+1,3,0,102,406,1,a.first,a.first>>6
+1,3,1,91,3,1,n.spectrum[11],n.spectrum[11]
+1,3,2,0,15,1,a.c,a.c
+1,3,3,191,37,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+1,3,4,97,14,1,a.weight,a.weight
+1,4,0,232,60,1,n.geo[8] n.geo[9],clip(64+int(n.geo[8])-int(n.geo[9]))
+1,4,1,96,55,1,a.rate,a.rate
+1,4,2,47,8,1,n.size[9],n.size[9]
+1,4,3,233,30,1,n.geo[2] n.geo[3],clip(32+int(n.geo[2])-int(n.geo[3]))
+1,4,4,0,22,1,a.c,a.c
+1,5,0,103,444,1,a.second,a.second>>6
+1,5,1,78,7,1,n.geo[2] n.geo[3],clip(n.geo[2]+n.geo[3])
+1,5,2,191,47,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+1,5,3,99,142,1,a.one,a.one
+1,5,4,90,3,1,n.spectrum[10],n.spectrum[10]
+1,6,0,91,4,1,n.spectrum[11],n.spectrum[11]
+1,6,1,102,353,1,a.first,a.first>>6
+1,6,2,40,5,1,n.size[2],n.size[2]
+1,6,3,0,20,1,a.c,a.c
+1,6,4,47,62,1,n.size[9],n.size[9]
+1,7,0,99,234,1,a.one,a.one
+1,7,1,191,36,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+1,7,2,102,228,1,a.first,a.first>>6
+1,7,3,185,103,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+1,7,4,96,72,1,a.rate,a.rate
+1,8,0,233,30,1,n.geo[2] n.geo[3],clip(32+int(n.geo[2])-int(n.geo[3]))
+1,8,1,96,72,1,a.rate,a.rate
+1,8,2,99,133,1,a.one,a.one
+1,8,3,191,34,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+1,8,4,90,1,1,n.spectrum[10],n.spectrum[10]
+1,9,0,76,37,1,n.size[10] n.size[11] n.size[2] n.size[3],clip(lw?32+w+h-lw-lh:0)
+1,9,1,91,3,1,n.spectrum[11],n.spectrum[11]
+1,9,2,98,226,1,a.zero,a.zero
+1,9,3,71,7,1,n.size[12] n.size[13],clip(aw+ah)
+1,9,4,99,234,1,a.one,a.one
+1,10,0,102,147,1,a.first,a.first>>6
+1,10,1,77,32,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+1,10,2,47,8,1,n.size[9],n.size[9]
+1,10,3,191,46,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+1,10,4,99,151,1,a.one,a.one
+1,11,0,69,15,1,n.size[2] n.size[3],clip(16+w-h)
+1,11,1,47,33,1,n.size[9],n.size[9]
+1,11,2,98,130,1,a.zero,a.zero
+1,11,3,0,19,1,a.c,a.c
+1,11,4,47,62,1,n.size[9],n.size[9]
+1,12,0,102,287,1,a.first,a.first>>6
+1,12,1,191,33,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+1,12,2,188,3,1,n.geo[2] n.geo[3] n.size[4],clip(n.geo[2]+n.geo[3]+2*int(n.size[4]))
+1,12,3,190,27,1,n.size[10] n.size[11] n.size[12] n.size[13],clip(32+lw+lh-aw-ah)
+1,12,4,103,138,1,a.second,a.second>>6
+2,0,0,77,30,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+2,0,1,76,30,1,n.size[10] n.size[11] n.size[2] n.size[3],clip(lw?32+w+h-lw-lh:0)
+2,0,2,182,1,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+2,0,3,191,32,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+2,0,4,188,8,1,n.geo[2] n.geo[3] n.size[4],clip(n.geo[2]+n.geo[3]+2*int(n.size[4]))
+2,1,0,77,31,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+2,1,1,70,11,1,n.size[10] n.size[11],clip(lw+lh)
+2,1,2,91,2,1,n.spectrum[11],n.spectrum[11]
+2,1,3,102,184,1,a.first,a.first>>6
+2,1,4,76,31,1,n.size[10] n.size[11] n.size[2] n.size[3],clip(lw?32+w+h-lw-lh:0)
+2,2,0,77,32,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+2,2,1,185,102,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+2,2,2,191,28,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+2,2,3,102,336,1,a.first,a.first>>6
+2,2,4,182,3,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+2,3,0,75,14,1,n.size[13] n.size[3],clip(ah?16+h-ah:0)
+2,3,1,46,1,1,n.size[8],n.size[8]
+2,3,2,72,14,1,n.size[10] n.size[2],clip(lw?16+w-lw:0)
+2,3,3,191,35,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+2,3,4,47,11,1,n.size[9],n.size[9]
+2,4,0,188,1,1,n.geo[2] n.geo[3] n.size[4],clip(n.geo[2]+n.geo[3]+2*int(n.size[4]))
+2,4,1,182,10,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+2,4,2,103,93,1,a.second,a.second>>6
+2,4,3,191,30,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+2,4,4,46,0,1,n.size[8],n.size[8]
+2,5,0,95,3,1,n.spectrum[15],n.spectrum[15]
+2,5,1,103,371,1,a.second,a.second>>6
+2,5,2,47,11,1,n.size[9],n.size[9]
+2,5,3,91,1,1,n.spectrum[11],n.spectrum[11]
+2,5,4,95,1,1,n.spectrum[15],n.spectrum[15]
+2,6,0,77,33,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+2,6,1,185,104,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+2,6,2,102,249,1,a.first,a.first>>6
+2,6,3,90,2,1,n.spectrum[10],n.spectrum[10]
+2,6,4,188,7,1,n.geo[2] n.geo[3] n.size[4],clip(n.geo[2]+n.geo[3]+2*int(n.size[4]))
+2,7,0,191,26,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+2,7,1,85,4,1,n.spectrum[5],n.spectrum[5]
+2,7,2,102,39,1,a.first,a.first>>6
+2,7,3,188,1,1,n.geo[2] n.geo[3] n.size[4],clip(n.geo[2]+n.geo[3]+2*int(n.size[4]))
+2,7,4,67,1,1,n.geo[15],n.geo[15]
+2,8,0,103,442,1,a.second,a.second>>6
+2,8,1,48,6,1,n.size[10],n.size[10]
+2,8,2,52,2,1,n.size[16],n.size[16]
+2,8,3,185,116,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+2,8,4,102,364,1,a.first,a.first>>6
+2,9,0,177,17,1,n.size[2] n.size[3] n.size[4],clip(w+h+2*n.size[4])
+2,9,1,76,35,1,n.size[10] n.size[11] n.size[2] n.size[3],clip(lw?32+w+h-lw-lh:0)
+2,9,2,90,1,1,n.spectrum[10],n.spectrum[10]
+2,9,3,46,0,1,n.size[8],n.size[8]
+2,9,4,77,31,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+2,10,0,190,46,1,n.size[10] n.size[11] n.size[12] n.size[13],clip(32+lw+lh-aw-ah)
+2,10,1,190,17,1,n.size[10] n.size[11] n.size[12] n.size[13],clip(32+lw+lh-aw-ah)
+2,10,2,103,206,1,a.second,a.second>>6
+2,10,3,63,3,1,n.geo[11],n.geo[11]
+2,10,4,78,2,1,n.geo[2] n.geo[3],clip(n.geo[2]+n.geo[3])
+2,11,0,191,48,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+2,11,1,102,284,1,a.first,a.first>>6
+2,11,2,191,31,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+2,11,3,87,0,1,n.spectrum[7],n.spectrum[7]
+2,11,4,46,0,1,n.size[8],n.size[8]
+2,12,0,103,442,1,a.second,a.second>>6
+2,12,1,45,2,1,n.size[7],n.size[7]
+2,12,2,86,0,1,n.spectrum[6],n.spectrum[6]
+2,12,3,179,0,1,n.spectrum[0] n.spectrum[1],"clip(std::max(n.spectrum[0],n.spectrum[1]))"
+2,12,4,185,100,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+3,0,0,42,2,1,n.size[4],n.size[4]
+3,0,1,192,2093,1,prev[1] prev[2],clip(2048+int(z[17])-int(z[21]))
+3,0,2,47,50,1,n.size[9],n.size[9]
+3,0,3,191,30,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+3,0,4,103,371,1,a.second,a.second>>6
+3,1,0,71,11,1,n.size[12] n.size[13],clip(aw+ah)
+3,1,1,47,62,1,n.size[9],n.size[9]
+3,1,2,192,2093,1,prev[1] prev[2],clip(2048+int(z[17])-int(z[21]))
+3,1,3,176,21,1,n.size[2] n.size[4],clip(16+int(n.size[2])-int(n.size[4]))
+3,1,4,179,0,1,n.spectrum[0] n.spectrum[1],"clip(std::max(n.spectrum[0],n.spectrum[1]))"
+3,2,0,185,108,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+3,2,1,102,452,1,a.first,a.first>>6
+3,2,2,96,47,1,a.rate,a.rate
+3,2,3,185,119,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+3,2,4,192,2141,1,prev[1] prev[2],clip(2048+int(z[17])-int(z[21]))
+3,3,0,77,32,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+3,3,1,177,16,1,n.size[2] n.size[3] n.size[4],clip(w+h+2*n.size[4])
+3,3,2,102,391,1,a.first,a.first>>6
+3,3,3,97,7,1,a.weight,a.weight
+3,3,4,185,110,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+3,4,0,39,9,1,p.tick,uint16_t(bits(p.tick))
+3,4,1,71,13,1,n.size[12] n.size[13],clip(aw+ah)
+3,4,2,185,125,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+3,4,3,69,15,1,n.size[2] n.size[3],clip(16+w-h)
+3,4,4,78,2,1,n.geo[2] n.geo[3],clip(n.geo[2]+n.geo[3])
+3,5,0,195,2033,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+3,5,1,103,444,1,a.second,a.second>>6
+3,5,2,184,125,1,n.size[0] n.size[2] n.size[3],clip(n.size[0]+3*(w+h))
+3,5,3,185,105,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+3,5,4,39,12,1,p.tick,uint16_t(bits(p.tick))
+3,6,0,176,21,1,n.size[2] n.size[4],clip(16+int(n.size[2])-int(n.size[4]))
+3,6,1,185,117,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+3,6,2,72,14,1,n.size[10] n.size[2],clip(lw?16+w-lw:0)
+3,6,3,39,12,1,p.tick,uint16_t(bits(p.tick))
+3,6,4,188,6,1,n.geo[2] n.geo[3] n.size[4],clip(n.geo[2]+n.geo[3]+2*int(n.size[4]))
+3,7,0,195,3363,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+3,7,1,102,421,1,a.first,a.first>>6
+3,7,2,185,105,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+3,7,3,96,47,1,a.rate,a.rate
+3,7,4,184,140,1,n.size[0] n.size[2] n.size[3],clip(n.size[0]+3*(w+h))
+3,8,0,177,16,1,n.size[2] n.size[3] n.size[4],clip(w+h+2*n.size[4])
+3,8,1,96,55,1,a.rate,a.rate
+3,8,2,195,2033,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+3,8,3,192,2141,1,prev[1] prev[2],clip(2048+int(z[17])-int(z[21]))
+3,8,4,71,11,1,n.size[12] n.size[13],clip(aw+ah)
+4,0,0,7,1,1,a.skip,a.skip
+4,0,1,77,30,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+4,0,2,177,16,1,n.size[2] n.size[3] n.size[4],clip(w+h+2*n.size[4])
+4,0,3,102,274,1,a.first,a.first>>6
+4,0,4,39,12,1,p.tick,uint16_t(bits(p.tick))
+4,1,0,191,28,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+4,1,1,71,13,1,n.size[12] n.size[13],clip(aw+ah)
+4,1,2,38,452,1,prev[1] prev[2],uint16_t(z[18]+22*z[22])
+4,1,3,188,1,1,n.geo[2] n.geo[3] n.size[4],clip(n.geo[2]+n.geo[3]+2*int(n.size[4]))
+4,1,4,38,145,1,prev[1] prev[2],uint16_t(z[18]+22*z[22])
+4,2,0,77,32,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+4,2,1,103,212,1,a.second,a.second>>6
+4,2,2,71,11,1,n.size[12] n.size[13],clip(aw+ah)
+4,2,3,49,6,1,n.size[11],n.size[11]
+4,2,4,192,2049,1,prev[1] prev[2],clip(2048+int(z[17])-int(z[21]))
+4,3,0,190,17,1,n.size[10] n.size[11] n.size[12] n.size[13],clip(32+lw+lh-aw-ah)
+4,3,1,32,3,1,p.last,p.last
+4,3,2,191,30,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+4,3,3,38,145,1,prev[1] prev[2],uint16_t(z[18]+22*z[22])
+4,3,4,177,16,1,n.size[2] n.size[3] n.size[4],clip(w+h+2*n.size[4])
+4,4,0,188,1,1,n.geo[2] n.geo[3] n.size[4],clip(n.geo[2]+n.geo[3]+2*int(n.size[4]))
+4,4,1,103,194,1,a.second,a.second>>6
+4,4,2,177,18,1,n.size[2] n.size[3] n.size[4],clip(w+h+2*n.size[4])
+4,4,3,63,8,1,n.geo[11],n.geo[11]
+4,4,4,39,10,1,p.tick,uint16_t(bits(p.tick))
+4,5,0,185,99,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+4,5,1,102,304,1,a.first,a.first>>6
+4,5,2,32,245,1,p.last,p.last
+4,5,3,75,15,1,n.size[13] n.size[3],clip(ah?16+h-ah:0)
+4,5,4,192,2060,1,prev[1] prev[2],clip(2048+int(z[17])-int(z[21]))
+5,0,0,185,106,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+5,0,1,231,25,1,a.qtdepth n.size[2] n.size[3] n.size[4],clip(16+w+h+int(a.qtdepth)-int(n.size[4]))
+5,0,2,87,2,1,n.spectrum[7],n.spectrum[7]
+5,0,3,195,2031,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+5,0,4,97,14,1,a.weight,a.weight
+5,1,0,185,104,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+5,1,1,103,67,1,a.second,a.second>>6
+5,1,2,86,3,1,n.spectrum[6],n.spectrum[6]
+5,1,3,231,25,1,a.qtdepth n.size[2] n.size[3] n.size[4],clip(16+w+h+int(a.qtdepth)-int(n.size[4]))
+5,1,4,103,152,1,a.second,a.second>>6
+5,2,0,185,100,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+5,2,1,87,5,1,n.spectrum[7],n.spectrum[7]
+5,2,2,195,2106,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+5,2,3,195,2043,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+5,2,4,194,2047,1,a.c prev[3],clip(2048+int(z[25])-1-int(a.c))
+5,3,0,191,28,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+5,3,1,231,25,1,a.qtdepth n.size[2] n.size[3] n.size[4],clip(16+w+h+int(a.qtdepth)-int(n.size[4]))
+5,3,2,103,50,1,a.second,a.second>>6
+5,3,3,98,116,1,a.zero,a.zero
+5,3,4,98,211,1,a.zero,a.zero
+5,4,0,185,97,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+5,4,1,103,81,1,a.second,a.second>>6
+5,4,2,35,2025,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+5,4,3,77,30,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+5,4,4,193,2049,1,a.c prev[2],clip(2048+int(z[21])-1-int(a.c))
+5,5,0,97,28,1,a.weight,a.weight
+5,5,1,185,95,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+5,5,2,0,47,1,a.c,a.c
+5,5,3,39,12,1,p.tick,uint16_t(bits(p.tick))
+5,5,4,71,11,1,n.size[12] n.size[13],clip(aw+ah)
+5,6,0,97,28,1,a.weight,a.weight
+5,6,1,195,3304,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+5,6,2,103,99,1,a.second,a.second>>6
+5,6,3,191,30,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+5,6,4,185,103,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+5,7,0,190,43,1,n.size[10] n.size[11] n.size[12] n.size[13],clip(32+lw+lh-aw-ah)
+5,7,1,35,2025,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+5,7,2,189,8,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+5,7,3,98,211,1,a.zero,a.zero
+5,7,4,189,17,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+6,0,0,189,2,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+6,0,1,185,106,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+6,0,2,0,70,1,a.c,a.c
+6,0,3,185,100,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+6,0,4,99,179,1,a.one,a.one
+6,1,0,193,1990,1,a.c prev[2],clip(2048+int(z[21])-1-int(a.c))
+6,1,1,71,11,1,n.size[12] n.size[13],clip(aw+ah)
+6,1,2,83,8,1,n.spectrum[3],n.spectrum[3]
+6,1,3,102,89,1,a.first,a.first>>6
+6,1,4,0,71,1,a.c,a.c
+6,2,0,76,31,1,n.size[10] n.size[11] n.size[2] n.size[3],clip(lw?32+w+h-lw-lh:0)
+6,2,1,0,93,1,a.c,a.c
+6,2,2,70,11,1,n.size[10] n.size[11],clip(lw+lh)
+6,2,3,0,71,1,a.c,a.c
+6,2,4,231,21,1,a.qtdepth n.size[2] n.size[3] n.size[4],clip(16+w+h+int(a.qtdepth)-int(n.size[4]))
+6,3,0,189,14,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+6,3,1,102,77,1,a.first,a.first>>6
+6,3,2,182,1,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+6,3,3,195,1977,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+6,3,4,77,31,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+6,4,0,95,2,1,n.spectrum[15],n.spectrum[15]
+6,4,1,191,31,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+6,4,2,99,110,1,a.one,a.one
+6,4,3,194,3239,1,a.c prev[3],clip(2048+int(z[25])-1-int(a.c))
+6,4,4,182,1,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+6,5,0,71,12,1,n.size[12] n.size[13],clip(aw+ah)
+6,5,1,0,89,1,a.c,a.c
+6,5,2,77,29,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+6,5,3,193,2060,1,a.c prev[2],clip(2048+int(z[21])-1-int(a.c))
+6,5,4,231,20,1,a.qtdepth n.size[2] n.size[3] n.size[4],clip(16+w+h+int(a.qtdepth)-int(n.size[4]))
+6,6,0,0,104,1,a.c,a.c
+6,6,1,70,7,1,n.size[10] n.size[11],clip(lw+lh)
+6,6,2,193,1990,1,a.c prev[2],clip(2048+int(z[21])-1-int(a.c))
+6,6,3,185,97,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+6,6,4,0,70,1,a.c,a.c
+6,7,0,231,16,1,a.qtdepth n.size[2] n.size[3] n.size[4],clip(16+w+h+int(a.qtdepth)-int(n.size[4]))
+6,7,1,99,196,1,a.one,a.one
+6,7,2,47,11,1,n.size[9],n.size[9]
+6,7,3,94,2,1,n.spectrum[14],n.spectrum[14]
+6,7,4,102,241,1,a.first,a.first>>6
+6,8,0,40,3,1,n.size[2],n.size[2]
+6,8,1,98,98,1,a.zero,a.zero
+6,8,2,87,4,1,n.spectrum[7],n.spectrum[7]
+6,8,3,185,104,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+6,8,4,99,148,1,a.one,a.one
+6,9,0,192,1975,1,prev[1] prev[2],clip(2048+int(z[17])-int(z[21]))
+6,9,1,103,47,1,a.second,a.second>>6
+6,9,2,0,102,1,a.c,a.c
+6,9,3,42,3,1,n.size[4],n.size[4]
+6,9,4,0,71,1,a.c,a.c
+6,10,0,195,1958,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+6,10,1,0,100,1,a.c,a.c
+6,10,2,76,32,1,n.size[10] n.size[11] n.size[2] n.size[3],clip(lw?32+w+h-lw-lh:0)
+6,10,3,99,110,1,a.one,a.one
+6,10,4,35,2049,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+6,11,0,192,1975,1,prev[1] prev[2],clip(2048+int(z[17])-int(z[21]))
+6,11,1,102,113,1,a.first,a.first>>6
+6,11,2,191,31,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+6,11,3,0,71,1,a.c,a.c
+6,11,4,185,111,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+7,0,0,188,8,1,n.geo[2] n.geo[3] n.size[4],clip(n.geo[2]+n.geo[3]+2*int(n.size[4]))
+7,0,1,0,148,1,a.c,a.c
+7,0,2,32,261,1,p.last,p.last
+7,0,3,35,2038,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+7,0,4,103,267,1,a.second,a.second>>6
+7,1,0,0,112,1,a.c,a.c
+7,1,1,185,110,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+7,1,2,0,134,1,a.c,a.c
+7,1,3,192,2048,1,prev[1] prev[2],clip(2048+int(z[17])-int(z[21]))
+7,1,4,102,32,1,a.first,a.first>>6
+7,2,0,77,30,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+7,2,1,194,2056,1,a.c prev[3],clip(2048+int(z[25])-1-int(a.c))
+7,2,2,0,157,1,a.c,a.c
+7,2,3,195,2057,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+7,2,4,0,117,1,a.c,a.c
+7,3,0,191,55,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+7,3,1,103,216,1,a.second,a.second>>6
+7,3,2,192,2079,1,prev[1] prev[2],clip(2048+int(z[17])-int(z[21]))
+7,3,3,192,2077,1,prev[1] prev[2],clip(2048+int(z[17])-int(z[21]))
+7,3,4,35,2041,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+7,4,0,191,49,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+7,4,1,103,267,1,a.second,a.second>>6
+7,4,2,39,8,1,p.tick,uint16_t(bits(p.tick))
+7,4,3,194,1940,1,a.c prev[3],clip(2048+int(z[25])-1-int(a.c))
+7,4,4,0,128,1,a.c,a.c
+7,5,0,195,1919,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+7,5,1,191,29,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+7,5,2,99,115,1,a.one,a.one
+7,5,3,194,1942,1,a.c prev[3],clip(2048+int(z[25])-1-int(a.c))
+7,5,4,32,77,1,p.last,p.last
+8,0,0,93,3,1,n.spectrum[13],n.spectrum[13]
+8,0,1,191,31,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+8,0,2,188,5,1,n.geo[2] n.geo[3] n.size[4],clip(n.geo[2]+n.geo[3]+2*int(n.size[4]))
+8,0,3,182,5,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+8,0,4,103,406,1,a.second,a.second>>6
+8,1,0,77,32,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+8,1,1,48,6,1,n.size[10],n.size[10]
+8,1,2,182,8,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+8,1,3,191,29,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+8,1,4,93,3,1,n.spectrum[13],n.spectrum[13]
+8,2,0,185,92,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+8,2,1,93,3,1,n.spectrum[13],n.spectrum[13]
+8,2,2,185,107,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+8,2,3,102,199,1,a.first,a.first>>6
+8,2,4,191,30,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+9,0,0,191,30,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+9,0,1,182,1,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+9,0,2,0,169,1,a.c,a.c
+9,0,3,191,32,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+9,0,4,180,7,1,n.spectrum[4] n.spectrum[5],clip(n.spectrum[4]+n.spectrum[5])
+9,1,0,191,31,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+9,1,1,180,5,1,n.spectrum[4] n.spectrum[5],clip(n.spectrum[4]+n.spectrum[5])
+9,1,2,10,3,1,a.prediction,a.prediction
+9,1,3,35,1909,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+9,1,4,99,115,1,a.one,a.one
+9,2,0,75,15,1,n.size[13] n.size[3],clip(ah?16+h-ah:0)
+9,2,1,191,29,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+9,2,2,91,4,1,n.spectrum[11],n.spectrum[11]
+9,2,3,102,388,1,a.first,a.first>>6
+9,2,4,10,6,1,a.prediction,a.prediction
+9,3,0,91,1,1,n.spectrum[11],n.spectrum[11]
+9,3,1,191,33,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+9,3,2,39,12,1,p.tick,uint16_t(bits(p.tick))
+9,3,3,0,172,1,a.c,a.c
+9,3,4,10,3,1,a.prediction,a.prediction
+9,4,0,86,4,1,n.spectrum[6],n.spectrum[6]
+9,4,1,47,4,1,n.size[9],n.size[9]
+9,4,2,185,110,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+9,4,3,103,23,1,a.second,a.second>>6
+9,4,4,45,3,1,n.size[7],n.size[7]
+9,5,0,191,28,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+9,5,1,180,9,1,n.spectrum[4] n.spectrum[5],clip(n.spectrum[4]+n.spectrum[5])
+9,5,2,102,495,1,a.first,a.first>>6
+9,5,3,0,169,1,a.c,a.c
+9,5,4,193,1956,1,a.c prev[2],clip(2048+int(z[21])-1-int(a.c))
+9,6,0,95,3,1,n.spectrum[15],n.spectrum[15]
+9,6,1,35,1977,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+9,6,2,102,345,1,a.first,a.first>>6
+9,6,3,195,1919,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+9,6,4,195,1953,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+9,7,0,160,1,1,a.mass a.occupied,clip(mass-occ)
+9,7,1,77,32,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+9,7,2,103,467,1,a.second,a.second>>6
+9,7,3,99,107,1,a.one,a.one
+9,7,4,182,11,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+9,8,0,192,2655,1,prev[1] prev[2],clip(2048+int(z[17])-int(z[21]))
+9,8,1,194,2099,1,a.c prev[3],clip(2048+int(z[25])-1-int(a.c))
+9,8,2,195,1953,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+9,8,3,179,1,1,n.spectrum[0] n.spectrum[1],"clip(std::max(n.spectrum[0],n.spectrum[1]))"
+9,8,4,10,3,1,a.prediction,a.prediction
+9,9,0,103,9,1,a.second,a.second>>6
+9,9,1,39,13,1,p.tick,uint16_t(bits(p.tick))
+9,9,2,191,34,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+9,9,3,185,107,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+9,9,4,75,14,1,n.size[13] n.size[3],clip(ah?16+h-ah:0)
+9,10,0,185,91,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+9,10,1,179,1,1,n.spectrum[0] n.spectrum[1],"clip(std::max(n.spectrum[0],n.spectrum[1]))"
+9,10,2,47,4,1,n.size[9],n.size[9]
+9,10,3,0,169,1,a.c,a.c
+9,10,4,102,320,1,a.first,a.first>>6
+9,11,0,102,444,1,a.first,a.first>>6
+9,11,1,35,2052,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+9,11,2,32,174,1,p.last,p.last
+9,11,3,176,18,1,n.size[2] n.size[4],clip(16+int(n.size[2])-int(n.size[4]))
+9,11,4,0,169,1,a.c,a.c
+9,12,0,35,1962,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+9,12,1,195,3223,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+9,12,2,103,49,1,a.second,a.second>>6
+9,12,3,192,1517,1,prev[1] prev[2],clip(2048+int(z[17])-int(z[21]))
+9,12,4,185,97,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+9,13,0,192,2655,1,prev[1] prev[2],clip(2048+int(z[17])-int(z[21]))
+9,13,1,35,2052,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+9,13,2,103,423,1,a.second,a.second>>6
+9,13,3,32,144,1,p.last,p.last
+9,13,4,86,4,1,n.spectrum[6],n.spectrum[6]
+9,14,0,99,116,1,a.one,a.one
+9,14,1,10,4,1,a.prediction,a.prediction
+9,14,2,194,1906,1,a.c prev[3],clip(2048+int(z[25])-1-int(a.c))
+9,14,3,182,10,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+9,14,4,191,30,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+10,0,0,182,8,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+10,0,1,191,31,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+10,0,2,223,30,1,a.hx a.hy n.spectrum[1],clip(32+int(a.hx)+int(a.hy)-int(n.spectrum[1]))
+10,0,3,86,11,1,n.spectrum[6],n.spectrum[6]
+10,0,4,12,10,1,a.mask,a.mask
+10,1,0,87,11,1,n.spectrum[7],n.spectrum[7]
+10,1,1,191,32,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+10,1,2,222,30,1,a.hx a.hy n.spectrum[0],clip(32+int(a.hx)+int(a.hy)-int(n.spectrum[0]))
+10,1,3,102,318,1,a.first,a.first>>6
+10,1,4,35,2012,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+10,2,0,191,30,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+10,2,1,223,28,1,a.hx a.hy n.spectrum[1],clip(32+int(a.hx)+int(a.hy)-int(n.spectrum[1]))
+10,2,2,86,13,1,n.spectrum[6],n.spectrum[6]
+10,2,3,174,4,1,a.axis a.hx a.hy a.maxX a.maxY,clip(a.axis==1?a.maxX-a.hx:a.maxY-a.hy)
+10,2,4,182,1,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+10,3,0,188,8,1,n.geo[2] n.geo[3] n.size[4],clip(n.geo[2]+n.geo[3]+2*int(n.size[4]))
+10,3,1,174,6,1,a.axis a.hx a.hy a.maxX a.maxY,clip(a.axis==1?a.maxX-a.hx:a.maxY-a.hy)
+10,3,2,12,12,1,a.mask,a.mask
+10,3,3,87,9,1,n.spectrum[7],n.spectrum[7]
+10,3,4,103,347,1,a.second,a.second>>6
+10,4,0,77,33,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+10,4,1,153,9,1,a.xEnd a.yEnd,clip(u+v)
+10,4,2,185,106,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+10,4,3,225,35,1,a.hx a.hy n.size[2] n.size[3],clip(32+w+h-int(a.hx)-int(a.hy))
+10,4,4,182,2,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+10,5,0,191,29,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+10,5,1,179,0,1,n.spectrum[0] n.spectrum[1],"clip(std::max(n.spectrum[0],n.spectrum[1]))"
+10,5,2,191,33,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+10,5,3,222,32,1,a.hx a.hy n.spectrum[0],clip(32+int(a.hx)+int(a.hy)-int(n.spectrum[0]))
+10,5,4,35,2047,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+10,6,0,102,206,1,a.first,a.first>>6
+10,6,1,193,2013,1,a.c prev[2],clip(2048+int(z[21])-1-int(a.c))
+10,6,2,153,10,1,a.xEnd a.yEnd,clip(u+v)
+10,6,3,72,15,1,n.size[10] n.size[2],clip(lw?16+w-lw:0)
+10,6,4,185,98,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+10,7,0,12,14,1,a.mask,a.mask
+10,7,1,5,1,1,a.plane,a.plane
+10,7,2,222,28,1,a.hx a.hy n.spectrum[0],clip(32+int(a.hx)+int(a.hy)-int(n.spectrum[0]))
+10,7,3,47,18,1,n.size[9],n.size[9]
+10,7,4,77,32,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+10,8,0,35,2006,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+10,8,1,149,4,1,a.maxX,a.maxX
+10,8,2,87,8,1,n.spectrum[7],n.spectrum[7]
+10,8,3,102,280,1,a.first,a.first>>6
+10,8,4,96,54,1,a.rate,a.rate
+10,9,0,215,7,1,a.xEnd a.yEnd,clip(bits(u)+bits(v))
+10,9,1,76,32,1,n.size[10] n.size[11] n.size[2] n.size[3],clip(lw?32+w+h-lw-lh:0)
+10,9,2,86,0,1,n.spectrum[6],n.spectrum[6]
+10,9,3,174,8,1,a.axis a.hx a.hy a.maxX a.maxY,clip(a.axis==1?a.maxX-a.hx:a.maxY-a.hy)
+10,9,4,77,30,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+10,10,0,102,384,1,a.first,a.first>>6
+10,10,1,86,10,1,n.spectrum[6],n.spectrum[6]
+10,10,2,97,14,1,a.weight,a.weight
+10,10,3,99,140,1,a.one,a.one
+10,10,4,188,6,1,n.geo[2] n.geo[3] n.size[4],clip(n.geo[2]+n.geo[3]+2*int(n.size[4]))
+10,11,0,174,10,1,a.axis a.hx a.hy a.maxX a.maxY,clip(a.axis==1?a.maxX-a.hx:a.maxY-a.hy)
+10,11,1,96,38,1,a.rate,a.rate
+10,11,2,102,163,1,a.first,a.first>>6
+10,11,3,87,13,1,n.spectrum[7],n.spectrum[7]
+10,11,4,102,424,1,a.first,a.first>>6
+10,12,0,77,31,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+10,12,1,87,3,1,n.spectrum[7],n.spectrum[7]
+10,12,2,174,6,1,a.axis a.hx a.hy a.maxX a.maxY,clip(a.axis==1?a.maxX-a.hx:a.maxY-a.hy)
+10,12,3,238,43,1,a.mask a.plane,clip(int(a.mask)*4+int(a.plane))
+10,12,4,47,11,1,n.size[9],n.size[9]
+10,13,0,76,34,1,n.size[10] n.size[11] n.size[2] n.size[3],clip(lw?32+w+h-lw-lh:0)
+10,13,1,147,0,1,a.hx,a.hx
+10,13,2,182,2,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+10,13,3,185,100,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+10,13,4,82,2,1,n.spectrum[2],n.spectrum[2]
+11,0,0,35,2306,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+11,0,1,136,3,1,a.groupIndex,a.groupIndex
+11,0,2,182,8,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+11,0,3,41,4,1,n.size[3],n.size[3]
+11,0,4,102,172,1,a.first,a.first>>6
+11,1,0,35,2287,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+11,1,1,202,2,1,a.c prev[1] prev[2],clip(((z[16]>>1)==(z[20]>>1))+2*((z[16]>>1)==(a.c+1)))
+11,1,2,102,5,1,a.first,a.first>>6
+11,1,3,67,3,1,n.geo[15],n.geo[15]
+11,1,4,227,57,1,a.span n.spectrum[0] n.spectrum[1],clip(64+int(n.spectrum[0])+int(n.spectrum[1])-2*int(bits(N)))
+11,2,0,35,2284,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+11,2,1,147,3,1,a.hx,a.hx
+11,2,2,35,2047,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+11,2,3,202,0,1,a.c prev[1] prev[2],clip(((z[16]>>1)==(z[20]>>1))+2*((z[16]>>1)==(a.c+1)))
+11,2,4,73,16,1,n.size[11] n.size[3],clip(lh?16+h-lh:0)
+11,3,0,35,2194,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+11,3,1,87,11,1,n.spectrum[7],n.spectrum[7]
+11,3,2,39,16,1,p.tick,uint16_t(bits(p.tick))
+11,3,3,102,15,1,a.first,a.first>>6
+11,3,4,136,6,1,a.groupIndex,a.groupIndex
+11,4,0,69,16,1,n.size[2] n.size[3],clip(16+w-h)
+11,4,1,153,7,1,a.xEnd a.yEnd,clip(u+v)
+11,4,2,136,3,1,a.groupIndex,a.groupIndex
+11,4,3,193,2047,1,a.c prev[2],clip(2048+int(z[21])-1-int(a.c))
+11,4,4,54,1,1,n.geo[2],n.geo[2]
+11,5,0,182,1,1,n.spectrum[8] n.spectrum[9],clip(n.spectrum[8]+n.spectrum[9])
+11,5,1,102,1,1,a.first,a.first>>6
+11,5,2,67,8,1,n.geo[15],n.geo[15]
+11,5,3,136,10,1,a.groupIndex,a.groupIndex
+11,5,4,102,56,1,a.first,a.first>>6
+12,0,0,157,1022,1,a.y a.yEnd,clip(1024+v-y)
+12,0,1,156,1021,1,a.x a.xEnd,clip(1024+u-x)
+12,0,2,225,39,1,a.hx a.hy n.size[2] n.size[3],clip(32+w+h-int(a.hx)-int(a.hy))
+12,0,3,103,172,1,a.second,a.second>>6
+12,0,4,70,10,1,n.size[10] n.size[11],clip(lw+lh)
+12,1,0,160,0,1,a.mass a.occupied,clip(mass-occ)
+12,1,1,102,505,1,a.first,a.first>>6
+12,1,2,87,2,1,n.spectrum[7],n.spectrum[7]
+12,1,3,168,6,1,a.x a.xEnd a.y a.yEnd,clip(std::abs(x-u)+std::abs(y-v))
+12,1,4,195,2055,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+12,2,0,219,266,1,a.x a.xEnd a.y a.yEnd,clip(256+(x+y)*2-(u+v))
+12,2,1,194,2785,1,a.c prev[3],clip(2048+int(z[25])-1-int(a.c))
+12,2,2,99,233,1,a.one,a.one
+12,2,3,168,3,1,a.x a.xEnd a.y a.yEnd,clip(std::abs(x-u)+std::abs(y-v))
+12,2,4,0,446,1,a.c,a.c
+13,0,0,166,43,1,a.mass a.occupied,clip(64*occ/(mass+1))
+13,0,1,12,10,1,a.mask,a.mask
+13,0,2,219,258,1,a.x a.xEnd a.y a.yEnd,clip(256+(x+y)*2-(u+v))
+13,0,3,10,5,1,a.prediction,a.prediction
+13,0,4,103,97,1,a.second,a.second>>6
+13,1,0,161,134,1,a.mass a.occupied,clip(128+mass-2*occ)
+13,1,1,161,126,1,a.mass a.occupied,clip(128+mass-2*occ)
+13,1,2,158,8,1,a.position a.span,clip(N-s)
+13,1,3,103,109,1,a.second,a.second>>6
+13,1,4,225,38,1,a.hx a.hy n.size[2] n.size[3],clip(32+w+h-int(a.hx)-int(a.hy))
+13,2,0,10,4,1,a.prediction,a.prediction
+13,2,1,12,13,1,a.mask,a.mask
+13,2,2,161,124,1,a.mass a.occupied,clip(128+mass-2*occ)
+13,2,3,132,3,1,a.step,a.step
+13,2,4,158,6,1,a.position a.span,clip(N-s)
+13,3,0,189,1,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+13,3,1,140,4,1,a.y,a.y
+13,3,2,217,63,1,a.x a.y,clip(64+x-y)
+13,3,3,157,1024,1,a.y a.yEnd,clip(1024+v-y)
+13,3,4,103,49,1,a.second,a.second>>6
+13,4,0,133,5,1,a.nz,a.nz
+13,4,1,185,95,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+13,4,2,219,258,1,a.x a.xEnd a.y a.yEnd,clip(256+(x+y)*2-(u+v))
+13,4,3,0,382,1,a.c,a.c
+13,4,4,10,5,1,a.prediction,a.prediction
+13,5,0,12,14,1,a.mask,a.mask
+13,5,1,191,47,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+13,5,2,166,39,1,a.mass a.occupied,clip(64*occ/(mass+1))
+13,5,3,132,6,1,a.step,a.step
+13,5,4,137,10,1,a.position,a.position
+13,6,0,132,3,1,a.step,a.step
+13,6,1,185,99,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+13,6,2,102,185,1,a.first,a.first>>6
+13,6,3,159,29,1,a.position a.span,clip((s*64)/(N+1))
+13,6,4,236,34,1,a.span n.size[2] n.size[3],clip(32+int(n.size[2])+int(n.size[3])-int(bits(N)))
+13,7,0,143,15,1,a.mass,a.mass
+13,7,1,39,16,1,p.tick,uint16_t(bits(p.tick))
+13,7,2,10,4,1,a.prediction,a.prediction
+13,7,3,39,13,1,p.tick,uint16_t(bits(p.tick))
+13,7,4,236,37,1,a.span n.size[2] n.size[3],clip(32+int(n.size[2])+int(n.size[3])-int(bits(N)))
+14,0,0,12,8,1,a.mask,a.mask
+14,0,1,148,2,1,a.hy,a.hy
+14,0,2,98,108,1,a.zero,a.zero
+14,0,3,42,2,1,n.size[4],n.size[4]
+14,0,4,195,1580,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+14,1,0,12,8,1,a.mask,a.mask
+14,1,1,174,2,1,a.axis a.hx a.hy a.maxX a.maxY,clip(a.axis==1?a.maxX-a.hx:a.maxY-a.hy)
+14,1,2,96,65,1,a.rate,a.rate
+14,1,3,222,33,1,a.hx a.hy n.spectrum[0],clip(32+int(a.hx)+int(a.hy)-int(n.spectrum[0]))
+14,1,4,95,2,1,n.spectrum[15],n.spectrum[15]
+14,2,0,12,8,1,a.mask,a.mask
+14,2,1,189,1,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+14,2,2,148,1,1,a.hy,a.hy
+14,2,3,98,108,1,a.zero,a.zero
+14,2,4,225,40,1,a.hx a.hy n.size[2] n.size[3],clip(32+w+h-int(a.hx)-int(a.hy))
+14,3,0,12,8,1,a.mask,a.mask
+14,3,1,189,7,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+14,3,2,174,4,1,a.axis a.hx a.hy a.maxX a.maxY,clip(a.axis==1?a.maxX-a.hx:a.maxY-a.hy)
+14,3,3,96,65,1,a.rate,a.rate
+14,3,4,103,189,1,a.second,a.second>>6
+14,4,0,12,8,1,a.mask,a.mask
+14,4,1,147,3,1,a.hx,a.hx
+14,4,2,175,6,1,a.hx a.hy,clip(int(a.hx)+a.hy)
+14,4,3,96,65,1,a.rate,a.rate
+14,4,4,224,99,1,a.hx a.hy n.size[0],clip(int(n.size[0])+3*(int(a.hx)+int(a.hy)))
+14,5,0,12,8,1,a.mask,a.mask
+14,5,1,191,34,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+14,5,2,94,2,1,n.spectrum[14],n.spectrum[14]
+14,5,3,103,339,1,a.second,a.second>>6
+14,5,4,103,243,1,a.second,a.second>>6
+14,6,0,12,8,1,a.mask,a.mask
+14,6,1,193,1540,1,a.c prev[2],clip(2048+int(z[21])-1-int(a.c))
+14,6,2,174,6,1,a.axis a.hx a.hy a.maxX a.maxY,clip(a.axis==1?a.maxX-a.hx:a.maxY-a.hy)
+14,6,3,195,1955,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+14,6,4,98,108,1,a.zero,a.zero
+14,7,0,12,8,1,a.mask,a.mask
+14,7,1,190,40,1,n.size[10] n.size[11] n.size[12] n.size[13],clip(32+lw+lh-aw-ah)
+14,7,2,185,107,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+14,7,3,47,11,1,n.size[9],n.size[9]
+14,7,4,0,1221,1,a.c,a.c
+14,8,0,12,8,1,a.mask,a.mask
+14,8,1,147,3,1,a.hx,a.hx
+14,8,2,185,95,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+14,8,3,174,3,1,a.axis a.hx a.hy a.maxX a.maxY,clip(a.axis==1?a.maxX-a.hx:a.maxY-a.hy)
+14,8,4,221,33,1,a.hx a.hy n.size[2] n.size[3],clip(32+int(a.hx)-int(a.hy)-(w-h))
+15,0,0,223,30,1,a.hx a.hy n.spectrum[1],clip(32+int(a.hx)+int(a.hy)-int(n.spectrum[1]))
+15,0,1,189,8,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+15,0,2,42,2,1,n.size[4],n.size[4]
+15,0,3,205,561,1,a.first a.second,clip(512+int(z[102])-z[103])
+15,0,4,0,1238,1,a.c,a.c
+15,1,0,189,12,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+15,1,1,191,31,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+15,1,2,0,1251,1,a.c,a.c
+15,1,3,0,1245,1,a.c,a.c
+15,1,4,190,40,1,n.size[10] n.size[11] n.size[12] n.size[13],clip(32+lw+lh-aw-ah)
+15,2,0,223,34,1,a.hx a.hy n.spectrum[1],clip(32+int(a.hx)+int(a.hy)-int(n.spectrum[1]))
+15,2,1,77,28,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+15,2,2,0,1239,1,a.c,a.c
+15,2,3,224,95,1,a.hx a.hy n.size[0],clip(int(n.size[0])+3*(int(a.hx)+int(a.hy)))
+15,2,4,205,506,1,a.first a.second,clip(512+int(z[102])-z[103])
+15,3,0,0,1251,1,a.c,a.c
+15,3,1,191,33,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+15,3,2,47,2,1,n.size[9],n.size[9]
+15,3,3,185,110,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+15,3,4,223,29,1,a.hx a.hy n.spectrum[1],clip(32+int(a.hx)+int(a.hy)-int(n.spectrum[1]))
+16,0,0,195,1205,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+16,0,1,195,1442,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+16,0,2,86,10,1,n.spectrum[6],n.spectrum[6]
+16,0,3,103,144,1,a.second,a.second>>6
+16,0,4,180,0,1,n.spectrum[4] n.spectrum[5],clip(n.spectrum[4]+n.spectrum[5])
+16,1,0,35,2048,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+16,1,1,161,126,1,a.mass a.occupied,clip(128+mass-2*occ)
+16,1,2,102,239,1,a.first,a.first>>6
+16,1,3,82,8,1,n.spectrum[2],n.spectrum[2]
+16,1,4,195,1205,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+16,2,0,191,38,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+16,2,1,102,98,1,a.first,a.first>>6
+16,2,2,161,128,1,a.mass a.occupied,clip(128+mass-2*occ)
+16,2,3,226,60,1,a.span n.spectrum[4] n.spectrum[5],clip(64+int(n.spectrum[4])+int(n.spectrum[5])-2*int(bits(N)))
+16,2,4,103,144,1,a.second,a.second>>6
+16,3,0,191,48,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+16,3,1,35,1206,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+16,3,2,103,168,1,a.second,a.second>>6
+16,3,3,91,0,1,n.spectrum[11],n.spectrum[11]
+16,3,4,194,1206,1,a.c prev[3],clip(2048+int(z[25])-1-int(a.c))
+17,0,0,195,2048,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+17,0,1,193,2047,1,a.c prev[2],clip(2048+int(z[21])-1-int(a.c))
+17,0,2,193,2056,1,a.c prev[2],clip(2048+int(z[21])-1-int(a.c))
+17,0,3,43,2,1,n.size[5],n.size[5]
+17,0,4,205,510,1,a.first a.second,clip(512+int(z[102])-z[103])
+17,1,0,194,2048,1,a.c prev[3],clip(2048+int(z[25])-1-int(a.c))
+17,1,1,225,43,1,a.hx a.hy n.size[2] n.size[3],clip(32+w+h-int(a.hx)-int(a.hy))
+17,1,2,98,111,1,a.zero,a.zero
+17,1,3,102,33,1,a.first,a.first>>6
+17,1,4,203,1,1,a.c prev[2] prev[3] prev[4],clip((a.c+1==z[21])+2*(a.c+1==z[25])+4*(a.c+1==z[29]))
+17,2,0,195,2060,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+17,2,1,195,2059,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+17,2,2,0,1309,1,a.c,a.c
+17,2,3,185,103,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+17,2,4,194,2033,1,a.c prev[3],clip(2048+int(z[25])-1-int(a.c))
+17,3,0,203,6,1,a.c prev[2] prev[3] prev[4],clip((a.c+1==z[21])+2*(a.c+1==z[25])+4*(a.c+1==z[29]))
+17,3,1,35,2047,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+17,3,2,99,238,1,a.one,a.one
+17,3,3,35,2055,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+17,3,4,102,39,1,a.first,a.first>>6
+17,4,0,105,1993,1,a.first a.second,clip((int(a.first)-a.second)/16+2048)
+17,4,1,225,43,1,a.hx a.hy n.size[2] n.size[3],clip(32+w+h-int(a.hx)-int(a.hy))
+17,4,2,0,1309,1,a.c,a.c
+17,4,3,103,34,1,a.second,a.second>>6
+17,4,4,194,2056,1,a.c prev[3],clip(2048+int(z[25])-1-int(a.c))
+18,0,0,29,1358,1,prev[4],z[28]>>1
+18,0,1,99,141,1,a.one,a.one
+18,0,2,103,395,1,a.second,a.second>>6
+18,0,3,13,104,1,n.size[0],n.size[0]
+18,0,4,102,285,1,a.first,a.first>>6
+18,1,0,29,1354,1,prev[4],z[28]>>1
+18,1,1,99,117,1,a.one,a.one
+18,1,2,96,64,1,a.rate,a.rate
+18,1,3,103,503,1,a.second,a.second>>6
+18,1,4,192,2065,1,prev[1] prev[2],clip(2048+int(z[17])-int(z[21]))
+18,2,0,98,125,1,a.zero,a.zero
+18,2,1,29,1354,1,prev[4],z[28]>>1
+18,2,2,99,197,1,a.one,a.one
+18,2,3,35,2047,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+18,2,4,97,21,1,a.weight,a.weight
+18,3,0,192,1966,1,prev[1] prev[2],clip(2048+int(z[17])-int(z[21]))
+18,3,1,102,91,1,a.first,a.first>>6
+18,3,2,97,14,1,a.weight,a.weight
+18,3,3,0,1353,1,a.c,a.c
+18,3,4,103,309,1,a.second,a.second>>6
+18,4,0,105,1708,1,a.first a.second,clip((int(a.first)-a.second)/16+2048)
+18,4,1,96,38,1,a.rate,a.rate
+18,4,2,97,28,1,a.weight,a.weight
+18,4,3,35,2047,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+18,4,4,39,4,1,p.tick,uint16_t(bits(p.tick))
+19,0,0,189,16,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+19,0,1,191,40,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+19,0,2,195,784,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+19,0,3,83,2,1,n.spectrum[3],n.spectrum[3]
+19,0,4,68,11,1,n.size[2] n.size[3],clip(w+h)
+19,1,0,189,16,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+19,1,1,98,116,1,a.zero,a.zero
+19,1,2,231,28,1,a.qtdepth n.size[2] n.size[3] n.size[4],clip(16+w+h+int(a.qtdepth)-int(n.size[4]))
+19,1,3,35,1991,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+19,1,4,99,117,1,a.one,a.one
+19,2,0,39,8,1,p.tick,uint16_t(bits(p.tick))
+19,2,1,189,6,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+19,2,2,35,749,1,a.c prev[1],clip(2048+(int(z[17])-1)-int(a.c))
+19,2,3,13,102,1,n.size[0],n.size[0]
+19,2,4,25,118,1,prev[3],z[24]>>1
+19,3,0,48,6,1,n.size[10],n.size[10]
+19,3,1,77,28,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+19,3,2,98,116,1,a.zero,a.zero
+19,3,3,83,2,1,n.spectrum[3],n.spectrum[3]
+19,3,4,98,115,1,a.zero,a.zero
+19,4,0,231,17,1,a.qtdepth n.size[2] n.size[3] n.size[4],clip(16+w+h+int(a.qtdepth)-int(n.size[4]))
+19,4,1,39,10,1,p.tick,uint16_t(bits(p.tick))
+19,4,2,185,100,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+19,4,3,103,335,1,a.second,a.second>>6
+19,4,4,194,935,1,a.c prev[3],clip(2048+int(z[25])-1-int(a.c))
+19,5,0,191,26,1,n.size[10] n.size[11] n.size[12] n.size[13] n.size[2] n.size[3],clip(32+2*(w+h)-lw-lh-aw-ah)
+19,5,1,102,165,1,a.first,a.first>>6
+19,5,2,189,14,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+19,5,3,185,95,1,n.size[0] n.size[2] n.size[3],clip(160-int(n.size[0])+4*(w+h))
+19,5,4,195,935,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))
+19,6,0,231,18,1,a.qtdepth n.size[2] n.size[3] n.size[4],clip(16+w+h+int(a.qtdepth)-int(n.size[4]))
+19,6,1,102,370,1,a.first,a.first>>6
+19,6,2,231,28,1,a.qtdepth n.size[2] n.size[3] n.size[4],clip(16+w+h+int(a.qtdepth)-int(n.size[4]))
+19,6,3,103,305,1,a.second,a.second>>6
+19,6,4,32,311,1,p.last,p.last
+19,7,0,77,31,1,n.size[12] n.size[13] n.size[2] n.size[3],clip(aw?32+w+h-aw-ah:0)
+19,7,1,102,78,1,a.first,a.first>>6
+19,7,2,189,11,1,n.geo[10] n.geo[11],clip(n.geo[10]+n.geo[11])
+19,7,3,48,5,1,n.size[10],n.size[10]
+19,7,4,195,920,1,a.c prev[4],clip(2048+int(z[29])-1-int(a.c))

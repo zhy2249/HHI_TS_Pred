@@ -1,0 +1,3 @@
+case,policy,frame0,frame1,frame2,equal_bits,equal_samples,bits_fixed,bits_feedback,delta
+lowdelay_RaceHorsesC_s224_f3_q37,J1R1,1,1,1,1,1,77120,77120,0
+lowdelay_FourPeople_s512_f3_q37,J1R1,1,1,1,1,1,112296,112296,0
