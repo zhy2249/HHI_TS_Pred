@@ -1,0 +1,10 @@
+{
+  "tag": "F1",
+  "pack": "c17746a41a01453bcc190d97c5fd035e39b88670277036c767e5d40b573557b1",
+  "base": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "apps": {
+    "DecoderApp": "b05bcf0e4a7bb86c9b1360a182f664a71c5453d0985a081b85c90f9e20779f5f",
+    "EncoderApp": "dee9fc3c651dfbd7bc77a4f4ba8d6baa842c47e9d9a60c3343b43cc685b3b128",
+    "DecoderAnalyserApp": "827d5d57fb6859ee01da862ff44bdb11f7b29f59ea7fa9ad4cd8610be182a7ea"
+  }
+}

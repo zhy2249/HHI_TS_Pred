@@ -1,0 +1,46 @@
+{
+ "packets": 115,
+ "slots": 690,
+ "fields": 139,
+ "active": 690,
+ "active_fields": 139,
+ "unique": 488,
+ "local": 629,
+ "signals": 100,
+ "kinds": {
+  "syntax": 21,
+  "context": 8,
+  "geometry": 12,
+  "node": 9,
+  "frequency": 14,
+  "history": 36
+ },
+ "shared": 77,
+ "mo": [
+  [
+   160,
+   11
+  ],
+  [
+   161,
+   128
+  ],
+  [
+   166,
+   27
+  ],
+  [
+   166,
+   39
+  ],
+  [
+   166,
+   43
+  ],
+  [
+   166,
+   49
+  ]
+ ],
+ "classes": 7
+}

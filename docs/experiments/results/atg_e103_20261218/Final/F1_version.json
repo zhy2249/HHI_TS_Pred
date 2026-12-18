@@ -1,0 +1,12 @@
+{
+ "tag": "F1",
+ "phase": "Selective",
+ "model": "a302k15",
+ "sps": 27915,
+ "route": 4,
+ "design": "D",
+ "strict": false,
+ "equivalent": "D1",
+ "terminal_clips": 299,
+ "ages": 57
+}

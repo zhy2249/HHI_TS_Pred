@@ -1,0 +1,15 @@
+{
+ "tag": "D1",
+ "selection": "C/E development, held-out positions only used for verification",
+ "apps": {
+  "tag": "D1",
+  "pack": "9b5e0f26bb994e53a665a6841b36dff4cf346339e1ac151acc683d646c8dbd56",
+  "base": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+  "apps": {
+   "DecoderApp": "bc4a17a2ef540c0d8d9219c4e10a8f31a313851fee6853703d5e332c39191cac",
+   "EncoderApp": "c7d697abf03f28a45ca7887be163e94164b542fcfae08693e15c48da2596a058",
+   "DecoderAnalyserApp": "6d625320d149497fdc496281014237a0d515fc8ecdef5087f92e33fb8cb3f586"
+  }
+ },
+ "scope": "c0ec755b4dcf1bd3ec1d56db0add02f759cbaed0d240588724df74101c8c2e96"
+}

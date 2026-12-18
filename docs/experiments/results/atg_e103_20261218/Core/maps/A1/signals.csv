@@ -1,0 +1,122 @@
+signal,kind,tests,fields,groups,used_by
+a.axis,syntax,11,2,2,146 174
+a.c,context,148,18,18,0 19 23 35 193 194 195 202 203 230 303 304 305 328 332 333 334 335
+a.first,context,38,5,16,102 105 110 205 206
+a.groupIndex,syntax,4,1,1,136
+a.hx,syntax,37,9,7,147 173 174 175 221 222 223 224 225
+a.hy,syntax,33,9,6,148 173 174 175 221 222 223 224 225
+a.mask,syntax,17,2,3,12 238
+a.mass,syntax,15,4,3,143 160 161 166
+a.maxX,syntax,12,2,2,149 174
+a.maxY,syntax,10,2,3,150 174
+a.nz,syntax,3,1,1,133
+a.occupied,syntax,11,3,3,160 161 166
+a.one,context,19,1,10,99
+a.plane,syntax,5,2,2,5 238
+a.position,syntax,11,3,2,137 158 159
+a.prediction,syntax,3,1,2,10
+a.qtdepth,syntax,12,1,4,231
+a.r,context,104,10,20,1 34 110 111 196 198 206 229 304 305
+a.rate,context,16,1,8,96
+a.second,context,44,5,18,103 105 111 205 206
+a.skip,syntax,2,1,1,7
+a.span,syntax,14,6,4,138 158 159 226 227 236
+a.step,syntax,2,1,1,132
+a.weight,context,9,1,4,97
+a.x,syntax,21,8,2,152 154 156 167 168 172 217 219
+a.xEnd,syntax,24,8,4,153 156 167 168 172 215 219 237
+a.y,syntax,23,9,2,140 152 154 157 167 168 172 217 219
+a.yEnd,syntax,25,9,4,142 153 157 167 168 172 215 219 237
+a.zero,context,11,1,6,98
+n.geo[10],geometry,20,1,8,189
+n.geo[11],geometry,24,2,10,63 189
+n.geo[14],geometry,4,1,2,66
+n.geo[15],geometry,7,1,3,67
+n.geo[2],geometry,35,5,9,54 78 79 188 233
+n.geo[3],geometry,35,5,8,55 78 79 188 233
+n.geo[8],geometry,1,1,1,232
+n.geo[9],geometry,4,2,1,61 232
+n.size[0],node,60,4,13,13 184 185 224
+n.size[10],geometry,103,6,19,48 70 72 76 190 191
+n.size[11],geometry,98,6,19,49 70 73 76 190 191
+n.size[12],geometry,111,5,17,71 74 77 190 191
+n.size[13],geometry,120,5,17,71 75 77 190 191
+n.size[2],node,216,17,19,40 68 69 72 74 76 77 176 177 184 185 191 221 225 231 236 237
+n.size[3],node,218,16,19,41 68 69 73 75 76 77 177 184 185 191 221 225 231 236 237
+n.size[4],node,38,5,12,42 176 177 188 231
+n.size[5],node,1,1,1,43
+n.size[6],node,4,1,1,44
+n.size[7],node,5,1,3,45
+n.size[8],node,2,1,2,46
+n.size[9],node,18,1,9,47
+n.spectrum[0],frequency,13,3,6,179 222 227
+n.spectrum[10],frequency,5,1,3,90
+n.spectrum[11],frequency,16,1,6,91
+n.spectrum[12],frequency,1,1,1,92
+n.spectrum[13],frequency,2,1,1,93
+n.spectrum[14],frequency,4,1,3,94
+n.spectrum[15],frequency,5,1,4,95
+n.spectrum[1],frequency,17,4,6,81 179 223 227
+n.spectrum[2],frequency,6,1,3,82
+n.spectrum[3],frequency,3,1,2,83
+n.spectrum[4],frequency,12,2,5,180 226
+n.spectrum[5],frequency,12,2,5,180 226
+n.spectrum[6],frequency,11,1,5,86
+n.spectrum[7],frequency,13,1,5,87
+n.spectrum[8],frequency,16,1,8,182
+n.spectrum[9],frequency,16,1,8,182
+p.last,history,45,5,14,32 34 197 200 229
+p.tick,history,75,19,19,39 240 241 242 243 244 245 246 247 248 249 251 252 254 255 257 258 259 332
+prev[1],history,126,11,19,16 19 33 35 192 196 197 200 202 230 234
+prev[2],history,55,9,17,20 23 33 192 193 202 203 230 234
+prev[3],history,33,6,13,24 25 33 194 203 234
+prev[4],history,33,4,12,28 33 195 203
+trail.chain,history,11,1,6,306
+trail.code[0],history,4,1,2,280
+trail.code[10],history,5,1,4,290
+trail.code[11],history,3,1,1,328
+trail.code[12],history,9,4,4,292 303 334 335
+trail.code[13],history,6,2,4,293 335
+trail.code[14],history,4,1,2,294
+trail.code[16],history,5,2,2,296 334
+trail.code[18],history,9,4,2,298 303 334 335
+trail.code[19],history,19,1,7,299
+trail.code[1],history,11,2,6,281 303
+trail.code[5],history,2,2,2,285 303
+trail.code[6],history,10,1,5,286
+trail.code[7],history,13,2,5,287 303
+trail.code[9],history,3,1,1,328
+trail.pulse,history,41,5,14,315 316 317 318 319
+trail.saved[0],history,2,1,2,260
+trail.saved[10],history,2,2,1,304 333
+trail.saved[11],history,4,2,1,304 328
+trail.saved[13],history,6,2,3,273 304
+trail.saved[15],history,3,1,3,275
+trail.saved[16],history,9,2,4,276 305
+trail.saved[18],history,1,1,1,278
+trail.saved[19],history,3,1,2,279
+trail.saved[2],history,7,1,4,262
+trail.saved[4],history,4,3,3,264 304 305
+trail.saved[5],history,2,1,1,265
+trail.saved[6],history,13,2,9,266 305
+trail.saved[7],history,7,2,4,267 305
+trail.saved[8],history,6,1,4,268
+trail.saved[9],history,12,2,6,269 328
+trail.stack,history,18,5,10,308 309 310 312 314
+trail.stamp[0],history,4,1,2,240
+trail.stamp[11],history,6,2,3,251 332
+trail.stamp[12],history,1,1,1,252
+trail.stamp[14],history,3,1,2,254
+trail.stamp[15],history,5,2,3,255 332
+trail.stamp[17],history,2,1,2,257
+trail.stamp[18],history,4,1,3,258
+trail.stamp[19],history,3,1,1,259
+trail.stamp[1],history,6,1,3,241
+trail.stamp[2],history,11,1,5,242
+trail.stamp[3],history,1,1,1,243
+trail.stamp[4],history,4,1,2,244
+trail.stamp[5],history,1,1,1,245
+trail.stamp[6],history,2,2,2,246 332
+trail.stamp[7],history,1,1,1,247
+trail.stamp[8],history,1,1,1,248
+trail.stamp[9],history,3,2,2,249 332

@@ -1,0 +1,50 @@
+{
+ "packets": 301,
+ "slots": 1505,
+ "fields": 206,
+ "active": 1505,
+ "active_fields": 206,
+ "unique": 1025,
+ "local": 1303,
+ "signals": 127,
+ "kinds": {
+  "syntax": 21,
+  "context": 8,
+  "geometry": 12,
+  "node": 10,
+  "frequency": 16,
+  "history": 60
+ },
+ "shared": 101,
+ "mo": [
+  [
+   143,
+   1
+  ],
+  [
+   143,
+   15
+  ],
+  [
+   160,
+   1
+  ],
+  [
+   161,
+   124
+  ],
+  [
+   161,
+   126
+  ],
+  [
+   161,
+   128
+  ],
+  [
+   166,
+   43
+  ]
+ ],
+ "classes": 9
+}

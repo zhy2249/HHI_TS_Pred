@@ -1,0 +1,106 @@
+{
+ "role": "test only, no further fitting",
+ "cases": [
+  {
+   "case": "LB_RaceHorsesC_s104_f3_q22",
+   "title": "RaceHorsesC",
+   "start": 104,
+   "frames": 3,
+   "qp": 22,
+   "category": "C",
+   "cpu_id": 0,
+   "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+   "sequence": "78d8c8f2a9c1053107b10a69bcec172e9da774804b1a23146a79f1c8f71559f4",
+   "samples": "2c2a001c4ce868a738373c16baef92976925095c0a47baf024e042f4308884c4"
+  },
+  {
+   "case": "LB_RaceHorsesC_s104_f3_q27",
+   "title": "RaceHorsesC",
+   "start": 104,
+   "frames": 3,
+   "qp": 27,
+   "category": "C",
+   "cpu_id": 2,
+   "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+   "sequence": "78d8c8f2a9c1053107b10a69bcec172e9da774804b1a23146a79f1c8f71559f4",
+   "samples": "2c2a001c4ce868a738373c16baef92976925095c0a47baf024e042f4308884c4"
+  },
+  {
+   "case": "LB_RaceHorsesC_s104_f3_q32",
+   "title": "RaceHorsesC",
+   "start": 104,
+   "frames": 3,
+   "qp": 32,
+   "category": "C",
+   "cpu_id": 6,
+   "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+   "sequence": "78d8c8f2a9c1053107b10a69bcec172e9da774804b1a23146a79f1c8f71559f4",
+   "samples": "2c2a001c4ce868a738373c16baef92976925095c0a47baf024e042f4308884c4"
+  },
+  {
+   "case": "LB_RaceHorsesC_s104_f3_q37",
+   "title": "RaceHorsesC",
+   "start": 104,
+   "frames": 3,
+   "qp": 37,
+   "category": "C",
+   "cpu_id": 8,
+   "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+   "sequence": "78d8c8f2a9c1053107b10a69bcec172e9da774804b1a23146a79f1c8f71559f4",
+   "samples": "2c2a001c4ce868a738373c16baef92976925095c0a47baf024e042f4308884c4"
+  },
+  {
+   "case": "LB_FourPeople_s400_f3_q22",
+   "title": "FourPeople",
+   "start": 400,
+   "frames": 3,
+   "qp": 22,
+   "category": "E",
+   "cpu_id": 8,
+   "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+   "sequence": "b3205cff7516e2d6690022f024c20accaf6eb003e863247714eb232d536a72ce",
+   "samples": "2b8552ab95f896caf66ebfd66a2096ed1212ae51dd8529c6fbbe9f4085171c07"
+  },
+  {
+   "case": "LB_FourPeople_s400_f3_q27",
+   "title": "FourPeople",
+   "start": 400,
+   "frames": 3,
+   "qp": 27,
+   "category": "E",
+   "cpu_id": 6,
+   "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+   "sequence": "b3205cff7516e2d6690022f024c20accaf6eb003e863247714eb232d536a72ce",
+   "samples": "2b8552ab95f896caf66ebfd66a2096ed1212ae51dd8529c6fbbe9f4085171c07"
+  },
+  {
+   "case": "LB_FourPeople_s400_f3_q32",
+   "title": "FourPeople",
+   "start": 400,
+   "frames": 3,
+   "qp": 32,
+   "category": "E",
+   "cpu_id": 2,
+   "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+   "sequence": "b3205cff7516e2d6690022f024c20accaf6eb003e863247714eb232d536a72ce",
+   "samples": "2b8552ab95f896caf66ebfd66a2096ed1212ae51dd8529c6fbbe9f4085171c07"
+  },
+  {
+   "case": "LB_FourPeople_s400_f3_q37",
+   "title": "FourPeople",
+   "start": 400,
+   "frames": 3,
+   "qp": 37,
+   "category": "E",
+   "cpu_id": 0,
+   "cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+   "sequence": "b3205cff7516e2d6690022f024c20accaf6eb003e863247714eb232d536a72ce",
+   "samples": "2b8552ab95f896caf66ebfd66a2096ed1212ae51dd8529c6fbbe9f4085171c07"
+  }
+ ],
+ "reference": {
+  "EncoderApp": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+  "DecoderApp": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603"
+ },
+ "split": "current first and one selected frozen candidate"
+}
