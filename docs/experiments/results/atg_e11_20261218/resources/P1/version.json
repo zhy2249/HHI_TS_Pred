@@ -1,0 +1,11 @@
+{
+ "tag": "P1",
+ "phase": "Front",
+ "model": "p8",
+ "sps": 33360,
+ "design": "preorder",
+ "trees": 154,
+ "bytes": 8192,
+ "nodes": 1033,
+ "rom": "764b5824514442b1d44b05059885e9271ec8a46ce796678893484f353fb83e44"
+}

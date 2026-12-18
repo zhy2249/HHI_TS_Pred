@@ -1,0 +1,11 @@
+{
+ "tag": "P2",
+ "phase": "Front",
+ "model": "p64",
+ "sps": 33363,
+ "design": "preorder",
+ "trees": 578,
+ "bytes": 65528,
+ "nodes": 10377,
+ "rom": "f86c47b9b84309a9bcb2a2f7268786b3b8f087544d55757fdba48706039eccde"
+}

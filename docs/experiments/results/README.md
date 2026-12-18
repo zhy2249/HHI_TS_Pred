@@ -20,6 +20,12 @@ CSV 主来源按 catalog 精确指定文件，行号保留为 CSV!B行:E行；�
 
 <!-- E10 index -->
 <!-- E101 main -->
+<!-- E11 begin -->
+## 2026-12-18 · E11　信息表示与概率建模的协同选择
+
+[E11 试验索引](atg_e11_20261218/README.md) · [直接增量与计时](atg_e11_20261218/time/marginal.csv) · [程序身份](atg_e11_20261218/verification/programs.csv)
+<!-- E11 end -->
+
 <!-- E104 begin -->
 ## E10.4　极简概率建模与编码决策一致性
 

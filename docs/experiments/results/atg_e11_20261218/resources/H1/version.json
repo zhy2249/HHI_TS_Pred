@@ -1,0 +1,8 @@
+{
+ "tag": "H1",
+ "phase": "Phys",
+ "model": "physical",
+ "sps": 33414,
+ "design": "analytic",
+ "arrays": 1146
+}

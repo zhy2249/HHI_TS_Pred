@@ -1,0 +1,16 @@
+{
+ "tag": "V4",
+ "phase": "Budget",
+ "model": "scaled",
+ "sps": 33443,
+ "route": 4,
+ "design": "L",
+ "strict": true,
+ "clock": false,
+ "graph": true,
+ "extra": false,
+ "direct": [
+  12
+ ],
+ "cells": 5967
+}

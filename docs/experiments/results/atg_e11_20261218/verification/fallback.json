@@ -1,0 +1,71 @@
+{
+  "inputs": "e532b88fa9e39fc5c9ba26318def3218c958dfe00d9ac2c0e5212ebdab613702",
+  "control": "6017f0e7fab730a821b28163631fb1f587d0e4bbe85ae047ce4fd4a02a816ece",
+  "modes": [
+    {
+      "binary": "dafde2664a1f194d08e89cbfcd06ceb83cb28ec0b079798788504ad89146ecef",
+      "options": {},
+      "rc": 1
+    },
+    {
+      "binary": "dafde2664a1f194d08e89cbfcd06ceb83cb28ec0b079798788504ad89146ecef",
+      "options": {
+        "HHI_ATG_E11_POLICY": "0"
+      },
+      "rc": 1
+    },
+    {
+      "binary": "dafde2664a1f194d08e89cbfcd06ceb83cb28ec0b079798788504ad89146ecef",
+      "options": {
+        "HHI_ATG_E11_POLICY": "1"
+      },
+      "rc": 1
+    },
+    {
+      "binary": "dafde2664a1f194d08e89cbfcd06ceb83cb28ec0b079798788504ad89146ecef",
+      "options": {
+        "HHI_ATG_E11_POLICY": "2"
+      },
+      "rc": 2
+    },
+    {
+      "binary": "dafde2664a1f194d08e89cbfcd06ceb83cb28ec0b079798788504ad89146ecef",
+      "options": {
+        "HHI_ATG_E10": "4"
+      },
+      "rc": 2
+    },
+    {
+      "binary": "510a120b5094f17e19d2822ba3be130b375978842f8850d5bd159b55464d95ef",
+      "options": {
+        "HHI_ATG_E11_POLICY": "1"
+      },
+      "rc": 2
+    },
+    {
+      "binary": "510a120b5094f17e19d2822ba3be130b375978842f8850d5bd159b55464d95ef",
+      "options": {},
+      "rc": 1
+    }
+  ],
+  "reject_wrong": 2,
+  "synthetic": [
+    [
+      "b6443ebcad4af626e0544911bc617dbdd95c36574877603c9e06ddff19776d17",
+      "73d541dc72bd41ec69a5b5269e6e4f1a0b8a417e7af9cef26209bcb63fbebe02"
+    ],
+    [
+      "b6443ebcad4af626e0544911bc617dbdd95c36574877603c9e06ddff19776d17",
+      "73d541dc72bd41ec69a5b5269e6e4f1a0b8a417e7af9cef26209bcb63fbebe02"
+    ],
+    [
+      "b6443ebcad4af626e0544911bc617dbdd95c36574877603c9e06ddff19776d17",
+      "73d541dc72bd41ec69a5b5269e6e4f1a0b8a417e7af9cef26209bcb63fbebe02"
+    ]
+  ],
+  "apps": {
+    "EncoderApp": "510a120b5094f17e19d2822ba3be130b375978842f8850d5bd159b55464d95ef",
+    "DecoderApp": "553b1b3d574a553be1f2a29d18828dcb28bb16caaa1e7cc8f4f3749b2b33575f",
+    "DecoderAnalyserApp": "0d198a7fe03e12532d0e0bc3757c62994fc68a3a9c03da0b934faecc82e87bb6"
+  }
+}

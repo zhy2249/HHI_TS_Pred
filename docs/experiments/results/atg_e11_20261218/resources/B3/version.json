@@ -1,0 +1,20 @@
+{
+ "tag": "B3",
+ "phase": "Orbit",
+ "model": "active",
+ "sps": 33285,
+ "route": 4,
+ "design": "L",
+ "strict": true,
+ "clock": false,
+ "graph": true,
+ "extra": true,
+ "direct": [
+  7,
+  10,
+  12,
+  13,
+  16
+ ],
+ "cells": 5955
+}

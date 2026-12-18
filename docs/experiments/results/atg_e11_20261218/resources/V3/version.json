@@ -1,0 +1,20 @@
+{
+ "tag": "V3",
+ "phase": "Budget",
+ "model": "select",
+ "sps": 33442,
+ "route": 4,
+ "design": "L",
+ "strict": true,
+ "clock": false,
+ "graph": true,
+ "extra": false,
+ "direct": [
+  7,
+  10,
+  12,
+  13,
+  16
+ ],
+ "cells": 5955
+}

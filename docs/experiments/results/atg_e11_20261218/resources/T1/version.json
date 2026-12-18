@@ -1,0 +1,10 @@
+{
+ "tag": "T1",
+ "phase": "Tree",
+ "model": "level80",
+ "sps": 33347,
+ "design": "conditional",
+ "trees": 1591,
+ "nodes": 39292,
+ "bytes": 317560
+}

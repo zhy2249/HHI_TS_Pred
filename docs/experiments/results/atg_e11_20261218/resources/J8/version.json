@@ -1,0 +1,11 @@
+{
+ "tag": "J8",
+ "phase": "Joint",
+ "model": "p8",
+ "sps": 33376,
+ "design": "preorder",
+ "trees": 154,
+ "bytes": 8192,
+ "nodes": 1033,
+ "rom": "cbb999f0b1860677653edd8cab221662cfbedd5333ee3c4e6ce42a16973e2b3c"
+}

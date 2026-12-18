@@ -1,0 +1,22 @@
+{
+  "tag": "F4",
+  "phase": "Orbit",
+  "model": "all",
+  "sps": 33284,
+  "route": 4,
+  "design": "L",
+  "strict": true,
+  "clock": true,
+  "graph": true,
+  "extra": true,
+  "direct": [
+    7,
+    10,
+    12,
+    13,
+    16
+  ],
+  "cells": 5955,
+  "scalar_reads": 143,
+  "old": "B4"
+}

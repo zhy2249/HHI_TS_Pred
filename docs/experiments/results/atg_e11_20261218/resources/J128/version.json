@@ -1,0 +1,11 @@
+{
+ "tag": "J128",
+ "phase": "Joint",
+ "model": "p128",
+ "sps": 33380,
+ "design": "preorder",
+ "trees": 991,
+ "bytes": 131069,
+ "nodes": 21094,
+ "rom": "f827b1c9bf2bc101a0ae8a1931df95122f0a4f705c809af76a5c4a40ed132ef6"
+}

@@ -1,0 +1,18 @@
+{
+  "tag": "F5",
+  "phase": "Orbit",
+  "model": "rich",
+  "sps": 33289,
+  "route": 4,
+  "design": "L",
+  "strict": true,
+  "clock": true,
+  "graph": true,
+  "extra": true,
+  "direct": [
+    12
+  ],
+  "cells": 5967,
+  "scalar_reads": 185,
+  "old": "B5"
+}

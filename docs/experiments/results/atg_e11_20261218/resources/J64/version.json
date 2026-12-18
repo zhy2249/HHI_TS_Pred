@@ -1,0 +1,11 @@
+{
+ "tag": "J64",
+ "phase": "Joint",
+ "model": "p64",
+ "sps": 33379,
+ "design": "preorder",
+ "trees": 578,
+ "bytes": 65528,
+ "nodes": 10377,
+ "rom": "b8102829e50c6bad9148d2de7bcc52ebec51f9756d2e6ad333912c4f73080d2d"
+}

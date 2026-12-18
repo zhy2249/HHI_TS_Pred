@@ -1,0 +1,25 @@
+{
+ "tag": "V2",
+ "phase": "Budget",
+ "model": "flags",
+ "sps": 33441,
+ "route": 4,
+ "design": "L",
+ "strict": true,
+ "clock": false,
+ "graph": true,
+ "extra": false,
+ "direct": [
+  6,
+  7,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17
+ ],
+ "cells": 5855
+}
