@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- [TQ2-Z1　整数搜索、局部重建及原生两点](atg_tq2_search/README.md)
+
 - [TQ2-D1　依赖量化理论与短窗记录](atg_tq2_dq/README.md)
 
 - [TQ2-H8 固定路径、短窗原生核验及时间](atg_tq2/README.md)

@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-19 · [TQ2-Z1　量化搜索与可恢复的变换方向](atg_tq2_search/README.md) · [搜索、变换与短窗](results/atg_tq2_search/README.md)
+
 - 2026-12-19 · [TQ2-D1　依赖量化中的可恢复选择](atg_tq2_dq/README.md) · [理论核验与两点原生数据](results/atg_tq2_dq/README.md)
 
 - 2026-12-19 · [TQ2-H8 阶段归档](atg_tq2/README.md) · [独立数值记录](results/atg_tq2/README.md)

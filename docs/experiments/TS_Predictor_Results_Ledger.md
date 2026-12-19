@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-19 · TQ2-Z1　重训练 Current、LB_HIGH
+
+[记录与逐帧数值](results/atg_tq2_search/README.md)。三帧 QP37，RaceHorsesC 起点 160 码量 +0.67568%，Y/U/V 改变 +0.01323/−0.00364/+0.16936 dB。FourPeople 起点 448 码量 −0.45856%，Y/U/V 改变 −0.04152/−0.03670/+0.12380 dB。6/6 帧编码重建等于候选独立解码，均不同于 Current。未测分量或加权 BD-rate。
+
 ## 2026-12-19 · TQ2-D1　重训练 Current，LB_HIGH
 
 [明细](results/atg_tq2_dq/README.md)。三帧 QP37 两点，RaceHorsesC 起点 160 码量 −0.18428%，Y/U/V 变化 +0.00036/−0.03688/+0.00688 dB。FourPeople 起点 448 码量 −0.18759%，Y/U/V 变化 −0.00279/−0.01293/+0.18332 dB。D1 编码重建与独立解码 6/6 帧一致，六帧均不同于 Current。仅单点，未测 Y、U、V 及 6∶1∶1 BD-rate。
