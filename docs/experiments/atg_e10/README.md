@@ -20,6 +20,8 @@
 
 - [A0 / RA1 三组源码、版本标识与短码流兼容性](06_A0_RA1.md)
 
+- [J3-Add　组 3 纯加性预测与验证](08_additive.md) · [逐点数据](../results/atg_e10_additive_20261219/README.md)
+
 - [E10 Light　三组轻量化和 RA 适配](07_light.md) · [数据](../results/atg_e10_light_20261219/README.md)
 
 ## 约定

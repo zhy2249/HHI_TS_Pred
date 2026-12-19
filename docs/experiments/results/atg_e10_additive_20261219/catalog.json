@@ -1,0 +1,117 @@
+{
+  "name": "J3-Add",
+  "file": "source.zip",
+  "sha256": "166101f736459d768cde2f65c6cdc12303e211db7e584bece967824d93904941",
+  "files": 323,
+  "group": 3,
+  "lb": "0xB401",
+  "ra": "0xB421",
+  "previous": "04d90d39b5d6b6775bc0309fc4753a6e0148f0cbf8d38a47f90e96cbd93cd7eb",
+  "fixed_model": "b729d0aaa1bc509cd29282669f946bf098834710b709100133cafd98e0a24774",
+  "tables": {
+    "activity.csv": {
+      "rows": 20,
+      "sha256": "b78ac6df70711280e150e7b721838d8a8420ad828e9fd3b0e354109fa8d602bb"
+    },
+    "ce_g1_g2.csv": {
+      "rows": 56,
+      "sha256": "d45e4d13bbbbe4a76d27a37129fc40827f01d962a0832c987dfb8fb01de3e506"
+    },
+    "ce_g3_old3.csv": {
+      "rows": 56,
+      "sha256": "edb7da43cb57c688ab777eb0e86e54ec31b64eba7e40d4566d3e38f13c10aa7b"
+    },
+    "clock.csv": {
+      "rows": 176,
+      "sha256": "5f6625027b977d34c59e501e6d7c296eb084733baa64a77fe151f56ac6377258"
+    },
+    "controls.csv": {
+      "rows": 6,
+      "sha256": "d8f608e38da83875bf64dd1b7085d508eb799d6f419d9dc227c7532dca707238"
+    },
+    "curves.csv": {
+      "rows": 42,
+      "sha256": "e9e0a909e4493892a31b2291d8f68a818f92d04c345a078abc244ddf8cf52293"
+    },
+    "lb.csv": {
+      "rows": 4,
+      "sha256": "7fd05718222767848c5c6633855499a267073b65eb0ef439fbd16cd9a67e376e"
+    },
+    "means.csv": {
+      "rows": 18,
+      "sha256": "2f391dfcc19bbabe6afea783a2a35fe06fed7ecbbfd1161d3551498e6b4e3950"
+    },
+    "perpoint.csv": {
+      "rows": 100,
+      "sha256": "a5c7f00bd6d80c31d656170d55ef3006520c08cc64acc1388260aae0866717bb"
+    },
+    "points.csv": {
+      "rows": 140,
+      "sha256": "3545fbf1cd6cfc483c46578983761a822d273134470642b7bcf9ae6f22ddc2f2"
+    },
+    "probe.csv": {
+      "rows": 1,
+      "sha256": "fbde91032688cd99b40f62ae8dcc5349d144e12a3af2c6f78be3e41001d6098d"
+    },
+    "qp.csv": {
+      "rows": 168,
+      "sha256": "d8ae946b9d4322e997968d6dffdf29d63e77839123ad053bece28be249de3150"
+    },
+    "ra.csv": {
+      "rows": 4,
+      "sha256": "26c9046a5882510c9fd1d6616322e0a6fd14e5af83d3626a9afb708f1a187af1"
+    },
+    "resource.csv": {
+      "rows": 2,
+      "sha256": "6aa052bac5a90e7e8a2daf2f567ccaa2aed391fc6a045b72ddcc56da56ab37da"
+    },
+    "screen.csv": {
+      "rows": 39,
+      "sha256": "54f62b801a4ffd9e70a8c0d11b2455a85c7755657b6afd65d36eb67859e479a1"
+    },
+    "time.csv": {
+      "rows": 7,
+      "sha256": "c27f440f5f024b22511a7943ca4de889cf5b3cce66e2444e83a03c08b7e050d9"
+    }
+  },
+  "common": {
+    "CMakeLists.txt": "c8b4445c1929cae521a691ef8707d979c7d21a9f0976c5a4e2ed69f002bd02d6",
+    "Makefile": "44bb556ea914e4f7f308d55e9a1bd068af22d533c260477e9cc37da8687d1de9",
+    "source/Lib/CommonLib/TypeDef.h": "018f20c3ed2e7feede671b0ba0d16269402cc6df68be1a64b55c85eadf583f1f",
+    "source/Lib/CommonLib/Contexts.cpp": "62cefb3794296df10ad8297e44f7a2e25c1389347e2b8d75d690e5ba0a0312f3",
+    "cfg/encoder_randomaccess_nx2High.cfg": "405400d758d6b5c5022beb9638f6510b663cb7bccc80949861c0684eb8adf5f4",
+    "cfg/encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+    "cfg/per-sequence/BasketballDrive.cfg": "3e11a493b3a80fc914099ea66c7728a914c65857f1ce6ae88d30e6b0332fade6",
+    "cfg/per-sequence/RaceHorsesC.cfg": "78d8c8f2a9c1053107b10a69bcec172e9da774804b1a23146a79f1c8f71559f4"
+  },
+  "programs": {
+    "cur": {
+      "EncoderApp": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+      "DecoderApp": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603"
+    },
+    "old3": {
+      "EncoderApp": "15e7835f8a9e843df9a4a8fe23b7be44c7563bfa2bbdbdbaa45bd194511a1a8e",
+      "DecoderApp": "a1a2e347fdba70a435dcf5fe354364f32be5c39b15255c6bcf353eb30688d09a"
+    },
+    "g0": {
+      "EncoderApp": "d299c88c3f3fc036d0e8042b4661d59315d9a2be32d6cce1aa045d2dccb6009c",
+      "DecoderApp": "7d766a8a2956ff5e230ca437c5e4933a4333989a8fa0790c2addba1cbce122fe",
+      "DecoderAnalyserApp": "c27c3664e0aa07cfe73d41ccbd7ad8d75a79f734a42eced83ce1e01b63f8580b"
+    },
+    "g1": {
+      "EncoderApp": "2f2f71d1cc1bea52ccaa666b6d05aaed92bb36b3cc9d09f72abf9972e36ef373",
+      "DecoderApp": "188a2e0179d82b7e7ce59011b0699ac84c1a7af080ec0a305f4f54410f364489",
+      "DecoderAnalyserApp": "b1bdba07ec0feb6e04e25f32c5716127b20ace1c3374e611fa878e0d75388d8f"
+    },
+    "g2": {
+      "EncoderApp": "f58be0d3d6e7dee8cbb0a78897c3ff37fe91712eb4c473bff0ded654da4df634",
+      "DecoderApp": "d623c01d9d31c29fa16a35b0fd1802453476f723d26c0455fa326f7b7cb99e62",
+      "DecoderAnalyserApp": "0f32e4a672d03ec7938601b47d2591a332e480a0776e2d89c46499c0a4695f16"
+    },
+    "g3": {
+      "EncoderApp": "d8955433ec519d47fa3c686f585a6a7a9829a9fa6c649cd98e544a820d45bf6b",
+      "DecoderApp": "993cb160d9dd27733ea618c6810d357529ab63a776434e4bac3a457bf3846513",
+      "DecoderAnalyserApp": "dade701ed4bdfbdefb748e9f8d602fa7ba09d6ad5ad5f8075b47be9c01448f29"
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- [J3-Add　组 3 纯加性模型、逐点与计时](atg_e10_additive_20261219/README.md)
+
 - [E10 Light　32 帧 LB 曲线、原生短码流和计时复核](atg_e10_light_20261219/README.md)
 
 [返回总结果台账](../TS_Predictor_Results_Ledger.md)
