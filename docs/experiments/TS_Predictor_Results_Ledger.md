@@ -1,6 +1,6 @@
 # TS predictor 实验结果台账
 
-最后更新于 2026-12-19。修复版 Current 的复测单独登记。历史 LB 数值各自保留修复前 Current 参考。
+最后更新于 2026-12-20。修复版 Current 的复测单独登记。历史 LB 数值各自保留修复前 Current 参考。
 
 本文件仅记录实验标识、测试范围、数值结果和数据状态，不记录算法分析或后续建议。
 历史库已登记固定 predictor、条件/历史选择及 R2～R15 的 117 组方法。修复版复测按收件批次单列。
@@ -21,6 +21,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 复制指纹全部一致；原件保留。三对300帧文件及既有17帧前缀共1834帧/观察状态，on/off均通过，
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
+
+## 2026-12-20 · TQ4　重训练 Current、LB_HIGH
+
+[测点及对照](results/atg_tq4/points.csv) · [逐帧公式输入](results/atg_tq4/frames.csv) · [完整性](results/atg_tq4/curves.csv)。各三帧，P1 的 RaceHorsesC 160、FourPeople 448 分别在 QP27、37 测试，码率差依次为 −0.0180%、+0.9316% 和 +1.0270%、+1.0978%。附加 BQMall 137 和 Johnny 333 的 QP32 为 +0.2135%、+0.5427%。U1 仅 RaceHorsesC 160、FourPeople 448 各 QP37，分别 +0.5016%、−0.2293%。普通解码器与分析器均通过候选 24/24 帧重建核验。无完整曲线，Y/U/V 及 6:1:1 BD-rate 未测。
 
 ## 2026-12-19 · TQ3-R2　重训练 Current、LB_HIGH
 

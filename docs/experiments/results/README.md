@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- [TQ4　P1 和 U1 原生三帧、局部归因与验证](atg_tq4/README.md)
+
 - [TQ3-R2　局部价格、三帧原生和固定路径复核](atg_tq3/README.md)
 
 - [TQ2-Z1　整数搜索、局部重建及原生两点](atg_tq2_search/README.md)

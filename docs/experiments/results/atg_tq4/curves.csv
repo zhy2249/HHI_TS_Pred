@@ -1,0 +1,7 @@
+method,sequence,measured_points,imputed_points,missing_points,bd_y_pct,bd_u_pct,bd_v_pct,bd_611_pct,calculation_error,y_overlap_low_db,y_overlap_high_db,u_overlap_low_db,u_overlap_high_db,v_overlap_low_db,v_overlap_high_db,max_vba_gap_pp,status
+P1,BQMall,1,0,3,,,,,,,,,,,,,incomplete
+P1,FourPeople,2,0,2,,,,,,,,,,,,,incomplete
+P1,Johnny,1,0,3,,,,,,,,,,,,,incomplete
+P1,RaceHorsesC,2,0,2,,,,,,,,,,,,,incomplete
+U1,FourPeople,1,0,3,,,,,,,,,,,,,incomplete
+U1,RaceHorsesC,1,0,3,,,,,,,,,,,,,incomplete
