@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- [TQ3-R2　局部价格、三帧原生和固定路径复核](atg_tq3/README.md)
+
 - [TQ2-Z1　整数搜索、局部重建及原生两点](atg_tq2_search/README.md)
 
 - [TQ2-D1　依赖量化理论与短窗记录](atg_tq2_dq/README.md)

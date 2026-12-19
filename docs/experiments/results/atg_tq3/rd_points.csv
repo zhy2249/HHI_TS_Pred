@@ -1,0 +1,9 @@
+experiment,sequence,configuration,start,frames,qp,anchor_record_status,status,anchor_rate_kbps,test_rate_kbps,anchor_psnr_y_db,test_psnr_y_db,anchor_psnr_u_db,test_psnr_u_db,anchor_psnr_v_db,test_psnr_v_db,source
+TQ3-R2,RaceHorsesC,LB_HIGH,160,3,22,pass,missing,,,,,,,,,unmeasured
+TQ3-R2,RaceHorsesC,LB_HIGH,160,3,27,pass,measured,3106.48,3108.08,37.74380509797711,37.759224566739775,39.25864651502925,39.17956640492145,41.492489678672385,41.55072773747884,inter_native.csv#2
+TQ3-R2,RaceHorsesC,LB_HIGH,160,3,32,pass,missing,,,,,,,,,unmeasured
+TQ3-R2,RaceHorsesC,LB_HIGH,160,3,37,pass,measured,781.44,778.48,32.09777032857948,32.10271145004846,35.324134868080684,35.3653406560648,38.070219565994016,38.12321017338962,inter_native.csv#3
+TQ3-R2,FourPeople,LB_HIGH,448,3,22,pass,missing,,,,,,,,,unmeasured
+TQ3-R2,FourPeople,LB_HIGH,448,3,27,pass,measured,5998.24,6020.8,42.25940736846011,42.274111701326255,46.71794683477796,46.70245091366369,47.930123643919785,48.00531815394681,inter_native.csv#4
+TQ3-R2,FourPeople,LB_HIGH,448,3,32,pass,missing,,,,,,,,,unmeasured
+TQ3-R2,FourPeople,LB_HIGH,448,3,37,pass,measured,2302.88,2297.6,37.407760114561604,37.3609234126175,42.74992346102499,42.68407789028469,43.59469505110204,43.64064824529646,inter_native.csv#5

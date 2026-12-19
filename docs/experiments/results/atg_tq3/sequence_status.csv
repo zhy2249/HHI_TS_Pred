@@ -1,0 +1,3 @@
+sequence,measured_points,imputed_points,missing_points,bd_y_pct,bd_u_pct,bd_v_pct,bd_611_pct,calculation_error,y_overlap_low_db,y_overlap_high_db,u_overlap_low_db,u_overlap_high_db,v_overlap_low_db,v_overlap_high_db,max_vba_gap_pp,status
+RaceHorsesC,2,0,2,,,,,,,,,,,,,incomplete
+FourPeople,2,0,2,,,,,,,,,,,,,incomplete
