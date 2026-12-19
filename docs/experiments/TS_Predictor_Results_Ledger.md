@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-20 · DQ 路径保留诊断
+
+[六段输入与指纹](results/atg_dq_retention/inputs.csv) · [局部度量](results/atg_dq_retention/README.md)。重训练 Current，LB_HIGH，三帧，RaceHorsesC 160 和 FourPeople 448 各 QP27、37，BQMall 137 和 Johnny 333 各 QP32。参考码流及编码重建 6/6 与存档一致。共 22776 个已选非零亮度 TU。未新增 RD 测点，不登记 Y/U/V 及 6:1:1 BD-rate。
+
 ## 2026-12-20 · TQ4　重训练 Current、LB_HIGH
 
 [测点及对照](results/atg_tq4/points.csv) · [逐帧公式输入](results/atg_tq4/frames.csv) · [完整性](results/atg_tq4/curves.csv)。各三帧，P1 的 RaceHorsesC 160、FourPeople 448 分别在 QP27、37 测试，码率差依次为 −0.0180%、+0.9316% 和 +1.0270%、+1.0978%。附加 BQMall 137 和 Johnny 333 的 QP32 为 +0.2135%、+0.5427%。U1 仅 RaceHorsesC 160、FourPeople 448 各 QP37，分别 +0.5016%、−0.2293%。普通解码器与分析器均通过候选 24/24 帧重建核验。无完整曲线，Y/U/V 及 6:1:1 BD-rate 未测。

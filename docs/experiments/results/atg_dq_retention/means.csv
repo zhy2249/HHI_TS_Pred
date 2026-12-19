@@ -1,0 +1,3 @@
+sample,measure,G1_pct,last_pct,G2_pct,early_pct,forced_pct,threshold_pct,G3_pct,G4_pct,G5_pct,G2K8_pct,K8_pct,K8_capture,raw_pct,rawReal_pct,low_pct,high_pct,fromOriginal_pct,fracSupport
+main,testpoint_mean,0.10793,0.00207,0.11,0.11081,0.00438,0.0121,0.22081,0.22519,0.23729,0.21135,0.10135,92.11446,0.30531,-0.23022,0.10923,0.11263,0.09303,0.96629
+other,testpoint_mean,0.11124,0.00516,0.1164,0.15423,0.01187,0.02234,0.27064,0.28251,0.30485,0.25178,0.13537,88.30178,0.25881,-0.22011,0.15329,0.15534,0.13019,0.96755
