@@ -1,0 +1,109 @@
+{
+  "revision": "E10-Light",
+  "source_sha256": "04d90d39b5d6b6775bc0309fc4753a6e0148f0cbf8d38a47f90e96cbd93cd7eb",
+  "archive_bytes": 18710087,
+  "file_count": 323,
+  "source_origin": "A0-RA1",
+  "original_sha256": "4bf12da8e5cafaee89ab4bef9a550122d558ecdc3fb4a09ac81c2dcfc7c2b787",
+  "group1_frozen_members_sha256": "bb44cd1fc1440fb5c0dcec5a118d72034664bdb47a531072dd1ac319a74f1b41",
+  "host": {
+    "CC": "GCC 11.4",
+    "cmake": "3.22.1",
+    "config": "Release -O3, LTO OFF",
+    "cpu": 4
+  },
+  "common": {
+    "cfg/encoder_randomaccess_nx2High.cfg": "405400d758d6b5c5022beb9638f6510b663cb7bccc80949861c0684eb8adf5f4",
+    "cfg/encoder_lowdelay_nx2High.cfg": "e2f41d2121bf62b1e7e16fcbee5cfff69dd82313c319ae35194e2b1528c1f87e",
+    "cfg/per-sequence/BasketballDrive.cfg": "3e11a493b3a80fc914099ea66c7728a914c65857f1ce6ae88d30e6b0332fade6",
+    "cfg/per-sequence/RaceHorsesC.cfg": "78d8c8f2a9c1053107b10a69bcec172e9da774804b1a23146a79f1c8f71559f4",
+    "source/Lib/CommonLib/Contexts.cpp": "027e5cfa8c20050e024e24fdee45828069dde80dd8809d0744946c4a723cfce8",
+    "source/Lib/CommonLib/TypeDef.h": "5f21b2b488101a2dd656ad1149b0e3d0bfa69dab95b7292b7d16493211357eac",
+    "CMakeLists.txt": "c8b4445c1929cae521a691ef8707d979c7d21a9f0976c5a4e2ed69f002bd02d6",
+    "Makefile": "44bb556ea914e4f7f308d55e9a1bd068af22d533c260477e9cc37da8687d1de9"
+  },
+  "binaries": {
+    "cur": {
+      "EncoderApp": "ef7d35d30b16b12e9296ca0acdd953abe258bc1e894354acff4be91b91caf799",
+      "DecoderApp": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603"
+    },
+    "old1": {
+      "EncoderApp": "d4847ed987d138efc84cfdaf5bc219b9ca22af0f1e8fe45a2c92c91238d71e21",
+      "DecoderApp": "915c05c94e4f8e5f44707263c4b4a0c63b02bcf2dcb3e4dd86a07a15a5e0651a"
+    },
+    "g0": {
+      "EncoderApp": "189250a71c7b6485d2e0fe91231c145584af93399d91f4939bdd7d79ebd4f488",
+      "DecoderApp": "da3de561beeb15dbb2e1e172be94150f7474c5a8a29b7660fbbe9ec59b8994ce",
+      "DecoderAnalyserApp": "ee79d14a1c462560d0765c831b0de29dcddf7da7a5bf4c181c554bb95ad32a7b"
+    },
+    "g1": {
+      "EncoderApp": "98edef896bef4ae809d622a3c6d1df60c6857ed7c94ab1b062b639052f39c329",
+      "DecoderApp": "c1b7c4b6a6b82f7e7067de89c9740fbd0ac1659a66f0dc6435761b014a24f510",
+      "DecoderAnalyserApp": "3e48258ea98e28c05e11861e02bfb636ea519adf75e3d96382d6c30ad81b77db"
+    },
+    "g2": {
+      "EncoderApp": "a376bc3c3355a3058aa513b37a0a4805584212c7e642efd68da27d16b1b99270",
+      "DecoderApp": "ac82c4bc62e8e39d253ba50856bbdb8b154d18ded0ee560991c6c345b72fe6ec",
+      "DecoderAnalyserApp": "420e5cec34d4f31b504b23fe9372f4af648c034820b04808b79d3cddcf173418"
+    },
+    "g3": {
+      "EncoderApp": "74444f7dfd605cbeac85cb8cf7ed11326dd194036a7d866cc44292a8fa593842",
+      "DecoderApp": "1129fc20d0e0d7d3381a32a5e27e441a86e23d24629b983e1bc7543bf93a48c8"
+    },
+    "release": {
+      "EncoderApp": "05ca203238c0c130686ae5e04c5bb0ce38164e5359897bd1f78d0ee84b5298a4",
+      "DecoderApp": "429071da77eb1243956dc42a52916b356d67863e2ed15ffee0fff2016ecd1cd7",
+      "DecoderAnalyserApp": "d047e69c522f0c3be2b791a7e466e82a75f3a34ff54d63d4505210652c4ac247"
+    }
+  },
+  "tables": {
+    "ce_g1_g2_g3.csv": {
+      "rows": 84,
+      "sha256": "c41b9d902b32c4c6f7708d4020daed74072b2755704d6fc680c993c61fe4b1ab"
+    },
+    "clock.csv": {
+      "rows": 240,
+      "sha256": "b91fb141278d48ebc538e473c06502a4069b36fd3098b7c565a3ca62cece3b77"
+    },
+    "curves.csv": {
+      "rows": 70,
+      "sha256": "1a6d8dab4e39a26e6b45e77cbec0530bc35ce91d836aa21fa1c98675a6b13a51"
+    },
+    "detail.csv": {
+      "rows": 196,
+      "sha256": "6329e00929c77767ff316b878340944f5bf5e56a36194479f338bf068b021fc1"
+    },
+    "group1_activity.csv": {
+      "rows": 20,
+      "sha256": "1635c3a4aadc9d90373047a92cdae59ef142209546b5095e13ba261cbbab0903"
+    },
+    "lb.csv": {
+      "rows": 4,
+      "sha256": "c9f74f2f37f8573e05d957a68b6748ab8e43f5c8a0c59e6a05f84eddb5fdfe7f"
+    },
+    "means.csv": {
+      "rows": 30,
+      "sha256": "37a7012c6e12de773317818d8acdd104a055d60717eb140f55cc25b9e17c27d7"
+    },
+    "perpoint.csv": {
+      "rows": 136,
+      "sha256": "765caf1a3d02097796c2f4b522360fb0c5da0b78e122b6efefb703caca37decd"
+    },
+    "probe.csv": {
+      "rows": 3,
+      "sha256": "226ecffd3c42d38807efa3fab0546ef2cdb37938a94c5847e89bd9ebee605474"
+    },
+    "qp.csv": {
+      "rows": 280,
+      "sha256": "a9cd5140bf55722d3486b1357d6db6ffbad20d765966e1752909644c86f49a68"
+    },
+    "ra.csv": {
+      "rows": 4,
+      "sha256": "d1c8d56facb0983b6c6f5154efecf1b2c63bfd290411f0cacee96f718caf5efd"
+    },
+    "time.csv": {
+      "rows": 10,
+      "sha256": "e8dc159055bfb84c79f7ca554d28bfeb672482533d1cd0eb0696adde6aa08fbc"
+    }
+  }
+}

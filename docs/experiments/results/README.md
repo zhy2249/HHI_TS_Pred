@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- [E10 Light　32 帧 LB 曲线、原生短码流和计时复核](atg_e10_light_20261219/README.md)
+
 [返回总结果台账](../TS_Predictor_Results_Ledger.md)
 
 下列轮次和 CSV 使用修复前 Current。修复版 Current 的 20 组 LB CE 复测有[独立数值明细](bugfix20_lb_ce/README.md)，后续 CE/B/BCE 的逐点归档按日期列在[实验文档索引](../README.md#常用入口)。
