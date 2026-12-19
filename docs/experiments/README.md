@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-19 · [ATG_TQ1　量化路径的等价、保留与选择](atg_tq1/README.md) · [数学枚举和历史统计](results/atg_tq1_20261219/README.md)
+
 - 2026-12-19 · [组 3 纯加性预测与验证](atg_e10/08_additive.md) · [逐点与计时](results/atg_e10_additive_20261219/README.md)
 
 - 2026-12-19 · [E10 Light 三组源码与原生复核](atg_e10/07_light.md) · [逐点与计时](results/atg_e10_light_20261219/README.md)
