@@ -1,0 +1,9 @@
+case,method,signal,first,later,overall,percent
+lowdelay_RaceHorsesC_s224_f3_q22,H8,24,-1200,-1048,-2248,-0.4035327062540395
+lowdelay_RaceHorsesC_s224_f3_q27,H8,24,-944,-440,-1384,-0.5155714498584429
+lowdelay_RaceHorsesC_s224_f3_q32,H8,24,-592,-160,-752,-0.5251396648044637
+lowdelay_RaceHorsesC_s224_f3_q37,H8,24,-320,-80,-400,-0.514562107646388
+lowdelay_FourPeople_s512_f3_q22,H8,24,-2600,-344,-2944,-0.6073208568505128
+lowdelay_FourPeople_s512_f3_q27,H8,24,-2032,-144,-2176,-0.7332524599002577
+lowdelay_FourPeople_s512_f3_q32,H8,24,-1264,-64,-1328,-0.7278148018239228
+lowdelay_FourPeople_s512_f3_q37,H8,24,-816,-32,-848,-0.7470049330514428

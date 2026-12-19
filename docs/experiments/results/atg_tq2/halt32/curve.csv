@@ -1,0 +1,2 @@
+scope,title,start,frames,reference,method,bd_y_pct,bd_u_pct,bd_v_pct,bd_611_pct,gap,category
+halt32,RaceHorsesC,128,32,Current,H8,-0.3316429119549953,-0.32413400381384616,-0.32226409838459885,-0.3295319467410521,9.287015600989434e-14,C
