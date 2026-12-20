@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- [E10-M1 四点短窗和原版三个工作簿](atg_e10_mixed/README.md)
+
 - [DQ8-R1，已核验 8 项，暂停](atg_dq8_closed/README.md)
 
 - [DQ 路径保留诊断，六段影子复核](atg_dq_retention/README.md)

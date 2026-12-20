@@ -1,0 +1,17 @@
+cfg,decoder,stream,exit,rejected
+RA,prod1,old1,1,1
+RA,prod3,old3,1,1
+RA,old1,prod1,1,1
+RA,old3,prod3,1,1
+RA,prod2,prod1,1,1
+RA,prod1,prod3,1,1
+RA,prod3,prod2,1,1
+RA,prod0,prod1,1,1
+LB,prod1,old1,1,1
+LB,prod3,old3,1,1
+LB,old1,prod1,1,1
+LB,old3,prod3,1,1
+LB,prod2,prod1,1,1
+LB,prod1,prod3,1,1
+LB,prod3,prod2,1,1
+LB,prod0,prod1,1,1
