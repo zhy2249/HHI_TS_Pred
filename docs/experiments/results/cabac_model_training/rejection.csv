@@ -1,0 +1,13 @@
+group,config,stream,wrong_model_rejected,modified_input_rejected
+1,RA,seed,1,1
+1,LB,seed,1,1
+1,RA,trained,1,1
+1,LB,trained,1,1
+2,RA,seed,1,1
+2,LB,seed,1,1
+2,RA,trained,1,1
+2,LB,trained,1,1
+3,RA,seed,1,1
+3,LB,seed,1,1
+3,RA,trained,1,1
+3,LB,trained,1,1

@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-20 · CabacModelTraining 第一版
+
+[微调与回放、原生结果](results/cabac_model_training/README.md)。三组各 6 个样本的预测行和载荷复核通过。原版宏 0～3 与微调版 1～3 在 LB9、RA41 共 14 点，350 帧原生重建核验一致。无新增四点曲线，Y、U、V 及加权 BD-rate 均未测。
+
 ## 2026-12-20 · E10-M1 和用户原版工作簿
 
 [外部表及来源](results/atg_e10_mixed/workbooks.md) · [原版与微调版短窗](results/atg_e10_mixed/README.md) · [逐 QP](results/atg_e10_mixed/points.md)。上报工作簿共 180 对实测 RD 点，只复核表值。M1 本地 LB_HIGH 32 帧、RA_HIGH 33 帧，四个 QP 均齐全，按对应 Current 计算。固定路径重写后原生解码，BQMall QP37 的组 1 RA 和组 3 LB 另有原生复编码。两套口径分列，不补点。M1 没有全帧结果。
