@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- [CabacModelTraining Z1 两折交叉验证数据](cabac_model_cv2/README.md)
+
 - [CabacModelTraining Z1　固定查找表从零训练](cabac_model_zero/README.md)
 
 - [CabacModelTraining 三组导出、回编和计时数据](cabac_model_training/README.md)

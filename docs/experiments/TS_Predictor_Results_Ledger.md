@@ -22,6 +22,19 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-20 · CabacModelTraining Z1 两折交叉验证
+
+[数据索引](results/cabac_model_cv2/README.md) · [留出逐片](results/cabac_model_cv2/union.csv) · [逐点及来源](results/cabac_model_cv2/held_points.csv)。重训练 Current。LB_HIGH 七片 32 帧，RA_HIGH 四条 C 加 Johnny 共五片 33 帧。四 QP，固定决策整数重写、原生解码，留出 144 点，完整无补点。各配置片名等权，未测全帧。
+
+| 配置 | 测试集合 | 方法 | 片数 | Y | U | V | 6:1:1 | M1 的 6:1:1 | 恢复率 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LB | 并集 | VRM-L | 7 | -1.1892% | -1.1821% | -1.1845% | -1.1877% | -1.2553% | 94.62% |
+| LB | 并集 | W1 | 7 | -1.1357% | -1.1321% | -1.1297% | -1.1345% | -1.2068% | 94.01% |
+| LB | 并集 | J3-Add | 7 | -1.8988% | -1.8881% | -1.8910% | -1.8965% | -2.0158% | 94.08% |
+| RA | 并集 | VRM-L | 5 | -0.5202% | -0.5169% | -0.5125% | -0.5189% | -0.6397% | 81.11% |
+| RA | 并集 | W1 | 5 | -0.9253% | -0.9218% | -0.9146% | -0.9235% | -0.9367% | 98.59% |
+| RA | 并集 | J3-Add | 5 | -1.1797% | -1.1749% | -1.1673% | -1.1776% | -1.4025% | 83.96% |
+
 ## 2026-12-20 · CabacModelTraining Z1　固定查找表从零训练
 
 [配置分列与全量数值](results/cabac_model_zero/README.md) · [逐点](results/cabac_model_zero/points.csv) · [来源](results/cabac_model_zero/catalog.csv)。BQMall 与 Johnny，LB_HIGH 32 帧、RA_HIGH 33 帧，QP22/27/32/37，等权。直接相对重训练 Current 计算。三组各五种权值，240 项固定路径重写后原生解码，60 条曲线全齐，无补点。下表列冻结 M1、独立训练 A、B 与合并训练 AB。静态零分对照另见明细。未测全帧。
