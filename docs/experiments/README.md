@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-20 · [DQ8-R1 编码端闭环短测，已暂停](atg_dq8_closed/README.md) · [核验结果](results/atg_dq8_closed/README.md)
+
 - 2026-12-20 · [DQ 路径保留与实际失真诊断](atg_dq_retention/README.md) · [分层结果](results/atg_dq_retention/README.md)
 
 - 2026-12-20 · [TQ4　变换量化结构与率失真优化](atg_tq4/README.md) · [局部代价、短窗与复核](results/atg_tq4/README.md)

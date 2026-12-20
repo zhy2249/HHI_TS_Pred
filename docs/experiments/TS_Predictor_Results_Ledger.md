@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-20 · DQ8-R1 原生短窗，已暂停
+
+[任务目录与实测点](results/atg_dq8_closed/README.md)。BasketballDrill、Johnny，各从 64 开始，LB_HIGH 32 帧、RA_HIGH 33 帧，计划 QP22、27、32、37。已核验 8/32 项共 258 帧，6 项暂停、18 项未启动。已配对 LB QP27 码率变化依次 −0.1578%、−0.4383%。未补点，Y/U/V 和 6:1:1 BD-rate 均未测。
+
 ## 2026-12-20 · DQ 路径保留诊断
 
 [六段输入与指纹](results/atg_dq_retention/inputs.csv) · [局部度量](results/atg_dq_retention/README.md)。重训练 Current，LB_HIGH，三帧，RaceHorsesC 160 和 FourPeople 448 各 QP27、37，BQMall 137 和 Johnny 333 各 QP32。参考码流及编码重建 6/6 与存档一致。共 22776 个已选非零亮度 TU。未新增 RD 测点，不登记 Y/U/V 及 6:1:1 BD-rate。

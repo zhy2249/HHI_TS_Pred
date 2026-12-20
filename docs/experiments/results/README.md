@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- [DQ8-R1，已核验 8 项，暂停](atg_dq8_closed/README.md)
+
 - [DQ 路径保留诊断，六段影子复核](atg_dq_retention/README.md)
 
 - [TQ4　P1 和 U1 原生三帧、局部归因与验证](atg_tq4/README.md)
