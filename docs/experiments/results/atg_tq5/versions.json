@@ -1,0 +1,16 @@
+{
+ "parent": "b08a778587c4a71c6269c165e9a1f72fbeb96f86bf0ba0f20dcc1856abe09296",
+ "packages": [
+  {
+   "name": "TQ5-HHI.zip",
+   "files": 1319,
+   "sha256": "7e9913f7e58da5f067ea564a2b1980cd4482b2f4c1006d05ae18d95229390398"
+  },
+  {
+   "name": "TQ5-source.zip",
+   "files": 346,
+   "sha256": "b827e6cb287567a62515f23d8fc8f88841c8210c3ecaa2191bc269a18252020e"
+  }
+ ],
+ "patch": "4069f2aaac8b705f0b86a1a946c3343a22edf7548fee1007c0d9940e3b6e0368"
+}

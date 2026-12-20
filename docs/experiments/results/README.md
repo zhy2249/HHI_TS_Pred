@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- [TQ5 短窗、原生闭环和计时](atg_tq5/README.md)
+
 - [CabacModelTraining Z1 两折交叉验证数据](cabac_model_cv2/README.md)
 
 - [CabacModelTraining Z1　固定查找表从零训练](cabac_model_zero/README.md)

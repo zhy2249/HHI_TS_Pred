@@ -22,6 +22,22 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-20 · TQ5 熵编码信息复用和变换域重建
+
+[全部结果和来源](results/atg_tq5/README.md) · [逐点](results/atg_tq5/all_points.csv) · [逐 QP](results/atg_tq5/qp_diagnostic.csv)。LB_HIGH，QP22、27、32、37，NumSignPred 4，步长 1。LB32 为 PartyScene 和 KristenAndSara，LB3 为 RaceHorsesC 和 FourPeople，各自等权。F3、F5 仅有 LB3 原生闭环，其他候选固定路径重写与原生解码。分量及 6:1:1 均完整，无正式全帧数据。
+
+| 窗口 | 新增机制 | 对照 | Y | U | V | 加权 |
+| --- | --- | --- | --- | --- | --- | --- |
+| LB32 | W1+F1 | W1 | -0.01694% | +0.00000% | +0.00000% | -0.01271% |
+| LB32 | J3-Add+F1 | J3-Add | -0.01692% | +0.00000% | +0.00000% | -0.01269% |
+| LB32 | J3-Add+F2 | J3-Add | -0.01613% | +0.00000% | +0.00000% | -0.01210% |
+| LB32 | J3-Add+F4 | J3-Add | -0.00942% | +0.00000% | +0.00000% | -0.00706% |
+| LB3 | J3-Add+F1 | J3-Add | -0.13208% | +0.00000% | +0.00000% | -0.09906% |
+| LB3 | J3-Add+F3 | J3-Add | -0.33877% | +0.10803% | -0.34206% | -0.28333% |
+| LB3 | J3-Add+F5 | J3-Add | -0.31831% | +0.10774% | -0.50678% | -0.28861% |
+| LB3 | J3-Add+F3 | J3-Add+F5 | -0.02039% | +0.00006% | +0.16765% | +0.00567% |
+| LB3 | J3-Add+F2 | J3-Add | -0.12452% | +0.00000% | +0.00000% | -0.09339% |
+
 ## 2026-12-20 · CabacModelTraining Z1 两折交叉验证
 
 [数据索引](results/cabac_model_cv2/README.md) · [留出逐片](results/cabac_model_cv2/union.csv) · [逐点及来源](results/cabac_model_cv2/held_points.csv)。重训练 Current。LB_HIGH 七片 32 帧，RA_HIGH 四条 C 加 Johnny 共五片 33 帧。四 QP，固定决策整数重写、原生解码，留出 144 点，完整无补点。各配置片名等权，未测全帧。

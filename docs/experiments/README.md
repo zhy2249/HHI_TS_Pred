@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-20 · [TQ5 熵编码信息复用和变换域重建](atg_tq5/README.md) · [数据和计时](results/atg_tq5/README.md)
+
 - 2026-12-20 · [CabacModelTraining Z1 两折交叉验证](cabac_model_cv2/README.md) · [留出并集](results/cabac_model_cv2/README.md)
 
 - 2026-12-20 · [CabacModelTraining Z1　固定查找表从零训练](cabac_model_zero/README.md) · [独立训练与合并对照](results/cabac_model_zero/README.md)

@@ -1,0 +1,22 @@
+window,model,ref,source,frames,points,titles,start,kind,status
+LB32,W1,Current,points.csv,32,8,PartyScene+KristenAndSara,320+448,"fixed decisions, native output",complete
+LB32,J3-Add,Current,points.csv,32,8,PartyScene+KristenAndSara,320+448,"fixed decisions, native output",complete
+LB32,W1+F1,W1,points.csv,32,8,PartyScene+KristenAndSara,320+448,"fixed decisions, native output",complete
+LB32,J3-Add+F1,J3-Add,points.csv,32,8,PartyScene+KristenAndSara,320+448,"fixed decisions, native output",complete
+LB32,J3-Add+F2,J3-Add,points.csv,32,8,PartyScene+KristenAndSara,320+448,"fixed decisions, native output",complete
+LB32,J3-Add+F1,J3-Add+F2,points.csv,32,8,PartyScene+KristenAndSara,320+448,"fixed decisions, native output",complete
+LB32,W1+F1,Current,points.csv,32,8,PartyScene+KristenAndSara,320+448,"fixed decisions, native output",complete
+LB32,J3-Add+F1,Current,points.csv,32,8,PartyScene+KristenAndSara,320+448,"fixed decisions, native output",complete
+LB32,J3-Add+F4,J3-Add,F4_points.csv,32,8,PartyScene+KristenAndSara,320+448,"fixed decisions, native output",complete
+LB32,J3-Add+F4,Current,F4_points.csv,32,8,PartyScene+KristenAndSara,320+448,"fixed decisions, native output",complete
+LB3,J3-Add,Current,short_points.csv,3,8,RaceHorsesC+FourPeople,160+448,"fixed decisions, native output",complete
+LB3,J3-Add+F1,J3-Add,short_points.csv,3,8,RaceHorsesC+FourPeople,160+448,"fixed decisions, native output",complete
+LB3,J3-Add+F3,J3-Add,short_points.csv,3,8,RaceHorsesC+FourPeople,160+448,native feedback,complete
+LB3,J3-Add+F3,J3-Add+F1,short_points.csv,3,8,RaceHorsesC+FourPeople,160+448,native feedback,complete
+LB3,J3-Add+F3,Current,short_points.csv,3,8,RaceHorsesC+FourPeople,160+448,native feedback,complete
+LB3,J3-Add+F5,J3-Add,ablation_points.csv,3,8,RaceHorsesC+FourPeople,160+448,native feedback,complete
+LB3,J3-Add+F3,J3-Add+F5,ablation_points.csv,3,8,RaceHorsesC+FourPeople,160+448,native feedback,complete
+LB3,J3-Add+F2,J3-Add,ablation_points.csv,3,8,RaceHorsesC+FourPeople,160+448,"fixed decisions, native output",complete
+LB3,J3-Add+F1,J3-Add+F2,ablation_points.csv,3,8,RaceHorsesC+FourPeople,160+448,"fixed decisions, native output",complete
+LB3,J3-Add+F5,J3-Add+F2,ablation_points.csv,3,8,RaceHorsesC+FourPeople,160+448,native feedback,complete
+LB3,J3-Add+F5,Current,ablation_points.csv,3,8,RaceHorsesC+FourPeople,160+448,native feedback,complete
