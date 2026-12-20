@@ -1,0 +1,19 @@
+{
+ "archives": [
+  {
+   "name": "TQ6-HHI.zip",
+   "files": 1319,
+   "sha256": "b5c881c6af21dc6c0a32503cb6992e9af7e889a4fe947804700be6f44458499a"
+  },
+  {
+   "name": "TQ6-source.zip",
+   "files": 346,
+   "sha256": "c04853521d6228b75d20220235c3da62725984c0ff9e9366a52c2001dfab6f9a"
+  }
+ ],
+ "patch": "76e7b0a774184819d437d56210dbc6b4ea1e2698a87a738bad5303092b9e7448",
+ "parent": "baf69827463d3a7af1639ca95c549253a18daa3afe1318b252698bad6f384113",
+ "host": "7e9913f7e58da5f067ea564a2b1980cd4482b2f4c1006d05ae18d95229390398",
+ "goal": "d9fef3b88ce6b55038227f7e647ce39d6a2d47f04266780d6a9da8190a373b8b",
+ "lock": "fa30e6c0e96899587141c24f31ebcd18e9238acd153958f0dd23af974baa01b2"
+}

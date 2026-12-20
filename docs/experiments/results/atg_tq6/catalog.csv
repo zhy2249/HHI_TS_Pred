@@ -1,0 +1,16 @@
+channel,start,frames,titles,qp,ref,model,n,source,points,status
+LB_HIGH,160 / 448,3,RaceHorsesC / FourPeople,22 27 32 37,Current,F5,8,signals.csv,tq6_points.csv,complete
+LB_HIGH,160 / 448,3,RaceHorsesC / FourPeople,22 27 32 37,Current,F3,8,signals.csv,tq6_points.csv,complete
+LB_HIGH,160 / 448,3,RaceHorsesC / FourPeople,22 27 32 37,Current,S1,8,signals.csv,tq6_points.csv,complete
+LB_HIGH,160 / 448,3,RaceHorsesC / FourPeople,22 27 32 37,Current,S2,8,signals.csv,tq6_points.csv,complete
+LB_HIGH,160 / 448,3,RaceHorsesC / FourPeople,22 27 32 37,S2,S1,8,signals.csv,tq6_points.csv,complete
+LB_HIGH,160 / 448,3,RaceHorsesC / FourPeople,22 27 32 37,F5,S1,8,signals.csv,tq6_points.csv,complete
+LB_HIGH,160 / 448,3,RaceHorsesC / FourPeople,22 27 32 37,F5,S2,8,signals.csv,tq6_points.csv,complete
+LB_HIGH,160 / 448,3,RaceHorsesC / FourPeople,22 27 32 37,F3,S1,8,signals.csv,tq6_points.csv,complete
+LB_HIGH,160 / 448,3,RaceHorsesC / FourPeople,22 27 32 37,Current,J3,8,signals.csv,tq6_points.csv,complete
+LB_HIGH,160 / 448,3,RaceHorsesC / FourPeople,22 27 32 37,Current,J3-S1,8,signals.csv,tq6_points.csv,complete
+LB_HIGH,160 / 448,3,RaceHorsesC / FourPeople,22 27 32 37,J3,J3-S1,8,signals.csv,tq6_points.csv,complete
+LB_HIGH,137 / 333,3,BQMall / Johnny,32,Current,S1,2,transfer.csv,transfer.csv,single QP only
+LB_HIGH,137 / 333,3,BQMall / Johnny,32,Current,S2,2,transfer.csv,transfer.csv,single QP only
+LB_HIGH,160 / 448,3,RaceHorsesC / FourPeople,22 27 32 37,guide 2,guide 1 on S1,8,paired_points.csv,paired_conditional.csv,fixed path output diagnostic
+LB_HIGH,160 / 448,3,RaceHorsesC / FourPeople,22 27 32 37,guide 2,guide 1 on S2,8,paired_points.csv,paired_conditional.csv,fixed path output diagnostic
