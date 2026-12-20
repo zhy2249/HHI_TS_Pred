@@ -1,0 +1,17 @@
+{
+ "settings": {
+  "1": "upper",
+  "2": "upper",
+  "3": "upper"
+ },
+ "solver": [
+  2,
+  180,
+  6,
+  1
+ ],
+ "plan": "1c5b5d30351a6ed68aac7e220d36eedc47c70f6a88cbd0c363df8da9d0407166",
+ "development": "34998cfd4476e7cf9b6a1a2541be8dabfa3c7ad065ddb497c79c139d3c10f3b3",
+ "scope": "427b652ee070543cffa5dff33edf8b16f120c0891750c5ac5c44559c04d913bb",
+ "timestamp": 1797753468.3582253
+}

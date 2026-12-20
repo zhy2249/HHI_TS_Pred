@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-20 · [CabacModelTraining Z1　固定查找表从零训练](cabac_model_zero/README.md) · [独立训练与合并对照](results/cabac_model_zero/README.md)
+
 - 2026-12-20 · [CabacModelTraining 训练程序与模型导出](cabac_model_training/README.md) · [核对记录](results/cabac_model_training/README.md)
 
 - 2026-12-20 · [E10-M1 组 1、3 混合训练](atg_e10_mixed/README.md) · [短窗和原工作簿](results/atg_e10_mixed/README.md)

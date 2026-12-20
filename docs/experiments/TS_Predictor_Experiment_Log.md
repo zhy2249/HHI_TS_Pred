@@ -8,6 +8,10 @@
 
 
 
+## 2026-12-20 · CabacModelTraining Z1　固定查找表从零训练
+
+[训练、结论与交接](cabac_model_zero/README.md) · [逐点与校验](results/cabac_model_zero/README.md)。固定 791 张表，从各路径静态零分开始。两套分片名训练集的六项综合恢复率为 85.64%～90.79%，只有一项超过 90%。合并训练为 98.98%、96.52%、94.85%。原表继续作为默认版本。三组从零训练在改变旧权值和清单顺序后均能重现。没有启动全帧实验。
+
 ## 2026-12-20 · CabacModelTraining 第一版
 
 [实现与交接](cabac_model_training/README.md) · [验证记录](results/cabac_model_training/README.md)。使用独立采集程序、统一整数权值格式和完整重放验收，覆盖 W1 校准反馈。三组小样本均有训练与验证分离后的回退，交付仍保留冻结 M1。旧包不变。

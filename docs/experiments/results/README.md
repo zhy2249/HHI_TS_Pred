@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- [CabacModelTraining Z1　固定查找表从零训练](cabac_model_zero/README.md)
+
 - [CabacModelTraining 三组导出、回编和计时数据](cabac_model_training/README.md)
 
 - [E10-M1 四点短窗和原版三个工作簿](atg_e10_mixed/README.md)
