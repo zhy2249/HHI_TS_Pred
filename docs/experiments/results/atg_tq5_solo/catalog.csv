@@ -1,0 +1,4 @@
+method,ref,config,n,qp,sequence,start,data_source,mode,tag,points,source_commit,modeled,status
+Current,retrained Current,LB_HIGH,3,22/27/32/37,RaceHorsesC / FourPeople,160 / 448,signals.csv,0/0,Current,8,c94f0a0,original native,complete
+F3,retrained Current,LB_HIGH,3,22/27/32/37,RaceHorsesC / FourPeople,160 / 448,signals.csv,0/3,D603,8,c94f0a0,Current integer rewrite on feedback path + native decode,complete
+F5,retrained Current,LB_HIGH,3,22/27/32/37,RaceHorsesC / FourPeople,160 / 448,signals.csv,0/5,D605,8,c94f0a0,Current integer rewrite on feedback path + native decode,complete

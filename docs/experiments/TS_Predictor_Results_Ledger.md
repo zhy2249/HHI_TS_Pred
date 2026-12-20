@@ -22,6 +22,16 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-20 · TQ5 独立 F3 和 F5
+
+[来源与核验](results/atg_tq5_solo/README.md) · [逐点](results/atg_tq5_solo/solo_points.csv)。重训练 Current，LB_HIGH，RaceHorsesC 160、FourPeople 448 各 3 帧，四 QP 完整，无补点。16 项整数重写加独立解码，其中 QP37 的 4 项另有原生复编。未测时间。
+
+| 方案 | 对照 | RaceHorsesC | FourPeople | Y | U | V | 6:1:1 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| F3 | Current | -0.33632% | -0.21176% | -0.32868% | +0.11286% | -0.33313% | -0.27404% |
+| F5 | Current | -0.34171% | -0.20256% | -0.30125% | +0.12071% | -0.49032% | -0.27214% |
+| F3 | F5 | +0.00585% | -0.00920% | -0.02756% | -0.00796% | +0.15987% | -0.00168% |
+
 ## 2026-12-20 · TQ5 熵编码信息复用和变换域重建
 
 [全部结果和来源](results/atg_tq5/README.md) · [逐点](results/atg_tq5/all_points.csv) · [逐 QP](results/atg_tq5/qp_diagnostic.csv)。LB_HIGH，QP22、27、32、37，NumSignPred 4，步长 1。LB32 为 PartyScene 和 KristenAndSara，LB3 为 RaceHorsesC 和 FourPeople，各自等权。F3、F5 仅有 LB3 原生闭环，其他候选固定路径重写与原生解码。分量及 6:1:1 均完整，无正式全帧数据。
