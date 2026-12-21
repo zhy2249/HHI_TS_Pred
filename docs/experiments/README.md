@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-21 · [SIR-B 共享状态、区间选择与稳定收益条件](atg_sir_b/README.md) · 理论推导，无新增实验
+
 - 2026-12-21 · [SIR-A 共享信息的时序、计算与改选价值](atg_sir_shared/README.md) · [离线分析数据](results/atg_sir_shared/README.md)
 
 - 2026-12-21 · [TQ6-PD 预测分歧驱动的自适应变换空间](atg_tq6_pd/README.md) · [只读观测和代理代价](results/atg_tq6_pd/README.md)
