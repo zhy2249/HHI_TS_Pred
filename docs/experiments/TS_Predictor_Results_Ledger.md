@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-21 · TQ8 可恢复表示与联合量化
+
+[分析清单](results/atg_tq8/catalog.csv) · [逐点口径](results/atg_tq8/points.csv) · [材料索引](results/atg_tq8/README.md)。重训练 Current 既有数据，LB_HIGH 三帧 6 点、32 帧 21 点，RA_HIGH 33 帧 5 点。U 和 H 复用上述短窗。只有数学与局部等效诊断，未新增实际编解码、分量曲线、6∶1∶1 BD-rate 或时间数据，无补点。
+
 ## 2026-12-21 · TQ7 量化字分层与条件反量化
 
 [清单和来源](results/atg_tq7/README.md) · [原分辨率逐点](results/atg_tq7/fullres_points.csv) · [中心裁剪逐点](results/atg_tq7/pilot_points.csv)。重训练 Current 为对照。LB_HIGH，RaceHorsesC 从 160、FourPeople 从 448 各连续三帧，QP22、27、32、37，NumSignPred 4。两序列等权，均无补点。

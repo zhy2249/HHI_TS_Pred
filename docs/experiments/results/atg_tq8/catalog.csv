@@ -1,0 +1,8 @@
+model,config,anchors,base,inputs,results,status
+Q-main,LB_HIGH,4,retrained Current,inputs_q.csv,layers.csv,stored DQ candidate prices
+Q-extra,LB_HIGH,2,retrained Current,inputs_q.csv,layers.csv,stored DQ candidate prices
+U-subset,LB_HIGH,4,retrained Current,inputs_q.csv,grid_rules.csv,first picture only; overlaps Q-main
+H-subset,LB_HIGH,2,retrained Current,inputs_q.csv,twin_rules.csv,overlaps Q-extra
+P2 P4 B2,LB_HIGH,6,retrained Current,short_pairs.csv,phase_all.csv,fixed terminal model; Q windows
+P2 P4 B2,LB_HIGH,21,retrained Current,long_pairs.csv,long_envelope.csv,32 frames; DCT-II proxy
+P2 P4 B2,RA_HIGH,5,retrained Current,long_pairs.csv,long_envelope.csv,33 frames; DCT-II proxy
