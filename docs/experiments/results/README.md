@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- [SIR-A 共享状态的查询计数、对数损失和等效价格](atg_sir_shared/README.md)
+
 - [TQ6-PD 已有码流诊断与方向选择价格](atg_tq6_pd/README.md)
 
 - [TQ6 共享表示、原生短窗与条件曲线](atg_tq6/README.md)

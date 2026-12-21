@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-21 · SIR-A 共享信息表示
+
+[归档来源](results/atg_sir_shared/catalog.csv) · [明细与口径](results/atg_sir_shared/README.md)。离线复核旧的 9 条重训练 Current 记录，LB_HIGH 六条 3 帧、两条 32 帧及 RA_HIGH 一条 33 帧，合计 115 帧。仅有操作计数、对数损失和代理代价。未重新编解码，未产生候选码率、分量 PSNR、BD-rate 或计时结果，未补点。
+
 ## 2026-12-21 · TQ6-PD 预测分歧驱动的自适应变换
 
 [诊断清单](results/atg_tq6_pd/catalog.csv) · [代理结果](results/atg_tq6_pd/README.md)。只读重训练 Current，LB_HIGH 六条 3 帧及两条 32 帧、RA_HIGH 一条 33 帧，合计 115 帧。逐帧 MD5 和重建指纹通过。没有候选实际码率、分量 PSNR、BD-rate 或计时，不增加正式曲线，不补点。
