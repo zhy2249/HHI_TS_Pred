@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-21 · TQ9　四状态 DQ、整数格点与旧入口价格
+
+[分析目录](results/atg_tq9/catalog.csv) · [逐点信息](results/atg_tq9/points.csv) · [原候选局部代价](results/atg_tq9/p8.csv) · [数据指纹](results/atg_tq9/sources.csv)。重训练 Current 已有数值记录，LB_HIGH 三帧六点、32 帧二十一点，RA_HIGH 33 帧五点。旧候选仅对应三帧六点，普通变换及宽覆盖样本嵌套。无新原生结果、分量与 6∶1∶1 BD-rate 或耗时，无补点。
+
 ## 2026-12-21 · TQ8 可恢复表示与联合量化
 
 [分析清单](results/atg_tq8/catalog.csv) · [逐点口径](results/atg_tq8/points.csv) · [材料索引](results/atg_tq8/README.md)。重训练 Current 既有数据，LB_HIGH 三帧 6 点、32 帧 21 点，RA_HIGH 33 帧 5 点。U 和 H 复用上述短窗。只有数学与局部等效诊断，未新增实际编解码、分量曲线、6∶1∶1 BD-rate 或时间数据，无补点。

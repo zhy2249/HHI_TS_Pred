@@ -1,0 +1,7 @@
+model,base,config,count,frames,scope,details,state
+A B G,Current 6d0082bf,LB_HIGH,6,3,Q,points.csv,offline only
+A B G,Current 6d0082bf,LB_HIGH,21,32,L,points.csv,offline only
+A B G,Current 6d0082bf,RA_HIGH,5,33,L,points.csv,offline only
+A B G,Current 6d0082bf,LB_HIGH,21,32,L both projections,wide.csv,offline only
+A B G,Current 6d0082bf,RA_HIGH,5,33,L both projections,wide.csv,offline only
+P8,Current 6d0082bf,LB_HIGH,6,3,Q historical host alternatives,p8.csv,offline only
