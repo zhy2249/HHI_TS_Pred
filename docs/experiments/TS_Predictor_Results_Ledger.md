@@ -22,6 +22,18 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-21 · TQ7 量化字分层与条件反量化
+
+[清单和来源](results/atg_tq7/README.md) · [原分辨率逐点](results/atg_tq7/fullres_points.csv) · [中心裁剪逐点](results/atg_tq7/pilot_points.csv)。重训练 Current 为对照。LB_HIGH，RaceHorsesC 从 160、FourPeople 从 448 各连续三帧，QP22、27、32、37，NumSignPred 4。两序列等权，均无补点。
+
+| 模式 | 分辨率 | 点数 | Y % | U % | V % | 6:1:1 % |
+|---|---|---:|---:|---:|---:|---:|
+| C2 | 原始 | 8/8 | +0.02620 | +0.02491 | −0.43889 | −0.03210 |
+| C2 | 中心 128×128 | 8/8 | +0.34384 | −0.75693 | −0.75870 | +0.06842 |
+| N1 | 中心 128×128 | 8/8 | +0.09709 | +2.88411 | −1.78265 | +0.21050 |
+
+N1 无完整原分辨率原生曲线。32 帧 LB 和 33 帧 RA 为既有码流的固定路径分析，单列，不作候选 BD-rate。无全帧结果。
+
 ## 2026-12-21 · SIR-A 共享信息表示
 
 [归档来源](results/atg_sir_shared/catalog.csv) · [明细与口径](results/atg_sir_shared/README.md)。离线复核旧的 9 条重训练 Current 记录，LB_HIGH 六条 3 帧、两条 32 帧及 RA_HIGH 一条 33 帧，合计 115 帧。仅有操作计数、对数损失和代理代价。未重新编解码，未产生候选码率、分量 PSNR、BD-rate 或计时结果，未补点。

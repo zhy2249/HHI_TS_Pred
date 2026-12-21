@@ -1,0 +1,10 @@
+scope,channel,method,baseline,titles,start,qp,n,measured,file,status
+fullres,LB_HIGH,C2,retrained Current,RaceHorsesC / FourPeople,160 / 448,22 27 32 37,3,8,fullres_points.csv,native full resolution 832x480 and 1280x720
+pilot,LB_HIGH,N1,retrained Current,RaceHorsesC / FourPeople,160 / 448,22 27 32 37,3,8,pilot_points.csv,independent center 128x128
+pilot,LB_HIGH,C2,retrained Current,RaceHorsesC / FourPeople,160 / 448,22 27 32 37,3,8,pilot_points.csv,independent center 128x128
+LB32,LB_HIGH,N1,retrained Current,FourPeople / RaceHorsesC,96 / 32,22 27 32 37,32,8,net_long.csv,fixed q and reference; not BD-rate
+RA33,RA_HIGH,N1,retrained Current,RaceHorsesC,128,32,33,1,net_long.csv,fixed q and reference; not BD-rate
+LB32,LB_HIGH,C2,retrained Current,FourPeople / RaceHorsesC,96 / 32,22 27 32 37,32,8,proxyC2.csv,fixed q and reference; not BD-rate
+RA33,RA_HIGH,C2,retrained Current,RaceHorsesC,128,32,33,1,proxyC2.csv,fixed q and reference; not BD-rate
+shadow,LB_HIGH,N1,retrained Current,RaceHorsesC,160,37,3,1,shadow_bills.csv,"real search, frozen choice; local J"
+smoke,LB_HIGH,N1 and macro 0,retrained Current,BQMall,137,32,3,1,smoke.csv,256x128 functional test

@@ -1,0 +1,20 @@
+{
+ "archives": [
+  {
+   "name": "TQ7-C2-source.zip",
+   "files": 371,
+   "bytes": 20897464,
+   "sha256": "5846b9e4419a4e1c1ece1ce4c7db08518c7f16df58cadeb3b540156effe0df30"
+  },
+  {
+   "name": "TQ7-C2-HHI.zip",
+   "files": 1356,
+   "bytes": 25432068,
+   "sha256": "91d0014733ead8e83096933847f996bb510b426a9f1fc692901a3c4fbebc310e"
+  }
+ ],
+ "original": "6d0082bf83a83b4e286d80cffacb7cd1a6adaa93",
+ "patch": "30e666117109503ee451bbab4919b565248141540a4f3f2fce2e3597de0689b8",
+ "goal": "8a8d3098c87f63d80a48776e3e7c084adc6774af517c81719ca6a8095fbfed01",
+ "lock": "3bca0ed81a826fc2181a2b7bb4e68267498ea35a53efba33d94b407b05466be1"
+}

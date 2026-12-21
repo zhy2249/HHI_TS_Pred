@@ -1,0 +1,17 @@
+key,mode,bits,vcl,sps,pps,aps,rest,sei,dvcl,dsps,dpps,daps,drest,dsei
+lowdelay_RaceHorsesC_s160_f3_q22,Current,632168,627872,1160,160,2976,0,1392,0,0,0,0,0,0
+lowdelay_RaceHorsesC_s160_f3_q22,C2,632608,628848,1184,160,2416,0,1392,976,24,0,-560,0,0
+lowdelay_FourPeople_s448_f3_q22,Current,487456,484336,1168,168,1784,0,1392,0,0,0,0,0,0
+lowdelay_FourPeople_s448_f3_q22,C2,487432,484272,1192,168,1800,0,1392,-64,24,0,16,0,0
+lowdelay_RaceHorsesC_s160_f3_q27,Current,310648,307888,1192,160,1408,0,1392,0,0,0,0,0,0
+lowdelay_RaceHorsesC_s160_f3_q27,C2,310464,307688,1216,160,1400,0,1392,-200,24,0,-8,0,0
+lowdelay_FourPeople_s448_f3_q27,Current,299912,296872,1192,160,1688,0,1392,0,0,0,0,0,0
+lowdelay_FourPeople_s448_f3_q27,C2,299672,296616,1216,160,1680,0,1392,-256,24,0,-8,0,0
+lowdelay_RaceHorsesC_s160_f3_q32,Current,156408,153712,1192,160,1344,0,1392,0,0,0,0,0,0
+lowdelay_RaceHorsesC_s160_f3_q32,C2,156144,153424,1216,160,1344,0,1392,-288,24,0,0,0,0
+lowdelay_FourPeople_s448_f3_q32,Current,185256,182200,1192,168,1696,0,1392,0,0,0,0,0,0
+lowdelay_FourPeople_s448_f3_q32,C2,185264,182184,1216,168,1696,0,1392,-16,24,0,0,0,0
+lowdelay_RaceHorsesC_s160_f3_q37,Current,78144,76280,1192,160,512,0,1392,0,0,0,0,0,0
+lowdelay_RaceHorsesC_s160_f3_q37,C2,78344,76160,1216,160,808,0,1392,-120,24,0,296,0,0
+lowdelay_FourPeople_s448_f3_q37,Current,115144,113264,1192,168,520,0,1392,0,0,0,0,0,0
+lowdelay_FourPeople_s448_f3_q37,C2,115120,113216,1216,168,520,0,1392,-48,24,0,0,0,0
