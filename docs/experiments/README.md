@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-21 · [TQ6-PD 预测分歧驱动的自适应变换空间](atg_tq6_pd/README.md) · [只读观测和代理代价](results/atg_tq6_pd/README.md)
+
 - 2026-12-20 · [TQ6 共享信息表示与跨模块重建](atg_tq6/README.md) · [短窗结果及双路径交叉核验](results/atg_tq6/README.md)
 
 - 2026-12-20 · [TQ5 仅用 Current 的 F3 和 F5](atg_tq5_solo/README.md) · [四点结果](results/atg_tq5_solo/README.md)
