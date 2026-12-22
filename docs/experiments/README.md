@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-22 · [TQ10 可恢复自由度与低频变换基](atg_tq10/README.md) · [逐点与共享表边界](results/atg_tq10/README.md)
+
 - 2026-12-21 · [TQ9 依赖量化的候选、状态与重建集合](atg_tq9/README.md) · [数学验证及逐点结果](results/atg_tq9/README.md)
 
 - 2026-12-21 · [TQ8 可恢复的变换与联合量化](atg_tq8/README.md) · [数学模型及历史记录分析](results/atg_tq8/README.md)

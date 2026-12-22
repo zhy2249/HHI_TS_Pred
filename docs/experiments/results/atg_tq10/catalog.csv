@@ -1,0 +1,9 @@
+model,comparison,cfg,points,frames,kind,source,detail
+X2,Current geometry,LB_HIGH,21,32,primary offline,cases.csv,window.csv
+X1 X3 Xfree Xbroad,Current geometry,LB_HIGH,21,32,comparisons,cases.csv,points.csv
+Givens bank,Current geometry,LB_HIGH,21,32,finite hindsight bound,cases.csv,exact_bound.csv
+collective,Current geometry,LB_HIGH,21,32,joint tags,cases.csv,pooled.csv
+X2,Current geometry,RA_HIGH,5,33,primary offline,cases.csv,window.csv
+X1 X3 Xfree Xbroad,Current geometry,RA_HIGH,5,33,comparisons,cases.csv,points.csv
+Givens bank,Current geometry,RA_HIGH,5,33,finite hindsight bound,cases.csv,exact_bound.csv
+collective,Current geometry,RA_HIGH,5,33,joint tags,cases.csv,pooled.csv
