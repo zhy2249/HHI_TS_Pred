@@ -1,0 +1,6 @@
+anchor,cfg,frames,scope,points,status,table
+Current 6d0082bf,LB_HIGH,3,Q archived candidate paths,6,"offline, no new bitstream PSNR BD-rate or timing",entrance.csv
+Current 6d0082bf,LB_HIGH,3,"W matched scale candidates, prefilter",4,"offline, no new bitstream PSNR BD-rate or timing",raw.csv
+Current 6d0082bf,LB_HIGH,1 of 3,"J seven reconstructions, common price",4,"offline, no new bitstream PSNR BD-rate or timing",selector.csv
+Current 6d0082bf,LB_HIGH,32,L projections,21,"offline, no new bitstream PSNR BD-rate or timing",price_points.csv
+Current 6d0082bf,RA_HIGH,33,L projections,5,"offline, no new bitstream PSNR BD-rate or timing",price_points.csv
