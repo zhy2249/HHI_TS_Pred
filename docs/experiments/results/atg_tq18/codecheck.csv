@@ -1,0 +1,3 @@
+mode,parities,summaries,trials,valid,newBasis,bankBytes,edgeBytes,colBytes,prefixBytes,poolBytes,summaryBytes,matricesBytes
+TQ18-B0,524286,56992,398944,136320,0,385128,16,304,8,8232,16,0
+TQ18-D0,524286,56992,398944,136320,3108,385128,16,304,8,8232,16,11552

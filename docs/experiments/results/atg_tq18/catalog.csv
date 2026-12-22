@@ -1,0 +1,19 @@
+cfg,seq,mode,ref,source,verification,qp,frames_per_QP,verified,imputed,status,table
+AI_HIGH,RaceHorsesC,Current,retrained_6d0082bf,TQ18/run/Current/AI_RaceHorsesC_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,4,4,0,measured,points.csv
+AI_HIGH,RaceHorsesC,B0,Current,TQ18/run/B0/AI_RaceHorsesC_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,4,4,0,measured,points.csv
+AI_HIGH,RaceHorsesC,D0,Current,TQ18/run/D0/AI_RaceHorsesC_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,4,4,0,measured,points.csv
+AI_HIGH,FourPeople,Current,retrained_6d0082bf,TQ18/run/Current/AI_FourPeople_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,4,4,0,measured,points.csv
+AI_HIGH,FourPeople,B0,Current,TQ18/run/B0/AI_FourPeople_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,4,4,0,measured,points.csv
+AI_HIGH,FourPeople,D0,Current,TQ18/run/D0/AI_FourPeople_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,4,4,0,measured,points.csv
+LB_HIGH,RaceHorsesC,Current,retrained_6d0082bf,TQ18/run/Current/LB_RaceHorsesC_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,32,0,0,pending,
+LB_HIGH,RaceHorsesC,B0,Current,TQ18/run/B0/LB_RaceHorsesC_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,32,0,0,pending,
+LB_HIGH,RaceHorsesC,D0,Current,TQ18/run/D0/LB_RaceHorsesC_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,32,0,0,pending,
+LB_HIGH,FourPeople,Current,retrained_6d0082bf,TQ18/run/Current/LB_FourPeople_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,32,0,0,pending,
+LB_HIGH,FourPeople,B0,Current,TQ18/run/B0/LB_FourPeople_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,32,0,0,pending,
+LB_HIGH,FourPeople,D0,Current,TQ18/run/D0/LB_FourPeople_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,32,0,0,pending,
+RA_HIGH,RaceHorsesC,Current,retrained_6d0082bf,TQ18/run/Current/RA_RaceHorsesC_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,33,0,0,pending,
+RA_HIGH,RaceHorsesC,B0,Current,TQ18/run/B0/RA_RaceHorsesC_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,33,0,0,pending,
+RA_HIGH,RaceHorsesC,D0,Current,TQ18/run/D0/RA_RaceHorsesC_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,33,0,0,pending,
+RA_HIGH,FourPeople,Current,retrained_6d0082bf,TQ18/run/Current/RA_FourPeople_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,33,0,0,pending,
+RA_HIGH,FourPeople,B0,Current,TQ18/run/B0/RA_FourPeople_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,33,0,0,pending,
+RA_HIGH,FourPeople,D0,Current,TQ18/run/D0/RA_FourPeople_q{QP}/enc.log,dec.log + ok.json,22 27 32 37,33,0,0,pending,

@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- [TQ18　Current、B0、D0 原生四点与重建检查](atg_tq18/README.md)
+
 - [TQ17 原编号、单 TU 隐式传递与变换基选择](atg_tq17/README.md)
 
 - [TQ16 显式 MTS 替代、地址竞争与候选算量](atg_tq16/README.md)

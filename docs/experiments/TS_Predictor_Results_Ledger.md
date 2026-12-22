@@ -22,6 +22,16 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-22 · TQ18　依赖量化路径隐式传递变换索引与条件换基
+
+[目录](results/atg_tq18/catalog.csv) · [逐序列](results/atg_tq18/curves.csv) · [逐 QP](results/atg_tq18/pairs.csv) · [分量与来源](results/atg_tq18/README.md)。重训练 Current，RaceHorsesC、FourPeople，QP 22/27/32/37。AI_HIGH 4 帧，LB_HIGH 32 帧，RA_HIGH 33 帧。24/72 个原生点，96 个逐帧核验，无补点。本次先登记 AI。LB 与 RA 已启动，尚无四点结论。解码计时待主编码结束后单列。下列每行按两片等权。没有正式全帧结果。
+
+| 配置 | 方法 | 对照 | Y% | U% | V% | 6∶1∶1% |
+|---|---|---|---|---|---|---|
+| AI | B0 | Current | -0.1050 | -0.2698 | -0.4126 | -0.1640 |
+| AI | D0 | Current | -0.1168 | -0.1006 | -0.1137 | -0.1144 |
+| AI | D0 | B0 | -0.0117 | +0.1743 | +0.2994 | +0.0504 |
+
 ## 2026-12-22 · TQ17　单个 TU 内的变换基隐式选择
 
 [范围](results/atg_tq17/catalog.csv) · [逐点](results/atg_tq17/report.csv) · [旧价](results/atg_tq17/qbound.csv)。重训练 Current，六个 LB_HIGH 三帧旧窗口，21 个 LB_HIGH 32 帧及 5 个 RA_HIGH 33 帧历史窗口。I 帧分组为既有窗口内的诊断。无独立 AI 点，无新增原生码量、分量 PSNR、Y/U/V 或 6∶1∶1 BD-rate、整机时间或补点。
