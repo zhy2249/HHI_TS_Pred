@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-22 · [TQ14 同一后继状态下的联合支撑量化](atg_tq14/README.md) · [旧池估价与新表示](results/atg_tq14/README.md)
+
 - 2026-12-22 · [TQ13 单 TU 内隐式传递与 DQ 重建集合](atg_tq13/README.md) · [旧候选定价与核查](results/atg_tq13/README.md)
 
 - 2026-12-22 · [TQ12 固定概率下的跨变换块符号隐式传递](atg_tq12/README.md) · [候选实价与长窗位置](results/atg_tq12/README.md)

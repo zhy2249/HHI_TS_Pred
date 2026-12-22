@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-22 · TQ14　同出口的支撑与幅值联合选择
+
+[目录](results/atg_tq14/catalog.csv) · [旧价格](results/atg_tq14/priced.csv) · [新表示](results/atg_tq14/mainPoints.csv) · [误差投影](results/atg_tq14/rescore.csv)。原始重训练 Current，复用 LB_HIGH 六个三帧点及其中四点尺度记录、LB_HIGH 21 个 32 帧与 RA_HIGH 五个 33 帧历史窗口。仅数学与旧数据核验，无新增实际码流、分量 PSNR、分量及 6∶1∶1 BD-rate、时间或补点。
+
 ## 2026-12-22 · TQ13　单 TU 内隐式传递与 DQ 重建集合
 
 [目录](results/atg_tq13/catalog.csv) · [W 价格](results/atg_tq13/raw.csv) · [J 选择器](results/atg_tq13/selector.csv) · [代理逐点](results/atg_tq13/price_points.csv)。重训练 Current，沿用六个 LB_HIGH 三帧点，其中四点有滤波前候选及首帧配对价格。另有 LB_HIGH 21 个 32 帧、RA_HIGH 五个 33 帧旧窗口。仅使用历史数值，无新增码流、分量 PSNR、分量及 6∶1∶1 BD-rate、时间或补点。
