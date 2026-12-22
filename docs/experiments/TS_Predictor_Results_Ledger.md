@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-22 · TQ17　单个 TU 内的变换基隐式选择
+
+[范围](results/atg_tq17/catalog.csv) · [逐点](results/atg_tq17/report.csv) · [旧价](results/atg_tq17/qbound.csv)。重训练 Current，六个 LB_HIGH 三帧旧窗口，21 个 LB_HIGH 32 帧及 5 个 RA_HIGH 33 帧历史窗口。I 帧分组为既有窗口内的诊断。无独立 AI 点，无新增原生码量、分量 PSNR、Y/U/V 或 6∶1∶1 BD-rate、整机时间或补点。
+
 ## 2026-12-22 · TQ16　显式 MTS 与联合变换基
 
 [覆盖](results/atg_tq16/catalog.csv) · [来源](results/atg_tq16/inputs.csv) · [逐窗离线数值](results/atg_tq16/comparison.csv)。原重训练 Current，复用 LB_HIGH 21 个 32 帧和 RA_HIGH 5 个 33 帧窗口。数学重选与误差复核，无新增实际码点、分量 PSNR、Y/U/V 或 6∶1∶1 BD-rate、整机时间与补点。

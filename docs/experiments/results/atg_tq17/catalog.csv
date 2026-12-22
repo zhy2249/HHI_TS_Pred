@@ -1,0 +1,8 @@
+anchor,cfg,frames,part,points,status,table
+Current 6d0082bf,LB_HIGH,32,learn,9,"frozen historical arrays, offline numeric proxy, no new BD-rate or codec time",report.csv
+Current 6d0082bf,RA_HIGH,33,learn,3,"frozen historical arrays, offline numeric proxy, no new BD-rate or codec time",report.csv
+Current 6d0082bf,LB_HIGH,32,select,4,"frozen historical arrays, offline numeric proxy, no new BD-rate or codec time",report.csv
+Current 6d0082bf,RA_HIGH,33,select,1,"frozen historical arrays, offline numeric proxy, no new BD-rate or codec time",report.csv
+Current 6d0082bf,LB_HIGH,32,eval,8,"frozen historical arrays, offline numeric proxy, no new BD-rate or codec time",report.csv
+Current 6d0082bf,RA_HIGH,33,eval,1,"frozen historical arrays, offline numeric proxy, no new BD-rate or codec time",report.csv
+Current 6d0082bf,LB_HIGH,3,archived Q,6,"fixed original transform, measured historical prices, no new coding",qbound.csv

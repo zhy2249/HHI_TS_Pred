@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-22 · [TQ17 量化路径隐式传递变换基选择](atg_tq17/README.md) · [历史样本、联合读出与开销](results/atg_tq17/README.md)
+
 - 2026-12-22 · [TQ16 概率、量化格点与可恢复的 MTS 变换基](atg_tq16/README.md) · [原矩阵、联合重选与上界](results/atg_tq16/README.md)
 
 - 2026-12-22 · [TQ15 同一后继状态下的近价联合表示](atg_tq15/README.md) · [选择费、互补性与原符号代价](results/atg_tq15/README.md)
