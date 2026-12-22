@@ -1,0 +1,5 @@
+anchor,cfg,frames,scope,points,unit,table
+Current 6d0082bf,LB_HIGH,3,priced endpoints and constrained trajectories,6,"offline numeric, no new bitstream PSNR BD-rate or timing",test.csv
+Current 6d0082bf,LB_HIGH,32,positions and raw labels,21,"offline numeric, no new bitstream PSNR BD-rate or timing",long.csv
+Current 6d0082bf,RA_HIGH,33,positions and raw labels,5,"offline numeric, no new bitstream PSNR BD-rate or timing",long.csv
+Current 6d0082bf,LB_HIGH,32,overlapping regular group count only,40,"offline numeric, no new bitstream PSNR BD-rate or timing",cohort.csv
