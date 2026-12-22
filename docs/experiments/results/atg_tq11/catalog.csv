@@ -1,0 +1,6 @@
+anchor,configuration,frames,case,n,metric,table
+Current 6d0082bf,LB_HIGH,32,R0 R2 R4 R6 R8,40,"nominal, no new bitstream or YUV",points.csv
+Current 6d0082bf,LB_HIGH,32,cross by title,28,"nominal, no new bitstream or YUV",cross.csv
+Current 6d0082bf,LB_HIGH,32,K-H ranked support,40,"nominal, no new bitstream or YUV",enum.csv
+Current 6d0082bf,LB_HIGH,32,R2 R4 R6 numeric core,28,"nominal, no new bitstream or YUV",kernel.csv
+Current 6d0082bf,LB_HIGH,32,common archived projection,21,"nominal, no new bitstream or YUV",alignment.csv

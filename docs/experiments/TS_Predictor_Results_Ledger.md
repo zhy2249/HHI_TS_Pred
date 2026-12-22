@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-22 · TQ11　支撑集合、幅值层及逻辑符号
+
+[目录](results/atg_tq11/catalog.csv) · [旧流身份](results/atg_tq11/cases.csv) · [分析点](results/atg_tq11/window.csv) · [互换](results/atg_tq11/cross.csv)。原始重训练 Current，LB_HIGH 32 帧，七片 28 点与三个异位片段 12 点。仅历史系数和概率记录分析，另有独立整数查表微基准。无新增实际码流、分量 PSNR、分量与 6∶1∶1 BD-rate 或整机计时，无补点。
+
 ## 2026-12-22 · TQ10　低频基与共同表示
 
 [目录](results/atg_tq10/catalog.csv) · [历史位置与来源](results/atg_tq10/cases.csv) · [逐点离线量](results/atg_tq10/window.csv) · [上界证据](results/atg_tq10/exact_bound.csv)。重训练 Current 旧档，LB_HIGH 32 帧 21 点，RA_HIGH 33 帧 5 点。量化表示与既有误差投影的数学比较，普通基与固定支撑覆盖相交。无新增码流、分量 PSNR、分量或 6∶1∶1 BD-rate、计时或补点。

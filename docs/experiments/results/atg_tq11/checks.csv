@@ -1,0 +1,23 @@
+key,table,condition,min,max
+A,0,fill > 24 & shape > 15 & near > 4 & vol > 21 & QT > 0 & slow > 21 & B > 0,-13,15
+A,1,fill > 26 & shape > 13 & front > 11 & vol > 9 & slice > 0 & u > 1 & shape > 17,-24,14
+A,2,near > 5 & shape > 14 & prior > 45 & Q > 1 & fill > 20 & remain > 4 & other > 0,-9,13
+A,3,fill > 28 & co > 4 & vol > 7 & h > 6 & fast > 15 & near > 7 & C > 6,-14,15
+A,4,Q > 0 & fill > 12 & shape > 16 & slice > 0 & other > 0 & remain > 6 & slow > 24,-15,10
+A,5,shape > 11 & fill > 0 & front > 14 & fill > 4 & QT > 0 & vol > 15 & C > 6,-14,13
+A,6,fill > 30 & l > 0 & polar > 54 & front > 21 & PA > 8 & l > 2 & slow > 18,-30,13
+A,7,near > 9 & v > 6 & qp > 26 & near > 8 & u > 1 & aspect > 13 & k > 2,-23,20
+S,0,relX > 14 & relX > 10 & g > 0 & over > 7 & weight > 0 & prior > 18 & outerY > 0,-7,23
+S,1,uv > 0 & rel > 5 & relY > 10 & nz > 2 & p > 5 & step > 10 & over > 47,-17,13
+S,2,prior > 62 & fill > 24 & slow > 14 & y0 > 1 & Y > 0 & relY > 12 & y0 > 12,-7,13
+S,3,low > 0 & relX > 10 & y0 > 14 & xy > 22 & y0 > 12 & PA > 4 & nz > 1,-12,17
+M,0,local > 0 & co > 4 & PA > 4 & tilt > 4 & y0 > 14 & over > 22 & y0 > 1,-11,15
+M,1,sigP > 47 & relY > 11 & tilt > 5 & slow > 3 & PA > 5 & g > 0 & over > 8,-13,13
+M,2,relX > 10 & co > 4 & y0 > 2 & sy > 3 & f > 2 & Y > 1 & g > 0,-10,18
+M,3,nz > 1 & x0 > 1 & y0 > 1 & step > 6 & C > 0 & sx > 3 & PA > 5,-14,31
+M,4,y0 > 14 & y0 > 19 & relY > 13 & shape > 21 & slow > 6 & nz > 4 & qp > 31,-11,24
+M,5,relY > 11 & C > 13 & QT > 0 & span > 4 & g > 0 & over > 6 & p > 1,-12,14
+G,0,PA > 4 & shape > 21 & local > 17 & fill > 10 & prior > 23 & y0 > 15 & nz > 5,-13,17
+G,1,tilt > 18 & PA > 5 & co > 4 & xy > 3 & y0 > 1 & step > 6 & sx > 5,-8,16
+G,2,shape > 22 & qp > 26 & step > 3 & span > 9 & fast > 18 & previous > 3 & y0 > 1,-12,14
+G,3,tilt > 12 & prior > 49 & tilt > 4 & fill > 30 & x0 > 1 & y0 > 1 & previous > 1,-12,13
