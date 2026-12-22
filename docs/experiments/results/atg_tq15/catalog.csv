@@ -1,0 +1,6 @@
+anchor,cfg,frames,scope,points,status,table
+Current 6d0082bf,LB_HIGH,3,Q same-state prices,6,"offline only, no new bitstream PSNR BD-rate or timing",q.csv
+Current 6d0082bf,LB_HIGH,3,W same-word actions on Q subset,4,"offline only, no new bitstream PSNR BD-rate or timing",ideal.csv
+Current 6d0082bf,LB_HIGH,1,"J first picture only, full 3-frame denominator",4,"offline only, no new bitstream PSNR BD-rate or timing",j.csv
+Current 6d0082bf,LB_HIGH,32,L old signal projections,21,"offline only, no new bitstream PSNR BD-rate or timing",summary.csv
+Current 6d0082bf,RA_HIGH,33,L old signal projections,5,"offline only, no new bitstream PSNR BD-rate or timing",summary.csv
