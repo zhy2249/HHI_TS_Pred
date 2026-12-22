@@ -1,0 +1,7 @@
+anchor,cfg,frames,scope,points,status,table
+Current source 6d0082bf,LB_HIGH,32,learn,9,"archived data, offline numerical proxy only, no new native RD points",comparison.csv
+Current source 6d0082bf,RA_HIGH,33,learn,3,"archived data, offline numerical proxy only, no new native RD points",comparison.csv
+Current source 6d0082bf,LB_HIGH,32,select,4,"archived data, offline numerical proxy only, no new native RD points",comparison.csv
+Current source 6d0082bf,RA_HIGH,33,select,1,"archived data, offline numerical proxy only, no new native RD points",comparison.csv
+Current source 6d0082bf,LB_HIGH,32,eval,8,"archived data, offline numerical proxy only, no new native RD points",comparison.csv
+Current source 6d0082bf,RA_HIGH,33,eval,1,"archived data, offline numerical proxy only, no new native RD points",comparison.csv
