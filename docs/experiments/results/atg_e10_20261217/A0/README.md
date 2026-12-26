@@ -4,6 +4,8 @@
 
 CE32 每片 32 帧。CE3 是 RaceHorsesC 224 和 FourPeople 512 各 3 帧。alt3 是同片 160 和 448 各 3 帧。alt32 只有 RaceHorsesC 128 的 32 帧。后两组仅看换位置表现。E9 曾观察这些位置。`integer_replay` 仅整数逆过程，`replay_decoded` 又经原生解码。`native_current` 是原始测量。全部结果都不是全帧。E4.1 沿用冻结旧表，原生解码校验逐帧 MD5。A0 另比对完整 YUV 的 SHA-256。`cases.csv` 列原始素材的起点和基准码流，`fixed.json` 记录拟合列及约束，`weights.json` 与 `program_identity.json` 固定模型和构建身份。`interaction.csv` 采用报告中的同组四项对照。
 
+2026-12-26 · [九项单独对 Current 的原范围和同窗复核](A0_standalone_review.csv)。每项四行，含 Class C、Class E、七片等权和 BQMall、Johnny 两片等权。原逐点、逐 QP、分量曲线与解码记录不变。
+
 |查询表|数据行|
 |---|---:|
 |[A0_curves.csv](A0_curves.csv)|216|

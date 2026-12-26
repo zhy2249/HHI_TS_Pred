@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- [E10-A0 历史独立模型及与 M1 同窗的 LB 两片复核](atg_e10_20261217/A0/A0_standalone_review.csv) · [原逐点](atg_e10_20261217/A0/A0_points.csv)
+
 - [E10-M1 四点短窗和原版三个工作簿](atg_e10_mixed/README.md)
 
 - [DQ8-R1，已核验 8 项，暂停](atg_dq8_closed/README.md)

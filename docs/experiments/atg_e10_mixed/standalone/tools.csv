@@ -1,0 +1,14 @@
+id,run,module,name,stage,reference,inputs,exclude,cost,scope,macro,sps,identity,status
+00,ST1_00_ref,Current,重训练 Current,基准,none,基线原有信息,无额外预测器,原始基线,全部,absent,none,TS_FIXED_PREDICTOR=current,archived_reference
+01,ST1_01_H,H,跨语法短历史,首批,ST1_00_ref,最近四个常规事件的 Context 和位值、原始行及其差分,不读邻块、额外概率分量、参考图或长历史 Trail,短移位寄存器，上一 bin 的真值依赖,全局,1,0xCF01,E10-M1-ST1 id=01 module=H,planned
+02,ST1_02_S,S,当前图邻块结构,首批,ST1_00_ref,左上邻块几何、接触、跳过与残差存在,无频带、当前独立路径、参考标签,邻块元数据读取和边界遍历,全局,2,0xCF02,E10-M1-ST1 id=02 module=S,planned
+03,ST1_03_F,F,邻块频域摘要,首批,ST1_00_ref,已完成邻块频带、填充及其边界聚合量,无独立邻块形状、模式、当前系数进度,频域摘要与边访问,全局,3,0xCF03,E10-M1-ST1 id=03 module=F,planned
+04,ST1_04_V,V,参考亮度纹理,首批,ST1_00_ref,参考亮度、纹理、同位置帧差,无运动矢量、位移采样、标签及显式 G 条件,参考像素读取,帧间,4,0xCF04,E10-M1-ST1 id=04 module=V,planned
+05,ST1_05_R,R,参考编码结构,首批,ST1_00_ref,参考图块面积、模式和频率标签的同位置查询,无参考样点和运动场读取,跨图标签存储、写入及访问,帧间,5,0xCF05,E10-M1-ST1 id=05 module=R,planned
+06,ST1_06_M,M,纯运动场,首批,ST1_00_ref,主参考图已有运动向量、方向、覆盖和离散程度,无参考亮度、配准残差、结构图和显式 G 条件,运动场访问与可用性判定,帧间,6,0xCF06,E10-M1-ST1 id=06 module=M,planned
+07,ST1_07_X,X,运动配准差异,首批,ST1_00_ref,只把位移对齐后的差异统计送入预测器,不输入独立原始纹理、运动幅值或标签分数,需要运动场和参考像素，按一项完整联合工具计价,帧间,7,0xCF07,E10-M1-ST1 id=07 module=X,planned
+08,ST1_08_P,P,当前语法路径,补充,ST1_00_ref,当前分支、合法划分、当前块几何与已确定模式,无跨事件队列、邻块指标及系数进度,当前节点信息复用,全局,8,0xCF08,E10-M1-ST1 id=08 module=P,planned
+09,ST1_09_A,A,概率内部状态,补充,ST1_00_ref,Current 快慢状态、更新窗口、权重及其差异,无外加误差滤波、历史队列或在线校准,现有概率状态额外读出,全局,9,0xCF09,E10-M1-ST1 id=09 module=A,planned
+10,ST1_10_K,K,当前系数过程,补充,ST1_00_ref,当前 TU 扫描、末位、显著性及已知局部幅值统计,无相邻块频谱及外部历史,扫描状态与已知系数复用,系数,10,0xCF0A,E10-M1-ST1 id=10 module=K,planned
+11,ST1_11_G,G,参考几何与质量,补充,ST1_00_ref,仅主参考距离、排列、QP 差、主次间隔、主图类型,无参考像素、运动场、参考结构图读取,参考表和切片头，子流内复用,帧间,11,0xCF0B,E10-M1-ST1 id=11 module=G,planned
+12,ST1_12_C0,C0,独立偏置校准,补充,ST1_00_ref,Current 原始行与已解误差驱动 W1 的偏置分支,静态分数为零，无斜率驱动，不宣称全 W1 校准,少量动态状态、误差反馈,校准槽,12,0xCF0C,E10-M1-ST1 id=12 module=C0,planned
