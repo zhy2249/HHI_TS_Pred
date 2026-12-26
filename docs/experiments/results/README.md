@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- [N4-V2 末位置五分支、64 个模型](atg_e10_mixed/n4v2/README.md) · [逐点](atg_e10_mixed/n4v2/points.csv) · [增量](atg_e10_mixed/n4v2/increment_time.csv)
+
 - [ER1 固定表与开放模型 99 个版本](atg_e10_mixed/er1/README.md) · [逐点](atg_e10_mixed/er1/points.csv)
 
 - [NX-R1 五任务 130 个模型与对照](atg_e10_mixed/nx/README.md) · [逐点](atg_e10_mixed/nx/points.csv)
