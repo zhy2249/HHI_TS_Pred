@@ -1,0 +1,21 @@
+method,scope,id,code,name,configs,sps,startup,families,tables,operands,cells_i8_B,nonzero,peak_tables,peak_tests,family_B,odds_B,routes_B
+H,-1,1,H,跨语法短历史,LB+RA,0xCF01,E10-M1-ST1 id=01 module=H scope=-1 run=H,0 1 2 3 4 5 6 7 8 9 10 11 13 14 15 16 17 18 19,149,734,4680,2830,12,60,1362,388,0
+S,-1,2,S,当前图邻块结构,LB+RA,0xCF02,E10-M1-ST1 id=02 module=S scope=-1 run=S,0 1 2 3 4 5 6 8 9 10 11 13 14 15 16 17 19,90,420,2626,1830,10,50,1362,388,0
+F,-1,3,F,邻块频域摘要,LB+RA,0xCF03,E10-M1-ST1 id=03 module=F scope=-1 run=F,0 1 2 3 5 6 8 9 10 11 14 15 16 19,73,354,2228,1424,12,60,1362,388,0
+V,-1,4,V,参考亮度纹理,LB+RA,0xCF04,E10-M1-ST1 id=04 module=V scope=-1 run=V,0 1 2 3 4 5 6 7 8 9 10 11 13 14 15 16 17 19,166,824,5236,4319,12,60,1362,388,0
+R,-1,5,R,参考编码结构,LB+RA,0xCF05,E10-M1-ST1 id=05 module=R scope=-1 run=R,0 1 2 3 4 5 6 7 8 9 10 11 13 15 17 19,101,481,2994,2063,12,60,1362,388,0
+M,-1,6,M,纯运动场,LB+RA,0xCF06,E10-M1-ST1 id=06 module=M scope=-1 run=M,0 1 2 3 4 5 6 7 8 9 10 15 19,65,318,2022,1439,9,45,1362,388,0
+X,-1,7,X,运动配准差异,LB+RA,0xCF07,E10-M1-ST1 id=07 module=X scope=-1 run=X,0 1 2 3 4 5 6 7 8 9 10 11 13 14 15 17 19,99,476,2978,2192,12,60,1362,388,0
+P,-1,8,P,当前语法路径,LB+RA,0xCF08,E10-M1-ST1 id=08 module=P scope=-1 run=P,0 1 2 3 4 5 6 7 8 9 10 11 13 14 15 16 17 19,111,510,3200,1918,12,55,1362,388,0
+A,-1,9,A,概率内部状态,LB+RA,0xCF09,E10-M1-ST1 id=09 module=A scope=-1 run=A,0 1 2 3 4 5 6 7 9 10 11 13 14 15 16 17 18 19,78,385,2450,1421,9,45,1362,388,0
+K,-1,10,K,当前系数过程,LB+RA,0xCF0A,E10-M1-ST1 id=10 module=K scope=-1 run=K,10 11 13 16,28,136,848,652,12,60,1362,388,0
+G,-1,11,G,参考几何与质量,LB+RA,0xCF0B,E10-M1-ST1 id=11 module=G scope=-1 run=G,0 1 2 3 5 6 7 8 10 11 13 15 17 19,32,153,966,561,5,25,1362,388,0
+C0,-1,12,C0,独立偏置校准,LB+RA,0xCF0C,E10-M1-ST1 id=12 module=C0 scope=-1 run=C0,5 10 11 12 13 17,0,0,0,0,0,0,1362,0,40
+V_split01,20,4,V,参考亮度纹理,LB,0xD894,E10-M1-ST1 id=04 module=V scope=20 run=V_split01,0 1,24,120,768,643,12,60,1362,388,0
+M_split01,20,6,M,纯运动场,LB+RA,0xD8D4,E10-M1-ST1 id=06 module=M scope=20 run=M_split01,0 1,16,80,512,355,9,45,1362,388,0
+R_split01,20,5,R,参考编码结构,LB+RA,0xD8B4,E10-M1-ST1 id=05 module=R scope=20 run=R_split01,0 1,24,120,768,558,12,60,1362,388,0
+S_split01,20,2,S,当前图邻块结构,LB+RA,0xD854,E10-M1-ST1 id=02 module=S scope=20 run=S_split01,0 1,20,100,640,478,10,50,1362,388,0
+X_split01,20,7,X,运动配准差异,LB+RA,0xD8F4,E10-M1-ST1 id=07 module=X scope=20 run=X_split01,0 1,14,70,448,354,10,50,1362,388,0
+V_f02,2,4,V,参考亮度纹理,LB,0xD882,E10-M1-ST1 id=04 module=V scope=2 run=V_f02,2,12,60,384,306,12,60,1362,388,0
+P_split01,20,8,P,当前语法路径,RA,0xD914,E10-M1-ST1 id=08 module=P scope=20 run=P_split01,0 1,20,100,640,347,11,55,1362,388,0
+K_f13,13,10,K,当前系数过程,RA,0xD94D,E10-M1-ST1 id=10 module=K scope=13 run=K_f13,13,8,40,256,186,8,40,1362,388,0

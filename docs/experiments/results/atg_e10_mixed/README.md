@@ -1,5 +1,7 @@
 # E10-M1　结果与来源
 
+2026-12-26 · [ST1 单项、语法族与定向验证](st1/README.md)
+
 [用户工作簿单列](workbooks.md) · [逐点码率及 PSNR](points.md) · [解码时间](timing.md) · [阶段报告](../../atg_e10_mixed/README.md)
 
 主评价为 BQMall 和 Johnny 两片等权，分别代表 C、E。LB_HIGH 32 帧与 RA_HIGH 33 帧分别计算，不代表完整类别或全帧。QP22、27、32、37 无缺点或补点。ref 为独立重训练 Current，old0～3 是父版，prod0～3 是交付版。old0 与 prod0 读取 Current 码流。old2 和 prod2 的计算相同，所有测点的输出码流也相同。

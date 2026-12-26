@@ -1,0 +1,8 @@
+st1,scope,code,reason
+4,20,0,compile OK
+0,-1,0,compile OK
+12,-1,0,compile OK
+0,20,1,Invalid ST1 selection
+13,-1,1,Invalid ST1 selection
+11,20,1,Unknown ST1 method/scope pair
+12,19,1,Unknown ST1 method/scope pair

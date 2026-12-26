@@ -1,0 +1,73 @@
+{
+ "chosen": {
+  "LB": [
+   [
+    4,
+    20
+   ],
+   [
+    6,
+    20
+   ],
+   [
+    5,
+    20
+   ],
+   [
+    2,
+    20
+   ],
+   [
+    7,
+    20
+   ],
+   [
+    4,
+    2
+   ]
+  ],
+  "RA": [
+   [
+    5,
+    20
+   ],
+   [
+    2,
+    20
+   ],
+   [
+    7,
+    20
+   ],
+   [
+    8,
+    20
+   ],
+   [
+    6,
+    20
+   ],
+   [
+    10,
+    13
+   ]
+  ]
+ },
+ "ranking": "7ce163cbee9a2d550e22219b807562a79e2c2ee28b83e76ae551b55407c24f02",
+ "plan": "143d75624485d7605abae488ef066a02453b68fbcf10d16adf54071a28227c3b",
+ "weights": {
+  "1": "8c4dd57ec52279dcd408bc98aa396e6053c6733e11f1f1ac8f2bc23be485257c",
+  "2": "c41ffdb834f3f5637f9eebd5884419c349d62715cdd3a5016a1ed109506059d2",
+  "3": "172fc05690239b30b7acfa5cc284d21cae6fd4c172d9de82f688e338d8bd3bf6",
+  "4": "e2e52b8b1357f93a5119b015baf496b7ab5a64e018b7e3fc7df0506344a32a56",
+  "5": "ab58b4b8b5bc5664424e0e8a9b232b34224af6089a4ebe2c9dc4665284df533a",
+  "6": "07f8a43b900d035e4687697f6f8c98967260e0a5362c2217e92a60c08025f757",
+  "7": "7561001d1b897dab2d84ff46356cbea82f23649debd9f246df51ae6aa6b01339",
+  "8": "24d95fe2c90ad3d4a3f106e8216ad3cc69dbb4fd704af993ac0c1a9d01dd501d",
+  "9": "b4974fbbea7b0c3b334b88affe90369d981f223239a5d492def8863aca9718d6",
+  "10": "11ef7959ae061b5baa1ef4052f73b26921e9ef4f8be97e323a186d04167da1db",
+  "11": "5ed9df371bcb77c3d7c56e23e0327aafd7507ed867593c233d18746a6cd82670"
+ },
+ "data": "e2882729799c1e276426a199995c384b5c60b11baa197b59986b094c58011775",
+ "policy": "positive on each title, >=n-1 positive, mean descending, worst title descending, IDs ascending"
+}

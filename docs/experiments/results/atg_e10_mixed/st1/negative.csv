@@ -1,0 +1,6 @@
+decoder,stream,code,rejection
+H,S,1,ST1 identity mismatch
+V,V_split01,1,ST1 identity mismatch
+V_split01,V_f02,1,ST1 identity mismatch
+off,H,1,requires ST1 support
+K_f13,K,1,ST1 identity mismatch
