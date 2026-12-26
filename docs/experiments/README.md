@@ -3,7 +3,7 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
-- 2026-12-26 · [MA1 原三组消融](atg_e10_mixed/ma1_results.md) · [方法与开关](atg_e10_mixed/ma1_methods.md) · [直接对照和计时](results/atg_e10_mixed/ma1/README.md) · [综合分析报告](atg_e10_mixed/ma1_review.md)
+- 2026-12-26 · [MA1 原三组消融](atg_e10_mixed/ma1_results.md) · [方法与开关](atg_e10_mixed/ma1_methods.md) · [直接对照和计时](results/atg_e10_mixed/ma1/README.md) · [综合分析报告](atg_e10_mixed/ma1_review.md) · [子技术拆分建议](atg_e10_mixed/ma1_tool_split.md)
 
 - 2026-12-26 · [ST2 四源全语法族结果](atg_e10_mixed/st2_results.md) · [训练与验证](atg_e10_mixed/st2_methods.md) · [独立与增量](results/atg_e10_mixed/st2/README.md)
 
