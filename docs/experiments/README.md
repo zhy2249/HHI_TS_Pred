@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-26 · [ST1 语法族快速筛选和成本估算](atg_e10_mixed/family_screen.md) · [A0 交叉表](results/atg_e10_20261217/A0/A0_family_screen.csv)
+
 - 2026-12-26 · [E10-M1-ST1 单项独立收益与标准化拆分](atg_e10_mixed/standalone.md) · [12 项工具](atg_e10_mixed/standalone/tools.csv) · [E10-A0 历史直接比较](results/atg_e10_20261217/A0/A0_standalone_review.csv)
 
 - 2026-12-26 · [E10-M1-AB1 三组模块消融设计](atg_e10_mixed/ablation.md) · [版本与对照](atg_e10_mixed/ablation/methods.csv) · [逐表地址位归属](atg_e10_mixed/ablation/table_bits.csv)

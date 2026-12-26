@@ -6,6 +6,8 @@ CE32 每片 32 帧。CE3 是 RaceHorsesC 224 和 FourPeople 512 各 3 帧。alt3
 
 2026-12-26 · [九项单独对 Current 的原范围和同窗复核](A0_standalone_review.csv)。每项四行，含 Class C、Class E、七片等权和 BQMall、Johnny 两片等权。原逐点、逐 QP、分量曲线与解码记录不变。
 
+[逐族费用复核](A0_family_screen.csv) · [口径](../../../atg_e10_mixed/family_screen.md)。180 个单族格加 9 行划分合计，active 为 0 时价格留空。正值表示费用节省。
+
 |查询表|数据行|
 |---|---:|
 |[A0_curves.csv](A0_curves.csv)|216|

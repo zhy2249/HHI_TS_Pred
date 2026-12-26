@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-26 · E10-A0　历史分族费用
+
+[逐族费用与分片统计](results/atg_e10_20261217/A0/A0_family_screen.csv) · [事件汇总](results/atg_e10_20261217/A0/A0_families.csv)。LB_HIGH 七片 32 帧，四个 QP，9 个历史信息源 × 20 族，另列 9 个族 0、1 合计。区间对数价格差按参考总计费量归一。未建模格留空，未新增单族码流或独立 BD-rate。
+
 ## 2026-12-26 · E10-A0　历史单项结果复核
 
 [各单项 Y/U/V 与 6∶1∶1](results/atg_e10_20261217/A0/A0_standalone_review.csv) · [原始点与参考](results/atg_e10_20261217/A0/A0_points.csv) · [逐片](results/atg_e10_20261217/A0/A0_curves.csv) · [逐 QP](results/atg_e10_20261217/A0/A0_qp.csv)。原重训练 Current，LB_HIGH 32 帧，QP 22、27、32、37。九项共 252 个原候选点、63 条完整曲线。C 四片、E 三片、七片等权和 BQMall、Johnny 两片等权。固定路径整数重放并原生解码，无补点。沿用原 A0 登记，本次不新增 ST1 或 RA 实测结果。
