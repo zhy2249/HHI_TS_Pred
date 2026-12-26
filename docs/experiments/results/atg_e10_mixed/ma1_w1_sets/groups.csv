@@ -1,0 +1,8 @@
+arm,groups,coverage,tables,weights_B,logical_header,level
+Current,,0x0,0,0,none,reference
+W1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19,0xfffff,286,9152,0x5d01,archived W1 + replay
+N,0 1 2 9 10 13,0x2607,123,3936,0xed51,integer replay only
+O,3 4 5 6 7 8 11 12 14 15 16 17 18 19,0xfd9f8,163,5216,0xed52,integer replay only
+E,3 4 5 8 11 12,0x1938,64,2048,0xed53,integer replay only
+R,6 7 14 15 16 17 18 19,0xfc0c0,99,3168,0xed54,integer replay only
+NE,0 1 2 3 4 5 8 9 10 11 12 13,0x3f3f,187,5984,0xed55,integer replay only

@@ -1,0 +1,7 @@
+code,name_cn,name_en,families,MA1,meaning,LB_611,RA_611,W1_core
+N1,编码树划分概率建模,Probability modeling of coding tree splits,0、1,G2_A1,是否划分、QT 选择、划分方向与类型,-0.3322596844843657,-0.23013234744161518,yes
+N2,块跳过标志概率建模,Probability modeling of the CU skip flag,2,G2_A2,SkipFlag，当前不含合并模式,-0.146584070998711,-0.06519788342715757,yes
+N3,分量残差与联合色度标志概率建模,Probability modeling of component coded block flags and the joint chroma residual flag,9,G2_O09,分量 CBF 和 JointCbCrFlag，不含根 CBF,-0.06544076142121379,-0.09957638208566921,yes
+N4,最后非零系数位置概率建模,Probability modeling of the last significant coefficient position,10,G2_O10,最后非零位置的 X、Y 坐标编码,-0.1440974698168011,-0.19783950443039255,yes
+N5,变换系数幅值标志概率建模,Probability modeling of transform coefficient level flags,13,G2_O13,GtxFlag 等幅值标志，不含显著性和符号,-0.09638312522156338,-0.1270662569576798,yes
+T,参考图编码结构辅助概率建模,Probability modeling using reference picture coding structure,跨族,G1_B2,仅作时域候选参照，未计入 W1 五项或余项,-0.30583588051495086,-0.2123497981053889,no
