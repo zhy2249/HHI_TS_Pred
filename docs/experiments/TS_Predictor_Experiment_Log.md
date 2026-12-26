@@ -8,6 +8,10 @@
 
 
 
+## 2026-12-26 · N1-R2 分支独立训练及计时
+
+[方法](atg_e10_mixed/n1_method.md) · [分析](atg_e10_mixed/n1_results.md) · [数值](results/atg_e10_mixed/n1/README.md)。用 137 条 BVI-DVC 存量码流拟合，训练片名与短窗分离。主版本 R2 不继承历史对照 R1 的权值。重新拟合全部 31 个组合加公共对照，分别核算独立收益、条件增量和时间，区分显式时空特征与底层访问。
+
 ## 2026-12-26 · MA1 三组同语法任务核算
 
 [报告](atg_e10_mixed/ma1_cross.md) · [明细](results/atg_e10_mixed/ma1_cross/README.md)。补齐组 1、3，三组分别核算合并模式和其余范围。使用原始冻结权值及既有轨迹，离线逐事件逆解，无新增原生测试。
