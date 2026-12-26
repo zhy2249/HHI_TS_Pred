@@ -22,6 +22,33 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-26 · E10-M1-ST2　四源独立与增量
+
+[数值目录](results/atg_e10_mixed/st2/README.md) · [160 个组合](results/atg_e10_mixed/st2/families.csv) · [逐片](results/atg_e10_mixed/st2/curves.csv) · [逐点](results/atg_e10_mixed/st2/points.csv) · [逐 QP 替换](results/atg_e10_mixed/st2/qp.csv) · [耗时](results/atg_e10_mixed/st2/clock_summary.csv)
+
+原始重训练 Current，LB_HIGH 32 帧、RA_HIGH 33 帧，BQMall 和 Johnny 两片等权，QP22/27/32/37。16 参考点，315 个身份共 5,040 个固定决策重写候选点，全部逐符号逆解。3,120 个候选另经原生解码。1,596 条逐片四点曲线，未补点。下表为全范围 4 单项、四源联合和最后加入时 4 组对照。正式全帧未测。
+
+| 配置 | 候选 | 参考 | Y | U | V | 6∶1∶1 |
+|---|---|---|---:|---:|---:|---:|
+| LB | H | Current | −0.3797% | −0.3785% | −0.3747% | −0.3789% |
+| LB | S | Current | −0.5520% | −0.5528% | −0.5466% | −0.5514% |
+| LB | P | Current | −0.4158% | −0.4130% | −0.4085% | −0.4145% |
+| LB | F | Current | −0.2126% | −0.2146% | −0.2117% | −0.2127% |
+| LB | HSPF | Current | −0.8974% | −0.8942% | −0.8852% | −0.8955% |
+| LB | HSPF | SPF | −0.1129% | −0.1128% | −0.1124% | −0.1128% |
+| LB | HSPF | HPF | −0.1824% | −0.1819% | −0.1804% | −0.1821% |
+| LB | HSPF | HSF | −0.1176% | −0.1151% | −0.1145% | −0.1169% |
+| LB | HSPF | HSP | −0.0666% | −0.0669% | −0.0672% | −0.0667% |
+| RA | H | Current | −0.2596% | −0.2603% | −0.2582% | −0.2595% |
+| RA | S | Current | −0.4174% | −0.4184% | −0.4145% | −0.4172% |
+| RA | P | Current | −0.2443% | −0.2457% | −0.2405% | −0.2440% |
+| RA | F | Current | −0.2114% | −0.2116% | −0.2103% | −0.2113% |
+| RA | HSPF | Current | −0.7554% | −0.7579% | −0.7499% | −0.7550% |
+| RA | HSPF | SPF | −0.1592% | −0.1597% | −0.1604% | −0.1594% |
+| RA | HSPF | HPF | −0.1579% | −0.1582% | −0.1566% | −0.1578% |
+| RA | HSPF | HSF | −0.0616% | −0.0628% | −0.0597% | −0.0615% |
+| RA | HSPF | HSP | −0.1295% | −0.1300% | −0.1294% | −0.1296% |
+
 ## 2026-12-26 · E10-M1-ST1　两片单项及定向四点
 
 [完整数值](results/atg_e10_mixed/st1/README.md) · [36 组配置](results/atg_e10_mixed/st1/experiments.csv) · [逐片](results/atg_e10_mixed/st1/curves.csv) · [参考和候选逐点](results/atg_e10_mixed/st1/points.csv) · [逐 QP 替换](results/atg_e10_mixed/st1/qp.csv) · [语法贡献](results/atg_e10_mixed/st1/families.csv)

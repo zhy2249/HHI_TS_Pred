@@ -1,5 +1,7 @@
 # E10-M1　结果与来源
 
+2026-12-26 · [ST2 四源与 20 族的逐点统计](st2/README.md)
+
 2026-12-26 · [ST1 单项、语法族与定向验证](st1/README.md)
 
 [用户工作簿单列](workbooks.md) · [逐点码率及 PSNR](points.md) · [解码时间](timing.md) · [阶段报告](../../atg_e10_mixed/README.md)

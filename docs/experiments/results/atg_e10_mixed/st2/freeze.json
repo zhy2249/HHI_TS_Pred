@@ -1,0 +1,27 @@
+{
+ "protocol": "ST2-r1",
+ "stamp": "2026-12-26T05:13:59Z",
+ "model": "ce68f7a662b4051db9c59a7585a81b7fafaec585d8ed9dfd9968900c74046031",
+ "digest": {
+  "plan.md": "dfbeab5b38cf99a84c6e579471e15f314ea808075387ddc4e424b5862a2b8e2d",
+  "tables/cases.csv": "2fb9847a3636f81d6233ae972281d434d9a646dbaf11269365dafb646241f39c",
+  "tables/banks.csv": "e219f8b7ea2b61d1bdebc2b816ed8022629d8082cd0a0a05b52a2126e9692e62",
+  "metadata/train.lst": "71a861064f9ea6e4c22c93f4369e93fb50607d6f6ca00e69affd0af743665d9d",
+  "lab/features.h": "03c571ddf25a46e560580c04524a8e12cafe344f9211854b87a51154b374225a",
+  "lab/fit.cpp": "bbff4e267bd93268680d60cad3a290226452591f775805e35764916accb07e55",
+  "lab/snapshot.h": "68dadf0582b43a5049f07448d4f02c9f72dd31d2298e79f637c6d6041c8f387e",
+  "lab/data.h": "72102993d79677f382df16c6e10d7fe23d139bf63c8efab92416f896041b06fb",
+  "lab/family.h": "617efa85ddde3ea383335e938b97857beeae2218b5f8be5c65367640516e3dcb",
+  "lab/odds.h": "3d3477db23c23445a7dba15e0da8e989eac6efdc129911d7b1475822c702a701",
+  "lab/trace.h": "d8f95d7a0cbc5daff860721092bf0956ca51925db8989f855d546310adba1e32",
+  "lab/patch.py": "389c9a749b57dff53f581aaafcbb1f0d40ba6b93037ca2da7ce8cc003023012c",
+  "lab/engine.py": "57c7fc4650bb1eda2228c25abab27c7a1699c03e14dd361097077b10ef78a420",
+  "bin/fit": "6ed05c3579040f6d411509101974bc134d41d36dfecf96ea532f7e7074fb0a53",
+  "bin/TraceReader": "82ce3fa63f4bd1a32b73f22970a7901eefa1f9eb10043f20a19ec524c029614a"
+ },
+ "profiles": 315,
+ "seed": 43181,
+ "fit": 32,
+ "dev": 7,
+ "test": 16
+}

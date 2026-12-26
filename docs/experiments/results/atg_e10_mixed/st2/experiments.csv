@@ -1,0 +1,316 @@
+method,mask,sources,scope,syntax,identity,native,LB,RA,qps
+H_all,1,H,-1,全部语法,0xe820,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f00,1,H,0,是否划分,0xe821,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f01,1,H,1,划分方式,0xe822,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f02,1,H,2,跳过标志,0xe823,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f03,1,H,3,合并标志,0xe824,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f04,1,H,4,合并索引,0xe825,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f05,1,H,5,高级合并,0xe826,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f06,1,H,6,预测模式,0xe827,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f07,1,H,7,运动相关,0xe828,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f08,1,H,8,根 CBF,0xe829,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f09,1,H,9,分量 CBF,0xe82a,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f10,1,H,10,末位置,0xe82b,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f11,1,H,11,系数组显著性,0xe82c,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f12,1,H,12,系数显著性,0xe82d,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f13,1,H,13,系数幅值,0xe82e,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f14,1,H,14,LFNST,0xe82f,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f15,1,H,15,变换工具,0xe830,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f16,1,H,16,符号预测,0xe831,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f17,1,H,17,变换跳过残差,0xe832,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f18,1,H,18,滤波与控制,0xe833,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+H_f19,1,H,19,其余语法,0xe834,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_all,2,S,-1,全部语法,0xe840,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f00,2,S,0,是否划分,0xe841,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f01,2,S,1,划分方式,0xe842,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f02,2,S,2,跳过标志,0xe843,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f03,2,S,3,合并标志,0xe844,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f04,2,S,4,合并索引,0xe845,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f05,2,S,5,高级合并,0xe846,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f06,2,S,6,预测模式,0xe847,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f07,2,S,7,运动相关,0xe848,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f08,2,S,8,根 CBF,0xe849,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f09,2,S,9,分量 CBF,0xe84a,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f10,2,S,10,末位置,0xe84b,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f11,2,S,11,系数组显著性,0xe84c,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f12,2,S,12,系数显著性,0xe84d,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f13,2,S,13,系数幅值,0xe84e,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f14,2,S,14,LFNST,0xe84f,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f15,2,S,15,变换工具,0xe850,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f16,2,S,16,符号预测,0xe851,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f17,2,S,17,变换跳过残差,0xe852,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f18,2,S,18,滤波与控制,0xe853,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+S_f19,2,S,19,其余语法,0xe854,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_all,3,HS,-1,全部语法,0xe860,supplement,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f00,3,HS,0,是否划分,0xe861,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f01,3,HS,1,划分方式,0xe862,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f02,3,HS,2,跳过标志,0xe863,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f03,3,HS,3,合并标志,0xe864,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f04,3,HS,4,合并索引,0xe865,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f05,3,HS,5,高级合并,0xe866,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f06,3,HS,6,预测模式,0xe867,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f07,3,HS,7,运动相关,0xe868,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f08,3,HS,8,根 CBF,0xe869,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f09,3,HS,9,分量 CBF,0xe86a,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f10,3,HS,10,末位置,0xe86b,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f11,3,HS,11,系数组显著性,0xe86c,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f12,3,HS,12,系数显著性,0xe86d,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f13,3,HS,13,系数幅值,0xe86e,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f14,3,HS,14,LFNST,0xe86f,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f15,3,HS,15,变换工具,0xe870,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f16,3,HS,16,符号预测,0xe871,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f17,3,HS,17,变换跳过残差,0xe872,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f18,3,HS,18,滤波与控制,0xe873,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HS_f19,3,HS,19,其余语法,0xe874,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_all,4,P,-1,全部语法,0xe880,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f00,4,P,0,是否划分,0xe881,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f01,4,P,1,划分方式,0xe882,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f02,4,P,2,跳过标志,0xe883,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f03,4,P,3,合并标志,0xe884,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f04,4,P,4,合并索引,0xe885,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f05,4,P,5,高级合并,0xe886,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f06,4,P,6,预测模式,0xe887,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f07,4,P,7,运动相关,0xe888,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f08,4,P,8,根 CBF,0xe889,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f09,4,P,9,分量 CBF,0xe88a,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f10,4,P,10,末位置,0xe88b,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f11,4,P,11,系数组显著性,0xe88c,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f12,4,P,12,系数显著性,0xe88d,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f13,4,P,13,系数幅值,0xe88e,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f14,4,P,14,LFNST,0xe88f,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f15,4,P,15,变换工具,0xe890,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f16,4,P,16,符号预测,0xe891,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f17,4,P,17,变换跳过残差,0xe892,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f18,4,P,18,滤波与控制,0xe893,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+P_f19,4,P,19,其余语法,0xe894,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_all,5,HP,-1,全部语法,0xe8a0,supplement,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f00,5,HP,0,是否划分,0xe8a1,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f01,5,HP,1,划分方式,0xe8a2,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f02,5,HP,2,跳过标志,0xe8a3,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f03,5,HP,3,合并标志,0xe8a4,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f04,5,HP,4,合并索引,0xe8a5,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f05,5,HP,5,高级合并,0xe8a6,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f06,5,HP,6,预测模式,0xe8a7,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f07,5,HP,7,运动相关,0xe8a8,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f08,5,HP,8,根 CBF,0xe8a9,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f09,5,HP,9,分量 CBF,0xe8aa,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f10,5,HP,10,末位置,0xe8ab,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f11,5,HP,11,系数组显著性,0xe8ac,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f12,5,HP,12,系数显著性,0xe8ad,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f13,5,HP,13,系数幅值,0xe8ae,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f14,5,HP,14,LFNST,0xe8af,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f15,5,HP,15,变换工具,0xe8b0,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f16,5,HP,16,符号预测,0xe8b1,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f17,5,HP,17,变换跳过残差,0xe8b2,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f18,5,HP,18,滤波与控制,0xe8b3,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HP_f19,5,HP,19,其余语法,0xe8b4,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_all,6,SP,-1,全部语法,0xe8c0,supplement,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f00,6,SP,0,是否划分,0xe8c1,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f01,6,SP,1,划分方式,0xe8c2,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f02,6,SP,2,跳过标志,0xe8c3,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f03,6,SP,3,合并标志,0xe8c4,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f04,6,SP,4,合并索引,0xe8c5,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f05,6,SP,5,高级合并,0xe8c6,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f06,6,SP,6,预测模式,0xe8c7,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f07,6,SP,7,运动相关,0xe8c8,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f08,6,SP,8,根 CBF,0xe8c9,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f09,6,SP,9,分量 CBF,0xe8ca,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f10,6,SP,10,末位置,0xe8cb,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f11,6,SP,11,系数组显著性,0xe8cc,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f12,6,SP,12,系数显著性,0xe8cd,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f13,6,SP,13,系数幅值,0xe8ce,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f14,6,SP,14,LFNST,0xe8cf,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f15,6,SP,15,变换工具,0xe8d0,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f16,6,SP,16,符号预测,0xe8d1,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f17,6,SP,17,变换跳过残差,0xe8d2,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f18,6,SP,18,滤波与控制,0xe8d3,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SP_f19,6,SP,19,其余语法,0xe8d4,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_all,7,HSP,-1,全部语法,0xe8e0,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f00,7,HSP,0,是否划分,0xe8e1,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f01,7,HSP,1,划分方式,0xe8e2,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f02,7,HSP,2,跳过标志,0xe8e3,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f03,7,HSP,3,合并标志,0xe8e4,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f04,7,HSP,4,合并索引,0xe8e5,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f05,7,HSP,5,高级合并,0xe8e6,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f06,7,HSP,6,预测模式,0xe8e7,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f07,7,HSP,7,运动相关,0xe8e8,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f08,7,HSP,8,根 CBF,0xe8e9,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f09,7,HSP,9,分量 CBF,0xe8ea,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f10,7,HSP,10,末位置,0xe8eb,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f11,7,HSP,11,系数组显著性,0xe8ec,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f12,7,HSP,12,系数显著性,0xe8ed,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f13,7,HSP,13,系数幅值,0xe8ee,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f14,7,HSP,14,LFNST,0xe8ef,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f15,7,HSP,15,变换工具,0xe8f0,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f16,7,HSP,16,符号预测,0xe8f1,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f17,7,HSP,17,变换跳过残差,0xe8f2,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f18,7,HSP,18,滤波与控制,0xe8f3,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSP_f19,7,HSP,19,其余语法,0xe8f4,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_all,8,F,-1,全部语法,0xe900,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f00,8,F,0,是否划分,0xe901,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f01,8,F,1,划分方式,0xe902,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f02,8,F,2,跳过标志,0xe903,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f03,8,F,3,合并标志,0xe904,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f04,8,F,4,合并索引,0xe905,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f05,8,F,5,高级合并,0xe906,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f06,8,F,6,预测模式,0xe907,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f07,8,F,7,运动相关,0xe908,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f08,8,F,8,根 CBF,0xe909,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f09,8,F,9,分量 CBF,0xe90a,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f10,8,F,10,末位置,0xe90b,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f11,8,F,11,系数组显著性,0xe90c,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f12,8,F,12,系数显著性,0xe90d,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f13,8,F,13,系数幅值,0xe90e,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f14,8,F,14,LFNST,0xe90f,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f15,8,F,15,变换工具,0xe910,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f16,8,F,16,符号预测,0xe911,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f17,8,F,17,变换跳过残差,0xe912,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f18,8,F,18,滤波与控制,0xe913,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+F_f19,8,F,19,其余语法,0xe914,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_all,9,HF,-1,全部语法,0xe920,supplement,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f00,9,HF,0,是否划分,0xe921,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f01,9,HF,1,划分方式,0xe922,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f02,9,HF,2,跳过标志,0xe923,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f03,9,HF,3,合并标志,0xe924,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f04,9,HF,4,合并索引,0xe925,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f05,9,HF,5,高级合并,0xe926,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f06,9,HF,6,预测模式,0xe927,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f07,9,HF,7,运动相关,0xe928,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f08,9,HF,8,根 CBF,0xe929,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f09,9,HF,9,分量 CBF,0xe92a,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f10,9,HF,10,末位置,0xe92b,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f11,9,HF,11,系数组显著性,0xe92c,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f12,9,HF,12,系数显著性,0xe92d,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f13,9,HF,13,系数幅值,0xe92e,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f14,9,HF,14,LFNST,0xe92f,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f15,9,HF,15,变换工具,0xe930,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f16,9,HF,16,符号预测,0xe931,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f17,9,HF,17,变换跳过残差,0xe932,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f18,9,HF,18,滤波与控制,0xe933,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HF_f19,9,HF,19,其余语法,0xe934,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_all,10,SF,-1,全部语法,0xe940,supplement,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f00,10,SF,0,是否划分,0xe941,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f01,10,SF,1,划分方式,0xe942,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f02,10,SF,2,跳过标志,0xe943,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f03,10,SF,3,合并标志,0xe944,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f04,10,SF,4,合并索引,0xe945,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f05,10,SF,5,高级合并,0xe946,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f06,10,SF,6,预测模式,0xe947,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f07,10,SF,7,运动相关,0xe948,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f08,10,SF,8,根 CBF,0xe949,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f09,10,SF,9,分量 CBF,0xe94a,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f10,10,SF,10,末位置,0xe94b,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f11,10,SF,11,系数组显著性,0xe94c,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f12,10,SF,12,系数显著性,0xe94d,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f13,10,SF,13,系数幅值,0xe94e,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f14,10,SF,14,LFNST,0xe94f,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f15,10,SF,15,变换工具,0xe950,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f16,10,SF,16,符号预测,0xe951,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f17,10,SF,17,变换跳过残差,0xe952,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f18,10,SF,18,滤波与控制,0xe953,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SF_f19,10,SF,19,其余语法,0xe954,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_all,11,HSF,-1,全部语法,0xe960,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f00,11,HSF,0,是否划分,0xe961,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f01,11,HSF,1,划分方式,0xe962,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f02,11,HSF,2,跳过标志,0xe963,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f03,11,HSF,3,合并标志,0xe964,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f04,11,HSF,4,合并索引,0xe965,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f05,11,HSF,5,高级合并,0xe966,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f06,11,HSF,6,预测模式,0xe967,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f07,11,HSF,7,运动相关,0xe968,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f08,11,HSF,8,根 CBF,0xe969,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f09,11,HSF,9,分量 CBF,0xe96a,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f10,11,HSF,10,末位置,0xe96b,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f11,11,HSF,11,系数组显著性,0xe96c,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f12,11,HSF,12,系数显著性,0xe96d,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f13,11,HSF,13,系数幅值,0xe96e,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f14,11,HSF,14,LFNST,0xe96f,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f15,11,HSF,15,变换工具,0xe970,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f16,11,HSF,16,符号预测,0xe971,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f17,11,HSF,17,变换跳过残差,0xe972,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f18,11,HSF,18,滤波与控制,0xe973,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSF_f19,11,HSF,19,其余语法,0xe974,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_all,12,PF,-1,全部语法,0xe980,supplement,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f00,12,PF,0,是否划分,0xe981,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f01,12,PF,1,划分方式,0xe982,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f02,12,PF,2,跳过标志,0xe983,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f03,12,PF,3,合并标志,0xe984,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f04,12,PF,4,合并索引,0xe985,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f05,12,PF,5,高级合并,0xe986,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f06,12,PF,6,预测模式,0xe987,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f07,12,PF,7,运动相关,0xe988,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f08,12,PF,8,根 CBF,0xe989,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f09,12,PF,9,分量 CBF,0xe98a,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f10,12,PF,10,末位置,0xe98b,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f11,12,PF,11,系数组显著性,0xe98c,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f12,12,PF,12,系数显著性,0xe98d,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f13,12,PF,13,系数幅值,0xe98e,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f14,12,PF,14,LFNST,0xe98f,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f15,12,PF,15,变换工具,0xe990,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f16,12,PF,16,符号预测,0xe991,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f17,12,PF,17,变换跳过残差,0xe992,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f18,12,PF,18,滤波与控制,0xe993,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+PF_f19,12,PF,19,其余语法,0xe994,inverse only,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_all,13,HPF,-1,全部语法,0xe9a0,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f00,13,HPF,0,是否划分,0xe9a1,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f01,13,HPF,1,划分方式,0xe9a2,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f02,13,HPF,2,跳过标志,0xe9a3,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f03,13,HPF,3,合并标志,0xe9a4,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f04,13,HPF,4,合并索引,0xe9a5,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f05,13,HPF,5,高级合并,0xe9a6,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f06,13,HPF,6,预测模式,0xe9a7,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f07,13,HPF,7,运动相关,0xe9a8,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f08,13,HPF,8,根 CBF,0xe9a9,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f09,13,HPF,9,分量 CBF,0xe9aa,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f10,13,HPF,10,末位置,0xe9ab,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f11,13,HPF,11,系数组显著性,0xe9ac,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f12,13,HPF,12,系数显著性,0xe9ad,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f13,13,HPF,13,系数幅值,0xe9ae,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f14,13,HPF,14,LFNST,0xe9af,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f15,13,HPF,15,变换工具,0xe9b0,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f16,13,HPF,16,符号预测,0xe9b1,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f17,13,HPF,17,变换跳过残差,0xe9b2,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f18,13,HPF,18,滤波与控制,0xe9b3,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HPF_f19,13,HPF,19,其余语法,0xe9b4,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_all,14,SPF,-1,全部语法,0xe9c0,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f00,14,SPF,0,是否划分,0xe9c1,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f01,14,SPF,1,划分方式,0xe9c2,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f02,14,SPF,2,跳过标志,0xe9c3,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f03,14,SPF,3,合并标志,0xe9c4,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f04,14,SPF,4,合并索引,0xe9c5,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f05,14,SPF,5,高级合并,0xe9c6,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f06,14,SPF,6,预测模式,0xe9c7,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f07,14,SPF,7,运动相关,0xe9c8,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f08,14,SPF,8,根 CBF,0xe9c9,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f09,14,SPF,9,分量 CBF,0xe9ca,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f10,14,SPF,10,末位置,0xe9cb,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f11,14,SPF,11,系数组显著性,0xe9cc,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f12,14,SPF,12,系数显著性,0xe9cd,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f13,14,SPF,13,系数幅值,0xe9ce,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f14,14,SPF,14,LFNST,0xe9cf,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f15,14,SPF,15,变换工具,0xe9d0,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f16,14,SPF,16,符号预测,0xe9d1,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f17,14,SPF,17,变换跳过残差,0xe9d2,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f18,14,SPF,18,滤波与控制,0xe9d3,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+SPF_f19,14,SPF,19,其余语法,0xe9d4,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_all,15,HSPF,-1,全部语法,0xe9e0,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f00,15,HSPF,0,是否划分,0xe9e1,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f01,15,HSPF,1,划分方式,0xe9e2,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f02,15,HSPF,2,跳过标志,0xe9e3,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f03,15,HSPF,3,合并标志,0xe9e4,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f04,15,HSPF,4,合并索引,0xe9e5,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f05,15,HSPF,5,高级合并,0xe9e6,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f06,15,HSPF,6,预测模式,0xe9e7,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f07,15,HSPF,7,运动相关,0xe9e8,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f08,15,HSPF,8,根 CBF,0xe9e9,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f09,15,HSPF,9,分量 CBF,0xe9ea,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f10,15,HSPF,10,末位置,0xe9eb,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f11,15,HSPF,11,系数组显著性,0xe9ec,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f12,15,HSPF,12,系数显著性,0xe9ed,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f13,15,HSPF,13,系数幅值,0xe9ee,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f14,15,HSPF,14,LFNST,0xe9ef,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f15,15,HSPF,15,变换工具,0xe9f0,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f16,15,HSPF,16,符号预测,0xe9f1,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f17,15,HSPF,17,变换跳过残差,0xe9f2,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f18,15,HSPF,18,滤波与控制,0xe9f3,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37
+HSPF_f19,15,HSPF,19,其余语法,0xe9f4,paired,BQMall-64-32 Johnny-64-32,BQMall-256-33 Johnny-64-33,22 27 32 37

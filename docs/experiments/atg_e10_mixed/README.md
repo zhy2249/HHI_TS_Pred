@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-26 · [ST2 四源开放训练与增量收益](st2_results.md)
+
 2026-12-26 · [ST1 各模块独立收益与定向验证](st1_results.md)
 
 [算法及数学依据](algorithm.md) · [训练和选择](selection.md) · [宏、复现与交接](usage.md) · [详细数据](../results/atg_e10_mixed/README.md) · [外部三组结果](../results/atg_e10_mixed/workbooks.md)
