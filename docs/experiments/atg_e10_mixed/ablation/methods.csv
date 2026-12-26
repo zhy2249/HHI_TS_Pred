@@ -1,0 +1,59 @@
+id,stage,run,group,model,purpose,source,macro,train,addresses,remove,existing,sps,identity,points
+0,P0,00_ref,0,Current,全局基准,Current,absent,冻结,原始重训练,none,ref,none,TS_FIXED_PREDICTOR=current,16
+1,P0,01_vrm_m1,1,VRM-L,交付版本,M1,1,冻结,M1,none,prod1,0xA301,group=1 model=VRM-L-M1,16
+2,P0,02_w1,2,W1,交付版本,M1,2,冻结,W1,none,prod2,0x5D01,group=2 model=W1,16
+3,P0,03_j3_m1,3,J3-Add,交付版本,M1,3,冻结,M1,none,prod3,0xB501,group=3 model=J3-Add-M1,16
+4,P0,04_g1_old,1,VRM-L,微调前版本,parent,1,冻结,原版,none,old1,0xA201/0xA211,group=1 model=VRM-L,16
+5,P0,05_g3_old,3,J3-Add,微调前版本,parent,3,冻结,原版,none,old3,0xB401/0xB421,group=3 model=J3-Add,16
+6,P0,06_g1_sample,1,VRM-L,仅统一选图及配准,proposed,1,冻结原权值,原版地址+统一采样,none,none,0xCE06,E10-M1-AB1 id=06 group=1 run=06_g1_sample,16
+7,P0,07_g3_sample,3,J3-Add,仅统一选图及配准,proposed,3,冻结原权值,原版地址+统一采样,none,none,0xCE07,E10-M1-AB1 id=07 group=3 run=07_g3_sample,16
+8,P0,08_g1_lb,1,VRM-L,只用 LB 再拟合,proposed,1,M1-LB,原版地址+统一采样,none,none,0xCE08,E10-M1-AB1 id=08 group=1 run=08_g1_lb,16
+9,P0,09_g3_lb,3,J3-Add,只用 LB 再拟合,proposed,3,M1-LB,原版地址+统一采样,none,none,0xCE09,E10-M1-AB1 id=09 group=3 run=09_g3_lb,16
+10,P0,10_g1_mix,1,VRM-L,混合拟合，保留原地址,proposed,1,M1-mix 固定地址,原版地址+统一采样,none,none,0xCE0A,E10-M1-AB1 id=10 group=1 run=10_g1_mix,16
+11,P0,11_g3_mix,3,J3-Add,混合拟合，保留原地址,proposed,3,M1-mix 固定地址,原版地址+统一采样,none,none,0xCE0B,E10-M1-AB1 id=11 group=3 run=11_g3_mix,16
+12,P1,12_z3_base,3,J3-Add,同构公共底座,proposed,3,Z 重训,M1 固定结构,VRMGPHSFAK,none,0xCE0C,E10-M1-AB1 id=12 group=3 run=12_z3_base,16
+13,P1,13_z3_temporal,3,J3-Add,同构仅时域,proposed,3,Z 重训,M1 固定结构,PHSFAK,none,0xCE0D,E10-M1-AB1 id=13 group=3 run=13_z3_temporal,16
+14,P1,14_z3_local,3,J3-Add,同构仅非时域,proposed,3,Z 重训,M1 固定结构,VRMG,none,0xCE0E,E10-M1-AB1 id=14 group=3 run=14_z3_local,16
+15,P1,15_z3_full,3,J3-Add,同构全量,proposed,3,Z 重训,M1 固定结构,none,none,0xCE0F,E10-M1-AB1 id=15 group=3 run=15_z3_full,16
+16,P1,16_z3_no_v,3,J3-Add,去除参考图亮度及未配准纹理,proposed,3,Z 重训,M1 固定结构,V,none,0xCE10,E10-M1-AB1 id=16 group=3 run=16_z3_no_v,16
+17,P1,17_z3_no_r,3,J3-Add,去除参考图结构标签,proposed,3,Z 重训,M1 固定结构,R,none,0xCE11,E10-M1-AB1 id=17 group=3 run=17_z3_no_r,16
+18,P1,18_z3_no_m,3,J3-Add,去除运动场及运动配准,proposed,3,Z 重训,M1 固定结构,M,none,0xCE12,E10-M1-AB1 id=18 group=3 run=18_z3_no_m,16
+19,P1,19_z3_no_g,3,J3-Add,去除参考图关系与质量描述,proposed,3,Z 重训,M1 固定结构,G,none,0xCE13,E10-M1-AB1 id=19 group=3 run=19_z3_no_g,16
+20,P2,20_z3_no_p,3,J3-Add,去除当前语法路径与块形状,proposed,3,Z 重训,M1 固定结构,P,none,0xCE14,E10-M1-AB1 id=20 group=3 run=20_z3_no_p,16
+21,P2,21_z3_no_h,3,J3-Add,去除跨语法历史,proposed,3,Z 重训,M1 固定结构,H,none,0xCE15,E10-M1-AB1 id=21 group=3 run=21_z3_no_h,16
+22,P2,22_z3_no_s,3,J3-Add,去除空间邻块结构和接触,proposed,3,Z 重训,M1 固定结构,S,none,0xCE16,E10-M1-AB1 id=22 group=3 run=22_z3_no_s,16
+23,P2,23_z3_no_f,3,J3-Add,去除邻块频域与填充,proposed,3,Z 重训,M1 固定结构,F,none,0xCE17,E10-M1-AB1 id=23 group=3 run=23_z3_no_f,16
+24,P2,24_z3_no_a,3,J3-Add,去除概率内部状态额外读出,proposed,3,Z 重训,M1 固定结构,A,none,0xCE18,E10-M1-AB1 id=24 group=3 run=24_z3_no_a,16
+25,P2,25_z3_no_k,3,J3-Add,去除当前系数编码进度,proposed,3,Z 重训,M1 固定结构,K,none,0xCE19,E10-M1-AB1 id=25 group=3 run=25_z3_no_k,16
+26,P2,26_z1_full,1,VRM-L,组 1 同构全量,proposed,1,Z 重训,M1 固定结构,none,none,0xCE1A,E10-M1-AB1 id=26 group=1 run=26_z1_full,16
+27,P2,27_z1_no_v,1,VRM-L,去除参考图亮度及未配准纹理,proposed,1,Z 重训,M1 固定结构,V,none,0xCE1B,E10-M1-AB1 id=27 group=1 run=27_z1_no_v,16
+28,P2,28_z1_no_r,1,VRM-L,去除参考图结构标签,proposed,1,Z 重训,M1 固定结构,R,none,0xCE1C,E10-M1-AB1 id=28 group=1 run=28_z1_no_r,16
+29,P2,29_z1_no_m,1,VRM-L,去除运动场及运动配准,proposed,1,Z 重训,M1 固定结构,M,none,0xCE1D,E10-M1-AB1 id=29 group=1 run=29_z1_no_m,16
+30,P2,30_z1_no_g,1,VRM-L,去除参考图关系与质量描述,proposed,1,Z 重训,M1 固定结构,G,none,0xCE1E,E10-M1-AB1 id=30 group=1 run=30_z1_no_g,16
+31,P2,31_z2_full,2,W1,组 2 同构全量,proposed,2,Z 重训,W1 固定结构,none,none,0xCE1F,E10-M1-AB1 id=31 group=2 run=31_z2_full,16
+32,P2,32_z2_no_p,2,W1,去除当前语法路径与块形状,proposed,2,Z 重训,W1 固定结构,P,none,0xCE20,E10-M1-AB1 id=32 group=2 run=32_z2_no_p,16
+33,P2,33_z2_no_h,2,W1,去除跨语法历史,proposed,2,Z 重训,W1 固定结构,H,none,0xCE21,E10-M1-AB1 id=33 group=2 run=33_z2_no_h,16
+34,P2,34_z2_no_s,2,W1,去除空间邻块结构和接触,proposed,2,Z 重训,W1 固定结构,S,none,0xCE22,E10-M1-AB1 id=34 group=2 run=34_z2_no_s,16
+35,P2,35_z2_no_f,2,W1,去除邻块频域与填充,proposed,2,Z 重训,W1 固定结构,F,none,0xCE23,E10-M1-AB1 id=35 group=2 run=35_z2_no_f,16
+36,P2,36_z2_no_a,2,W1,去除概率内部状态额外读出,proposed,2,Z 重训,W1 固定结构,A,none,0xCE24,E10-M1-AB1 id=36 group=2 run=36_z2_no_a,16
+37,P2,37_z2_no_k,2,W1,去除当前系数编码进度,proposed,2,Z 重训,W1 固定结构,K,none,0xCE25,E10-M1-AB1 id=37 group=2 run=37_z2_no_k,16
+38,P2,38_w1_static,2,W1,W1 原权值关闭校准,proposed,2,冻结原权值,W1 固定结构,C,none,0xCE26,E10-M1-AB1 id=38 group=2 run=38_w1_static,16
+39,P2,39_z2_no_c,2,W1,去除W1 在线校准,proposed,2,Z 重训,W1 固定结构,C,none,0xCE27,E10-M1-AB1 id=39 group=2 run=39_z2_no_c,16
+40,P3,40_g1_dist,1,VRM-L,候选仅开放 t12、t29,proposed,1,M1-mix 受限换位,D,none,none,0xCE28,E10-M1-AB1 id=40 group=1 run=40_g1_dist,16
+41,P3,41_g3_dist,3,J3-Add,候选仅开放 t12、t29,proposed,3,M1-mix 受限换位,D,none,none,0xCE29,E10-M1-AB1 id=41 group=3 run=41_g3_dist,16
+42,P3,42_g1_dist_pair,1,VRM-L,候选再开放 t27,proposed,1,M1-mix 受限换位,D+t27,none,none,0xCE2A,E10-M1-AB1 id=42 group=1 run=42_g1_dist_pair,16
+43,P3,43_g3_dist_pair,3,J3-Add,候选再开放 t27,proposed,3,M1-mix 受限换位,D+t27,none,none,0xCE2B,E10-M1-AB1 id=43 group=3 run=43_g3_dist_pair,16
+44,P3,44_g1_no_pair,1,VRM-L,只禁止 t27 参与替换,proposed,1,M1-mix 受限换位,ALL-t27,none,none,0xCE2C,E10-M1-AB1 id=44 group=1 run=44_g1_no_pair,16
+45,P3,45_g3_no_pair,3,J3-Add,只禁止 t27 参与替换,proposed,3,M1-mix 受限换位,ALL-t27,none,none,0xCE2D,E10-M1-AB1 id=45 group=3 run=45_g3_no_pair,16
+46,P3,46_z1_no_x,1,VRM-L,去除运动配准采样,proposed,1,Z 重训,M1 固定结构,X,none,0xCE2E,E10-M1-AB1 id=46 group=1 run=46_z1_no_x,16
+47,P3,47_z3_no_x,3,J3-Add,去除运动配准采样,proposed,3,Z 重训,M1 固定结构,X,none,0xCE2F,E10-M1-AB1 id=47 group=3 run=47_z3_no_x,16
+48,P4,48_z3_only_v,3,J3-Add,只给公共底座增加参考图亮度及未配准纹理,proposed,3,Z 重训,M1 固定结构,RMGPHSFAK,none,0xCE30,E10-M1-AB1 id=48 group=3 run=48_z3_only_v,16
+49,P4,49_z3_only_r,3,J3-Add,只给公共底座增加参考图结构标签,proposed,3,Z 重训,M1 固定结构,VMGPHSFAK,none,0xCE31,E10-M1-AB1 id=49 group=3 run=49_z3_only_r,16
+50,P4,50_z3_only_m,3,J3-Add,只给公共底座增加运动场及运动配准,proposed,3,Z 重训,M1 固定结构,VRGPHSFAK,none,0xCE32,E10-M1-AB1 id=50 group=3 run=50_z3_only_m,16
+51,P4,51_z3_only_g,3,J3-Add,只给公共底座增加参考图关系与质量描述,proposed,3,Z 重训,M1 固定结构,VRMPHSFAK,none,0xCE33,E10-M1-AB1 id=51 group=3 run=51_z3_only_g,16
+52,P4,52_z3_only_p,3,J3-Add,只给公共底座增加当前语法路径与块形状,proposed,3,Z 重训,M1 固定结构,VRMGHSFAK,none,0xCE34,E10-M1-AB1 id=52 group=3 run=52_z3_only_p,16
+53,P4,53_z3_only_h,3,J3-Add,只给公共底座增加跨语法历史,proposed,3,Z 重训,M1 固定结构,VRMGPSFAK,none,0xCE35,E10-M1-AB1 id=53 group=3 run=53_z3_only_h,16
+54,P4,54_z3_only_s,3,J3-Add,只给公共底座增加空间邻块结构和接触,proposed,3,Z 重训,M1 固定结构,VRMGPHFAK,none,0xCE36,E10-M1-AB1 id=54 group=3 run=54_z3_only_s,16
+55,P4,55_z3_only_f,3,J3-Add,只给公共底座增加邻块频域与填充,proposed,3,Z 重训,M1 固定结构,VRMGPHSAK,none,0xCE37,E10-M1-AB1 id=55 group=3 run=55_z3_only_f,16
+56,P4,56_z3_only_a,3,J3-Add,只给公共底座增加概率内部状态额外读出,proposed,3,Z 重训,M1 固定结构,VRMGPHSFK,none,0xCE38,E10-M1-AB1 id=56 group=3 run=56_z3_only_a,16
+57,P4,57_z3_only_k,3,J3-Add,只给公共底座增加当前系数编码进度,proposed,3,Z 重训,M1 固定结构,VRMGPHSFA,none,0xCE39,E10-M1-AB1 id=57 group=3 run=57_z3_only_k,16

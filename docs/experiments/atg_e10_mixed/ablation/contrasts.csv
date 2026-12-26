@@ -1,0 +1,76 @@
+pair,candidate,reference,effect,note,stage
+R01,01_vrm_m1,00_ref,对 Current 的总效果,,P0
+R02,02_w1,00_ref,对 Current 的总效果,,P0
+R03,03_j3_m1,00_ref,对 Current 的总效果,,P0
+R04,04_g1_old,00_ref,对 Current 的总效果,,P0
+R05,05_g3_old,00_ref,对 Current 的总效果,,P0
+R06,06_g1_sample,00_ref,对 Current 的总效果,,P0
+R07,07_g3_sample,00_ref,对 Current 的总效果,,P0
+R08,08_g1_lb,00_ref,对 Current 的总效果,,P0
+R09,09_g3_lb,00_ref,对 Current 的总效果,,P0
+R10,10_g1_mix,00_ref,对 Current 的总效果,,P0
+R11,11_g3_mix,00_ref,对 Current 的总效果,,P0
+G1_total,01_vrm_m1,04_g1_old,M1 对旧版,,P0
+G1_sample,06_g1_sample,04_g1_old,统一选图与运动基线规则的合计改动,,P0
+G1_refit,08_g1_lb,06_g1_sample,LB 固定地址再拟合,,P0
+G1_mix,10_g1_mix,08_g1_lb,在同一拟合流程中换用混合训练配方,,P0
+G1_weights,10_g1_mix,06_g1_sample,固定地址更新权值的总效果,,P0
+G1_exchange,01_vrm_m1,10_g1_mix,开放每表一位替换并联合重估的增量,,P0
+G3_total,03_j3_m1,05_g3_old,M1 对旧版,,P0
+G3_sample,07_g3_sample,05_g3_old,统一选图与运动基线规则的合计改动,,P0
+G3_refit,09_g3_lb,07_g3_sample,LB 固定地址再拟合,,P0
+G3_mix,11_g3_mix,09_g3_lb,在同一拟合流程中换用混合训练配方,,P0
+G3_weights,11_g3_mix,07_g3_sample,固定地址更新权值的总效果,,P0
+G3_exchange,03_j3_m1,11_g3_mix,开放每表一位替换并联合重估的增量,,P0
+deploy_32,03_j3_m1,02_w1,选择组 3 代替组 2 的整包差异,含架构、训练与信息差异,P0
+deploy_31,03_j3_m1,01_vrm_m1,选择组 3 代替组 1 的整包差异,含架构、训练与信息差异,P0
+T,13_z3_temporal,12_z3_base,时域单独增加,,P1
+N,14_z3_local,12_z3_base,非时域单独增加,,P1
+T_given_N,15_z3_full,14_z3_local,已有非时域时增加时域,,P1
+N_given_T,15_z3_full,13_z3_temporal,已有时域时增加非时域,,P1
+joint,15_z3_full,12_z3_base,同构联合效果,,P1
+Z3_bridge,15_z3_full,03_j3_m1,组 3 重训与原交付差异,,P1
+Z3_drop_V,15_z3_full,16_z3_no_v,有其他信息时增加参考图亮度及未配准纹理,,P1
+Z3_drop_R,15_z3_full,17_z3_no_r,有其他信息时增加参考图结构标签,,P1
+Z3_drop_M,15_z3_full,18_z3_no_m,有其他信息时增加运动场及运动配准,,P1
+Z3_drop_G,15_z3_full,19_z3_no_g,有其他信息时增加参考图关系与质量描述,,P1
+Z3_drop_P,15_z3_full,20_z3_no_p,有其他信息时增加当前语法路径与块形状,,P2
+Z3_drop_H,15_z3_full,21_z3_no_h,有其他信息时增加跨语法历史,,P2
+Z3_drop_S,15_z3_full,22_z3_no_s,有其他信息时增加空间邻块结构和接触,,P2
+Z3_drop_F,15_z3_full,23_z3_no_f,有其他信息时增加邻块频域与填充,,P2
+Z3_drop_A,15_z3_full,24_z3_no_a,有其他信息时增加概率内部状态额外读出,,P2
+Z3_drop_K,15_z3_full,25_z3_no_k,有其他信息时增加当前系数编码进度,,P2
+Z1_bridge,26_z1_full,01_vrm_m1,组 1 重训与原交付差异,,P2
+Z1_drop_V,26_z1_full,27_z1_no_v,有其他信息时增加参考图亮度及未配准纹理,,P2
+Z1_drop_R,26_z1_full,28_z1_no_r,有其他信息时增加参考图结构标签,,P2
+Z1_drop_M,26_z1_full,29_z1_no_m,有其他信息时增加运动场及运动配准,,P2
+Z1_drop_G,26_z1_full,30_z1_no_g,有其他信息时增加参考图关系与质量描述,,P2
+Z2_bridge,31_z2_full,02_w1,组 2 重训与原交付差异,,P2
+Z2_drop_P,31_z2_full,32_z2_no_p,有其他信息时增加当前语法路径与块形状,,P2
+Z2_drop_H,31_z2_full,33_z2_no_h,有其他信息时增加跨语法历史,,P2
+Z2_drop_S,31_z2_full,34_z2_no_s,有其他信息时增加空间邻块结构和接触,,P2
+Z2_drop_F,31_z2_full,35_z2_no_f,有其他信息时增加邻块频域与填充,,P2
+Z2_drop_A,31_z2_full,36_z2_no_a,有其他信息时增加概率内部状态额外读出,,P2
+Z2_drop_K,31_z2_full,37_z2_no_k,有其他信息时增加当前系数编码进度,,P2
+W1_cal,02_w1,38_w1_static,交付模型对在线校准的直接依赖,,P2
+Z2_drop_C,31_z2_full,39_z2_no_c,有其他信息时增加W1 在线校准,,P2
+G1_pool_dist,40_g1_dist,10_g1_mix,开放两种距离,同预算重新选择地址及权值,P3
+G1_pool_pair,42_g1_dist_pair,40_g1_dist,距离之外开放同侧或跨侧判断,同预算重新选择地址及权值,P3
+G1_pool_other,01_vrm_m1,42_g1_dist_pair,开放其余参考条件的联合增量,同预算重新选择地址及权值,P3
+G1_pool_pair_last,01_vrm_m1,44_g1_no_pair,其余条件可用时允许 t27 参加搜索,同预算重新选择地址及权值,P3
+G3_pool_dist,41_g3_dist,11_g3_mix,开放两种距离,同预算重新选择地址及权值,P3
+G3_pool_pair,43_g3_dist_pair,41_g3_dist,距离之外开放同侧或跨侧判断,同预算重新选择地址及权值,P3
+G3_pool_other,03_j3_m1,43_g3_dist_pair,开放其余参考条件的联合增量,同预算重新选择地址及权值,P3
+G3_pool_pair_last,03_j3_m1,45_g3_no_pair,其余条件可用时允许 t27 参加搜索,同预算重新选择地址及权值,P3
+Z1_drop_X,26_z1_full,46_z1_no_x,有其他信息时增加运动配准采样,,P3
+Z3_drop_X,15_z3_full,47_z3_no_x,有其他信息时增加运动配准采样,,P3
+Z3_only_V,48_z3_only_v,12_z3_base,单独开放参考图亮度及未配准纹理,与相同底座比较，含混合条件的位仍受约束,P4
+Z3_only_R,49_z3_only_r,12_z3_base,单独开放参考图结构标签,与相同底座比较，含混合条件的位仍受约束,P4
+Z3_only_M,50_z3_only_m,12_z3_base,单独开放运动场及运动配准,与相同底座比较，含混合条件的位仍受约束,P4
+Z3_only_G,51_z3_only_g,12_z3_base,单独开放参考图关系与质量描述,与相同底座比较，含混合条件的位仍受约束,P4
+Z3_only_P,52_z3_only_p,12_z3_base,单独开放当前语法路径与块形状,与相同底座比较，含混合条件的位仍受约束,P4
+Z3_only_H,53_z3_only_h,12_z3_base,单独开放跨语法历史,与相同底座比较，含混合条件的位仍受约束,P4
+Z3_only_S,54_z3_only_s,12_z3_base,单独开放空间邻块结构和接触,与相同底座比较，含混合条件的位仍受约束,P4
+Z3_only_F,55_z3_only_f,12_z3_base,单独开放邻块频域与填充,与相同底座比较，含混合条件的位仍受约束,P4
+Z3_only_A,56_z3_only_a,12_z3_base,单独开放概率内部状态额外读出,与相同底座比较，含混合条件的位仍受约束,P4
+Z3_only_K,57_z3_only_k,12_z3_base,单独开放当前系数编码进度,与相同底座比较，含混合条件的位仍受约束,P4
