@@ -8,6 +8,10 @@
 
 
 
+## 2026-12-26 · NX-R1 五任务独立重构
+
+[实现](atg_e10_mixed/nx_method.md) · [报告](atg_e10_mixed/nx_results.md) · [数据](results/atg_e10_mixed/nx/README.md)。以 BVI-DVC 的 137 条已验证训练码流扩大抽样。N6、N4、N2、N5、N3 依次拟合、重放和验证。保留候选相对 Current、条件加入及旧版直接比较。主计时 8,096 次，另对各任务全开的最慢点独立复查。未扩大到正式全帧。
+
 ## 2026-12-26 · N1-R2 分支独立训练及计时
 
 [方法](atg_e10_mixed/n1_method.md) · [分析](atg_e10_mixed/n1_results.md) · [数值](results/atg_e10_mixed/n1/README.md)。用 137 条 BVI-DVC 存量码流拟合，训练片名与短窗分离。主版本 R2 不继承历史对照 R1 的权值。重新拟合全部 31 个组合加公共对照，分别核算独立收益、条件增量和时间，区分显式时空特征与底层访问。
