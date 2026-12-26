@@ -8,6 +8,10 @@
 
 
 
+## 2026-12-26 · ER1 三组复训和六项联合对照
+
+[方法](atg_e10_mixed/er1_method.md) · [分析](atg_e10_mixed/er1_results.md) · [数据](results/atg_e10_mixed/er1/README.md)。先复现三组权值，分别用历史样本、独立 BVI-DVC 重训，再开放输入和容量、去掉新增时域依赖、重训精简候选。训练按子目标逐进程运行。R2 同范围优于组 3，R3 在划分与合并损失较多。交替解码共 3,904 次，固定路径与裁剪复编码分开。未进行正式全帧。
+
 ## 2026-12-26 · NX-R1 五任务独立重构
 
 [实现](atg_e10_mixed/nx_method.md) · [报告](atg_e10_mixed/nx_results.md) · [数据](results/atg_e10_mixed/nx/README.md)。以 BVI-DVC 的 137 条已验证训练码流扩大抽样。N6、N4、N2、N5、N3 依次拟合、重放和验证。保留候选相对 Current、条件加入及旧版直接比较。主计时 8,096 次，另对各任务全开的最慢点独立复查。未扩大到正式全帧。

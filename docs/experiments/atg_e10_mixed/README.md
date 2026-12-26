@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-26 · [ER1 原三组复训与六项联合建模](er1_results.md) · [方法及交接](er1_method.md) · [数据](../results/atg_e10_mixed/er1/README.md)
+
 2026-12-26 · [NX-R1 合并、末位置、跳过、幅值与残差标志](nx_results.md) · [方法与复现](nx_method.md)
 
 2026-12-26 · [N1 五分支与 31 种组合](n1_results.md) · [方法](n1_method.md)
