@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- [MA1 三组同范围与合并模式](atg_e10_mixed/ma1_cross/README.md)
+
 - [MA1 W1 子技术分组核算](atg_e10_mixed/ma1_w1_sets/README.md) · [逐片](atg_e10_mixed/ma1_w1_sets/curves.csv) · [逐点](atg_e10_mixed/ma1_w1_sets/points.csv)
 
 - [MA1 原三组消融数据](atg_e10_mixed/ma1/README.md) · [120 行逐族对照](atg_e10_mixed/ma1/families.csv) · [逐点](atg_e10_mixed/ma1/points.csv)

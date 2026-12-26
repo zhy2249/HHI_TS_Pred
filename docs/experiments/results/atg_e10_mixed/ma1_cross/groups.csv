@@ -1,0 +1,31 @@
+model,arm,groups,coverage,tables,weights_B,logical_header,level
+1,Current,,0x0,0,0,none,reference
+1,full,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19,0xfffff,151,9664,0xa301,archived full + replay
+1,N,0 1 2 9 10 13,0x2607,80,5120,0xed61,integer replay only
+1,O,3 4 5 6 7 8 11 12 14 15 16 17 18 19,0xfd9f8,71,4544,0xed62,integer replay only
+1,E,3 4 5 8 11 12,0x1938,40,2560,0xed63,integer replay only
+1,R,6 7 14 15 16 17 18 19,0xfc0c0,31,1984,0xed64,integer replay only
+1,NE,0 1 2 3 4 5 8 9 10 11 12 13,0x3f3f,120,7680,0xed65,integer replay only
+1,Merge,3 4 5,0x38,34,2176,0xed66,integer replay only
+1,NM,0 1 2 3 4 5 9 10 13,0x263f,114,7296,0xed67,integer replay only
+1,Q,6 7 8 11 12 14 15 16 17 18 19,0xfd9c0,37,2368,0xed68,integer replay only
+2,Current,,0x0,0,0,none,reference
+2,full,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19,0xfffff,286,9152,0x5d01,archived full + replay
+2,N,0 1 2 9 10 13,0x2607,123,3936,0xed51,integer replay only
+2,O,3 4 5 6 7 8 11 12 14 15 16 17 18 19,0xfd9f8,163,5216,0xed52,integer replay only
+2,E,3 4 5 8 11 12,0x1938,64,2048,0xed53,integer replay only
+2,R,6 7 14 15 16 17 18 19,0xfc0c0,99,3168,0xed54,integer replay only
+2,NE,0 1 2 3 4 5 8 9 10 11 12 13,0x3f3f,187,5984,0xed55,integer replay only
+2,Merge,3 4 5,0x38,38,1216,0xed56,integer replay only
+2,NM,0 1 2 3 4 5 9 10 13,0x263f,161,5152,0xed57,integer replay only
+2,Q,6 7 8 11 12 14 15 16 17 18 19,0xfd9c0,125,4000,0xed58,integer replay only
+3,Current,,0x0,0,0,none,reference
+3,full,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19,0xfffff,354,13312,0xb501,archived full + replay
+3,N,0 1 2 9 10 13,0x2607,134,5120,0xed71,integer replay only
+3,O,3 4 5 6 7 8 11 12 14 15 16 17 18 19,0xfd9f8,220,8192,0xed72,integer replay only
+3,E,3 4 5 8 11 12,0x1938,103,3296,0xed73,integer replay only
+3,R,6 7 14 15 16 17 18 19,0xfc0c0,117,4896,0xed74,integer replay only
+3,NE,0 1 2 3 4 5 8 9 10 11 12 13,0x3f3f,237,8416,0xed75,integer replay only
+3,Merge,3 4 5,0x38,70,2240,0xed76,integer replay only
+3,NM,0 1 2 3 4 5 9 10 13,0x263f,204,7360,0xed77,integer replay only
+3,Q,6 7 8 11 12 14 15 16 17 18 19,0xfd9c0,150,5952,0xed78,integer replay only

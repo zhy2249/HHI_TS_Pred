@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-26 · [MA1 三组同范围收益与合并模式](atg_e10_mixed/ma1_cross.md) · [结果](results/atg_e10_mixed/ma1_cross/README.md)
+
 - 2026-12-26 · [W1 子技术命名与分组收益](atg_e10_mixed/ma1_w1_names.md) · [分组数据](results/atg_e10_mixed/ma1_w1_sets/README.md)
 
 - 2026-12-26 · [MA1 原三组消融](atg_e10_mixed/ma1_results.md) · [方法与开关](atg_e10_mixed/ma1_methods.md) · [直接对照和计时](results/atg_e10_mixed/ma1/README.md) · [综合分析报告](atg_e10_mixed/ma1_review.md) · [子技术拆分建议](atg_e10_mixed/ma1_tool_split.md)
