@@ -1,0 +1,6 @@
+reader,stream,status
+off,G2_A1,1
+G1_A8,G3_A8,1
+G2_A8,G2_B7,1
+G2_B5,G2_B7,1
+G3_B2,G3_A8,1

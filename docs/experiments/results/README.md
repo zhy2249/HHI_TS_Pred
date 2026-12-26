@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- [MA1 原三组消融数据](atg_e10_mixed/ma1/README.md) · [120 行逐族对照](atg_e10_mixed/ma1/families.csv) · [逐点](atg_e10_mixed/ma1/points.csv)
+
 - [ST2 四源、20 族、两配置](atg_e10_mixed/st2/README.md) · [160 行主表](atg_e10_mixed/st2/families.csv) · [逐点](atg_e10_mixed/st2/points.csv)
 
 - [ST1 单项与定向验证](atg_e10_mixed/st1/README.md) · [36 组](atg_e10_mixed/st1/experiments.csv) · [逐点](atg_e10_mixed/st1/points.csv)
