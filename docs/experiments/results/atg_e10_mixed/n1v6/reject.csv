@@ -1,0 +1,12 @@
+decoder,stream,status,outcome
+Off,SFRTH_8,1,rejected_at_SPS
+SFRTH_8,V5-38P,1,rejected_at_SPS
+V5-38P,SFRTH_8,1,rejected_at_SPS
+SFRTH_8,SFRTH_4,1,rejected_at_SPS
+SFRTH_4,SFRTH_8,1,rejected_at_SPS
+SFRTH_4,SFRTH_2,1,rejected_at_SPS
+SFRTH_2,SFRTH_4,1,rejected_at_SPS
+SFTH,SFRTH_8,1,rejected_at_SPS
+SFH,SFTH,1,rejected_at_SPS
+SFRH_8,SFRH_4,1,rejected_at_SPS
+S,I-S,1,rejected_at_SPS
