@@ -1,6 +1,10 @@
 # N 系列完全实验和子实验编号
 
-**现行清单**　[1,212 个 N 系列编号](../results/atg_e10_mixed/nj1/register.csv) · [NJ1 完全与子实验开关](../results/atg_e10_mixed/nj1/links.csv) · [报告](nj1_results.md)
+**现行清单**　[1,470 个 N 系列编号](../results/atg_e10_mixed/nj2/register.csv) · [NJ2 开关](../results/atg_e10_mixed/nj2/links.csv) · [报告](nj2_results.md)
+
+NJ2 继承 1,212 个编号，新增 258 个 N1 编号。跨家族整合保留短名。重复开关按物理身份去重，原有编号对应的 NJ2 宏请查本轮 links.csv。
+
+**截至 NJ1 的清单**　[1,212 个 N 系列编号](../results/atg_e10_mixed/nj1/register.csv) · [NJ1 完全与子实验开关](../results/atg_e10_mixed/nj1/links.csv) · [报告](nj1_results.md)
 
 NJ1 沿用 987 个既有编号，新增 225 个 N1 编号。模组整合实验用 NJ1 短名，物理开关相同的组合按别名合并。切换新工程时以本轮模式表为准，旧登记项保留原工程编号。
 

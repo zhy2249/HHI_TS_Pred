@@ -1,0 +1,9 @@
+budget,cell,zero_gate,direction,magnitude,n,data,trial
+M30,M30_on,K06,False,False,26,BVI only,diagnostic
+M30,M30_abs,K06,False,True,26,BVI only,diagnostic
+M30,M30_sign,K06,True,False,26,BVI only,diagnostic
+M30,M30_both,K06,True,True,26,BVI only,diagnostic
+M34,M34_on,K10,False,False,22,BVI only,diagnostic
+M34,M34_abs,K10,False,True,22,BVI only,diagnostic
+M34,M34_sign,K10,True,False,22,BVI only,diagnostic
+M34,M34_both,K10,True,True,22,BVI only,diagnostic

@@ -1,0 +1,24 @@
+name,what,first,last,srcS,srcM
+M26,多任务，共享有符号系数,S01,K02,devS26,devM30
+M28,多任务，共享有符号系数,S03,K04,devS28,devM28
+M30,多任务，共享有符号系数,S05,K06,devS30,devM26
+M32,多任务，共享有符号系数,S07,K08,devS32,devM24
+M34,多任务，共享有符号系数,S09,K10,devS34,devM22
+M36,多任务，共享有符号系数,S11,K12,vS36,vM20
+Hist,允许 W1 额外历史,S13,K14,vHS30,vHM26
+Equal,固定同址同向共享,S05,K15,devS30,devHard26
+Private,固定同址分给三个任务,S05,K16,devS30,devPriv26
+Mask,固定同址只开关,S05,K17,devS30,devG26
+Signed,固定同址有符号共享,S05,K06,devS30,devM26
+Solo,独立分配，地址重选,S05,K18,devS30,vInd26
+Pooled,同向共享，地址重选,S05,K19,devS30,vEq26
+C0,原 C 地址，共享重训,S20,K21,devC30,devC26
+C1,原 C 地址，有符号共享,S20,K22,devC30,devCM26
+C2,仅重训原 C 的后三项,R0,K22,R0,devCM26
+Rear,仅后部联合训练,R0,K06,R0,devM26
+PrM,保留 U6，仅改后三项,Pr0,K06,Pr0,devM26
+Focus,仅重训首项,S05,R1,devS30,R1
+RefU,按 U6 字典重训,S23,K06,devU6,devM26
+Wide,低正则化对照,S24,K25,vS30a,vM26a
+Tight,高正则化对照,S26,K27,vS30b,vM26b
+Fast,第二套无额外历史字典,S28,K29,vS30,vM26

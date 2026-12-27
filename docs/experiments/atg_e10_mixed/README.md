@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-27 · [NJ2 多任务权值训练](nj2_results.md) · [流程及数据](../results/atg_e10_mixed/nj2/README.md)
+
 2026-12-27 · [NJ1 划分语法三档独选与合并](nj1_results.md) · [独立、联合和末加](../results/atg_e10_mixed/nj1/README.md)
 
 2026-12-27 · [SF1 SplitFlag 表级交叉](sf1_results.md) · [独立、联合与增量](../results/atg_e10_mixed/sf1/README.md)
