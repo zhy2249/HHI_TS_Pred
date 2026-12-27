@@ -1,0 +1,33 @@
+series,mask,id,added
+in,0,T9-C,
+in,1,in1,A08
+in,2,in2,A09
+in,3,in3,A08 A09
+in,4,in4,A15
+in,5,in5,A08 A15
+in,6,in6,A09 A15
+in,7,in7,A08 A09 A15
+in,8,in8,A19
+in,9,in9,A08 A19
+in,10,in10,A09 A19
+in,11,in11,A08 A09 A19
+in,12,in12,A15 A19
+in,13,in13,A08 A15 A19
+in,14,in14,A09 A15 A19
+in,15,T9,A08 A09 A15 A19
+out,0,T9-C,
+out,1,out1,C12
+out,2,out2,C15
+out,3,out3,C12 C15
+out,4,out4,C16
+out,5,out5,C12 C16
+out,6,out6,C15 C16
+out,7,out7,C12 C15 C16
+out,8,out8,C21
+out,9,out9,C12 C21
+out,10,out10,C15 C21
+out,11,out11,C12 C15 C21
+out,12,out12,C16 C21
+out,13,out13,C12 C16 C21
+out,14,out14,C15 C16 C21
+out,15,C,C12 C15 C16 C21

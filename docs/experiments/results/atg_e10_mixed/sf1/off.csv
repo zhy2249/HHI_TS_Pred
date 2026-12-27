@@ -1,0 +1,10 @@
+source,macro,kind,status,digest
+source/App/EncoderApp/encmain.cpp,0,syntax,0,ab87c2c95641a9d7787ca85fa6928c0401684ac382ae34a188a35ced046b651e
+source/Lib/EncoderLib/EncLib.cpp,0,syntax,0,842aac03eb95a0c1bd802453e34a017469b291688bafe93f47bb82c305c8d1cd
+source/Lib/EncoderLib/CABACWriter.cpp,0,syntax,0,8021322c802180b486952bc69673f8b7a733b9d408f5087e0937f21c7571acdd
+source/Lib/EncoderLib/VLCWriter.cpp,0,syntax,0,8f943589c8e4cfef62ee0c6c9a57e7603c97dbe1a638b2c1d492f11f49042c6f
+source/Lib/DecoderLib/BinDecoder.cpp,0,syntax,0,fac38287fd4aba3724c20b26e1e8e736f1993f017cf28cd9aafa2ce7902ee186
+source/Lib/DecoderLib/CABACReader.cpp,0,syntax,0,281c39ef6563fd85482aae34145df69cf68c3f45849352a0dd46b3551ded3e6a
+source/Lib/DecoderLib/VLCReader.cpp,0,syntax,0,b6e9733c4628e8032e77562dcf3f0de5fa50616ae28b410852707c78c27ccfc0
+source/Lib/CommonLib/Contexts.cpp,0,syntax,0,72849f82c52ac639edb421a9c6d4c069d8baca68c71f6ba7ec31506c91af05fa
+source/Lib/CommonLib/ContextModelling.cpp,0,syntax,0,1003d6384eed51f04d6e0baa45783833dbc120a9370f09458ea93d47cbab3f6a

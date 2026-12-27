@@ -1,6 +1,10 @@
 # N 系列完全实验和子实验编号
 
-**本轮清单**　[859 个族内版本](../results/atg_e10_mixed/fd2/register.csv) · [FD2 的 211 个宏值和计时](../results/atg_e10_mixed/fd2/all_catalog.csv) · [详细报告](fd2_results.md)
+**现行清单**　[987 个 N 系列编号](../results/atg_e10_mixed/sf1/register.csv) · [SF1 模式与开关](../results/atg_e10_mixed/sf1/catalog.csv) · [表级交叉报告](sf1_results.md)
+
+沿用 FD2 的 859 个编号。SF1 为 N1 的族内开关新增 128 个编号。跨家族整合使用 SF1 短名，旧编号对应的宏与新工程切换值分列，切换 SF1 以本轮模式清单为准。
+
+**截至 FD2 的清单**　[859 个族内版本](../results/atg_e10_mixed/fd2/register.csv) · [FD2 的 211 个宏值和计时](../results/atg_e10_mixed/fd2/all_catalog.csv) · [详细报告](fd2_results.md)
 
 保留前 685 个编号。FD2 新增 18 个整族、60 个单开、60 个去一、36 个局部组合，均沿用同任务同用途编号。其余 37 个对照、跨任务组合与完整模型独立用 FD2 短名。原始选路与别名另见 [选路清单](../results/atg_e10_mixed/fd2/routes.csv)，X7 后验补测为 211。
 
