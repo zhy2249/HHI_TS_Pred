@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-27 · [N1-V4 SplitFlag 的信息增量与等存储位宽](atg_e10_mixed/n1v4_results.md) · [方法](atg_e10_mixed/n1v4_method.md) · [数据](results/atg_e10_mixed/n1v4/README.md)
+
 - 2026-12-27 · [N1-V3 划分五分支对照](atg_e10_mixed/n1v3_results.md) · [方法](atg_e10_mixed/n1v3_method.md) · [数据](results/atg_e10_mixed/n1v3/README.md)
 
 - 2026-12-26 · [N4-V2 末位置五分支对照](atg_e10_mixed/n4v2_results.md) · [方法](atg_e10_mixed/n4v2_method.md) · [数据](results/atg_e10_mixed/n4v2/README.md)
