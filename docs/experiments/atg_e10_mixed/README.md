@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-27 · [N1 与 N4 近五轮专门消融清单](recent_ablations.md) · [版本与控制](../results/atg_e10_mixed/recent_ablations/README.md)
+
 2026-12-27 · [N1-V6 提案候选、适用条件与增量对照](n1v6_candidates.md) · [实测报告](n1v6_results.md)
 
 2026-12-27 · [N1-V6 五项分支及参考图预算](n1v6_results.md) · [方法及交接](n1v6_method.md) · [结果](../results/atg_e10_mixed/n1v6/README.md)

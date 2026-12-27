@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-27 · 近五轮 N1 与 N4 消融结果索引
+
+[版本与直接比较](results/atg_e10_mixed/recent_ablations/README.md)覆盖 N1-V3～V6、N4-V2。327 条既有记录，LB_HIGH 32 帧及 RA_HIGH 33 帧，BQMall、Johnny 各四点，合计 5,232 点。各轮分量及 6∶1∶1 沿用原记录，未新增测试或补点。
+
 ## 2026-12-27 · N1-V6 五项技术与参考图位宽
 
 2026-12-27　重训练 Current。N1-V5 38P 为技术参照。N1 仅编码树划分。LB_HIGH 32 帧、RA_HIGH 33 帧，QP 22、27、32、37。各片分量独立积分，6∶1∶1，两片等权。固定路径整数重放与原生解码逐帧核验。主窗 BQMall 和 Johnny，LB 从 64 起，RA 分别从 256、64 起。49 个版本 784 个实验流，另有 16 个 Current 点。补充 LB 为 BasketballDrill、FourPeople，RA 为 RaceHorsesC、BlowingBubbles（D 类），12 个模型加 5 个追加模型。无补点，无正式全帧。

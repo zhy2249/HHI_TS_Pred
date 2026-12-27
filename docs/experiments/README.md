@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-27 · [N1 与 N4 近五轮专门消融清单](atg_e10_mixed/recent_ablations.md) · [327 个版本与直接比较](results/atg_e10_mixed/recent_ablations/README.md)
+
 - 2026-12-27 · [N1-V6 四项子技术与四个总方案的提案取舍](atg_e10_mixed/n1v6_candidates.md) · [实测数据](results/atg_e10_mixed/n1v6/README.md)
 
 - 2026-12-27 · [N1-V6 五项划分技术与参考标签压缩](atg_e10_mixed/n1v6_results.md) · [方法](atg_e10_mixed/n1v6_method.md) · [数据](results/atg_e10_mixed/n1v6/README.md)
