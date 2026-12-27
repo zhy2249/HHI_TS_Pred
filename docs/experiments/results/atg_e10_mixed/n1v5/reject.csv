@@ -1,0 +1,8 @@
+decoder,stream,status,outcome
+Current,M1,1,legacy_FIFO_error
+OFF,M1,1,rejected_at_SPS
+M1,Original,1,rejected_at_SPS
+Original,M1,1,rejected_at_SPS
+M1,R1,1,rejected_at_SPS
+Smooth,M1,1,rejected_at_SPS
+M1,Smooth,1,rejected_at_SPS

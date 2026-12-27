@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-27 · [N1-V5 划分族特征、训练、共享与位宽](n1v5_results.md) · [方法及交接](n1v5_method.md) · [结果](../results/atg_e10_mixed/n1v5/README.md)
+
 2026-12-27 · [N1-V4 SplitFlag 的独立、联合与条件增量](n1v4_results.md) · [方法及交接](n1v4_method.md) · [结果](../results/atg_e10_mixed/n1v4/README.md)
 
 2026-12-27 · [N1-V3 划分的独立与联合收益](n1v3_results.md) · [方法及交接](n1v3_method.md) · [结果](../results/atg_e10_mixed/n1v3/README.md)
