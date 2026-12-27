@@ -1,5 +1,9 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+[N 系列实验编号和分组规则](n_experiment_numbers.md) · [完全实验与子实验速查](../results/atg_e10_mixed/recent_ablations/numbers.csv)
+
+后续 N 系列实验沿用上述编号登记。原有轮次、宏值和身份同时保留。完全版、子实验和对照分别列出，按任务与用途延续已有序号。
+
 2026-12-27 · [N1 与 N4 近五轮专门消融清单](recent_ablations.md) · [版本与控制](../results/atg_e10_mixed/recent_ablations/README.md)
 
 2026-12-27 · [N1-V6 提案候选、适用条件与增量对照](n1v6_candidates.md) · [实测报告](n1v6_results.md)

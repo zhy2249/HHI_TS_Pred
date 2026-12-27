@@ -1,0 +1,328 @@
+﻿清单编号,层级,分组,模型,本项设置,完全实验编号,比较对象,原版本键,允许输入,评分引用,未开或限制,实施方式,选题定位,说明
+N1-全01,完全实验,完全实验,SFRTH_8,全部五分支,N1-全01,N1-减08,N1-V6/31,SFRTH,SFRTH,无,共用教师 · 8 位图,全开参照,V6 全开八位图。与 V5 的 38P 对应
+N1-全02,完全实验,完全实验,SFRTH_4,全部五分支,N1-全02,N1-减08,N1-V6/35,SFRTH,SFRTH,无,共用教师 · 4 位图,全开备选,
+N1-全03,完全实验,完全实验,SFRTH_2,全部五分支,N1-全03,N1-减08,N1-V6/38,SFRTH,SFRTH,无,共用教师 · 2 位图,全开低位宽,二位标签图，查表权值仍为四位
+N1-全04,完全实验,完全实验,CoverageY,整模主版 38P,N1-全04,N1-对02,N1-V5/38,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,原主版 38P,主表时间来自研究程序。发布构建另列
+N1-全05,完全实验,完全实验,Smooth,整模备选 45P,N1-全05,N1-全04,N1-V5/45,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,原备选 45P,主表时间来自研究程序。发布构建另列
+N1-全06,完全实验,完全实验,Q4_ALL_FHA,四头＋全背景＋FHA,N1-全06,N1-对51,N1-V4/227,SPRVJFHA,SPRVJFHA,无,Q4 · ALL · 四个头,,与 127 固定模型大小相同。与 327 表数不同
+N1-全07,完全实验,完全实验,Q8_ALL_FHA,四头＋全背景＋FHA,N1-全07,N1-对46,N1-V4/127,SPRVJFHA,SPRVJFHA,无,Q8 · ALL · 四个头,,
+N1-全08,完全实验,完全实验,Q4fix_ALL_FHA,四头＋全背景＋FHA,N1-全08,N1-全07,N1-V4/327,SPRVJFHA,SPRVJFHA,无,Q4fix · ALL · 四个头,,与 127 的是否划分表数相同
+N1-全09,完全实验,完全实验,Q4w_ALL_FHA,四头＋全背景＋FHA,N1-全09,N1-全07,N1-V4/427,SPRVJFHA,SPRVJFHA,无,Q4w · ALL · 四个头,,与 127 的是否划分权值字节数相同
+N1-全10,完全实验,完全实验,Tree_ALL_FHA,四头＋全背景＋FHA,N1-全10,N1-全06,N1-V4/527,SPRVJFHA,SPRVJFHA,无,Tree · ALL · 四个头,,
+N1-全11,完全实验,完全实验,L_SPRVJ,全部五分支,N1-全11,N1-合69,N1-V3/63,SPRVJ,SPRVJ,无,查表,,J 的派生计算仍可依赖 S、R、V
+N1-全12,完全实验,完全实验,H_SPRVJ,全部五分支,N1-全12,N1-合49,N1-V3/31,SPRVJ,SPRVJ,无,高容量,,J 的派生计算仍可依赖 S、R、V
+N1-单01,子实验,单开,I-S,仅开 S,N1-全01,Current,N1-V6/101,S,S,FRTH,受限教师 · 无图,,
+N1-单02,子实验,单开,I-F,仅开 F,N1-全01,Current,N1-V6/102,F,F,SRTH,受限教师 · 无图,,
+N1-单03,子实验,单开,I-R_8,仅开 R,N1-全01,Current,N1-V6/104,R,R,SFTH,受限教师 · 8 位图,,
+N1-单04,子实验,单开,I-T,仅开 T,N1-全01,Current,N1-V6/108,T,T,SFRH,受限教师 · 无图,,
+N1-单05,子实验,单开,I-H,仅开 H,N1-全01,Current,N1-V6/116,H,H,SFRT,受限教师 · 无图,,
+N1-单06,子实验,单开,S,仅开 S,N1-全01,Current,N1-V6/1,S,S,FRTH,共用教师 · 无图,,
+N1-单07,子实验,单开,F,仅开 F,N1-全01,Current,N1-V6/2,F,F,SRTH,共用教师 · 无图,,
+N1-单08,子实验,单开,R_8,仅开 R,N1-全01,Current,N1-V6/4,R,R,SFTH,共用教师 · 8 位图,,
+N1-单09,子实验,单开,T,仅开 T,N1-全01,Current,N1-V6/8,T,T,SFRH,共用教师 · 无图,,
+N1-单10,子实验,单开,H,仅开 H,N1-全01,Current,N1-V6/16,H,H,SFRT,共用教师 · 无图,,
+N1-单11,子实验,单开,R_4,仅开 R,N1-全02,N1-单08,N1-V6/33,R,R,SFTH,共用教师 · 4 位图,,共用教师 R4，独立教师 104 为八位图
+N1-单12,子实验,单开,R_2,仅开 R,N1-全03,N1-单08,N1-V6/36,R,R,SFTH,共用教师 · 2 位图,,
+N1-单13,子实验,单开,Q8_B_F,背景上加 F,N1-全07,N1-对44,N1-V4/101,F,F,SPRVJHA,Q8 · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-单14,子实验,单开,Q8_B_H,背景上加 H,N1-全07,N1-对44,N1-V4/102,H,H,SPRVJFA,Q8 · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-单15,子实验,单开,Q8_B_A,背景上加 A,N1-全07,N1-对44,N1-V4/104,A,A,SPRVJFH,Q8 · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-单16,子实验,单开,Q8_N_F,背景上加 F,N1-全07,N1-对45,N1-V4/111,SPRVJF,SPRVJF,HA,Q8 · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-单17,子实验,单开,Q8_N_H,背景上加 H,N1-全07,N1-对45,N1-V4/112,SPRVJH,SPRVJH,FA,Q8 · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-单18,子实验,单开,Q8_N_A,背景上加 A,N1-全07,N1-对45,N1-V4/114,SPRVJA,SPRVJA,FH,Q8 · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-单19,子实验,单开,Q8_ALL_F,背景上加 F,N1-全07,N1-对46,N1-V4/121,SPRVJF,SPRVJF,HA,Q8 · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-单20,子实验,单开,Q8_ALL_H,背景上加 H,N1-全07,N1-对46,N1-V4/122,SPRVJH,SPRVJH,FA,Q8 · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-单21,子实验,单开,Q8_ALL_A,背景上加 A,N1-全07,N1-对46,N1-V4/124,SPRVJA,SPRVJA,FH,Q8 · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-单22,子实验,单开,Q4_B_F,背景上加 F,N1-全06,N1-对49,N1-V4/201,F,F,SPRVJHA,Q4 · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-单23,子实验,单开,Q4_B_H,背景上加 H,N1-全06,N1-对49,N1-V4/202,H,H,SPRVJFA,Q4 · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-单24,子实验,单开,Q4_B_A,背景上加 A,N1-全06,N1-对49,N1-V4/204,A,A,SPRVJFH,Q4 · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-单25,子实验,单开,Q4_N_F,背景上加 F,N1-全06,N1-对50,N1-V4/211,SPRVJF,SPRVJF,HA,Q4 · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-单26,子实验,单开,Q4_N_H,背景上加 H,N1-全06,N1-对50,N1-V4/212,SPRVJH,SPRVJH,FA,Q4 · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-单27,子实验,单开,Q4_N_A,背景上加 A,N1-全06,N1-对50,N1-V4/214,SPRVJA,SPRVJA,FH,Q4 · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-单28,子实验,单开,Q4_ALL_F,背景上加 F,N1-全06,N1-对51,N1-V4/221,SPRVJF,SPRVJF,HA,Q4 · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-单29,子实验,单开,Q4_ALL_H,背景上加 H,N1-全06,N1-对51,N1-V4/222,SPRVJH,SPRVJH,FA,Q4 · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-单30,子实验,单开,Q4_ALL_A,背景上加 A,N1-全06,N1-对51,N1-V4/224,SPRVJA,SPRVJA,FH,Q4 · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-单31,子实验,单开,Q4fix_B_F,背景上加 F,N1-全08,N1-对54,N1-V4/301,F,F,SPRVJHA,Q4fix · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-单32,子实验,单开,Q4fix_B_H,背景上加 H,N1-全08,N1-对54,N1-V4/302,H,H,SPRVJFA,Q4fix · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-单33,子实验,单开,Q4fix_B_A,背景上加 A,N1-全08,N1-对54,N1-V4/304,A,A,SPRVJFH,Q4fix · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-单34,子实验,单开,Q4fix_ALL_F,背景上加 F,N1-全08,N1-对56,N1-V4/321,SPRVJF,SPRVJF,HA,Q4fix · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-单35,子实验,单开,Q4fix_ALL_H,背景上加 H,N1-全08,N1-对56,N1-V4/322,SPRVJH,SPRVJH,FA,Q4fix · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-单36,子实验,单开,Q4fix_ALL_A,背景上加 A,N1-全08,N1-对56,N1-V4/324,SPRVJA,SPRVJA,FH,Q4fix · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-单37,子实验,单开,H_S,仅开 S,N1-全12,Current,N1-V3/1,S,S,PRVJ,高容量,,
+N1-单38,子实验,单开,H_P,仅开 P,N1-全12,Current,N1-V3/2,P,P,SRVJ,高容量,,
+N1-单39,子实验,单开,H_R,仅开 R,N1-全12,Current,N1-V3/4,R,R,SPVJ,高容量,,
+N1-单40,子实验,单开,H_V,仅开 V,N1-全12,Current,N1-V3/8,V,V,SPRJ,高容量,,
+N1-单41,子实验,单开,H_J,仅开 J,N1-全12,Current,N1-V3/16,J,J,SPRV,高容量,,J 的派生计算仍可依赖 S、R、V
+N1-单42,子实验,单开,L_S,仅开 S,N1-全11,Current,N1-V3/33,S,S,PRVJ,查表,,
+N1-单43,子实验,单开,L_P,仅开 P,N1-全11,Current,N1-V3/34,P,P,SRVJ,查表,,
+N1-单44,子实验,单开,L_R,仅开 R,N1-全11,Current,N1-V3/36,R,R,SPVJ,查表,,
+N1-单45,子实验,单开,L_V,仅开 V,N1-全11,Current,N1-V3/40,V,V,SPRJ,查表,,
+N1-单46,子实验,单开,L_J,仅开 J,N1-全11,Current,N1-V3/48,J,J,SPRV,查表,,J 的派生计算仍可依赖 S、R、V
+N1-合01,子实验,部分联合,SFT,联合 SFT,N1-全01,N1-合02,N1-V6/11,SFT,SFT,RH,共用教师 · 无图,主推 SFT,
+N1-合02,子实验,部分联合,SF,联合 SF,N1-全01,N1-单06,N1-V6/3,SF,SF,RTH,共用教师 · 无图,基础 SF,
+N1-合03,子实验,部分联合,SFH,联合 SFH,N1-全01,N1-合02,N1-V6/19,SFH,SFH,RT,共用教师 · 无图,,
+N1-合04,子实验,部分联合,I-SFH,联合 SFH,N1-全01,N1-合03,N1-V6/119,SFH,SFH,RT,受限教师 · 无图,,
+N1-合05,子实验,部分联合,SR_8,联合 SR,N1-全01,Current,N1-V6/5,SR,SR,FTH,共用教师 · 8 位图,,
+N1-合06,子实验,部分联合,FR_8,联合 FR,N1-全01,Current,N1-V6/6,FR,FR,STH,共用教师 · 8 位图,,
+N1-合07,子实验,部分联合,SFR_8,联合 SFR,N1-全01,Current,N1-V6/7,SFR,SFR,TH,共用教师 · 8 位图,,
+N1-合08,子实验,部分联合,ST,联合 ST,N1-全01,Current,N1-V6/9,ST,ST,FRH,共用教师 · 无图,,
+N1-合09,子实验,部分联合,FT,联合 FT,N1-全01,Current,N1-V6/10,FT,FT,SRH,共用教师 · 无图,,
+N1-合10,子实验,部分联合,RT_8,联合 RT,N1-全01,Current,N1-V6/12,RT,RT,SFH,共用教师 · 8 位图,,
+N1-合11,子实验,部分联合,SRT_8,联合 SRT,N1-全01,Current,N1-V6/13,SRT,SRT,FH,共用教师 · 8 位图,,
+N1-合12,子实验,部分联合,FRT_8,联合 FRT,N1-全01,Current,N1-V6/14,FRT,FRT,SH,共用教师 · 8 位图,,
+N1-合13,子实验,部分联合,SH,联合 SH,N1-全01,Current,N1-V6/17,SH,SH,FRT,共用教师 · 无图,,
+N1-合14,子实验,部分联合,FH,联合 FH,N1-全01,Current,N1-V6/18,FH,FH,SRT,共用教师 · 无图,,
+N1-合15,子实验,部分联合,RH_8,联合 RH,N1-全01,Current,N1-V6/20,RH,RH,SFT,共用教师 · 8 位图,,
+N1-合16,子实验,部分联合,SRH_8,联合 SRH,N1-全01,Current,N1-V6/21,SRH,SRH,FT,共用教师 · 8 位图,,
+N1-合17,子实验,部分联合,FRH_8,联合 FRH,N1-全01,Current,N1-V6/22,FRH,FRH,ST,共用教师 · 8 位图,,
+N1-合18,子实验,部分联合,TH,联合 TH,N1-全01,Current,N1-V6/24,TH,TH,SFR,共用教师 · 无图,,
+N1-合19,子实验,部分联合,STH,联合 STH,N1-全01,Current,N1-V6/25,STH,STH,FR,共用教师 · 无图,,
+N1-合20,子实验,部分联合,FTH,联合 FTH,N1-全01,Current,N1-V6/26,FTH,FTH,SR,共用教师 · 无图,,
+N1-合21,子实验,部分联合,RTH_8,联合 RTH,N1-全01,Current,N1-V6/28,RTH,RTH,SF,共用教师 · 8 位图,,
+N1-合22,子实验,部分联合,Local,仅非时域,N1-全04,N1-对17,N1-V5/26,PSFHA,PSFHA,VGRMX,56 表 · 4 位 · 2 头,,评分仅本图，教师可用全输入
+N1-合23,子实验,部分联合,Q8_B_FHA,受限背景＋FHA,N1-全07,N1-对44,N1-V4/107,FHA,FHA,SPRVJ,Q8 · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-合24,子实验,部分联合,Q8_N_FHA,受限背景＋FHA,N1-全07,N1-对45,N1-V4/117,SPRVJFHA,SPRVJFHA,无,Q8 · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-合25,子实验,部分联合,Q8_SPV_FHA,受限背景＋FHA,N1-全07,N1-对47,N1-V4/137,SPVFHA,SPVFA,RJ,Q8 · SPV · 四个头,,允许 H，评分中无 H 引用。历史维护开销另计
+N1-合26,子实验,部分联合,Q8_SP_FHA,受限背景＋FHA,N1-全07,N1-对48,N1-V4/147,SPFHA,SPFHA,RVJ,Q8 · SP · 四个头,,
+N1-合27,子实验,部分联合,Q4_B_FHA,受限背景＋FHA,N1-全06,N1-对49,N1-V4/207,FHA,FHA,SPRVJ,Q4 · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-合28,子实验,部分联合,Q4_N_FHA,受限背景＋FHA,N1-全06,N1-对50,N1-V4/217,SPRVJFHA,SPRVJFHA,无,Q4 · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-合29,子实验,部分联合,Q4_SPV_FHA,受限背景＋FHA,N1-全06,N1-对52,N1-V4/237,SPVFHA,SPVFHA,RJ,Q4 · SPV · 四个头,,
+N1-合30,子实验,部分联合,Q4_SP_FHA,受限背景＋FHA,N1-全06,N1-对53,N1-V4/247,SPFHA,SPFHA,RVJ,Q4 · SP · 四个头,,
+N1-合31,子实验,部分联合,Q4fix_B_FHA,受限背景＋FHA,N1-全08,N1-对54,N1-V4/307,FHA,FHA,SPRVJ,Q4fix · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-合32,子实验,部分联合,Q4fix_N_FHA,受限背景＋FHA,N1-全08,N1-对55,N1-V4/317,SPRVJFHA,SPRVJFHA,无,Q4fix · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-合33,子实验,部分联合,Q4fix_SPV_FHA,受限背景＋FHA,N1-全08,N1-对57,N1-V4/337,SPVFHA,SPVFA,RJ,Q4fix · SPV · 四个头,,允许 H，评分中无 H 引用。历史维护开销另计
+N1-合34,子实验,部分联合,Q4fix_SP_FHA,受限背景＋FHA,N1-全08,N1-对58,N1-V4/347,SPFHA,SPFHA,RVJ,Q4fix · SP · 四个头,,
+N1-合35,子实验,部分联合,Q4w_B_FHA,受限背景＋FHA,N1-全09,Current,N1-V4/407,FHA,FHA,SPRVJ,Q4w · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-合36,子实验,部分联合,Q4w_N_FHA,受限背景＋FHA,N1-全09,N1-对59,N1-V4/417,SPRVJFHA,SPRVJFHA,无,Q4w · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-合37,子实验,部分联合,Q4w_SPV_FHA,受限背景＋FHA,N1-全09,N1-对61,N1-V4/437,SPVFHA,SPVFHA,RJ,Q4w · SPV · 四个头,,
+N1-合38,子实验,部分联合,Q4w_SP_FHA,受限背景＋FHA,N1-全09,N1-对62,N1-V4/447,SPFHA,SPFHA,RVJ,Q4w · SP · 四个头,,
+N1-合39,子实验,部分联合,Tree_B_FHA,受限背景＋FHA,N1-全10,Current,N1-V4/507,FHA,FHA,SPRVJ,Tree · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-合40,子实验,部分联合,Tree_N_FHA,受限背景＋FHA,N1-全10,N1-对63,N1-V4/517,SPRVJFHA,SPRVJFHA,无,Tree · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-合41,子实验,部分联合,Tree_SPV_FHA,受限背景＋FHA,N1-全10,N1-对65,N1-V4/537,SPVFHA,SPVFHA,RJ,Tree · SPV · 四个头,,
+N1-合42,子实验,部分联合,Tree_SP_FHA,受限背景＋FHA,N1-全10,N1-对66,N1-V4/547,SPFHA,SPFHA,RVJ,Tree · SP · 四个头,,
+N1-合43,子实验,部分联合,H_SP,联合 SP,N1-全12,N1-单37,N1-V3/3,SP,SP,RVJ,高容量,,
+N1-合44,子实验,部分联合,H_SR,联合 SR,N1-全12,Current,N1-V3/5,SR,SR,PVJ,高容量,,
+N1-合45,子实验,部分联合,H_PR,联合 PR,N1-全12,Current,N1-V3/6,PR,PR,SVJ,高容量,,
+N1-合46,子实验,部分联合,H_SPR,联合 SPR,N1-全12,Current,N1-V3/7,SPR,SPR,VJ,高容量,,
+N1-合47,子实验,部分联合,H_SV,联合 SV,N1-全12,Current,N1-V3/9,SV,SV,PRJ,高容量,,
+N1-合48,子实验,部分联合,H_PV,联合 PV,N1-全12,Current,N1-V3/10,PV,PV,SRJ,高容量,,
+N1-合49,子实验,部分联合,H_SPV,联合 SPV,N1-全12,N1-合43,N1-V3/11,SPV,SPV,RJ,高容量,,
+N1-合50,子实验,部分联合,H_RV,联合 RV,N1-全12,Current,N1-V3/12,RV,RV,SPJ,高容量,,
+N1-合51,子实验,部分联合,H_SRV,联合 SRV,N1-全12,Current,N1-V3/13,SRV,SRV,PJ,高容量,,
+N1-合52,子实验,部分联合,H_PRV,联合 PRV,N1-全12,Current,N1-V3/14,PRV,PRV,SJ,高容量,,
+N1-合53,子实验,部分联合,H_SJ,联合 SJ,N1-全12,Current,N1-V3/17,SJ,SJ,PRV,高容量,,J 的派生计算仍可依赖 S、R、V
+N1-合54,子实验,部分联合,H_PJ,联合 PJ,N1-全12,Current,N1-V3/18,PJ,PJ,SRV,高容量,,J 的派生计算仍可依赖 S、R、V
+N1-合55,子实验,部分联合,H_SPJ,联合 SPJ,N1-全12,Current,N1-V3/19,SPJ,SPJ,RV,高容量,,J 的派生计算仍可依赖 S、R、V
+N1-合56,子实验,部分联合,H_RJ,联合 RJ,N1-全12,Current,N1-V3/20,RJ,RJ,SPV,高容量,,J 的派生计算仍可依赖 S、R、V
+N1-合57,子实验,部分联合,H_SRJ,联合 SRJ,N1-全12,Current,N1-V3/21,SRJ,SRJ,PV,高容量,,J 的派生计算仍可依赖 S、R、V
+N1-合58,子实验,部分联合,H_PRJ,联合 PRJ,N1-全12,Current,N1-V3/22,PRJ,PRJ,SV,高容量,,J 的派生计算仍可依赖 S、R、V
+N1-合59,子实验,部分联合,H_VJ,联合 VJ,N1-全12,Current,N1-V3/24,VJ,VJ,SPR,高容量,,J 的派生计算仍可依赖 S、R、V
+N1-合60,子实验,部分联合,H_SVJ,联合 SVJ,N1-全12,Current,N1-V3/25,SVJ,SVJ,PR,高容量,,J 的派生计算仍可依赖 S、R、V
+N1-合61,子实验,部分联合,H_PVJ,联合 PVJ,N1-全12,Current,N1-V3/26,PVJ,PVJ,SR,高容量,,J 的派生计算仍可依赖 S、R、V
+N1-合62,子实验,部分联合,H_RVJ,联合 RVJ,N1-全12,Current,N1-V3/28,RVJ,RVJ,SP,高容量,,J 的派生计算仍可依赖 S、R、V
+N1-合63,子实验,部分联合,L_SP,联合 SP,N1-全11,N1-单42,N1-V3/35,SP,SP,RVJ,查表,,
+N1-合64,子实验,部分联合,L_SR,联合 SR,N1-全11,Current,N1-V3/37,SR,SR,PVJ,查表,,
+N1-合65,子实验,部分联合,L_PR,联合 PR,N1-全11,Current,N1-V3/38,PR,PR,SVJ,查表,,
+N1-合66,子实验,部分联合,L_SPR,联合 SPR,N1-全11,Current,N1-V3/39,SPR,SPR,VJ,查表,,
+N1-合67,子实验,部分联合,L_SV,联合 SV,N1-全11,Current,N1-V3/41,SV,SV,PRJ,查表,,
+N1-合68,子实验,部分联合,L_PV,联合 PV,N1-全11,Current,N1-V3/42,PV,PV,SRJ,查表,,
+N1-合69,子实验,部分联合,L_SPV,联合 SPV,N1-全11,N1-合63,N1-V3/43,SPV,SPV,RJ,查表,,
+N1-合70,子实验,部分联合,L_RV,联合 RV,N1-全11,Current,N1-V3/44,RV,RV,SPJ,查表,,
+N1-合71,子实验,部分联合,L_SRV,联合 SRV,N1-全11,Current,N1-V3/45,SRV,SRV,PJ,查表,,
+N1-合72,子实验,部分联合,L_PRV,联合 PRV,N1-全11,Current,N1-V3/46,PRV,PRV,SJ,查表,,
+N1-合73,子实验,部分联合,L_SJ,联合 SJ,N1-全11,Current,N1-V3/49,SJ,SJ,PRV,查表,,J 的派生计算仍可依赖 S、R、V
+N1-合74,子实验,部分联合,L_PJ,联合 PJ,N1-全11,Current,N1-V3/50,PJ,PJ,SRV,查表,,J 的派生计算仍可依赖 S、R、V
+N1-合75,子实验,部分联合,L_SPJ,联合 SPJ,N1-全11,Current,N1-V3/51,SPJ,SPJ,RV,查表,,J 的派生计算仍可依赖 S、R、V
+N1-合76,子实验,部分联合,L_RJ,联合 RJ,N1-全11,Current,N1-V3/52,RJ,RJ,SPV,查表,,J 的派生计算仍可依赖 S、R、V
+N1-合77,子实验,部分联合,L_SRJ,联合 SRJ,N1-全11,Current,N1-V3/53,SRJ,SRJ,PV,查表,,J 的派生计算仍可依赖 S、R、V
+N1-合78,子实验,部分联合,L_PRJ,联合 PRJ,N1-全11,Current,N1-V3/54,PRJ,PRJ,SV,查表,,J 的派生计算仍可依赖 S、R、V
+N1-合79,子实验,部分联合,L_VJ,联合 VJ,N1-全11,Current,N1-V3/56,VJ,VJ,SPR,查表,,J 的派生计算仍可依赖 S、R、V
+N1-合80,子实验,部分联合,L_SVJ,联合 SVJ,N1-全11,Current,N1-V3/57,SVJ,SVJ,PR,查表,,J 的派生计算仍可依赖 S、R、V
+N1-合81,子实验,部分联合,L_PVJ,联合 PVJ,N1-全11,Current,N1-V3/58,PVJ,PVJ,SR,查表,,J 的派生计算仍可依赖 S、R、V
+N1-合82,子实验,部分联合,L_RVJ,联合 RVJ,N1-全11,Current,N1-V3/60,RVJ,RVJ,SP,查表,,J 的派生计算仍可依赖 S、R、V
+N1-减01,子实验,删项,I-FRTH_8,全开去 S,N1-全01,N1-全01,N1-V6/130,FRTH,FRTH,S,受限教师 · 8 位图,,
+N1-减02,子实验,删项,I-SRTH_8,全开去 F,N1-全01,N1-全01,N1-V6/129,SRTH,SRTH,F,受限教师 · 8 位图,,
+N1-减03,子实验,删项,I-SFTH,全开去 R,N1-全01,N1-全01,N1-V6/127,SFTH,SFTH,R,受限教师 · 无图,,受限教师去 R，区别于共用教师 27
+N1-减04,子实验,删项,I-SFRH_8,全开去 T,N1-全01,N1-全01,N1-V6/123,SFRH,SFRH,T,受限教师 · 8 位图,,
+N1-减05,子实验,删项,I-SFRT_8,全开去 H,N1-全01,N1-全01,N1-V6/115,SFRT,SFRT,H,受限教师 · 8 位图,,
+N1-减06,子实验,删项,FRTH_8,全开去 S,N1-全01,N1-全01,N1-V6/30,FRTH,FRTH,S,共用教师 · 8 位图,,
+N1-减07,子实验,删项,SRTH_8,全开去 F,N1-全01,N1-全01,N1-V6/29,SRTH,SRTH,F,共用教师 · 8 位图,,
+N1-减08,子实验,删项,SFTH,全开去 R,N1-全01,N1-合03,N1-V6/27,SFTH,SFTH,R,共用教师 · 无图,,也用作 35、38 关 R 的共用参照
+N1-减09,子实验,删项,SFRH_8,全开去 T,N1-全01,N1-合03,N1-V6/23,SFRH,SFRH,T,共用教师 · 8 位图,,
+N1-减10,子实验,删项,SFRT_8,全开去 H,N1-全01,N1-全01,N1-V6/15,SFRT,SFRT,H,共用教师 · 8 位图,,
+N1-减11,子实验,删项,SFRH_4,全开去 T,N1-全02,N1-合03,N1-V6/34,SFRH,SFRH,T,共用教师 · 4 位图,去 T 备选,同图位宽相对全开去 T，考察加图则另对 19
+N1-减12,子实验,删项,SFRH_2,全开去 T,N1-全03,N1-合03,N1-V6/37,SFRH,SFRH,T,共用教师 · 2 位图,,同图位宽相对全开去 T，考察加图则另对 19
+N1-减13,子实验,删项,NoR,屏蔽 R,N1-全04,N1-对10,N1-V5/16,PSFHAVGMX,PSFHAVGMX,R,56 表 · 4 位 · 2 头,,教师仍见全输入，切点池也改变
+N1-减14,子实验,删项,NoF,屏蔽 F,N1-全04,N1-对10,N1-V5/17,PSHAVGRMX,PSHAVGRMX,F,56 表 · 4 位 · 2 头,,教师仍见全输入，切点池也改变
+N1-减15,子实验,删项,NoH,屏蔽 H,N1-全04,N1-对10,N1-V5/18,PSFAVGRMX,PSFAVGRMX,H,56 表 · 4 位 · 2 头,,教师仍见全输入，切点池也改变
+N1-减16,子实验,删项,NoA,屏蔽 A,N1-全04,N1-对10,N1-V5/19,PSFHVGRMX,PSFHVGRMX,A,56 表 · 4 位 · 2 头,,教师仍见全输入，切点池也改变
+N1-减17,子实验,删项,Shape,去参考残差类别,N1-全04,N1-对17,N1-V5/25,PSFHAVGRMX（R 限几何）,PSFHAVGRMX（R 限几何）,R 内残差类别,56 表 · 4 位 · 2 头,,保留参考几何，R 仅部分可用
+N1-减18,子实验,删项,Q8_B_FH,同背景去 A,N1-全07,N1-合23,N1-V4/103,FH,FH,SPRVJA,Q8 · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-减19,子实验,删项,Q8_B_FA,同背景去 H,N1-全07,N1-合23,N1-V4/105,FA,FA,SPRVJH,Q8 · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-减20,子实验,删项,Q8_B_HA,同背景去 F,N1-全07,N1-合23,N1-V4/106,HA,HA,SPRVJF,Q8 · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-减21,子实验,删项,Q8_N_FH,同背景去 A,N1-全07,N1-合24,N1-V4/113,SPRVJFH,SPRVJFH,A,Q8 · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-减22,子实验,删项,Q8_N_FA,同背景去 H,N1-全07,N1-合24,N1-V4/115,SPRVJFA,SPRVJFA,H,Q8 · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-减23,子实验,删项,Q8_N_HA,同背景去 F,N1-全07,N1-合24,N1-V4/116,SPRVJHA,SPRVJHA,F,Q8 · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-减24,子实验,删项,Q8_ALL_FH,同背景去 A,N1-全07,N1-全07,N1-V4/123,SPRVJFH,SPRVJFH,A,Q8 · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-减25,子实验,删项,Q8_ALL_FA,同背景去 H,N1-全07,N1-全07,N1-V4/125,SPRVJFA,SPRVJFA,H,Q8 · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-减26,子实验,删项,Q8_ALL_HA,同背景去 F,N1-全07,N1-全07,N1-V4/126,SPRVJHA,SPRVJHA,F,Q8 · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-减27,子实验,删项,Q4_B_FH,同背景去 A,N1-全06,N1-合27,N1-V4/203,FH,FH,SPRVJA,Q4 · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-减28,子实验,删项,Q4_B_FA,同背景去 H,N1-全06,N1-合27,N1-V4/205,FA,FA,SPRVJH,Q4 · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-减29,子实验,删项,Q4_B_HA,同背景去 F,N1-全06,N1-合27,N1-V4/206,HA,HA,SPRVJF,Q4 · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-减30,子实验,删项,Q4_N_FH,同背景去 A,N1-全06,N1-合28,N1-V4/213,SPRVJFH,SPRVJFH,A,Q4 · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-减31,子实验,删项,Q4_N_FA,同背景去 H,N1-全06,N1-合28,N1-V4/215,SPRVJFA,SPRVJFA,H,Q4 · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-减32,子实验,删项,Q4_N_HA,同背景去 F,N1-全06,N1-合28,N1-V4/216,SPRVJHA,SPRVJHA,F,Q4 · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-减33,子实验,删项,Q4_ALL_FH,同背景去 A,N1-全06,N1-全06,N1-V4/223,SPRVJFH,SPRVJFH,A,Q4 · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-减34,子实验,删项,Q4_ALL_FA,同背景去 H,N1-全06,N1-全06,N1-V4/225,SPRVJFA,SPRVJFA,H,Q4 · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-减35,子实验,删项,Q4_ALL_HA,同背景去 F,N1-全06,N1-全06,N1-V4/226,SPRVJHA,SPRVJHA,F,Q4 · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-减36,子实验,删项,Q4fix_B_FH,同背景去 A,N1-全08,N1-合31,N1-V4/303,FH,FH,SPRVJA,Q4fix · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-减37,子实验,删项,Q4fix_B_FA,同背景去 H,N1-全08,N1-合31,N1-V4/305,FA,FA,SPRVJH,Q4fix · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-减38,子实验,删项,Q4fix_B_HA,同背景去 F,N1-全08,N1-合31,N1-V4/306,HA,HA,SPRVJF,Q4fix · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current。单开或去一按 F/H/A 三项定义
+N1-减39,子实验,删项,Q4fix_ALL_FH,同背景去 A,N1-全08,N1-全08,N1-V4/323,SPRVJFH,SPRVJFH,A,Q4fix · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-减40,子实验,删项,Q4fix_ALL_FA,同背景去 H,N1-全08,N1-全08,N1-V4/325,SPRVJFA,SPRVJFA,H,Q4fix · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-减41,子实验,删项,Q4fix_ALL_HA,同背景去 F,N1-全08,N1-全08,N1-V4/326,SPRVJHA,SPRVJHA,F,Q4fix · ALL · 四个头,,单开或去一按 F/H/A 三项定义
+N1-减42,子实验,删项,H_SPRV,全开去 J,N1-全12,N1-全12,N1-V3/15,SPRV,SPRV,J,高容量,,
+N1-减43,子实验,删项,H_SPRJ,全开去 V,N1-全12,N1-全12,N1-V3/23,SPRJ,SPRJ,V,高容量,,J 的派生计算仍可依赖 S、R、V
+N1-减44,子实验,删项,H_SPVJ,全开去 R,N1-全12,N1-全12,N1-V3/27,SPVJ,SPVJ,R,高容量,,J 的派生计算仍可依赖 S、R、V
+N1-减45,子实验,删项,H_SRVJ,全开去 P,N1-全12,N1-全12,N1-V3/29,SRVJ,SRVJ,P,高容量,,J 的派生计算仍可依赖 S、R、V
+N1-减46,子实验,删项,H_PRVJ,全开去 S,N1-全12,N1-全12,N1-V3/30,PRVJ,PRVJ,S,高容量,,J 的派生计算仍可依赖 S、R、V
+N1-减47,子实验,删项,L_SPRV,全开去 J,N1-全11,N1-全11,N1-V3/47,SPRV,SPRV,J,查表,,
+N1-减48,子实验,删项,L_SPRJ,全开去 V,N1-全11,N1-全11,N1-V3/55,SPRJ,SPRJ,V,查表,,J 的派生计算仍可依赖 S、R、V
+N1-减49,子实验,删项,L_SPVJ,全开去 R,N1-全11,N1-全11,N1-V3/59,SPVJ,SPVJ,R,查表,,J 的派生计算仍可依赖 S、R、V
+N1-减50,子实验,删项,L_SRVJ,全开去 P,N1-全11,N1-全11,N1-V3/61,SRVJ,SRVJ,P,查表,,J 的派生计算仍可依赖 S、R、V
+N1-减51,子实验,删项,L_PRVJ,全开去 S,N1-全11,N1-全11,N1-V3/62,PRVJ,PRVJ,S,查表,,J 的派生计算仍可依赖 S、R、V
+N1-对01,对照实验,对照,B,公共基点 B,N1-全01,Current,N1-V6/32,仅 B,仅 B,SFRTH,共用教师 · 无图,,
+N1-对02,对照实验,对照,M1,历史与训练库,N1-全04,Current,N1-V5/1,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对03,对照实验,对照,History,历史与训练库,N1-全04,N1-对02,N1-V5/2,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对04,对照实验,对照,R1,历史与训练库,N1-全04,N1-对03,N1-V5/3,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对05,对照实验,对照,FixY,固定地址重估,N1-全04,N1-对04,N1-V5/4,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对06,对照实验,对照,FixT,固定地址重估,N1-全04,N1-对04,N1-V5/5,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对07,对照实验,对照,Legacy,旧字段重选地址,N1-全04,N1-对10,N1-V5/6,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对08,对照实验,对照,Raw,信息与目标,N1-全04,N1-对10,N1-V5/7,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对09,对照实验,对照,RichY,信息与目标,N1-全04,N1-对10,N1-V5/8,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对10,对照实验,对照,Rich,信息与目标,N1-全04,N1-对02,N1-V5/9,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对11,对照实验,对照,Rich100,信息与目标,N1-全04,N1-对10,N1-V5/10,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对12,对照实验,对照,Sym,信息与目标,N1-全04,N1-对10,N1-V5/11,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对13,对照实验,对照,Int8,信息与目标,N1-全04,N1-对10,N1-V5/12,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 8 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对14,对照实验,对照,Four,共享与分头,N1-全04,N1-对10,N1-V5/13,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 4 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对15,对照实验,对照,Wide,共享与分头,N1-全04,N1-对10,N1-V5/14,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对16,对照实验,对照,Tied,共享与分头,N1-全04,N1-对10,N1-V5/15,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对17,对照实验,对照,Fresh,重选与量化,N1-全04,N1-对02,N1-V5/20,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对18,对照实验,对照,FreshY,重选与量化,N1-全04,N1-对17,N1-V5/21,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对19,对照实验,对照,Fresh8,重选与量化,N1-全04,N1-对17,N1-V5/22,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 8 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对20,对照实验,对照,FreshS,重选与量化,N1-全04,N1-对17,N1-V5/23,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对21,对照实验,对照,Split4,重选与量化,N1-全04,N1-对17,N1-V5/24,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 4 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对22,对照实验,对照,Deep,范围与筛选,N1-全04,N1-对17,N1-V5/27,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对23,对照实验,对照,Trim,范围与筛选,N1-全04,N1-对17,N1-V5/28,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对24,对照实验,对照,Plus,范围与筛选,N1-全04,N1-对17,N1-V5/29,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对25,对照实验,对照,Select,范围与筛选,N1-全04,N1-对18,N1-V5/30,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,与 21 同参数复核
+N1-对26,对照实验,对照,Revalue,计费与标签,N1-全04,N1-对18,N1-V5/31,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对27,对照实验,对照,RevalueY,计费与标签,N1-全04,N1-对18,N1-V5/32,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对28,对照实验,对照,Mix,计费与标签,N1-全04,N1-对18,N1-V5/33,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对29,对照实验,对照,MixY,计费与标签,N1-全04,N1-对18,N1-V5/34,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对30,对照实验,对照,Rate,计费与标签,N1-全04,N1-对18,N1-V5/35,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对31,对照实验,对照,RateY,计费与标签,N1-全04,N1-对18,N1-V5/36,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对32,对照实验,对照,Coverage,计费与标签,N1-全04,N1-对18,N1-V5/37,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对33,对照实验,对照,Shared,计费与标签,N1-全04,N1-对18,N1-V5/39,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对34,对照实验,对照,SharedY,计费与标签,N1-全04,N1-对18,N1-V5/40,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对35,对照实验,对照,Reg,计费与标签,N1-全04,N1-对18,N1-V5/41,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对36,对照实验,对照,RegY,计费与标签,N1-全04,N1-对18,N1-V5/42,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对37,对照实验,对照,Fine,计费与标签,N1-全04,N1-对18,N1-V5/43,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对38,对照实验,对照,FineY,计费与标签,N1-全04,N1-对18,N1-V5/44,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对39,对照实验,对照,SmoothY,计费与标签,N1-全04,N1-对18,N1-V5/46,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对40,对照实验,对照,Weighted,计费与标签,N1-全04,N1-对18,N1-V5/47,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对41,对照实验,对照,WeightedY,计费与标签,N1-全04,N1-对18,N1-V5/48,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对42,对照实验,对照,NewSF,仅换是否划分头,N1-全04,N1-对02,N1-V5/49,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对43,对照实验,对照,NewType,仅换其余头,N1-全04,N1-对02,N1-V5/50,PSFHAVGRMX,PSFHAVGRMX,无,56 表 · 4 位 · 2 头,,按训练或结构对照登记。字段种类齐全不等于独立母版
+N1-对44,对照实验,对照,Q8_B_B,背景基点,N1-全07,Current,N1-V4/100,仅 B,仅 B,SPRVJFHA,Q8 · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-对45,对照实验,对照,Q8_N_B,背景基点,N1-全07,Current,N1-V4/110,SPRVJ,SPRVJ,FHA,Q8 · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-对46,对照实验,对照,Q8_ALL_B,背景基点,N1-全07,Current,N1-V4/120,SPRVJ,SPRVJ,FHA,Q8 · ALL · 四个头,,
+N1-对47,对照实验,对照,Q8_SPV_B,背景基点,N1-全07,Current,N1-V4/130,SPV,SPV,RJFHA,Q8 · SPV · 四个头,,
+N1-对48,对照实验,对照,Q8_SP_B,背景基点,N1-全07,Current,N1-V4/140,SP,SP,RVJFHA,Q8 · SP · 四个头,,
+N1-对49,对照实验,对照,Q4_B_B,背景基点,N1-全06,Current,N1-V4/200,仅 B,仅 B,SPRVJFHA,Q4 · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-对50,对照实验,对照,Q4_N_B,背景基点,N1-全06,Current,N1-V4/210,SPRVJ,SPRVJ,FHA,Q4 · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-对51,对照实验,对照,Q4_ALL_B,背景基点,N1-全06,Current,N1-V4/220,SPRVJ,SPRVJ,FHA,Q4 · ALL · 四个头,,
+N1-对52,对照实验,对照,Q4_SPV_B,背景基点,N1-全06,Current,N1-V4/230,SPV,SPV,RJFHA,Q4 · SPV · 四个头,,
+N1-对53,对照实验,对照,Q4_SP_B,背景基点,N1-全06,Current,N1-V4/240,SP,SP,RVJFHA,Q4 · SP · 四个头,,
+N1-对54,对照实验,对照,Q4fix_B_B,背景基点,N1-全08,Current,N1-V4/300,仅 B,仅 B,SPRVJFHA,Q4fix · B · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-对55,对照实验,对照,Q4fix_N_B,背景基点,N1-全08,Current,N1-V4/310,SPRVJ,SPRVJ,FHA,Q4fix · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-对56,对照实验,对照,Q4fix_ALL_B,背景基点,N1-全08,Current,N1-V4/320,SPRVJ,SPRVJ,FHA,Q4fix · ALL · 四个头,,
+N1-对57,对照实验,对照,Q4fix_SPV_B,背景基点,N1-全08,Current,N1-V4/330,SPV,SPV,RJFHA,Q4fix · SPV · 四个头,,
+N1-对58,对照实验,对照,Q4fix_SP_B,背景基点,N1-全08,Current,N1-V4/340,SP,SP,RVJFHA,Q4fix · SP · 四个头,,
+N1-对59,对照实验,对照,Q4w_N_B,背景基点,N1-全09,Current,N1-V4/410,SPRVJ,SPRVJ,FHA,Q4w · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-对60,对照实验,对照,Q4w_ALL_B,背景基点,N1-全09,Current,N1-V4/420,SPRVJ,SPRVJ,FHA,Q4w · ALL · 四个头,,
+N1-对61,对照实验,对照,Q4w_SPV_B,背景基点,N1-全09,Current,N1-V4/430,SPV,SPV,RJFHA,Q4w · SPV · 四个头,,
+N1-对62,对照实验,对照,Q4w_SP_B,背景基点,N1-全09,Current,N1-V4/440,SP,SP,RVJFHA,Q4w · SP · 四个头,,
+N1-对63,对照实验,对照,Tree_N_B,背景基点,N1-全10,Current,N1-V4/510,SPRVJ,SPRVJ,FHA,Tree · N · 仅是否划分,,仅改变是否划分，其他三个头保持 Current
+N1-对64,对照实验,对照,Tree_ALL_B,背景基点,N1-全10,Current,N1-V4/520,SPRVJ,SPRVJ,FHA,Tree · ALL · 四个头,,
+N1-对65,对照实验,对照,Tree_SPV_B,背景基点,N1-全10,Current,N1-V4/530,SPV,SPV,RJFHA,Tree · SPV · 四个头,,
+N1-对66,对照实验,对照,Tree_SP_B,背景基点,N1-全10,Current,N1-V4/540,SP,SP,RVJFHA,Tree · SP · 四个头,,
+N1-对67,对照实验,对照,Old_N_B,旧背景复测,N1-全06,Current,N1-V4/610,SPRVJ,SPRVJ,FHA,Old · N · 仅是否划分,,旧版对照，V4 的全开编号按新增方案单列
+N1-对68,对照实验,对照,Old_ALL_B,旧背景复测,N1-全06,Current,N1-V4/620,SPRVJ,SPRVJ,FHA,Old · ALL · 四个头,,旧版对照，V4 的全开编号按新增方案单列
+N1-对69,对照实验,对照,Old_SPV_B,旧背景复测,N1-全06,Current,N1-V4/630,SPV,SPV,RJFHA,Old · SPV · 四个头,,旧版对照，V4 的全开编号按新增方案单列
+N1-对70,对照实验,对照,Old_SP_B,旧背景复测,N1-全06,Current,N1-V4/640,SP,SP,RVJFHA,Old · SP · 四个头,,旧版对照，V4 的全开编号按新增方案单列
+N1-对71,对照实验,对照,H_B,公共基点 B,N1-全12,Current,N1-V3/32,仅 B,仅 B,SPRVJ,高容量,,
+N1-对72,对照实验,对照,L_B,公共基点 B,N1-全11,Current,N1-V3/64,仅 B,仅 B,SPRVJ,查表,,
+N4-全01,完全实验,完全实验,L_FOCTP,全部五分支,N4-全01,N4-合01,N4-V2/63,FOCTP,FOCTP,无,查表,查表全开,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-全02,完全实验,完全实验,H_FOCTP,全部五分支,N4-全02,N4-合03,N4-V2/31,FOCTP,FOCTP,无,高容量,高容量全开,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-单01,子实验,单开,L_F,仅开 F,N4-全01,Current,N4-V2/33,F,F,OCTP,查表,,
+N4-单02,子实验,单开,L_O,仅开 O,N4-全01,Current,N4-V2/34,O,O,FCTP,查表,,
+N4-单03,子实验,单开,L_C,仅开 C,N4-全01,Current,N4-V2/36,C,C,FOTP,查表,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-单04,子实验,单开,L_T,仅开 T,N4-全01,Current,N4-V2/40,T,T,FOCP,查表,,
+N4-单05,子实验,单开,L_P,仅开 P,N4-全01,Current,N4-V2/48,P,P,FOCT,查表,,
+N4-单06,子实验,单开,H_F,仅开 F,N4-全02,Current,N4-V2/1,F,F,OCTP,高容量,,
+N4-单07,子实验,单开,H_O,仅开 O,N4-全02,Current,N4-V2/2,O,O,FCTP,高容量,,
+N4-单08,子实验,单开,H_C,仅开 C,N4-全02,Current,N4-V2/4,C,C,FOTP,高容量,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-单09,子实验,单开,H_T,仅开 T,N4-全02,Current,N4-V2/8,T,T,FOCP,高容量,,
+N4-单10,子实验,单开,H_P,仅开 P,N4-全02,Current,N4-V2/16,P,P,FOCT,高容量,,
+N4-合01,子实验,部分联合,L_FOC,联合 FOC,N4-全01,N4-合02,N4-V2/39,FOC,FOC,TP,查表,主推 FOC,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合02,子实验,部分联合,L_FO,联合 FO,N4-全01,N4-单01,N4-V2/35,FO,FO,CTP,查表,基础 FO,
+N4-合03,子实验,部分联合,H_FOC,联合 FOC,N4-全02,N4-合04,N4-V2/7,FOC,FOC,TP,高容量,高容量 FOC,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合04,子实验,部分联合,H_FO,联合 FO,N4-全02,N4-单06,N4-V2/3,FO,FO,CTP,高容量,,
+N4-合05,子实验,部分联合,H_FC,联合 FC,N4-全02,Current,N4-V2/5,FC,FC,OTP,高容量,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合06,子实验,部分联合,H_OC,联合 OC,N4-全02,Current,N4-V2/6,OC,OC,FTP,高容量,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合07,子实验,部分联合,H_FT,联合 FT,N4-全02,Current,N4-V2/9,FT,FT,OCP,高容量,,
+N4-合08,子实验,部分联合,H_OT,联合 OT,N4-全02,Current,N4-V2/10,OT,OT,FCP,高容量,,
+N4-合09,子实验,部分联合,H_FOT,联合 FOT,N4-全02,Current,N4-V2/11,FOT,FOT,CP,高容量,,
+N4-合10,子实验,部分联合,H_CT,联合 CT,N4-全02,Current,N4-V2/12,CT,CT,FOP,高容量,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合11,子实验,部分联合,H_FCT,联合 FCT,N4-全02,Current,N4-V2/13,FCT,FCT,OP,高容量,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合12,子实验,部分联合,H_OCT,联合 OCT,N4-全02,Current,N4-V2/14,OCT,OCT,FP,高容量,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合13,子实验,部分联合,H_FP,联合 FP,N4-全02,Current,N4-V2/17,FP,FP,OCT,高容量,,
+N4-合14,子实验,部分联合,H_OP,联合 OP,N4-全02,Current,N4-V2/18,OP,OP,FCT,高容量,,
+N4-合15,子实验,部分联合,H_FOP,联合 FOP,N4-全02,Current,N4-V2/19,FOP,FOP,CT,高容量,,
+N4-合16,子实验,部分联合,H_CP,联合 CP,N4-全02,Current,N4-V2/20,CP,CP,FOT,高容量,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合17,子实验,部分联合,H_FCP,联合 FCP,N4-全02,Current,N4-V2/21,FCP,FCP,OT,高容量,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合18,子实验,部分联合,H_OCP,联合 OCP,N4-全02,Current,N4-V2/22,OCP,OCP,FT,高容量,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合19,子实验,部分联合,H_TP,联合 TP,N4-全02,Current,N4-V2/24,TP,TP,FOC,高容量,,
+N4-合20,子实验,部分联合,H_FTP,联合 FTP,N4-全02,Current,N4-V2/25,FTP,FTP,OC,高容量,,
+N4-合21,子实验,部分联合,H_OTP,联合 OTP,N4-全02,Current,N4-V2/26,OTP,OTP,FC,高容量,,
+N4-合22,子实验,部分联合,H_CTP,联合 CTP,N4-全02,Current,N4-V2/28,CTP,CTP,FO,高容量,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合23,子实验,部分联合,L_FC,联合 FC,N4-全01,Current,N4-V2/37,FC,FC,OTP,查表,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合24,子实验,部分联合,L_OC,联合 OC,N4-全01,Current,N4-V2/38,OC,OC,FTP,查表,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合25,子实验,部分联合,L_FT,联合 FT,N4-全01,Current,N4-V2/41,FT,FT,OCP,查表,,
+N4-合26,子实验,部分联合,L_OT,联合 OT,N4-全01,Current,N4-V2/42,OT,OT,FCP,查表,,
+N4-合27,子实验,部分联合,L_FOT,联合 FOT,N4-全01,Current,N4-V2/43,FOT,FOT,CP,查表,,
+N4-合28,子实验,部分联合,L_CT,联合 CT,N4-全01,Current,N4-V2/44,CT,CT,FOP,查表,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合29,子实验,部分联合,L_FCT,联合 FCT,N4-全01,Current,N4-V2/45,FCT,FCT,OP,查表,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合30,子实验,部分联合,L_OCT,联合 OCT,N4-全01,Current,N4-V2/46,OCT,OCT,FP,查表,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合31,子实验,部分联合,L_FP,联合 FP,N4-全01,Current,N4-V2/49,FP,FP,OCT,查表,,
+N4-合32,子实验,部分联合,L_OP,联合 OP,N4-全01,Current,N4-V2/50,OP,OP,FCT,查表,,
+N4-合33,子实验,部分联合,L_FOP,联合 FOP,N4-全01,Current,N4-V2/51,FOP,FOP,CT,查表,,
+N4-合34,子实验,部分联合,L_CP,联合 CP,N4-全01,Current,N4-V2/52,CP,CP,FOT,查表,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合35,子实验,部分联合,L_FCP,联合 FCP,N4-全01,Current,N4-V2/53,FCP,FCP,OT,查表,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合36,子实验,部分联合,L_OCP,联合 OCP,N4-全01,Current,N4-V2/54,OCP,OCP,FT,查表,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-合37,子实验,部分联合,L_TP,联合 TP,N4-全01,Current,N4-V2/56,TP,TP,FOC,查表,,
+N4-合38,子实验,部分联合,L_FTP,联合 FTP,N4-全01,Current,N4-V2/57,FTP,FTP,OC,查表,,
+N4-合39,子实验,部分联合,L_OTP,联合 OTP,N4-全01,Current,N4-V2/58,OTP,OTP,FC,查表,,
+N4-合40,子实验,部分联合,L_CTP,联合 CTP,N4-全01,Current,N4-V2/60,CTP,CTP,FO,查表,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-减01,子实验,删项,L_OCTP,全开去 F,N4-全01,N4-全01,N4-V2/62,OCTP,OCTP,F,查表,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-减02,子实验,删项,L_FCTP,全开去 O,N4-全01,N4-全01,N4-V2/61,FCTP,FCTP,O,查表,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-减03,子实验,删项,L_FOTP,全开去 C,N4-全01,N4-全01,N4-V2/59,FOTP,FOTP,C,查表,,
+N4-减04,子实验,删项,L_FOCP,全开去 T,N4-全01,N4-合01,N4-V2/55,FOCP,FOCP,T,查表,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-减05,子实验,删项,L_FOCT,全开去 P,N4-全01,N4-合01,N4-V2/47,FOCT,FOCT,P,查表,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-减06,子实验,删项,H_OCTP,全开去 F,N4-全02,N4-全02,N4-V2/30,OCTP,OCTP,F,高容量,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-减07,子实验,删项,H_FCTP,全开去 O,N4-全02,N4-全02,N4-V2/29,FCTP,FCTP,O,高容量,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-减08,子实验,删项,H_FOTP,全开去 C,N4-全02,N4-全02,N4-V2/27,FOTP,FOTP,C,高容量,,
+N4-减09,子实验,删项,H_FOCP,全开去 T,N4-全02,N4-合03,N4-V2/23,FOCP,FOCP,T,高容量,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-减10,子实验,删项,H_FOCT,全开去 P,N4-全02,N4-合03,N4-V2/15,FOCT,FOCT,P,高容量,,C 仅允许 Y 前缀读取已完成的 X 前缀
+N4-对01,对照实验,对照,L_B,公共基点 B,N4-全01,Current,N4-V2/64,仅 B,仅 B,FOCTP,查表,,
+N4-对02,对照实验,对照,H_B,公共基点 B,N4-全02,Current,N4-V2/32,仅 B,仅 B,FOCTP,高容量,,

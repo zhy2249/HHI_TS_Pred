@@ -1,5 +1,9 @@
 # N1 与 N4 近五轮消融查询
 
+[编号对照表](numbers.csv) · [N 系列标注及后续编号规则](../../../atg_e10_mixed/n_experiment_numbers.md)
+
+编号按“任务－用途＋序号”登记。14 条完全实验，239 条子实验，74 条对照。versions 的 number 为清单号，id 为原版本键，full_number 为对应完全版，reference_number 为选定的直接比较对象。原有 parent 字段保留研究阶段的关联项。各表新增的 *_number 与同名原字段配对。未加入早期版本的独立编号。
+
 本目录仅索引已登记的 N4-V2 与 N1-V3、V4、V5、V6 主窗记录。文件名中的原始模式号需要与轮次联合使用。[清单与解释](../../../atg_e10_mixed/recent_ablations.md) · [上级索引](../README.md)
 
 | 数据 | 条目 | 单位和参考 |
