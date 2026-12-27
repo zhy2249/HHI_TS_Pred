@@ -1,6 +1,10 @@
 # N 系列完全实验和子实验编号
 
-**现行清单**　[987 个 N 系列编号](../results/atg_e10_mixed/sf1/register.csv) · [SF1 模式与开关](../results/atg_e10_mixed/sf1/catalog.csv) · [表级交叉报告](sf1_results.md)
+**现行清单**　[1,212 个 N 系列编号](../results/atg_e10_mixed/nj1/register.csv) · [NJ1 完全与子实验开关](../results/atg_e10_mixed/nj1/links.csv) · [报告](nj1_results.md)
+
+NJ1 沿用 987 个既有编号，新增 225 个 N1 编号。模组整合实验用 NJ1 短名，物理开关相同的组合按别名合并。切换新工程时以本轮模式表为准，旧登记项保留原工程编号。
+
+**截至 SF1 的清单**　[987 个 N 系列编号](../results/atg_e10_mixed/sf1/register.csv) · [SF1 模式与开关](../results/atg_e10_mixed/sf1/catalog.csv) · [表级交叉报告](sf1_results.md)
 
 沿用 FD2 的 859 个编号。SF1 为 N1 的族内开关新增 128 个编号。跨家族整合使用 SF1 短名，旧编号对应的宏与新工程切换值分列，切换 SF1 以本轮模式清单为准。
 

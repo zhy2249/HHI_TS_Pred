@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-27 · [NJ1 N1 高收益、均衡与轻量档](atg_e10_mixed/nj1/README.md)
+
 - 2026-12-27 · [SF1 SplitFlag 冻结表交叉](atg_e10_mixed/sf1/README.md)
 
 - 2026-12-27 · [FD2 R1 冻结权值拆分，211 模式](atg_e10_mixed/fd2/README.md)

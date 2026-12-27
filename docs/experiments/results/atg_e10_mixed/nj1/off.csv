@@ -1,0 +1,11 @@
+source,mode,status,kind
+source/App/EncoderApp/encmain.cpp,0,0,syntax
+source/Lib/EncoderLib/EncLib.cpp,0,0,syntax
+source/Lib/EncoderLib/BinEncoder.cpp,0,0,syntax
+source/Lib/EncoderLib/CABACWriter.cpp,0,0,syntax
+source/Lib/EncoderLib/VLCWriter.cpp,0,0,syntax
+source/Lib/DecoderLib/BinDecoder.cpp,0,0,syntax
+source/Lib/DecoderLib/CABACReader.cpp,0,0,syntax
+source/Lib/DecoderLib/VLCReader.cpp,0,0,syntax
+source/Lib/CommonLib/Contexts.cpp,0,0,syntax
+source/Lib/CommonLib/ContextModelling.cpp,0,0,syntax
