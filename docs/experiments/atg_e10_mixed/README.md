@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-27 · [FD1 原三组逐表拆解](fd1_results.md) · [原表开关与结果](../results/atg_e10_mixed/fd1/README.md)
+
 2026-12-27 · [六族总版验收、分支与复杂度](nl1_results.md) · [358 条新增实验](../results/atg_e10_mixed/nl1/README.md)
 
 [N 系列实验编号和分组规则](n_experiment_numbers.md) · [完全实验与子实验速查](../results/atg_e10_mixed/recent_ablations/numbers.csv)

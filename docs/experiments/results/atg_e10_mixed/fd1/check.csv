@@ -1,0 +1,4 @@
+group,model,tables,six_tables,Q_tables,points,frames,regular,applied,changed,hits,feedback,MA1_matches,R0_matches,row_errors,state_errors,full_failures
+1,VRM-L-M1,151,114,37,16,520,11361799,4860662,4209841,42859800,0,768,128,0,0,0
+2,W1,286,161,125,16,520,11361799,9136946,8230005,84702435,4365185,768,128,0,0,0
+3,J3-Add-M1,354,204,150,16,520,11361799,8747604,7768042,115435369,0,768,128,0,0,0

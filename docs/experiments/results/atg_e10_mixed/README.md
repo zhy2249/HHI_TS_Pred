@@ -1,5 +1,7 @@
 # E10-M1　结果与来源
 
+2026-12-27 · [FD1 原三组分支和完整恢复](fd1/README.md)
+
 2026-12-27 · [NL1、NL4 消融及六族验收](nl1/README.md)
 
 2026-12-27 · [近五轮 N1 与 N4 消融版本及直接对照](recent_ablations/README.md)

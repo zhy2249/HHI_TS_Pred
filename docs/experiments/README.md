@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-27 · [三组原查表版按语法拆分与等价复核](atg_e10_mixed/fd1_results.md) · [原版结果](results/atg_e10_mixed/fd1/README.md)
+
 - 2026-12-27 · [六族查表总版与后续消融](atg_e10_mixed/nl1_results.md) · [685 条记录](results/atg_e10_mixed/nl1/register.csv)
 
 - [N 系列完全实验、子实验与对照编号](atg_e10_mixed/n_experiment_numbers.md)

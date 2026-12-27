@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-27 · [FD1 原三组按语法拆分复核](atg_e10_mixed/fd1/README.md)
+
 - 2026-12-27 · [N 系列 358 项查表消融与六族结果](atg_e10_mixed/nl1/README.md)
 
 - [近五轮 N1 与 N4 消融版本及直接对照](atg_e10_mixed/recent_ablations/README.md)
