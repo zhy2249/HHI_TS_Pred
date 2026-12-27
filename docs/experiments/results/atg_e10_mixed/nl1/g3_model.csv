@@ -1,0 +1,6 @@
+batch_id,task,method,tables,weights
+NL1,6,G3_Merge,70,2240
+NL1,2,G3_A2,30,960
+NL1,5,G3_O13,8,512
+NL1,3,G3_O09,22,704
+NL4,4,G3_O10,18,1152

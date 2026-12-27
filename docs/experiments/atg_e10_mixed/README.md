@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-27 · [六族总版验收、分支与复杂度](nl1_results.md) · [358 条新增实验](../results/atg_e10_mixed/nl1/README.md)
+
 [N 系列实验编号和分组规则](n_experiment_numbers.md) · [完全实验与子实验速查](../results/atg_e10_mixed/recent_ablations/numbers.csv)
 
 后续 N 系列实验沿用上述编号登记。原有轮次、宏值和身份同时保留。完全版、子实验和对照分别列出，按任务与用途延续已有序号。
