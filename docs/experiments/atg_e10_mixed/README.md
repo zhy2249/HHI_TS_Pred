@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-27 · [FD2 R1 六项与交叉](fd2_results.md) · [首批 210 个模式和 X7 后验补测](../results/atg_e10_mixed/fd2/README.md)
+
 2026-12-27 · [FD1 原三组逐表拆解](fd1_results.md) · [原表开关与结果](../results/atg_e10_mixed/fd1/README.md)
 
 2026-12-27 · [六族总版验收、分支与复杂度](nl1_results.md) · [358 条新增实验](../results/atg_e10_mixed/nl1/README.md)

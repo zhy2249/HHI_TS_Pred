@@ -1,6 +1,10 @@
 # N 系列完全实验和子实验编号
 
-**现行清单**　[六族 685 版](../results/atg_e10_mixed/nl1/register.csv) · [当前选用总版与组三](../results/atg_e10_mixed/nl1/all_six.csv) · [新增消融](nl1_results.md)
+**本轮清单**　[859 个族内版本](../results/atg_e10_mixed/fd2/register.csv) · [FD2 的 211 个宏值和计时](../results/atg_e10_mixed/fd2/all_catalog.csv) · [详细报告](fd2_results.md)
+
+保留前 685 个编号。FD2 新增 18 个整族、60 个单开、60 个去一、36 个局部组合，均沿用同任务同用途编号。其余 37 个对照、跨任务组合与完整模型独立用 FD2 短名。原始选路与别名另见 [选路清单](../results/atg_e10_mixed/fd2/routes.csv)，X7 后验补测为 211。
+
+**截至 NL1 的清单**　[六族 685 版](../results/atg_e10_mixed/nl1/register.csv) · [当前选用总版与组三](../results/atg_e10_mixed/nl1/all_six.csv) · [新增消融](nl1_results.md)
 
 ## 截至 N1-V6 的前五轮记录
 
