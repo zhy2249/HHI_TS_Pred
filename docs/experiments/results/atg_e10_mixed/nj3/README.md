@@ -1,5 +1,7 @@
 # NJ3　N2～N6 共享权值与实际开销
 
+[37 个子任务与历次对照](tasks/README.md)
+
 [Q2 预测模式与 LFNST 的共享权值](q2/README.md)
 
 [Q1 冻结权值与 386 去一对照](q1/README.md)

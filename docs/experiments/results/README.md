@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-28 · [N 与 Q 的 37 项既有数据复核](atg_e10_mixed/nj3/tasks/README.md)
+
 - 2026-12-28 · [NJ3-Q2 有符号共享与独立对照](atg_e10_mixed/nj3/q2/README.md)
 
 - 2026-12-28 · [NJ3-Q1 语法族单开和整模末加](atg_e10_mixed/nj3/q1/README.md)

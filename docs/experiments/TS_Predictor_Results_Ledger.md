@@ -22,6 +22,12 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-28 · NJ2、NJ3、NJ3-Q1 和 NJ3-Q2 既有数据复核
+
+[37 项主表](results/atg_e10_mixed/nj3/tasks/review.csv) · [Y、U、V 和 6∶1∶1](results/atg_e10_mixed/nj3/tasks/components.csv) · [逐片](results/atg_e10_mixed/nj3/tasks/sequence.csv) · [原逐 QP 来源](results/atg_e10_mixed/nj3/tasks/README.md)
+
+主窗 BQMall 和 Johnny，LB_HIGH 32 帧、RA_HIGH 33 帧，QP22/27/32/37，原四点重放数据。主窗完整，M30 后三项的 LB7 缺后补三片，未填补。无新增编解码。
+
 ## 2026-12-28 · NJ3-Q2 预测模式与 LFNST 多任务共享
 
 LB_HIGH 32 帧，RA_HIGH 33 帧，QP22/27/32/37。主窗 BQMall、Johnny。四套历史窗口共 64 点×221 实际身份。独立训练集为 BVI-DVC 29 源，主表使用 CTC 固定决策整数重放。四点完整，无补点。非正式全帧。原生复编码 9 个小样单列。
