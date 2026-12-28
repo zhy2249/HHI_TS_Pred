@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-28 · [SIR-D2 统一上下文、条件与读出](sir_d2.md) · [逐点费用和存储](../results/atg_e10_mixed/sir_d2/README.md)
+
 2026-12-28 · [SIR-D1 多任务历史读取与逐级遗忘](sir_d1.md) · [名义费用与硬件分析](../results/atg_e10_mixed/sir_d1/README.md)
 
 2026-12-28 · [共享历史与 N09.5 条件读取](atg_reader_note.md)

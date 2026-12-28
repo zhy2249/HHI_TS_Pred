@@ -5,6 +5,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-28 · [SIR-D2 共享条件与联合响应的数学重构](atg_e10_mixed/sir_d2.md) · [存量数据](results/atg_e10_mixed/sir_d2/README.md)
+
 - 2026-12-28 · [SIR-D1 共享表示、条件恢复与历史生存区间](atg_e10_mixed/sir_d1.md) · [离线数据](results/atg_e10_mixed/sir_d1/README.md)
 
 - 2026-12-28 · [算术张量几何、合成算术上同调与 N09.5 的条件读取](atg_e10_mixed/atg_reader_note.md)

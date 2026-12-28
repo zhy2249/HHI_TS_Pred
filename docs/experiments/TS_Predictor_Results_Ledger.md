@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-28 · SIR-D2 数值复核
+
+沿用 NJ3-Q2 的 LB_HIGH 32 帧、RA_HIGH 33 帧，QP22/27/32/37 共 64 个历史点。36 点具备全部输入，其中 32 点成套。仅登记存量事件的名义费用，无新增 Y、U、V、6∶1∶1 BD-rate 和编解码时间。[覆盖和结果](results/atg_e10_mixed/sir_d2/README.md) · [旧参考点](results/atg_e10_mixed/nj3/q2/points.csv)。
+
 ## 2026-12-28 · SIR-D1 存量轨迹分析
 
 复用 NJ3-Q2 的 LB_HIGH 32 帧和 RA_HIGH 33 帧，QP22/27/32/37，合计 64 点。仅统计名义费用和资源，未测新增 Y、U、V、6∶1∶1 BD-rate 或编解码时间。[输入及状态](results/atg_e10_mixed/sir_d1/README.md) · [原始参考点](results/atg_e10_mixed/nj3/q2/points.csv)。
