@@ -1,0 +1,4 @@
+id,name,sps,role,variant,scope,n06,n14,n,weight_B,bytes_pair,trail,sub,arms,origin
+386,R-F,0xAC82,base,R,1,10,18,354,13312,1216,0,0,1 1 1 1 1 1 1 1,Full
+508,S-F,0xB103,full,S,1,10,18,354,13312,1216,0,0,2 2 2 2 22 22 22 22,
+567,V-F,0xB13E,full,V,1,10,18,354,13312,1216,0,0,16 16 16 16 35 35 35 35,
