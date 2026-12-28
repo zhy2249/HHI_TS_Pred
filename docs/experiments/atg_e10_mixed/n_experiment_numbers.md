@@ -1,5 +1,7 @@
 # N 系列完全实验和子实验编号
 
+**宏 386 中 Q06、Q14 的共享权值**　[Q2 完整和子实验](../results/atg_e10_mixed/nj3/q2/links.csv) · [主表](../results/atg_e10_mixed/nj3/q2/key.csv) · [报告](nj3_q2_results.md)。508、517、567 是完整方案，511、520、570 是两族合开。沿用现有 N 和 Q 标签。
+
 **宏 386 的 Q 族拆分**　[Q1 开关](../results/atg_e10_mixed/nj3/q1/modes.csv) · [11 族实测](nj3_q1_results.md)。沿用 Q06～Q19 中原有的 11 个语法族标签，不改动现行 N 系列编号。
 
 **现行清单**　[1,753 个 N 系列编号](../results/atg_e10_mixed/nj3/register.csv) · [NJ3 开关与别名](../results/atg_e10_mixed/nj3/switch.csv) · [报告](nj3_results.md)

@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-28 · [NJ3-Q2 预测模式与 LFNST 共享优化](nj3_q2_results.md) · [成本与逐点记录](../results/atg_e10_mixed/nj3/q2/README.md)
+
 2026-12-28 · [NJ3-Q1 单族收益与整模去一](nj3_q1_results.md) · [成本与逐点记录](../results/atg_e10_mixed/nj3/q1/README.md)
 
 2026-12-28 · [NJ3 五族多任务训练与回填](nj3_results.md) · [结果清单](../results/atg_e10_mixed/nj3/README.md)

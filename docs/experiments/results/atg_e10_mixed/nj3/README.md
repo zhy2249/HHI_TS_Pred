@@ -1,5 +1,7 @@
 # NJ3　N2～N6 共享权值与实际开销
 
+[Q2 预测模式与 LFNST 的共享权值](q2/README.md)
+
 [Q1 冻结权值与 386 去一对照](q1/README.md)
 
 [补测 386 号组合](s386/README.md) · [同核计时](s386/timing.csv) · [直接对照](s386/direct.csv)。原始清单的空计时栏保留，新增独立批次。
