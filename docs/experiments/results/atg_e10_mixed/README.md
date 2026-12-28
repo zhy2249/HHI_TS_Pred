@@ -1,5 +1,7 @@
 # E10-M1　结果与来源
 
+2026-12-28 · [SIR-D3 的低维读出与消融](sir_d3/README.md)
+
 2026-12-28 · [SIR-D2 的离线结果和等预算比较](sir_d2/README.md)
 
 2026-12-28 · [SIR-D1 共享历史的离线结果](sir_d1/README.md)
