@@ -22,6 +22,21 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-28 · NJ3 宏 386 组合复算与计时
+
+N1-M30＋N4-S＋N5-S，其余为 R1 组三。沿用 NJ3 固定决策重放的 64 个已测点，无补点。主窗 BQMall 和 Johnny，LB_HIGH 32 帧、RA_HIGH 33 帧，QP22、27、32、37。新增 16 点独立解码计时。[逐点](results/atg_e10_mixed/nj3/s386/points.csv) · [逐片](results/atg_e10_mixed/nj3/s386/curves.csv) · [直接对照](results/atg_e10_mixed/nj3/s386/direct.csv) · [计时](results/atg_e10_mixed/nj3/s386/timing.csv)。原 NJ3 计时记录未改。
+
+| 配置 | 参照 | Y | U | V | 6∶1∶1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| LB | Current | −2.10573% | −2.09603% | −2.08915% | −2.10245% |
+| LB | R-F | −0.08642% | −0.08733% | −0.08745% | −0.08666% |
+| LB | R-MF | −0.05425% | −0.05583% | −0.05608% | −0.05467% |
+| LB | S-only45_F | −0.03003% | −0.02970% | −0.02949% | −0.02993% |
+| RA | Current | −1.26422% | −1.26517% | −1.26078% | −1.26391% |
+| RA | R-F | −0.05833% | −0.05840% | −0.05883% | −0.05840% |
+| RA | R-MF | −0.04783% | −0.04807% | −0.04791% | −0.04787% |
+| RA | S-only45_F | −0.01015% | −0.00998% | −0.01050% | −0.01017% |
+
 ## 2026-12-28 · NJ3 五族有符号共享权值
 
 LB_HIGH 32 帧、RA_HIGH 33 帧，QP22/27/32/37。主窗 BQMall、Johnny，其他起点、帧内周期、类别汇总和程序身份见[本轮清单](results/atg_e10_mixed/nj3/README.md)。[输入](results/atg_e10_mixed/nj3/cases.csv) · [逐点](results/atg_e10_mixed/nj3/points.csv) · [逐序列](results/atg_e10_mixed/nj3/curves.csv) · [所有增量](results/atg_e10_mixed/nj3/direct.csv) · [独立诊断](results/atg_e10_mixed/nj3/factor.csv)。

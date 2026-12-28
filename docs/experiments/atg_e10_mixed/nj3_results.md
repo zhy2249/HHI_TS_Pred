@@ -1,5 +1,7 @@
 # NJ3　将 M30 的有符号共享权值用于 N2～N6
 
+[补测宏 386，N1-M30 与 N4-S、N5-S 回填原组三](../results/atg_e10_mixed/nj3/s386/README.md) · [逐点解码时间](../results/atg_e10_mixed/nj3/s386/elapsed.csv)
+
 [模式、表数与时间](../results/atg_e10_mixed/nj3/catalog.csv) · [分支及原登记号](../results/atg_e10_mixed/nj3/switch.csv) · [数据索引](../results/atg_e10_mixed/nj3/README.md) · [前一轮 NJ2](nj2_results.md)
 
 2026-12-28 · 重训练 Current · BVI-DVC 独立训练 · LB_HIGH 32 帧和 RA_HIGH 33 帧 · 固定编码决策

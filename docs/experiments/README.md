@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
+
 - 2026-12-28 · [NJ3 共享权值扩展到 N2～N6](atg_e10_mixed/nj3_results.md) · [成绩与核验](results/atg_e10_mixed/nj3/README.md)
 
 - 2026-12-27 · [NJ2 56 表预算内的 N1 多任务联合权值](atg_e10_mixed/nj2_results.md) · [结果明细](results/atg_e10_mixed/nj2/README.md)
