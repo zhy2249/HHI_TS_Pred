@@ -1,0 +1,13 @@
+file,macro,test,status
+source/App/EncoderApp/encmain.cpp,0,syntax,0
+source/Lib/EncoderLib/EncLib.cpp,0,syntax,0
+source/Lib/EncoderLib/BinEncoder.cpp,0,syntax,0
+source/Lib/EncoderLib/CABACWriter.cpp,0,syntax,0
+source/Lib/EncoderLib/VLCWriter.cpp,0,syntax,0
+source/Lib/DecoderLib/BinDecoder.cpp,0,syntax,0
+source/Lib/DecoderLib/CABACReader.cpp,0,syntax,0
+source/Lib/DecoderLib/VLCReader.cpp,0,syntax,0
+source/Lib/CommonLib/Contexts.cpp,0,syntax,0
+source/Lib/CommonLib/ContextModelling.cpp,0,syntax,0
+source/Lib/CommonLib/CommonDef.h,-1,rejected,1
+source/Lib/CommonLib/CommonDef.h,506,rejected,1

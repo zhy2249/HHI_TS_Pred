@@ -5,6 +5,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-28 · [NJ3-Q1 冻结权值拆分 Q 的 11 族](atg_e10_mixed/nj3_q1_results.md) · [明细](results/atg_e10_mixed/nj3/q1/README.md)
+
 - 2026-12-28 · [NJ3 共享权值扩展到 N2～N6](atg_e10_mixed/nj3_results.md) · [成绩与核验](results/atg_e10_mixed/nj3/README.md)
 
 - 2026-12-27 · [NJ2 56 表预算内的 N1 多任务联合权值](atg_e10_mixed/nj2_results.md) · [结果明细](results/atg_e10_mixed/nj2/README.md)

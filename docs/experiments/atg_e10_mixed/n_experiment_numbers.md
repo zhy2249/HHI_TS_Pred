@@ -1,5 +1,7 @@
 # N 系列完全实验和子实验编号
 
+**宏 386 的 Q 族拆分**　[Q1 开关](../results/atg_e10_mixed/nj3/q1/modes.csv) · [11 族实测](nj3_q1_results.md)。沿用 Q06～Q19 中原有的 11 个语法族标签，不改动现行 N 系列编号。
+
 **现行清单**　[1,753 个 N 系列编号](../results/atg_e10_mixed/nj3/register.csv) · [NJ3 开关与别名](../results/atg_e10_mixed/nj3/switch.csv) · [报告](nj3_results.md)
 
 NJ3 继承 1,470 个编号，新增 79 个完全实验及 204 个子实验。五族首选分别为 N2-全05、N3-全05、N4-全07、N5-全05、N6-全05。跨家族联合与回填使用 NJ3 短名。原权值身份沿用旧编号，当前工程开关请查 NJ3 开关表。
