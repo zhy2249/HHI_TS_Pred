@@ -1,5 +1,7 @@
 # N01～N09 既有子任务结果复核
 
+[多方读取理论分析](../../../../atg_e10_mixed/atg_reader_note.md) · [逻辑访问与名义费用](atg_readers.csv) · [逐点计数](atg_readers_points.csv)
+
 [低收益子任务分析](../../../../atg_e10_mixed/nj3_weak_tasks.md) · [开发集对照](weak_development.csv) · [上下文名义费用](weak_context.csv)
 
 [新旧技术编号](names.csv) · [统一目录](../../../../atg_e10_mixed/n_experiment_numbers.md)

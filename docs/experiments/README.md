@@ -5,6 +5,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-28 · [算术张量几何、合成算术上同调与 N09.5 的条件读取](atg_e10_mixed/atg_reader_note.md)
+
 - 2026-12-28 · [低收益子任务的训练与消融核查](atg_e10_mixed/nj3_weak_tasks.md)
 
 - 2026-12-28 · [N01～N09 的 37 项贡献](atg_e10_mixed/nj3_tasks.md) · [复核清单](results/atg_e10_mixed/nj3/tasks/README.md)
