@@ -5,7 +5,7 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
-- 2026-12-28 · [N1～N6 和 Q 的 37 项贡献](atg_e10_mixed/nj3_tasks.md) · [复核清单](results/atg_e10_mixed/nj3/tasks/README.md)
+- 2026-12-28 · [N01～N09 的 37 项贡献](atg_e10_mixed/nj3_tasks.md) · [复核清单](results/atg_e10_mixed/nj3/tasks/README.md)
 
 - 2026-12-28 · [NJ3-Q2 多任务共享及回填宏 386](atg_e10_mixed/nj3_q2_results.md) · [独立、联合与增量](results/atg_e10_mixed/nj3/q2/README.md)
 
