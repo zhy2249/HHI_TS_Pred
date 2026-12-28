@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-28 · [NJ3 五族独立、合开和回填](atg_e10_mixed/nj3/README.md)
+
 - 2026-12-27 · [NJ2 N1 联合训练](atg_e10_mixed/nj2/README.md)
 
 - 2026-12-27 · [NJ1 N1 高收益、均衡与轻量档](atg_e10_mixed/nj1/README.md)

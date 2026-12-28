@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-28 · [NJ3 五族多任务训练与回填](nj3_results.md) · [结果清单](../results/atg_e10_mixed/nj3/README.md)
+
 2026-12-27 · [NJ2 多任务权值训练](nj2_results.md) · [流程及数据](../results/atg_e10_mixed/nj2/README.md)
 
 2026-12-27 · [NJ1 划分语法三档独选与合并](nj1_results.md) · [独立、联合和末加](../results/atg_e10_mixed/nj1/README.md)

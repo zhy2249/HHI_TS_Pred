@@ -1,6 +1,10 @@
 # N 系列完全实验和子实验编号
 
-**现行清单**　[1,470 个 N 系列编号](../results/atg_e10_mixed/nj2/register.csv) · [NJ2 开关](../results/atg_e10_mixed/nj2/links.csv) · [报告](nj2_results.md)
+**现行清单**　[1,753 个 N 系列编号](../results/atg_e10_mixed/nj3/register.csv) · [NJ3 开关与别名](../results/atg_e10_mixed/nj3/switch.csv) · [报告](nj3_results.md)
+
+NJ3 继承 1,470 个编号，新增 79 个完全实验及 204 个子实验。五族首选分别为 N2-全05、N3-全05、N4-全07、N5-全05、N6-全05。跨家族联合与回填使用 NJ3 短名。原权值身份沿用旧编号，当前工程开关请查 NJ3 开关表。
+
+**截至 NJ2 的清单**　[1,470 个 N 系列编号](../results/atg_e10_mixed/nj2/register.csv) · [NJ2 开关](../results/atg_e10_mixed/nj2/links.csv) · [报告](nj2_results.md)
 
 NJ2 继承 1,212 个编号，新增 258 个 N1 编号。跨家族整合保留短名。重复开关按物理身份去重，原有编号对应的 NJ2 宏请查本轮 links.csv。
 
