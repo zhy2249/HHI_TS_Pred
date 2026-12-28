@@ -1,5 +1,7 @@
 # N01～N09 既有子任务结果复核
 
+[低收益子任务分析](../../../../atg_e10_mixed/nj3_weak_tasks.md) · [开发集对照](weak_development.csv) · [上下文名义费用](weak_context.csv)
+
 [新旧技术编号](names.csv) · [统一目录](../../../../atg_e10_mixed/n_experiment_numbers.md)
 
 主表与版本表使用两位数方向号 unit 和任务号 key，old_unit、old_key 保留原编号。groups.csv 中实测对象按 old_unit 与 what 区分，N07～N09 下为各原族分项，三组各自合开的结果尚未测量。names.csv 中 ranking 为排序参照族的 LB7 与 RAC 独立 BD-rate 均值，不能当作归并后方向的实际收益。后缀按方向内保留优先级排序，和实际语法顺序分开。工程名及结果关联字段保持原样。

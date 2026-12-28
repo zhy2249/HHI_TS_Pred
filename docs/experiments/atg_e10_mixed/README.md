@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-28 · [低收益子任务的训练与消融核查](nj3_weak_tasks.md)
+
 2026-12-28 · [N01～N09 的任务贡献与保留建议](nj3_tasks.md) · [各工程开关](../results/atg_e10_mixed/nj3/tasks/README.md)
 
 2026-12-28 · [NJ3-Q2 预测模式与 LFNST 共享优化](nj3_q2_results.md) · [成本与逐点记录](../results/atg_e10_mixed/nj3/q2/README.md)
