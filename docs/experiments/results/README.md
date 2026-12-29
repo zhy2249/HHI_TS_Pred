@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-30 · [SIR-D6-20　两份紧凑参数的载荷复核](atg_e10_mixed/sir_d6_20/README.md)
+
 - 2026-12-30 · [SIR-D6-19　状态传播与入口简化](atg_e10_mixed/sir_d6_19/README.md)
 
 - 2026-12-30 · [SIR-D6-18　方向合并与未来误差训练](atg_e10_mixed/sir_d6_18/README.md)

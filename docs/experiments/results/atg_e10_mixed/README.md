@@ -1,5 +1,7 @@
 # E10-M1　结果与来源
 
+2026-12-30 · [SIR-D6-20　266 表、168 表与 Wave18 对照](sir_d6_20/README.md)
+
 2026-12-30 · [SIR-D6-19　Gate19 的固定决策验证](sir_d6_19/README.md)
 
 2026-12-30 · [SIR-D6-18　Wave18、Byte18 与 Swift18 的固定决策验证](sir_d6_18/README.md)

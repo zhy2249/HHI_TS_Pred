@@ -1,0 +1,17 @@
+key,mode,field,tag,columns,bytes,peak
+0,W,bias,W_bias,2,144,5551
+1,W,shape,W_shape,8,576,27375
+2,W,block,W_block,18,1296,6063
+3,W,short,W_short,18,1296,4299
+4,W,current,W_current,18,1296,4380
+5,W,aggregate,W_aggregate,18,1296,2718
+6,W,both,W_both,34,2448,4409
+7,W,full,W_full,56,4032,7836
+8,R,bias,R_bias,2,144,5551
+9,R,shape,R_shape,8,576,27375
+10,R,block,R_block,18,1296,6063
+11,R,short,R_short,18,1296,4967
+12,R,current,R_current,18,1296,4380
+13,R,aggregate,R_aggregate,18,1296,3568
+14,R,both,R_both,34,2448,4363
+15,R,full,R_full,56,4032,10486

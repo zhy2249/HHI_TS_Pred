@@ -22,6 +22,12 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-30 · SIR-D6-20 离线整数载荷
+
+BVI-DVC 77 条拟合、25 条开发、35 条冻结后复核。参考 Wave18，逐点以 Current 文件比特归一。复核 LB 19 条、RA 16 条。266 表版 LB / RA 载荷变化 +0.01855 / +0.00970 个百分点，168 表版 +0.05098 / +0.04480 个百分点。Y、U、V、6∶1∶1 BD-rate 及完整编解码时间均未测。未开展 CTC、补点或正式全帧测试。
+
+[范围](results/atg_e10_mixed/sir_d6_20/README.md) · [逐源](results/atg_e10_mixed/sir_d6_20/final_clips.csv) · [逐点](results/atg_e10_mixed/sir_d6_20/final_points.csv) · [身份](results/atg_e10_mixed/sir_d6_20/artifacts.csv)
+
 ## 2026-12-30 · SIR-D6-19 冻结短窗
 
 重训练 Current 参考，QP 22、27、32、37，固定决策整数重放与原生解码。复用六组 264 点，新增一组 44 点、1,424 帧，无补点。下表依次为 Y / U / V / 6∶1∶1 BD-rate，单位 %。

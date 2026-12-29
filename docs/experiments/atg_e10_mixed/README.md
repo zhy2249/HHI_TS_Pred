@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-30 · [SIR-D6-20　Z4 的可恢复性和压缩](sir_d6_20.md) · [离线验证](../results/atg_e10_mixed/sir_d6_20/final_summary.csv)
+
 2026-12-30 · [SIR-D6-19　Gate19](sir_d6_19.md) · [四点结果](../results/atg_e10_mixed/sir_d6_19/bd_summary.csv)
 
 2026-12-30 · [SIR-D6-18　Wave18、Byte18 与 Swift18](sir_d6_18.md) · [四点结果](../results/atg_e10_mixed/sir_d6_18/bd_summary.csv)
