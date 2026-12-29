@@ -22,6 +22,17 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-30 · SIR-D6-15 冻结短窗
+
+重训练 Current 参考，QP 22、27、32、37，固定决策整数重放与原生解码。复用五组 220 点，新增两组 88 点、2,848 帧，无补点。下表依次为 Y / U / V / 6∶1∶1 BD-rate，单位 %。
+
+|候选|LB_HIGH 七片 32 帧|RA_HIGH 四片 C 33 帧|
+|---|---|---|
+|Arc384|−3.00887 / −3.00064 / −3.00334 / −3.00715|−2.09344 / −2.08817 / −2.07810 / −2.09086|
+|Arc512|−3.02316 / −3.01507 / −3.01767 / −3.02146|−2.10024 / −2.09486 / −2.08502 / −2.09767|
+
+[程序](results/atg_e10_mixed/sir_d6_15/catalog.csv) · [逐点](results/atg_e10_mixed/sir_d6_15/ctc.csv) · [逐片](results/atg_e10_mixed/sir_d6_15/bd.csv) · [逐 QP 替换](results/atg_e10_mixed/sir_d6_15/qp.csv) · [六点原生时间](results/atg_e10_mixed/sir_d6_15/time_summary.csv)。D4 仅有同窗名义费用。BVI 未测 BD-rate，未测正式全帧及完整编码时间。
+
 ## 2026-12-30 · SIR-D6-14 同流成本复核
 
 Index、Rank 原生程序复用 PrismS 0xD65D。LB_HIGH 32 帧、RA_HIGH 33 帧，每配置 BasketballDrill QP22、BQMall QP27、RaceHorsesC QP32，同期测 Current、567、PrismS、Index、Rank。六点共 180 次，5,850 帧核验完成。无新增 BD-rate 点。分量和 6∶1∶1 仅引用 [SIR-D6-13](results/atg_e10_mixed/sir_d6_13/bd_summary.csv)，[逐点](results/atg_e10_mixed/sir_d6_13/ctc.csv) · [计时](results/atg_e10_mixed/sir_d6_14/measured.csv) · [程序身份](results/atg_e10_mixed/sir_d6_14/native.csv)。

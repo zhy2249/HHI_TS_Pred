@@ -1,0 +1,22 @@
+source,app,bytes,exit,frames,matched
+Current,Arc384,145,1,0,expected D6-15 signal
+567,Arc512,148,1,0,expected unique SIR-D6-15 identity
+A4,Arc512,148,1,0,expected unique SIR-D6-15 identity
+PrismS,Arc512,148,1,0,expected unique SIR-D6-15 identity
+PrismH,Arc512,148,1,0,expected unique SIR-D6-15 identity
+Axis8,Arc512,148,1,0,expected unique SIR-D6-15 identity
+Axis4,Arc512,148,1,0,expected unique SIR-D6-15 identity
+Pulse8,Arc512,148,1,0,expected unique SIR-D6-15 identity
+Pulse4,Arc512,148,1,0,expected unique SIR-D6-15 identity
+Scale8,Arc512,148,1,0,expected unique SIR-D6-15 identity
+Scale4,Arc512,148,1,0,expected unique SIR-D6-15 identity
+Flow8,Arc512,148,1,0,expected unique SIR-D6-15 identity
+Flow4,Arc512,148,1,0,expected unique SIR-D6-15 identity
+Proj4,Arc512,148,1,0,expected unique SIR-D6-15 identity
+Edge4,Arc512,148,1,0,expected unique SIR-D6-15 identity
+C8,Arc512,148,1,0,expected unique SIR-D6-15 identity
+Fold16,Arc512,148,1,0,expected unique SIR-D6-15 identity
+P128,Arc512,148,1,0,expected unique SIR-D6-15 identity
+Unknown,Arc512,148,1,0,expected unique SIR-D6-15 identity
+Arc384,567,148,1,0,model mismatch
+Arc512,PrismS,148,1,0,expected unique SIR-D6-13 identity
