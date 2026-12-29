@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-30 · [SIR-D6-16　Sum384 与 Sum512](sir_d6_16.md) · [四点结果](../results/atg_e10_mixed/sir_d6_16/bd_summary.csv)
+
 2026-12-30 · [SIR-D6-15　Arc384 与 Arc512](sir_d6_15.md) · [四点结果](../results/atg_e10_mixed/sir_d6_15/bd_summary.csv)
 
 2026-12-30 · [SIR-D6-14　精确合并与并行计算](sir_d6_14.md) · [六点计时](../results/atg_e10_mixed/sir_d6_14/cpu_summary.csv)

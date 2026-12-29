@@ -1,0 +1,26 @@
+source,app,bytes,exit,frames,matched
+Current,Sum384,145,1,0,expected D6-16 signal
+567,Sum512,148,1,0,expected unique SIR-D6-16 identity
+A4,Sum512,148,1,0,expected unique SIR-D6-16 identity
+Arc512,Sum512,148,1,0,expected unique SIR-D6-16 identity
+Arc384,Sum512,148,1,0,expected unique SIR-D6-16 identity
+PrismS,Sum512,148,1,0,expected unique SIR-D6-16 identity
+PrismH,Sum512,148,1,0,expected unique SIR-D6-16 identity
+Axis8,Sum512,148,1,0,expected unique SIR-D6-16 identity
+Axis4,Sum512,148,1,0,expected unique SIR-D6-16 identity
+Pulse8,Sum512,148,1,0,expected unique SIR-D6-16 identity
+Pulse4,Sum512,148,1,0,expected unique SIR-D6-16 identity
+Scale8,Sum512,148,1,0,expected unique SIR-D6-16 identity
+Scale4,Sum512,148,1,0,expected unique SIR-D6-16 identity
+Flow8,Sum512,148,1,0,expected unique SIR-D6-16 identity
+Flow4,Sum512,148,1,0,expected unique SIR-D6-16 identity
+Proj4,Sum512,148,1,0,expected unique SIR-D6-16 identity
+Edge4,Sum512,148,1,0,expected unique SIR-D6-16 identity
+C8,Sum512,148,1,0,expected unique SIR-D6-16 identity
+Fold16,Sum512,148,1,0,expected unique SIR-D6-16 identity
+P128,Sum512,148,1,0,expected unique SIR-D6-16 identity
+Unknown,Sum512,148,1,0,expected unique SIR-D6-16 identity
+Sum384,Sum512,148,1,0,expected unique SIR-D6-16 identity
+Sum512,Sum384,148,1,0,expected unique SIR-D6-16 identity
+Sum384,567,148,1,0,model mismatch
+Sum512,Arc512,148,1,0,expected unique SIR-D6-15 identity
