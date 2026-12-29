@@ -1,0 +1,32 @@
+source,app,bytes,exit,frames,matched
+Current,Lean17,145,1,0,expected D6-17 signal
+567,Pair17,148,1,0,expected unique SIR-D6-17 identity
+A4,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Sum384,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Sum512,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Arc512,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Arc384,Pair17,148,1,0,expected unique SIR-D6-17 identity
+PrismS,Pair17,148,1,0,expected unique SIR-D6-17 identity
+PrismH,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Axis8,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Axis4,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Pulse8,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Pulse4,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Scale8,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Scale4,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Flow8,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Flow4,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Proj4,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Edge4,Pair17,148,1,0,expected unique SIR-D6-17 identity
+C8,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Fold16,Pair17,148,1,0,expected unique SIR-D6-17 identity
+P128,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Unknown,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Lean17,Pair17,148,1,0,expected unique SIR-D6-17 identity
+Lean17,One17,148,1,0,expected unique SIR-D6-17 identity
+Pair17,Lean17,148,1,0,expected unique SIR-D6-17 identity
+Pair17,One17,148,1,0,expected unique SIR-D6-17 identity
+One17,Lean17,148,1,0,expected unique SIR-D6-17 identity
+One17,Pair17,148,1,0,expected unique SIR-D6-17 identity
+One17,567,148,1,0,model mismatch
+Pair17,Sum384,148,1,0,expected unique SIR-D6-16 identity

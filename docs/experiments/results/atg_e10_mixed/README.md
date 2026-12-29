@@ -1,5 +1,7 @@
 # E10-M1　结果与来源
 
+2026-12-30 · [SIR-D6-17　Pair17、Lean17 与 One17 的固定决策验证](sir_d6_17/README.md)
+
 2026-12-30 · [SIR-D6-16　Sum384 与 Sum512 的固定决策验证](sir_d6_16/README.md)
 
 2026-12-30 · [SIR-D6-15　Arc384 与 Arc512 的固定决策验证](sir_d6_15/README.md)

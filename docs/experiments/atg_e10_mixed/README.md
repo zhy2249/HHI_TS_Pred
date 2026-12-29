@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-30 · [SIR-D6-17　Pair17、Lean17 与 One17](sir_d6_17.md) · [四点结果](../results/atg_e10_mixed/sir_d6_17/bd_summary.csv)
+
 2026-12-30 · [SIR-D6-16　Sum384 与 Sum512](sir_d6_16.md) · [四点结果](../results/atg_e10_mixed/sir_d6_16/bd_summary.csv)
 
 2026-12-30 · [SIR-D6-15　Arc384 与 Arc512](sir_d6_15.md) · [四点结果](../results/atg_e10_mixed/sir_d6_15/bd_summary.csv)

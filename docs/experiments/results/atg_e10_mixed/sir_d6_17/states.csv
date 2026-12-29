@@ -1,0 +1,4 @@
+label,clocks,rows,width,controller,prev_controller,online,prev_online,bank,prev_bank,center,prev_center,saved,object
+One17,1,47,16,940,1715,4595,6353,0,1072,0,2724,5554,58720
+Pair17,2,47,16,1692,1715,6099,6353,0,1072,2724,2724,1326,63680
+Lean17,2,47,16,1692,1715,6099,6353,0,1072,0,2724,4050,60960
