@@ -1,0 +1,10 @@
+source,app,bytes,exit,frames,matched
+Current,Edge4,145,1,0,expected D6-07 signal
+567,Edge4,148,1,0,expected unique SIR-D6-07 identity
+P128,Edge4,148,1,0,expected unique SIR-D6-07 identity
+C8,Edge4,148,1,0,expected unique SIR-D6-07 identity
+A4,Edge4,148,1,0,expected unique SIR-D6-07 identity
+Unknown,Edge4,148,1,0,expected unique SIR-D6-07 identity
+Edge4,567,148,1,0,model mismatch
+Fold16,Edge4,148,1,0,expected unique SIR-D6-07 identity
+Edge4,Fold16,148,1,0,expected unique SIR-D6-06 identity

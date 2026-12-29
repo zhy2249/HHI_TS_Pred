@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-29 · [SIR-D6-07　Edge4 的冻结复核](atg_e10_mixed/sir_d6_07/README.md)
+
 - 2026-12-29 · [SIR-D6-06　条件均值及路径重构](atg_e10_mixed/sir_d6_06/README.md)
 
 - 2026-12-29 · [SIR-D6-05　节点共享与上下文反馈初筛](atg_e10_mixed/sir_d6_05/README.md)
