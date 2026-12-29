@@ -1,0 +1,7 @@
+source,app,bytes,exit,frames,matched
+Current,Flux8,145,1,0,expected D6-02 signal
+567,Flux8,148,1,0,expected unique SIR-D6-02 identity
+A4,Flux8,148,1,0,expected unique SIR-D6-02 identity
+Unknown,Flux8,148,1,0,expected unique SIR-D6-02 identity
+Flux8,567,148,1,0,model mismatch
+Mix4,A4,148,1,0,expected unique SIR-D5 identity
