@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-29 · [SIR-D5，A4 与独立预测对照](sir_d5.md) · [逐点及任务贡献](../results/atg_e10_mixed/sir_d5/README.md)
+
 2026-12-29 · [SIR-D4 全部九方向的条件预测](sir_d4.md) · [留出结果及同读数对照](../results/atg_e10_mixed/sir_d4/README.md)
 
 2026-12-28 · [SIR-D3 解析响应与合并索引](sir_d3.md) · [逐点分析](../results/atg_e10_mixed/sir_d3/README.md)

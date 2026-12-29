@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-29 · [SIR-D5，137 条 BVI 采集与 64 点离线评价](atg_e10_mixed/sir_d5/README.md)
+
 - 2026-12-29 · [SIR-D4 全部 37 项的离线复核](atg_e10_mixed/sir_d4/README.md)
 
 - 2026-12-28 · [SIR-D3 的名义费用和逻辑开销](atg_e10_mixed/sir_d3/README.md)

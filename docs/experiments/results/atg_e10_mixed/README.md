@@ -1,5 +1,7 @@
 # E10-M1　结果与来源
 
+2026-12-29 · [SIR-D5，BVI 从零训练及冻结评价](sir_d5/README.md)
+
 2026-12-29 · [SIR-D4 任务共享与来源诊断](sir_d4/README.md)
 
 2026-12-28 · [SIR-D3 的低维读出与消融](sir_d3/README.md)
