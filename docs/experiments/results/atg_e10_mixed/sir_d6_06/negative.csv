@@ -1,0 +1,9 @@
+source,app,bytes,exit,frames,matched
+Current,Drift16,145,1,0,expected D6-06 signal
+567,Drift16,148,1,0,expected unique SIR-D6-06 identity
+P128,Drift16,148,1,0,expected unique SIR-D6-06 identity
+C8,Fold16,148,1,0,expected unique SIR-D6-06 identity
+A4,Fold16,148,1,0,expected unique SIR-D6-06 identity
+Unknown,Drift16,148,1,0,expected unique SIR-D6-06 identity
+Drift16,567,148,1,0,model mismatch
+Fold16,P128,148,1,0,expected unique SIR-D6-04 identity

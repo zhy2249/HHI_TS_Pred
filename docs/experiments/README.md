@@ -5,6 +5,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-29 · [SIR-D6-06　条件均值与系数路径末端写回](atg_e10_mixed/sir_d6_06.md) · [结果表](results/atg_e10_mixed/sir_d6_06/README.md)
+
 - 2026-12-29 · [SIR-D6-05　节点读出与状态更新](atg_e10_mixed/sir_d6_05.md) · [上下文反馈初筛](atg_e10_mixed/sir_d6_05_context.md) · [结果表](results/atg_e10_mixed/sir_d6_05/README.md)
 
 - 2026-12-29 · [SIR-D6-04　按完整路径共享预测误差](atg_e10_mixed/sir_d6_04.md) · [结果表](results/atg_e10_mixed/sir_d6_04/README.md)
