@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-29 · [SIR-D6-03　两种时间尺度的概率校准](sir_d6_03.md) · [直接对照](../results/atg_e10_mixed/sir_d6_03/bd_summary.csv)
+
 2026-12-29 · [SIR-D6-02　条件差分与独立解码器](sir_d6_02.md) · [四点曲线](../results/atg_e10_mixed/sir_d6_02/bd_summary.csv)
 
 2026-12-29 · [SIR-D6-01　可合成状态与整数原型](sir_d6_01.md) · [检查结果](../results/atg_e10_mixed/sir_d6_01/README.md)

@@ -5,6 +5,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-29 · [SIR-D6-03　任务校准与历史更新](atg_e10_mixed/sir_d6_03.md) · [曲线、计时及消融](results/atg_e10_mixed/sir_d6_03/README.md)
+
 - 2026-12-29 · [SIR-D6-02　条件差分与 44 点短窗验证](atg_e10_mixed/sir_d6_02.md) · [逐片和计时](results/atg_e10_mixed/sir_d6_02/README.md)
 
 - 2026-12-29 · [SIR-D6-01　选择性遗忘与跨语法状态共享](atg_e10_mixed/sir_d6_01.md) · [整数原型复核](results/atg_e10_mixed/sir_d6_01/README.md)
