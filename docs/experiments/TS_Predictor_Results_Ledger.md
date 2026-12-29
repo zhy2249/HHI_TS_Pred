@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-29 · SIR-D5 既有费用和轨迹统计
+
+历史 LB 七片 28 点、RA 四片 C 16 点的逐任务事后选择上界为 2.66647% 和 1.74485% 名义节省。BVI 102 条拟合轨迹的限定线性族上界另列。无新增编解码、Y/U/V 或 6∶1∶1 BD-rate。[统计范围与来源](results/atg_e10_mixed/sir_d5/README.md)。
+
 ## 2026-12-29 · SIR-D5-R1 解码短测
 
 Current、V-F 567、A4、D4 共 24 条码流。LB_HIGH 32 帧、RA_HIGH 33 帧各三点，BasketballDrill QP22、BQMall QP27、Johnny QP32。固定路径重放，实解 120 次，3,900 帧次哈希匹配。单片单 QP，Y/U/V 及 6∶1∶1 BD-rate 均不可计算。[逐点与时间](results/atg_e10_mixed/sir_d5/speed_all_points.csv) · [来源](results/atg_e10_mixed/sir_d5/README.md)。

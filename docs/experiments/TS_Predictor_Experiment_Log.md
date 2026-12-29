@@ -8,6 +8,10 @@
 
 
 
+## 2026-12-29 · SIR-D5 语法路径联合表示推导
+
+[数学依据与反例](atg_e10_mixed/sir_d5_paths.md) · [已有轨迹统计](results/atg_e10_mixed/sir_d5/README.md)。分析 567 的剩余预测误差和联合分布的分支划分，整理三假设更新式与理想费用界。未启动训练或编解码。
+
 ## 2026-12-29 · SIR-D5-R1 三片解码计时
 
 [实测和编码端判断](atg_e10_mixed/sir_d5_speed.md) · [六点](results/atg_e10_mixed/sir_d5/speed_short.csv)。基于既有冻结权值生成带独立标识的短窗重放流，单路原生解码并核对重建。未重训，未重新编码。

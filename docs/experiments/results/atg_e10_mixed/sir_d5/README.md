@@ -2,6 +2,12 @@
 
 [报告、方法和交接](../../../atg_e10_mixed/sir_d5.md) · [旧 567 来源](../nj3/q2/points.csv) · [较早的研究](../sir_d4/README.md)
 
+## 联合表示的离线分析
+
+[数学推导](../../../atg_e10_mixed/sir_d5_paths.md) · [现有读出选择的费用上界](path_budget.csv) · [相邻任务对](path_limits.csv) · [同向与反向协方差](path_lags.csv) · [统一线性系数上界](path_linear.csv)
+
+预算只依据历史主窗口汇总表。其余三表来自 BVI 102 条拟合轨迹的统计量。间距为显式位置的间隔，间距 32 无合格样本。上限只针对文中指定的概率比与观测样本，未生成或验证新码流。
+
 ## SIR-D5-R1 的解码计时补充
 
 [实测说明](../../../atg_e10_mixed/sir_d5_speed.md) · [六点](speed_short.csv) · [均值](speed_summary.csv) · [码流和程序身份](speed_cases.csv) · [逐版本结果](speed_all_points.csv) · [计时明细](speed_cpu.csv)
