@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-29 · [SIR-D6-09　Flow4 和 Flow8](sir_d6_09.md) · [直接四点](../results/atg_e10_mixed/sir_d6_09/bd_summary.csv)
+
 2026-12-29 · [SIR-D6-08　Proj1 和 Proj4](sir_d6_08.md) · [直接四点](../results/atg_e10_mixed/sir_d6_08/bd_summary.csv)
 
 2026-12-29 · [SIR-D6-07　Edge4 的共享边界表示](sir_d6_07.md) · [实测结果](../results/atg_e10_mixed/sir_d6_07/bd_summary.csv)
