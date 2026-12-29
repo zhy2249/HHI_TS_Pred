@@ -1,0 +1,35 @@
+source,app,bytes,exit,frames,matched
+Current,Byte18,145,1,0,expected D6-18 signal
+567,Wave18,148,1,0,expected unique SIR-D6-18 identity
+A4,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Pair17,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Lean17,Wave18,148,1,0,expected unique SIR-D6-18 identity
+One17,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Sum384,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Sum512,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Arc512,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Arc384,Wave18,148,1,0,expected unique SIR-D6-18 identity
+PrismS,Wave18,148,1,0,expected unique SIR-D6-18 identity
+PrismH,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Axis8,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Axis4,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Pulse8,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Pulse4,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Scale8,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Scale4,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Flow8,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Flow4,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Proj4,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Edge4,Wave18,148,1,0,expected unique SIR-D6-18 identity
+C8,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Fold16,Wave18,148,1,0,expected unique SIR-D6-18 identity
+P128,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Unknown,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Byte18,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Byte18,Swift18,148,1,0,expected unique SIR-D6-18 identity
+Wave18,Byte18,148,1,0,expected unique SIR-D6-18 identity
+Wave18,Swift18,148,1,0,expected unique SIR-D6-18 identity
+Swift18,Byte18,148,1,0,expected unique SIR-D6-18 identity
+Swift18,Wave18,148,1,0,expected unique SIR-D6-18 identity
+Swift18,567,148,1,0,model mismatch
+Wave18,Pair17,148,1,0,expected unique SIR-D6-17 identity

@@ -1,0 +1,4 @@
+label,clocks,rows,width,cycle,controller,prev_controller,online,prev_online,bank,prev_bank,center,prev_center,saved,object
+Swift18,2,47,16,8,1645,1692,6099,6099,0,0,0,2724,2724,44608
+Wave18,2,47,16,4,1645,1692,6099,6099,0,0,2724,2724,0,47328
+Byte18,2,47,16,8,1645,1692,6099,6099,0,0,2724,2724,0,45792
