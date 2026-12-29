@@ -5,6 +5,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-29 · [SIR-D4 完整 567 的跨任务预测与误差共享](atg_e10_mixed/sir_d4.md) · [离线验证](results/atg_e10_mixed/sir_d4/README.md)
+
 - 2026-12-28 · [SIR-D3 低维联合统计与 N07、N02](atg_e10_mixed/sir_d3.md) · [费用与容量](results/atg_e10_mixed/sir_d3/README.md)
 
 - 2026-12-28 · [SIR-D2 共享条件与联合响应的数学重构](atg_e10_mixed/sir_d2.md) · [存量数据](results/atg_e10_mixed/sir_d2/README.md)
