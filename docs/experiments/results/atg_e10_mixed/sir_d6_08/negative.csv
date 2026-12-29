@@ -1,0 +1,11 @@
+source,app,bytes,exit,frames,matched
+Current,Proj1,145,1,0,expected D6-08 signal
+567,Proj4,148,1,0,expected unique SIR-D6-08 identity
+A4,Proj4,148,1,0,expected unique SIR-D6-08 identity
+Edge4,Proj4,148,1,0,expected unique SIR-D6-08 identity
+C8,Proj4,148,1,0,expected unique SIR-D6-08 identity
+Fold16,Proj4,148,1,0,expected unique SIR-D6-08 identity
+P128,Proj4,148,1,0,expected unique SIR-D6-08 identity
+Unknown,Proj4,148,1,0,expected unique SIR-D6-08 identity
+Proj1,567,148,1,0,model mismatch
+Proj4,Edge4,148,1,0,expected unique SIR-D6-07 identity
