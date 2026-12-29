@@ -5,6 +5,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-29 · [SIR-D6-10　学习率、权值衰减和可观测误差](atg_e10_mixed/sir_d6_10.md) · [四点、同核复核与消融](results/atg_e10_mixed/sir_d6_10/README.md)
+
 - 2026-12-29 · [SIR-D6-09　复用预测变化驱动下一次状态更新](atg_e10_mixed/sir_d6_09.md) · [复核与速度来源](results/atg_e10_mixed/sir_d6_09/README.md)
 
 - 2026-12-29 · [SIR-D6-08　条件投影和误差反馈](atg_e10_mixed/sir_d6_08.md) · [费用、消融和资源明细](results/atg_e10_mixed/sir_d6_08/README.md)

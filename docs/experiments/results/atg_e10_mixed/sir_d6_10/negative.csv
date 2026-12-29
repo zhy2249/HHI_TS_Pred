@@ -1,0 +1,14 @@
+source,app,bytes,exit,frames,matched
+Current,Scale4,145,1,0,expected D6-10 signal
+567,Scale8,148,1,0,expected unique SIR-D6-10 identity
+A4,Scale8,148,1,0,expected unique SIR-D6-10 identity
+Flow8,Scale8,148,1,0,expected unique SIR-D6-10 identity
+Flow4,Scale8,148,1,0,expected unique SIR-D6-10 identity
+Proj4,Scale8,148,1,0,expected unique SIR-D6-10 identity
+Edge4,Scale8,148,1,0,expected unique SIR-D6-10 identity
+C8,Scale8,148,1,0,expected unique SIR-D6-10 identity
+Fold16,Scale8,148,1,0,expected unique SIR-D6-10 identity
+P128,Scale8,148,1,0,expected unique SIR-D6-10 identity
+Unknown,Scale8,148,1,0,expected unique SIR-D6-10 identity
+Scale4,567,148,1,0,model mismatch
+Scale8,Flow8,148,1,0,expected unique SIR-D6-09 identity

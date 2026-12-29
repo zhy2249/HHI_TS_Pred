@@ -22,6 +22,17 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-29 · SIR-D6-10 冻结短窗
+
+重训练 Current 参考，QP 22、27、32、37，固定决策整数重放与原生解码。五组 220 条历史记录，新增两组 88 条、2,848 帧，无补点。下表为 Y / U / V / 6∶1∶1 BD-rate，单位 %。
+
+|候选|LB_HIGH 七片 32 帧|RA_HIGH 四片 C 33 帧|
+|---|---|---|
+|Scale4|−2.89972 / −2.88974 / −2.89335 / −2.89768|−1.98646 / −1.97987 / −1.96829 / −1.98336|
+|Scale8|−2.90918 / −2.89924 / −2.90267 / −2.90712|−1.98881 / −1.98220 / −1.97073 / −1.98572|
+
+[程序](results/atg_e10_mixed/sir_d6_10/catalog.csv) · [逐点](results/atg_e10_mixed/sir_d6_10/ctc.csv) · [逐片](results/atg_e10_mixed/sir_d6_10/bd.csv) · [逐 QP 替换](results/atg_e10_mixed/sir_d6_10/qp.csv) · [原生时间](results/atg_e10_mixed/sir_d6_10/time_summary.csv)。D4 仅有同窗名义费用，BVI 样本未测 BD-rate，未测全编码器。
+
 ## 2026-12-29 · SIR-D6-09 冻结短窗
 
 重训练 Current 参考，QP 22、27、32、37，固定决策整数重放与原生解码。五组 220 条历史记录，新增两组 88 条、2,848 帧，无补点。下表为 Y / U / V / 6∶1∶1 BD-rate，单位 %。
