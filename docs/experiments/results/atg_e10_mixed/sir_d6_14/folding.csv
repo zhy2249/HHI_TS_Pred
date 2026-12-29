@@ -1,0 +1,3 @@
+name,rows,shared,compressed,mask,raw_cost,ranks,word_index
+input_and_read,3056,798,2259,480,48896,36624,42256
+write,2182,386,1797,350,34912,29102,33116

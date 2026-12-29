@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-30 · [SIR-D6-14　精确合并与并行计算](sir_d6_14.md) · [六点计时](../results/atg_e10_mixed/sir_d6_14/cpu_summary.csv)
+
 2026-12-29 · [SIR-D6-13　PrismS 和 PrismH](sir_d6_13.md) · [直接四点](../results/atg_e10_mixed/sir_d6_13/bd_summary.csv)
 
 2026-12-29 · [SIR-D6-12　Axis4 和 Axis8](sir_d6_12.md) · [直接四点](../results/atg_e10_mixed/sir_d6_12/bd_summary.csv)

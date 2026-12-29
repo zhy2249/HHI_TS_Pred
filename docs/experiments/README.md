@@ -5,6 +5,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-30 · [SIR-D6-14　PrismS 等价存储与计算](atg_e10_mixed/sir_d6_14.md) · [拆分和原生计时](results/atg_e10_mixed/sir_d6_14/README.md)
+
 - 2026-12-29 · [SIR-D6-13　码长加权的上下文共享](atg_e10_mixed/sir_d6_13.md) · [四点、同核复核与消融](results/atg_e10_mixed/sir_d6_13/README.md)
 
 - 2026-12-29 · [SIR-D6-12　直传符号与相对位置](atg_e10_mixed/sir_d6_12.md) · [四点、同核复核与消融](results/atg_e10_mixed/sir_d6_12/README.md)
