@@ -5,6 +5,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-30 · [SIR-D6-19　路径入口的概率选择与后续状态传递](atg_e10_mixed/sir_d6_19.md) · [冻结复核与效率](results/atg_e10_mixed/sir_d6_19/README.md)
+
 - 2026-12-30 · [SIR-D6-18　按未来读出共享状态转移，将静态校准并入主方向](atg_e10_mixed/sir_d6_18.md) · [冻结复核与效率](results/atg_e10_mixed/sir_d6_18/README.md)
 
 - 2026-12-30 · [SIR-D6-17　同一误差驱动的反馈与历史更新](atg_e10_mixed/sir_d6_17.md) · [冻结复核与效率](results/atg_e10_mixed/sir_d6_17/README.md)

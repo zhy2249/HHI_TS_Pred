@@ -1,0 +1,32 @@
+source,app,bytes,exit,frames,matched
+Current,Gate19,145,1,0,expected D6-19 signal
+567,Gate19,148,1,0,expected unique SIR-D6-19 identity
+A4,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Pair17,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Lean17,Gate19,148,1,0,expected unique SIR-D6-19 identity
+One17,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Sum384,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Sum512,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Arc512,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Arc384,Gate19,148,1,0,expected unique SIR-D6-19 identity
+PrismS,Gate19,148,1,0,expected unique SIR-D6-19 identity
+PrismH,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Axis8,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Axis4,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Pulse8,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Pulse4,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Scale8,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Scale4,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Flow8,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Flow4,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Proj4,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Edge4,Gate19,148,1,0,expected unique SIR-D6-19 identity
+C8,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Fold16,Gate19,148,1,0,expected unique SIR-D6-19 identity
+P128,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Unknown,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Wave18,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Swift18,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Byte18,Gate19,148,1,0,expected unique SIR-D6-19 identity
+Gate19,567,148,1,0,model mismatch
+Gate19,Wave18,148,1,0,expected unique SIR-D6-18 identity
