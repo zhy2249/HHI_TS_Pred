@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-29 · [SIR-D6-05　节点共享与上下文反馈初筛](atg_e10_mixed/sir_d6_05/README.md)
+
 - 2026-12-29 · [SIR-D6-04　路径共享、计时及独立消融](atg_e10_mixed/sir_d6_04/README.md)
 
 - 2026-12-29 · [SIR-D6-03　R38、R10 冻结短窗与 BVI 消融](atg_e10_mixed/sir_d6_03/README.md)

@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-29 · [SIR-D6-05　C8 和 C4](sir_d6_05.md) · [原上下文更新附记](sir_d6_05_context.md) · [实测结果](../results/atg_e10_mixed/sir_d6_05/bd_summary.csv)
+
 2026-12-29 · [SIR-D6-04　P128 和 L128](sir_d6_04.md) · [四点汇总](../results/atg_e10_mixed/sir_d6_04/bd_summary.csv)
 
 2026-12-29 · [SIR-D6-03　两种时间尺度的概率校准](sir_d6_03.md) · [直接对照](../results/atg_e10_mixed/sir_d6_03/bd_summary.csv)
