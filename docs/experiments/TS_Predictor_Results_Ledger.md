@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-29 · SIR-D6-01 BVI 轨迹
+
+复用 137 条 Current 旧流，3,110 帧。拟合 77 条、选型 25 条、冻结复核 35 条。Q4 对 567 增量 LB 0.37758、RA 0.40176 个百分点，Q8 分别为 0.38716、0.40829。名义费用，无新增 Y/U/V、6∶1∶1 BD-rate、候选码流或原生时间。[逐流数据](results/atg_e10_mixed/sir_d6_01/check.csv) · [范围与来源](results/atg_e10_mixed/sir_d6_01/README.md)。
+
 ## 2026-12-29 · SIR-D5 既有费用和轨迹统计
 
 历史 LB 七片 28 点、RA 四片 C 16 点的逐任务事后选择上界为 2.66647% 和 1.74485% 名义节省。BVI 102 条拟合轨迹的限定线性族上界另列。无新增编解码、Y/U/V 或 6∶1∶1 BD-rate。[统计范围与来源](results/atg_e10_mixed/sir_d5/README.md)。
