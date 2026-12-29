@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-29 · [SIR-D6-12　Axis4 和 Axis8](sir_d6_12.md) · [直接四点](../results/atg_e10_mixed/sir_d6_12/bd_summary.csv)
+
 2026-12-29 · [SIR-D6-11　Pulse4 和 Pulse8](sir_d6_11.md) · [直接四点](../results/atg_e10_mixed/sir_d6_11/bd_summary.csv)
 
 2026-12-29 · [SIR-D6-10　Scale4 和 Scale8](sir_d6_10.md) · [直接四点](../results/atg_e10_mixed/sir_d6_10/bd_summary.csv)

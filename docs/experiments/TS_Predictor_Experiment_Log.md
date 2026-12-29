@@ -8,6 +8,10 @@
 
 
 
+## 2026-12-29 · SIR-D6-12 直传符号的因果预测
+
+[理论与实际短窗](atg_e10_mixed/sir_d6_12.md) · [结果索引](results/atg_e10_mixed/sir_d6_12/README.md)。在两个原等概率任务上按方向累计已解符号的乘积。Axis8 和 Axis4 分别对 Pulse8 和 Pulse4 直接积分，两种配置都改善。Axis8 的 LB 七片仍未达到 −3%。首帧贡献较高，未外推全帧收益。
+
 ## 2026-12-29 · SIR-D6-11 局部点积与历史误差
 
 [推导及复核](atg_e10_mixed/sir_d6_11.md) · [实验索引](results/atg_e10_mixed/sir_d6_11/README.md)。从局部点积和短状态中按任务选择 16 个共享方向。Pulse8 与 Pulse4 各在 11 条短窗曲线上优于 Scale8，Pulse4 时间略低，按 567 归一的效率仍不足。保留第八坐标在拟合与部署之间不一致的诊断。全阶段目标未完成。
