@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-29 · SIR-D5-R1 解码短测
+
+Current、V-F 567、A4、D4 共 24 条码流。LB_HIGH 32 帧、RA_HIGH 33 帧各三点，BasketballDrill QP22、BQMall QP27、Johnny QP32。固定路径重放，实解 120 次，3,900 帧次哈希匹配。单片单 QP，Y/U/V 及 6∶1∶1 BD-rate 均不可计算。[逐点与时间](results/atg_e10_mixed/sir_d5/speed_all_points.csv) · [来源](results/atg_e10_mixed/sir_d5/README.md)。
+
 ## 2026-12-29 · SIR-D5 离线评价
 
 BVI-DVC 137 条 Current 旧流只读回放，3,110 帧重建哈希一致。LB_HIGH 32 帧、RA_HIGH 33 帧，QP 22、27、32、37，冻结 A4 后复核 64 个既有数值点。LB 七片 28 点及 RA 四片 C 16 点相对 Current 名义节省 2.60059%、1.68606%。无新增 Y/U/V、6∶1∶1 BD-rate、候选码流或原生时间。[范围和原始来源](results/atg_e10_mixed/sir_d5/README.md) · [逐点](results/atg_e10_mixed/sir_d5/bv_primary.csv)。

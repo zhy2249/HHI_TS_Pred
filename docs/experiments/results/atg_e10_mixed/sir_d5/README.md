@@ -2,6 +2,12 @@
 
 [报告、方法和交接](../../../atg_e10_mixed/sir_d5.md) · [旧 567 来源](../nj3/q2/points.csv) · [较早的研究](../sir_d4/README.md)
 
+## SIR-D5-R1 的解码计时补充
+
+[实测说明](../../../atg_e10_mixed/sir_d5_speed.md) · [六点](speed_short.csv) · [均值](speed_summary.csv) · [码流和程序身份](speed_cases.csv) · [逐版本结果](speed_all_points.csv) · [计时明细](speed_cpu.csv)
+
+本节单列复用 64 点中的 6 个旧点。按 case 和版本名称关联，round=0 为预热，其余四轮取 CPU 秒中位数。以 Current 为 100%。编码占比为对照量级估算，未测原生编码。逐点码量取固定决策重放流，不含 SEI，Y/U/V 取哈希一致的原参考。以下保留此前离线费用研究的原始结论。
+
 ## 结果
 
 - [冻结版本汇总](bv_show.csv) · [五种读出](bv_summary.csv) · [范围与点编号](bv_scope.csv) · [分片](bv_sequence.csv) · [各 QP](bv_qp.csv) · [逐点](bv_primary.csv)。正数表示节省。base、total、inc 为以原始 Current 流比特为分母的名义费用节省、候选总节省及其差值。relative 用原始比特扣去 567 名义节省后的估计值归一。所有列都不是新测的 BD-rate 或原生编码结果。

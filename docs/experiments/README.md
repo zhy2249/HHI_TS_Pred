@@ -5,6 +5,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-29 · [SIR-D5-R1，三片六点原生解码计时](atg_e10_mixed/sir_d5_speed.md)
+
 - 2026-12-29 · [SIR-D5，BVI-DVC 从零训练与 567 整体预测](atg_e10_mixed/sir_d5.md) · [冻结后离线复核](results/atg_e10_mixed/sir_d5/README.md)
 
 - 2026-12-29 · [SIR-D4 完整 567 的跨任务预测与误差共享](atg_e10_mixed/sir_d4.md) · [离线验证](results/atg_e10_mixed/sir_d4/README.md)
