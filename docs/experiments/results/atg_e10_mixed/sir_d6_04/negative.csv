@@ -1,0 +1,9 @@
+source,app,bytes,exit,frames,matched
+Current,P128,145,1,0,expected D6-04 signal
+567,P128,148,1,0,expected unique SIR-D6-04 identity
+R38,P128,148,1,0,expected unique SIR-D6-04 identity
+R10,L128,148,1,0,expected unique SIR-D6-04 identity
+A4,L128,148,1,0,expected unique SIR-D6-04 identity
+Unknown,P128,148,1,0,expected unique SIR-D6-04 identity
+P128,567,148,1,0,model mismatch
+L128,R38,148,1,0,expected unique SIR-D6-03B identity
