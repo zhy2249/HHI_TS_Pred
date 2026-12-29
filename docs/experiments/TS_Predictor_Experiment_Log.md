@@ -8,6 +8,10 @@
 
 
 
+## 2026-12-29 · SIR-D6-13 上下文读出共享与效率约束
+
+[理论与实际短窗](atg_e10_mixed/sir_d6_13.md) · [结果索引](results/atg_e10_mixed/sir_d6_13/README.md)。用真实路径二阶代价合并上下文读出。PrismS 和 PrismH 分别对 Axis8 重新积分，LB 七片全部改善。两版 LB 均首次达到 −3%，RA 未到，单位额外时间与单位固定存储的收益仍低于 567。进入结构优化阶段。
+
 ## 2026-12-29 · SIR-D6-12 直传符号的因果预测
 
 [理论与实际短窗](atg_e10_mixed/sir_d6_12.md) · [结果索引](results/atg_e10_mixed/sir_d6_12/README.md)。在两个原等概率任务上按方向累计已解符号的乘积。Axis8 和 Axis4 分别对 Pulse8 和 Pulse4 直接积分，两种配置都改善。Axis8 的 LB 七片仍未达到 −3%。首帧贡献较高，未外推全帧收益。
