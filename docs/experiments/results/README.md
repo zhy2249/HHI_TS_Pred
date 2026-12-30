@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-30 · [SIR-D6-26　输入表示和状态维度](atg_e10_mixed/sir_d6_26/README.md)
+
 - 2026-12-30 · [SIR-D6-25　路径合并与末端反馈](atg_e10_mixed/sir_d6_25/README.md)
 
 - 2026-12-30 · [SIR-D6-24　四种直接方向与系数路径](atg_e10_mixed/sir_d6_24/README.md)
