@@ -22,6 +22,17 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-30 · SIR-D6-22 等价解码复核
+
+复用 D6-21 的 0xD699。重训练 Current 参考，QP 22、27、32、37。Fuse22 原生复核全部 44 个点 1,424 帧，Reuse22 仅作六点计时。无重训、补点、重新编码或新曲线。
+
+|已有码流|范围|Y %|U %|V %|6∶1∶1 %|
+|---|---|---:|---:|---:|---:|
+|Split21|LB_HIGH 七片 32 帧|−3.06458|−3.05633|−3.05858|−3.06280|
+|Split21|RA_HIGH 四片 C 33 帧|−2.12254|−2.11681|−2.10710|−2.11990|
+
+[原始逐点](results/atg_e10_mixed/sir_d6_21/ctc.csv) · [原始逐片](results/atg_e10_mixed/sir_d6_21/bd.csv) · [程序身份](results/atg_e10_mixed/sir_d6_22/catalog.csv) · [校验](results/atg_e10_mixed/sir_d6_22/proof.csv) · [六点时间](results/atg_e10_mixed/sir_d6_22/times.csv)。BVI 未测独立 BD-rate，无正式全帧。
+
 ## 2026-12-30 · SIR-D6-21 冻结短窗
 
 原始重训练 Current 参考，QP 22、27、32、37，固定决策整数重放，实际码流与逐帧原生解码核对。复用 6 组 264 点，新增 4 组 176 点、5,696 帧，无补点。以下为 Y / U / V / 6∶1∶1 BD-rate，单位 %。

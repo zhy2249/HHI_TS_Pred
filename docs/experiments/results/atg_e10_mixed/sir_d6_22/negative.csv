@@ -1,0 +1,15 @@
+source,app,bytes,exit,frames,reason
+Current,Fuse22,145,1,0,expected D6-21 signal
+567,Fuse22,148,1,0,expected unique SIR-D6-21 identity
+Sum21,Fuse22,148,1,0,expected unique SIR-D6-21 identity
+Share21,Fuse22,148,1,0,expected unique SIR-D6-21 identity
+Thin21,Fuse22,148,1,0,expected unique SIR-D6-21 identity
+Wave18,Fuse22,148,1,0,expected unique SIR-D6-21 identity
+Unknown,Fuse22,148,1,0,expected unique SIR-D6-21 identity
+Current,Reuse22,145,1,0,expected D6-21 signal
+567,Reuse22,148,1,0,expected unique SIR-D6-21 identity
+Sum21,Reuse22,148,1,0,expected unique SIR-D6-21 identity
+Share21,Reuse22,148,1,0,expected unique SIR-D6-21 identity
+Thin21,Reuse22,148,1,0,expected unique SIR-D6-21 identity
+Wave18,Reuse22,148,1,0,expected unique SIR-D6-21 identity
+Unknown,Reuse22,148,1,0,expected unique SIR-D6-21 identity
