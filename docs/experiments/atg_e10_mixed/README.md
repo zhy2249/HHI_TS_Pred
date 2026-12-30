@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-30 · [SIR-D6-25　系数路径的共用预测](sir_d6_25.md) · [核验与资源](../results/atg_e10_mixed/sir_d6_25/README.md)
+
 2026-12-30 · [SIR-D6-24　直接方向与路径共享](sir_d6_24.md) · [两次独立解码核验](../results/atg_e10_mixed/sir_d6_24/README.md)
 
 2026-12-30 · [SIR-D6-23　同一观测用于概率读出及误差写入](sir_d6_23.md) · [结果及公式核验](../results/atg_e10_mixed/sir_d6_23/README.md)

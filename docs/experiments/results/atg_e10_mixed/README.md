@@ -1,5 +1,7 @@
 # E10-M1　结果与来源
 
+2026-12-30 · [SIR-D6-25　Keep25、Entry25、Side25、Path25](sir_d6_25/README.md)
+
 2026-12-30 · [SIR-D6-24　Axis24、Fold24、Band24、Joint24](sir_d6_24/README.md)
 
 2026-12-30 · [SIR-D6-23　Pulse23、Trim23、Small23 与 Mini23](sir_d6_23/README.md)
