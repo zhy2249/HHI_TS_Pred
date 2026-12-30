@@ -5,6 +5,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-30 · [SIR-D6-35　系数路径的联合校准与终点写回](atg_e10_mixed/sir_d6_35.md) · [短窗与复测](results/atg_e10_mixed/sir_d6_35/README.md)
+
 - 2026-12-30 · [SIR-D6-34　末非零位置和系数观测](atg_e10_mixed/sir_d6_34.md) · [直接增量和计时](results/atg_e10_mixed/sir_d6_34/README.md)
 
 - 2026-12-30 · [SIR-D6-33　D6-30 三版保真简化](atg_e10_mixed/sir_d6_33.md) · [同批解码与存储](results/atg_e10_mixed/sir_d6_33/README.md)

@@ -1,0 +1,19 @@
+label,source,frames,code,reason
+Pool35,Current,0,1,expected D6-35 signal
+Pool35,567,0,1,expected unique SIR-D6-35 identity
+Pool35,Radius34,0,1,expected unique SIR-D6-35 identity
+Pool35,End35,0,1,expected unique SIR-D6-35 identity
+Pool35,Line35,0,1,expected unique SIR-D6-35 identity
+Pool35,Unknown,0,1,expected unique SIR-D6-35 identity
+End35,Current,0,1,expected D6-35 signal
+End35,567,0,1,expected unique SIR-D6-35 identity
+End35,Radius34,0,1,expected unique SIR-D6-35 identity
+End35,Pool35,0,1,expected unique SIR-D6-35 identity
+End35,Line35,0,1,expected unique SIR-D6-35 identity
+End35,Unknown,0,1,expected unique SIR-D6-35 identity
+Line35,Current,0,1,expected D6-35 signal
+Line35,567,0,1,expected unique SIR-D6-35 identity
+Line35,Radius34,0,1,expected unique SIR-D6-35 identity
+Line35,Pool35,0,1,expected unique SIR-D6-35 identity
+Line35,End35,0,1,expected unique SIR-D6-35 identity
+Line35,Unknown,0,1,expected unique SIR-D6-35 identity

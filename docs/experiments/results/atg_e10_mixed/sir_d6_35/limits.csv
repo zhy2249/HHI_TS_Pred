@@ -1,0 +1,3 @@
+label,direction,firstSum,integerBound,dotBound,errorBound,termBound,stepBound
+Pool35,193,361,13372,202244096,7161,3072,21504
+Line35,216,368,13568,223346688,7161,3072,21504
