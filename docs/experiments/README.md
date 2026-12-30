@@ -5,6 +5,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-30 · [SIR-D6-21　同一组条件同时指导当前读出与历史更新](atg_e10_mixed/sir_d6_21.md) · [四版对照](results/atg_e10_mixed/sir_d6_21/README.md)
+
 - 2026-12-30 · [SIR-D6-20　能否用已有向量替代基础表](atg_e10_mixed/sir_d6_20.md) · [BVI 离线明细](results/atg_e10_mixed/sir_d6_20/README.md)
 
 - 2026-12-30 · [SIR-D6-19　路径入口的概率选择与后续状态传递](atg_e10_mixed/sir_d6_19.md) · [冻结复核与效率](results/atg_e10_mixed/sir_d6_19/README.md)
