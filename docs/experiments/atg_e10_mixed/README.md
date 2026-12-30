@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-30 · [SIR-D6-34　相对坐标与四表重分配](sir_d6_34.md) · [短窗与复核](../results/atg_e10_mixed/sir_d6_34/README.md)
+
 2026-12-30 · [SIR-D6-33　固定分派、节点复用与等价地址](sir_d6_33.md) · [解码与资源](../results/atg_e10_mixed/sir_d6_33/README.md)
 
 2026-12-30 · [SIR-D6-32　先验与稀疏表项更新](sir_d6_32.md) · [增量和计时](../results/atg_e10_mixed/sir_d6_32/README.md)

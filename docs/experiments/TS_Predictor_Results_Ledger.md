@@ -22,6 +22,21 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-30 · SIR-D6-34　相对坐标四点结果
+
+相对重训练 Current。LB_HIGH 七片 C/E 各 32 帧，RA_HIGH 四片 C 各 33 帧，QP 22、27、32、37。固定原始决策，实际整数码流写入和独立原生解码。三个候选各 44 点，4,272 帧次 MD5 一致。无补点，无正式全帧数据。BVI 预检和历史复核各 8、35 流，另计 3,084 帧次核验，未计算 BVI BD-rate。
+
+|曲线|范围|Y %|U %|V %|6∶1∶1 %|
+|---|---|---|---|---|---|
+|Refit34|LB7|-2.52450|-2.51486|-2.51839|-2.52253|
+|Radius34|LB7|-2.53870|-2.52918|-2.53270|-2.53676|
+|Offset34|LB7|-2.53300|-2.52363|-2.52694|-2.53107|
+|Refit34|RAC|-1.72980|-1.72168|-1.70902|-1.72619|
+|Radius34|RAC|-1.74994|-1.74175|-1.72879|-1.74627|
+|Offset34|RAC|-1.74142|-1.73322|-1.72029|-1.73775|
+
+[身份](results/atg_e10_mixed/sir_d6_34/catalog.csv) · [计费和 PSNR](results/atg_e10_mixed/sir_d6_34/ctc.csv) · [逐序列](results/atg_e10_mixed/sir_d6_34/bd.csv) · [逐 QP](results/atg_e10_mixed/sir_d6_34/qp.csv) · [独立复核](results/atg_e10_mixed/sir_d6_34/native_check.csv)
+
 ## 2026-12-30 · SIR-D6-33　D6-30 原流复核
 
 相对重训练 Current。复用 D6-30 固定路径重放曲线。LB_HIGH C/E 七片各 32 帧、RA_HIGH 四片 C 各 33 帧，QP 22、27、32、37。SmallSlim30、SmallByte30、SmallOpen30 分别对应同名原模型，44 点各自重建一致，合计 4,272 帧次。无补点，无新增编码曲线，无全帧结果。

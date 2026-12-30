@@ -1,0 +1,19 @@
+label,source,frames,code,reason
+Refit34,Current,0,1,expected D6-34 signal
+Refit34,567,0,1,expected unique SIR-D6-34 identity
+Refit34,Slim30,0,1,expected unique SIR-D6-34 identity
+Refit34,Radius34,0,1,expected unique SIR-D6-34 identity
+Refit34,Offset34,0,1,expected unique SIR-D6-34 identity
+Refit34,Unknown,0,1,expected unique SIR-D6-34 identity
+Radius34,Current,0,1,expected D6-34 signal
+Radius34,567,0,1,expected unique SIR-D6-34 identity
+Radius34,Slim30,0,1,expected unique SIR-D6-34 identity
+Radius34,Refit34,0,1,expected unique SIR-D6-34 identity
+Radius34,Offset34,0,1,expected unique SIR-D6-34 identity
+Radius34,Unknown,0,1,expected unique SIR-D6-34 identity
+Offset34,Current,0,1,expected D6-34 signal
+Offset34,567,0,1,expected unique SIR-D6-34 identity
+Offset34,Slim30,0,1,expected unique SIR-D6-34 identity
+Offset34,Refit34,0,1,expected unique SIR-D6-34 identity
+Offset34,Radius34,0,1,expected unique SIR-D6-34 identity
+Offset34,Unknown,0,1,expected unique SIR-D6-34 identity

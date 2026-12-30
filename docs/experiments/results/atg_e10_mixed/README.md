@@ -1,5 +1,7 @@
 # E10-M1　结果与来源
 
+2026-12-30 · [SIR-D6-34　末非零位置、短窗曲线和单位成本](sir_d6_34/README.md)
+
 2026-12-30 · [SIR-D6-33　Slim30、Byte30、Open30 的同批成本](sir_d6_33/README.md)
 
 2026-12-30 · [SIR-D6-32　Warm32、Few32、Rare32](sir_d6_32/README.md)

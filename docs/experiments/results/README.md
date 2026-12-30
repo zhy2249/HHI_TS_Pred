@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-30 · [SIR-D6-34　Refit34、Radius34 和 Offset34](atg_e10_mixed/sir_d6_34/README.md)
+
 - 2026-12-30 · [SIR-D6-33　三版旧流重建、计时与单位收益](atg_e10_mixed/sir_d6_33/README.md)
 
 - 2026-12-30 · [SIR-D6-32　初值、同步更新和实际成本](atg_e10_mixed/sir_d6_32/README.md)
