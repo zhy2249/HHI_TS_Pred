@@ -5,6 +5,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-30 · [SIR-D6-28　直接概率与单次仿射状态更新](atg_e10_mixed/sir_d6_28.md) · [分量与速度](results/atg_e10_mixed/sir_d6_28/README.md)
+
 - 2026-12-30 · [SIR-D6-27　按未来代价共享两个后继动作](atg_e10_mixed/sir_d6_27.md) · [分量与验证](results/atg_e10_mixed/sir_d6_27/README.md)
 
 - 2026-12-30 · [SIR-D6-26　共享输入的字节累加与双窗口索引](atg_e10_mixed/sir_d6_26.md) · [实验与分量](results/atg_e10_mixed/sir_d6_26/README.md)
