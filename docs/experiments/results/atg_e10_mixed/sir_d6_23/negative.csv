@@ -1,0 +1,45 @@
+app,source,frames,code,reason
+Pulse23,Current,0,1,expected D6-23 signal
+Pulse23,567,0,1,expected unique SIR-D6-23 identity
+Pulse23,A4,0,1,expected unique SIR-D6-23 identity
+Pulse23,Wave18,0,1,expected unique SIR-D6-23 identity
+Pulse23,Split21,0,1,expected unique SIR-D6-23 identity
+Pulse23,Share21,0,1,expected unique SIR-D6-23 identity
+Pulse23,Thin21,0,1,expected unique SIR-D6-23 identity
+Pulse23,Unknown,0,1,expected unique SIR-D6-23 identity
+Pulse23,Trim23,0,1,expected unique SIR-D6-23 identity
+Pulse23,Small23,0,1,expected unique SIR-D6-23 identity
+Pulse23,Mini23,0,1,expected unique SIR-D6-23 identity
+Trim23,Current,0,1,expected D6-23 signal
+Trim23,567,0,1,expected unique SIR-D6-23 identity
+Trim23,A4,0,1,expected unique SIR-D6-23 identity
+Trim23,Wave18,0,1,expected unique SIR-D6-23 identity
+Trim23,Split21,0,1,expected unique SIR-D6-23 identity
+Trim23,Share21,0,1,expected unique SIR-D6-23 identity
+Trim23,Thin21,0,1,expected unique SIR-D6-23 identity
+Trim23,Unknown,0,1,expected unique SIR-D6-23 identity
+Trim23,Pulse23,0,1,expected unique SIR-D6-23 identity
+Trim23,Small23,0,1,expected unique SIR-D6-23 identity
+Trim23,Mini23,0,1,expected unique SIR-D6-23 identity
+Small23,Current,0,1,expected D6-23 signal
+Small23,567,0,1,expected unique SIR-D6-23 identity
+Small23,A4,0,1,expected unique SIR-D6-23 identity
+Small23,Wave18,0,1,expected unique SIR-D6-23 identity
+Small23,Split21,0,1,expected unique SIR-D6-23 identity
+Small23,Share21,0,1,expected unique SIR-D6-23 identity
+Small23,Thin21,0,1,expected unique SIR-D6-23 identity
+Small23,Unknown,0,1,expected unique SIR-D6-23 identity
+Small23,Pulse23,0,1,expected unique SIR-D6-23 identity
+Small23,Trim23,0,1,expected unique SIR-D6-23 identity
+Small23,Mini23,0,1,expected unique SIR-D6-23 identity
+Mini23,Current,0,1,expected D6-23 signal
+Mini23,567,0,1,expected unique SIR-D6-23 identity
+Mini23,A4,0,1,expected unique SIR-D6-23 identity
+Mini23,Wave18,0,1,expected unique SIR-D6-23 identity
+Mini23,Split21,0,1,expected unique SIR-D6-23 identity
+Mini23,Share21,0,1,expected unique SIR-D6-23 identity
+Mini23,Thin21,0,1,expected unique SIR-D6-23 identity
+Mini23,Unknown,0,1,expected unique SIR-D6-23 identity
+Mini23,Pulse23,0,1,expected unique SIR-D6-23 identity
+Mini23,Trim23,0,1,expected unique SIR-D6-23 identity
+Mini23,Small23,0,1,expected unique SIR-D6-23 identity

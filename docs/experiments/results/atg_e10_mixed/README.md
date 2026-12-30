@@ -1,5 +1,7 @@
 # E10-M1　结果与来源
 
+2026-12-30 · [SIR-D6-23　Pulse23、Trim23、Small23 与 Mini23](sir_d6_23/README.md)
+
 2026-12-30 · [SIR-D6-22　Reuse22 和 Fuse22](sir_d6_22/README.md)
 
 2026-12-30 · [SIR-D6-21　Sum21、Split21、Thin21 与 Share21](sir_d6_21/README.md)

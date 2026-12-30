@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-30 · [SIR-D6-23　同一观测用于概率读出及误差写入](sir_d6_23.md) · [结果及公式核验](../results/atg_e10_mixed/sir_d6_23/README.md)
+
 2026-12-30 · [SIR-D6-22　跨路径输入复用](sir_d6_22.md) · [六点计时与分帧](../results/atg_e10_mixed/sir_d6_22/README.md)
 
 2026-12-30 · [SIR-D6-21　共享表响应和有序路径拟合](sir_d6_21.md) · [四点与时间](../results/atg_e10_mixed/sir_d6_21/README.md)
