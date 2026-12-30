@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-30 · [SIR-D6-27　成对更新和条件读出](sir_d6_27.md) · [性能与机制](../results/atg_e10_mixed/sir_d6_27/README.md)
+
 2026-12-30 · [SIR-D6-26　共同整数刻度与双窗口](sir_d6_26.md) · [核验与资源](../results/atg_e10_mixed/sir_d6_26/README.md)
 
 2026-12-30 · [SIR-D6-25　系数路径的共用预测](sir_d6_25.md) · [核验与资源](../results/atg_e10_mixed/sir_d6_25/README.md)

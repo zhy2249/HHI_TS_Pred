@@ -1,5 +1,7 @@
 # E10-M1　结果与来源
 
+2026-12-30 · [SIR-D6-27　Twin27、Cell27、Joint27、Pair27](sir_d6_27/README.md)
+
 2026-12-30 · [SIR-D6-26　Byte26、Wide26、Mid26、Slim26](sir_d6_26/README.md)
 
 2026-12-30 · [SIR-D6-25　Keep25、Entry25、Side25、Path25](sir_d6_25/README.md)
