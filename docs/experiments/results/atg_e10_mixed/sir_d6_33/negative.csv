@@ -1,0 +1,16 @@
+label,source,frames,code,reason
+Slim30,Current,0,1,expected D6-30 signal
+Slim30,567,0,1,expected unique SIR-D6-30 identity
+Slim30,Byte30,0,1,expected unique SIR-D6-30 identity
+Slim30,Open30,0,1,expected unique SIR-D6-30 identity
+Slim30,Unknown,0,1,expected unique SIR-D6-30 identity
+Byte30,Current,0,1,expected D6-30 signal
+Byte30,567,0,1,expected unique SIR-D6-30 identity
+Byte30,Slim30,0,1,expected unique SIR-D6-30 identity
+Byte30,Open30,0,1,expected unique SIR-D6-30 identity
+Byte30,Unknown,0,1,expected unique SIR-D6-30 identity
+Open30,Current,0,1,expected D6-30 signal
+Open30,567,0,1,expected unique SIR-D6-30 identity
+Open30,Slim30,0,1,expected unique SIR-D6-30 identity
+Open30,Byte30,0,1,expected unique SIR-D6-30 identity
+Open30,Unknown,0,1,expected unique SIR-D6-30 identity

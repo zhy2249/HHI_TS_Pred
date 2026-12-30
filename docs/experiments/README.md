@@ -5,6 +5,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-30 · [SIR-D6-33　D6-30 三版保真简化](atg_e10_mixed/sir_d6_33.md) · [同批解码与存储](results/atg_e10_mixed/sir_d6_33/README.md)
+
 - 2026-12-30 · [SIR-D6-32　初始权值与同步更新](atg_e10_mixed/sir_d6_32.md) · [实测代价](results/atg_e10_mixed/sir_d6_32/README.md)
 
 - 2026-12-30 · [SIR-D6-31　零初始化的同步在线概率模型](atg_e10_mixed/sir_d6_31.md) · [独立验证与资源](results/atg_e10_mixed/sir_d6_31/README.md)
