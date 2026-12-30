@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-30 · [SIR-D6-29　把误差写入读出权值](sir_d6_29.md) · [短窗和训练敏感性](../results/atg_e10_mixed/sir_d6_29/README.md)
+
 2026-12-30 · [SIR-D6-28　常规位单次预测与提前更新](sir_d6_28.md) · [验证与成本](../results/atg_e10_mixed/sir_d6_28/README.md)
 
 2026-12-30 · [SIR-D6-27　成对更新和条件读出](sir_d6_27.md) · [性能与机制](../results/atg_e10_mixed/sir_d6_27/README.md)

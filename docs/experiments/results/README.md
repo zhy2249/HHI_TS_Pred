@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-30 · [SIR-D6-29　读出权值的在线适应](atg_e10_mixed/sir_d6_29/README.md)
+
 - 2026-12-30 · [SIR-D6-28　常规位单次预测](atg_e10_mixed/sir_d6_28/README.md)
 
 - 2026-12-30 · [SIR-D6-27　成对状态更新](atg_e10_mixed/sir_d6_27/README.md)
