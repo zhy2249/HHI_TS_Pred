@@ -22,6 +22,12 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-30 · SIR-D6-32　初始权值和同步更新复核
+
+Warm32、Few32、Rare32。固定决策，重训练 Current 及 Slim30 对照。8 条开发流、35 条历史复核流，三版各 43 点，合计 3,084 帧次重建一致。Y / U / V / 6∶1∶1 BD-rate 未测。无补点，无新增 CTC。
+
+[程序](results/atg_e10_mixed/sir_d6_32/cards.csv) · [开发](results/atg_e10_mixed/sir_d6_32/native_select.csv) · [复核](results/atg_e10_mixed/sir_d6_32/native_check.csv) · [实际码量](results/atg_e10_mixed/sir_d6_32/fee_check.csv)
+
 ## 2026-12-30 · SIR-D6-31　BVI-DVC 在线更新复核
 
 Tiny31、Pair31、Quad31。固定决策，重训练 Current 参考。25 条开发流、35 条历史复核流，三版各 60 点，4,257 帧次重建一致。仅记录逐点实际码量与校验，Y / U / V / 6∶1∶1 BD-rate 未测。无补点，无 CTC。

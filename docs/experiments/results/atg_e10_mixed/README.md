@@ -1,5 +1,7 @@
 # E10-M1　结果与来源
 
+2026-12-30 · [SIR-D6-32　Warm32、Few32、Rare32](sir_d6_32/README.md)
+
 2026-12-30 · [SIR-D6-31　Tiny31、Pair31、Quad31](sir_d6_31/README.md)
 
 2026-12-30 · [SIR-D6-30　Slim30、Byte30、Open30](sir_d6_30/README.md)

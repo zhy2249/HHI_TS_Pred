@@ -1,0 +1,16 @@
+program,source,code,frames,reason
+Warm32,Current,1,0,expected D6-32 signal
+Warm32,Slim30,1,0,expected unique SIR-D6-32 identity
+Warm32,Few32,1,0,expected unique SIR-D6-32 identity
+Warm32,Rare32,1,0,expected unique SIR-D6-32 identity
+Warm32,Unknown,1,0,expected unique SIR-D6-32 identity
+Few32,Current,1,0,expected D6-32 signal
+Few32,Slim30,1,0,expected unique SIR-D6-32 identity
+Few32,Warm32,1,0,expected unique SIR-D6-32 identity
+Few32,Rare32,1,0,expected unique SIR-D6-32 identity
+Few32,Unknown,1,0,expected unique SIR-D6-32 identity
+Rare32,Current,1,0,expected D6-32 signal
+Rare32,Slim30,1,0,expected unique SIR-D6-32 identity
+Rare32,Warm32,1,0,expected unique SIR-D6-32 identity
+Rare32,Few32,1,0,expected unique SIR-D6-32 identity
+Rare32,Unknown,1,0,expected unique SIR-D6-32 identity
