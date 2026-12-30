@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-30 · [SIR-D6-31　同步在线更新](sir_d6_31.md) · [验证与资源](../results/atg_e10_mixed/sir_d6_31/README.md)
+
 2026-12-30 · [SIR-D6-30　同时构造读出与写回](sir_d6_30.md) · [短窗及分帧结果](../results/atg_e10_mixed/sir_d6_30/README.md)
 
 2026-12-30 · [SIR-D6-29　把误差写入读出权值](sir_d6_29.md) · [短窗和训练敏感性](../results/atg_e10_mixed/sir_d6_29/README.md)

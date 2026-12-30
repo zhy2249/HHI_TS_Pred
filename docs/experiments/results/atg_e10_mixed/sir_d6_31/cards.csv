@@ -1,0 +1,4 @@
+name,terms,code,trial,id,bytes,state,seed,table
+Tiny31,1,0xd731,small,1,144,148,zero,0
+Pair31,2,0xd732,valid,1,576,580,zero,0
+Quad31,4,0xd733,valid,3,1152,1156,zero,0

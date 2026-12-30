@@ -5,6 +5,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-30 · [SIR-D6-31　零初始化的同步在线概率模型](atg_e10_mixed/sir_d6_31.md) · [独立验证与资源](results/atg_e10_mixed/sir_d6_31/README.md)
+
 - 2026-12-30 · [SIR-D6-30　历史状态和当前观测的联合读出](atg_e10_mixed/sir_d6_30.md) · [短窗及分帧结果](results/atg_e10_mixed/sir_d6_30/README.md)
 
 - 2026-12-30 · [SIR-D6-29　同一组读出权值的预测与在线适应](atg_e10_mixed/sir_d6_29.md) · [短窗和训练敏感性](results/atg_e10_mixed/sir_d6_29/README.md)

@@ -1,0 +1,16 @@
+label,source,rc,decoded,reason
+Tiny31,Current,1,0,expected SIR-D6-31 signal
+Tiny31,Pair31,1,0,expected SIR-D6-31 identity
+Tiny31,Quad31,1,0,expected SIR-D6-31 identity
+Tiny31,Lean29,1,0,expected SIR-D6-31 identity
+Tiny31,Unknown,1,0,expected SIR-D6-31 identity
+Pair31,Current,1,0,expected SIR-D6-31 signal
+Pair31,Tiny31,1,0,expected SIR-D6-31 identity
+Pair31,Quad31,1,0,expected SIR-D6-31 identity
+Pair31,Lean29,1,0,expected SIR-D6-31 identity
+Pair31,Unknown,1,0,expected SIR-D6-31 identity
+Quad31,Current,1,0,expected SIR-D6-31 signal
+Quad31,Tiny31,1,0,expected SIR-D6-31 identity
+Quad31,Pair31,1,0,expected SIR-D6-31 identity
+Quad31,Lean29,1,0,expected SIR-D6-31 identity
+Quad31,Unknown,1,0,expected SIR-D6-31 identity
