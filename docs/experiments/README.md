@@ -5,6 +5,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-30 · [SIR-D6-24　直接生成概率方向与共享系数路径强度](atg_e10_mixed/sir_d6_24.md) · [实验与分量](results/atg_e10_mixed/sir_d6_24/README.md)
+
 - 2026-12-30 · [SIR-D6-23　共享读写向量和稀疏反馈记忆](atg_e10_mixed/sir_d6_23.md) · [四版对照](results/atg_e10_mixed/sir_d6_23/README.md)
 
 - 2026-12-30 · [SIR-D6-22　跨路径复用、末级反馈和 RA 收益差距](atg_e10_mixed/sir_d6_22.md) · [核验与分帧](results/atg_e10_mixed/sir_d6_22/README.md)
