@@ -319,6 +319,10 @@ const CPelUnitBuf Picture::getPostRecBuf() const { return m_bufs[PIC_YUV_POST_RE
 void Picture::finalInit(const VPS *vps, const SPS &sps, const PPS &pps, PicHeader *picHeader, APS **alfApss,
                         APS *lmcsAps, APS *scalingListAps)
 {
+#if JVET_BJUT_ATG_E10
+  e10Labels.poc=-99999;
+  e10Labels.cells.clear();
+#endif
   for (auto &sei: m_SEIs)
   {
     delete sei;

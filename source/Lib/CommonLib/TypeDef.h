@@ -41,6 +41,16 @@
 
 #define CABAC_RETRAINED_INIT 1
 
+// E10. Zero disables E10 syntax and prediction. A nonzero value is the default profile.
+// HHI_ATG_E10 overrides the encoder. The decoder reads the 16-bit SPS extension.
+// U3 profiles: 1=deep, 2=budget, 3=light, 4=syntax.
+#ifndef JVET_BJUT_ATG_E10
+#define JVET_BJUT_ATG_E10 1
+#endif
+#if JVET_BJUT_ATG_E10 < 0 || JVET_BJUT_ATG_E10 > 4 || (JVET_BJUT_ATG_E10 && !CABAC_RETRAINED_INIT)
+#error "E10 needs a supported profile with the original retrained contexts"
+#endif
+
 #ifndef __COMMONDEF__
 #error Include CommonDef.h not TypeDef.h
 #endif

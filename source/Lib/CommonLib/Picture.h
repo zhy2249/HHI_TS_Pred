@@ -51,6 +51,7 @@
 #include "SEIColourTransform.h"
 #include <deque>
 #include "SEIFilmGrainSynthesizer.h"
+#include "E10/Labels.h"
 #include "AlfParameters.h"
 
 class SEI;
@@ -61,6 +62,9 @@ typedef std::list<SEI *> SEIMessages;
 struct Picture : public UnitArea
 {
   uint32_t margin;
+#if JVET_BJUT_ATG_E10
+  e10::Map6 e10Labels;
+#endif
   Picture();
 
   void create(const ChromaFormat &_chromaFormat, const Size &size, const unsigned _maxCUSize, const unsigned _margin,
