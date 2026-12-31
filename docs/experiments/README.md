@@ -5,6 +5,8 @@
 
 ## 常用入口
 
+- [候选研究方向 · 编码表示自由度与隐含信息的联合利用（2026-12-15）](ATG_Joint_Representation_Outlook.md) · 连接 E8 的路径信息与 GTT 的隐式选择，尚未立项
+
 - [ATG-E3 从描述到重建对象的联合编码（2026-12-14）](ATG_E3_Observable_Theory_20261214.md) · [异长路径、完整视频实验和交接](ATG_E3_Video_System_20261214.md) · [独立系统的 420 个点及 HHI 等价核验](results/atg_e3_20261214/README.md)
 
 - [ATG-E2 有限状态熵编码与跨段容量（2026-12-14）](ATG_Entropy_Theory_20261214.md) · [可逆系统、235 帧核验和交接](ATG_Entropy_System_20261214.md) · [逐流、逐子流与归因](results/atg_entropy_20261214/README.md)
