@@ -3,6 +3,8 @@
 这里存放项目维护的 TS predictor 实验文档及独立编码理论研究。文件名和实验编号保持不变，便于沿用历史引用。
 文档有各自的日期与状态；历史报告不因移动目录变成当前结论。
 
+- 2026-12-31 · [研究源码与工作树归档恢复](HHI_Archive_and_Recovery_20261231.md) · [按原路径校验与还原](../../scripts/restore_hhi_archive_20261231.py)
+
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
 - 2026-12-30 · [SIR-D6-35　系数路径的联合校准与终点写回](atg_e10_mixed/sir_d6_35.md) · [短窗与复测](results/atg_e10_mixed/sir_d6_35/README.md)
