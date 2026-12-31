@@ -114,9 +114,16 @@ int getProcStatusValue(const char *key)
 // ====================================================================================================================
 
 #include "CommonLib/TsFixedPrediction.h"
+#include "CommonLib/E102/Mode.h"
 int main(int argc, char *argv[])
 {
   TsFixedPrediction::announce();
+  const int e102profile=e102::encoderMode();
+  fprintf(stdout,"E10.2 encoder compiled=%d revision=%s profile=%d\n",int(JVET_BJUT_ATG_E102),e102::revision,e102profile);
+  if(e102profile<0){
+    fprintf(stderr,"Unsupported or conflicting HHI_ATG_E102 setting.\n");
+    return 2;
+  }
   // print information
   fprintf(stdout, "\n");
   fprintf(stdout, "NextSoftware2: Encoder Version %s ", NX2_VERSION);
