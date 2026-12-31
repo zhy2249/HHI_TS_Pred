@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-31 · [SIR-D6-39　BVI 语法与系数路径离线验证](atg_e10_mixed/sir_d6_39/README.md)
+
 - 2026-12-31 · [SIR-D6-38　BVI 配对历史与整数载荷](atg_e10_mixed/sir_d6_38/README.md)
 
 - 2026-12-31 · [SIR-D6-37　Cover37 与 Tree37](atg_e10_mixed/sir_d6_37/README.md)
