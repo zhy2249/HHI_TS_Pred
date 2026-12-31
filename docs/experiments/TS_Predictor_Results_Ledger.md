@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-31 · SIR-D6-46　非可分变换索引顺序与名义费用
+
+复用 36 对 BVI-DVC 历史短流，LB 16 帧、RA 33 帧。开发组 209,440 个索引，68,317 个可检查末位，完成两组分解各四档诊断。仅名义费用，Y/U/V 及 6∶1∶1 BD-rate 不适用。[来源](results/atg_e10_mixed/sir_d6_46/README.md)
+
 ## 2026-12-31 · SIR-D6-45　基础状态重建与整数载荷
 
 36 对 BVI-DVC 旧流，LB 16 帧、RA 33 帧，72 条只读观察、1,764 帧哈希一致。开发 20 点重放 28 项单列和 39 项联合策略。无新 CTC 实验，Y/U/V 及 6∶1∶1 BD-rate 不适用。[来源](results/atg_e10_mixed/sir_d6_45/README.md)

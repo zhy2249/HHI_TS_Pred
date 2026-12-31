@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-31 · [SIR-D6-46　非可分变换索引顺序与名义费用](atg_e10_mixed/sir_d6_46/README.md)
+
 - 2026-12-31 · [SIR-D6-45　基础状态重建与整数载荷](atg_e10_mixed/sir_d6_45/README.md)
 
 - 2026-12-31 · [SIR-D6-44　Lift44 固定决策短窗确认及单点对照](atg_e10_mixed/sir_d6_44/README.md)

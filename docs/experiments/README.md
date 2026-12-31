@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-31 · [SIR-D6-46　能否延后传递变换索引](atg_e10_mixed/sir_d6_46.md) · [记录](results/atg_e10_mixed/sir_d6_46/README.md)
+
 - 2026-12-31 · [SIR-D6-45　基础上下文的状态位移和有限秩读出](atg_e10_mixed/sir_d6_45.md) · [记录](results/atg_e10_mixed/sir_d6_45/README.md)
 
 - 2026-12-31 · [SIR-D6-44　考虑后续在线适应的 Lift44 训练目标](atg_e10_mixed/sir_d6_44.md) · [记录](results/atg_e10_mixed/sir_d6_44/README.md)
