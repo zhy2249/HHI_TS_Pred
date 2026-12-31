@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-31 · [SIR-D6-44　考虑后续在线适应的 Lift44 训练目标](atg_e10_mixed/sir_d6_44.md) · [记录](results/atg_e10_mixed/sir_d6_44/README.md)
+
 - 2026-12-31 · [SIR-D6-43　Exact43 对 Link42 的码流等价简化](atg_e10_mixed/sir_d6_43.md) · [记录](results/atg_e10_mixed/sir_d6_43/README.md)
 
 - 2026-12-31 · [SIR-D6-42　Link42 节点与路径的共享误差估计](atg_e10_mixed/sir_d6_42.md) · [记录](results/atg_e10_mixed/sir_d6_42/README.md)

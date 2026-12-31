@@ -8,6 +8,10 @@
 
 
 
+## 2026-12-31 · SIR-D6-44　考虑后续在线适应的 Lift44 训练目标
+
+[方法](atg_e10_mixed/sir_d6_44.md) · [证据](results/atg_e10_mixed/sir_d6_44/README.md)。真实后置概率位移用于离线训练，不改变运行时的计算结构。Lift44 相对 Link42 的四点直接增量为 LB −0.00730%、RA −0.01218%。六点平均解码 CPU 时间为 Current 的 108.72%。留出同 QP 与 CTC 曲线分别报告。
+
 ## 2026-12-31 · SIR-D6-43　Exact43 对 Link42 的码流等价简化
 
 [方法](atg_e10_mixed/sir_d6_43.md) · [证据](results/atg_e10_mixed/sir_d6_43/README.md)。Parts 采用有界窄乘、固定边界和部分内联，全部 99 条码流逐字节一致。六点平均时间为同批 Current 的 108.740%，为同批 Link42 的 99.136%。未改公共模块。

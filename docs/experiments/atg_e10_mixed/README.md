@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-31 · [SIR-D6-44　考虑后续在线适应的 Lift44 训练目标](sir_d6_44.md) · [数据](../results/atg_e10_mixed/sir_d6_44/README.md)
+
 2026-12-31 · [SIR-D6-43　Exact43 对 Link42 的码流等价简化](sir_d6_43.md) · [数据](../results/atg_e10_mixed/sir_d6_43/README.md)
 
 2026-12-31 · [SIR-D6-42　Link42 节点与路径的共享误差估计](sir_d6_42.md) · [数据](../results/atg_e10_mixed/sir_d6_42/README.md)

@@ -1,0 +1,7 @@
+reader,source,frames,result,record,reason
+Lift44,Current,0,1,e18bc5b984d5d136cfd2d697113454b0b6e7441cc74a53df042d1ad0d0ef9f55,expected D6-44 signal
+Lift44,567,0,1,8d7257f3f09f54fe6ebbaff6beb957e9a20494eb0db387c89e5f20f8e2f9e4dd,expected unique SIR-D6-44 identity
+Lift44,Cover37,0,1,176d3c6de8f011ac87d2a01e2d414f66776f4b630431efecf5c11e683ab5b89a,expected unique SIR-D6-44 identity
+Lift44,Link42,0,1,2b7670feed2563dba67dc1029829124f3eb92dc9871b100e78bf786e4d95d8c7,expected unique SIR-D6-44 identity
+Lift44,Unknown,0,1,9fcb1c9646b7afd9f6b8345ebf46ecbadc35f63bea9575d44ece4735a772f9ec,expected unique SIR-D6-44 identity
+Exact43,Lift44,0,1,75aec80deb2ee39eedf99d2126a89c336fe079e100a0ac4c4658d6ef95571b0f,expected unique SIR-D6-42 identity
