@@ -1,0 +1,7 @@
+# Residual after E8.2, no second use of E4.
+sign BS 0 1 4
+band BC 0 1 4
+node BN 0 1 4
+joint BNSC 0 1 4
+pooled BNSC 0 0 4
+cal B 0 1 4

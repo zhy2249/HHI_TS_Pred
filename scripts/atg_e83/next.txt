@@ -1,0 +1,3 @@
+contact BNA 0 1 4
+fusion BNALCS 0 1 4
+stream BNALC 0 1 3

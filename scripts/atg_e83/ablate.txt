@@ -1,0 +1,4 @@
+# Only recompute the fitted-model controls. Neither ablation is eligible for deployment.
+noX BNAW 0 1 4
+noW BNAL 0 1 4
+refit BNAWL 0 1 4

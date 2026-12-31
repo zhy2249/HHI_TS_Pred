@@ -1,0 +1,337 @@
+U 0 0 4 hiClass 7 peak 4 loClass 6 hiClass 8 8 0 17 11 2 -4 11 4 0 -2 0 8 0 -9 0 -3
+U 0 1 4 bt 2 ctx 6 pieceX 2 prior 6 3 -5 -1 0 8 -1 5 0 -1 -8 -6 0 7 -1 3 0
+U 0 2 4 peak 3 loClass 7 q 11 pieceY 2 -1 2 -2 -2 -9 0 -14 -8 2 9 -1 3 -3 6 -11 0
+U 0 3 4 bt 1 second 21 intras 0 size 9 0 2 -1 -3 2 -1 0 -5 1 0 0 -5 5 3 4 0
+U 0 4 4 q 3 allowed 3 size 12 fold 1 0 0 5 -6 17 6 4 -8 0 0 3 0 11 7 0 -5
+U 0 5 4 pieceX 4 hiClass 9 allowed 9 energy 11 -2 14 -3 0 0 7 -4 4 -2 10 -2 0 2 10 -1 1
+U 0 6 4 pieceY 3 height0 7 kind 18 peak 4 0 6 7 0 -11 -3 2 0 -1 5 0 0 -15 -7 -5 0
+V 0 0 5 hiClass 7 peak 4 loClass 6 hiClass 8 prior 6 10 2 17 13 5 -1 15 6 0 -1 0 9 0 -8 0 -3 8 -1 17 11 0 -7 10 3 0 -4 0 8 0 -11 0 -3
+V 0 1 5 pieceX 2 bt 2 q 11 peak 3 loClass 7 -1 7 -6 -6 -11 0 -2 0 3 10 -3 2 -1 7 -4 2 -1 4 -11 -2 -14 -8 -8 1 -1 6 -9 -1 -9 0 -4 0
+V 0 2 5 age1 4 pieceY 3 intras 0 bt 1 q 3 4 3 0 0 8 6 0 0 3 -2 0 0 3 -1 0 0 1 -2 10 7 3 1 9 10 2 -4 10 7 0 -3 9 1
+V 0 3 5 allowed 3 q 13 pieceY 2 w 6 lCross 7 0 -1 0 -8 0 4 0 -3 0 -9 -4 -9 8 -8 10 -6 0 0 0 -3 0 6 0 1 17 -1 0 0 0 1 0 0
+V 0 4 5 pieceX 4 allowed 9 allowed 15 h 4 kind 17 -2 -1 1 1 0 0 -2 4 2 17 5 10 0 0 0 7 -2 0 7 0 0 0 5 0 -6 4 -4 -3 0 0 4 2
+V 0 5 5 hiClass 9 hiClass 6 thin 5 loClass 6 qp 3 9 0 1 -4 -1 0 -3 -4 0 0 2 -3 0 0 1 -2 8 0 0 -3 -9 0 -7 -5 0 0 0 -3 0 0 0 -2
+V 0 6 5 energy 11 peak 4 offsets 2 hiClass 8 spread 1 0 3 -3 2 0 5 -7 -3 1 7 0 4 0 6 -4 2 2 3 -2 2 1 2 -3 2 2 1 0 2 3 4 1 1
+V 0 7 5 smooth 6 depth 3 cbfA 4 prior 8 nequal 0 2 5 -1 0 7 7 -2 1 0 2 -3 -1 5 -1 -3 -2 0 4 -1 1 5 7 -2 -1 -1 1 -2 0 4 6 -2 -2
+W 0 0 4 hiClass 7 peak 4 hiClass 8 loClass 6 9 0 17 12 0 -3 0 8 1 -4 12 4 0 -9 0 -3
+W 0 1 4 bt 2 prior 6 pieceX 2 peak 3 3 -9 -6 -9 5 -6 2 -5 4 -4 0 -8 11 2 7 3
+W 0 2 4 q 13 pieceY 3 narrow 1 support 3 -1 -7 6 -6 -3 -17 5 -15 -3 -17 10 -5 2 -13 12 10
+W 0 3 4 first 1271 allowed 3 intras 0 size 9 0 0 1 -3 0 0 0 -1 17 8 0 -4 0 14 4 3
+W 0 4 4 q 10 pieceY 2 pieceX 4 w 6 0 -4 5 1 12 10 0 8 -3 -8 -4 -8 11 6 -7 6
+W 0 5 4 q 2 bt 1 offsets 2 strength 4 8 0 -6 0 9 2 3 -2 11 2 5 2 4 -2 -1 -2
+U 1 0 4 pieceX 4 ctx 15 aDiff 6 first 19 3 17 -3 -3 -4 12 0 2 6 17 3 0 -5 11 6 1
+U 1 1 4 hiClass 5 q 6 part 10 h 5 2 2 -2 0 10 -2 0 -13 8 1 -2 -2 17 4 10 -2
+U 1 2 4 pieceY 5 balance 15 narrowX 1 ctx 15 -4 2 -1 13 1 8 0 10 3 -2 0 3 0 -3 0 4
+U 1 3 4 q 11 aCross 6 ctx 21 w 5 0 -1 0 -2 0 -4 1 0 4 1 0 -3 -2 -5 -1 -2
+U 1 4 4 allowed 6 aCross 7 pieceY 1 bits 1 -2 0 -12 0 2 -2 -3 0 -4 1 -10 0 2 0 -6 -1
+U 1 5 4 branch 1 ctx 10 qp 3 second 6 0 0 -2 -1 -1 0 1 0 8 0 1 0 0 -4 0 -1
+U 1 6 4 ctx 12 spread 2 q 9 cutX 3 -3 1 6 1 -8 0 1 0 -1 -1 7 -1 -12 0 2 0
+V 1 0 5 pieceX 4 ctx 15 aDiff 6 first 19 q 6 4 17 0 1 -4 13 2 9 13 17 0 0 -4 12 0 0 0 16 -4 -4 -10 9 0 1 1 17 3 0 -8 11 6 1
+V 1 1 5 pieceY 5 hiClass 5 run 1 pieceX 2 h 5 7 0 0 5 -5 0 0 -2 1 0 0 0 -1 0 -3 -1 9 17 -1 8 -7 0 -2 -3 13 14 4 11 -7 0 -6 -4
+V 1 2 5 narrowX 5 balance 15 ctx 14 pieceY 2 h 5 -4 -1 -2 -3 3 0 1 0 -4 -3 -1 -3 0 -2 -1 -1 -3 4 0 -1 4 -1 -1 -2 3 3 6 2 0 -2 -2 -1
+V 1 3 5 allowed 6 slow 1 ctx 12 branch 1 fold 3 4 6 -4 -4 -9 2 0 0 -6 -2 -10 -11 0 1 0 -3 0 6 1 -2 0 0 -8 0 -7 -3 -4 -3 0 -6 0 0
+V 1 4 5 pieceX 6 second 20 w 5 part 14 bt 0 0 4 -1 -2 1 1 0 9 -7 0 -16 0 -1 4 2 6 1 0 -1 0 -3 -1 2 2 0 0 0 0 0 0 0 0
+V 1 5 5 swing 8 topMean 7 ctx 19 lDiff 6 left 5 1 0 2 3 0 -1 -1 -1 0 -1 0 0 1 -1 1 0 1 1 7 6 1 2 -1 -2 -1 -2 1 0 4 1 3 1
+V 1 6 5 first 8 thin 17 part 10 aDiff 6 pieceY 3 1 1 5 1 -1 -3 0 -9 0 0 2 -1 0 1 1 -5 -2 -1 -2 3 2 1 -2 -4 0 -3 2 -1 2 3 3 -3
+V 1 7 5 alt 6 bits 1 rate 4 first 16 pieceX 1 1 0 0 -2 1 -1 0 1 0 -3 -2 -6 -1 -1 2 -2 0 -1 1 0 0 -2 -1 0 3 5 -2 2 1 -2 2 2
+W 1 0 4 pieceX 4 part 10 aDiff 6 q 9 -2 -1 6 17 1 11 -4 14 -4 -8 -2 17 1 -1 -16 10
+W 1 1 4 first 19 width1 5 pieceY 5 part 5 0 -2 0 6 -4 -1 0 0 -1 7 -3 -3 17 14 5 13
+W 1 2 4 hiClass 5 q 6 w 5 part 13 13 0 2 0 17 3 -1 -1 2 -7 0 -11 17 3 16 2
+W 1 3 4 swing 8 balance 15 branch 1 kind 2 2 0 1 -1 1 -1 0 -2 -1 3 1 2 2 4 -6 -6
+W 1 4 4 intra 0 second 6 intras 0 shape 4 3 -2 1 -1 7 -4 -6 -4 0 0 -1 0 4 -5 -2 3
+W 1 5 4 pieceX 6 sumClass 5 ctx 15 pieceY 3 3 15 -2 10 1 1 0 3 11 0 5 7 -2 0 -4 -4
+U 2 0 4 hiClass 8 strength 2 narrowX 1 typeL 7 1 5 -9 -3 -7 -1 -15 -11 4 11 -5 2 -3 4 -12 -4
+U 2 1 4 above 1 branch 1 hiClass 9 typeA 5 6 -8 7 -4 6 -4 0 2 4 -2 8 3 8 4 2 8
+U 2 2 4 second 169 tilt 4 left 1 aCross 8 12 13 1 6 3 3 -2 1 7 1 3 2 3 1 -1 4
+U 2 3 4 hiClass 10 prior 5 thin 6 top 4 2 14 -4 7 4 4 0 5 -3 5 -6 3 3 1 0 0
+U 2 4 4 q 13 size 10 peak 0 loClass 8 -1 -8 3 -2 -1 -6 -1 -9 -3 -7 5 0 5 -1 3 -1
+U 2 5 4 second 25 pair 1 topMean 6 lft 2 0 0 6 7 -4 -1 -1 1 -3 -2 -1 4 -3 -5 -3 1
+U 2 6 4 q 14 lDiff 8 narrowY 6 offsets 4 1 -7 -2 -8 -1 -8 0 0 3 -2 1 -9 0 -5 0 0
+V 2 0 5 hiClass 8 strength 2 narrowX 1 typeL 7 branch 0 3 5 -10 -6 -12 -3 -16 -14 2 10 -9 -1 -5 1 -14 -8 0 6 -9 1 -6 2 -15 -6 4 13 -4 7 -3 8 -11 2
+V 2 1 5 hiClass 9 above 1 typeA 5 power 4 branch 1 -6 3 -6 -2 3 4 -4 1 9 7 -8 -2 5 10 -2 7 2 0 0 0 5 2 -1 -5 6 0 -6 1 8 1 2 8
+V 2 2 5 left 1 tilt 4 prior 5 aCross 8 thin 7 11 8 5 -1 8 -3 -2 -6 0 0 8 4 3 1 2 -2 3 2 11 3 13 3 3 -1 0 2 1 5 7 3 2 0
+V 2 3 5 slow 6 top 4 spread 2 second 169 loClass 8 0 -8 -5 0 0 -3 11 0 2 -5 -4 0 -1 -2 4 0 2 0 0 0 -3 0 0 0 8 -5 4 0 -2 0 3 0
+V 2 4 5 lDiff 8 hiClass 10 thin 15 prior 9 size 11 0 -2 11 7 5 0 -1 0 -3 -7 1 2 0 -3 3 2 0 0 1 3 7 1 0 0 -2 -2 2 0 4 2 0 2
+V 2 5 5 narrowY 6 gt 6 q 13 zero 2 narrow 4 5 -1 6 3 -4 0 -2 0 0 -2 1 -5 -2 0 -2 -2 6 2 6 6 -7 -2 -2 -1 0 -3 3 1 -8 -6 -1 -1
+V 2 6 5 prior 2 smooth 4 pair 1 peak 2 allowed 9 5 -1 6 4 0 0 0 0 4 -3 0 -4 5 1 2 0 9 0 1 -1 0 0 0 0 2 -2 -2 -5 6 2 -2 -1
+W 2 0 4 hiClass 8 strength 2 narrowX 1 second 169 0 7 -10 -3 -7 1 -17 -10 3 11 -4 9 -5 6 -12 2
+W 2 1 4 hiClass 9 above 1 typeA 5 power 4 -8 4 -4 -3 5 5 -4 -1 11 9 -9 -3 6 12 0 9
+W 2 2 4 left 1 branch 1 w 6 prior 7 6 0 9 4 10 -1 8 4 1 -4 5 2 16 3 13 1
+W 2 3 4 topMean 6 aCross 8 q 3 thin 5 2 -6 11 1 -6 -5 1 -2 10 10 -1 5 0 -5 2 -1
+U 3 0 4 sumClass 11 zeroBias 4 ctx 28 depth 2 -3 2 -2 4 1 2 9 11 -6 5 2 6 -6 0 -3 3
+U 3 1 4 branch 1 aCross 8 tilt 4 depth 3 -6 3 -2 0 1 3 3 5 0 0 0 0 -2 1 1 3
+U 3 2 4 head 0 cutY 3 q 11 qp 3 -2 0 -3 1 -6 -3 -6 -1 -2 0 -3 1 -7 -1 -3 2
+U 3 3 4 qp 1 qp 3 size 13 prior 11 1 -1 0 0 0 3 0 -1 1 -5 0 1 6 5 0 -3
+U 3 4 4 hiClass 8 h 5 d 3 allowed 29 0 1 -5 0 -1 0 0 3 -2 -2 0 -1 -1 1 1 5
+U 3 5 4 sumClass 11 pull 7 width1 5 window 7 0 0 0 -1 0 0 -1 -1 -1 -5 1 -4 2 1 2 -2
+U 3 6 4 ctx 29 qt 0 q 13 depth 3 -3 7 0 1 -5 0 0 -6 1 0 1 -1 0 0 -2 1
+V 3 0 5 sumClass 11 zeroBias 4 age1 2 depth 3 bits 1 1 0 -7 -2 -3 3 0 5 0 0 -2 -3 -6 2 2 5 1 -6 3 12 -2 2 1 4 1 1 -4 0 -8 -3 -3 -3
+V 3 1 5 branch 1 aCross 8 h 5 d 3 bits 1 0 0 1 -1 -5 4 -2 1 0 1 0 2 1 3 2 6 -2 1 3 6 -4 0 -5 1 -2 0 3 4 1 7 4 5
+V 3 2 5 hiClass 8 prev 2 gt 0 depth 2 rate 2 2 -1 1 0 4 6 -2 -1 -6 0 -1 -1 -1 0 -2 -1 -2 -5 -5 -6 -2 4 0 -2 -4 -3 1 -3 0 2 -2 0
+W 3 0 4 sumClass 11 zeroBias 4 ctx 29 depth 2 -1 2 -2 5 -1 -6 16 17 -6 2 1 4 3 -6 -4 3
+W 3 1 4 branch 1 tilt 4 slot 2 loClass 5 10 -5 4 11 -17 0 -4 3 0 9 -1 3 -12 -2 2 3
+W 3 2 4 q 11 sumClass 13 qp 3 qp 1 1 -2 8 9 0 0 0 0 -1 -8 9 3 1 0 -1 1
+W 3 3 4 aCross 8 head 0 allowed 45 bits 1 0 0 1 0 0 0 0 3 -10 -4 -2 3 -6 -2 1 8
+W 3 4 4 narrow 5 qt 0 ctx 29 q 10 -4 2 2 2 8 7 0 0 -15 -4 0 -4 10 3 -2 -8
+W 3 5 4 peak 6 leftMean 7 top 0 offsets 2 1 4 -3 5 2 1 -2 -1 -2 7 0 7 1 2 -1 5
+U 4 0 4 hiClass 9 q 7 bt 0 aDiff 8 0 -6 0 -4 7 0 1 -5 -4 -9 -2 -5 1 -5 -1 -3
+U 4 1 4 pieceX 1 first 1293 cutY 4 prior 5 2 5 -1 7 6 14 -8 11 0 1 -1 3 2 5 -6 7
+U 4 2 4 part 2 narrowX 3 slot 1 qt 3 -1 1 -2 1 -1 -1 -1 1 2 2 0 0 0 1 -1 3
+U 4 3 4 hiClass 10 hiClass 9 slot 1 sumClass 5 -1 0 1 0 3 0 3 0 0 0 0 -5 0 0 2 -2
+U 4 4 4 head 0 q 4 slot 0 cross 14 0 4 0 -2 -8 0 -1 0 0 1 0 0 -2 6 -2 1
+U 4 5 4 aCross 8 sumClass 12 pieceX 1 first 1293 0 0 -1 0 0 -2 0 0 1 0 -3 -1 -1 0 3 0
+V 4 0 5 hiClass 9 q 7 bt 0 aDiff 8 pieceX 1 -2 -8 0 -5 7 0 1 -5 -5 -10 -2 -5 0 -7 -2 -4 5 1 1 -2 8 3 2 -5 5 -3 1 -2 4 7 1 2
+V 4 1 5 gap 2 q 4 height1 5 age1 1 aDiff 8 4 -3 2 -1 4 0 1 -2 9 2 0 0 6 -1 -3 -1 0 -4 2 1 3 2 3 1 2 3 0 0 7 -1 1 -3
+V 4 2 5 hiClass 10 qt 3 q 9 zero 3 aCross 8 2 1 7 0 -2 -3 -3 0 0 -3 3 -2 0 -4 0 0 4 0 5 0 2 -3 0 0 -1 -5 3 -1 0 -1 0 2
+V 4 3 5 gt 6 strength 1 node 0 first 55 pieceX 1 -1 1 0 1 -1 -1 1 -1 0 0 1 2 -2 0 -1 0 -3 -1 0 -1 -1 0 -1 2 0 3 2 2 -1 -1 0 -1
+V 4 4 5 cross 14 zeroBias 14 w 7 kind 6 narrowX 3 0 3 1 0 -2 1 3 -3 -1 1 1 -1 -7 9 -3 3 0 1 0 -2 0 3 0 2 2 5 1 -1 0 0 0 -1
+W 4 0 4 hiClass 9 q 7 bt 0 pieceX 1 -3 -13 -1 -5 5 -5 0 -5 7 -2 0 -3 7 10 2 2
+W 4 1 4 aDiff 8 kind 6 narrowX 3 q 5 4 2 1 -5 4 10 7 -2 0 -1 0 -5 0 -1 3 9
+W 4 2 4 energy 9 ctx 34 qt 3 q 9 -1 2 0 -1 4 6 0 5 -1 0 2 3 0 -1 2 1
+W 4 3 4 cross 14 sumClass 12 slot 3 prior 2 2 0 -5 16 -14 0 2 2 1 -1 -2 4 -1 0 2 1
+U 5 0 4 depth 3 slot 5 above 5 part 8 -8 2 -10 2 5 6 13 17 -2 3 -7 3 4 3 -4 2
+U 5 1 4 size 11 slot 5 prior 3 dm 1 2 -1 5 -8 0 -1 0 -8 0 0 -3 -10 -1 -1 -3 -9
+U 5 2 4 q 0 hiClass 9 ctx 41 second 123 11 0 0 -6 -1 0 0 0 0 -5 -1 -4 -4 -5 0 1
+U 5 3 4 qt 2 first 46 qp 3 qp 0 -2 0 -4 2 0 0 0 0 4 3 -1 3 -3 -1 -3 1
+U 5 4 4 topMean 0 part 8 depth 3 d 5 -2 6 -1 0 -4 2 -1 -1 0 4 2 3 -1 1 -1 0
+U 5 5 4 width0 6 q 7 zeroBias 2 hiClass 8 4 -1 -4 -6 0 -2 0 2 1 0 1 0 -1 -4 2 2
+V 5 0 5 depth 3 age0 1 above 5 prior 3 qt 2 -12 -1 -4 3 12 17 3 3 -12 0 -2 1 3 8 1 2 -4 6 0 6 8 17 5 9 -5 2 1 2 5 11 1 2
+V 5 1 5 q 0 qp 3 qp 0 dm 1 part 8 -5 2 0 0 -4 4 -2 1 -3 -9 0 0 -3 -1 -6 -8 7 -1 0 0 13 2 6 -1 4 -3 0 0 17 3 0 -3
+V 5 2 5 size 11 slot 5 hiClass 9 window 6 above 5 1 -1 0 -4 3 0 6 -3 1 1 0 -10 -5 -8 -3 -6 1 1 -15 -1 1 1 -2 0 -2 -2 6 -6 0 0 -1 1
+V 5 3 5 slow 0 head 1 fold 0 hiClass 8 first 42 1 0 1 -2 7 -1 4 1 -1 0 3 -6 0 -3 0 0 -4 0 1 -5 -1 1 6 0 -6 0 1 -2 2 -1 4 0
+V 5 4 5 second 123 smooth 5 pull2 5 height1 4 fold 4 0 0 3 -1 0 -3 -3 -6 -1 -2 2 -2 2 -3 3 -6 -1 -3 0 0 -1 -2 0 -4 -1 0 4 -3 1 -1 1 -4
+V 5 5 5 w 3 above 5 slot 6 height1 5 q 5 0 0 -2 5 1 1 -8 -6 -1 0 -2 -4 -2 -3 1 -3 -2 0 -4 -1 -2 1 -5 -3 1 0 -2 0 -1 -3 0 -1
+V 5 6 5 wgt 18 ctx 58 zeroBias 2 power 5 size 8 2 -2 3 4 0 0 5 -2 1 -3 1 1 0 0 5 -2 3 -4 0 -3 -1 -1 5 -3 1 -5 -7 -2 0 0 0 -3
+W 5 0 4 depth 3 slot 5 size 11 above 5 -1 3 -6 3 -3 2 -17 0 7 4 9 14 4 0 1 0
+W 5 1 4 q 0 part 8 above 5 intras 0 -11 -8 14 0 0 0 0 0 -10 1 14 0 -1 14 8 -7
+W 5 2 4 hiClass 9 q 3 qt 2 first 42 1 -10 1 -1 3 -8 -1 -4 -4 -5 -3 0 6 1 0 1
+U 6 0 4 allowed 15 bt 3 window 7 kind 7 -1 1 0 -2 -1 0 2 -2 -2 5 -2 -3 0 -1 0 -3
+U 6 1 4 q 0 energy 10 part 4 peak 2 0 6 0 0 -2 -1 0 0 0 1 1 -2 2 0 4 0
+U 6 2 4 chroma 1 lDiff 8 ctx 95 pair 0 -1 3 -3 -1 -1 1 2 2 0 3 1 0 -1 3 2 2
+U 6 3 4 cross 12 ctx 71 size 10 part 6 2 -5 0 1 -8 -14 -1 -2 0 -3 0 -4 -4 -8 5 0
+U 6 4 4 second 1 power 15 zeroBias 4 prevSide 0 -2 0 3 2 -3 0 -1 -1 2 1 -1 2 -1 0 2 2
+U 6 5 4 spread 0 part 4 h 3 cross 5 8 -1 0 0 5 2 -1 1 1 0 0 -1 0 -2 0 0
+U 6 6 4 bt 3 first 103 lDiff 8 qt 1 0 -2 1 2 -3 -4 3 -2 0 -1 0 0 0 0 -2 -1
+V 6 0 5 allowed 15 bt 3 window 7 kind 7 energy 10 -1 1 -1 -3 0 1 4 0 -1 5 -2 -4 -2 -3 -3 -2 -1 2 0 -1 -2 -1 1 -4 -3 5 -3 0 1 3 2 -1
+V 6 1 5 fold 0 bands 0 part 4 peak 2 first 90 0 -1 2 1 -4 -2 0 1 1 -3 0 1 5 -2 2 1 0 8 0 7 -3 -3 1 -1 0 -2 1 -1 0 -1 3 0
+V 6 2 5 fast 2 chroma 1 lDiff 8 typeA 1 qt 1 1 2 6 5 -4 -4 2 0 -8 -3 -3 0 -5 -1 -1 0 0 0 4 1 1 0 2 -2 0 -2 4 1 1 1 5 0
+V 6 3 5 second 1 age1 6 size 10 ctx 71 part 4 0 0 0 0 0 0 0 0 0 0 0 -1 0 -1 0 -3 -4 0 0 1 -5 -7 -6 -8 -3 0 1 0 -2 3 0 4
+V 6 4 5 span 6 prior 3 spread 0 ctx 89 coverage 9 -6 -1 -1 5 2 1 0 1 2 8 5 2 1 10 -2 -3 0 1 0 0 1 0 0 0 -1 1 1 0 -1 1 -2 -3
+V 6 5 5 part 4 hiClass 8 ctx 85 typeL 1 narrow 2 3 1 1 0 0 -1 2 -1 -1 0 -1 0 0 0 2 -1 2 1 2 1 -1 1 0 0 0 -1 1 -1 -1 0 0 0
+V 6 6 5 cross 12 age0 1 loClass 4 width0 3 fold 1 3 0 -1 0 0 -1 1 -3 6 0 -3 1 1 2 0 -6 2 0 -2 -2 -1 -1 0 -4 2 2 -3 -1 0 1 0 -7
+V 6 7 5 kind 7 energy 10 prior 4 shape 5 ctx 80 0 0 1 0 1 2 0 -2 1 -1 2 -3 1 1 1 -3 0 1 1 -1 0 -1 0 1 -1 -1 0 -2 0 0 -1 3
+W 6 0 4 allowed 15 ctx 72 size 10 second 93 0 4 0 0 -17 -10 1 0 -1 7 0 1 -12 10 3 6
+W 6 1 4 bt 3 cbfL 2 narrow 4 window 7 -2 -1 0 -5 0 -1 4 -2 0 3 -1 2 -1 -1 3 4
+W 6 2 4 fold 0 energy 10 part 4 peak 2 3 7 0 0 -3 -2 0 0 2 1 -1 -2 2 0 5 0
+W 6 3 4 prev 1 strength 1 prior 4 lDiff 8 -1 -1 0 1 0 0 -2 1 -1 -1 1 2 4 -2 0 1
+W 6 4 4 ctx 89 pieces 1 prior 6 typeA 1 -6 5 2 -1 2 11 1 -1 -10 3 1 0 -2 1 -1 -2
+W 6 5 4 kind 7 lDiff 8 part 5 size 9 0 0 2 0 0 -1 0 -3 -3 0 0 0 1 3 -1 -1
+U 7 0 4 ctx 115 hiClass 9 zeroBias 2 head 4 12 0 4 -5 4 -1 1 -3 7 5 3 1 5 -1 0 -3
+U 7 1 4 kind 8 slot 4 first 1295 typeA 5 1 -6 1 2 0 -2 0 6 0 -8 -1 -4 0 -2 0 15
+U 7 2 4 pieces 2 cutY 4 tail 13 aCross 7 -1 1 1 7 -1 0 0 3 0 1 -2 -1 0 1 6 4
+U 7 3 4 fold 2 head 2 tail 1 q 9 3 1 0 0 -2 0 0 0 -3 1 -3 -2 -3 -1 0 1
+U 7 4 4 qp 3 kind 3 depth 2 ctx 130 2 -3 1 -1 0 -3 0 1 0 0 -1 -3 0 0 0 0
+V 7 0 5 ctx 115 hiClass 9 zeroBias 2 head 4 first 1344 13 0 4 -5 4 -1 1 -3 6 5 3 1 6 -1 0 -3 0 -2 0 -2 0 -2 0 -6 0 0 0 0 0 14 0 8
+V 7 1 5 typeA 5 first 150 ctx 118 size 7 part 3 -4 -4 0 0 2 2 1 -5 -1 1 0 0 0 0 2 0 6 2 -3 -9 0 -1 0 -6 3 1 -6 -8 1 0 3 -2
+V 7 2 5 pieces 2 cutY 4 tail 13 allowed 61 qp 3 0 1 -2 3 1 1 7 2 -1 0 -4 0 -1 -2 5 0 0 0 -2 6 0 1 3 4 -3 -1 -8 -1 -4 -1 0 0
+V 7 3 5 fast 6 part 2 prior 10 part 4 gap 2 2 1 11 0 1 0 1 -2 0 0 1 -2 0 0 -2 -3 0 0 -2 0 3 1 0 0 0 0 0 -1 0 0 0 -2
+V 7 4 5 alt 5 zeroBias 0 age0 2 age1 6 gap 6 -4 1 -1 0 8 3 0 1 -1 0 4 6 3 1 -1 -1 -1 -2 0 1 7 1 0 1 -3 -3 0 -1 4 3 0 0
+W 7 0 4 ctx 114 fold 0 hiClass 9 typeA 5 7 1 4 0 3 0 3 0 17 5 6 -1 4 -5 0 -4
+W 7 1 4 pieces 2 second 132 ctx 117 depth 1 7 4 -15 -13 0 -1 -6 -1 1 -1 -6 -11 0 1 -1 1
+W 7 2 4 branch 1 swing 13 first 160 d 7 0 -1 -1 1 -2 -5 -1 0 1 -1 -2 0 2 -2 5 9
+U 8 0 4 energy 0 hiClass 8 depth 2 support2 11 -13 1 -12 -8 -1 5 -8 -4 0 12 0 2 0 11 -1 0
+U 8 1 4 narrow 2 above 2 bt 1 q 9 -1 1 2 7 -1 0 0 2 -1 -3 2 3 -7 -2 -2 1
+V 8 0 5 energy 0 hiClass 8 depth 2 support2 11 prior 9 -12 1 -12 -7 2 6 -6 -3 0 11 0 0 -1 13 1 0 -16 -1 -4 -5 -6 5 -12 -5 0 9 0 3 1 9 -1 1
+V 8 1 5 narrow 2 above 2 bt 1 w 5 peak 3 1 3 0 0 -3 0 -1 -1 -5 -1 3 7 -6 -3 -7 0 0 0 2 7 -2 -1 -2 2 4 -2 4 7 -3 2 -3 5
+W 8 0 4 energy 0 hiClass 8 center 2 depth 2 -16 5 -15 -14 -1 11 0 8 -1 6 -11 -6 0 13 0 2
+W 8 1 4 narrowX 1 q 10 strength 8 pieceY 1 -1 6 -4 -6 0 7 7 0 -3 5 0 6 3 12 9 0
+W 8 2 4 cross 12 depth 4 support2 14 zeroBias 4 -15 -6 0 0 2 2 -2 -3 1 -6 -2 0 8 3 -1 -2
+W 8 3 4 peak 7 typeL 5 q 6 second 1264 1 0 7 0 3 -5 -4 -10 -1 5 1 -1 4 -7 0 -7
+U 9 0 4 hiClass 8 center 2 power 13 q 13 2 -7 8 -1 0 0 14 8 -5 -17 3 -10 0 0 14 7
+U 9 1 4 coverage 14 hiClass 9 power 7 ctx 172 0 -3 -2 -10 6 1 1 -6 1 1 1 3 0 -1 -2 -2
+U 9 2 4 power 16 prediction 4 prior 9 power 13 2 0 -2 0 -1 0 -1 0 -5 1 -7 -5 1 12 -4 7
+U 9 3 4 offsets 2 peak 2 loClass 7 hiClass 8 -1 -1 3 0 -3 -1 0 -3 1 0 7 1 1 -1 3 -1
+U 9 4 4 prior 14 pull 8 support2 3 branch 0 -6 0 5 1 0 -3 4 0 0 4 7 2 0 -6 2 1
+U 9 5 4 span 10 loClass 8 ctx 168 center 2 0 0 -3 0 1 0 -1 0 1 9 -5 1 -3 0 -4 -3
+U 9 6 4 peak 4 cbfA 4 q 2 offsets 4 0 -1 6 7 -1 2 1 2 0 -3 4 9 -2 -1 0 0
+V 9 0 5 hiClass 8 center 2 power 13 q 13 coverage 14 3 -3 10 3 0 0 16 13 -2 -9 6 -3 0 0 17 13 1 -9 7 -2 0 0 13 6 -8 -17 0 -13 0 0 12 5
+V 9 1 5 hiClass 9 power 16 support2 6 offsets 2 age1 4 -2 -3 0 0 0 -1 -1 0 1 1 0 0 0 -1 0 1 -3 -7 0 0 4 -2 11 4 -3 -9 0 0 0 -7 11 6
+V 9 2 5 prediction 4 age1 6 q 10 center 1 run 0 -1 -3 1 -3 -6 -9 -6 -1 3 -1 5 -3 0 -3 5 3 2 1 3 -2 -3 2 7 4 0 -1 4 -4 -2 -2 4 4
+V 9 3 5 loClass 7 ctx 1296 hiClass 8 gt 5 center 2 2 0 -3 -1 3 1 5 9 1 -2 -2 2 1 0 6 9 3 -2 -7 -4 3 -1 3 2 -1 -5 -5 -4 -1 -4 -1 5
+V 9 4 5 prior 14 exit 9 peak 4 ctx 168 power 13 0 -6 -1 -3 2 1 4 3 1 -3 -1 -1 1 -3 1 -3 2 -7 0 0 5 -3 7 2 -5 0 -9 0 -5 -2 -5 -1
+V 9 5 5 loClass 8 cbfA 4 age1 5 part 10 cbfL 4 0 -4 0 -2 0 -4 2 -3 -3 -2 0 -3 -2 -4 5 1 0 -4 0 -1 2 1 3 -4 0 0 3 1 3 -1 9 2
+V 9 6 5 offsets 4 branch 1 prediction 2 fast 3 prevSide 1 0 -1 -3 -5 0 -1 -2 -3 0 -3 -2 -3 1 -2 1 3 2 2 0 0 4 2 3 -1 -1 -3 -2 -2 2 -1 0 -2
+V 9 7 5 span 10 allowed 3 smooth 2 qt 2 narrowX 3 1 -3 -2 -5 0 4 1 6 2 0 0 0 -1 1 -1 4 1 0 1 2 0 4 3 6 2 0 -1 0 -1 -3 -1 6
+W 9 0 4 hiClass 8 center 2 q 10 power 13 3 -6 8 -1 -2 -15 6 -3 0 0 11 3 0 0 16 10
+W 9 1 4 coverage 14 ceiling 4 prior 14 ctx 172 -1 -5 6 0 -11 -3 2 -12 0 3 0 0 0 0 -6 -15
+W 9 2 4 hiClass 9 prediction 4 center 4 offsets 4 1 -4 -2 -5 11 2 -2 -5 -1 -9 -4 2 4 -4 -10 -9
+W 9 3 4 pull 8 loClass 7 hiClass 8 window 6 -4 -2 -4 0 6 8 7 8 1 11 -2 4 2 9 -1 8
+W 9 4 4 offsets 2 power 7 ctx 170 fold 2 -1 -1 2 -3 0 1 0 -2 -1 -1 7 2 -1 2 -1 -1
+W 9 5 4 pull 5 cbfA 4 part 10 power 15 -5 0 0 0 -5 -2 6 4 -5 7 -2 -6 0 -11 4 -3
+U 10 0 4 power 15 coverage 14 energy 10 hiClass 8 0 1 -3 0 4 11 0 7 -3 0 -7 0 1 9 -3 5
+U 10 1 4 progress 3 power 17 q 10 peak 4 1 -2 0 0 -4 -6 0 0 3 -2 7 -1 1 -3 10 4
+U 10 2 4 narrow 3 offsets 2 center 1 hx 1 -2 -1 -1 0 1 4 -2 2 -2 0 -1 -1 -1 1 -4 0
+U 10 3 4 narrow 5 prior 12 power 16 progress 7 0 3 -3 -1 1 7 3 5 -1 1 2 0 -5 -4 -3 -4
+U 10 4 4 balance 30 ctx 716 center 3 q 7 1 3 1 3 -1 6 0 6 -1 4 -1 4 -1 6 1 10
+U 10 5 4 progress 0 coverage 12 power 11 size 8 1 1 1 0 3 2 1 -1 -1 0 0 -1 6 3 4 0
+U 10 6 4 prev 3 energy 10 density 9 hx 3 0 1 -2 -1 2 4 -1 1 1 1 -1 1 -1 -2 -3 -1
+V 10 0 5 power 15 coverage 14 energy 10 hiClass 8 prior 11 1 -1 -2 0 5 10 1 6 -2 0 -6 0 2 8 -3 4 -3 1 -9 0 3 12 -3 9 -9 0 -14 0 -1 10 -6 7
+V 10 1 5 progress 3 center 3 narrow 3 power 17 hx 1 -1 -5 1 -4 1 -2 6 1 0 0 8 3 0 0 12 7 -2 -3 -1 -5 -1 -2 3 -2 0 0 7 0 0 0 10 1
+V 10 2 5 offsets 2 strength 2 q 9 size 9 hx 0 1 1 3 1 -2 -3 2 -1 -2 -1 6 3 -6 -4 6 2 0 0 1 -1 -2 -3 1 -2 0 0 2 0 -3 0 3 0
+V 10 3 5 narrow 5 balance 30 progress 7 power 16 ctx 713 0 4 6 0 0 0 0 0 -3 0 0 0 0 0 0 0 0 2 6 4 -2 0 8 4 3 6 0 0 -6 -4 0 0
+V 10 4 5 age0 6 ctx 733 zeroBias 4 progress 4 narrowX 6 -6 0 -1 0 -1 2 0 2 -6 2 -3 2 -4 2 -2 0 -8 -5 -2 1 -2 -1 1 1 -1 2 -1 1 -1 2 0 3
+V 10 5 5 pieces 3 coverage 14 smooth 4 progress 6 ctx 716 0 0 1 0 -1 0 0 0 0 0 0 0 0 0 0 0 -1 0 0 0 0 4 0 0 1 4 3 0 -2 0 -1 0
+V 10 6 5 cutY 4 chromaEnd 3 hiClass 8 leftMean 0 support2 14 0 0 5 0 2 -2 8 1 -1 0 5 0 0 -3 5 0 2 0 7 0 4 2 -2 0 0 0 6 0 0 -3 7 0
+V 10 7 5 energy 16 coverage 8 leftMean 6 typeL 6 prior 11 1 0 -1 5 4 3 0 3 2 0 0 9 3 0 0 1 -1 0 -1 6 3 -1 0 3 4 0 5 2 5 0 2 3
+W 10 0 4 power 15 hiClass 8 peak 4 q 10 -1 7 -5 -2 3 7 -1 5 -5 6 -11 -3 2 10 -4 8
+W 10 1 4 coverage 14 progress 3 power 12 narrow 3 1 -2 -2 -4 4 0 -3 -5 3 0 0 -3 8 4 1 -3
+W 10 2 4 power 17 q 12 cross 7 hx 1 2 7 -1 7 0 8 -5 11 0 6 -2 11 -2 2 -7 8
+W 10 3 4 narrow 5 balance 29 balance 7 ctx 718 3 3 0 0 -1 1 6 -3 3 5 0 0 0 3 7 7
+W 10 4 4 qp 3 progress 7 support2 14 offsets 2 0 -2 8 2 3 2 -1 -5 1 -1 13 -2 0 -1 3 -8
+W 10 5 4 peak 7 q 8 power 16 pull 7 1 2 -1 7 6 6 5 5 1 1 -1 2 0 0 -1 1
+U 11 0 4 first 323 shape 5 pieceY 1 d 3 -7 -2 -13 -1 1 -1 -7 0 0 4 -6 1 4 12 -6 8
+U 11 1 4 energy 11 sb 10 lCross 8 q 2 4 9 -6 0 -4 -2 -4 0 -2 3 -8 -3 -5 -1 -3 -3
+U 11 2 4 narrowX 6 sb 3 sb 2 power 17 -2 2 0 0 5 3 -4 0 2 6 0 0 6 2 0 2
+U 11 3 4 prior 14 zeroBias 0 intras 1 smooth 9 3 -10 -1 -2 12 -1 2 -1 1 -7 1 -1 3 0 1 1
+U 11 4 1 depth 4 0 -2
+V 11 0 5 first 323 shape 5 pieceY 1 sb 10 power 14 -3 0 -9 -1 4 10 -9 6 -7 0 -11 0 -5 1 -9 0 0 8 -6 3 10 13 -1 9 -2 1 -8 -3 -2 9 -9 -1
+V 11 1 5 d 3 q 1 narrowX 8 node 6 part 1 0 -5 -5 0 0 2 -4 1 0 1 -1 2 0 5 2 2 -5 6 -9 -4 -1 11 -2 2 -1 10 -6 1 2 14 -3 4
+V 11 2 5 sb 3 power 17 h 4 prior 14 kind 12 7 -1 0 3 4 -2 7 0 -4 -1 0 1 2 -3 0 -3 -1 -5 3 -6 2 -2 7 4 -2 -9 0 -1 -5 -11 2 -6
+V 11 3 5 cross 8 balance 5 mass 6 h 5 second 185 -1 3 5 -1 0 0 3 5 1 3 -2 0 0 0 4 -2 1 6 0 -3 1 2 3 4 3 4 5 0 0 0 2 1
+W 11 0 4 shape 4 smooth 9 first 323 pieceY 1 -3 -9 8 -5 0 -3 16 6 2 -3 13 3 7 10 17 15
+W 11 1 4 sb 3 narrowX 6 sb 2 q 1 8 0 15 0 5 -1 8 6 -3 0 6 0 10 -6 7 -1
+W 11 2 4 energy 11 d 3 bt 0 second 177 -4 -8 0 7 -14 5 5 11 -4 -2 2 8 -7 -3 -5 2
+W 11 3 4 sb 10 prior 14 sb 8 prior 3 3 0 0 0 17 -4 0 0 0 0 -5 0 5 -3 -3 -17
+U 12 0 4 yx 7 sumClass 7 pos 6 nz 1 8 6 8 11 1 -3 -1 -4 1 -1 0 -1 1 -1 -1 -2
+U 12 1 4 strength 12 shape 5 prior 8 cross 7 1 2 0 1 0 0 -1 -1 0 1 -1 -1 0 0 0 0
+U 12 2 4 progress 1 tail 10 sumClass 7 prev 0 0 -1 3 0 1 0 2 0 2 0 4 1 2 0 4 1
+U 12 3 4 yx 3 power 16 q 4 support2 13 -1 -1 0 0 0 -1 0 0 1 -1 3 0 0 -1 0 0
+U 12 4 4 hy 4 chromaEnd 1 w 3 xy 2 0 0 -1 -3 0 0 2 -1 1 2 -1 -4 0 0 0 -2
+U 12 5 4 lDiff 8 sumClass 7 cross 8 narrowX 1 0 0 1 0 -1 -3 0 -1 0 -1 1 0 0 -1 0 0
+U 12 6 4 power 19 d 1 hx 5 q 5 0 -2 0 1 -2 0 -1 2 0 3 0 0 -1 1 0 2
+V 12 0 5 gt 5 yx 7 run 6 pos 6 w 3 1 0 -1 -2 3 3 0 5 2 0 1 -1 5 3 -1 3 1 0 2 -3 8 5 5 9 0 -1 -1 -4 1 1 2 0
+V 12 1 5 gt 6 prior 8 hiClass 8 exit 12 smooth 11 -1 -1 0 0 -3 -2 -1 -1 1 -1 0 0 0 -1 -1 -1 0 1 1 -1 -2 0 -1 -1 2 0 0 -1 1 0 -1 -2
+V 12 2 5 component 14 mass 5 yx 3 slow 2 cross 7 2 4 5 -1 1 4 2 0 0 3 1 3 0 2 1 2 0 4 3 5 -1 2 0 1 0 3 1 3 -1 1 0 1
+V 12 3 5 hy 4 state 1 prior 11 power 13 hx 5 0 1 0 0 0 -1 0 -1 0 1 0 0 0 0 -1 -1 -2 -2 -1 0 0 -1 1 -1 0 2 -1 0 -1 0 0 -1
+V 12 4 5 raster 6 raster 5 end 2 run 5 yx 5 1 0 -3 -3 0 0 -1 0 0 0 -3 0 -1 0 -1 4 0 0 0 -2 0 0 0 0 0 0 0 3 0 0 0 0
+V 12 5 5 narrowX 3 yx 5 nz 1 shape 5 gt 5 1 1 -3 -1 0 0 -1 0 -1 2 -8 -4 0 0 -1 0 1 1 -1 1 0 0 0 1 -1 2 -3 0 0 0 -1 -1
+V 12 6 5 power 8 slow 2 wgt 18 phase 0 round 1 -2 -2 0 -1 -4 -3 -4 -2 -1 0 0 0 -2 1 1 1 0 0 0 0 -1 2 0 0 -1 0 0 0 -2 0 2 1
+V 12 7 5 prior 4 hy 0 sigaxis 1 alt 0 xy 2 0 0 0 0 -1 0 0 -1 -1 0 0 0 -1 1 0 0 0 0 1 0 2 1 0 -1 -1 0 1 1 7 2 0 0
+W 12 0 4 yx 7 smooth 11 prior 8 pos 6 1 -1 3 2 0 -1 0 -1 0 -3 2 -2 -1 -3 0 -2
+W 12 1 4 sumClass 8 progress 1 shape 5 yx 3 3 4 1 0 1 2 0 -1 3 0 0 -1 0 -3 -1 -3
+W 12 2 4 hy 4 tail 10 power 8 q 12 -1 -1 1 -1 0 1 1 3 1 2 1 2 -1 -2 0 1
+W 12 3 4 fold 5 cross 7 prior 8 hy 0 -1 0 -1 -1 0 -1 1 0 2 0 0 -1 0 0 0 -1
+W 12 4 4 power 19 hiClass 8 sb 6 q 13 0 3 -1 3 -1 2 -2 -2 1 4 1 0 0 -5 8 -2
+W 12 5 4 prediction 1 chromaEnd 1 ptr 3 zeroBias 0 6 7 3 12 -4 0 -17 1 0 0 2 3 0 0 -2 2
+U 13 0 4 prediction 4 chromaEnd 0 above 2 nz 6 5 -5 9 4 0 -2 0 3 5 -4 8 5 1 -2 4 4
+U 13 1 4 yx 4 q 9 cutX 2 ctx 444 4 -1 5 0 0 -1 -1 -3 3 -4 3 0 0 -5 -1 -5
+U 13 2 4 sumClass 7 pos 4 w 3 plane 1 0 -1 2 1 0 0 0 -1 0 -1 -4 -6 0 0 -5 -5
+U 13 3 4 hiClass 4 pos 3 q 5 nz 6 14 0 3 0 13 0 1 0 7 2 3 1 11 0 4 -1
+U 13 4 4 prevSide 2 narrow 5 size 13 thin 4 0 0 0 1 5 5 -2 1 -2 -1 -2 0 -4 -3 -1 1
+U 13 5 4 energy 15 prior 3 motion 1 prev 4 0 4 0 0 -1 -3 -3 -1 0 4 0 1 2 3 -4 -3
+U 13 6 4 yx 3 prev 4 prediction 4 ctx 338 0 -1 0 0 1 0 2 2 0 -1 0 0 -1 -1 0 1
+V 13 0 5 prediction 4 component 10 above 2 nz 6 ctx 444 8 -5 13 4 0 -1 -1 4 6 -4 8 7 0 -1 3 6 3 -6 6 4 0 -3 1 2 5 -5 8 3 2 -2 5 2
+V 13 1 5 yx 4 ctx 419 q 9 zero 5 width0 3 1 0 1 -4 -1 -2 -2 -2 1 1 0 -5 2 0 0 -3 0 -2 0 -6 -1 -3 -2 -4 0 -1 -1 -7 1 0 0 0
+V 13 2 5 cutX 2 sigaxis 0 w 3 xy 2 end 4 3 0 3 0 0 -2 4 0 -1 3 -1 2 -7 -4 -3 -2 3 -1 5 0 4 -1 6 1 2 2 3 1 0 -1 4 1
+V 13 3 5 prior 4 energy 15 motion 1 prev 4 nz 6 -1 -1 3 0 -1 -5 -3 0 1 0 5 1 2 -5 4 3 1 -1 3 0 -1 -6 1 -2 1 0 3 0 2 -6 2 -6
+V 13 4 5 age1 6 w 5 xy 4 w 4 head 3 0 -1 0 0 2 1 0 0 1 -1 1 -1 -1 -3 -2 -5 0 -1 0 0 1 0 0 0 0 -1 2 0 0 -2 1 -2
+V 13 5 5 slow 0 nz 5 sigaxis 0 plane 1 component 13 0 -1 3 0 0 0 1 0 -7 -5 -3 -5 -3 -1 0 -2 4 1 8 3 3 4 5 2 -7 -3 1 -2 0 1 4 0
+V 13 6 5 q 11 prediction 5 run 0 left 2 aCross 4 3 -2 1 0 12 6 -1 -5 -1 0 3 -3 1 4 -1 -6 1 -1 -2 -5 0 1 -3 -6 0 -1 1 -4 0 -1 -2 -7
+V 13 7 5 mass 6 q 6 peak 2 narrowX 1 round 1 0 2 -1 2 0 1 -1 0 -1 3 -1 0 0 2 0 1 0 1 1 4 0 0 0 -1 0 8 0 1 0 1 0 0
+W 13 0 4 prediction 4 chromaEnd 0 above 2 yx 4 6 -5 9 5 1 -2 1 4 0 -5 -6 2 -2 -3 -9 0
+W 13 1 4 nz 6 prior 4 w 3 xy 2 -1 2 -2 0 -1 2 -1 0 3 4 1 1 -1 2 -1 0
+W 13 2 4 cutX 2 pos 3 cross 8 q 9 6 0 1 0 6 1 1 -1 6 -1 -1 -2 7 0 2 -2
+W 13 3 4 hiClass 8 prevSide 2 xy 5 w 4 -1 -1 0 0 2 3 4 3 0 -2 1 -1 -1 -2 0 0
+W 13 4 4 width0 3 xy 1 width1 3 w 5 1 0 1 0 1 0 0 -1 12 4 3 0 -1 2 -1 0
+W 13 5 4 q 11 peak 2 narrowX 1 prediction 5 1 8 0 -2 -2 2 0 -1 -2 -2 0 -7 -2 -10 1 -8
+U 14 0 4 second 1239 thin 1 support2 2 ctx 1220 -7 0 -1 0 -7 0 0 0 2 -4 5 -17 -5 -10 0 -17
+U 14 1 4 second 1239 prediction 1 d 4 intras 1 0 0 0 -17 1 0 0 0 0 0 -2 -17 0 0 -1 0
+U 14 2 4 second 1239 smooth 3 window 7 coverage 9 -3 -9 -3 -1 0 0 -2 0 2 -17 -1 -12 0 0 0 0
+U 14 3 4 second 1239 support 4 first 1221 bits 0 0 0 0 0 -10 -6 -13 -12 0 0 0 0 -3 -7 1 -12
+U 14 4 4 second 1239 bits 1 power 12 coverage 14 -1 -10 0 -6 0 -2 1 -1 0 -10 -1 -6 -1 -3 1 -2
+U 14 5 4 second 1239 cross 4 topMean 10 d 0 0 -3 -1 -15 -1 0 0 -5 3 0 0 0 -4 0 0 0
+U 14 6 4 second 1239 q 3 cross 10 depth 2 3 0 -2 -1 4 0 0 -2 2 0 0 -15 4 -1 1 -8
+V 14 0 5 component 8 thin 1 support2 2 ctx 1220 smooth 3 0 -7 0 -1 0 -7 0 0 -4 2 -17 5 -10 -5 -17 1 0 0 0 0 0 0 0 1 0 0 0 0 0 0 -17 -1
+V 14 1 5 component 8 prediction 1 slow 2 gt 5 rate 3 0 0 -12 0 0 -1 -17 -2 0 3 -11 3 0 2 -17 0 0 0 0 1 0 0 0 -1 0 0 0 0 0 1 0 -1
+V 14 2 5 component 8 d 3 bt 1 aCross 8 prior 10 -16 -2 0 0 -16 0 -1 1 -7 0 0 0 -11 0 0 0 0 -6 0 2 0 0 0 1 0 -4 0 0 0 1 0 -1
+V 14 3 5 component 8 chroma 0 rate 3 leftMean 12 typeA 8 -15 1 -2 -2 0 0 0 -1 -2 -2 0 -1 0 0 0 0 -12 -1 -2 -4 0 0 0 1 -2 -1 0 3 0 1 0 0
+V 14 4 5 component 8 cross 10 w 6 bits 0 thin 1 -1 -5 0 0 0 -13 0 0 -2 2 0 0 0 3 0 0 -12 0 -7 1 0 -3 -1 -2 -11 0 -6 0 0 -2 -1 1
+V 14 5 1 component 8 -17 0
+V 14 6 1 component 8 -17 0
+V 14 7 1 component 8 -17 0
+W 14 0 4 second 1239 thin 1 bits 0 cbfA 1 -12 -6 4 -17 -1 -6 1 -17 -16 -2 -1 -17 -3 -4 0 -17
+W 14 1 4 second 1239 prediction 1 thin 12 first 772 2 0 -1 0 0 0 6 0 0 0 0 -17 7 0 1 -16
+W 14 2 4 second 1239 d 4 allowed 9 aCross 8 0 -15 1 0 -3 -16 1 0 0 -10 0 0 0 -7 0 0
+W 14 3 4 cross 10 second 1165 lDiff 8 d 6 0 2 -2 1 0 2 -1 -4 0 3 -3 -3 -3 -1 3 -3
+W 14 4 4 second 1239 swing 14 center 2 window 7 2 -14 5 -6 -1 -9 0 -4 -1 0 3 0 0 0 1 0
+U 15 0 4 power 6 zeroBias 0 intras 1 thin 1 10 5 2 -9 0 0 0 0 17 6 5 0 8 -4 -1 -3
+U 15 1 4 strength 11 ctx 1238 q 1 lCross 8 0 -6 1 -5 -4 -10 0 0 5 -4 6 -2 -2 -5 1 -1
+U 15 2 4 size 12 sumClass 3 q 10 aCross 4 2 -2 7 2 -17 -16 -13 -14 0 0 0 -6 -4 0 1 -3
+U 15 3 4 offsets 4 smooth 12 drift 3 bits 0 -2 1 0 -2 -1 1 -3 -2 1 2 -1 -1 -1 1 -3 -3
+U 15 4 4 swing 6 zeroBias 0 prevSide 1 lft 2 -5 0 0 1 -2 7 -1 0 -5 -2 0 0 -2 1 -1 0
+U 15 5 4 power 6 first 295 peak 0 prev 1 5 -2 -3 1 -5 -2 -2 2 1 1 -2 -1 -2 0 -3 0
+U 15 6 4 d 0 pull 9 cutY 2 q 11 2 1 -3 -2 -2 0 1 1 -12 -1 -14 1 -1 0 6 4
+V 15 0 5 power 6 zeroBias 0 intras 1 ctx 1238 thin 1 11 7 10 -8 0 0 0 0 0 -1 -2 -9 0 0 0 0 17 7 4 -2 9 -5 -4 -10 1 3 5 1 0 0 0 -3
+V 15 1 5 gt 0 size 12 strength 12 q 1 lCross 8 11 0 0 -4 0 -6 0 -5 11 -1 -9 -7 0 -1 0 -6 17 6 1 -1 0 -4 0 0 7 0 -3 -1 0 -2 0 2
+V 15 2 5 sumClass 3 q 10 cutY 2 second 429 age0 5 0 8 -12 0 0 -1 -1 -2 -1 4 -11 -2 -1 0 0 6 -1 3 -10 -7 0 1 -1 1 -2 6 -17 -17 0 0 -5 5
+V 15 3 5 drift 6 intra 0 lft 3 thin 1 exit 12 -1 -6 4 1 -4 -5 5 4 3 -4 0 -1 -2 -6 0 -1 -9 -6 3 0 -4 -6 -1 0 3 -1 3 1 -1 -2 2 -1
+V 15 4 5 allowed 3 depth 3 slow 2 support2 5 zeroBias 4 12 2 4 0 -5 -1 -3 0 2 -4 0 -1 -3 -1 1 -1 5 -1 2 -2 0 -3 -1 -2 3 -1 0 -1 1 0 0 2
+V 15 5 5 power 6 offsets 4 ctx 1250 topMean 2 lCross 8 -2 2 2 5 -1 -1 5 -2 -3 0 0 2 3 -3 -1 8 0 -1 0 1 2 0 4 2 -3 0 -4 0 -1 0 0 5
+W 15 0 4 power 6 zeroBias 0 intras 1 ctx 1238 17 9 4 -3 9 -5 -5 -11 -5 0 5 0 0 0 1 -3
+W 15 1 4 sumClass 3 q 10 aCross 4 second 383 -2 7 -16 -7 -3 0 1 0 -4 2 -17 -17 -4 -1 -17 5
+W 15 2 4 offsets 2 drift 6 power 13 prevSide 2 -1 2 -2 0 -1 -1 -4 -6 1 5 -8 -3 -6 -2 -13 -8
+W 15 3 4 size 12 thin 1 q 11 first 429 -1 0 0 -6 -9 1 0 -4 -2 -9 -1 -3 -17 -17 4 -1
+W 15 4 4 ceiling 30 d 1 offsets 4 slot 2 0 -8 0 0 -2 1 5 -1 -2 -5 0 -10 -3 -3 1 -7
+W 15 5 4 pull 0 size 7 ctx 1237 peak 1 -10 3 -1 6 -3 1 -2 -1 -4 3 -3 -4 -9 0 1 1
+U 16 0 4 density 9 prior 6 leftMean 9 cutY 3 0 2 -1 0 2 4 0 1 -1 1 -2 0 1 3 -1 0
+U 16 1 4 left 2 zeroBias 6 above 3 mode 1 8 2 3 0 3 0 0 -1 4 5 0 0 4 1 1 0
+U 16 2 4 swing 11 d 4 q 4 density 12 0 -3 1 0 0 -2 0 -1 2 5 3 2 0 -1 0 -1
+U 16 3 4 cutX 4 second 445 second 1039 ctx 1303 -1 -1 0 -1 0 0 0 -2 -5 -3 1 2 0 0 -1 0
+U 16 4 4 second 1055 slot 1 aDiff 8 topMean 12 1 0 0 0 0 0 0 -1 2 0 1 0 1 0 0 0
+U 16 5 4 tilt 4 density 9 topMean 10 prior 6 4 0 0 -1 0 1 0 0 2 0 0 0 0 1 0 0
+U 16 6 4 sumClass 5 prediction 9 leftMean 9 pull 2 1 -1 -2 -1 1 0 -2 -5 1 0 2 -1 1 0 -2 -3
+V 16 0 5 density 9 q 6 leftMean 9 exit 14 cutY 3 1 3 -1 0 3 4 0 1 -1 1 -2 -1 2 3 0 1 0 1 -2 1 1 3 -1 0 -2 1 -3 -1 0 2 -1 1
+V 16 1 5 q 3 intras 1 density 12 prior 5 second 459 3 0 -3 -3 5 2 7 2 0 0 0 -2 0 1 0 2 3 0 0 -1 5 2 8 2 0 0 0 -1 0 0 0 -2
+V 16 2 5 tilt 4 alt 5 width0 4 peak 0 ctx 1300 0 -1 0 -2 0 -2 0 -3 0 0 0 0 0 -1 0 -1 4 1 2 4 6 2 0 2 2 0 2 0 2 -1 3 -1
+V 16 3 5 swing 11 alt 5 remaining 4 q 4 slot 1 1 -2 1 2 4 1 1 -4 0 0 0 -1 1 0 0 -2 0 -1 0 -3 2 0 -1 -1 0 -1 0 -1 0 -1 0 -1
+V 16 4 5 aDiff 8 second 1300 q 7 energy 6 pull 2 -1 -1 -2 -4 0 0 0 0 0 -1 0 -1 3 1 -1 -1 0 -1 0 -1 -2 -6 0 -4 0 0 0 0 0 0 -2 -1
+V 16 5 5 support2 1 zero 3 cross 3 alt 0 tilt 5 -2 0 3 0 -1 1 7 1 0 -2 7 -3 -2 0 2 -1 1 -3 0 7 2 1 1 0 2 -1 7 2 5 0 2 0
+V 16 6 5 prediction 9 leftMean 9 topMean 10 density 9 center 3 0 0 0 -3 1 1 0 0 0 0 -1 -2 0 2 -3 -2 0 -1 0 -3 2 1 0 0 0 0 0 -4 1 0 0 -3
+V 16 7 5 aCross 9 left 3 q 4 rate 4 size 7 1 -3 1 3 0 0 0 0 0 1 3 2 0 -1 1 0 0 -1 0 -1 -1 0 0 0 0 -7 -1 3 0 0 1 1
+W 16 0 4 leftMean 9 q 6 topMean 10 cutY 3 0 3 -1 0 1 4 -2 1 -1 1 -3 -1 0 3 -1 0
+W 16 1 4 swing 11 peak 0 ctx 1300 first 1300 1 -1 0 -2 6 4 0 -4 -6 -2 0 -2 2 1 0 -2
+W 16 2 4 q 3 sumClass 7 progress 2 d 1 -1 -1 -3 -3 5 -1 1 -1 2 1 0 -1 5 0 2 0
+W 16 3 4 power 16 ctx 1299 q 4 size 7 -1 0 0 4 0 0 0 2 5 0 0 2 1 1 -1 1
+W 16 4 4 mode 2 second 1040 second 445 prediction 1 -3 0 0 0 0 0 0 0 0 0 0 0 1 6 0 2
+W 16 5 4 cross 2 tilt 4 motion 1 slot 1 -5 2 3 0 0 -7 -1 -6 -1 4 17 0 0 9 1 -2
+U 17 0 4 size 11 d 4 q 0 left 5 3 -8 9 4 0 -9 0 2 -1 0 5 0 -6 0 -3 0
+U 17 1 4 second 1316 d 9 ctx 1310 pull 5 -2 0 -1 6 0 2 4 3 -2 2 2 9 0 1 3 1
+U 17 2 4 drift 3 size 6 qt 2 slot 5 -4 -2 -2 -1 0 -1 1 0 2 0 1 0 -2 -4 1 0
+V 17 0 5 size 11 d 4 q 0 left 5 second 1311 3 -8 9 3 -1 -11 0 2 0 0 6 0 -4 0 -1 0 3 -3 5 2 0 -6 1 0 -2 0 -1 0 -7 0 -9 0
+V 17 1 5 drift 3 second 1316 d 9 ctx 1310 pull 5 -2 -3 0 -1 -1 -2 7 0 0 0 1 2 3 4 3 1 -1 -2 1 2 3 1 8 7 1 -1 1 0 4 1 0 2
+V 17 2 5 size 6 run 5 size 9 head 2 tail 1 -1 11 -3 1 0 -4 0 -2 -4 -1 0 0 0 -4 0 1 1 0 2 0 0 -8 0 -1 -5 1 -2 0 0 -3 0 0
+W 17 0 4 d 6 pull 5 tail 0 qt 2 -8 -3 -7 7 -1 -4 -2 0 -2 -2 -1 6 -1 0 0 3
+W 17 1 4 drift 3 depth 2 head 4 ctx 1311 -8 -8 1 0 1 -7 0 -3 3 7 2 -1 1 -5 0 -1
+U 18 0 4 d 6 d 0 zeroBias 0 ctx 1215 -4 0 -2 4 -5 0 2 7 -17 0 -14 4 -9 0 -3 7
+U 18 1 4 part 7 qp 3 fold 4 ctx 1269 -3 1 -2 0 -2 7 0 -1 -5 5 -1 -1 2 0 4 1
+V 18 0 5 d 6 d 0 zeroBias 0 ctx 1215 run 1 0 0 -2 7 -1 0 0 3 -4 0 -17 -1 -9 0 -8 5 -4 0 -3 -1 -5 0 4 10 -17 0 -9 4 -8 0 -2 7
+V 18 1 5 part 7 qp 3 fold 4 wgt 4 second 1302 -4 0 -2 2 3 6 -2 -1 -4 7 -1 -2 0 0 2 1 -7 2 -6 -2 1 0 -1 1 -4 -1 4 -2 0 -1 4 0
+W 18 0 4 d 6 d 0 zeroBias 0 pull 7 -6 0 2 -5 -12 0 -5 8 -17 0 -12 6 -5 0 0 9
+W 18 1 4 part 7 qp 3 q 12 intra 0 6 8 -2 -1 -4 4 2 5 -3 2 4 -3 -14 11 -4 3
+U 19 0 4 size 11 energy 0 q 2 size 6 -2 0 -6 0 -2 0 -3 0 -3 -10 3 0 -1 -7 0 -4
+U 19 1 4 above 3 window 7 intra 0 width1 4 -2 0 0 -3 -1 1 1 0 2 0 -1 0 -2 2 2 0
+U 19 2 4 hiClass 10 d 0 mode 0 h 3 -6 -1 -5 -5 -1 1 1 -4 -1 0 1 0 -1 -6 0 -6
+U 19 3 4 power 4 fold 2 pull 7 h 3 4 1 -2 -1 0 -2 0 0 5 -1 0 0 2 0 1 0
+U 19 4 4 width1 6 hiClass 9 part 0 support2 9 -1 -2 -5 -5 0 -1 1 -4 1 2 -2 -6 0 -1 0 -2
+V 19 0 5 size 11 energy 0 q 2 size 6 part 10 -1 0 0 0 -2 0 -1 0 -3 -11 3 0 -1 -4 0 -3 -2 0 -9 0 0 0 -10 0 -1 -8 2 -2 -3 -9 1 -5
+V 19 1 5 d 0 hiClass 10 gap 5 mode 0 width1 4 0 -2 0 0 -5 -4 1 -2 -2 -1 -3 -5 -1 1 -1 -5 -2 4 -1 1 2 2 0 -2 -3 -1 -9 -4 -1 1 -3 -6
+V 19 2 5 width0 6 zero 4 node 3 typeA 7 first 82 -3 -7 0 -4 0 -2 -1 0 1 0 1 -1 0 0 2 -1 -1 -2 0 -2 -1 -3 -1 -4 0 -1 0 2 -3 -2 -1 -1
+V 19 3 5 second 145 above 2 cutY 4 h 3 part 12 -1 -1 0 1 -3 3 1 -1 -2 1 0 0 -7 1 -3 -3 6 -2 -3 -2 0 2 -4 2 2 0 2 1 -2 4 -4 4
+V 19 4 5 power 4 fast 0 height0 4 intras 0 part 5 2 1 0 0 0 -1 1 1 3 1 0 0 4 1 1 0 2 1 1 0 -2 -1 3 -1 2 1 3 -1 5 2 1 0
+V 19 5 5 prior 13 cross 8 cbfA 6 first 1301 height1 3 -1 -7 0 -7 -3 -5 -2 1 0 0 1 3 -1 -1 0 2 0 -6 0 -3 2 -11 4 2 0 -3 0 1 -1 -3 0 4
+W 19 0 4 support2 5 size 11 q 2 size 7 -3 -1 0 0 -1 -1 0 0 -5 4 -12 2 -1 1 -7 -3
+W 19 1 4 width0 6 mode 0 width1 4 width0 3 -3 0 0 0 13 0 -1 0 -7 -4 1 -5 0 -8 0 -4
+W 19 2 4 d 0 cbfA 7 ctx 1264 dm 1 -3 1 2 2 -3 0 9 5 0 3 0 0 -2 -7 0 0
+W 19 3 4 hiClass 10 q 1 above 3 pieces 2 -2 -7 -1 -7 3 -2 0 -8 3 7 0 4 4 -3 0 -1
+W 19 4 4 second 19 bits 0 prev 4 branch 0 -10 2 -1 0 -5 0 -4 1 0 0 6 -1 0 1 -4 0
+W 19 5 4 prior 13 first 1301 aDiff 6 mode 0 8 0 7 0 0 0 -5 0 -2 -17 3 7 0 -8 -1 3

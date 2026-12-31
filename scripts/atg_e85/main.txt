@@ -1,0 +1,8 @@
+new lowdelay_RaceHorsesC_s224_f3_q22 3
+new lowdelay_RaceHorsesC_s224_f3_q27 3
+new lowdelay_RaceHorsesC_s224_f3_q32 3
+new lowdelay_RaceHorsesC_s224_f3_q37 3
+new lowdelay_FourPeople_s512_f3_q22 3
+new lowdelay_FourPeople_s512_f3_q27 3
+new lowdelay_FourPeople_s512_f3_q32 3
+new lowdelay_FourPeople_s512_f3_q37 3

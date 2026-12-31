@@ -1,0 +1,59 @@
+# E9-S2 可独立构建的研究快照
+
+这是 E9.2 的冻结实现，默认选择中档。使用 Linux x86-64、GCC 11.4、CMake 3.22、GNU Make 和 AVX2 进行过短窗验证。解压完整包后进入 HHI，运行以下命令。不要解压覆盖原始项目或以前的工作树。
+
+```bash
+set -euo pipefail
+sha256sum -c --quiet PACKAGE-SHA256SUMS
+sha256sum -c --quiet E9-SHA256SUMS
+make -j
+python3 scripts/atg_e9/verify_release.py
+```
+
+可设置 `HHI_JOBS=3` 限制并行编译。`E9-SHA256SUMS` 覆盖 1,368 项构建输入，清单 SHA256 为 `4dbb9c4db92bfe6d08ada3cf163c981818dc4af45f258ca7c3010318e10d3fd8`。模型为编译期共享常量，无需在线训练。复核数据使用 Python 3.10 和包内项目模块，无需学习框架。若有短流包，可在 HHI 的上级目录将它解压为 E9-streams，重新执行复核脚本检查 225 个文件。它不包含原视频。
+
+## 选择与回退
+
+设置头文件 `source/Lib/CommonLib/Atg85Config.h` 中的 `JVET_BJUT_ATG_E9`。默认 6，编译为 0 将关闭 E9 新标记，早期模式继续按旧宏生效。保留 E81、E82、E83 和 E85 的编译能力。运行前清空冲突环境；以下选择每次只设一项。仅设置 `HHI_ATG_E9=0` 可获得无标记的 Current 输出。正式速度复核应使用独立的原始重训练 Current 和 CP3 对照程序。
+
+|模式|编码环境|模式号|标记|
+|---|---|---:|---|
+|Current|HHI_ATG_E9=0|0|无|
+|E85-M|HHI_ATG_E85=5|11|0xe855|
+|R0，慢速树对照|HHI_ATG_E9=1|12|0xe911|
+|S1 完整|HHI_ATG_E9=2|13|0xe912|
+|S1 中档|HHI_ATG_E9=3|14|0xe913|
+|S1 轻量|HHI_ATG_E9=4|15|0xe914|
+|S2 高收益|HHI_ATG_E9=5|16|0xe915|
+|S2 中档|HHI_ATG_E9=6|17|0xe916|
+|S2 轻量|HHI_ATG_E9=7|18|0xe917|
+
+程序显示 `revision=S2`，解码端按 SPS 选择。E9 新码流需使用相应版本解码器。可用 `DecoderAnalyserApp` 做诊断，性能计时只用普通 `DecoderApp`。没有新增按片名选择的逻辑。现有证据集中在单层、单切片、单瓦片、WPP 关闭的 LB_HIGH。跨参考图缩放、任意瓦片和波前组合未作为交付验收范围。
+
+## 复核同一个三帧点
+
+下例需要 MarketPlace 的 10 位源文件。若只有短流包，可跳过编码步骤并直接读取 `../E9-streams/lowdelay_MarketPlace_s160_f3_q37/s2_med.bin`。
+
+```bash
+set -euo pipefail
+unset HHI_ATG_E81 HHI_ATG_E82 HHI_ATG_E83 HHI_ATG_E84 HHI_ATG_E85 HHI_ATG_E9
+z=runs/market-check
+mkdir -p "$z"
+HHI_ATG_E9=6 bin/release/EncoderApp \
+  -c cfg/encoder_lowdelay_nx2High.cfg -c cfg/per-sequence/MarketPlace.cfg \
+  -i "$HOME/videos/classB/MarketPlace_1920x1080_60fps_10bit_420.yuv" \
+  -fs 160 -f 3 -q 37 --TemporalSubsampleRatio=1 --PrintHexPSNR=1 \
+  --SEIDecodedPictureHash=1 -b "$z/test.bin" -o "$z/encoder.yuv" > "$z/encoder.log" 2>&1
+bin/release/DecoderApp -b "$z/test.bin" -o "$z/decoder.yuv" > "$z/decode.log" 2>&1
+test "$(grep -c '(OK)' "$z/decode.log")" -eq 3
+cmp "$z/encoder.yuv" "$z/decoder.yuv"
+cmp "$z/test.bin" ../E9-streams/lowdelay_MarketPlace_s160_f3_q37/s2_med.bin
+```
+
+末行需有本机短流包。该点的 S2 中档为 138,232 位，HHI 统计排除哈希 SEI。以解码器哈希和重建文件为准。不同机器或构建参数引起的决策变化应单独登记。
+
+## 文档
+
+[空间建模](docs/experiments/atg_e9/02_geometry.md) · [时间条件表与复核](docs/experiments/atg_e9/03_temporal.md) · [实现风险与分层贡献](docs/experiments/atg_e9/04_dependence.md) · [数据和来源](docs/experiments/results/atg_e9_20261217/part1/README.md)
+
+本快照冻结于新增 10 位四点完成之前。编译输入和解码所需模型全部在包内，完整实验视频、学习用原始事件、检查点和可执行文件留在本机。原根 README 中的早期项目资料链接只在原仓库适用。暂未执行正式全帧实验。
