@@ -22,6 +22,21 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-31 · SIR-D6-37　固定决策短窗
+
+重训练 Current 参考。LB_HIGH C/E 七片各 32 帧、RA_HIGH 同名 C 四片各 33 帧。QP 22、27、32、37。Cover37 与 Tree37 各 44/44，逐帧哈希全部通过。无补点，无新视频重编码，未测正式全帧。[来源](results/atg_e10_mixed/sir_d6_37/catalog.csv) · [原始点](results/atg_e10_mixed/sir_d6_37/ctc.csv) · [逐片曲线](results/atg_e10_mixed/sir_d6_37/bd.csv) · [按类别](results/atg_e10_mixed/sir_d6_37/bd_summary.csv) · [单 QP](results/atg_e10_mixed/sir_d6_37/qp.csv)
+
+|方法|范围|Y %|U %|V %|6∶1∶1 %|
+|---|---:|---:|---:|---:|---:|
+|Cover37|LB7|−2.64522|−2.63682|−2.63939|−2.64344|
+|Cover37|LBC|−2.37096|−2.35151|−2.36114|−2.36730|
+|Cover37|LBE|−3.01090|−3.01722|−3.01040|−3.01163|
+|Tree37|LB7|−2.64917|−2.64085|−2.64347|−2.64742|
+|Tree37|LBC|−2.37597|−2.35666|−2.36625|−2.37234|
+|Tree37|LBE|−3.01344|−3.01977|−3.01309|−3.01419|
+|Cover37|RAC|−1.85538|−1.84907|−1.83773|−1.85238|
+|Tree37|RAC|−1.86276|−1.85647|−1.84519|−1.85978|
+
 ## 2026-12-31 · SIR-D6-36　固定决策短窗
 
 重训练 Current 为统一参考。LB_HIGH C/E 七片各 32 帧，RA_HIGH 同名 C 四片各 33 帧，QP 22、27、32、37。Band、Shift 各 44/44，逐帧哈希通过。无补点、原图重编码或全帧结果。[身份](results/atg_e10_mixed/sir_d6_36/catalog.csv) · [逐点](results/atg_e10_mixed/sir_d6_36/ctc.csv) · [逐片](results/atg_e10_mixed/sir_d6_36/bd.csv) · [汇总](results/atg_e10_mixed/sir_d6_36/bd_summary.csv) · [逐 QP](results/atg_e10_mixed/sir_d6_36/qp.csv)
