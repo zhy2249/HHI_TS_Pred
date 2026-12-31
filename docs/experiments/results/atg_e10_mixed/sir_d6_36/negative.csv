@@ -1,0 +1,11 @@
+app,input,code,reason,frames,digest
+Band,Current,1,expected D6-36 signal,0,a0b52e4eb28bbcddc154ae29c28c5276c08c590af33428e9780d5420ab90694f
+Band,567,1,expected unique SIR-D6-36 identity,0,695207880be073ef940009c7268d9b32c657f18c4d9a703c9f03fb94c02e798a
+Band,Pool35,1,expected unique SIR-D6-36 identity,0,cb2b6c7cb6d0489aafdb72c571d0ee84e7dd7a177ec552998ca791b2635cd38e
+Band,Shift,1,expected unique SIR-D6-36 identity,0,e03ab86212ceda8b48bceea3963159b755b5d46030bbcd2543411f4f41c886a4
+Band,Unknown,1,expected unique SIR-D6-36 identity,0,11110534235922c0719465c62144a55d7989b7332c67c5400df22097444fbf04
+Shift,Current,1,expected D6-36 signal,0,c841a788045be61d827d93e090b4929cef26bd9352e917aa17c9b9cb5106dbf7
+Shift,567,1,expected unique SIR-D6-36 identity,0,979877536b064a6443286f7cc72bfef14e8dc45fd95ba69730562649ca8cec21
+Shift,Pool35,1,expected unique SIR-D6-36 identity,0,dbeabcba7423c4863c1586b32fdeb0a2b4029165374b12fb9bb893a7f5dd709b
+Shift,Band,1,expected unique SIR-D6-36 identity,0,4b8790ba551d4349904a29d0fcf2bfcb1189311e182b5190054ac40473c9026e
+Shift,Unknown,1,expected unique SIR-D6-36 identity,0,c6377ba08fa685328a4e17ba51da698d6b3cf003fb1e2eb52b9b9384c624baee

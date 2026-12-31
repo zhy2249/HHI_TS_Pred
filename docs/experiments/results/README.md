@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-31 · [SIR-D6-36　Band、Shift](atg_e10_mixed/sir_d6_36/README.md)
+
 - 2026-12-30 · [SIR-D6-35　Pool35、End35、Line35](atg_e10_mixed/sir_d6_35/README.md)
 
 - 2026-12-30 · [SIR-D6-34　Refit34、Radius34 和 Offset34](atg_e10_mixed/sir_d6_34/README.md)

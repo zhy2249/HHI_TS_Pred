@@ -1,0 +1,5 @@
+mode,part,points,equal,frames
+Band,BVI,2,2,49
+Band,CTC,6,6,195
+Shift,BVI,2,2,49
+Shift,CTC,6,6,195
