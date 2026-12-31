@@ -150,7 +150,11 @@ public:
   TCoeff minCoeff() const { return m_minCoeff; }
   TCoeff maxCoeff() const { return m_maxCoeff; }
 
-  unsigned sigCtxIdAbs(int scanPos, const TCoeff *coeff, const int state)
+  unsigned sigCtxIdAbs(int scanPos, const TCoeff *coeff, const int state
+#if JVET_BJUT_ATG_E101
+                       , uint16_t *spectral = nullptr
+#endif
+                       )
   {
     const uint32_t posY   = m_scan[scanPos].y;
     const uint32_t posX   = m_scan[scanPos].x;
@@ -206,6 +210,13 @@ public:
 
     m_tmplCpDiag = diag;
     m_tmplCpSum1 = sumAbs - numPos;
+#if JVET_BJUT_ATG_E101
+    if (spectral)
+    {
+      spectral[2] = uint16_t(sumAbs);
+      spectral[3] = uint16_t(numPos);
+    }
+#endif
     return m_sigFlagCtxSet[state & 3](ctxOfs);
   }
 

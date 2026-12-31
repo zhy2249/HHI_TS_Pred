@@ -79,6 +79,9 @@ void BinEncoderBase::uninit() { m_bitstream = nullptr; }
 
 void BinEncoderBase::start()
 {
+#if JVET_BJUT_ATG_E101
+  path.start();
+#endif
   m_low              = 0;
   m_range            = 510;
   m_bufferedByte     = 0xff;
@@ -334,13 +337,22 @@ template<class BinProbModel> void TBinEncoder<BinProbModel>::encodeBin(unsigned 
 {
   BinCounter::addCtx(ctxId);
   BinProbModel &probModel = m_ctx[ctxId];
-  uint32_t      lpsRange  = probModel.getLPS(m_range);
+  const unsigned raw=probModel.state_est();
+#if JVET_BJUT_ATG_E101
+  const unsigned row=path.mode ? path.request(ctxId,raw,probModel) : raw;
+  uint32_t lpsRange=path.mode ? (1+((m_range*std::min(row,511u-row))>>9)) : probModel.getLPS(m_range);
+#else
+  const unsigned row=raw;
+  uint32_t lpsRange=probModel.getLPS(m_range);
+#endif
+  const unsigned majority=row>>8;
+
 
   DTRACE(g_trace_ctx, D_CABAC, "%d %d %d  [%d:%d]  %2d(MPS=%d)    -  %d\n", DTRACE_GET_COUNTER(g_trace_ctx, D_CABAC),
-         ctxId, m_range, m_range - lpsRange, lpsRange, (unsigned int)(probModel.state()), bin == probModel.mps(), bin);
+         ctxId, m_range, m_range - lpsRange, lpsRange, (unsigned int)(probModel.state()), bin == majority, bin);
 
   m_range -= lpsRange;
-  if (bin != probModel.mps())
+  if (bin != majority)
   {
     int numBits = probModel.getRenormBitsLPS(lpsRange);
     m_bitsLeft -= numBits;
@@ -366,6 +378,9 @@ template<class BinProbModel> void TBinEncoder<BinProbModel>::encodeBin(unsigned 
       }
     }
   }
+#if JVET_BJUT_ATG_E101
+  if(path.mode)path.advance(ctxId,raw,row,bin);
+#endif
   probModel.update(bin);
   BinEncoderBase::m_binStore.addBin(bin, ctxId);
   m_binBuffer.addBin(bin, ctxId);

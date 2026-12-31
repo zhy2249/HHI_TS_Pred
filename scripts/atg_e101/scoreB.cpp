@@ -1,0 +1,199 @@
+#include "trace.h"
+#include "E101/Evidence.h"
+#include "E101/Transfer.h"
+#include <algorithm>
+#include <map>
+#include <random>
+#include <tuple>
+#include <omp.h>
+using U=uint8_t;
+constexpr int W=6,K=64,D=44,MAX=32,B=D;
+constexpr double tick=1./64;
+constexpr double ridge=10*tick*tick;
+using Cell=array<int,K>;
+struct Price{double low,odds;};
+Price prices[1][512][193];
+unsigned forecast(int policy,int r,int d){
+ int step=std::clamp(d,-96,96);
+ return e101::move(e101::move(r,step,17),step,17);
+}
+void init(){
+ for(int a=0;a<1;a++)for(int r=0;r<512;r++)for(int s=-96;s<=96;s++){
+    double p=(forecast(a,r,s)+.5)/512;
+    prices[a][r][s+96]={-log1p(-p),log1p(-p)-log(p)};
+ }
+}
+struct Record{e101::Input x;uint16_t y;};
+struct Test{int f=0,t=0;};
+struct Block{array<Test,W> cut;array<int,K> T{};};
+struct Sample{
+   int r;double truth,wish;
+   U bin[MAX],at[MAX];
+
+};
+struct Axis{
+   int f;vector<int> cut;
+   vector<U> levels;
+};
+struct Stat{double g=0,h=0;};
+struct Compact{double a,b;int j;};
+struct Learner{
+   int g;int depth;
+   vector<Block> track;
+   vector<Record> raw;
+   vector<Sample> obs;
+   vector<Axis> axes;
+   vector<int> order;
+   void load(const string&root,int group){
+     g=group;string name=to_string(g);
+     raw=readall<Record>(root+"/fit/"+name+".u16");
+     auto q=readall<float>(root+"/dictionary/"+name+".f32");verify(q.size()==raw.size(),"teacher only on training");
+     obs.resize(raw.size());order.resize(raw.size());iota(order.begin(),order.end(),0);
+     mt19937 rng(1007+g);shuffle(order.begin(),order.end(),rng);
+     order.resize(min(size_t(98000),raw.size()));
+     for(size_t j=0;j<raw.size();j++){
+       auto&u=obs[j];u.r=raw[j].x[1];u.truth=raw[j].y;u.wish=.89*q[j]+.11*u.truth;
+     }
+     ifstream src(root+"/dictionary/"+name+".tests");map<int,vector<int>> cuts;int k,t;
+     while(src>>k>>t)cuts[k].push_back(t);
+     for(auto &kv:cuts){
+       Axis a;a.f=kv.first;a.cut=kv.second;sort(a.cut.begin(),a.cut.end());
+       for(auto j:order)a.levels.push_back(U(lower_bound(a.cut.begin(),a.cut.end(),raw[j].x[a.f])-a.cut.begin()));
+       axes.push_back(move(a));
+     }
+     verify(axes.size()>=W,"candidate count");
+   }
+   void generate(int n){
+     depth=n;track.resize(depth);
+     vector<double> energy;
+     for(auto&u:obs)energy.push_back(log((u.r+.5)/(511.5-u.r)));
+     vector<Compact> part(order.size());
+     for(int r=0;r<depth;r++){
+        auto &z=track[r];
+        for(size_t j=0;j<part.size();j++){
+           int i=order[j];double p=1/(1+exp(-energy[i]));
+           part[j]={obs[i].wish-p,p*(1-p),0};
+        }
+        // In one address the test bits are independent of previous responses.
+        for(int b=0;b<W;b++){
+          const int groups=1<<b;Stat total[K]{};
+          for(auto a:part){auto &v=total[a.j];v.g+=a.a;v.h+=a.b;}
+          double best=-1;int axis=-1,cut=-1;
+          for(size_t h=0;h<axes.size();h++){
+             auto &v=axes[h];
+             int levels=int(v.cut.size());verify(levels<=16,"candidate bound");
+             Stat bin[17][K/2]{};
+             for(size_t j=0;j<part.size();j++){
+                auto a=part[j];auto &p=bin[v.levels[j]][a.j];p.g+=a.a;p.h+=a.b;
+             }
+             Stat left[K]{};
+             for(int l=0;l<levels;l++){
+               double profit=0;
+               for(int i=0;i<groups;i++){
+                  auto &p=left[i];p.g+=bin[l][i].g;p.h+=bin[l][i].h;
+                  if(total[i].h<=0)continue;
+                  double w=p.h/total[i].h;
+                  double resid=p.g-w*total[i].g;
+                  profit+=resid*resid/(p.h*(1-w)+3.);
+               }
+               if(profit>best){axis=int(h);cut=l;best=profit;}
+             }
+          }
+          verify(axis>=0,"test");z.cut[b]={axes[axis].f,axes[axis].cut[cut]};
+          for(size_t j=0;j<part.size();j++)part[j].j+=int(axes[axis].levels[j]<=cut)<<b;
+        }
+        Stat total[K]{};
+        for(size_t j=0;j<raw.size();j++){
+          auto &u=obs[j];int addr=0;
+          for(int k=0;k<W;k++){auto t=z.cut[k];addr+=int(raw[j].x[t.f]<=t.t)<<k;}
+          u.bin[r]=U(addr);
+          double p=1/(1+exp(-energy[j]));
+          total[addr].g+=u.wish-p;total[addr].h+=p*(1-p);
+        }
+        for(int k=0;k<K;k++){
+          auto &v=total[k];z.T[k]=clamp(int(round(.53*v.g/((v.h+9)*tick))),-B,B);
+        }
+        for(size_t j=0;j<raw.size();j++)energy[j]+=tick*z.T[obs[j].bin[r]];
+     }
+     raw.clear();raw.shrink_to_fit();axes.clear();axes.shrink_to_fit();
+   }
+   void exclude(bool noError,bool reduced=false){
+     axes.erase(remove_if(axes.begin(),axes.end(),[&](const Axis&v){
+        int f=v.f;
+        if(noError&&112<=f&&f<128)return true;
+        if(reduced){
+          if((f>=100&&f<=111)||(f>=204&&f<=207)||f==228||f==159||f==166||f==172)return true;
+        }
+        return false;
+     }),axes.end());
+   }
+   double loss(int model,const vector<int>&score){
+     double sum=0;
+     for(size_t j=0;j<obs.size();j++){
+       auto&x=obs[j];auto q=prices[model][x.r][clamp(score[j],-96,96)+96];
+       sum+=q.low+x.wish*q.odds;
+     }
+     return sum;
+   }
+   void fit(const string&out,int model,int n,int passes){
+     fs::create_directories(out);
+     auto b=track;
+     vector<int> score(obs.size());
+     double plain=loss(model,score);
+     for(size_t j=0;j<obs.size();j++)for(int i=0;i<n;i++)score[j]+=b[i].T[obs[j].bin[i]];
+     auto objective=[&](){
+       double p=loss(model,score);
+       for(int i=0;i<n;i++)for(int x:b[i].T)p+=ridge*x*x;
+       return p;
+     };
+     ofstream log(out+"/"+to_string(g)+".csv");log<<setprecision(15);
+     log<<"g,epoch,test,cost_delta,zero_cells\n";
+     for(int epoch=0;epoch<passes;epoch++){
+       double start=objective(),delta=0;
+       for(int j=n-1;j>=0;j--){
+         int i=(epoch%2==0?j:n-1-j);auto&z=b[i];
+         double cost[K][2*D+1]{};
+         for(auto&k:cost)for(int d=-D;d<=D;d++)k[d+D]=ridge*d*d;
+         for(size_t p=0;p<obs.size();p++){
+            auto&x=obs[p];int id=x.bin[i];int u=score[p]-z.T[id];auto &c=cost[id];auto&a=prices[model][x.r];
+            if(u>=-96+D&&u<=96-D){
+               auto*src=a+u+96-D;
+               for(int d=0;d<2*D+1;d++)c[d]+=src[d].low+x.wish*src[d].odds;
+            }else{
+               for(int d=-D;d<=D;d++){auto h=a[clamp(u+d,-96,96)+96];c[d+D]+=h.low+x.wish*h.odds;}
+            }
+         }
+         double dif=0;Cell adj;int zeros=0;
+         for(int k=0;k<K;k++){
+            auto&c=cost[k];int d=z.T[k];
+            for(int y=-D;y<=D;y++)if(c[y+D]+1e-9<c[d+D])d=y;
+            dif+=c[d+D]-c[z.T[k]+D];adj[k]=d-z.T[k];z.T[k]=d;zeros+=d==0;
+         }
+         verify(dif<=1.e-7,"strict coordinate descent");
+         for(size_t p=0;p<obs.size();p++)score[p]+=adj[obs[p].bin[i]];
+         delta+=dif;log<<g<<','<<epoch<<','<<i<<','<<dif<<','<<zeros<<'\n';
+       }
+       verify(abs(objective()-start-delta)<.0003,"objective balance");
+     }
+     ofstream f(out+"/"+to_string(g)+".code");f<<3<<' '<<n<<'\n';
+     for(int i=0;i<n;i++){
+         for(auto a:b[i].cut)f<<a.f<<' '<<a.t<<' ';
+         f<<'\n';for(auto x:b[i].T)f<<x<<' ';f<<'\n';
+     }
+     ofstream v(out+"/"+to_string(g)+".value");v<<setprecision(17)<<g<<' '<<obs.size()<<' '<<n<<' '<<loss(model,score)<<' '<<plain<<'\n';
+   }
+};
+
+
+int main(int argc,char**argv){
+ verify(argc==3,"root output");init();string root=argv[1],dir=root+"/"+argv[2];
+ const int order[20]={12,13,10,0,1,2,6,7,9,16,4,5,15,14,19,3,17,18,11,8};
+ #pragma omp parallel for schedule(dynamic)
+ for(int i=0;i<20;i++){
+    int g=order[i];Learner x;x.load(root,g);x.exclude(true);
+    x.generate(32);
+    for(int k:{1,3,6,12,20,32})x.fit(dir+"/menu/"+to_string(k),0,k,2);
+    #pragma omp critical
+    cout<<g<<" fitted"<<endl;
+ }
+}

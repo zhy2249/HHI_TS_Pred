@@ -1,0 +1,16 @@
+#pragma once
+#include "CommonLib/CommonDef.h"
+#include "Model.h"
+#include <cstdlib>
+#include <cstring>
+namespace e101 {
+constexpr unsigned limit=JVET_BJUT_ATG_E101;
+inline unsigned code(unsigned m){return m==1 && limit ? modelId:0;}
+inline unsigned fromCode(unsigned w){return w==modelId && limit ? 1u:0u;}
+inline int encoderMode(){
+  for(const char *k:{"HHI_ATG_E81","HHI_ATG_E82","HHI_ATG_E83","HHI_ATG_E84","HHI_ATG_E85","HHI_ATG_E9","HHI_ATG_E10"})
+     if(std::getenv(k))return -1;
+  const auto *x=std::getenv("HHI_ATG_E101");
+  return !x?int(limit):!std::strcmp(x,"0")?0:limit&&!std::strcmp(x,"1")?1:-1;
+}
+}

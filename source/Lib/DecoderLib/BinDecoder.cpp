@@ -210,6 +210,9 @@ void BinDecoderBase::uninit() { m_bitstream = nullptr; }
 
 void BinDecoderBase::start()
 {
+#if JVET_BJUT_ATG_E101
+  path.start();
+#endif
   CHECK(m_bitstream->getNumBitsUntilByteAligned(), "Bitstream is not byte aligned.");
 #if RExt__DECODER_DEBUG_BIT_STATISTICS
   CodingStatistics::UpdateCABACStat(STATS__CABAC_INITIALISATION, 512, 510, 0);
@@ -444,8 +447,17 @@ template<class BinProbModel> TBinDecoder<BinProbModel>::TBinDecoder()
 template<class BinProbModel> unsigned TBinDecoder<BinProbModel>::decodeBin(unsigned ctxId)
 {
   BinProbModel &probModel = m_ctx[ctxId];
-  unsigned      bin       = probModel.mps();
-  uint32_t      lpsRange  = probModel.getLPS(m_range);
+  const unsigned raw=probModel.state_est();
+#if JVET_BJUT_ATG_E101
+  const unsigned row=path.mode ? path.request(ctxId,raw,probModel) : raw;
+  uint32_t lpsRange=path.mode ? (1+((m_range*std::min(row,511u-row))>>9)) : probModel.getLPS(m_range);
+#else
+  const unsigned row=raw;
+  uint32_t lpsRange=probModel.getLPS(m_range);
+#endif
+  const unsigned majority=row>>8;
+  unsigned bin=majority;
+
 
   DTRACE(g_trace_ctx, D_CABAC, "%d %d %d  [%d:%d]  %2d(MPS=%d)  ", DTRACE_GET_COUNTER(g_trace_ctx, D_CABAC), ctxId,
          m_range, m_range - lpsRange, lpsRange, (unsigned int)(probModel.state()),
@@ -494,6 +506,9 @@ template<class BinProbModel> unsigned TBinDecoder<BinProbModel>::decodeBin(unsig
   CabacRetrain::dumpBin(bin, ctxId);
 #endif
   if (tsAudit) { tsAudit->bin(ctxId,bin,probModel.estFracBits(bin)); }
+#if JVET_BJUT_ATG_E101
+  if(path.mode)path.advance(ctxId,raw,row,bin);
+#endif
   probModel.update(bin);
   m_binBuffer.addBin(bin, ctxId);
 
