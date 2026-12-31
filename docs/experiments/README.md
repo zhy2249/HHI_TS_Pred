@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-31 · [SIR-D6-40　从候选后继状态推导概率与写回](atg_e10_mixed/sir_d6_40.md) · [记录](results/atg_e10_mixed/sir_d6_40/README.md)
+
 - 2026-12-31 · [SIR-D6-39　预测语法与系数历史的条件贡献](atg_e10_mixed/sir_d6_39.md) · [记录](results/atg_e10_mixed/sir_d6_39/README.md)
 
 - 2026-12-31 · [SIR-D6-38　条件概率互补与记忆分解](atg_e10_mixed/sir_d6_38.md) · [记录](results/atg_e10_mixed/sir_d6_38/README.md)

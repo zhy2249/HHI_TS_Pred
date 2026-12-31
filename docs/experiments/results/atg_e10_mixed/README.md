@@ -1,5 +1,7 @@
 # E10-M1　结果与来源
 
+2026-12-31 · [SIR-D6-40　BVI 后继状态与整数权值](sir_d6_40/README.md)
+
 2026-12-31 · [SIR-D6-39　BVI 语法与系数路径离线验证](sir_d6_39/README.md)
 
 2026-12-31 · [SIR-D6-38　BVI 配对历史与整数载荷](sir_d6_38/README.md)
