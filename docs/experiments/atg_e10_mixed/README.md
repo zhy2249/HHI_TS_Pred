@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-31 · [SIR-D6-55　邻域等价类与共享幅值读出](sir_d6_55.md) · [数据](../results/atg_e10_mixed/sir_d6_55/README.md)
+
 2026-12-31 · [SIR-D6-54　共享输入对未来概率的影响](sir_d6_54.md) · [数据](../results/atg_e10_mixed/sir_d6_54/README.md)
 
 2026-12-31 · [SIR-D6-53　有限位宽与独立历史方向](sir_d6_53.md) · [数据](../results/atg_e10_mixed/sir_d6_53/README.md)

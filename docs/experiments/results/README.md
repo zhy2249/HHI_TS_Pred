@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-31 · [SIR-D6-55　系数排列、距离与整数共享](atg_e10_mixed/sir_d6_55/README.md)
+
 - 2026-12-31 · [SIR-D6-54　后继概率与矩阵求解](atg_e10_mixed/sir_d6_54/README.md)
 
 - 2026-12-31 · [SIR-D6-53　有限位宽与条件恢复](atg_e10_mixed/sir_d6_53/README.md)
