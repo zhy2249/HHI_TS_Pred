@@ -114,9 +114,17 @@ int getProcStatusValue(const char *key)
 // ====================================================================================================================
 
 #include "CommonLib/TsFixedPrediction.h"
+#include "CommonLib/AtgPathConfig.h"
 int main(int argc, char *argv[])
 {
   TsFixedPrediction::announce();
+  const int pathMode = AtgPath::encoderMode();
+  if (pathMode < 0 || (pathMode && !JVET_BJUT_ATG_E81))
+  {
+    fprintf(stderr, "Invalid HHI_ATG_E81 setting or E8.1 support disabled at build time.\n");
+    return 2;
+  }
+  fprintf(stdout, "ATG E8.1 encoder compiled=%d mode=%d\n", int(JVET_BJUT_ATG_E81), pathMode);
   // print information
   fprintf(stdout, "\n");
   fprintf(stdout, "NextSoftware2: Encoder Version %s ", NX2_VERSION);

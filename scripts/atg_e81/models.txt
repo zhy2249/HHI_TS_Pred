@@ -1,0 +1,5 @@
+# 13 fit traces only. Two BQMall windows for selection. No holdout results.
+reuse BDSPTXJ 1 1 3
+free BSPTX 0 1 3
+tail BDXJ 1 1 2
+plain BD 1 1 2

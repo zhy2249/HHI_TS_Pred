@@ -34,6 +34,9 @@
 #include "BinEncoder.h"
 
 #include "CommonLib/Rom.h"
+#if JVET_BJUT_ATG_E81
+#include "CommonLib/AtgE4.h"
+#endif
 #include "CommonLib/dtrace_next.h"
 
 BinCounter::BinCounter()
@@ -79,6 +82,9 @@ void BinEncoderBase::uninit() { m_bitstream = nullptr; }
 
 void BinEncoderBase::start()
 {
+#if JVET_BJUT_ATG_E81
+  path.start();
+#endif
   m_low              = 0;
   m_range            = 510;
   m_bufferedByte     = 0xff;
@@ -117,6 +123,9 @@ void BinEncoderBase::finish()
 
 void BinEncoderBase::restart()
 {
+#if JVET_BJUT_ATG_E81
+  path.start();
+#endif
   m_low              = 0;
   m_range            = 510;
   m_bufferedByte     = 0xff;
@@ -141,6 +150,9 @@ void BinEncoderBase::resetBits()
 
 void BinEncoderBase::encodeBinEP(unsigned bin)
 {
+#if JVET_BJUT_ATG_E81
+  if (path.mode >= 2) path.ep(bin, 1);
+#endif
   DTRACE(g_trace_ctx, D_CABAC, "%d  %d  EP=%d \n", DTRACE_GET_COUNTER(g_trace_ctx, D_CABAC), m_range, bin);
 
   BinCounter::addEP();
@@ -158,6 +170,9 @@ void BinEncoderBase::encodeBinEP(unsigned bin)
 
 void BinEncoderBase::encodeBinsEP(unsigned bins, unsigned numBins)
 {
+#if JVET_BJUT_ATG_E81
+  if (path.mode >= 2) path.ep(bins, numBins);
+#endif
   for (int i = 0; i < numBins; i++)
   {
     DTRACE(g_trace_ctx, D_CABAC, "%d  %d  EP=%d \n", DTRACE_GET_COUNTER(g_trace_ctx, D_CABAC), m_range,
@@ -233,6 +248,9 @@ void BinEncoderBase::encodeRemAbsEP(unsigned bins, unsigned goRicePar, unsigned 
 void BinEncoderBase::encodeBinTrm(unsigned bin)
 {
   BinCounter::addTrm();
+#if JVET_BJUT_ATG_E81
+  if (path.mode == 4 && !bin) path.mix.terminationZero();
+#endif
   m_range -= 2;
   if (bin)
   {
@@ -257,7 +275,13 @@ void BinEncoderBase::encodeBinTrm(unsigned bin)
   }
 }
 
-void BinEncoderBase::align() { m_range = 256; }
+void BinEncoderBase::align()
+{
+#if JVET_BJUT_ATG_E81
+  if (path.mode == 4) path.mix.align();
+#endif
+  m_range = 256;
+}
 
 void BinEncoderBase::encodeAlignedBinsEP(unsigned bins, unsigned numBins)
 {
@@ -334,13 +358,29 @@ template<class BinProbModel> void TBinEncoder<BinProbModel>::encodeBin(unsigned 
 {
   BinCounter::addCtx(ctxId);
   BinProbModel &probModel = m_ctx[ctxId];
+#if JVET_BJUT_ATG_E81
+  const unsigned base = probModel.state_est();
+  const unsigned used = path.mode ? path.row(ctxId, base, m_range) : base;
+  uint32_t lpsRange = AtgE4::lps(m_range, used);
+#else
   uint32_t      lpsRange  = probModel.getLPS(m_range);
+#endif
 
+#if JVET_BJUT_ATG_E81 && ENABLE_TRACING
+  DTRACE(g_trace_ctx, D_CABAC, "%d %d %d [%d:%d] base=%d row=%d (MPS=%d) - %d\n",
+         DTRACE_GET_COUNTER(g_trace_ctx, D_CABAC), ctxId, m_range, m_range - lpsRange, lpsRange, base, used,
+         bin == (used >> 8), bin);
+#else
   DTRACE(g_trace_ctx, D_CABAC, "%d %d %d  [%d:%d]  %2d(MPS=%d)    -  %d\n", DTRACE_GET_COUNTER(g_trace_ctx, D_CABAC),
          ctxId, m_range, m_range - lpsRange, lpsRange, (unsigned int)(probModel.state()), bin == probModel.mps(), bin);
+#endif
 
   m_range -= lpsRange;
+#if JVET_BJUT_ATG_E81
+  if (bin != (used >> 8))
+#else
   if (bin != probModel.mps())
+#endif
   {
     int numBits = probModel.getRenormBitsLPS(lpsRange);
     m_bitsLeft -= numBits;
@@ -366,6 +406,9 @@ template<class BinProbModel> void TBinEncoder<BinProbModel>::encodeBin(unsigned 
       }
     }
   }
+#if JVET_BJUT_ATG_E81
+  if (path.mode) path.push(ctxId, base, bin);
+#endif
   probModel.update(bin);
   BinEncoderBase::m_binStore.addBin(bin, ctxId);
   m_binBuffer.addBin(bin, ctxId);

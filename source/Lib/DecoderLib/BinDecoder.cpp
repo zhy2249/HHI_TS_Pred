@@ -37,6 +37,12 @@
 
 #include "BinDecoder.h"
 #include "CommonLib/Rom.h"
+#if JVET_BJUT_ATG_E81
+#include "CommonLib/AtgE4.h"
+#if JVET_BJUT_ATG_E82
+#include "CommonLib/Atg82.h"
+#endif
+#endif
 #if RExt__DECODER_DEBUG_BIT_STATISTICS
 #include "CommonLib/CodingStatistics.h"
 #endif
@@ -210,6 +216,9 @@ void BinDecoderBase::uninit() { m_bitstream = nullptr; }
 
 void BinDecoderBase::start()
 {
+#if JVET_BJUT_ATG_E81
+  path.start();
+#endif
   CHECK(m_bitstream->getNumBitsUntilByteAligned(), "Bitstream is not byte aligned.");
 #if RExt__DECODER_DEBUG_BIT_STATISTICS
   CodingStatistics::UpdateCABACStat(STATS__CABAC_INITIALISATION, 512, 510, 0);
@@ -258,6 +267,9 @@ unsigned BinDecoderBase::decodeBinEP()
 #endif
   DTRACE(g_trace_ctx, D_CABAC, "%d  %d  EP=%d \n", DTRACE_GET_COUNTER(g_trace_ctx, D_CABAC), m_range, bin);
   if (tsAudit) { tsAudit->ep(bin,1); }
+#if JVET_BJUT_ATG_E81
+  if (path.mode >= 2) path.ep(bin,1);
+#endif
   return bin;
 }
 
@@ -271,6 +283,9 @@ unsigned BinDecoderBase::decodeBinsEP(unsigned numBins)
   {
     const unsigned value=decodeAlignedBinsEP(numBins);
     if (tsAudit) { tsAudit->ep(value,numBins); }
+#if JVET_BJUT_ATG_E81
+    if (path.mode >= 2) path.ep(value,numBins);
+#endif
     return value;
   }
   unsigned remBins = numBins;
@@ -320,6 +335,9 @@ unsigned BinDecoderBase::decodeBinsEP(unsigned numBins)
   }
 #endif
   if (tsAudit) { tsAudit->ep(bins,numBins); }
+#if JVET_BJUT_ATG_E81
+  if (path.mode >= 2) path.ep(bins,numBins);
+#endif
   return bins;
 }
 
@@ -369,6 +387,9 @@ unsigned BinDecoderBase::decodeBinTrm()
 #if RExt__DECODER_DEBUG_BIT_STATISTICS
     CodingStatistics::UpdateCABACStat(STATS__CABAC_TRM_BITS, m_range + 2, m_range, 0);
 #endif
+#if JVET_BJUT_ATG_E81
+    if (path.mode == 4) path.mix.terminationZero();
+#endif
     if (m_range < 256)
     {
       m_range += m_range;
@@ -385,6 +406,9 @@ unsigned BinDecoderBase::decodeBinTrm()
 
 void BinDecoderBase::align()
 {
+#if JVET_BJUT_ATG_E81
+  if (path.mode == 4) path.mix.align();
+#endif
 #if RExt__DECODER_DEBUG_BIT_STATISTICS
   CodingStatistics::UpdateCABACStat(STATS__CABAC_EP_BIT_ALIGNMENT, m_range, 256, 0);
 #endif
@@ -441,15 +465,68 @@ template<class BinProbModel> TBinDecoder<BinProbModel>::TBinDecoder()
   , m_ctx(static_cast<CtxStore<BinProbModel> &>(*this))
 {}
 
+#if JVET_BJUT_ATG_E82
+#if defined(__GNUC__)
+__attribute__((noinline,cold))
+#endif
+static void recordPathAudit(TsAudit::Native *a, unsigned c, unsigned x, unsigned price)
+{
+  a->bin(c,x,price);
+}
+#endif
 template<class BinProbModel> unsigned TBinDecoder<BinProbModel>::decodeBin(unsigned ctxId)
 {
   BinProbModel &probModel = m_ctx[ctxId];
+#if JVET_BJUT_ATG_E82
+  // Implementation selected once per substream. Neither coding syntax nor SPS changes.
+  if (usePath82)
+  {
+    const unsigned q = probModel.state_est();
+    const unsigned g = Atg82::families[ctxId];
+    const unsigned used = Atg82::row(path,ctxId,q,g);
+    const unsigned lps = AtgE4::lps(m_range,used);
+    const unsigned upper = m_range - lps;
+    const unsigned split = upper << 7;
+    const unsigned pick = m_value >= split;
+    const unsigned y = (used >> 8) ^ pick;
+    // pick is exactly 0 or 1. Select both interval and shift with the same mask.
+    const unsigned mask = 0u-pick;
+    const unsigned mpsBits = upper < 256;
+    const int shift = (probModel.getRenormBitsLPS(lps) & mask) | (mpsBits & ~mask);
+    m_range = (upper ^ ((upper ^ lps)&mask)) << shift;
+    m_value = (m_value - (split&mask)) << shift;
+    m_bitsNeeded += shift;
+    if (m_bitsNeeded >= 0)
+    {
+      m_value += m_bitstream->readByte() << m_bitsNeeded;
+      m_bitsNeeded -= 8;
+    }
+    if (tsAudit) { recordPathAudit(tsAudit,ctxId,y,probModel.estFracBits(y)); }
+    Atg82::push(path,ctxId,q,y,g);
+    probModel.updatePath(y);
+    m_binBuffer.addBin(y,ctxId);
+    return y;
+  }
+#endif
+#if JVET_BJUT_ATG_E81
+  const unsigned base = probModel.state_est();
+  const unsigned used = path.mode ? path.row(ctxId, base, m_range) : base;
+  uint32_t lpsRange = AtgE4::lps(m_range, used);
+  unsigned bin = used >> 8;
+#else
   unsigned      bin       = probModel.mps();
   uint32_t      lpsRange  = probModel.getLPS(m_range);
+#endif
 
+#if JVET_BJUT_ATG_E81 && ENABLE_TRACING
+  DTRACE(g_trace_ctx, D_CABAC, "%d %d %d [%d:%d] base=%d row=%d (MPS=%d) ",
+         DTRACE_GET_COUNTER(g_trace_ctx, D_CABAC), ctxId, m_range, m_range - lpsRange, lpsRange, base, used,
+         m_value < ((m_range - lpsRange) << 7));
+#else
   DTRACE(g_trace_ctx, D_CABAC, "%d %d %d  [%d:%d]  %2d(MPS=%d)  ", DTRACE_GET_COUNTER(g_trace_ctx, D_CABAC), ctxId,
          m_range, m_range - lpsRange, lpsRange, (unsigned int)(probModel.state()),
          m_value < ((m_range - lpsRange) << 7));
+#endif
 
   m_range -= lpsRange;
   uint32_t scaledRange = m_range << 7;
@@ -494,6 +571,9 @@ template<class BinProbModel> unsigned TBinDecoder<BinProbModel>::decodeBin(unsig
   CabacRetrain::dumpBin(bin, ctxId);
 #endif
   if (tsAudit) { tsAudit->bin(ctxId,bin,probModel.estFracBits(bin)); }
+#if JVET_BJUT_ATG_E81
+  if (path.mode) path.push(ctxId, base, bin);
+#endif
   probModel.update(bin);
   m_binBuffer.addBin(bin, ctxId);
 

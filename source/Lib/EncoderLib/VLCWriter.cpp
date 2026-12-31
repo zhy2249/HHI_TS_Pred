@@ -37,6 +37,7 @@
  */
 
 #include "VLCWriter.h"
+#include "CommonLib/AtgPathConfig.h"
 #include "SEIwrite.h"
 
 #include "CommonLib/CommonDef.h"
@@ -1677,6 +1678,9 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
 
   sps_extension_flags[SPS_EXT__REXT] = pcSPS->m_spsRangeExtension.settingsDifferFromDefaults();
 
+#if JVET_BJUT_ATG_E81
+  sps_extension_flags[7] = pcSPS->m_atgPathMode != 0;
+#endif
   // Other SPS extension flags checked here.
 
   for (int i = 0; i < NUM_SPS_EXTENSION_FLAGS; i++)
@@ -1708,6 +1712,14 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
     {
       if (sps_extension_flags[i])
       {
+#if JVET_BJUT_ATG_E81
+        if (i == 7)
+        {
+          CHECK(!AtgPath::code(pcSPS->m_atgPathMode), "invalid ATG path model");
+          xWriteCode(AtgPath::code(pcSPS->m_atgPathMode), 16, "atg_path_identity");
+          continue;
+        }
+#endif
         switch (SPSExtensionFlagIndex(i))
         {
         case SPS_EXT__REXT:

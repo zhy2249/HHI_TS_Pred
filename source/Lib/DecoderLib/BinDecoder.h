@@ -38,6 +38,13 @@
 #pragma once
 
 #include "CommonLib/Contexts.h"
+#if JVET_BJUT_ATG_E81
+#include "CommonLib/AtgPath.h"
+#include "CommonLib/AtgPathConfig.h"
+#if JVET_BJUT_ATG_E82 && (ENABLE_CABAC_DUMP || ENABLE_TRACING || RExt__DECODER_DEBUG_BIT_STATISTICS)
+#error "E8.2 release specialization excludes CABAC dump, tracing and bit statistics. Build with E8.2=0 for those."
+#endif
+#endif
 #include "CommonLib/BitStream.h"
 #include "tsaudit/BinTrace.h"
 
@@ -54,6 +61,23 @@ public:
   ~BinDecoderBase() {}
 
 public:
+#if JVET_BJUT_ATG_E81
+  AtgPath::State path;
+#if JVET_BJUT_ATG_E82
+  bool usePath82 = false;
+#endif
+  void setPathMode(unsigned mode)
+  {
+    CHECK(mode > 4 || (mode && Ctx::NumberOfContexts != 1362), "Incompatible ATG context layout");
+#if JVET_BJUT_ATG_E82
+    const int version = AtgPath::decoderVersion();
+    CHECK(version < 0, "Invalid E8.2 decoder implementation");
+    usePath82 = mode == 3 && version == 1;
+#endif
+    path.mode = mode;
+    path.start();
+  }
+#endif
   void init(InputBitstream *bitstream);
   void uninit();
   void start();
