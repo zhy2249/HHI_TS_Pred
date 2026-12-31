@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E11 · 新增节码的开销</title><style>
+:root{color-scheme:light;--text:#132f46;--muted:#486477;--sea:#01695e;--rust:#94410d;--line:#d3e0e6}*{box-sizing:border-box}body{margin:0 auto;padding:24px max(4vw,14px);max-width:1220px;font:16px/1.6 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--text);background:#f6f9fa}header{border-top:4px solid var(--sea);padding:20px 0 15px}h1,h2,p{margin:5px 0}h1{font-size:clamp(22px,4vw,34px)}h2{font-size:20px}span,small,p{color:var(--muted)}header small{font-weight:bold;letter-spacing:.06em;color:var(--sea)}section{border:1px solid var(--line);border-radius:12px;background:white;padding:clamp(12px,2vw,25px);margin-top:16px}nav{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}button,select,input{accent-color:var(--sea);font:inherit;cursor:pointer}button,select{border:1px solid #93aab4;background:white;color:var(--text);border-radius:7px;padding:6px 12px}button[aria-pressed=true]{color:white;background:var(--text)}button:hover,select:hover{border-color:var(--sea)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #12a893}input{min-width:180px;vertical-align:middle}output{font-weight:700;color:var(--sea)}.ok{color:var(--sea);font-weight:700}.warn{color:var(--rust);font-weight:600}.quiet{color:var(--muted)}.scroller{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 8px;border-bottom:1px solid #e4ecef}th:first-child,td:first-child{text-align:left}th{background:#eff5f6}td:first-child{font-weight:600}table tr:hover td{background:#f1f7fa}svg{display:block;width:100%;height:auto;min-width:590px}svg text{fill:var(--text);font:13px system-ui,sans-serif}.callout{background:#ecf6f3;border-left:3px solid var(--sea);padding:11px 15px;margin:16px 0;color:var(--text);font-size:15px}footer{margin:22px 0;color:var(--muted);font-size:14px}
+</style></head><body>
+<header><small>E11　/　LB_HIGH　/　C 和 E 七片，各 32 帧</small><h1>多省 0.1% 码率，需要多少额外解码时间？</h1><p>相同四点直接积分。切换已采用的基准，再看新增收益能否支付新增时间。数值为短窗研究，未开展正式全帧测试。</p></header>
+<section><h2>选择原有方法</h2><nav id="baselines"><button data-base="K2">E10.4 K2</button><button data-base="W1">E10.2 W1</button><button data-base="M4">E10.4 M4</button></nav>
+<p id="summary"></p><nav><label>每新增 1% 节码允许增加的解码时间 <input type="range" min="0" max="8" step="0.01" id="threshold" value="2.5"></label><output id="num"></output><button id="reset">采用原有效率</button><button id="max">查看 8 倍极限</button></nav>
+<div class="callout" aria-live="polite" id="line"></div><div class="scroller"><svg viewBox="0 0 900 320" id="plot" role="img" aria-label="新增节码与解码时间差的散点图"></svg></div>
+<div class="scroller"><table><thead><tr><th>方法</th><th>对 Current 节码</th><th>新增节码</th><th>时间变化</th><th>允许增加</th><th>实际比值</th><th>两轮均符合</th><th>判定</th></tr></thead><tbody id="list"></tbody></table></div>
+<p><small>横坐标向右表示更省码，纵坐标向上表示更费时。竖线连接正反两轮的时间差。绿线是选定预算，虚线是 8 倍极限。没有新增节码的选项可能更快，需作为另一种取舍。</small></p></section>
+<section><nav><h2>相对 Current 的逐点时间</h2><label>候选 <select id="version"><option>B2</option><option>F4</option><option selected>F5</option><option>V2</option><option>V3</option><option>V4</option></select></label></nav>
+<div id="pointnote"></div><div class="scroller"><table><thead><tr><th>片名</th><th>QP22</th><th>QP27</th><th>QP32</th><th>QP37</th></tr></thead><tbody id="grid"></tbody></table></div>
+<small>单元格为两轮 CPU 总时间比。悬停可查看两轮。颜色随耗时加深，颜色不代表达标与否。</small></section>
+<footer>统计口径为原始重训练 Current 及同一轮十个程序，固定 CPU 核、相同输入、交替反序。新增节码按直接 BD-rate 取反，时间变化按候选除以所选原方法再减一。每片先分别积分 Y、U、V 再按 6∶1∶1 合成。时间总比按 28 点两轮 CPU 秒数求和后相除。不同的片名权重和时间权重可能影响决策。高容量对照及改变量化决策的结果见配套 PDF。</footer>
+<script>
+"use strict";
+const [data,points,costs]=@@DATA@@;
+let base="W1",lim=2.5;
+const $=x=>document.getElementById(x),fmt=(x,d=3)=>Number(x).toFixed(d).replace("-","−"),pct=(x,d)=>fmt(x,d)+"%";
+const values=()=>data.filter(d=>d.reference===base);
+function refresh(){
+ const rows=values(),r0=+rows[0].prior;
+ $("summary").textContent=base+" 已相对 Current 节码 "+pct(rows[0].old_saving,4)+"，解码时间为 "+pct(costs[base].rel,2)+"。原有效率为 "+fmt(r0,3)+" 倍。";
+ $("num").textContent=fmt(lim,3)+" 倍";
+ const pass=d=>+d.saving>0 && +d.delta_time<=lim*d.saving;
+ const all=d=>pass(d)&&Math.max(+d.round1,+d.round2)<=lim*d.saving;
+ const names=rows.filter(pass).map(x=>x.method),both=rows.filter(all).map(x=>x.method);
+ $("line").textContent=(names.length?"合计符合的候选有 "+names.join("、")+"。":"当前预算下没有同时获得新增节码和满足时间条件的候选。")+(both.length?"两轮分别核算也均符合的有 "+both.join("、")+"。":"没有候选在两轮中均符合。");
+ $("list").innerHTML=rows.map(d=>{const has=+d.saving>0;
+  const td=v=>"<td>"+v+"</td>";return "<tr>"+[d.method,pct(d.net,4),pct(d.saving,4),pct(d.delta_time),has?pct(lim*d.saving):"—",has?fmt(d.burden,2):"—",has?(all(d)?"是":"否"):"—"].map(td).join("")+"<td class='"+(has?(pass(d)?"ok":"warn"):"quiet")+"'>"+(has?(pass(d)?"符合":"超出"):"无新增节码")+"</td></tr>"}).join("");
+ const low=Math.min(-4,2*Math.floor((Math.min(...rows.map(d=>Math.min(+d.round1,+d.round2)))-.8)/2));
+ const high=Math.max(6,2*Math.ceil((Math.max(...rows.map(d=>Math.max(+d.round1,+d.round2)))+.8)/2));
+ const X=v=>100+(v+.2)/.6*752,Y=v=>262-(v-low)*230/(high-low);
+ let g="";
+ const text=(x,y,t,a="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>';
+ const line=(x,y,X,Y,c,w=1,extra="")=>'<line x1="'+x+'" x2="'+X+'" y1="'+y+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>';
+ for(let j=low;j<=high;j+=2){g+=line(100,Y(j),852,Y(j),j?"#e1eaed":"#839aa4");g+=text(83,Y(j)+5,j+"%","end")}
+ for(let j=-2;j<=4;j++){g+=line(X(j/10),Y(high),X(j/10),262,j?"#e1eaed":"#839aa4");g+=text(X(j/10),282,fmt(j/10,1)+"%")}
+ g+=text(100,19,"解码时间变化 ↑","start")+text(476,309,"相对于 "+base+" 的新增节码 →");
+ g+=line(X(0),Y(0),X(.4),Y(3.2),"#917042",1.7,'stroke-dasharray="5 4"')+line(X(0),Y(0),X(.4),Y(.4*lim),"#008574",2.3);
+ let labels=[];
+ for(const d of rows){
+  const x=X(+d.saving),y=Y(+d.delta_time),col=pass(d)?"#007264":+d.saving<=0?"#667e94":"#a34c19";
+  g+=line(x,Y(+d.round1),x,Y(+d.round2),col,2);
+  g+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+col+'"><title>'+d.method+' '+pct(d.saving,4)+' / '+pct(d.delta_time)+'</title></circle>';
+  let yy=y-6;while(labels.some(z=>Math.abs(x-z.x)<43&&Math.abs(yy-z.y)<16))yy+=17;labels.push({x,y:yy});g+=text(x+8,yy,d.method,"start")
+ }
+ $("plot").innerHTML=g;
+}
+function change(b){base=b;lim=+values()[0].prior;$("threshold").value=String(lim);document.querySelectorAll("[data-base]").forEach(u=>u.setAttribute("aria-pressed",String(b===u.dataset.base)));refresh()}
+function grid(){
+ let v=$("version").value,q=points.filter(x=>x.method===v),m=values().find(x=>x.method===v);
+ $("pointnote").textContent=v+" 的紧凑参数为 "+m.compact+" B，平均时间为 "+pct(m.rel,2)+"，最慢工作点为 "+pct(costs[v].peak,2)+"。";
+ $("grid").innerHTML=[...new Set(q.map(x=>x.title))].map(t=>"<tr><td>"+t+"</td>"+[22,27,32,37].map(k=>{
+   let v=q.find(x=>x.title===t&&+x.qp===k),a=Math.max(.03,Math.min(.8,(v.rel-98)/40));return "<td style='background:rgba(246,166,80,"+a+")' title='正序 "+pct(v.ratio0,2)+" 反序 "+pct(v.ratio1,2)+"'>"+pct(v.rel,2)+"</td>"
+ }).join("")+"</tr>").join("")
+}
+document.querySelectorAll("[data-base]").forEach(u=>u.onclick=()=>change(u.dataset.base));
+$("threshold").oninput=e=>{lim=+e.target.value;refresh()};$("reset").onclick=()=>change(base);$("max").onclick=()=>{lim=8;$("threshold").value="8";refresh()};$("version").onchange=grid;
+change(base);grid();
+</script></body></html>
+
