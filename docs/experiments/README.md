@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-31 · [SIR-D6-50　有限段的归一化联合模型与方向误差](atg_e10_mixed/sir_d6_50.md) · [记录](results/atg_e10_mixed/sir_d6_50/README.md)
+
 - 2026-12-31 · [SIR-D6-49　Residue48 的等价计算与实现选择](atg_e10_mixed/sir_d6_49.md) · [记录](results/atg_e10_mixed/sir_d6_49/README.md)
 
 - 2026-12-31 · [SIR-D6-48　已传误差标志与边界差分联合预测](atg_e10_mixed/sir_d6_48.md) · [记录](results/atg_e10_mixed/sir_d6_48/README.md)

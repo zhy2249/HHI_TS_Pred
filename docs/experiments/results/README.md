@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-31 · [SIR-D6-50　有限段权重、整数重放与方向代价](atg_e10_mixed/sir_d6_50/README.md)
+
 - 2026-12-31 · [SIR-D6-49　Exact49 整数映射、完整文件与六点复测](atg_e10_mixed/sir_d6_49/README.md)
 
 - 2026-12-31 · [SIR-D6-48　Residue48 主窗曲线与条件符号计价](atg_e10_mixed/sir_d6_48/README.md)
