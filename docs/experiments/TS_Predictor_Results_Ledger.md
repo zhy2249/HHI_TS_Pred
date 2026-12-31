@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-31 · SIR-D6-56　分量级混合与显式选择价格
+
+历史 BVI-DVC，LB 16 帧、RA 33 帧。1,071,140 个变换分量、38,326,279 个系数判断，20 个开发点的 280 个对照。整数算术载荷，未新增主窗、计时或 BD-rate。[来源](results/atg_e10_mixed/sir_d6_56/README.md)
+
 ## 2026-12-31 · SIR-D6-55　系数排列、距离与整数共享
 
 历史 BVI-DVC，LB 16 帧、RA 33 帧。核对 1,764 张图像、213,784,368 个邻域位置。开发区 85 种离线变化各 20 点。算术载荷，未新增主窗、计时或 BD-rate。[来源](results/atg_e10_mixed/sir_d6_55/README.md)
