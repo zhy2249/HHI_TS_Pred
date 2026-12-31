@@ -105,6 +105,11 @@ int main(int argc, char *argv[])
 #endif
 
   TsFixedPrediction::announce();
+#if JVET_BJUT_ATG_E4 == 5
+  fprintf(stdout, "ATG E4.2-capable decoder compiled=%d selection=SPS\n", int(JVET_BJUT_ATG_E4 != 0));
+#else
+  fprintf(stdout, "ATG E4.1 decoder compiled=%d selection=SPS\n", int(JVET_BJUT_ATG_E4 != 0));
+#endif
   int returnCode = EXIT_SUCCESS;
 
   // print information

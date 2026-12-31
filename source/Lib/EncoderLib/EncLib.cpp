@@ -35,6 +35,7 @@
     \brief    encoder class
 */
 #include "EncLib.h"
+#include "CommonLib/AtgE4Config.h"
 
 #include "EncModeCtrl.h"
 #include "AQp.h"
@@ -1979,6 +1980,12 @@ void EncLib::xInitSPS(SPS &sps)
   {
     sps.m_signDataHidingEnabledFlag = false;
   }
+#if JVET_BJUT_ATG_E4
+  const int e4 = AtgE4::encoderMode();
+  CHECK(e4 < 0, "Invalid HHI_ATG_E4");
+  CHECK(e4 && m_encCfg.m_RCEnableRateControl, "E4 fixed-decision profile excludes rate control");
+  sps.m_atgE4Depth = unsigned(e4);
+#endif
   sps.m_numPredSign       = m_encCfg.m_numPredSign;
   sps.m_log2SignPredArea  = m_encCfg.m_log2SignPredArea;
   sps.m_pdpEnabledFlag    = m_encCfg.m_pdp;

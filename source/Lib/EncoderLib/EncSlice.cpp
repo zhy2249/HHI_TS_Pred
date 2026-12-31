@@ -36,6 +36,10 @@
 */
 
 #include "EncSlice.h"
+#if JVET_BJUT_ATG_E4
+#include "CommonLib/AtgE4Config.h"
+#include <cstdio>
+#endif
 
 #include "EncLib.h"
 #include "CommonLib/UnitTools.h"
@@ -2012,6 +2016,9 @@ void EncSlice::encodeSlice(Picture *pic, OutputBitstream *pcSubstreams, uint32_t
   CodingStructure &cs = *pic->m_cs;
   cs.slice            = pcSlice;
   // initialise entropy coder for the slice
+#if JVET_BJUT_ATG_E4
+  m_CABACWriter->setE4(pcSlice->m_sps->m_atgE4Depth);
+#endif
   m_CABACWriter->initCtxModels(*pcSlice);
 
   DTRACE(g_trace_ctx, D_HEADER, "=========== POC: %d ===========\n", pcSlice->m_poc);
@@ -2093,6 +2100,13 @@ void EncSlice::encodeSlice(Picture *pic, OutputBitstream *pcSubstreams, uint32_t
     m_CABACWriter->setBinBuffer(
       getBinVector(ctuXPosInCtus));   // clear the bin counters and prepare for collecting new data for this CTU
     m_CABACWriter->coding_tree_unit(cs, ctuArea, pic->m_prevQP, ctuRsAddr);
+#if JVET_BJUT_ATG_E4
+    if (AtgE4::audit())
+    {
+      std::fprintf(stderr, "E4END %d %u %u %.17g\n", pcSlice->m_poc, ctuRsAddr,
+                   m_CABACWriter->getNumBins(), pcSlice->getLambdas()[0]);
+    }
+#endif
     m_CABACWriter->setBinBuffer(nullptr);   // done with data collection for this CTU
 
     if (storeContexts(pcSlice, ctuXPosInCtus, ctuYPosInCtus))   // store CABAC context to be used in next frames
@@ -2119,6 +2133,15 @@ void EncSlice::encodeSlice(Picture *pic, OutputBitstream *pcSubstreams, uint32_t
 
       // Byte-alignment in slice_data() when new tile
       pcSubstreams[uiSubStrm].writeByteAlignment();
+#if JVET_BJUT_ATG_E4 == 5
+      if (pcSlice->m_sps->m_atgE4Depth == 5)
+      {
+        CHECK(uiSubStrm || !isLastCTUsinSlice || pcSlice->m_pps->m_numSlicesInPic != 1,
+              "E4.2 supports one slice and one entropy substream");
+        const unsigned selected = m_CABACWriter->selectE42(pcSubstreams[uiSubStrm]);
+        if (AtgE4::audit()) std::fprintf(stderr, "E42TAG %d %u\n", pcSlice->m_poc, selected);
+      }
+#endif
 
       if (!isLastCTUsinSlice)   // Byte alignment only when it is not the last substream in the slice
       {
@@ -2136,6 +2159,9 @@ void EncSlice::encodeSlice(Picture *pic, OutputBitstream *pcSubstreams, uint32_t
     }
   }   // CTU-loop
 
+#if JVET_BJUT_ATG_E4
+  m_CABACWriter->setE4(0);
+#endif
   // decide cabac initidx
   if (pcSlice->m_pps->m_cabacInitPresentFlag)
   {

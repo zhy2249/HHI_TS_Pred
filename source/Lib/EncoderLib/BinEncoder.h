@@ -171,6 +171,18 @@ public:
   ~BinEncoderBase() {}
 
 public:
+#if JVET_BJUT_ATG_E4
+  void setE4(unsigned depth)
+  {
+    // E4.1 is bound to the context layout of the frozen retrained CABAC build.
+    CHECK(depth > (JVET_BJUT_ATG_E4 == 5 ? 5 : 4) || (depth && Ctx::NumberOfContexts != 1362), "Incompatible E4.1 context layout");
+    m_e4Depth   = depth;
+    m_e4History = 0;
+  }
+#endif
+#if JVET_BJUT_ATG_E4 == 5
+  unsigned selectE42(OutputBitstream &stream);
+#endif
   void init(OutputBitstream *bitstream);
   void uninit();
   void start();
@@ -213,6 +225,14 @@ protected:
   void writeOut();
 
 protected:
+#if JVET_BJUT_ATG_E4
+  unsigned m_e4Depth = 0;
+  uint64_t m_e4History = 0;
+#if JVET_BJUT_ATG_E4 == 5
+  // [0] result, [1..9] Current, [10..18] E4.1, [19..22] target family (zero for EP).
+  std::vector<uint32_t> m_e42Events;
+#endif
+#endif
   OutputBitstream *m_bitstream;
   uint32_t         m_low;
   uint32_t         m_range;

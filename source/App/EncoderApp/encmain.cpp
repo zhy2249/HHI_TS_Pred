@@ -114,9 +114,21 @@ int getProcStatusValue(const char *key)
 // ====================================================================================================================
 
 #include "CommonLib/TsFixedPrediction.h"
+#include "CommonLib/AtgE4Config.h"
 int main(int argc, char *argv[])
 {
   TsFixedPrediction::announce();
+  const int e4 = AtgE4::encoderMode();
+  if (e4 < 0 || (e4 && !JVET_BJUT_ATG_E4))
+  {
+    fprintf(stderr, "Invalid HHI_ATG_E4 setting or E4 support disabled at build time.\n");
+    return 2;
+  }
+#if JVET_BJUT_ATG_E4 == 5
+  fprintf(stdout, "ATG E4.2-capable encoder compiled=%d depth=%d\n", int(JVET_BJUT_ATG_E4 != 0), e4);
+#else
+  fprintf(stdout, "ATG E4.1 encoder compiled=%d depth=%d\n", int(JVET_BJUT_ATG_E4 != 0), e4);
+#endif
   // print information
   fprintf(stdout, "\n");
   fprintf(stdout, "NextSoftware2: Encoder Version %s ", NX2_VERSION);

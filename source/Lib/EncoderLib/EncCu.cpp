@@ -36,6 +36,10 @@
 */
 
 #include "EncCu.h"
+#if JVET_BJUT_ATG_E4
+#include "CommonLib/AtgE4Config.h"
+#include <cstdio>
+#endif
 #include "TsR13SearchDiagnostic.h"
 
 #include "EncLib.h"
@@ -257,7 +261,23 @@ void EncCu::compressCtu(CodingStructure &cs, const UnitArea &area, const unsigne
     obmcCS->prevQP[ChannelType::LUMA]                  = prevQP[ChannelType::LUMA];
   }
 
+#if JVET_BJUT_ATG_E4
+  const auto logE4Decision = [&]() {
+    if (AtgE4::audit())
+    {
+      const double scale = m_pcRdCost->calcRdCost(0, Distortion(1));
+      std::fprintf(stderr, "E4RD %d %u %d %llu %llu %.17g %.17g %.17g %.17g %.17g\n",
+                   cs.slice->m_poc, ctuRsAddr, int(partitioner.chType),
+                   static_cast<unsigned long long>(bestCS->dist), static_cast<unsigned long long>(bestCS->fracBits),
+                   bestCS->cost, bestCS->costDbOffset, m_pcRdCost->getLambda(), double(1 << SCALE_BITS) / scale,
+                   m_pcRdCost->calcRdCost(bestCS->fracBits, bestCS->dist));
+    }
+  };
+#endif
   xCompressCU(tempCS, bestCS, partitioner);
+#if JVET_BJUT_ATG_E4
+  logE4Decision();
+#endif
   cs.slice->m_mapPltCost[0].clear();
   cs.slice->m_mapPltCost[1].clear();
   // all signals were already copied during compression if the CTU was split - at this point only the structures are
@@ -279,6 +299,9 @@ void EncCu::compressCtu(CodingStructure &cs, const UnitArea &area, const unsigne
     tempCS->prevQP[ChannelType::CHROMA] = bestCS->prevQP[ChannelType::CHROMA] = prevQP[ChannelType::CHROMA];
 
     xCompressCU(tempCS, bestCS, partitioner);
+#if JVET_BJUT_ATG_E4
+    logE4Decision();
+#endif
 
     const bool copyUnsplitCTUSignals = bestCS->cus.size() == 1;
     cs.useSubStructure(*bestCS, partitioner.chType, CS::getArea(*bestCS, area, partitioner.chType),

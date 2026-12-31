@@ -54,6 +54,15 @@ public:
   ~BinDecoderBase() {}
 
 public:
+#if JVET_BJUT_ATG_E4
+  void setE4(unsigned depth)
+  {
+    // E4.1 is bound to the context layout of the frozen retrained CABAC build.
+    CHECK(depth > (JVET_BJUT_ATG_E4 == 5 ? 5 : 4) || (depth && Ctx::NumberOfContexts != 1362), "Incompatible E4.1 context layout");
+    m_e4Depth   = depth;
+    m_e4History = 0;
+  }
+#endif
   void init(InputBitstream *bitstream);
   void uninit();
   void start();
@@ -81,6 +90,13 @@ private:
   unsigned decodeAlignedBinsEP(unsigned numBins);
 
 protected:
+#if JVET_BJUT_ATG_E4
+  unsigned m_e4Depth = 0;
+  uint64_t m_e4History = 0;
+#if JVET_BJUT_ATG_E4 == 5
+  unsigned m_e42Mask = 0;
+#endif
+#endif
   InputBitstream *m_bitstream;
   uint32_t        m_range;
   uint32_t        m_value;

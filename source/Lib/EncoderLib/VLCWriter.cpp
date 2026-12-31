@@ -1677,6 +1677,9 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
 
   sps_extension_flags[SPS_EXT__REXT] = pcSPS->m_spsRangeExtension.settingsDifferFromDefaults();
 
+#if JVET_BJUT_ATG_E4
+  sps_extension_flags[7] = pcSPS->m_atgE4Depth != 0;
+#endif
   // Other SPS extension flags checked here.
 
   for (int i = 0; i < NUM_SPS_EXTENSION_FLAGS; i++)
@@ -1708,6 +1711,14 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
     {
       if (sps_extension_flags[i])
       {
+#if JVET_BJUT_ATG_E4
+        if (i == 7)
+        {
+          CHECK(pcSPS->m_atgE4Depth > (JVET_BJUT_ATG_E4 == 5 ? 5 : 4), "invalid E4 depth");
+          xWriteCode(pcSPS->m_atgE4Depth == 5 ? 0xe425 : 0xe410 + pcSPS->m_atgE4Depth, 16, "atg_e4_table_and_depth");
+          continue;
+        }
+#endif
         switch (SPSExtensionFlagIndex(i))
         {
         case SPS_EXT__REXT:

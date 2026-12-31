@@ -56,6 +56,16 @@
 #include "CommonDef.h"
 
 // clang-format off
+// E4.1: 0 = unmodified Current writer, 1..4 = post-search CABAC projection depth.
+// E4.2: 5 supports frame-specific selection using the terminal interval.
+// At run time HHI_ATG_E4 overrides the enabled encoder. SPS signals the profile.
+#ifndef JVET_BJUT_ATG_E4
+#define JVET_BJUT_ATG_E4 0
+#endif
+#if JVET_BJUT_ATG_E4 < 0 || JVET_BJUT_ATG_E4 > 5
+#error "JVET_BJUT_ATG_E4 must be between 0 and 5"
+#endif
+
 // TS predictor 实验开关：直接修改本文件，CMake 不选择算法。
 // 以下 *_MODE 是各轮的公开实验编号，不是内部 policy ID；各轮不能叠加启用。
 // 总开关=1且所有实验模式=0 -> Current=max(|L|,|U|)，唯一正式 anchor。

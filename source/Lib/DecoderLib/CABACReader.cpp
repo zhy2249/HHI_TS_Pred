@@ -107,6 +107,9 @@ void CABACReader::initCtxModels(Slice &slice)
     sliceType = L_SLICE;
   }
 
+#if JVET_BJUT_ATG_E4
+  m_binDecoder.setE4(slice.m_sps->m_atgE4Depth);
+#endif
   m_binDecoder.reset(qp, (int)sliceType);
   m_binDecoder.setBaseLevel(slice.m_riceBaseLevelValue);
   m_binDecoder.riceStatReset(slice.m_sps->m_bitDepths[ChannelType::LUMA],

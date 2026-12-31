@@ -65,6 +65,20 @@ public:
 #else
   void initCtxModels(const Slice &slice);
 #endif
+#if JVET_BJUT_ATG_E4
+#if JVET_BJUT_ATG_E4 == 5
+  unsigned selectE42(OutputBitstream &stream)
+  {
+    CHECK(!isEncoding(), "E4.2 cannot replace the search estimator");
+    return static_cast<BinEncoderBase &>(m_binEncoder).selectE42(stream);
+  }
+#endif
+  void setE4(unsigned depth)
+  {
+    CHECK(!isEncoding(), "E4 only applies to final arithmetic emission");
+    static_cast<BinEncoderBase &>(m_binEncoder).setE4(depth);
+  }
+#endif
   void      setEncCu(EncCu *pcEncCu) { m_encCu = pcEncCu; }
   SliceType getCtxInitId(const Slice &slice);
   void      initBitstream(OutputBitstream *bitstream)

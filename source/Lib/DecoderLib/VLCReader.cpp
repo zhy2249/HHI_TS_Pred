@@ -2789,6 +2789,9 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
     parseVUI(&pcSPS->m_vuiParameters, pcSPS);
   }
 
+#if JVET_BJUT_ATG_E4
+  pcSPS->m_atgE4Depth = 0;
+#endif
   xReadFlag(uiCode, "sps_extension_present_flag");
 
   if (uiCode)
@@ -2817,6 +2820,21 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
     {
       if (sps_extension_flags[i])
       {
+        if (i == 7)
+        {
+#if JVET_BJUT_ATG_E4
+          CHECK(bSkipTrailingExtensionBits, "ambiguous E4 SPS extension");
+          xReadCode(16, uiCode, "atg_e4_table_and_depth");
+#if JVET_BJUT_ATG_E4 == 5
+          if (uiCode == 0xe425) { pcSPS->m_atgE4Depth = 5; continue; }
+#endif
+          CHECK(uiCode < 0xe411 || uiCode > 0xe414, "unknown E4 revision");
+          pcSPS->m_atgE4Depth = uiCode - 0xe410;
+          continue;
+#else
+          THROW("experimental SPS flag 7 requires E4 support");
+#endif
+        }
         switch (SPSExtensionFlagIndex(i))
         {
         case SPS_EXT__REXT:
@@ -2853,6 +2871,9 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
     }
   }
   xReadRbspTrailingBits();
+#if JVET_BJUT_ATG_E4
+  msg(INFO, "ATG E4.%d SPS depth=%u\n", pcSPS->m_atgE4Depth == 5 ? 2 : 1, pcSPS->m_atgE4Depth);
+#endif
 }
 
 void HLSyntaxReader::parseOPI(OPI *opi)

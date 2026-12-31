@@ -34,6 +34,9 @@
 #include "BinEncoder.h"
 
 #include "CommonLib/Rom.h"
+#if JVET_BJUT_ATG_E4
+#include "CommonLib/AtgE4.h"
+#endif
 #include "CommonLib/dtrace_next.h"
 
 BinCounter::BinCounter()
@@ -79,6 +82,12 @@ void BinEncoderBase::uninit() { m_bitstream = nullptr; }
 
 void BinEncoderBase::start()
 {
+#if JVET_BJUT_ATG_E4 == 5
+  m_e42Events.clear();
+#endif
+#if JVET_BJUT_ATG_E4
+  m_e4History = 0;
+#endif
   m_low              = 0;
   m_range            = 510;
   m_bufferedByte     = 0xff;
@@ -117,6 +126,9 @@ void BinEncoderBase::finish()
 
 void BinEncoderBase::restart()
 {
+#if JVET_BJUT_ATG_E4
+  m_e4History = 0;
+#endif
   m_low              = 0;
   m_range            = 510;
   m_bufferedByte     = 0xff;
@@ -141,6 +153,9 @@ void BinEncoderBase::resetBits()
 
 void BinEncoderBase::encodeBinEP(unsigned bin)
 {
+#if JVET_BJUT_ATG_E4 == 5
+  if (m_e4Depth == 5) m_e42Events.push_back(bin);
+#endif
   DTRACE(g_trace_ctx, D_CABAC, "%d  %d  EP=%d \n", DTRACE_GET_COUNTER(g_trace_ctx, D_CABAC), m_range, bin);
 
   BinCounter::addEP();
@@ -158,6 +173,13 @@ void BinEncoderBase::encodeBinEP(unsigned bin)
 
 void BinEncoderBase::encodeBinsEP(unsigned bins, unsigned numBins)
 {
+#if JVET_BJUT_ATG_E4 == 5
+  if (m_e4Depth == 5)
+  {
+    CHECK(numBins > 32, "invalid E4.2 bypass count");
+    for (unsigned k = numBins; k; --k) m_e42Events.push_back((bins >> (k-1)) & 1);
+  }
+#endif
   for (int i = 0; i < numBins; i++)
   {
     DTRACE(g_trace_ctx, D_CABAC, "%d  %d  EP=%d \n", DTRACE_GET_COUNTER(g_trace_ctx, D_CABAC), m_range,
@@ -232,6 +254,9 @@ void BinEncoderBase::encodeRemAbsEP(unsigned bins, unsigned goRicePar, unsigned 
 
 void BinEncoderBase::encodeBinTrm(unsigned bin)
 {
+#if JVET_BJUT_ATG_E4 == 5
+  CHECK(m_e4Depth == 5 && (!bin || m_range < 64), "E4.2 requires one known terminal event");
+#endif
   BinCounter::addTrm();
   m_range -= 2;
   if (bin)
@@ -257,7 +282,62 @@ void BinEncoderBase::encodeBinTrm(unsigned bin)
   }
 }
 
-void BinEncoderBase::align() { m_range = 256; }
+void BinEncoderBase::align()
+{
+#if JVET_BJUT_ATG_E4 == 5
+  CHECK(m_e4Depth == 5, "E4.2 does not support midstream alignment");
+#endif
+  m_range = 256;
+}
+
+#if JVET_BJUT_ATG_E4 == 5
+unsigned BinEncoderBase::selectE42(OutputBitstream &stream)
+{
+  CHECK(m_e4Depth != 5 || stream.getNumBitsUntilByteAligned() != 0, "bad E4.2 termination");
+  auto &best = stream.getFifo();
+  CHECK(!AtgE4::mark(best.data(), unsigned(best.size()), 0), "unable to mark E4.2 payload");
+  unsigned cost = AtgE4::onWire(best.data(), unsigned(best.size()));
+  unsigned chosen = 0;
+  BinEncoder_Std trial;
+  auto &ctx = static_cast<CtxStore<BinProbModel_Std> &>(static_cast<Ctx &>(trial));
+  ctx[0].setAdaptRateWeight(18);
+  OutputBitstream bits;
+  trial.init(&bits);
+  for (unsigned mask = 1; mask < 16; mask++)
+  {
+    bits.clear();
+    trial.start();
+    for (unsigned e : m_e42Events)
+    {
+      unsigned group = e >> 19;
+      if (!group)
+      {
+        trial.encodeBinEP(e & 1);
+        continue;
+      }
+      // State is imposed before each bin. No trial touches the original adaptive model.
+      uint16_t p = uint16_t(((e >> ((mask & group) ? 1 : 10)) & 511) << 6);
+      ctx[0].setStateUsed({ p, p });
+      trial.encodeBin(e & 1, 0);
+    }
+    trial.encodeBinTrm(1);
+    trial.finish();
+    bits.writeByteAlignment();
+    auto &data = bits.getFifo();
+    if (data.size() >= cost) continue;
+    CHECK(!AtgE4::mark(data.data(), unsigned(data.size()), mask), "invalid E4.2 candidate");
+    const unsigned actual = AtgE4::onWire(data.data(), unsigned(data.size()));
+    if (actual < cost)
+    {
+      best.swap(data);
+      cost = actual;
+      chosen = mask;
+    }
+  }
+  trial.uninit();
+  return chosen;
+}
+#endif
 
 void BinEncoderBase::encodeAlignedBinsEP(unsigned bins, unsigned numBins)
 {
@@ -334,13 +414,29 @@ template<class BinProbModel> void TBinEncoder<BinProbModel>::encodeBin(unsigned 
 {
   BinCounter::addCtx(ctxId);
   BinProbModel &probModel = m_ctx[ctxId];
+#if JVET_BJUT_ATG_E4
+  const unsigned base = probModel.state_est();
+  const unsigned used = m_e4Depth ? AtgE4::row(base, ctxId, m_e4History, m_e4Depth) : base;
+  uint32_t lpsRange = AtgE4::lps(m_range, used);
+#else
   uint32_t      lpsRange  = probModel.getLPS(m_range);
+#endif
 
+#if JVET_BJUT_ATG_E4 && ENABLE_TRACING
+  DTRACE(g_trace_ctx, D_CABAC, "%d %d %d [%d:%d] base=%d row=%d (MPS=%d) - %d\n",
+         DTRACE_GET_COUNTER(g_trace_ctx, D_CABAC), ctxId, m_range, m_range - lpsRange, lpsRange, base, used,
+         bin == (used >> 8), bin);
+#else
   DTRACE(g_trace_ctx, D_CABAC, "%d %d %d  [%d:%d]  %2d(MPS=%d)    -  %d\n", DTRACE_GET_COUNTER(g_trace_ctx, D_CABAC),
          ctxId, m_range, m_range - lpsRange, lpsRange, (unsigned int)(probModel.state()), bin == probModel.mps(), bin);
+#endif
 
   m_range -= lpsRange;
+#if JVET_BJUT_ATG_E4
+  if (bin != (used >> 8))
+#else
   if (bin != probModel.mps())
+#endif
   {
     int numBits = probModel.getRenormBitsLPS(lpsRange);
     m_bitsLeft -= numBits;
@@ -366,6 +462,13 @@ template<class BinProbModel> void TBinEncoder<BinProbModel>::encodeBin(unsigned 
       }
     }
   }
+#if JVET_BJUT_ATG_E4
+#if JVET_BJUT_ATG_E4 == 5
+  if (m_e4Depth == 5)
+    m_e42Events.push_back(bin | (base << 1) | (used << 10) | (AtgE4::family(ctxId) << 19));
+#endif
+  m_e4History = AtgE4::advance(m_e4History, ctxId, bin);
+#endif
   probModel.update(bin);
   BinEncoderBase::m_binStore.addBin(bin, ctxId);
   m_binBuffer.addBin(bin, ctxId);

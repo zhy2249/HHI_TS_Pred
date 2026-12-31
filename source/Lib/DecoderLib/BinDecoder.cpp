@@ -37,6 +37,9 @@
 
 #include "BinDecoder.h"
 #include "CommonLib/Rom.h"
+#if JVET_BJUT_ATG_E4
+#include "CommonLib/AtgE4.h"
+#endif
 #if RExt__DECODER_DEBUG_BIT_STATISTICS
 #include "CommonLib/CodingStatistics.h"
 #endif
@@ -210,6 +213,18 @@ void BinDecoderBase::uninit() { m_bitstream = nullptr; }
 
 void BinDecoderBase::start()
 {
+#if JVET_BJUT_ATG_E4 == 5
+  m_e42Mask = 0;
+  if (m_e4Depth == 5)
+  {
+    const auto &buf = m_bitstream->getFifo();
+    m_e42Mask = AtgE4::tag(buf.data(), unsigned(buf.size()));
+    CHECK(m_e42Mask > 15, "invalid E4.2 selector");
+  }
+#endif
+#if JVET_BJUT_ATG_E4
+  m_e4History = 0;
+#endif
   CHECK(m_bitstream->getNumBitsUntilByteAligned(), "Bitstream is not byte aligned.");
 #if RExt__DECODER_DEBUG_BIT_STATISTICS
   CodingStatistics::UpdateCABACStat(STATS__CABAC_INITIALISATION, 512, 510, 0);
@@ -354,6 +369,13 @@ unsigned BinDecoderBase::decodeRemAbsEP(unsigned goRicePar, unsigned cutoff, int
 
 unsigned BinDecoderBase::decodeBinTrm()
 {
+#if JVET_BJUT_ATG_E4 == 5
+  if (m_e4Depth == 5)
+  {
+    CHECK(m_range < 64 || m_value < ((m_range-32) << 7) || m_value >= (m_range << 7), "invalid E4.2 terminal band");
+    return 1;
+  }
+#endif
   m_range -= 2;
   unsigned scaledRange = m_range << 7;
   if (m_value >= scaledRange)
@@ -444,12 +466,30 @@ template<class BinProbModel> TBinDecoder<BinProbModel>::TBinDecoder()
 template<class BinProbModel> unsigned TBinDecoder<BinProbModel>::decodeBin(unsigned ctxId)
 {
   BinProbModel &probModel = m_ctx[ctxId];
+#if JVET_BJUT_ATG_E4
+  const unsigned base = probModel.state_est();
+#if JVET_BJUT_ATG_E4 == 5
+  const bool apply = m_e4Depth && !(m_e42Mask & AtgE4::family(ctxId));
+#else
+  const bool apply = m_e4Depth != 0;
+#endif
+  const unsigned used = apply ? AtgE4::row(base, ctxId, m_e4History, m_e4Depth) : base;
+  uint32_t lpsRange = AtgE4::lps(m_range, used);
+  unsigned bin = used >> 8;
+#else
   unsigned      bin       = probModel.mps();
   uint32_t      lpsRange  = probModel.getLPS(m_range);
+#endif
 
+#if JVET_BJUT_ATG_E4 && ENABLE_TRACING
+  DTRACE(g_trace_ctx, D_CABAC, "%d %d %d [%d:%d] base=%d row=%d (MPS=%d) ",
+         DTRACE_GET_COUNTER(g_trace_ctx, D_CABAC), ctxId, m_range, m_range - lpsRange, lpsRange, base, used,
+         m_value < ((m_range - lpsRange) << 7));
+#else
   DTRACE(g_trace_ctx, D_CABAC, "%d %d %d  [%d:%d]  %2d(MPS=%d)  ", DTRACE_GET_COUNTER(g_trace_ctx, D_CABAC), ctxId,
          m_range, m_range - lpsRange, lpsRange, (unsigned int)(probModel.state()),
          m_value < ((m_range - lpsRange) << 7));
+#endif
 
   m_range -= lpsRange;
   uint32_t scaledRange = m_range << 7;
@@ -494,6 +534,9 @@ template<class BinProbModel> unsigned TBinDecoder<BinProbModel>::decodeBin(unsig
   CabacRetrain::dumpBin(bin, ctxId);
 #endif
   if (tsAudit) { tsAudit->bin(ctxId,bin,probModel.estFracBits(bin)); }
+#if JVET_BJUT_ATG_E4
+  m_e4History = AtgE4::advance(m_e4History, ctxId, bin);
+#endif
   probModel.update(bin);
   m_binBuffer.addBin(bin, ctxId);
 
