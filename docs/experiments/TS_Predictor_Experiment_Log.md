@@ -8,6 +8,10 @@
 
 
 
+## 2026-12-31 · SIR-D6-43　Exact43 对 Link42 的码流等价简化
+
+[方法](atg_e10_mixed/sir_d6_43.md) · [证据](results/atg_e10_mixed/sir_d6_43/README.md)。Parts 采用有界窄乘、固定边界和部分内联，全部 99 条码流逐字节一致。六点平均时间为同批 Current 的 108.740%，为同批 Link42 的 99.136%。未改公共模块。
+
 ## 2026-12-31 · SIR-D6-42　Link42 节点与路径的共享误差估计
 
 [方法](atg_e10_mixed/sir_d6_42.md) · [证据](results/atg_e10_mixed/sir_d6_42/README.md)。冻结版相对 Cover37 的直接短窗 BD-rate 为 LB −0.09354%、RA −0.07792%。六点解码 CPU 时间为 Current 的 109.47%，固定 30,233 B。单位时间收益低于同批 567。保留映射反例、适用范围和同名片诊断。

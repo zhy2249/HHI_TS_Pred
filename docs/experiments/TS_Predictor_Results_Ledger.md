@@ -22,6 +22,19 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-31 · SIR-D6-43　Link42 同码流的独立实现与计时
+
+原版本 SIR-D6-42 Link42，重训练 Current 参考。LB_HIGH 32 帧 C/E 七片，RA_HIGH 33 帧 C 四片，QP 22、27、32、37。44/44 点文件字节等同，1,424 帧重建通过。以下复用第 42 轮实测曲线，未重复计为新收益，未做正式全帧。[逐片](results/atg_e10_mixed/sir_d6_43/bd.csv) · [逐点](results/atg_e10_mixed/sir_d6_43/ctc.csv) · [计时](results/atg_e10_mixed/sir_d6_43/aggregate.csv)
+
+|实现|范围|Y %|U %|V %|6∶1∶1 %|
+|---|---:|---:|---:|---:|---:|
+|Exact43|LB7|−2.73629|−2.72774|−2.73020|−2.73446|
+|Exact43|LBC|−2.43511|−2.41543|−2.42556|−2.43146|
+|Exact43|LBE|−3.13786|−3.14415|−3.13638|−3.13846|
+|Exact43|RAC|−1.93179|−1.92580|−1.91430|−1.92885|
+
+[来源](results/atg_e10_mixed/sir_d6_43/README.md)
+
 ## 2026-12-31 · SIR-D6-42　Link42 固定决策短窗与同核耗时
 
 参考为重训练 Current。LB_HIGH C/E 七片各 32 帧，RA_HIGH 同名 C 四片各 33 帧，QP 22、27、32、37。固定决策 44/44，1,424 帧独立原生解码哈希通过，无补点，未测正式全帧。[逐片](results/atg_e10_mixed/sir_d6_42/bd.csv) · [各 QP](results/atg_e10_mixed/sir_d6_42/ctc.csv) · [完整四点](results/atg_e10_mixed/sir_d6_42/bd_summary.csv)
