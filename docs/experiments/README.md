@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-31 · [SIR-D6-48　已传误差标志与边界差分联合预测](atg_e10_mixed/sir_d6_48.md) · [记录](results/atg_e10_mixed/sir_d6_48/README.md)
+
 - 2026-12-31 · [SIR-D6-47　重建时使用符号分支代价的 Margin47](atg_e10_mixed/sir_d6_47.md) · [记录](results/atg_e10_mixed/sir_d6_47/README.md)
 
 - 2026-12-31 · [SIR-D6-46　能否延后传递变换索引](atg_e10_mixed/sir_d6_46.md) · [记录](results/atg_e10_mixed/sir_d6_46/README.md)

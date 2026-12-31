@@ -1,0 +1,6 @@
+reader,source,frames,result,record,reason
+Residue48,Current,0,1,4901fc6d95757176555f89ac47e035c01214a4267ce3f360fd87c015fd674102,expected D6-48 signal
+Residue48,Link42,0,1,f38ae79ba3c22ed710c00f6ca6c517ccd12568b53bd58286fff2cb8570f4d84d,expected unique SIR-D6-48 identity
+Residue48,Lift44,0,1,eaed63bf4bd3d5b5c40301b406ad0d6538183f8a44e836bb1f42183badb2ae70,expected unique SIR-D6-48 identity
+Residue48,Unknown,0,1,4bd7eac6b6da98b67a2b3fc5436301a89337ad4ad1c0dd39ed3d2480e1637a91,expected unique SIR-D6-48 identity
+Lift44,Residue48,0,1,477a40b80842ae75431dc9cd902519308726e30d8009bc1e417d378d939496ed,expected unique SIR-D6-44 identity
