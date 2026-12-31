@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2026-12-31 · [SIR-D6-42　Link42 节点与路径的共享误差估计](atg_e10_mixed/sir_d6_42.md) · [记录](results/atg_e10_mixed/sir_d6_42/README.md)
+
 - 2026-12-31 · [SIR-D6-41　节点信息、空间传递与路径更新](atg_e10_mixed/sir_d6_41.md) · [记录](results/atg_e10_mixed/sir_d6_41/README.md)
 
 - 2026-12-31 · [SIR-D6-40　从候选后继状态推导概率与写回](atg_e10_mixed/sir_d6_40.md) · [记录](results/atg_e10_mixed/sir_d6_40/README.md)

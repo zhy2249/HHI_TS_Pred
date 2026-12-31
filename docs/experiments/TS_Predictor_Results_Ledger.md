@@ -22,6 +22,19 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-31 · SIR-D6-42　Link42 固定决策短窗与同核耗时
+
+参考为重训练 Current。LB_HIGH C/E 七片各 32 帧，RA_HIGH 同名 C 四片各 33 帧，QP 22、27、32、37。固定决策 44/44，1,424 帧独立原生解码哈希通过，无补点，未测正式全帧。[逐片](results/atg_e10_mixed/sir_d6_42/bd.csv) · [各 QP](results/atg_e10_mixed/sir_d6_42/ctc.csv) · [完整四点](results/atg_e10_mixed/sir_d6_42/bd_summary.csv)
+
+|方法|范围|Y %|U %|V %|6∶1∶1 %|
+|---|---:|---:|---:|---:|---:|
+|Link42|LB7|−2.73629|−2.72774|−2.73020|−2.73446|
+|Link42|LBC|−2.43511|−2.41543|−2.42556|−2.43146|
+|Link42|LBE|−3.13786|−3.14415|−3.13638|−3.13846|
+|Link42|RAC|−1.93179|−1.92580|−1.91430|−1.92885|
+
+[来源](results/atg_e10_mixed/sir_d6_42/README.md)
+
 ## 2026-12-31 · SIR-D6-41　BVI 配对与跨块信息重放
 
 36 对 BVI-DVC 同源历史 Current，LB 16 帧、RA 33 帧。72 条教师观察、1,764 帧通过，20 个开发点完成 11 种节点路由、20 组空间对照和 30 种联合读出的整数载荷重放。无本轮新 CTC 数据，Y/U/V 和 6∶1∶1 BD-rate 不适用。[来源](results/atg_e10_mixed/sir_d6_41/README.md)

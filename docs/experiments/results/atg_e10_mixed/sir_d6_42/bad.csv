@@ -1,0 +1,8 @@
+model,src,code,reason,frames,log
+Link42,Current,1,expected D6-42 signal,0,5d4ad21668fef8d7935a7a8167d67188f36cdee950c091a80f791a6eff5a01bf
+Link42,567,1,expected unique SIR-D6-42 identity,0,871c70129adb3cf7b921c039dfd37f0bcf4a4b720afb9504ed05d01bf853f5f2
+Link42,Pool35,1,expected unique SIR-D6-42 identity,0,562100e682e020ef97c34bc8b9be185121ffae40dc12a6666c3caee7e539f277
+Link42,Shift,1,expected unique SIR-D6-42 identity,0,562100e682e020ef97c34bc8b9be185121ffae40dc12a6666c3caee7e539f277
+Link42,Unknown,1,expected unique SIR-D6-42 identity,0,36cc64c6f0e50f64714ec5ef8aac6fbd8745e7e645fb6aff88fc860c2c8b245e
+Link42,Cover37,1,expected unique SIR-D6-42 identity,0,19ced9c9d50df638f6f91afb1d9a2a5792d8c2746142eacdad39cb4855deb476
+Link42,Tree37,1,expected unique SIR-D6-42 identity,0,45fdc88d1ebcf2dcaf691e5854f8fe3007d5f5814658e7ad3341201e40593270

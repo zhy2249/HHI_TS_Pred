@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2026-12-31 · [SIR-D6-42　Link42 固定决策短窗与同核耗时](atg_e10_mixed/sir_d6_42/README.md)
+
 - 2026-12-31 · [SIR-D6-41　BVI 配对与跨块信息重放](atg_e10_mixed/sir_d6_41/README.md)
 
 - 2026-12-31 · [SIR-D6-40　BVI 后继状态与整数权值](atg_e10_mixed/sir_d6_40/README.md)

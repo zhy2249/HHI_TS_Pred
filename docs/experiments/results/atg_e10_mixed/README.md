@@ -1,5 +1,7 @@
 # E10-M1　结果与来源
 
+2026-12-31 · [SIR-D6-42　Link42 固定决策短窗与同核耗时](sir_d6_42/README.md)
+
 2026-12-31 · [SIR-D6-41　BVI 配对与跨块信息重放](sir_d6_41/README.md)
 
 2026-12-31 · [SIR-D6-40　BVI 后继状态与整数权值](sir_d6_40/README.md)
