@@ -1,0 +1,8 @@
+hold lowdelay_RaceHorsesC_s160_f3_q22 3
+hold lowdelay_RaceHorsesC_s160_f3_q27 3
+hold lowdelay_RaceHorsesC_s160_f3_q32 3
+hold lowdelay_RaceHorsesC_s160_f3_q37 3
+hold lowdelay_FourPeople_s448_f3_q22 3
+hold lowdelay_FourPeople_s448_f3_q27 3
+hold lowdelay_FourPeople_s448_f3_q32 3
+hold lowdelay_FourPeople_s448_f3_q37 3

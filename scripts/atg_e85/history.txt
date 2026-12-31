@@ -1,0 +1,8 @@
+archive LB_FourPeople_s96_f32_q22 32
+archive LB_FourPeople_s96_f32_q27 32
+archive LB_FourPeople_s96_f32_q32 32
+archive LB_FourPeople_s96_f32_q37 32
+archive LB_RaceHorsesC_s32_f32_q22 32
+archive LB_RaceHorsesC_s32_f32_q27 32
+archive LB_RaceHorsesC_s32_f32_q32 32
+archive LB_RaceHorsesC_s32_f32_q37 32

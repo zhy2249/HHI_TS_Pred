@@ -1,0 +1,13 @@
+fit BasketballDrill_s192_q22 8
+fit BasketballDrill_s192_q27 8
+fit BasketballDrill_s192_q32 8
+fit BasketballDrill_s192_q37 8
+fit KristenAndSara_s256_q22 8
+fit KristenAndSara_s256_q27 8
+fit KristenAndSara_s256_q32 8
+fit KristenAndSara_s256_q37 8
+fit Johnny_s192_q32 8
+fit Johnny_s560_q22 8
+fit PartyScene_s96_q27 8
+fit PartyScene_s96_q32 8
+fit PartyScene_s96_q37 8
