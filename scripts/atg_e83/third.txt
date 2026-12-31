@@ -1,0 +1,3 @@
+wide BNAWL 0 1 4
+wave BNAWLRCS 0 1 4
+shallow BNAWL 0 1 2
