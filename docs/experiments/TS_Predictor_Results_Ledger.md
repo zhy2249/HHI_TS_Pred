@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-31 · SIR-D6-38　BVI 配对历史与整数载荷
+
+按片源分区的 BVI-DVC 36 对，LB 16 帧、RA 33 帧。20 个开发点均完成固定决策常规位分析和 15 项整数载荷重放。无新 CTC 试验，Y/U/V 及 6∶1∶1 BD-rate 不适用。[来源](results/atg_e10_mixed/sir_d6_38/README.md)
+
 ## 2026-12-31 · SIR-D6-37　固定决策短窗
 
 重训练 Current 参考。LB_HIGH C/E 七片各 32 帧、RA_HIGH 同名 C 四片各 33 帧。QP 22、27、32、37。Cover37 与 Tree37 各 44/44，逐帧哈希全部通过。无补点，无新视频重编码，未测正式全帧。[来源](results/atg_e10_mixed/sir_d6_37/catalog.csv) · [原始点](results/atg_e10_mixed/sir_d6_37/ctc.csv) · [逐片曲线](results/atg_e10_mixed/sir_d6_37/bd.csv) · [按类别](results/atg_e10_mixed/sir_d6_37/bd_summary.csv) · [单 QP](results/atg_e10_mixed/sir_d6_37/qp.csv)

@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-31 · [SIR-D6-38　条件概率互补与记忆分解](sir_d6_38.md) · [数据](../results/atg_e10_mixed/sir_d6_38/README.md)
+
 2026-12-31 · [SIR-D6-37　旁路前缀子树](sir_d6_37.md) · [数据与结果](../results/atg_e10_mixed/sir_d6_37/README.md)
 
 2026-12-31 · [SIR-D6-36　频带共享](sir_d6_36.md) · [数据与复核](../results/atg_e10_mixed/sir_d6_36/README.md)

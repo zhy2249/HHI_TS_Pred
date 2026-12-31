@@ -1,5 +1,7 @@
 # E10-M1　结果与来源
 
+2026-12-31 · [SIR-D6-38　BVI 配对历史与整数载荷](sir_d6_38/README.md)
+
 2026-12-31 · [SIR-D6-37　Cover37 与 Tree37](sir_d6_37/README.md)
 
 2026-12-31 · [SIR-D6-36　频带共享与时耗](sir_d6_36/README.md)
