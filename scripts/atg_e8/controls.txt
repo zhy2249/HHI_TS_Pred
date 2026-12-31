@@ -1,0 +1,5 @@
+# fixed additional controls
+lateral BDN 1 1 3
+noNear BDSPT- 1 1 3
+past4 BDP 1 1 3
+emerged BSPT 0 1 3
