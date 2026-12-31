@@ -18,3 +18,7 @@
 
 - [主比较](time_main.csv) · [与父版直接比较](time_parent.csv) · [逐点](timing.csv) · [配置均值](time_summary.csv) · [剔轮敏感度](drop_cycle.csv) · [未纳入的不完整点](interference.csv)。
 - [固定及动态存储、程序布局](layout.csv) · [同批 567 归一的单位资源收益](efficiency.csv)。解码时间为每配置三个 C 类代表点。没有正式全帧或编码端复杂度数据。
+
+## 2026-12-31 分类名称更正
+
+依据 CABACReader.cpp 第 1712、1715 行和第 3690、3702 行，将 mix.csv 中的 Merge_EP 更名为 TruncBin，将 MergeSign 更名为 BVD_EP。两项分别属于截断二进制码与块矢量差的旁路部分。包含 I、B 前缀的同类字段同步更正。已逐行核对，数字及码流不变。
