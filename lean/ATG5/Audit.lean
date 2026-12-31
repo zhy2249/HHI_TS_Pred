@@ -1,0 +1,24 @@
+import ATG5
+#print axioms ATG5.advantage_bounds
+#print axioms ATG5.budget
+#print axioms ATG5.contraction_energy
+#print axioms ATG5.signs_orthogonal
+#print axioms ATG5.clip_iff
+#print axioms ATG5.probe_diff
+#print axioms ATG5.exposes
+#print axioms ATG5.complete_order
+#print axioms ATG5.partner_slack
+#print axioms ATG5.obstruction
+#print axioms ATG5.exact_cancellation
+#print axioms ATG5.partner_iff
+#print axioms ATG5.least_universal_partner
+#print axioms ATG5.regroup_bound
+#print axioms ATG5.convolution
+#print axioms ATG5.finite_block
+#print axioms ATG5.no_simple_tensor
+#print axioms ATG5.hits
+#print axioms ATG5.size_window
+#print axioms ATG5.pruning
+#print axioms ATG5.central_square
+#print axioms ATG5.halfSum_bounds
+#print axioms ATG5.fourth_gap
