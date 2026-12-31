@@ -34,6 +34,9 @@
 #pragma once
 
 #include "CommonLib/Contexts.h"
+#if JVET_BJUT_ATG_E103
+#include "CommonLib/E103/State.h"
+#endif
 #include "CommonLib/BitStream.h"
 #include "CommonLib/dtrace_next.h"
 
@@ -171,6 +174,14 @@ public:
   ~BinEncoderBase() {}
 
 public:
+#if JVET_BJUT_ATG_E103
+  e103::State path;
+  void setPathMode(unsigned mode)
+  {
+    CHECK(mode > e103::limit || (mode && Ctx::NumberOfContexts != 1362), "Incompatible E10.3 context count");
+    path.mode=mode; path.start();
+  }
+#endif
   void init(OutputBitstream *bitstream);
   void uninit();
   void start();

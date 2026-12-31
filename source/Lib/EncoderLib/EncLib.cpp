@@ -35,6 +35,7 @@
     \brief    encoder class
 */
 #include "EncLib.h"
+#include "CommonLib/E103/Mode.h"
 
 #include "EncModeCtrl.h"
 #include "AQp.h"
@@ -1979,6 +1980,12 @@ void EncLib::xInitSPS(SPS &sps)
   {
     sps.m_signDataHidingEnabledFlag = false;
   }
+#if JVET_BJUT_ATG_E103
+  const int pathMode = e103::encoderMode();
+  CHECK(pathMode < 0, "Invalid HHI_ATG_E103");
+  CHECK(pathMode && m_encCfg.m_RCEnableRateControl, "E10.3 fixed-decision profile excludes rate control");
+  sps.m_e103Mode = unsigned(pathMode);
+#endif
   sps.m_numPredSign       = m_encCfg.m_numPredSign;
   sps.m_log2SignPredArea  = m_encCfg.m_log2SignPredArea;
   sps.m_pdpEnabledFlag    = m_encCfg.m_pdp;

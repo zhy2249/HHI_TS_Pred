@@ -41,6 +41,15 @@
 
 #define CABAC_RETRAINED_INIT 1
 
+// E10.3. Compile only the frozen non-temporal predictor in Model.h.
+// 1 selects it by default. HHI_ATG_E103=0 restores the unmodified syntax at run time.
+#ifndef JVET_BJUT_ATG_E103
+#define JVET_BJUT_ATG_E103 1
+#endif
+#if (JVET_BJUT_ATG_E103 != 0 && JVET_BJUT_ATG_E103 != 1) || (JVET_BJUT_ATG_E103 && !CABAC_RETRAINED_INIT)
+#error "E10.3 requires the retrained probability baseline and a binary switch"
+#endif
+
 #ifndef __COMMONDEF__
 #error Include CommonDef.h not TypeDef.h
 #endif

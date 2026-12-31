@@ -65,6 +65,15 @@ public:
 #else
   void initCtxModels(const Slice &slice);
 #endif
+#if JVET_BJUT_ATG_E103
+  void setPathMode(unsigned mode)
+  {
+    CHECK(!isEncoding(), "E10.3 only applies to final arithmetic emission");
+    auto &coder = static_cast<BinEncoderBase &>(m_binEncoder);
+    coder.setPathMode(mode);
+    m_path = mode ? &coder.path : nullptr;
+  }
+#endif
   void      setEncCu(EncCu *pcEncCu) { m_encCu = pcEncCu; }
   SliceType getCtxInitId(const Slice &slice);
   void      initBitstream(OutputBitstream *bitstream)
@@ -268,6 +277,9 @@ public:
   CABACDataStore *m_CABACDataStore;
 
 private:
+#if JVET_BJUT_ATG_E103
+  e103::State *m_path = nullptr;   // null for all RDO estimators
+#endif
   BinEncIf        &m_binEncoder;
   OutputBitstream *m_bitstream;
   Ctx              m_testCtx;
