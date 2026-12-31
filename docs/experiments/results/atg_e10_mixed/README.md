@@ -1,5 +1,7 @@
 # E10-M1　结果与来源
 
+2026-12-31 · [SIR-D6-49　Exact49 整数映射、完整文件与六点复测](sir_d6_49/README.md)
+
 2026-12-31 · [SIR-D6-48　Residue48 主窗曲线与条件符号计价](sir_d6_48/README.md)
 
 2026-12-31 · [SIR-D6-47　Margin47 冻结版本、原生字节与计时](sir_d6_47/README.md)
