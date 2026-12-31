@@ -1,0 +1,4 @@
+dev BQMall_s256_q22 8
+dev BQMall_s256_q32 8
+dev BQMall_s64_q27 8
+dev BQMall_s64_q37 8
