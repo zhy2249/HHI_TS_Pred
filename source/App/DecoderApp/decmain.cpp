@@ -105,6 +105,7 @@ int main(int argc, char *argv[])
 #endif
 
   TsFixedPrediction::announce();
+  fprintf(stdout, "ATG E8.1 decoder compiled=%d selection=SPS\n", int(JVET_BJUT_ATG_E81));
   int returnCode = EXIT_SUCCESS;
 
   // print information

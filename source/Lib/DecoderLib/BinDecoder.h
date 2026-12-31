@@ -38,6 +38,9 @@
 #pragma once
 
 #include "CommonLib/Contexts.h"
+#if JVET_BJUT_ATG_E81
+#include "CommonLib/AtgPath.h"
+#endif
 #include "CommonLib/BitStream.h"
 #include "tsaudit/BinTrace.h"
 
@@ -54,6 +57,15 @@ public:
   ~BinDecoderBase() {}
 
 public:
+#if JVET_BJUT_ATG_E81
+  AtgPath::State path;
+  void setPathMode(unsigned mode)
+  {
+    CHECK(mode > 4 || (mode && Ctx::NumberOfContexts != 1362), "Incompatible ATG context layout");
+    path.mode = mode;
+    path.start();
+  }
+#endif
   void init(InputBitstream *bitstream);
   void uninit();
   void start();

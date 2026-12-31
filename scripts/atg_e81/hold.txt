@@ -1,0 +1,14 @@
+test RaceHorsesC_s32_q27 8
+test RaceHorsesC_s32_q37 8
+test FourPeople_s96_q27 8
+test FourPeople_s96_q37 8
+move BasketballDrill_s64_q27 8
+move BasketballDrill_s64_q37 8
+move PartyScene_s16_q27 8
+move PartyScene_s16_q37 8
+move BQMall_s64_q27 8
+move BQMall_s64_q37 8
+move Johnny_s64_q27 8
+move Johnny_s64_q37 8
+move KristenAndSara_s64_q27 8
+move KristenAndSara_s64_q37 8
