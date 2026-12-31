@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-31 · SIR-D6-47　Margin47 冻结版本、原生字节与计时
+
+BVI-DVC 72 条旧流只读采集，1,764 帧。LB 16 帧、RA 33 帧。同源配对开发 20 条 490 帧，历史复核 35 条 832 帧。全部 Current 字节复原及候选逐帧哈希一致。六个开发点共 126 次解码计时含预热。未作 CTC 或四点 BD-rate 结论，Y/U/V 及 6∶1∶1 BD-rate 不适用。[来源](results/atg_e10_mixed/sir_d6_47/README.md)
+
 ## 2026-12-31 · SIR-D6-46　非可分变换索引顺序与名义费用
 
 复用 36 对 BVI-DVC 历史短流，LB 16 帧、RA 33 帧。开发组 209,440 个索引，68,317 个可检查末位，完成两组分解各四档诊断。仅名义费用，Y/U/V 及 6∶1∶1 BD-rate 不适用。[来源](results/atg_e10_mixed/sir_d6_46/README.md)

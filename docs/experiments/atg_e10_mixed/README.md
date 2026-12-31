@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2026-12-31 · [SIR-D6-47　重建时使用符号分支代价的 Margin47](sir_d6_47.md) · [数据](../results/atg_e10_mixed/sir_d6_47/README.md)
+
 2026-12-31 · [SIR-D6-46　能否延后传递变换索引](sir_d6_46.md) · [数据](../results/atg_e10_mixed/sir_d6_46/README.md)
 
 2026-12-31 · [SIR-D6-45　基础上下文的状态位移和有限秩读出](sir_d6_45.md) · [数据](../results/atg_e10_mixed/sir_d6_45/README.md)

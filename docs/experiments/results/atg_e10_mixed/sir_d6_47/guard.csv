@@ -1,0 +1,6 @@
+reader,source,frames,result,record,reason
+Margin47,Current,0,1,ee387849ff8d28218d8d780526ffdc855995b6c1995882d62aca2224cd3df9bd,expected D6-47 signal
+Margin47,Link42,0,1,472b0640c6ee1f59989a97932cc188e272ad940500099ade33c01b2b21d4aa51,expected unique SIR-D6-47 identity
+Margin47,Lift44,0,1,a801caecd5ee2a1e15072fdf378df9af77c28bea3f8ec8196175831c9c57352f,expected unique SIR-D6-47 identity
+Margin47,Unknown,0,1,66255b91f508e116d5184a5c2968948453106b66fdbc89e637a59d073bddf190,expected unique SIR-D6-47 identity
+Lift44,Margin47,0,1,f7cd35a076ce56865817eb50a7db58d73d08b2eed1ecc9782ca51d73ff2526bc,expected unique SIR-D6-44 identity
