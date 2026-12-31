@@ -41,6 +41,24 @@
 
 #define CABAC_RETRAINED_INIT 1
 
+// E10.4. Compile only the frozen non-temporal predictor in Model.h.
+// 1 selects it by default. HHI_ATG_E104=0 restores the unmodified syntax at run time.
+#ifndef JVET_BJUT_ATG_E104
+#define JVET_BJUT_ATG_E104 1
+#endif
+#if (JVET_BJUT_ATG_E104 != 0 && JVET_BJUT_ATG_E104 != 1) || (JVET_BJUT_ATG_E104 && !CABAC_RETRAINED_INIT)
+#error "E10.4 requires the retrained probability baseline and a binary switch"
+#endif
+
+// Encoder only. 0 old RDO, 1 shadow prices, 2 full local correction,
+// 3 half correction, 4 full correction including preliminary pruning.
+#ifndef JVET_BJUT_ATG_E104_RDO
+#define JVET_BJUT_ATG_E104_RDO 0
+#endif
+#if JVET_BJUT_ATG_E104_RDO < 0 || JVET_BJUT_ATG_E104_RDO > 4
+#error "Invalid E10.4 encoder pricing policy"
+#endif
+
 #ifndef __COMMONDEF__
 #error Include CommonDef.h not TypeDef.h
 #endif

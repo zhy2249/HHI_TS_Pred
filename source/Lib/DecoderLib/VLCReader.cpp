@@ -39,6 +39,7 @@
 //! \{
 
 #include "VLCReader.h"
+#include "CommonLib/E104/Mode.h"
 
 #include "CommonLib/CommonDef.h"
 #include "AlfParameters.h"
@@ -2789,6 +2790,9 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
     parseVUI(&pcSPS->m_vuiParameters, pcSPS);
   }
 
+#if JVET_BJUT_ATG_E104
+  pcSPS->m_e104Mode = 0;
+#endif
   xReadFlag(uiCode, "sps_extension_present_flag");
 
   if (uiCode)
@@ -2817,6 +2821,18 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
     {
       if (sps_extension_flags[i])
       {
+        if (i == 7)
+        {
+#if JVET_BJUT_ATG_E104
+          CHECK(bSkipTrailingExtensionBits, "ambiguous path SPS extension");
+          xReadCode(16, uiCode, "e104_identity");
+          pcSPS->m_e104Mode = e104::fromCode(uiCode);
+          CHECK(!pcSPS->m_e104Mode, "unknown E10.4 model");
+          continue;
+#else
+          THROW("experimental SPS flag 7 requires E10.4 support");
+#endif
+        }
         switch (SPSExtensionFlagIndex(i))
         {
         case SPS_EXT__REXT:
@@ -2853,6 +2869,9 @@ void HLSyntaxReader::parseSPS(SPS *pcSPS)
     }
   }
   xReadRbspTrailingBits();
+#if JVET_BJUT_ATG_E104
+  msg(INFO, "E10.4 decoder revision=%s profile=%u\n",e104::revision,pcSPS->m_e104Mode);
+#endif
 }
 
 void HLSyntaxReader::parseOPI(OPI *opi)

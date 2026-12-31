@@ -51,6 +51,9 @@
 #include "DecoderLib/DecCu.h"
 
 #include "CABACWriter.h"
+#if JVET_BJUT_ATG_E104
+#include "SplitQuote.h"
+#endif
 #include "IntraSearch.h"
 #include "InterSearch.h"
 #include "RateCtrl.h"
@@ -276,6 +279,9 @@ private:
   {
     Ctx start;
     Ctx best;
+#if JVET_BJUT_ATG_E104
+    e104::Level level;
+#endif
   };
 
   std::vector<CtxPair> m_ctxBuffer;

@@ -38,6 +38,9 @@
 #pragma once
 
 #include "CommonLib/Contexts.h"
+#if JVET_BJUT_ATG_E104
+#include "CommonLib/E104/State.h"
+#endif
 #include "CommonLib/BitStream.h"
 #include "tsaudit/BinTrace.h"
 
@@ -54,6 +57,14 @@ public:
   ~BinDecoderBase() {}
 
 public:
+#if JVET_BJUT_ATG_E104
+  e104::State path;
+  void setPathMode(unsigned mode)
+  {
+    CHECK(mode > e104::limit || (mode && Ctx::NumberOfContexts != 1362), "Incompatible E10.4 context count");
+    path.mode=mode; path.start();
+  }
+#endif
   void init(InputBitstream *bitstream);
   void uninit();
   void start();

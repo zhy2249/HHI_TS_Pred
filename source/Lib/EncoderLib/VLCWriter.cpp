@@ -37,6 +37,7 @@
  */
 
 #include "VLCWriter.h"
+#include "CommonLib/E104/Mode.h"
 #include "SEIwrite.h"
 
 #include "CommonLib/CommonDef.h"
@@ -1677,6 +1678,9 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
 
   sps_extension_flags[SPS_EXT__REXT] = pcSPS->m_spsRangeExtension.settingsDifferFromDefaults();
 
+#if JVET_BJUT_ATG_E104
+  sps_extension_flags[7] = pcSPS->m_e104Mode != 0;
+#endif
   // Other SPS extension flags checked here.
 
   for (int i = 0; i < NUM_SPS_EXTENSION_FLAGS; i++)
@@ -1708,6 +1712,14 @@ void HLSWriter::codeSPS(const SPS *pcSPS)
     {
       if (sps_extension_flags[i])
       {
+#if JVET_BJUT_ATG_E104
+        if (i == 7)
+        {
+          CHECK(!e104::code(pcSPS->m_e104Mode), "invalid E10.4 model");
+          xWriteCode(e104::code(pcSPS->m_e104Mode), 16, "e104_identity");
+          continue;
+        }
+#endif
         switch (SPSExtensionFlagIndex(i))
         {
         case SPS_EXT__REXT:

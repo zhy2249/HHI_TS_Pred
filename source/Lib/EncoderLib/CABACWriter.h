@@ -65,6 +65,15 @@ public:
 #else
   void initCtxModels(const Slice &slice);
 #endif
+#if JVET_BJUT_ATG_E104
+  void setPathMode(unsigned mode)
+  {
+    CHECK(!isEncoding(), "E10.4 only applies to final arithmetic emission");
+    auto &coder = static_cast<BinEncoderBase &>(m_binEncoder);
+    coder.setPathMode(mode);
+    m_path = mode ? &coder.path : nullptr;
+  }
+#endif
   void      setEncCu(EncCu *pcEncCu) { m_encCu = pcEncCu; }
   SliceType getCtxInitId(const Slice &slice);
   void      initBitstream(OutputBitstream *bitstream)
@@ -113,7 +122,11 @@ public:
   // coding (quad)tree (clause 7.3.8.4)
   void coding_tree(const CodingStructure &cs, Partitioner &pm, CUCtx &cuCtx, Partitioner *pPartitionerChroma = nullptr,
                    CUCtx *pCuCtxChroma = nullptr);
-  void split_cu_mode(const PartSplit split, const CodingStructure &cs, Partitioner &pm);
+  void split_cu_mode(const PartSplit split, const CodingStructure &cs, Partitioner &pm
+#if JVET_BJUT_ATG_E104
+                     , int64_t *quote = nullptr
+#endif
+                     );
 
   // coding unit (clause 7.3.8.5)
   void coding_unit(const CodingUnit &cu, Partitioner &pm, CUCtx &cuCtx);
@@ -268,6 +281,9 @@ public:
   CABACDataStore *m_CABACDataStore;
 
 private:
+#if JVET_BJUT_ATG_E104
+  e104::State *m_path = nullptr;   // null for all RDO estimators
+#endif
   BinEncIf        &m_binEncoder;
   OutputBitstream *m_bitstream;
   Ctx              m_testCtx;

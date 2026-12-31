@@ -453,6 +453,13 @@ bool EncCu::xCheckBestMode(CodingStructure *&tempCS, CodingStructure *&bestCS, P
        .add("ctx_hash",R13SearchDiagnostic::contextHash(m_CABACEstimator->getCtx()));
       R13SearchDiagnostic::emit("mode_result",f);
     }
+#if JVET_BJUT_ATG_E104
+    if(e104::priceMode()==1 && tempCS->cost!=MAX_DOUBLE){
+      m_CurrCtx->level.compare(tempCS->cost+(encDbOpt?tempCS->costDbOffset:0),
+                               bestCS->cost==MAX_DOUBLE?MAX_DOUBLE:bestCS->cost+(encDbOpt?bestCS->costDbOffset:0),
+                               r13ModeWon, tempCS->slice->isIntra());
+    }
+#endif
     if (r13ModeWon)
     {
       std::swap(tempCS, bestCS);
@@ -589,6 +596,9 @@ void EncCu::xCompressCU(CodingStructure *&tempCS, CodingStructure *&bestCS, Part
   m_sbtCostSave[0] = m_sbtCostSave[1] = MAX_DOUBLE;
 
   m_CurrCtx->start = m_CABACEstimator->getCtx();
+#if JVET_BJUT_ATG_E104
+  m_CurrCtx->level = {};
+#endif
 
   if (slice.m_chromaQpAdjEnabled)
   {
@@ -675,6 +685,9 @@ void EncCu::xCompressCU(CodingStructure *&tempCS, CodingStructure *&bestCS, Part
   }
 
   // set context states
+#if JVET_BJUT_ATG_E104
+  if(e104::priceMode()==1)m_CurrCtx->level.finish(slice.isIntra(),partitioner.currDepth);
+#endif
   m_CABACEstimator->getCtx() = m_CurrCtx->best;
 
   // QP from last processed CU for further processing
@@ -880,8 +893,16 @@ void EncCu::xCheckModeSplitCore(CodingStructure *&tempCS, CodingStructure *&best
   m_CABACEstimator->DeriveCtx::setNeighbourCus(*tempCS, partitioner.currArea(), partitioner.chType);
   m_CABACEstimator->getCtx() = m_CurrCtx->start;
   m_CABACEstimator->resetBits();
+#if JVET_BJUT_ATG_E104
+  const int pricing=e104::priceMode();
+  int64_t branch=0;
+  m_CABACEstimator->split_cu_mode(split,*tempCS,partitioner,pricing?&branch:nullptr);
+  uint64_t splitFracBits = e104::bill(m_CABACEstimator->getEstFracBits(),branch,pricing==4?2:0);
+  int64_t descendants=0;
+#else
   m_CABACEstimator->split_cu_mode(split, *tempCS, partitioner);
   uint64_t splitFracBits = m_CABACEstimator->getEstFracBits();
+#endif
 
   ComprCUCtx &comprCUCtx = *m_modeCtrl->comprCUCtx;
 
@@ -1019,6 +1040,9 @@ void EncCu::xCheckModeSplitCore(CodingStructure *&tempCS, CodingStructure *&best
       newMaxCostAllowed        = std::max(0.0, newMaxCostAllowed);
 
       xCompressCU(tempSubCS, bestSubCS, partitioner, newMaxCostAllowed);
+#if JVET_BJUT_ATG_E104
+      if(pricing==1)descendants+=m_CurrCtx->level.best;
+#endif
 
       if (bestSubCS->cost == MAX_DOUBLE)
       {
@@ -1057,6 +1081,11 @@ void EncCu::xCheckModeSplitCore(CodingStructure *&tempCS, CodingStructure *&best
 
   m_CurrCtx--;
 
+#if JVET_BJUT_ATG_E104
+  // Child bits already include the chosen corrections in feedback mode.
+  m_CurrCtx->level.set(branch+descendants,true);
+  if(pricing==2||pricing==3)splitFracBits=e104::bill(splitFracBits,branch,pricing);
+#endif
   tempCS->fracBits += splitFracBits;
   tempCS->cost = m_pcRdCost->calcRdCost(tempCS->fracBits, tempCS->dist);
 
@@ -3691,6 +3720,9 @@ bool EncCu::xCheckRDCostInterAmvr(CodingStructure *&tempCS, CodingStructure *&be
     {
       if (m_modeCtrl->useModeResult(encTestModeBase, tempCS, partitioner, false))
       {
+#if JVET_BJUT_ATG_E104
+        if(e104::priceMode()==1)m_CurrCtx->level.uncertain=true;
+#endif
         std::swap(tempCS, bestCS);
         // store temp best CI for next CU coding
         m_CurrCtx->best = m_CABACEstimator->getCtx();
@@ -4426,9 +4458,16 @@ void EncCu::xEncodeDontSplit(CodingStructure &cs, Partitioner &partitioner)
 {
   m_CABACEstimator->resetBits();
 
+#if JVET_BJUT_ATG_E104
+  int64_t leaf=0;
+  const int pricing=e104::priceMode();
+  m_CABACEstimator->split_cu_mode(CU_DONT_SPLIT,cs,partitioner,pricing?&leaf:nullptr);
+  m_CurrCtx->level.set(leaf,false);
+  cs.fracBits+=e104::bill(m_CABACEstimator->getEstFracBits(),leaf,pricing);
+#else
   m_CABACEstimator->split_cu_mode(CU_DONT_SPLIT, cs, partitioner);
-
-  cs.fracBits += m_CABACEstimator->getEstFracBits();   // split bits
+  cs.fracBits += m_CABACEstimator->getEstFracBits();
+#endif
   cs.cost = m_pcRdCost->calcRdCost(cs.fracBits, cs.dist);
 }
 
