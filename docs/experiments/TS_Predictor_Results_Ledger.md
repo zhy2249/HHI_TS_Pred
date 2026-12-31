@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2026-12-31 · SIR-D6-41　BVI 配对与跨块信息重放
+
+36 对 BVI-DVC 同源历史 Current，LB 16 帧、RA 33 帧。72 条教师观察、1,764 帧通过，20 个开发点完成 11 种节点路由、20 组空间对照和 30 种联合读出的整数载荷重放。无本轮新 CTC 数据，Y/U/V 和 6∶1∶1 BD-rate 不适用。[来源](results/atg_e10_mixed/sir_d6_41/README.md)
+
 ## 2026-12-31 · SIR-D6-40　BVI 后继状态与整数权值
 
 既有 BVI-DVC 36 对，LB 16 帧、RA 33 帧，开发点各 10。六种机制、两套量化训练安排已逐点重放。原始 Cover37 每个常规行均复现，压紧模型独立读入全部一致。无新增 Y/U/V、6∶1∶1 BD-rate 和正式编码数据。[来源](results/atg_e10_mixed/sir_d6_40/README.md)
