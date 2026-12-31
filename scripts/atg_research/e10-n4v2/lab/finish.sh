@@ -1,0 +1,17 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+export PYTHONDONTWRITEBYTECODE=1
+python3 lab/stats.py clock >log/stats
+python3 lab/query.py
+python3 lab/verify.py
+python3 lab/results.py
+python3 lab/pdf.py
+(cd report && python3 peek.py ../release/N4.pdf 1 2 7)
+python3 lab/book.py
+python3 lab/html.py
+python3 lab/kit.py >log/finalkit
+tail -4 log/finalkit
+cd release
+sha256sum N4*.zip N4.html N4.xlsx N4.pdf >SHA256SUMS
+sha256sum -c SHA256SUMS

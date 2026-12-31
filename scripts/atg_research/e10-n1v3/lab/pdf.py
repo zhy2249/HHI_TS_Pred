@@ -1,0 +1,71 @@
+from layout import *
+def tag(m):return name(m)+' '+longs[m.bit_length()-1]
+def keep(c,m):return f"{100*value(c,'L',m)/value(c,'H',m):.1f}%"
+def foot(s):return 'N1-V3    /    '+s
+def unit(k):return amount(bank[k]['fixed_B'])
+page('研究结论','划分预测，哪些信息值得保留？','BVI-DVC 独立训练    /    两片两配置四点    /    2026 年 12 月 27 日',foot('以重训练 Current 为 100%   ·   负 BD-rate 节码   ·   两片等权   ·   非正式全帧'))
+call('优先保留 SPV，另存无时域 SP 和带标签图的 SPRV','查表 SPV 在 LB、RA 分别节码 0.6313% 和 0.3449%，保留查表全开节码幅度的约 96% 和 94%。它不维护参考结构标签图，仍访问参考像素和运动场。')
+head('直接对原始重训练 Current')
+table(['组合','宏值','LB BD','RA BD','LB 解码','RA 解码','模型 B'],[[k,bank[k]['mode'],*both(k),*times(k),unit(k)]for k in [e(v,m)for v in variants for m in [3,9,11,15,31]]],[20,9,14,14,14,14,15],'lcrrrrr',9.7,21.8,hi=[4,7,8],gb=[5])
+note('H 为高容量树模型，L 为六位地址加性查表。S 空间几何，P 划分路径，R 参考结构，V 参考纹理和运动，J 时空一致性。模型 B 是单组合固定数据，不含参考图缓存和代码。')
+head('主要取舍')
+bodytext('LB 独立最强为 V，RA 为 S。所有双分支组合中，SV 在两种架构、两种配置均领先。加入 P 后两配置继续改善。J 可以单独产生节码，但加到四项上有时回退。')
+note('BQMall、Johnny，QP 22、27、32、37，Y/U/V 按 6∶1∶1 加权。LB 32 帧，RA 33 帧。主结果是固定路径整数码流和逐帧解码核验，局部原生编码另列。')
+for c in cfgs:
+ page('独立与增量',c+'_HIGH　分支收益和解码时间','独立值对 Current。最后加入按全开相对其余四项的实际四点曲线计算。',foot(c+'   ·   effects.csv   ·   increments.csv   ·   timing.csv'))
+ for v,t in [('H','高容量'),('L','加性查表')]:
+  head(v+'　'+t)
+  tab=[]
+  for i in bits:
+   a=e(v,i);b=eff[c,a]
+   tab.append([tag(i),pct(b['independent']),pct(b['last']),pct(b['median']),b['positive']+'/16',tshow(clock(c,a))])
+  table(['分支','独立','最后加入','中位增量','改善数','解码比'],tab,[27,15,16,16,13,13],'lrrrcr',9.45,24.5,hi=[3 if c=='LB'else 0,4])
+ if c=='LB':
+  call('V 保留明显的条件价值，J 的表现取决于模型','L 的 V 单开节码 0.4658%，在 SPRJ 上最后加入仍省 0.1025%。J 单开节码 0.3895%，在 SPRV 上最后加入反而增码 0.0147%，8 个码率点均回退。')
+ else:
+  call('S 覆盖最广，时域信息只在一部分位置可用','L 的 S 单开节码 0.1938%，最后加入还省 0.1470%。V 在此 RA 窗口仅覆盖约 46.2% 的划分位。最后加入 J 的 H 和 L 方向不同，不能把小幅改善当成稳定结论。')
+ note('加入背景为其他四条分支的 16 个子集。包含空集 Current，每种组合独立训练。改善数是对照方向计数，不能当作 16 个独立片名。正的增量代表增码。')
+page('组合取舍','加入一条分支能再省多少？','每一行重新比较两条曲线。同一字母在本页始终表示同一信息源。',foot('summary.csv   ·   increments.csv   ·   独立编码和组合增量不可相加'))
+head('在相同背景上加入信息')
+table(['基准 → 候选','H　LB','H　RA','L　LB','L　RA'],[[name(a)+' → '+name(b),*[x for v in variants for x in both(e(v,b),e(v,a))]]for a,b in [(1,3),(1,9),(8,9),(9,11),(3,7),(3,11),(7,15),(11,15),(13,29),(15,31),(11,31)]],[30,17.5,17.5,17.5,17.5],'lrrrr',9.45,22.7,hi=[3,7,9])
+head('额外采集依赖')
+table(['组合','参考亮度','运动场','标签图','额外结构图 B／幅'],[['SP','无','无','无','0'],['SPR','无','无','有','24,960 / 57,600'],['SV、SPV','有','有','无','0'],['SPRV、任意含 J','有','有','有','24,960 / 57,600']],[28,15,15,14,28],'lcccr',9.45,21.5,hi=[2])
+bodytext('J 由 S、R、V 派生。去掉评分端的 R 而继续使用 J，仍要保留参考结构图。SPV 与 SPRV 的直接比较可用于判断引入该图的实际价值。')
+note('每幅图按每个 4×4 格点一个字节计，表内顺序为 BQMall / Johnny，不含对齐和同时驻留的其他参考图。')
+page('覆盖与机制','哪些事件真正产生节码？','位置采集比例与单位局部费用分开评价。分母是实际发送的 N1 常规位。',foot('coverage.csv   ·   cost_available.csv   ·   symbols.csv'))
+av=ix(read('cost_available'),'cfg','method')
+head('查表单项的工作范围')
+table(['分支','LB 覆盖','RA 覆盖','LB 节约/次','RA 节约/次'],[[tag(i),*[tshow(av[c,e('L',i)]['coverage_pct'])for c in cfgs],*[f"{float(av[c,e('L',i)]['bits_per_hit']):.5f}"for c in cfgs]]for i in bits],[28,17,17,19,19],'lrrrr',9.8,23.7,hi=[0,3])
+note('每次节约单位为 bit，取该分支可用的事件。V 从 LB 转到 RA，既有覆盖比例下降，也有每次可用所能节省的位数减少。')
+head('四种划分事件的局部整数区间费用变化')
+sy=ix(read('symbols'),'cfg','method','axis')
+table(['配置','候选','划分标志','四叉','方向','二分三分'],[[c,k,*[pct(sy[c,k,str(i)]['local_pct'],3)for i in range(4)]]for c in cfgs for k in ['H_SPRVJ','L_SP','L_SPV','L_SPRVJ']],[10,20,19,17,17,17],'clrrrr',9.3,21.4,hi=[2,6],gb=[4])
+bodytext('SPV 的 L 在 LB 约 86.5%、RA 约 90.5% 的局部净节省来自是否划分和是否四叉。后两类位是否值得用同样预算，可以进一步对照。')
+note('局部区间费用不含终止、转义、完整包头和其他事件的传播。这里没有单独测试只开启前两类位时的 BD-rate。')
+page('对照与边界','相对前轮和原三组的进展','只比较划分语法，旧版直接复用校验过的同窗评测点。历史时间未在本轮复测。',foot('summary.csv   ·   history.csv   ·   前轮 N1 及 ER1 参考方案'))
+head('各方案直接相对 Current，或本轮全开相对指定参考')
+hist=[('前轮 N1-R2','old_SPRVJ'),('原组 2 W1','R0_G2_N1'),('原组 3','R0_G3_N1'),('BVI 重训组 3','R1_G3_N1'),('ER1 R2','R2_N1'),('ER1 NT','NT_N1'),('ER1 R3','R3_N1')]
+table(['参考','参考 LB','参考 RA','H 对其 LB','H 对其 RA','L 对其 LB','L 对其 RA'],[[title,*both(k),*both('H_SPRVJ',k),*both('L_SPRVJ',k)]for title,k in hist],[19,13,13,14,14,14,14],'lrrrrrr',8.9,22.4,hi=[0,2])
+head('查表相对同一组合高容量模型')
+table(['组合','L 对 H　LB','L 对 H　RA','LB 保留','RA 保留'],[[name(i),*both(e('L',i),e('H',i)),*[keep(c,i)for c in cfgs]]for i in (3,9,11,15,31)],[20,20,20,20,20],'lrrrr',9.6,23,hi=[2,3])
+bodytext('H 全开在 LB 已接近原组 3 的同一语法范围，RA 略有差距。原 ER1 R2 额外开放历史信息与概率内部状态等，尚有未回收的能力。')
+note('H 和 L 都以 BVI-DVC 拟合。输入分支边界与前轮一致，但训练规模、表述方式和选择规则共同变化。不能将曲线差异全部解释成训练集变化。')
+page('复杂度','解码时间与算法工作量','时间相对原始重训练 Current，按配置内各点进程 CPU 秒数中位数合计后取比。',foot('timing.csv    ·   clock_points.csv    ·    resources.csv    ·    size.csv'))
+head('通用程序与单模型程序')
+ck=['off','fallback','H_SPRVJ','L_SP','L_SV','L_SPV','L_SPRV','L_SPRVJ','Slim43','Slim63']
+table(['候选','LB 时间','RA 时间','LB 最慢','RA 最慢','轮数'],[[k,*times(k),*times(k,'peak'),str(tm['LB',k]['rounds'])if live else'—']for k in ck],[24,16,16,16,16,12],'lrrrrc',9.4,20.5,hi=[5,8,9],gb=[2,8])
+note('off 为宏 0，fallback 为研究程序读取 Current。Slim43 是 SPV，Slim63 是五项全开。两种独立构建只实现一个评分模型，地址条件直接生成 C++ 代码。')
+head('每个 N1 位的平均工作量')
+table(['版本','模型 B','字段','LB 判断','RA 判断','LB 读值','RA 读值'],[[k,unit(k),bank[k]['fields'],*[f"{float(dep[c,k][f]):.1f}" for f in ('test_target','read_target')for c in cfgs]]for k in ['H_SPRVJ','L_SP','L_SPV','L_SPRV','L_SPRVJ']],[20,15,10,14,14,14,14],'lrrrrrr',9.4,21,hi=[2,4])
+note('H 按节点判断和叶值读取计。L 按地址位判断和独立评分查表计，原行回退也计入分母。未计入信息采集、普通 CABAC 和最终映射，不能直接等同硬件周期。软件小幅时间差异仍受抖动影响。')
+page('验证与交付','可复现范围与版本切换','权值、地址和门限不按 LB 或 RA 分流，按当前有效信息统一使用。',foot('N1-V3   ·   详细结果及独立复算工具见研究包'))
+head('数据与隔离')
+table(['用途','片名数','输入点','累计帧数','划分事件','保留事件'],[[{'fit':'初步拟合','dev':'开发筛选','all':'最终重训','test':'研发评价'}[a['role']],*[amount(a[h]) for h in ['contents','streams','frames','population','retained']]]for a in read('data')if a['cfg']=='all'],[18,12,13,16,19,22],'lrrrrr',9.6,23,hi=[2])
+bodytext('BVI-DVC 按源拆分。初步拟合和开发选择相互隔离，选定结构后用全部训练点重新拟合。两片测试内容从未用于本轮拟合，但有前期研究记录。')
+head('实施与验证')
+bodytext('1,024 个候选点逐帧哈希核验，另外 42 次完整重建摘要检查。RaceHorsesC 的 128×128 裁剪验证 LB 5 帧和 RA 41 帧，包括第二个 CRA 重入。全工程 Release 构建覆盖普通编解码器和解码分析器。')
+note('3,824 次调用包括预热、重复参考和各候选。只对两个代表片做短窗验证，未开展正式全帧或服务器测试。')
+head('TypeDef.h 中统一使用 JVET_BJUT_ATG_N1')
+table(['工程','宏值','范围'],[['N1-V3','0','原始重训练 Current'],['N1-V3','1～31 / 32','高容量子集 / 公共条件'],['N1-V3','33～63 / 64','加性查表子集 / 公共条件'],['N1-L43','43 / 0','只保留 SPV / Current'],['N1-L63','63 / 0','保留五项 / Current']],[22,27,51],'lcl',9.55,21,hi=[3,4])
+note('S、P、R、V、J 分别加 1、2、4、8、16，L 再加 32。独立程序只读同一实验身份的码流及 Current。')
+pdf()

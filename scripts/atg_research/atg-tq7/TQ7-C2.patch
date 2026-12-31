@@ -1,0 +1,211 @@
+--- a/Makefile
++++ b/Makefile
+@@ -63,6 +63,16 @@
+     BUILD_PRESET_RELWITHDEBINFO := xcode-rd
+   endif
+   ifeq ($(UNAME_S),Linux)
++    # Configure without a Ninja dependency when only GNU Make is available.
++    ifeq ($(shell command -v ninja 2>/dev/null),)
++      CONFIG_OPTIONS += -G "Unix Makefiles"
++    endif
++    ifeq ($(enable-lto),)
++      CONFIG_OPTIONS += -DNX2_ENABLE_LINK_TIME_OPT=OFF
++    endif
++    # A bare make -j has no job limit. Bound concurrent C++ jobs on the host.
++    HHI_JOBS ?= $(if $(CMAKE_BUILD_PARALLEL_LEVEL),$(CMAKE_BUILD_PARALLEL_LEVEL),5)
++    HHI_PARALLEL := --parallel $(HHI_JOBS)
+     CONFIG_PRESET_RELEASE := vscode-r
+     CONFIG_PRESET_DEBUG := vscode-d
+     CONFIG_PRESET_RELWITHDEBINFO := vscode-rd
+@@ -77,7 +87,7 @@
+ 
+ ifeq ($(CMAKE_MCONFIG),)
+ release: configure-release
+-	cmake --build --preset $(BUILD_PRESET_RELEASE)
++	cmake --build --preset $(BUILD_PRESET_RELEASE) $(HHI_PARALLEL)
+ 
+ debug: configure-debug
+ 	cmake --build --preset $(BUILD_PRESET_DEBUG)
+@@ -86,7 +96,7 @@
+ 	cmake --build --preset $(BUILD_PRESET_RELWITHDEBINFO)
+ else
+ release: configure-static
+-	cmake --build --preset $(BUILD_PRESET_RELEASE)
++	cmake --build --preset $(BUILD_PRESET_RELEASE) $(HHI_PARALLEL)
+ 
+ debug: configure-static
+ 	cmake --build --preset $(BUILD_PRESET_DEBUG)
+--- a/source/App/DecoderApp/decmain.cpp
++++ b/source/App/DecoderApp/decmain.cpp
+@@ -110,6 +110,11 @@
+   // print information
+   fprintf(stdout, "\n");
+   fprintf(stdout, "NextSoftware2: Decoder Version %s ", NX2_VERSION);
++#if JVET_BJUT_TQ7
++  fprintf(stdout, "[TQ7-C2=0x%04X] ", TQ7_C2_ID);
++#else
++  fprintf(stdout, "[TQ7=0] ");
++#endif
+   fprintf(stdout, NVM_ONOS);
+   fprintf(stdout, NVM_COMPILEDBY);
+   fprintf(stdout, NVM_BITS);
+--- a/source/App/EncoderApp/encmain.cpp
++++ b/source/App/EncoderApp/encmain.cpp
+@@ -120,6 +120,11 @@
+   // print information
+   fprintf(stdout, "\n");
+   fprintf(stdout, "NextSoftware2: Encoder Version %s ", NX2_VERSION);
++#if JVET_BJUT_TQ7
++  fprintf(stdout, "[TQ7-C2=0x%04X] ", TQ7_C2_ID);
++#else
++  fprintf(stdout, "[TQ7=0] ");
++#endif
+   fprintf(stdout, NVM_ONOS);
+   fprintf(stdout, NVM_COMPILEDBY);
+   fprintf(stdout, NVM_BITS);
+--- a/source/Lib/CommonLib/DepQuant.cpp
++++ b/source/Lib/CommonLib/DepQuant.cpp
+@@ -871,6 +871,23 @@
+                                          2, 2,  2,  2,  2,  2,  2,  2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                                          1, 1,  1,  1,  1,  1,  1,  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
+ 
++#if JVET_BJUT_TQ7
++// C2. Low bit of the four-state machine determines the DQ lattice.
++// Its complementary bit, the first three scan positions and the
++// immediately preceding support bit select the reconstruction phase.
++// The eight entries in each row replace weights for DQ indices 1..8.
++static constexpr int8_t c2Phase[8][8] = {
++  { 75, 9, 24, 12, 8, 33, 42, 29 },
++  { 104, 30, 67, 20, 43, 26, 30, 28 },
++  { 58, 54, 27, 72, 44, 11, -14, 48 },
++  { 72, 57, 14, 21, 17, 11, -6, -9 },
++  { 74, 31, 14, 22, 34, 44, 34, 14 },
++  { 69, 13, 28, 26, 25, 39, 39, 24 },
++  { 78, 28, 21, 20, 20, 18, 12, -21 },
++  { 63, 34, 28, 12, 45, 25, 5, 12 },
++};
++#endif
++
+ void Quantizer::dequantBlock(const TransformUnit &tu, const CompID compID, const QpParam &cQP, CoeffBuf &recCoeff,
+                              bool enableScalingLists, int *piDequantCoef, const uint64_t stateTransTab) const
+ {
+@@ -921,6 +938,14 @@
+     IQUANT_SHIFT + 1 - qpPer - transformShift + (enableScalingLists ? LOG2_SCALING_LIST_NEUTRAL_VALUE : 0);
+   Intermediate_Int invQScale = g_invQuantScales[needsSqrt2ScaleAdjustment ? 1 : 0][qpRem];
+   Intermediate_Int add       = (shift < 0) ? 0 : ((1 << shift) >> 1);
++#if JVET_BJUT_TQ7
++  const bool useC2 = compID == COMP_Y && !enableScalingLists && channelBitDepth == 10 &&
++                     tu.cs->slice->m_depQuantEnabledIdc == 1 && CU::isInter(*tu.cu) &&
++                     !tu.cs->slice->m_explicitScalingListUsed && !tu.cs->slice->m_signDataHidingEnabledFlag &&
++                     area.width >= 4 && area.width <= 32 && area.height >= 4 && area.height <= 32 &&
++                     tu.mtsIdx[compID] != MtsType::SKIP && TU::getDelayedSignCoding(tu, compID);
++  int previous = lastScanIdx + 2;
++#endif
+     //----- dequant coefficients -----
+   for (int state = 0, scanIdx = lastScanIdx; scanIdx >= 0; scanIdx--)
+   {
+@@ -945,10 +970,19 @@
+       {
+         const int     qAbs2      = qAbs + 1;
+         const int64_t nomTCoeff2 = ((int64_t)qAbs2 * (int64_t)invQScale + add) >> ((shift < 0) ? 0 : shift);
++#if JVET_BJUT_TQ7
++        const unsigned cell = unsigned(state >> 1) | (unsigned(scanIdx < 3) << 1)
++                              | (unsigned(previous == scanIdx + 1) << 2);
++        const int coefShift = useC2 && qAbs <= 8 ? c2Phase[cell][qAbs - 1] : coeffShiftArray[qAbs];
++#else
+         const int     coefShift  = coeffShiftArray[qAbs];
++#endif
+         nomTCoeff                = (int64_t)((1024 - coefShift) * nomTCoeff + coefShift * nomTCoeff2) >> 10;
+       }
+       tCoeff[rasterPos] = (TCoeff)Clip3<int64_t>(minTCoeff, maxTCoeff, qSgn * nomTCoeff);
++#if JVET_BJUT_TQ7
++      previous = scanIdx;
++#endif
+     }
+     state = int((stateTransTab >> ((state << 3) + ((level & 1) << 2))) & 15);
+   }
+--- a/source/Lib/CommonLib/TypeDef.h
++++ b/source/Lib/CommonLib/TypeDef.h
+@@ -41,6 +41,18 @@
+ 
+ #define CABAC_RETRAINED_INIT 1
+ 
++// TQ7 C2: phase- and occupancy-conditioned dequantization. Set to 0 for the retrained Current.
++#define JVET_BJUT_TQ7 2
++#if JVET_BJUT_TQ7 != 0 && JVET_BJUT_TQ7 != 2
++#error TQ7 requires either 0 (Current) or 2 (C2).
++#endif
++#if JVET_BJUT_TQ7 && !CABAC_RETRAINED_INIT
++#error TQ7 C2 was defined for the retrained baseline.
++#endif
++#if JVET_BJUT_TQ7
++static constexpr unsigned TQ7_C2_ID = 0xD7A2;
++#endif
++
+ #ifndef __COMMONDEF__
+ #error Include CommonDef.h not TypeDef.h
+ #endif
+--- a/source/Lib/DecoderLib/VLCReader.cpp
++++ b/source/Lib/DecoderLib/VLCReader.cpp
+@@ -2790,6 +2790,9 @@
+   }
+ 
+   xReadFlag(uiCode, "sps_extension_present_flag");
++#if JVET_BJUT_TQ7
++  CHECK(!uiCode, "TQ7 C2 requires its private SPS identity");
++#endif
+ 
+   if (uiCode)
+   {
+@@ -2812,11 +2815,25 @@
+             "The value of sps_range_extension_flag shall be 0 when BitDepth is less than or equal to 10.");
+     }
+ 
++#if JVET_BJUT_TQ7
++    CHECK(!sps_extension_flags[7], "Missing TQ7 C2 identity");
++#else
++    CHECK(sps_extension_flags[7], "Private SPS extension 7 is disabled in TQ7 Current mode");
++#endif
+     bool bSkipTrailingExtensionBits = false;
+     for (int i = 0; i < NUM_SPS_EXTENSION_FLAGS; i++) // loop used so that the order is determined by the enum.
+     {
+       if (sps_extension_flags[i])
+       {
++#if JVET_BJUT_TQ7
++        if (i == 7)
++        {
++          CHECK(bSkipTrailingExtensionBits, "Unknown extension before TQ7 id");
++          xReadCode(16, uiCode, "tq7_inverse_transform_id");
++          CHECK(uiCode != TQ7_C2_ID, "Wrong TQ7 identity");
++          continue;
++        }
++#endif
+         switch (SPSExtensionFlagIndex(i))
+         {
+         case SPS_EXT__REXT:
+--- a/source/Lib/EncoderLib/VLCWriter.cpp
++++ b/source/Lib/EncoderLib/VLCWriter.cpp
+@@ -1678,6 +1678,9 @@
+   sps_extension_flags[SPS_EXT__REXT] = pcSPS->m_spsRangeExtension.settingsDifferFromDefaults();
+ 
+   // Other SPS extension flags checked here.
++#if JVET_BJUT_TQ7
++  sps_extension_flags[7] = true;
++#endif
+ 
+   for (int i = 0; i < NUM_SPS_EXTENSION_FLAGS; i++)
+   {
+@@ -1708,6 +1711,13 @@
+     {
+       if (sps_extension_flags[i])
+       {
++#if JVET_BJUT_TQ7
++        if (i == 7)
++        {
++          xWriteCode(TQ7_C2_ID, 16, "tq7_inverse_transform_id");
++          continue;
++        }
++#endif
+         switch (SPSExtensionFlagIndex(i))
+         {
+         case SPS_EXT__REXT:

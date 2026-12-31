@@ -1,0 +1,144 @@
+#pragma once
+#include "atom.hpp"
+#ifndef D6_WIDTH
+#define D6_WIDTH 16
+#endif
+constexpr int H=D6_WIDTH;
+struct alignas(32) Vec{
+ float z[H]{};
+ void add(const Vec&v){for(int i=0;i<H;i++)z[i]+=v.z[i];}
+};
+inline float retention(int j){return 1.f-exp2f(-.15f-1.25f*(j%5));}
+inline float smooth(float x){return x/sqrtf(1.f+x*x);}
+constexpr int Extended=D6N+96;
+struct Cell{
+ Vec old,ctx,dir,gate,write;
+ Vec feed,first,second,tail;float err,coef;
+};
+struct Qmix{float b,a,u;};
+constexpr Qmix factors[]={{0,0,0},{.0625f,.0625f,0},{0,.125f,0},{.125f,0,0},{0,0,.125f},{.25f,.25f,0}};
+inline float signum(int j){return (j&1)?-1.f:1.f;}
+struct Model{
+ vector<Vec>x;
+ Vec st;
+ int variant;
+ explicit Model(int k):x(Extended),variant(k){}
+ void clear(){st={};}
+ float query(const Atom&v,Cell&c){
+  c.old=st;
+  c.dir=x[baseRead+v.id];
+  for(int i=1;i<4;i++)c.dir.add(x[baseRead+v.out(i)]);
+  c.ctx=x[v.in(0)];
+  for(int i=1;i<6;i++)c.ctx.add(x[v.in(i)]);
+  c.tail=x[v.in(6)];for(int i=7;i<F;i++)c.tail.add(x[v.in(i)]);
+  c.ctx.add(c.tail);
+  auto&k=factors[variant];
+  float y=0;
+  for(int j=0;j<H;j++){
+   c.feed.z[j]=c.ctx.z[j];
+   float z=c.ctx.z[j]+c.old.z[j];
+   c.ctx.z[j]=z;
+   float v0=k.b*c.feed.z[j]+k.a*c.old.z[j]+k.u*c.tail.z[j];
+   y+=(c.dir.z[j]+signum(j)*v0)*c.ctx.z[j];
+  }
+  return y;
+ }
+ void commit(const Atom&v,Cell&c){
+  c.coef=v.y-(v.r==512?.5f:(v.r+.5f)/512.f);
+  c.first=x[D6N+v.group];c.second=x[D6N+48+v.group];
+  c.gate=x[baseGate+v.id*2+v.y];c.write=x[baseWrite+v.id*2+v.y];
+  for(int j=0;j<H;j++){
+   auto&u=c.write.z[j];auto&a=c.gate.z[j];
+   a=(.5f+.5f*smooth(a));
+   float f=c.first.z[j];
+   float g=c.second.z[j]*c.coef;
+   float v1=c.feed.z[j];
+   u=smooth(u)+(f-1)*c.feed.z[j]+g*v1;
+   st.z[j]+= (1-a)*(u-st.z[j]);
+  }
+ }
+ void load(string tag){
+  ifstream file("path4/work/"+tag+".bin",ios::binary);file.read((char*)x.data(),sizeof(Vec)*x.size());assert(file&&file.peek()==EOF);
+ }
+};
+struct Learn:Model{
+ vector<Vec>grad,vel,root;
+ vector<int>touched,stamp,step;
+ int it=0;
+ explicit Learn(int k):Model(k),grad(Extended),vel(Extended),root(Extended),stamp(Extended,-1),step(Extended){
+  mt19937 rng(13321);normal_distribution<float>d(0.f,1.f);
+  for(int q=0;q<D6N;q++)for(int j=0;j<H;j++){
+   float a=retention(j)*2-1;
+   x[q].z[j]=q>=baseGate?clamp(a/sqrtf(1-a*a),-1.6f,2.5f):
+     d(rng)*(q>=baseWrite?.08f:q>=baseRead?.004f:.055f);
+  }
+ }
+ void push(int k,const Vec&d){
+  if(stamp[k]!=it){stamp[k]=it;touched.push_back(k);}
+  grad[k].add(d);
+ }
+ void back(const Atom&e,const Cell&c,Vec&adj){
+  Vec key,dir,gate,val,d1,d2,tail;
+  auto&k=factors[variant];
+  for(int j=0;j<H;j++){
+   const bool bias=true;
+   const bool read=false;
+   float f=(bias?c.first.z[j]:0)-1;
+   float g=c.second.z[j]*c.coef;
+   float target=read?c.dir.z[j]:c.feed.z[j];
+   float a=c.gate.z[j],u=c.write.z[j],v=2*a-1,tau=u-f*c.feed.z[j]-g*target;
+   float du=1-tau*tau,dv=1-v*v,to=(1-a)*adj.z[j];
+   val.z[j]=to*du*sqrtf(max(0.f,du));gate.z[j]=adj.z[j]*(c.old.z[j]-u)*.5f*dv*sqrtf(max(0.f,dv));
+   float base=k.b*c.feed.z[j]+k.a*c.old.z[j]+k.u*c.tail.z[j];
+   float back=c.err*(c.dir.z[j]+signum(j)*base);
+   float mul=c.err*signum(j)*c.ctx.z[j];
+   adj.z[j]=back+k.a*mul+a*adj.z[j];
+   key.z[j]=back+k.b*mul+to*(f+g);
+   tail.z[j]=key.z[j]+k.u*mul;
+   dir.z[j]=c.err*c.ctx.z[j]+(read?to*g:0);
+   d1.z[j]=to*c.feed.z[j];d2.z[j]=to*c.coef*target;
+  }
+  push(D6N+e.group,d1);
+  push(D6N+48+e.group,d2);
+  for(int i=0;i<F;i++)push(e.in(i),i<6?key:tail);
+  for(int i=0;i<4;i++)push(baseRead+e.out(i),dir);
+  push(baseWrite+e.id*2+e.y,val);
+  push(baseGate+e.id*2+e.y,gate);
+ }
+ void apply(float lr){
+  for(int v:touched){
+   ++step[v];auto&t=x[v];auto&a=vel[v];auto&b=root[v];
+   float r=lr*sqrt(1.-pow(.995,step[v]))/(1.-pow(.91,step[v]));
+   if(v>=baseGate)r*=1.8f;
+   for(int j=0;j<H;j++){
+    float d=clamp(grad[v].z[j],-80.f,80.f);
+    a.z[j]=.91f*a.z[j]+.09f*d;b.z[j]=.995f*b.z[j]+.005f*d*d;
+    t.z[j]=t.z[j]*(v>=baseGate?.999998f:.99993f)+r*a.z[j]/(.0001f+sqrtf(b.z[j]));
+    if(v>=D6N)t.z[j]=clamp(t.z[j],-2.f,2.f);
+    grad[v].z[j]=0;
+   }
+  }
+  ++it;touched.clear();
+ }
+ void train(const Atom*obs,int n,int burn){
+  assert(n<=128);Cell cells[128];clear();
+  for(int i=0;i<n;i++){
+   auto&v=obs[i];if(v.pass())continue;
+   auto&c=cells[i];float d=query(v,c);
+   c.err=i<burn?0:v.y-1.f/(1+expf(-clamp(prior[v.r]+d,-12.f,12.f)));
+   commit(v,c);
+  }
+  Vec adj;
+  for(int i=n-1;i>=0;i--)if(!obs[i].pass())back(obs[i],cells[i],adj);
+ }
+ void store(string tag){
+  auto p="path4/work/"+tag+".bin";
+  ofstream f(p+".partial",ios::binary);Vec zero;
+  for(int i=0;i<Extended;i++){
+   if(step[i]||i>=baseGate)f.write((char*)&x[i],sizeof(Vec));else f.write((char*)&zero,sizeof(Vec));
+  }
+  f.close();assert(f);int fd=open((p+".partial").c_str(),O_RDONLY);
+  int rc=fsync(fd);assert(!rc);close(fd);
+  rc=rename((p+".partial").c_str(),p.c_str());assert(!rc);
+ }
+};

@@ -1,0 +1,257 @@
+--- a/source/Lib/CommonLib/DepQuant.cpp
++++ b/source/Lib/CommonLib/DepQuant.cpp
+@@ -1831,9 +1831,6 @@
+   std::unique_ptr<TqBank> tqBank;
+   bool retain = false;
+   bool extraBasis = false;
+-#if JVET_BJUT_TQ18 == 2
+-  tq16::Atom request = tq16::Atom::unchanged;
+-#endif
+ #endif
+   DepQuant();
+ 
+@@ -2295,10 +2292,6 @@
+     const int slot = tu.mtsIdx[COMP_Y]-MtsType::MTS_1;
+     if (orig.active(intra))
+     {
+-#if JVET_BJUT_TQ18 == 2
+-      if (!extraBasis)
+-        request=tq16::select(intra,slot,slot==5 ? 2 : 1);
+-#endif
+       // Keep the ordinary winner if it already sends the desired answer.
+       if (tq18::plan(orig,intra,slot).length >= 0 && tq18::replacement(orig,intra,slot)==extraBasis)
+       {
+@@ -2336,46 +2329,6 @@
+ DepQuant::~DepQuant() { delete static_cast<DQIntern::DepQuant *>(p); }
+ #if JVET_BJUT_TQ18
+ 
+-#if JVET_BJUT_TQ18 == 2
+-int DepQuant::tq18Request() const
+-{
+-  return int(static_cast<const DQIntern::DepQuant*>(p)->request);
+-}
+-
+-void DepQuant::tq18Alternate(TransformUnit& tu, const CCoeffBuf& coeff, TCoeff& sum,
+-                            const QpParam& qp, const Ctx& ctx)
+-{
+-  auto& eng=*static_cast<DQIntern::DepQuant*>(p);
+-  auto& pool=eng.tqBank->pool;
+-  // Preserve the best legal ordinary geometry. Compare one candidate from
+-  // each geometry by actual fractional rate and reconstruction in the owner.
+-  const int n=int(tu.Y().area());
+-  tq18::Word keep;
+-  const bool had=pool.count>0;
+-  if(had)
+-  {
+-    keep.last=pool.words[0].last; keep.sum=pool.words[0].sum; keep.score=pool.words[0].score;
+-    std::memcpy(keep.q,pool.words[0].q,n*sizeof(TCoeff));
+-  }
+-  pool.clear();
+-  eng.extraBasis=true;
+-  quant(tu,COMP_Y,coeff,sum,qp,ctx);
+-  eng.extraBasis=false;
+-  if(had)
+-  {
+-    if(pool.count>1)pool.count=1;
+-    pool.add(keep,n);
+-  }
+-  if (pool.count)pool.words[0].install(tu,sum);
+-  else
+-  {
+-    tu.getCoeffs(COMP_Y).fill(0);
+-    tu.lastPos[COMP_Y]=-1;
+-    sum=0;
+-  }
+-}
+-#endif
+-
+ const tq18::Paths* DepQuant::tq18Alternatives() const
+ {
+   const auto& b = static_cast<const DQIntern::DepQuant*>(p)->tqBank;
+@@ -2391,9 +2344,6 @@
+ #if JVET_BJUT_TQ18
+   auto &engine=*static_cast<DQIntern::DepQuant*>(p);
+   if (engine.tqBank && !engine.extraBasis) engine.tqBank->pool.clear();
+-#if JVET_BJUT_TQ18 == 2
+-  if (!engine.extraBasis) engine.request=tq16::Atom::unchanged;
+-#endif
+ #endif
+   const bool preferDQ = true;   // set to false if normal RDOQ should be used
+   const bool useRegularResidualCoding =
+--- a/source/Lib/CommonLib/DepQuant.h
++++ b/source/Lib/CommonLib/DepQuant.h
+@@ -53,10 +53,6 @@
+   virtual ~DepQuant();
+ #if JVET_BJUT_TQ18
+   const tq18::Paths* tq18Alternatives() const;
+-#if JVET_BJUT_TQ18 == 2
+-  int tq18Request() const;
+-  void tq18Alternate(TransformUnit&, const CCoeffBuf&, TCoeff&, const QpParam&, const Ctx&);
+-#endif
+ #endif
+ 
+   virtual void quant(TransformUnit &tu, const CompID &compID, const CCoeffBuf &pSrc, TCoeff &absSum, const QpParam &cQP,
+--- a/source/Lib/CommonLib/TrQuant.cpp
++++ b/source/Lib/CommonLib/TrQuant.cpp
+@@ -836,57 +836,6 @@
+   }
+ }
+ 
+-#if JVET_BJUT_TQ18 == 2
+-#include "TQ18.h"
+-namespace tq18 {
+-// The two integer contractions match TQ16. Max |M|=176, n<=32, input <=16 bits.
+-// Sign prediction retains the original normalized border templates in both directions.
+-inline int scale(int x, int shift) { return (x + (1 << (shift-1))) >> shift; }
+-
+-inline void forward(tq16::Atom atom, const Pel* residual, TCoeff* buf, TCoeff* dst, int w, int h)
+-{
+-  const int16_t *H=tq16::matrix(atom,w,false), *V=tq16::matrix(atom,h,true);
+-  CHECK(!H || !V || !residual,"TQ18 D0 unavailable analysis matrix");
+-  const int sx=floorLog2(w)+1,sy=floorLog2(h)+6;
+-  for(int y=0;y<h;++y)
+-    for(int k=0;k<w;++k)
+-    {
+-      int sum=0;
+-      for(int x=0;x<w;++x)sum+=residual[y*w+x]*H[k*w+x];
+-      buf[k*h+y]=scale(sum,sx);
+-    }
+-  for(int x=0;x<w;++x)
+-    for(int k=0;k<h;++k)
+-    {
+-      int sum=0;
+-      for(int y=0;y<h;++y)sum+=buf[x*h+y]*V[k*h+y];
+-      dst[k*w+x]=scale(sum,sy);
+-    }
+-}
+-
+-inline void inverse(tq16::Atom atom, const TCoeff* src, TCoeff* buf, PelBuf &dst)
+-{
+-  const int w=dst.width,h=dst.height;
+-  const int16_t *H=tq16::matrix(atom,w,false), *V=tq16::matrix(atom,h,true);
+-  CHECK(!H || !V,"TQ18 D0 unavailable synthesis matrix");
+-  for(int y=0;y<h;++y)
+-  {
+-    int sum[32]={};
+-    for(int k=0;k<h;++k)
+-      for(int x=0;x<w;++x)sum[x]+=src[k*w+x]*V[k*h+y];
+-    for(int x=0;x<w;++x)buf[y*w+x]=Clip3(-32768,32767,scale(sum[x],7));
+-  }
+-  for(int y=0;y<h;++y)
+-  {
+-    int sum[32]={};
+-    for(int k=0;k<w;++k)
+-      for(int x=0;x<w;++x)sum[x]+=buf[y*w+k]*H[k*w+x];
+-    for(int x=0;x<w;++x)dst.at(x,y)=Pel(Clip3(-32768,32767,scale(sum[x],10)));
+-  }
+-}
+-} // namespace tq18
+-#endif
+-
+ void TrQuant::invTransformNxN(TransformUnit &tu, const CompID &compID, PelBuf &pResi, const QpParam &cQP,
+                               bool skipDequant)
+ {
+@@ -915,19 +864,6 @@
+     {
+       xInvLfnst(tu, compID);
+     }
+-#if JVET_BJUT_TQ18 == 2
+-    if (compID==COMP_Y && isMTS(tu.mtsIdx[COMP_Y]) && tq18::eligible(tu))
+-    {
+-      const bool intra=CU::isIntra(*tu.cu);
+-      const auto a=tq18::summarize(tu);
+-      const int slot=tu.mtsIdx[COMP_Y]-MtsType::MTS_1;
+-      if (tq18::replacement(a,intra,slot))
+-      {
+-        tq18::inverse(tq16::select(intra,slot,a.s),tempCoeff.buf,m_tmp,pResi);
+-        return;
+-      }
+-    }
+-#endif
+     xIT(tu, compID, tempCoeff, pResi);
+   }
+ 
+@@ -1556,11 +1492,7 @@
+ }
+ 
+ void TrQuant::quantNxN(TransformUnit &tu, const CompID &compID, const QpParam &cQP, TCoeff &absSum, const Ctx &ctx,
+-                       TransBuffer &tcoeff
+-#if JVET_BJUT_TQ18 == 2
+-                       , const Pel* analysisResidual
+-#endif
+-                       )
++                       TransBuffer &tcoeff)
+ {
+   absSum = 0;
+   if (tu.noResidual)
+@@ -1576,14 +1508,6 @@
+   DTRACE_COEFF_BUF(D_TCOEFF, orgCoeff, tu, tu.cu->predMode, compID);
+ 
+   xQuant(tu, compID, orgCoeff, absSum, cQP, ctx);
+-#if JVET_BJUT_TQ18 == 2
+-  if (compID==COMP_Y && isMTS(ttype) && m_quant->tq18Request())
+-  {
+-    const auto atom=tq16::Atom(m_quant->tq18Request());
+-    tq18::forward(atom,analysisResidual,m_tmp,m_blk,int(area.width),int(area.height));
+-    m_quant->tq18Alternate(tu,CCoeffBuf(m_blk,area),absSum,cQP,ctx);
+-  }
+-#endif
+ 
+   DTRACE_COEFF_BUF(D_TCOEFF, tu.getCoeffs(compID), tu, tu.cu->predMode, compID);
+ 
+--- a/source/Lib/CommonLib/TrQuant.h
++++ b/source/Lib/CommonLib/TrQuant.h
+@@ -104,11 +104,7 @@
+   void preCalcTrans(TransformUnit &tu, const CompID &compID, const CPelBuf &res, const TransList &tl, TransBuffer &tbuf,
+                     const bool dctAvailable = false);
+   void quantNxN(TransformUnit &tu, const CompID &compID, const QpParam &cQP, TCoeff &absSum, const Ctx &ctx,
+-                TransBuffer &tcoeff
+-#if JVET_BJUT_TQ18 == 2
+-                , const Pel* analysisResidual = nullptr
+-#endif
+-                );
++                TransBuffer &tcoeff);
+ 
+   void transformSkipQuantOneSample(TransformUnit &tu, const CompID &compID, const TCoeff &resiDiff, TCoeff &coeff,
+                                    const uint32_t &uiPos, const QpParam &cQP, const bool bUseHalfRoundingPoint);
+--- a/source/Lib/CommonLib/TypeDef.h
++++ b/source/Lib/CommonLib/TypeDef.h
+@@ -43,7 +43,7 @@
+ 
+ // TQ18: 0 retrained Current, 1 B0 implicit MTS, 2 D0 joint basis.
+ #ifndef JVET_BJUT_TQ18
+-#define JVET_BJUT_TQ18 0
++#define JVET_BJUT_TQ18 1
+ #endif
+ #if JVET_BJUT_TQ18 < 0 || JVET_BJUT_TQ18 > 2 || (JVET_BJUT_TQ18 && !CABAC_RETRAINED_INIT)
+ #error "Invalid TQ18 mode or anchor"
+--- a/source/Lib/EncoderLib/InterSearch.cpp
++++ b/source/Lib/EncoderLib/InterSearch.cpp
+@@ -7716,11 +7716,7 @@
+             else
+ #endif
+             {
+-              m_pcTrQuant->quantNxN(tu, compID, cQP, currAbsSum, m_CABACEstimator->getCtx(), tl.trCoeffs
+-#if JVET_BJUT_TQ18 == 2
+-                , tl.res[COMP_Y]
+-#endif
+-                );
++              m_pcTrQuant->quantNxN(tu, compID, cQP, currAbsSum, m_CABACEstimator->getCtx(), tl.trCoeffs);
+             }
+ 
+             //----- calculate rd-costs -----
+--- a/source/Lib/EncoderLib/IntraSearch.cpp
++++ b/source/Lib/EncoderLib/IntraSearch.cpp
+@@ -3724,11 +3724,7 @@
+   else
+ #endif
+   {
+-    m_pcTrQuant->quantNxN(tu, COMP_Y, qp, absSum, m_CABACEstimator->getCtx(), ptList.trCoeffs
+-#if JVET_BJUT_TQ18 == 2
+-                , ptList.res
+-#endif
+-                );
++    m_pcTrQuant->quantNxN(tu, COMP_Y, qp, absSum, m_CABACEstimator->getCtx(), ptList.trCoeffs);
+   }
+   DTRACE(g_trace_ctx, D_TU_ABS_SUM, "%d: comp=%d, abssum=%d\n", DTRACE_GET_COUNTER(g_trace_ctx, D_TU_ABS_SUM), COMP_Y,
+          absSum);

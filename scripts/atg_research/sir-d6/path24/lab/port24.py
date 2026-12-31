@@ -1,0 +1,26 @@
+from twentyfour import *
+def gen():
+ def info(k):
+  x=(lab23/(k+'23.py')).read_text().replace('twentythree','twentyfour')
+  for p in ['tab','save','tb','work','pub','lab','ctc','bvi','replay','matrix']:x=x.replace(p+'23',p+'24')
+  return x
+ s=info('ctc')
+ s=s.replace('import ctc21 as base','import ctc23 as base').replace('from seal23 import seal','from seal24 import lock as frozen24')
+ s=s.replace('assert seal()==', 'assert frozen24()==').replace('1f5746b1c93497b2736a385b6a65748db4d7d1b1fa28baa2513ab3900e33daf5','423c95ca0128020569c6457ffa2c1d5f717e942633db8a361afecb90e9b4ada4')
+ s=s.replace("old=tab21('ctc')","old=tab23('ctc')").replace("pub21/'matrix21.json'","pub23/'matrix23.json'").replace("tb21/'panel.csv'","tb23/'panel.csv'").replace("tb21/'ctc.csv'","tb23/'ctc.csv'")
+ s=s.replace('len(index)==440','len(index)==616').replace('if mode in (*frozen,','if mode in (*frozen,*base.frozen,')
+ put(lab24/'ctc24.py',s)
+ d=info('rd').replace("'Mini23']","'Mini23','Axis24','Fold24','Band24','Joint24']")
+ d=d.replace('ids[10:]','ids[14:]').replace('ids[2:10]','ids[2:14]').replace('ids[10:i]','ids[14:i]').replace('ids[14:],10)','ids[14:],14)')
+ put(lab24/'rd24.py',d)
+ c=info('clock').replace("'Fuse22'","'Pulse23'").replace("same=lambda n:'Split21'if n=='Pulse23'else n","same=lambda n:n").replace('len(rows)==616','len(rows)==792')
+ put(lab24/'clock24.py',c)
+ c=info('time').replace("'Fuse22'","'Pulse23'").replace("'Split21'if a=='Pulse23'else a","a").replace("'Pulse23':47457","'Pulse23':45764").replace('vs22','vs23')
+ put(lab24/'time24.py',c)
+ c=info('proof').replace('==616','==792').replace('expected D6-23','expected D6-24').replace('unique SIR-D6-23','unique SIR-D6-24')
+ c=c.replace("'Unknown',*frozen","'Pulse23','Trim23','Small23','Mini23','Unknown',*frozen")
+ put(lab24/'proof24.py',c)
+ c=info('review').replace("'Split21'","'Pulse23'").replace("ref={(v['i'],v['label']):v for v in tab21('bvi_bits')}","ref={(v['i'],v['label']):v for v in tab23('review')};old4={v['i']:v for v in tab21('bvi_bits')if v['label']=='Current'}")
+ c=c.replace("z['digest']==q['stream'] and z['no_sei']==q['bits']","z['stream']==q['stream'] and z['bits']==q['bits']").replace("ref[i,'Current']['vsA4']","old4[i]['vsA4']").replace('vs21','vs23')
+ put(lab24/'review24.py',c)
+if __name__=='__main__':gen()

@@ -1,0 +1,72 @@
+from layout import *
+def key(v,i):return e(v,i)
+def label(i):return letters[i.bit_length()-1]+'　'+longs[i.bit_length()-1]
+def pc(x):return f'{float(x):.1f}%'
+def keep(c,m):return pc(100*value(c,'L',m)/value(c,'H',m))
+def card(k,what):return [what,*both(k),*times(k),amount(bank[k]['fixed_B'])]
+def foot(s):return 'N4-V2   /   '+s
+page('结论','末位置预测，哪些信息值得保留？','独立 BVI-DVC 训练    /    高容量森林 H 与加性查表 L    /    2026 年 12 月 26 日',foot('研究短窗    ·    同一输入与重建    ·    各配置两片等权    ·    以重训练 Current 为 100%'))
+call('先保留邻域频率覆盖 F 和横纵坐标关联 C','在全部十个两分支组合中，F＋C 在高容量版和查表版的 LB、RA 上都排名第一。查表版只使用这两项可获得全开节码幅度的 83.0% 和 91.8%。')
+head('相同测试条件下的实测值')
+table(['方案','LB BD','RA BD','LB 解码','RA 解码','模型 B'],[card(e(v,m),v+'　'+name(m))for v in variants for m in [1,5,7,31]],[24,15,15,15,15,16],'lrrrrr',9.9,22,hi=[3,5,7],gb=[4])
+note('BD-rate 为 6∶1∶1，负值节码。模型 B 统计单一组合独立部署的数据。H 与 L 研究版的同一程序中保留了所有 64 个版本，单独编译 L 全开的结果见第 7 页。')
+head('从独立收益到组合价值')
+bodytext('F 在两配置都是最强单项。C 单开收益小，加入 F 后，查表版在 LB、RA 又节码 0.0280%、0.0603%，16 个点全部改善。方向 O 与 F 有重叠，T 与 P 的取舍依赖其他分支。')
+bodytext('五项全开的查表版在 RA 超过原组 3 的同一语法范围，LB 仍有差距。不能用其他语法的收益补足，也不能把研发短窗推广为全帧结论。')
+note('LB_HIGH 32 帧，RA_HIGH 33 帧。BQMall 和 Johnny，QP 22、27、32、37。主评价为固定编码路径整数重放与原生解码，裁剪复编码只核对一致性。')
+for c in cfgs:
+ page('独立收益与条件增量',c+'_HIGH　五个分支的贡献','所有子集单独训练。独立列对 Current，最后加入列对其余四项联合。',foot(c+'    /    effects.csv    ·    increments.csv    ·    timing.csv'))
+ for v,kind in [('H','高容量模型'),('L','六位地址加性查表')]:
+  head(v+'　'+kind)
+  z=[]
+  for i in bits:
+   a=e(v,i);b=eff[c,a]
+   z.append([label(i),pct(b['independent']),pct(b['last']),pct(b['median']),b['positive']+'/16',tshow(clock(c,a))])
+  table(['分支','独立','最后加入','增量中位','改善组合','解码'],z,[27,15,16,16,13,13],'lrrrcr',9.4,22.2,hi=[0,2])
+ if c=='LB':
+  call('P 单独引入和最后加入的方向不同','查表版 P 单开增码 0.0190%，加入 FOCT 后小幅节码 0.0022%。高容量版加入 P 后反而增码 0.0048%。选取简单结构时可优先比较 FOC 和 FOCT。')
+ else:
+  call('C 单开会低估其价值','查表版 C 单开节码 0.0098%，加入 FOTP 后节码 0.0564%。另一轴前缀可以根据邻域活动水平区分当前坐标仍会延伸的情况。')
+ note('每个分支有 16 种背景，包括其余四项的空集。空集用 Current。非空背景用对应的独立重训练版本。直接比较重新积分，不能相加。改善组合为方向计数，未做显著性推断。')
+page('联合建模','从最小组合到全部五项','F 邻域覆盖　 O 频域方向　 C 二维坐标关联　 T 变换结构　 P 当前轴进度',foot('summary.csv    ·    pairs.csv    ·    best.csv    /    所有列均按实际四点重新积分'))
+head('不同组合对 Current 的节码表现')
+table(['组合','H　LB','H　RA','L　LB','L　RA','L/H LB','L/H RA'],[[name(i),*both(e('H',i)),*both(e('L',i)),*[keep(c,i)for c in cfgs]]for i in [1,3,5,7,15,23,31]],[14,15,15,15,15,13,13],'lrrrrrr',9.3,21.4,hi=[2,6])
+head('在相同背景上增加信息')
+table(['基准 → 候选','H　LB','H　RA','L　LB','L　RA'],[[name(b)+' → '+name(m),*[x for v in variants for x in both(e(v,m),e(v,b))]]for b,m in [(1,3),(1,5),(3,7),(5,7),(7,15),(15,31),(7,31)]],[29,18,18,18,18],'lrrrr',9.5,21,hi=[1,2])
+bodytext('FOC 的高容量版保留五项节码幅度的 LB 95.2%、RA 93.5%。查表版加入 T 和 P 后，优势随配置有所变化。保留比例只用于比较节码幅度。')
+note('按短窗结果筛得的组合需要在新内容验证。L/H 的分母为同一行 H 对 Current 的节码幅度。')
+page('历史对照','相对上轮和原三组的变化','仅对比末位置的同一语法范围。旧组 3 仍含参考图特征，本轮五项无新增时域依赖。',foot('history.csv    ·    summary.csv    ·    历史版本未在本轮重新计时'))
+head('相同重建质量下的四点曲线')
+baselines=[('上一轮 NX 五项','NX_FOCTP'),('原组 2 W1','R0_G2_N4'),('原组 3 J3-Add','R0_G3_N4'),('BVI 重训组 3','R1_G3_N4'),('ER1 开放 R2','R2_N4'),('ER1 无时域 NT','NT_N4'),('ER1 精简 R3','R3_N4')]
+table(['模型','LB BD','RA BD','LB 胜点','RA 胜点'],[[n0,*both(a),*[summ[c,a,'Current']['wins']+'/8'for c in cfgs]]for n0,a in baselines+[('本轮 H 五项','H_FOCTP'),('本轮 L 五项','L_FOCTP')]],[36,16,16,16,16],'lrrcc',9.5,21.6,hi=[7,8])
+head('本轮五项合开直接对旧版本')
+table(['参考','H 对参考 LB','H 对参考 RA','L 对参考 LB','L 对参考 RA'],[[n0,*both('H_FOCTP',a),*both('L_FOCTP',a)]for n0,a in baselines if a in ('NX_FOCTP','R0_G3_N4','R1_G3_N4','R2_N4','NT_N4')],[25,19,19,19,19],'lrrrr',9.4,22,hi=[0,1])
+bodytext('高容量版和查表版均超过上轮 NX。ER1 使用了更多历史、概率内部状态和空间观测；'.replace('；','。')+'本轮的五分支约束使成本边界更清晰，尚未达到开放模型的节码水平。')
+note('上一轮和本轮的样本量、字段、拟合器同时改变。直接差距只能解释为完整方案的差异。')
+page('适用范围','片名、量化参数与位置阶段','表中每个 QP 只列该点实际码率变化。各 QP 的替换积分结果可在工作簿查阅。',foot('points.csv   ·   curves.csv   ·   symbols.csv    /    片名与分量分开统计'))
+ps=ix(read('points'),'cfg','method','seq','qp')
+table(['配置','模型','片名','22','27','32','37','四点 BD'],[[c,v,title,*[pct(ps[c,v+'_FOCTP',title,str(q)]['delta_pct'],3)for q in (22,27,32,37)],pct(bd(c,v+'_FOCTP',field=title))]for c in cfgs for v in variants for title in ('BQMall','Johnny')],[10,9,16,12,12,12,12,17],'cclrrrrr',9.25,23,hi=[2,3,6,7],gb=[4])
+head('局部区间代价变化')
+sy=ix(read('symbols'),'cfg','method','axis')
+table(['配置','模型','X 前缀','Y 前缀','次前缀及后缀','全部点胜数'],[[c,v,*[pct(sy[c,v+'_FOCTP',str(j)]['local_pct'],3)for j in range(3)],summ[c,v+'_FOCTP','Current']['wins']+'/8']for c in cfgs for v in variants],[12,12,18,18,23,17],'ccrrrc',9.5,24,hi=[1,3])
+call('Y 前缀是主要收益来源','已完成的 X 坐标组此时可用。查表全开版在 LB 和 RA 的 Y 前缀局部费用分别降低 2.01% 和 2.97%。尾部事件少，LB 的局部费用略增。')
+note('局部变化使用整数区间分割后的负对数概率，只用于定位。它受之前事件改变区间的影响，不能直接作为总码流变化。')
+page('计算成本','同核交替解码与程序规模','以独立 Current 为 100%。计时含校验，平均值按各点 CPU 时间中位数求和取比。',foot('timing.csv    ·    clock_points.csv    ·    resources.csv    ·    size.csv'))
+head('关键版本的平均与最慢点')
+table(['候选','LB 解码','RA 解码','LB 最慢','RA 最慢','轮数'],[[a,*times(a),*times(a,'peak'),str(tm['LB',a]['rounds'])if live else '—']for a in ['off','fallback','H_FC','H_FOC','H_FOCTP','L_FC','L_FOC','L_FOCTP','Slim63']],[24,16,16,16,16,12],'lrrrrc',9.3,20.8,hi=[4,7,8],gb=[2,5])
+note('off 为关闭宏重编译。fallback 是研究版解码原始码流。Slim63 为同码流独立查表程序。低于 100% 的小幅波动不视作提速。')
+head('命中末位置常规 bin 的平均工作量')
+table(['版本','模型 B','字段','LB 判断','RA 判断','LB 读值','RA 读值'],[[k,amount(bank[k]['fixed_B']),bank[k]['fields'],*[f"{float(dep[c,k][f]):.1f}"for f in ['test_target','read_target']for c in cfgs]]for k in ('H_FC','H_FOCTP','L_FC','L_FOCTP')],[19,16,10,14,14,14,14],'lrrrrrr',9.35,21.4,hi=[3])
+bodytext('L 全开每个目标 bin 最多 90 次比较、15 次评分查表。FC 无需邻块方向提取，但平均查表次数接近全开。两者仍读取相同空间邻块。')
+note('模型字节包含规则、索引与概率映射。独立 L63 的判断写入指令，39 张权值表共 2,496 B，另用 388 B 映射。逻辑成本和软件 CPU 时间独立评价。')
+page('验证与交付','训练隔离与可复现边界','不新增时域参考图，不改变 CABAC 原始状态更新、量化或 RDO。',foot('N4-V2    /    数据摘要与逐点结果见工作簿和复现包'))
+head('训练和评价样本')
+table(['用途','片名数','输入点','累计帧数','覆盖事件','保留事件'],[[{'fit':'初步拟合','dev':'开发筛选','all':'重新拟合','test':'研发评价'}[a['role']],*[amount(a[h])for h in ['contents','streams','frames','population','retained']]]for a in read('data')if a['cfg']=='all'],[20,13,13,16,19,19],'lrrrrr',9.6,23,hi=[2])
+bodytext('前 23 个训练片名与 6 个开发片名分开。'.replace('前 23','23')+'高容量版由开发损失选择轮数，查表版按损失和表数选择地址方案，确定后用 29 个片名重新估计。BQMall、Johnny 未参与拟合，曾用于前期研究。')
+head('编解码核验')
+bodytext('两配置各 2 片、4 个 QP。主评价的 1,024 个候选码流均用原生解码器逐帧核验。在 RaceHorsesC 的 128×128 片段上，H、L 全开与关闭宏分别验证 LB 5 帧、RA 41 帧和 CRA 重入。')
+note('此轮无正式全帧或服务器作业。小样本排名和时间波动需要在独立窗口复核，不能外推正式 CTC。')
+head('宏值与实验身份')
+table(['工程','宏值','选择'],[['N4-V2','0','原始重训练 Current'],['N4-V2','1～31 / 32','高容量子集 / 公共条件'],['N4-V2','33～63 / 64','查表子集 / 公共条件'],['N4-L63','63 / 0','只含查表全开 / Current']],[22,27,51],'lcl',9.6,23,hi=[3])
+note('TypeDef.h 只改 JVET_BJUT_ATG_N4。五项分别取 1、2、4、8、16，按位相加。查表版在非空组合基础上加 32。')
+pdf()

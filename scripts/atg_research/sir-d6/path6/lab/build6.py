@@ -1,0 +1,40 @@
+from six import *
+import shlex
+prev=root/'path2'
+def stamp(f):
+ x=0
+ for u in f.read_bytes():x=(x*65599+u)&((1<<64)-1)
+ return str(x)+'ULL'
+def gen():
+ v=(prev/'work/StageVLC.cpp').read_text()
+ for a,b in [('D6-02','D6-06'),('0xD638','0xD686'),('0xD634','0xD646'),('"Flux8"','"Drift16"'),('"Mix4"','"Fold16"')]:
+  assert a in v;v=v.replace(a,b)
+ put(wk/'Stage6VLC.cpp',v)
+ tag=(prev/'work/TagReader.cpp').read_text()
+ needle='e10::enterNode(m_binDecoder.path, cs, partitioner, canSpl, cuRestrictedLeft[ch], cuRestrictedAbove[ch]);'
+ assert tag.count(needle)==1
+ tag=tag.replace(needle,needle+'\n    node5::Position z;node5::read(z,0,m_binDecoder.path,partitioner);stage2::supply(z);')
+ tag=tag.replace('origin6::fence|=1;', 'stage2::supply(node5::Position{});origin6::fence|=1;')
+ put(wk/'TagNode.cpp','#include "site5.hpp"\nnamespace stage2 {void supply(const node5::Position&); }\n'+tag)
+def build(host):
+ a=json.loads((dist/'frozen.json').read_text())['files']
+ for file,d in a.items():assert sha(root/file)==d,file
+ gen()
+ hh=Path(host).resolve()
+ cpp=hh/'source/Lib/DecoderLib';cfg=hh/'build/vscode-r/source'
+ flags=(cfg/'Lib/DecoderLib/CMakeFiles/DecoderLib.dir/flags.make').read_text()
+ args=sum([shlex.split(v.split(' = ')[1])for v in flags.splitlines()if v.startswith('CXX_')],[])
+ common=['g++','-I'+str(srcdir),'-I'+str(lab),'-I'+str(root/'path5/lab'),'-I'+str(root/'path4/lab'),'-I'+str(root/'path3/lab'),'-I'+str(prev/'lab')]
+ if os.getenv('D6_BUILD_PATH'):common+=['-ffile-prefix-map='+str(root)+'='+os.getenv('D6_BUILD_PATH')]
+ out=wk/'obj';out.mkdir(exist_ok=True)
+ subprocess.run(common+['-O3','-std=c++17','-march=native']+['-DP'+k+'_CHECK='+stamp(wk/'Fold16.bin' if k=='4' else root/'path5/work/H2_8.dat')for k in ('4','8')]+['-c',srcdir/'decoder6.cpp','-o',out/'core.o'],check=True)
+ objs=[out/'core.o']
+ for f in [wk/'TagNode.cpp',wk/'Stage6VLC.cpp',prev/'work/StageBin.cpp']:
+  o=out/(f.stem+'.o')
+  subprocess.run(common+['-I'+str(cpp),*args,'-c',f,'-o',o],check=True)
+  objs.append(o)
+ dr=cfg/'App/DecoderApp';cmd=shlex.split((dr/'CMakeFiles/DecoderApp.dir/link.txt').read_text())
+ i=cmd.index('-o');cmd[i+1]=wk/'Read06';cmd[i:i]=objs;subprocess.run(cmd,cwd=dr,check=True)
+ print('Read06',sha(wk/'Read06'))
+if __name__=='__main__':build(sys.argv[1]if len(sys.argv)>1 else p/'e10-q2/HHI')
+

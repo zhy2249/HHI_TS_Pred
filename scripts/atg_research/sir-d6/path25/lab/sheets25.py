@@ -1,0 +1,23 @@
+from twentyfive import *
+def generate():
+ orig=(lab24/'book24.py').read_text()
+ a=orig[:orig.index(' names=[')].replace('twentyfour','twentyfive').replace('style24','style25')
+ mid=orig[orig.index(' names=['):orig.index(" page('赔率存储'")].replace('tab24','tab25').replace('Pulse23','Joint24').replace('vs23','vs24')
+ mid=mid.replace("['Joint24','Axis24','Band24','Fold24','Joint24'", "['Path25','Side25','Entry25','Keep25','Joint24','Axis24','Band24','Fold24','Pulse23'").replace('四个新程序为 R2。','Joint24 使用 R2。')
+ a+=mid+''' page('资源对照','固定参数与实现','字节。净固定量包含原来复用的全部模型，程序段与运行对象单列。','版本 信令 宽度 反馈通道 新参数B 删去B 主包B 有效总B 文件 校验','name code #width #g #prog #removed #bank #fixed model digest',tab25('cards'))
+ page('软件布局','实际程序段大小','Joint24 使用 R2 时间参考。−1 表示当前表未核算。','版本 整个文件 指令段 只读段 BSS 赔率表 旧赔率表 指纹','label #size #code #rodata #bss #new_odds #old_odds program',tab25('sections'))
+ page('存储明细','固定与动态的不同口径','单位 B。完整软件对象含对齐、工作区和参数，不能再和总参数相加。567 仅给出固定总量。','版本 基础 其它权值 刻度 边界 路径 专用符号 固定总量 计数 其它历史 上边界 对象','label #base #weights #cal #border #selector #signs #fixed #counters #other_history #upper #object_extra',tab25('memory'))
+ page('稳定性','各删一片的敏感性','只作稳定性诊断。片数较少，不能解释为独立置信区间。','候选 参考 配置 片数 改善片数 均值 最佳 最差 删片最小 删片最大','label ref cfg #n #wins %mean %best %worst %low %high',[u for u in tab25('stability')if u['ref']in ('Current','567','Joint24')])
+ page('图像码量','图像位置和图像类型','相对 Joint24 新增同 QP 节省，Current 比特归一，单位为百分点。两个分组互有重叠。','候选 配置 首帧 第二帧 前两帧 后续 帧内 其它图像 头部 整流','label cfg ~first ~second ~start2 ~later ~intra ~other ~headers ~file',tab25('frame_summary'))
+ page('路径复用','BVI-DVC 开发与训练覆盖','占全部常规与旁路事件的百分比。每事件节省是逻辑调用次数，未扣除新增操作。','分区 配置 流数 片源数 后缀占比 到达第二级 三级及以后 条件到达率 表查询节省 地址比较节省 更新合并比例','part cfg #n #clips %dense %begin %late %reach ~tables ~tests %saved',tab25('operations'))
+ page('训练投影','六个阈值的曲率近似','正为节省。各阈值列为相对 Joint24 的全流归一近似值，单位百分点。','表示 逐级变量 秩 维数 拟合 开发 二 三 四 五 六 七','head query #rank #n ~train ~dev ~t2 ~t3 ~t4 ~t5 ~t6 ~t7',tab25('projection'))
+ page('末端反馈','按整条路径更新','正为损失。分组按片源等权，单位为原始文件的百分点。整数重放和名义预测费用分别列出。','主模型 反馈号 配置 流数 片源 载荷损失 名义费用损失 后缀费用损失 其它费用损失','model mode cfg #n #clips ~payload ~cost ~suffix ~later',tab25('loop_summary'))
+ page('机制消融','Joint24 条件移除','按掩码停用指定统计量，正为损失。其它列指系数路径外的名义费用变化。','掩码 配置 流数 片源 名义损失 载荷损失 显著性 首级 后缀 其它','disable cfg #n #clips ~nominal ~payload ~sig ~one ~suffix ~outside',tab25('cut_summary'))
+ page('历史复核','BVI-DVC 留出片源','按片源等权。正数更优，单位为 Current 文件百分点。未做 BD-rate 积分。','版本 配置 流数 片源 总节省 相对567 相对Joint24 整数净荷 名义费用 优于Joint24流数','label cfg #n #clips ~total ~vs567 ~vs24 ~payload ~fee #wins',tab25('bvi_summary'))
+ page('整数实例','BVI 开发流 030 的路径','前两项为首项与增量，已量化到整数。反馈在此路径结尾只写回一次。','事件 阈值 A B 反馈 原始行 刻度 整数总分 舍入值 粗行 最终行 真值 累计误差','index k A B delta raw L score round row final y E',tab25('example'))
+ page('完整性','44 个窗口及逐帧重建','只列本轮新增版本。校验流包含模型标识。','配置 序列 QP 版本 帧数 核验帧数 码流SHA256 程序SHA256','cfg seq #qp label #frames #checked stream decoder',[u for u in tab25('ctc')if u['label']in names[:4]])
+'''
+ a+=orig[orig.index(" page('计时原始值'"):].replace('tab24','tab25')
+ put(lab25/'book25.py',a)
+ put(lab25/'style25.py',(lab24/'style24.py').read_text().replace('twentyfour import r24','twentyfive import r25').replace('SIR-D6-24','SIR-D6-25'))
+if __name__=='__main__':generate()

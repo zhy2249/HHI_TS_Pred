@@ -1,0 +1,251 @@
+--- a/source/App/EncoderApp/encmain.cpp
++++ b/source/App/EncoderApp/encmain.cpp
+@@ -115,7 +115,9 @@
+ 
+ int main(int argc, char *argv[])
+ {
+-#if JVET_BJUT_ATG_E10
++#if TQ5_STANDALONE
++  fprintf(stdout, "Current + TQ5 F%d E10=0 identity=0x%04X\n", JVET_BJUT_TQ5, TQ5_SOLO_ID);
++#elif JVET_BJUT_ATG_E10
+   fprintf(stdout, "E10 Light group=%u model=%s\n", e10::profile, e10::revision);
+ #if TQ5_ENABLED
+   fprintf(stdout, "TQ5 F%d identity=0x%04X reference_feedback=%d\n",
+--- a/source/Lib/CommonLib/SequenceParameterSet.h
++++ b/source/Lib/CommonLib/SequenceParameterSet.h
+@@ -294,6 +294,18 @@
+   bool                 m_signDataHidingEnabledFlag { false };   // sign data hiding enabled flag
+ #if JVET_BJUT_ATG_E10
+   unsigned             m_e10Mode { 0 };
++#elif TQ5_STANDALONE
++  bool                 m_tq5Standalone { false };
++#endif
++#if TQ5_ENABLED
++  bool tq5Active() const
++  {
++#if TQ5_STANDALONE
++    return m_tq5Standalone;
++#else
++    return m_e10Mode != 0;
++#endif
++  }
+ #endif
+   int                  m_numPredSign { 0 };   // Number of predicted transform coefficient signs
+   int                  m_log2SignPredArea { 0 };   // Log2 of width/height of area for sign prediction
+--- a/source/Lib/CommonLib/TypeDef.h
++++ b/source/Lib/CommonLib/TypeDef.h
+@@ -45,18 +45,25 @@
+ // 0 retrained Current, 1 VRM-L-M1 (temporal), 2 W1 (unchanged),
+ // 3 J3-Add-M1 (pure additive, default). One model per group for all pictures.
+ // SPS identities are 0xA301, 0x5D01 and 0xB501 respectively.
+-#define JVET_BJUT_ATG_E10 3
++#define JVET_BJUT_ATG_E10 0
+ // TQ5 experimental output reconstruction. 0: unchanged, 1: F1,
+ // 2: F2 support-only control, 3: F3 in-loop feedback experiment,
+ // 4: F4 only apply F1 to pictures starting with an I slice.
+ // 5: F5 in-loop support-only control. F3 and F5 change reference pictures.
+ // Select W1 (2) or J3-Add (3) above. All TQ5 profiles use new SPS IDs.
+-// Set the E10 group to 0 to restore retrained Current.
+-#define JVET_BJUT_TQ5 1
++// At E10=0 use TQ5=3 or 5 for independent feedback; 0/0 is retrained Current.
++#define JVET_BJUT_TQ5 5
+ #if JVET_BJUT_TQ5 < 0 || JVET_BJUT_TQ5 > 5
+ #error "Invalid TQ5 profile"
+ #endif
+-#define TQ5_ENABLED (JVET_BJUT_ATG_E10 >= 2 && JVET_BJUT_TQ5)
++#define TQ5_STANDALONE (JVET_BJUT_ATG_E10 == 0 && (JVET_BJUT_TQ5 == 3 || JVET_BJUT_TQ5 == 5))
++#define TQ5_ENABLED (TQ5_STANDALONE || (JVET_BJUT_ATG_E10 >= 2 && JVET_BJUT_TQ5))
++#if TQ5_STANDALONE
++#if !CABAC_RETRAINED_INIT
++#error Independent TQ5 requires retrained Current
++#endif
++#define TQ5_SOLO_ID (0xD600u + JVET_BJUT_TQ5)
++#endif
+ #define TQ5_MARKS (TQ5_ENABLED && JVET_BJUT_TQ5 != 2 && JVET_BJUT_TQ5 != 5)
+ #define TQ5_FEEDBACK (JVET_BJUT_TQ5 == 3 || JVET_BJUT_TQ5 == 5)
+ #if JVET_BJUT_ATG_E10 < 0 || JVET_BJUT_ATG_E10 > 3 || (JVET_BJUT_ATG_E10 && !CABAC_RETRAINED_INIT)
+--- a/source/Lib/DecoderLib/CABACReader.cpp
++++ b/source/Lib/DecoderLib/CABACReader.cpp
+@@ -4058,7 +4058,11 @@
+   // set last coeff position
+ #if TQ5_MARKS
+   m_tq5Pic = nullptr;
++#if TQ5_STANDALONE
++  if (compID == COMP_Y && tu.cs->sps->tq5Active())
++#else
+   if (m_binDecoder.path.mode && compID == COMP_Y)
++#endif
+   {
+     const auto &block = tu.blocks[COMP_Y];
+     if (block.width >= 4 && block.height >= 4 && block.width <= 32 && block.height <= 32 &&
+@@ -4562,11 +4566,20 @@
+                        , spectral10
+ #endif
+                        );
++#if TQ5_STANDALONE && TQ5_MARKS
++      // Read only the significance context before the arithmetic update.
++      const bool tq5Likely = m_tq5Pic &&
++        static_cast<const CtxStore<BinProbModel_Std>&>(m_binDecoder.getCtx())[sigCtxId].state_est() >= 128;
++#endif
+       sigFlag                 = m_binDecoder.decodeBin(sigCtxId);
+ #if TQ5_MARKS
+       // advance() has just stored the original pre-update CABAC row.
+       // No entropy estimate or feature lookup is repeated here.
++#if TQ5_STANDALONE
++      if (!sigFlag && tq5Likely)
++#else
+       if (!sigFlag && m_tq5Pic && m_binDecoder.path.memory.last >= 128)
++#endif
+       {
+         m_tq5Pic->tq5Flag(m_tq5X + cctx.posX(nextSigPos), m_tq5Y + cctx.posY(nextSigPos));
+       }
+--- a/source/Lib/DecoderLib/DecLib.cpp
++++ b/source/Lib/DecoderLib/DecLib.cpp
+@@ -1079,7 +1079,7 @@
+ #if TQ5_ENABLED
+   // finishPicture follows the normative adaptive luma clip and precedes
+   // coefficient release. Only F3/F5 update the DPB and its SEI.
+-  if (cs.sps->m_e10Mode && cs.sps->m_alfEnabledFlag && cs.sps->m_alfImprovementsEnabledFlag &&
++  if (cs.sps->tq5Active() && cs.sps->m_alfEnabledFlag && cs.sps->m_alfImprovementsEnabledFlag &&
+       !m_targetSubPicIdx && !m_pic->m_fieldPic && (JVET_BJUT_TQ5 != 4 || m_pic->m_slices[0]->isIntra()))
+   {
+     pcSlice->startProcessingTimer();
+@@ -3666,7 +3666,7 @@
+ #if TQ5_ENABLED
+   if (m_uiSliceSegmentIdx == 0)
+     m_pic->tq5Reset((JVET_BJUT_TQ5 != 4 || pcSlice->isIntra()) &&
+-                    pcSlice->m_sps->m_e10Mode != 0 && pcSlice->m_sps->m_alfEnabledFlag &&
++                    pcSlice->m_sps->tq5Active() && pcSlice->m_sps->m_alfEnabledFlag &&
+                     pcSlice->m_sps->m_alfImprovementsEnabledFlag);
+ #endif
+   m_pic->m_referenced                           = true;
+--- a/source/Lib/DecoderLib/VLCReader.cpp
++++ b/source/Lib/DecoderLib/VLCReader.cpp
+@@ -2791,6 +2791,8 @@
+ 
+ #if JVET_BJUT_ATG_E10
+   pcSPS->m_e10Mode = 0;
++#elif TQ5_STANDALONE
++  pcSPS->m_tq5Standalone = false;
+ #endif
+   xReadFlag(uiCode, "sps_extension_present_flag");
+ 
+@@ -2822,7 +2824,13 @@
+       {
+         if (i == 7)
+         {
+-#if JVET_BJUT_ATG_E10
++#if TQ5_STANDALONE
++          CHECK(bSkipTrailingExtensionBits, "ambiguous TQ5 SPS extension");
++          xReadCode(16, uiCode, "tq5_solo_identity");
++          CHECK(uiCode != TQ5_SOLO_ID, "TQ5 standalone profile mismatch");
++          pcSPS->m_tq5Standalone = true;
++          continue;
++#elif JVET_BJUT_ATG_E10
+           CHECK(bSkipTrailingExtensionBits, "ambiguous path SPS extension");
+           xReadCode(16, uiCode, "e10_identity");
+           pcSPS->m_e10Mode = e10::fromCode(uiCode);
+@@ -2875,7 +2883,10 @@
+     }
+   }
+   xReadRbspTrailingBits();
+-#if JVET_BJUT_ATG_E10
++#if TQ5_STANDALONE
++  if (pcSPS->m_tq5Standalone)
++    msg(INFO, "Current + TQ5 F%d E10=0 identity=0x%04X\n", JVET_BJUT_TQ5, TQ5_SOLO_ID);
++#elif JVET_BJUT_ATG_E10
+   if (pcSPS->m_e10Mode)
+   {
+     msg(INFO, "E10 Light model=%s sampling=%s group=%u identity=0x%04X\n", e10::revision,
+--- a/source/Lib/EncoderLib/CABACWriter.cpp
++++ b/source/Lib/EncoderLib/CABACWriter.cpp
+@@ -3651,7 +3651,11 @@
+   CHECK(tu.lastPos[compID] < 0, "Coefficient coding called for empty TU");
+ #if TQ5_MARKS
+   m_tq5Pic = nullptr;
++#if TQ5_STANDALONE
++  if (compID == COMP_Y && isEncoding() && tu.cs->sps->tq5Active())
++#else
+   if (m_path && compID == COMP_Y)
++#endif
+   {
+     const auto &block = tu.blocks[COMP_Y];
+     if (block.width >= 4 && block.height >= 4 && block.width <= 32 && block.height <= 32 &&
+@@ -4099,11 +4103,20 @@
+                        , spectral10
+ #endif
+                        );
++#if TQ5_STANDALONE && TQ5_MARKS
++      // Read only the significance context before the arithmetic update.
++      const bool tq5Likely = m_tq5Pic &&
++        static_cast<const CtxStore<BinProbModel_Std>&>(m_binEncoder.getCtx())[sigCtxId].state_est() >= 128;
++#endif
+       m_binEncoder.encodeBin(sigFlag, sigCtxId);
+ #if TQ5_MARKS
+       // advance() has just stored the original pre-update CABAC row.
+       // No entropy estimate or feature lookup is repeated here.
++#if TQ5_STANDALONE
++      if (!sigFlag && tq5Likely)
++#else
+       if (!sigFlag && m_tq5Pic && m_path->memory.last >= 128)
++#endif
+       {
+         m_tq5Pic->tq5Flag(m_tq5X + cctx.posX(nextSigPos), m_tq5Y + cctx.posY(nextSigPos));
+       }
+--- a/source/Lib/EncoderLib/EncGOP.cpp
++++ b/source/Lib/EncoderLib/EncGOP.cpp
+@@ -3794,7 +3794,7 @@
+                          m_encCfg->m_internalBitDepth);
+         m_alfEcm->copyAddInputsBeforeDBF(cs, m_pcEncLib->m_cTrQuant);
+ #if TQ5_ENABLED
+-        pic->tq5Reset(cs.sps->m_e10Mode != 0 && (JVET_BJUT_TQ5 != 4 || pic->m_slices[0]->isIntra()));
++        pic->tq5Reset(cs.sps->tq5Active() && (JVET_BJUT_TQ5 != 4 || pic->m_slices[0]->isIntra()));
+ #endif
+       }
+ 
+@@ -4765,7 +4765,7 @@
+       }
+ 
+ #if TQ5_ENABLED
+-      if (pic->m_cs->sps->m_e10Mode && pic->m_cs->sps->m_alfEnabledFlag &&
++      if (pic->m_cs->sps->tq5Active() && pic->m_cs->sps->m_alfEnabledFlag &&
+           pic->m_cs->sps->m_alfImprovementsEnabledFlag && !isField &&
+           (JVET_BJUT_TQ5 != 4 || pic->m_slices[0]->isIntra()))
+       {
+--- a/source/Lib/EncoderLib/EncLib.cpp
++++ b/source/Lib/EncoderLib/EncLib.cpp
+@@ -1983,6 +1983,8 @@
+   const int pathMode = e10::encoderMode();
+   CHECK(pathMode && m_encCfg.m_RCEnableRateControl, "E10 fixed-decision profile excludes rate control");
+   sps.m_e10Mode = unsigned(pathMode);
++#elif TQ5_STANDALONE
++  sps.m_tq5Standalone = true;
+ #endif
+   sps.m_numPredSign       = m_encCfg.m_numPredSign;
+   sps.m_log2SignPredArea  = m_encCfg.m_log2SignPredArea;
+--- a/source/Lib/EncoderLib/VLCWriter.cpp
++++ b/source/Lib/EncoderLib/VLCWriter.cpp
+@@ -1679,6 +1679,8 @@
+ 
+ #if JVET_BJUT_ATG_E10
+   sps_extension_flags[7] = pcSPS->m_e10Mode != 0;
++#elif TQ5_STANDALONE
++  sps_extension_flags[7] = pcSPS->m_tq5Standalone;
+ #endif
+   // Other SPS extension flags checked here.
+ 
+@@ -1711,7 +1713,13 @@
+     {
+       if (sps_extension_flags[i])
+       {
+-#if JVET_BJUT_ATG_E10
++#if TQ5_STANDALONE
++        if (i == 7)
++        {
++          xWriteCode(TQ5_SOLO_ID, 16, "tq5_solo_identity");
++          continue;
++        }
++#elif JVET_BJUT_ATG_E10
+         if (i == 7)
+         {
+           const unsigned id = e10::code(pcSPS->m_e10Mode);

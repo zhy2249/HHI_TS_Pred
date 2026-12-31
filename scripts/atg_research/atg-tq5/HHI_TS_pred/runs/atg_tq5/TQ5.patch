@@ -1,0 +1,432 @@
+--- a/source/App/DecoderApp/DecApp.cpp
++++ b/source/App/DecoderApp/DecApp.cpp
+@@ -1194,14 +1194,14 @@
+           {
+             const SPS *sps = pic->m_cs->sps;
+             m_cVideoIOYuvReconFile[pic->m_layerId].writeUpscaledPicture(
+-              *sps, *pic->m_cs->pps, pic->getRecoBuf(), decCfg.m_outputColourSpaceConvert, decCfg.m_packedYUVMode,
++              *sps, *pic->m_cs->pps, pic->tq5Output(), decCfg.m_outputColourSpaceConvert, decCfg.m_packedYUVMode,
+               decCfg.m_upscaledOutput, ChromaFormat::UNDEFINED, decCfg.m_clipOutputVideoToRec709Range,
+               decCfg.m_upscaleFilterForDisplay);
+           }
+           else
+           {
+             m_cVideoIOYuvReconFile[pic->m_layerId].write(
+-              pic->getRecoBuf().get(COMP_Y).width, pic->getRecoBuf().get(COMP_Y).height, pic->getRecoBuf(),
++              pic->tq5Output().get(COMP_Y).width, pic->tq5Output().get(COMP_Y).height, pic->tq5Output(),
+               decCfg.m_outputColourSpaceConvert, decCfg.m_packedYUVMode,
+               conf.m_winLeftOffset * SPS::getWinUnitX(chromaFormatIdc),
+               conf.m_winRightOffset * SPS::getWinUnitX(chromaFormatIdc),
+@@ -1449,14 +1449,14 @@
+           {
+             const SPS *sps = pic->m_cs->sps;
+             m_cVideoIOYuvReconFile[pic->m_layerId].writeUpscaledPicture(
+-              *sps, *pic->m_cs->pps, pic->getRecoBuf(), decCfg.m_outputColourSpaceConvert, decCfg.m_packedYUVMode,
++              *sps, *pic->m_cs->pps, pic->tq5Output(), decCfg.m_outputColourSpaceConvert, decCfg.m_packedYUVMode,
+               decCfg.m_upscaledOutput, ChromaFormat::UNDEFINED, decCfg.m_clipOutputVideoToRec709Range,
+               decCfg.m_upscaleFilterForDisplay);
+           }
+           else
+           {
+             m_cVideoIOYuvReconFile[pic->m_layerId].write(
+-              pic->getRecoBuf().get(COMP_Y).width, pic->getRecoBuf().get(COMP_Y).height, pic->getRecoBuf(),
++              pic->tq5Output().get(COMP_Y).width, pic->tq5Output().get(COMP_Y).height, pic->tq5Output(),
+               decCfg.m_outputColourSpaceConvert, decCfg.m_packedYUVMode,
+               conf.m_winLeftOffset * SPS::getWinUnitX(chromaFormatIdc),
+               conf.m_winRightOffset * SPS::getWinUnitX(chromaFormatIdc),
+--- a/source/App/EncoderApp/encmain.cpp
++++ b/source/App/EncoderApp/encmain.cpp
+@@ -117,6 +117,10 @@
+ {
+ #if JVET_BJUT_ATG_E10
+   fprintf(stdout, "E10 Light group=%u model=%s\n", e10::profile, e10::revision);
++#if TQ5_ENABLED
++  fprintf(stdout, "TQ5 F%d identity=0x%04X reference_feedback=%d\n",
++          JVET_BJUT_TQ5, e10::code(e10::profile), int(TQ5_FEEDBACK));
++#endif
+   if (e10::tuned())
+     fprintf(stdout, "E10 tuned identity=0x%04X weights=%08X%08X\n", e10::code(e10::profile),
+             uint32_t(e10::modelFingerprint >> 32), uint32_t(e10::modelFingerprint));
+--- a/source/Lib/CommonLib/AdaptiveLoopFilterEcm.cpp
++++ b/source/Lib/CommonLib/AdaptiveLoopFilterEcm.cpp
+@@ -3291,3 +3291,28 @@
+ 
+   return areas;
+ }
++
++#if TQ5_ENABLED
++void AdaptiveLoopFilterEcm::tq5Reconstruct(CodingStructure &cs, TrQuant &trQuant)
++{
++  auto &pic = *cs.picture;
++  const auto base = pic.getRecoBuf(COMP_Y);
++  const auto before = m_tempBufBeforeDb.getBuf(COMP_Y);
++#if TQ5_FEEDBACK
++  // All inputs of a TU are read before this same TU is overwritten.
++  // The picture has finished all filtering and entropy processing.
++  PelBuf out = base;
++#else
++  pic.tq5Display.resize(size_t(base.width) * base.height);
++  PelBuf out(pic.tq5Display.data(), base.width, base.height);
++  out.copyFrom(base);
++#endif
++  for (auto *tu : cs.tus)
++  {
++    if (tu->blocks[COMP_Y].valid()) trQuant.tq5Project(*tu, before, base, out);
++  }
++#if TQ5_MARKS
++  pic.tq5Bits.clear();
++#endif
++}
++#endif
+--- a/source/Lib/CommonLib/AdaptiveLoopFilterEcm.h
++++ b/source/Lib/CommonLib/AdaptiveLoopFilterEcm.h
+@@ -181,6 +181,9 @@
+ 
+   /// Copy the additional input data before the DBF is applied.
+   void copyAddInputsBeforeDBF(const CodingStructure &cs, TrQuant &trQuant);
++#if TQ5_ENABLED
++  void tq5Reconstruct(CodingStructure &cs, TrQuant &trQuant);
++#endif
+ 
+   // CCALF data access
+ 
+--- a/source/Lib/CommonLib/CommonDef.h
++++ b/source/Lib/CommonLib/CommonDef.h
+@@ -1081,7 +1081,14 @@
+ // One normative identity per group, independent of picture order and buffering.
+ extern const uint64_t modelFingerprint;
+ inline bool tuned() { return modelFingerprint != e10weights::original(profile); }
++#if TQ5_ENABLED
++inline unsigned code(unsigned m)
++{
++  return m == profile ? (tuned() ? 0xD580u : 0xD500u) + 16 * JVET_BJUT_TQ5 + profile : 0;
++}
++#else
+ inline unsigned code(unsigned m) { return m == profile ? e10weights::headerId(profile, modelFingerprint) : 0; }
++#endif
+ inline unsigned fromCode(unsigned id) { return id == code(profile) ? profile : 0; }
+ constexpr int encoderMode() { return int(profile); }
+ enum Inputs : unsigned {P=1,H=2,S=4,F=8,A=16,K=32,V=64,R=128,M=256};
+--- a/source/Lib/CommonLib/Picture.h
++++ b/source/Lib/CommonLib/Picture.h
+@@ -89,6 +89,37 @@
+ 
+ struct Picture : public UnitArea
+ {
++#if TQ5_ENABLED
++  // F1/F2 separate display output from the DPB. F3/F5 leave tq5Display empty.
++  std::vector<Pel> tq5Display;
++#if TQ5_MARKS
++  std::vector<uint16_t> tq5Bits;
++  size_t tq5Word(unsigned x, unsigned y) const
++  {
++    return size_t(y >> 2) * ((lwidth() + 3) >> 2) + (x >> 2);
++  }
++  static uint16_t tq5Bit(unsigned x, unsigned y) { return uint16_t(1u << (4 * (y & 3) + (x & 3))); }
++  void tq5Flag(unsigned x, unsigned y) { tq5Bits[tq5Word(x,y)] |= tq5Bit(x,y); }
++  bool tq5Marked(unsigned x, unsigned y) const { return (tq5Bits[tq5Word(x,y)] & tq5Bit(x,y)) != 0; }
++#endif
++  void tq5Reset(bool enabled)
++  {
++    tq5Display.clear();
++#if TQ5_MARKS
++    tq5Bits.assign(enabled ? size_t((lwidth() + 3) >> 2) * ((lheight() + 3) >> 2) : 0, 0);
++#else
++    (void)enabled;
++#endif
++  }
++  PelUnitBuf tq5Output()
++  {
++    PelUnitBuf yuv = getRecoBuf();
++    if (!tq5Display.empty()) yuv.Y() = PelBuf(tq5Display.data(), yuv.Y().width, yuv.Y().height);
++    return yuv;
++  }
++#else
++  PelUnitBuf tq5Output() { return getRecoBuf(); }
++#endif
+   uint32_t margin;
+ #if JVET_BJUT_ATG_E10 == 1 || JVET_BJUT_ATG_E10 == 3
+   e10::Map6 e10Labels;
+--- a/source/Lib/CommonLib/TrQuant.cpp
++++ b/source/Lib/CommonLib/TrQuant.cpp
+@@ -2312,3 +2312,57 @@
+ }
+ 
+ //! \}
++
++#if TQ5_ENABLED
++// The caller owns the base picture. Only the independent output buffer is written.
++void TrQuant::tq5Project(TransformUnit &tu, const CPelBuf &before, const CPelBuf &finalY, PelBuf display)
++{
++  const auto &b = tu.blocks[COMP_Y];
++  const auto &s = *tu.cu->slice;
++  if (!b.valid() || b.width < 4 || b.height < 4 || b.width > 32 || b.height > 32 ||
++      !TU::getCbf(tu, COMP_Y) || tu.lastPos[COMP_Y] < 0 || !TU::getDelayedSignCoding(tu, COMP_Y) ||
++      s.m_depQuantEnabledIdc != 1 || s.m_explicitScalingListUsed || s.m_signDataHidingEnabledFlag ||
++      s.m_sps->m_bitDepths[ChannelType::LUMA] != 10)
++  {
++    return;
++  }
++  const int width = int(b.width), height = int(b.height);
++  Pel samples[32 * 32];
++  PelBuf diff(samples, b);
++  bool changed = false;
++  for (int y = 0; y < height; ++y)
++    for (int x = 0; x < width; ++x)
++    {
++      const int v = int(before.at(b.x+x,b.y+y)) - finalY.at(b.x+x,b.y+y);
++      diff.at(x,y) = Pel(v);
++      changed |= v != 0;
++    }
++  if (!changed) return;
++  // Same forward basis as preCalcTrans, without staging alternative transform candidates.
++  CoeffBuf spectrum(m_tempCoeff, b);
++  spectrum.fill(0);
++  xT(tu, COMP_Y, diff, spectrum, width, height);
++  const bool secondary = TU::getNstIdx(tu, COMP_Y) && !TU::isNSPTAllowed(width,height);
++  if (secondary) xFwdLfnst(tu, COMP_Y, m_tempCoeff);
++  const auto q = tu.getCoeffs(COMP_Y);
++  for (int y = 0; y < height; ++y)
++    for (int x = 0; x < width; ++x)
++    {
++      int w = q.at(x,y) != 0 ? 2 : -1;
++#if TQ5_MARKS
++      if (w < 0 && tu.cs->picture->tq5Marked(b.x+x,b.y+y)) w = 1;
++#endif
++      auto &v = spectrum.at(x,y);
++      v = TCoeff(std::clamp<int64_t>(int64_t(w) * v, -32767, 32767));
++    }
++  if (secondary) xInvLfnst(tu, COMP_Y);
++  xIT(tu, COMP_Y, spectrum, diff);
++  for (int y = 0; y < height; ++y)
++    for (int x = 0; x < width; ++x)
++    {
++      const int v = diff.at(x,y);
++      const int a = (std::abs(v) + 4) >> 3;
++      display.at(b.x+x,b.y+y) = Pel(std::clamp(int(finalY.at(b.x+x,b.y+y)) + (v < 0 ? -a : a),0,1023));
++    }
++}
++#endif
+--- a/source/Lib/CommonLib/TrQuant.h
++++ b/source/Lib/CommonLib/TrQuant.h
+@@ -99,6 +99,9 @@
+                 int lfnstIdx);
+ 
+ public:
++#if TQ5_ENABLED
++  void tq5Project(TransformUnit &tu, const CPelBuf &before, const CPelBuf &finalY, PelBuf display);
++#endif
+   void invTransformNxN(TransformUnit &tu, const CompID &compID, PelBuf &pResi, const QpParam &cQPs,
+                        bool skipDequant = false);
+   void preCalcTrans(TransformUnit &tu, const CompID &compID, const CPelBuf &res, const TransList &tl, TransBuffer &tbuf,
+--- a/source/Lib/CommonLib/TypeDef.h
++++ b/source/Lib/CommonLib/TypeDef.h
+@@ -46,6 +46,19 @@
+ // 3 J3-Add-M1 (pure additive, default). One model per group for all pictures.
+ // SPS identities are 0xA301, 0x5D01 and 0xB501 respectively.
+ #define JVET_BJUT_ATG_E10 3
++// TQ5 experimental output reconstruction. 0: unchanged, 1: F1,
++// 2: F2 support-only control, 3: F3 in-loop feedback experiment,
++// 4: F4 only apply F1 to pictures starting with an I slice.
++// 5: F5 in-loop support-only control. F3 and F5 change reference pictures.
++// Select W1 (2) or J3-Add (3) above. All TQ5 profiles use new SPS IDs.
++// Set the E10 group to 0 to restore retrained Current.
++#define JVET_BJUT_TQ5 1
++#if JVET_BJUT_TQ5 < 0 || JVET_BJUT_TQ5 > 5
++#error "Invalid TQ5 profile"
++#endif
++#define TQ5_ENABLED (JVET_BJUT_ATG_E10 >= 2 && JVET_BJUT_TQ5)
++#define TQ5_MARKS (TQ5_ENABLED && JVET_BJUT_TQ5 != 2 && JVET_BJUT_TQ5 != 5)
++#define TQ5_FEEDBACK (JVET_BJUT_TQ5 == 3 || JVET_BJUT_TQ5 == 5)
+ #if JVET_BJUT_ATG_E10 < 0 || JVET_BJUT_ATG_E10 > 3 || (JVET_BJUT_ATG_E10 && !CABAC_RETRAINED_INIT)
+ #error "Select E10 mode 0..3 with retrained CABAC enabled"
+ #endif
+--- a/source/Lib/DecoderLib/CABACReader.cpp
++++ b/source/Lib/DecoderLib/CABACReader.cpp
+@@ -4056,6 +4056,20 @@
+   TCoeff            *coeff = tu.getCoeffs(compID).buf;
+ 
+   // set last coeff position
++#if TQ5_MARKS
++  m_tq5Pic = nullptr;
++  if (m_binDecoder.path.mode && compID == COMP_Y)
++  {
++    const auto &block = tu.blocks[COMP_Y];
++    if (block.width >= 4 && block.height >= 4 && block.width <= 32 && block.height <= 32 &&
++        !tu.cs->picture->tq5Bits.empty())
++    {
++      m_tq5Pic = tu.cs->picture;
++      m_tq5X = block.x;
++      m_tq5Y = block.y;
++    }
++  }
++#endif
+   cctx.setScanPosLast(tu.lastPos[compID]);
+ #if JVET_BJUT_ATG_E10 >= 2
+   {
+@@ -4549,6 +4563,14 @@
+ #endif
+                        );
+       sigFlag                 = m_binDecoder.decodeBin(sigCtxId);
++#if TQ5_MARKS
++      // advance() has just stored the original pre-update CABAC row.
++      // No entropy estimate or feature lookup is repeated here.
++      if (!sigFlag && m_tq5Pic && m_binDecoder.path.memory.last >= 128)
++      {
++        m_tq5Pic->tq5Flag(m_tq5X + cctx.posX(nextSigPos), m_tq5Y + cctx.posY(nextSigPos));
++      }
++#endif
+       DTRACE(g_trace_ctx, D_SYNTAX_RESI, "sig_bin() bin=%d ctx=%d\n", sigFlag, sigCtxId);
+       remRegBins--;
+     }
+--- a/source/Lib/DecoderLib/CABACReader.h
++++ b/source/Lib/DecoderLib/CABACReader.h
+@@ -209,6 +209,10 @@
+ 
+ private:
+   BinDecoderBase &m_binDecoder;
++#if TQ5_MARKS
++  Picture *m_tq5Pic = nullptr;
++  unsigned m_tq5X = 0, m_tq5Y = 0;
++#endif
+   InputBitstream *m_bitstream;
+   ScanElement    *m_scanOrder;
+ };
+--- a/source/Lib/DecoderLib/DecLib.cpp
++++ b/source/Lib/DecoderLib/DecLib.cpp
+@@ -1076,6 +1076,17 @@
+ 
+   Slice *pcSlice = m_pic->m_cs->slice;
+   m_prevPicPOC   = pcSlice->m_poc;
++#if TQ5_ENABLED
++  // finishPicture follows the normative adaptive luma clip and precedes
++  // coefficient release. Only F3/F5 update the DPB and its SEI.
++  if (cs.sps->m_e10Mode && cs.sps->m_alfEnabledFlag && cs.sps->m_alfImprovementsEnabledFlag &&
++      !m_targetSubPicIdx && !m_pic->m_fieldPic && (JVET_BJUT_TQ5 != 4 || m_pic->m_slices[0]->isIntra()))
++  {
++    pcSlice->startProcessingTimer();
++    m_alfEcm->tq5Reconstruct(cs, m_cTrQuant);
++    pcSlice->stopProcessingTimer();
++  }
++#endif
+ 
+   char c = (pcSlice->isIntra() ? 'I' : pcSlice->isInterP() ? 'P' : 'B');
+   if (!m_pic->m_referenced)
+@@ -3652,6 +3663,12 @@
+   m_pic->m_numSlices                            = m_uiSliceSegmentIdx + 1;
+   pcSlice->m_pic                                = m_pic;
+   m_pic->m_poc                                  = pcSlice->m_poc;
++#if TQ5_ENABLED
++  if (m_uiSliceSegmentIdx == 0)
++    m_pic->tq5Reset((JVET_BJUT_TQ5 != 4 || pcSlice->isIntra()) &&
++                    pcSlice->m_sps->m_e10Mode != 0 && pcSlice->m_sps->m_alfEnabledFlag &&
++                    pcSlice->m_sps->m_alfImprovementsEnabledFlag);
++#endif
+   m_pic->m_referenced                           = true;
+   m_pic->m_temporalId                           = nalu.m_temporalId;
+   m_pic->m_layerId                              = nalu.m_nuhLayerId;
+--- a/source/Lib/EncoderLib/CABACWriter.cpp
++++ b/source/Lib/EncoderLib/CABACWriter.cpp
+@@ -3649,6 +3649,20 @@
+     }
+   }
+   CHECK(tu.lastPos[compID] < 0, "Coefficient coding called for empty TU");
++#if TQ5_MARKS
++  m_tq5Pic = nullptr;
++  if (m_path && compID == COMP_Y)
++  {
++    const auto &block = tu.blocks[COMP_Y];
++    if (block.width >= 4 && block.height >= 4 && block.width <= 32 && block.height <= 32 &&
++        !tu.cs->picture->tq5Bits.empty())
++    {
++      m_tq5Pic = tu.cs->picture;
++      m_tq5X = block.x;
++      m_tq5Y = block.y;
++    }
++  }
++#endif
+   cctx.setScanPosLast(tu.lastPos[compID]);
+ #if JVET_BJUT_ATG_E10 >= 2
+   {
+@@ -4086,6 +4100,14 @@
+ #endif
+                        );
+       m_binEncoder.encodeBin(sigFlag, sigCtxId);
++#if TQ5_MARKS
++      // advance() has just stored the original pre-update CABAC row.
++      // No entropy estimate or feature lookup is repeated here.
++      if (!sigFlag && m_tq5Pic && m_path->memory.last >= 128)
++      {
++        m_tq5Pic->tq5Flag(m_tq5X + cctx.posX(nextSigPos), m_tq5Y + cctx.posY(nextSigPos));
++      }
++#endif
+       DTRACE(g_trace_ctx, D_SYNTAX_RESI, "sig_bin() bin=%d ctx=%d\n", sigFlag, sigCtxId);
+       remRegBins--;
+     }
+--- a/source/Lib/EncoderLib/CABACWriter.h
++++ b/source/Lib/EncoderLib/CABACWriter.h
+@@ -274,6 +274,10 @@
+   e10::State *m_path = nullptr;   // null for all RDO estimators
+ #endif
+   BinEncIf        &m_binEncoder;
++#if TQ5_MARKS
++  Picture *m_tq5Pic = nullptr;
++  unsigned m_tq5X = 0, m_tq5Y = 0;
++#endif
+   OutputBitstream *m_bitstream;
+   Ctx              m_testCtx;
+   EncCu           *m_encCu;
+--- a/source/Lib/EncoderLib/EncGOP.cpp
++++ b/source/Lib/EncoderLib/EncGOP.cpp
+@@ -2620,6 +2620,9 @@
+     AccessUnit accessUnit;
+     accessUnit.temporalId = m_encCfg->m_GOPList[gopId].m_temporalId;
+     xGetBuffer(rcListPic, rcListPicYuvRecOut, numPicRcvd, timeOffset, pic, pocCurr, isField);
++#if TQ5_ENABLED
++    pic->tq5Reset(false);
++#endif
+     picHeader          = pic->m_cs->picHeader;
+     picHeader->m_spsId = pic->m_cs->pps->m_spsId;
+     if (getNalUnitType(pocCurr, m_iLastIDR, isField) == NAL_UNIT_CODED_SLICE_RASL && m_encCfg->m_rprRASLtoolSwitch &&
+@@ -3790,6 +3793,9 @@
+         m_alfEcm->create(m_encCfg, picWidth, picHeight, chromaFormatIdc, maxCUWidth, maxCUHeight, maxTotalCUDepth,
+                          m_encCfg->m_internalBitDepth);
+         m_alfEcm->copyAddInputsBeforeDBF(cs, m_pcEncLib->m_cTrQuant);
++#if TQ5_ENABLED
++        pic->tq5Reset(cs.sps->m_e10Mode != 0 && (JVET_BJUT_TQ5 != 4 || pic->m_slices[0]->isIntra()));
++#endif
+       }
+ 
+       // create SAO object based on the picture size
+@@ -4758,6 +4764,19 @@
+                                 profileTierLevelFeatures);
+       }
+ 
++#if TQ5_ENABLED
++      if (pic->m_cs->sps->m_e10Mode && pic->m_cs->sps->m_alfEnabledFlag &&
++          pic->m_cs->sps->m_alfImprovementsEnabledFlag && !isField &&
++          (JVET_BJUT_TQ5 != 4 || pic->m_slices[0]->isIntra()))
++      {
++        m_alfEcm->tq5Reconstruct(*pic->m_cs, m_pcEncLib->m_cTrQuant);
++#if !TQ5_FEEDBACK
++        // Retain the original reference plane for subsequent prediction and SEI checks.
++        for (PelUnitBuf *out : rcListPicYuvRecOut)
++          if (out && !out->bufs.empty() && out->Y().buf == pic->getRecoBuf(COMP_Y).buf) *out = pic->tq5Output();
++#endif
++      }
++#endif
+       //-- For time output for each slice
+       auto elapsed = std::chrono::steady_clock::now() - beforeTime;
+       auto encTime = std::chrono::duration_cast<std::chrono::seconds>(elapsed).count();
+@@ -5452,7 +5471,11 @@
+                                 const InputColourSpaceConversion snr_conversion, const bool printFrameMSE,
+                                 const bool printMSSSIM, double *PSNR_Y, bool isEncodeLtRef)
+ {
++#if TQ5_ENABLED
++  xCalculateAddPSNR(pic, pic->tq5Output(), accessUnit, (double)dEncTime, snr_conversion, printFrameMSE, printMSSSIM,
++#else
+   xCalculateAddPSNR(pic, pic->getRecoBuf(), accessUnit, (double)dEncTime, snr_conversion, printFrameMSE, printMSSSIM,
++#endif
+                     PSNR_Y, isEncodeLtRef);
+ 
+   // In case of field coding, compute the interlaced PSNR for both fields

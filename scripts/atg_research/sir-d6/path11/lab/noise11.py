@@ -1,0 +1,27 @@
+from eleven import *
+wk=work11;dist=pub11;srcdir=lab11;take=tab11;export=save11;tb=tb11
+def run():
+ a=take('times');v=[]
+ for cid,data in by(a,lambda q:q['cid']).items():
+  d={(x['label'],int(x['cycle'])):float(x['cpu'])for x in data}
+  for mode in ['Pulse4','Pulse8']:
+   ratios=[100*d[mode,n]/d['Scale8',n]for n in range(1,6)]
+   loo=[]
+   for l in range(1,6):
+    s=lambda method:median(d[method,k]for k in range(1,6)if k!=l)
+    loo.append(100*s(mode)/s('Scale8'))
+   s=lambda method:median(d[method,k]for k in range(1,6))
+   q=data[0]
+   v.append(dict(cid=cid,cfg=q['cfg'],seq=q['seq'],qp=q['qp'],label=mode,ratio=100*s(mode)/s('Scale8'),median_ratio=median(ratios),min_ratio=min(ratios),max_ratio=max(ratios),min_loo=min(loo),max_loo=max(loo),faster=sum(x<100 for x in ratios)))
+ export('sensitivity',v)
+ for label,data in by(v,lambda q:q['label']).items():
+  print(label,len(data),*[round(mean(q[k]for q in data),4)for k in ('ratio','median_ratio','min_loo','max_loo')],sum(q['faster']for q in data))
+ c=take('ctc');d0={(x['label'],x['cid']):int(x['bits'])for x in c}
+ rows=[]
+ for c1 in c:
+  if c1['label']not in ('Pulse4','Pulse8'):continue
+  for k in ['Current','567','A4','Scale4','Scale8']:
+   ref=d0[k,c1['cid']];rl=int(c1['bits'])
+   rows.append(dict(cfg=c1['cfg'],seq=c1['seq'],qp=c1['qp'],variant=c1['label'],ref=k,ref_bits=ref,new_bits=rl,saved=ref-rl,pct=100.*(rl/ref-1)))
+ export('point_differences',rows)
+if __name__=='__main__':run()

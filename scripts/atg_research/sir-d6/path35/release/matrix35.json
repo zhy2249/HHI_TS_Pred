@@ -1,0 +1,24 @@
+{
+  "plan": "1ae5beec67a2caf802ade6e804d7d04ef1d93fd1e28691a940cf31294d3df5e8",
+  "writer": "b19109851938bbc08605cb431b523fba7e1f68e85991871a171826c7d035bd0a",
+  "src": "1f8370b6fa359bcd2f6c9305ecdf98577a27b425044a9700488192d677c9993b",
+  "parent": "269adba867a2ef27a8a4ebd120db5e845916dded67a11bafb947f45706feb75d",
+  "panel": "0f8dcc1269fed010e79f1e36902b6911447b9c53036b03128a6efc92aea73d9a",
+  "apps": {
+    "Current": "181aee413cb11bca5a8d504186ae207b000bf9c129b670fb97cdd67adb109603",
+    "567": "0123a220b111a47dc6d643cb06d5d5dc3dfa2f23b4c56f30d7ce6d74cb9b4bd4",
+    "Radius34": "f5a08e0ca8453307e317c607e3c6a18f5460a090b2c76628bb8253c80bc44e2b",
+    "Pool35": "03770c7b002e81516d769dec50e88bc2b5d0f4614161a6a0945685fc283565d2",
+    "End35": "d4d7f8a1d43b0105534e93a6c85503707317562d96cae5e25a915ae7e79b59ac",
+    "Line35": "68ca439b062a9fc4be83038c3009b884c6571f15c455b47f84c801b01cc9f0e7"
+  },
+  "order": [
+    "Current",
+    "567",
+    "Radius34",
+    "Pool35",
+    "End35",
+    "Line35"
+  ],
+  "reads": "44 historical CTC points after freeze. 6 predetermined timing points, 1 warm-up and 6 cycles, paired medians, no CTC selection."
+}
