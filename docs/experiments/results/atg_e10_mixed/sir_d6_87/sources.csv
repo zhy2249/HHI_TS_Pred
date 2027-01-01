@@ -1,0 +1,4 @@
+key,url,scope
+DCT,https://arxiv.org/abs/2007.12055,DCT 连续幅值族与量化设计的区别
+Hurdle,https://github.com/wanglab-georgetown/countmodels,零与正计数部分分离的统计模型参照
+Stan,https://mc-stan.org/docs/stan-users-guide/finite-mixtures.html,混合与零门槛分解
