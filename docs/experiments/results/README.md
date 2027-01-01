@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2027-01-01 · [SIR-D6-86　直接符号与因果次序](atg_e10_mixed/sir_d6_86/README.md)
+
 - 2027-01-01 · [SIR-D6-85　校准共享与精度](atg_e10_mixed/sir_d6_85/README.md)
 
 - 2027-01-01 · [SIR-D6-84　联合校准与稳态近似](atg_e10_mixed/sir_d6_84/README.md)

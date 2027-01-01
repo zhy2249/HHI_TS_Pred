@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2027-01-01 · [SIR-D6-86　直接符号的空间合成与传输顺序](atg_e10_mixed/sir_d6_86.md) · [记录](results/atg_e10_mixed/sir_d6_86/README.md)
+
 - 2027-01-01 · [SIR-D6-85　按后续码长选择共享通道与低位宽写回](atg_e10_mixed/sir_d6_85.md) · [记录](results/atg_e10_mixed/sir_d6_85/README.md)
 
 - 2027-01-01 · [SIR-D6-84　一次联合观测与校准矩阵的稳态近似](atg_e10_mixed/sir_d6_84.md) · [记录](results/atg_e10_mixed/sir_d6_84/README.md)
