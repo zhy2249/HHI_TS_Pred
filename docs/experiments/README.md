@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2027-01-01 · [SIR-D6-70　直接求概率与独立历史的条件价值](atg_e10_mixed/sir_d6_70.md) · [记录](results/atg_e10_mixed/sir_d6_70/README.md)
+
 - 2027-01-01 · [SIR-D6-69　按未来可观测性选择历史恢复方向](atg_e10_mixed/sir_d6_69.md) · [记录](results/atg_e10_mixed/sir_d6_69/README.md)
 
 - 2027-01-01 · [SIR-D6-68　未选间隔的历史恢复及信息来源](atg_e10_mixed/sir_d6_68.md) · [记录](results/atg_e10_mixed/sir_d6_68/README.md)

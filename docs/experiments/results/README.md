@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2027-01-01 · [SIR-D6-70　轻状态条件读出](atg_e10_mixed/sir_d6_70/README.md)
+
 - 2027-01-01 · [SIR-D6-69　终点读出与低秩恢复](atg_e10_mixed/sir_d6_69/README.md)
 
 - 2027-01-01 · [SIR-D6-68　间隔端点与历史恢复](atg_e10_mixed/sir_d6_68/README.md)

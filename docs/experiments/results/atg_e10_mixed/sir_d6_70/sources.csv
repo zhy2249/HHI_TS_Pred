@@ -1,0 +1,5 @@
+item,url,version,used
+Orthogonal Moments in Likelihood Models,https://arxiv.org/abs/2609.31561,2609.31561,局部似然方向与干扰项的正交投影
+The Geometry of Multitask Learning,https://arxiv.org/abs/2610.40713,2610.40713,不同任务对共同方向的非均匀支持
+scikit-learn cross decomposition,https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/cross_decomposition/_pls.py,62a57b170e049bdc293e2f5d3bb0e588604ac70d,投影方向的奇异向量初始化及对照
+Reduced Rank Ridge Regression,https://pmc.ncbi.nlm.nih.gov/articles/PMC3444519/,PMC3444519,比较共享和异方差条件下的子空间方法
