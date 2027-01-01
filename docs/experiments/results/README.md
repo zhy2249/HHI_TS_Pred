@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2027-01-01 · [SIR-D6-60　同 TU 的跨分量可恢复信息](atg_e10_mixed/sir_d6_60/README.md)
+
 - 2027-01-01 · [SIR-D6-59　路径与历史摘要计价](atg_e10_mixed/sir_d6_59/README.md)
 
 - 2027-01-01 · [SIR-D6-58　Core57 既有表响应与叶子约束](atg_e10_mixed/sir_d6_58/README.md)
