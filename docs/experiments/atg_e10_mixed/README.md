@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2027-01-01 · [SIR-D6-84　一次联合观测与校准矩阵的稳态近似](sir_d6_84.md) · [数据](../results/atg_e10_mixed/sir_d6_84/README.md)
+
 2027-01-01 · [SIR-D6-83　将已预测的条件偏移从慢速上下文更新中扣除](sir_d6_83.md) · [数据](../results/atg_e10_mixed/sir_d6_83/README.md)
 
 2027-01-01 · [SIR-D6-82　末位置、显著性与幅值的共同误差状态](sir_d6_82.md) · [数据](../results/atg_e10_mixed/sir_d6_82/README.md)

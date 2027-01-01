@@ -1,0 +1,6 @@
+key,url,scope
+pre,https://arxiv.org/abs/2604.21100,近似预条件和线性递推的区别
+atk,https://github.com/ntumm120/preconditioned-deltanet,预条件与读写分离的公开实现入口
+ekf,https://github.com/probml/rebayes,非线性观测的在线后验更新
+dp,https://github.com/automl/DeltaProduct,小规模矩阵乘积更新参照
+lofi,https://arxiv.org/abs/2305.19535,流式学习中的低秩后验和滤波参照

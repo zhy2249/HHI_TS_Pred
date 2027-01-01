@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2027-01-01 · [SIR-D6-84　联合校准与稳态近似](atg_e10_mixed/sir_d6_84/README.md)
+
 - 2027-01-01 · [SIR-D6-83　慢速上下文写回](atg_e10_mixed/sir_d6_83/README.md)
 
 - 2027-01-01 · [SIR-D6-82　变换分量与空间摘要](atg_e10_mixed/sir_d6_82/README.md)
