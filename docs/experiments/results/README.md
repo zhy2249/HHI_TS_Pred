@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2027-01-01 · [SIR-D6-65　显式选择和后验混合](atg_e10_mixed/sir_d6_65/README.md)
+
 - 2027-01-01 · [SIR-D6-64　读出方向与误差写回](atg_e10_mixed/sir_d6_64/README.md)
 
 - 2027-01-01 · [SIR-D6-63　相邻幅值和显著性换序](atg_e10_mixed/sir_d6_63/README.md)
