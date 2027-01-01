@@ -1,0 +1,9 @@
+item,url,version,used
+pyMOR,https://github.com/pymor/pymor/blob/main/src/pymor/reductors/bt.py,e02734df12840e8f252321dab8fa27fbe2e280f2,双投影与可控和可观测 Gram 矩阵的配合
+CompreSSM,https://github.com/camail-official/compressm/blob/main/compressm/reduction/balanced_truncation.py,c257a5446ab41c1d15617a615a22d38ca5e5db3c,矩阵平方根与平衡坐标
+SLiCEs,https://github.com/datasig-ac-uk/SLiCEs/blob/main/src/slices/slices.py,6e79eb7de064c94210fc30aeeb39f3380dda0ac1,结构化仿射转移的复合与顺序
+Mamba-2 state subspaces,https://arxiv.org/abs/2610.36617,2610.36617v2,经验读写矩阵和谱分配，核对标量衰减假设
+Structured linear CDEs,https://arxiv.org/abs/2505.17761,2505.17761,结构与表达能力的区分
+Switched balanced truncation,https://arxiv.org/abs/1302.0221,1302.0221v2,切换线性系统降阶保证的适用条件
+Reduced rank ridge regression,https://pmc.ncbi.nlm.nih.gov/articles/PMC3444519/,PMC3444519,低秩解与岭回归预测的投影
+Block-diagonal LRNNs,https://arxiv.org/abs/2602.12021,2602.12021,比较块内混合、归一化和稳定性

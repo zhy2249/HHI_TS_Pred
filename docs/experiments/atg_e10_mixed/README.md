@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2027-01-01 · [SIR-D6-69　按未来可观测性选择历史恢复方向](sir_d6_69.md) · [数据](../results/atg_e10_mixed/sir_d6_69/README.md)
+
 2027-01-01 · [SIR-D6-68　未选间隔的历史恢复及信息来源](sir_d6_68.md) · [数据](../results/atg_e10_mixed/sir_d6_68/README.md)
 
 2027-01-01 · [SIR-D6-67　宽模型的调用预算和历史代价](sir_d6_67.md) · [数据](../results/atg_e10_mixed/sir_d6_67/README.md)

@@ -1,0 +1,2 @@
+groups,rank_checks,allocations,error_tolerance,base_bound,projection_bound,sum_bound
+21,252,9,1e-08,750726656,695001088,4017389240320
