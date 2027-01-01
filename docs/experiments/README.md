@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2027-01-01 · [SIR-D6-59　语法路径的条件信息和二值共享](atg_e10_mixed/sir_d6_59.md) · [记录](results/atg_e10_mixed/sir_d6_59/README.md)
+
 - 2027-01-01 · [SIR-D6-58　有限表响应的条件价值和原布局量化](atg_e10_mixed/sir_d6_58.md) · [记录](results/atg_e10_mixed/sir_d6_58/README.md)
 
 - 2027-01-01 · [SIR-D6-57　单次概率映射与误差写回](atg_e10_mixed/sir_d6_57.md) · [记录](results/atg_e10_mixed/sir_d6_57/README.md)

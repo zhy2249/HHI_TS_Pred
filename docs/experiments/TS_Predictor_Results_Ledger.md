@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2027-01-01 · SIR-D6-59　路径与历史摘要计价
+
+BVI-DVC 72 条，LB 16 帧、RA 33 帧。71,154,594 个常规判断，20 点 1,320 项开发重放。整数算术载荷，未新增主窗、原生测速或 Y/U/V 和 6∶1∶1 BD-rate。[来源](results/atg_e10_mixed/sir_d6_59/README.md)
+
 ## 2027-01-01 · SIR-D6-58　Core57 既有表响应与叶子约束
 
 BVI-DVC 72 条，71,154,594 次常规判断。20 条开发流原生比对，共 490 帧。固定语法下 1,480 个整数算术载荷对照。无新 CTC、耗时或正式全帧，Y/U/V 和 6∶1∶1 BD-rate 不适用。[来源](results/atg_e10_mixed/sir_d6_58/README.md)
