@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2027-01-01 · [SIR-D6-61　行列极性与直接符号的连通性](sir_d6_61.md) · [数据](../results/atg_e10_mixed/sir_d6_61/README.md)
+
 2027-01-01 · [SIR-D6-60　跨分量幅值和已解符号的条件价值](sir_d6_60.md) · [数据](../results/atg_e10_mixed/sir_d6_60/README.md)
 
 2027-01-01 · [SIR-D6-59　语法路径的条件信息和二值共享](sir_d6_59.md) · [数据](../results/atg_e10_mixed/sir_d6_59/README.md)
