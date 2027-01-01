@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2027-01-01 · [SIR-D6-73　互补门控与九档移位](atg_e10_mixed/sir_d6_73/README.md)
+
 - 2027-01-01 · [SIR-D6-72　有理函数基与路径终点滤波](atg_e10_mixed/sir_d6_72/README.md)
 
 - 2027-01-01 · [SIR-D6-71　受限码本与融合算术](atg_e10_mixed/sir_d6_71/README.md)

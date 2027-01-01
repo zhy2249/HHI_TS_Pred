@@ -1,0 +1,5 @@
+item,url,version,used
+Mamba,https://arxiv.org/abs/2312.00752,2312.00752,输入依赖的状态传播
+Sequential reference of selective scan,https://github.com/state-spaces/mamba/blob/main/mamba_ssm/ops/selective_scan_interface.py,271b7b15b3e0046cf2dbc93c0df28198c99bd528,分开检查保留和写入的数值实现
+Naju,https://arxiv.org/abs/2607.21000,2607.21000,独立增益与状态的有界性条件
+Where Should a Gate Look,https://arxiv.org/abs/2611.11336,2611.11336,区别依赖已知输入、当前真值与旧状态的门控

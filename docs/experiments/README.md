@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2027-01-01 · [SIR-D6-73　保留旧历史与写入新证据的独立作用](atg_e10_mixed/sir_d6_73.md) · [记录](results/atg_e10_mixed/sir_d6_73/README.md)
+
 - 2027-01-01 · [SIR-D6-72　移位递推与有理函数基的条件价值](atg_e10_mixed/sir_d6_72.md) · [记录](results/atg_e10_mixed/sir_d6_72/README.md)
 
 - 2027-01-01 · [SIR-D6-71　按概率代价共用上下文读出](atg_e10_mixed/sir_d6_71.md) · [记录](results/atg_e10_mixed/sir_d6_71/README.md)

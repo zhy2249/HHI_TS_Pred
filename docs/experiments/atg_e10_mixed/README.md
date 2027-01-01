@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2027-01-01 · [SIR-D6-73　保留旧历史与写入新证据的独立作用](sir_d6_73.md) · [数据](../results/atg_e10_mixed/sir_d6_73/README.md)
+
 2027-01-01 · [SIR-D6-72　移位递推与有理函数基的条件价值](sir_d6_72.md) · [数据](../results/atg_e10_mixed/sir_d6_72/README.md)
 
 2027-01-01 · [SIR-D6-71　按概率代价共用上下文读出](sir_d6_71.md) · [数据](../results/atg_e10_mixed/sir_d6_71/README.md)
