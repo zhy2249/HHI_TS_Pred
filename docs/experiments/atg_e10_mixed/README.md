@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2027-01-01 · [SIR-D6-57　单次概率映射与误差写回](sir_d6_57.md) · [数据](../results/atg_e10_mixed/sir_d6_57/README.md)
+
 2026-12-31 · [SIR-D6-56　分量联合概率与隐式选择上界](sir_d6_56.md) · [数据](../results/atg_e10_mixed/sir_d6_56/README.md)
 
 2026-12-31 · [SIR-D6-55　邻域等价类与共享幅值读出](sir_d6_55.md) · [数据](../results/atg_e10_mixed/sir_d6_55/README.md)

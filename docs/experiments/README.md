@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2027-01-01 · [SIR-D6-57　单次概率映射与误差写回](atg_e10_mixed/sir_d6_57.md) · [记录](results/atg_e10_mixed/sir_d6_57/README.md)
+
 - 2026-12-31 · [SIR-D6-56　分量联合概率与隐式选择上界](atg_e10_mixed/sir_d6_56.md) · [记录](results/atg_e10_mixed/sir_d6_56/README.md)
 
 - 2026-12-31 · [SIR-D6-55　邻域等价类与共享幅值读出](atg_e10_mixed/sir_d6_55.md) · [记录](results/atg_e10_mixed/sir_d6_55/README.md)
