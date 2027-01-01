@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2027-01-01 · [SIR-D6-66　跨上下文共享一次选择](atg_e10_mixed/sir_d6_66.md) · [记录](results/atg_e10_mixed/sir_d6_66/README.md)
+
 - 2027-01-01 · [SIR-D6-65　从预看选参到同步条件混合](atg_e10_mixed/sir_d6_65.md) · [记录](results/atg_e10_mixed/sir_d6_65/README.md)
 
 - 2027-01-01 · [SIR-D6-64　快历史的读出方向和预测误差写回](atg_e10_mixed/sir_d6_64.md) · [记录](results/atg_e10_mixed/sir_d6_64/README.md)

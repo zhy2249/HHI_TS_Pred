@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2027-01-01 · [SIR-D6-66　跨上下文共享一次选择](sir_d6_66.md) · [数据](../results/atg_e10_mixed/sir_d6_66/README.md)
+
 2027-01-01 · [SIR-D6-65　从预看选参到同步条件混合](sir_d6_65.md) · [数据](../results/atg_e10_mixed/sir_d6_65/README.md)
 
 2027-01-01 · [SIR-D6-64　快历史的读出方向和预测误差写回](sir_d6_64.md) · [数据](../results/atg_e10_mixed/sir_d6_64/README.md)
