@@ -1,0 +1,4 @@
+domain,roots,letters,prefix_rank,query_rank,full_rank,checked
+all,217,1024,13,13,13,222208
+bounds,217,512,13,13,13,111104
+suffix,217,256,13,12,12,55552

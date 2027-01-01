@@ -1,0 +1,6 @@
+key,url,scope
+WFA,https://arxiv.org/abs/1501.06841,加权自动机的谱表示和近似最小化
+Tensor,https://arxiv.org/abs/2010.10029,从前后缀矩阵到递推结构
+hankel,https://github.com/JoseLlarena/hankel,自动机及语言模型公开项目
+pyAutoSpec,https://github.com/lucamarx/pyAutoSpec,有限状态谱学习示例
+SMT,https://arxiv.org/abs/2605.07758,主动查询与反例区分思路

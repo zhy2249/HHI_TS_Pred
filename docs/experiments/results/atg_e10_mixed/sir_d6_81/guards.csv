@@ -1,0 +1,16 @@
+version,other,rc,frames,reason
+Core57,Current,1,0,identity
+Core57,unknown,1,0,identity
+Core57,567,1,0,identity
+Core57,Root81,1,0,identity
+Core57,Cache81,1,0,identity
+Root81,Current,1,0,identity
+Root81,unknown,1,0,identity
+Root81,567,1,0,identity
+Root81,Core57,1,0,identity
+Root81,Cache81,1,0,identity
+Cache81,Current,1,0,identity
+Cache81,unknown,1,0,identity
+Cache81,567,1,0,identity
+Cache81,Core57,1,0,identity
+Cache81,Root81,1,0,identity
