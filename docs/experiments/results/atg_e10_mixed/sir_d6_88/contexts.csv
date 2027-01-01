@@ -1,0 +1,6 @@
+context,offset,size
+LFNSTIdxIntra,1219,4
+LFNSTIdxInter,1223,3
+MTSIdx,1239,4
+SignPredFlag[0],1299,4
+SignPredFlag[1],1303,4

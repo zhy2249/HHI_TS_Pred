@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2027-01-01 · [SIR-D6-88　预测块与时序代价](atg_e10_mixed/sir_d6_88/README.md)
+
 - 2027-01-01 · [SIR-D6-87　条件继续概率与分数传递](atg_e10_mixed/sir_d6_87/README.md)
 
 - 2027-01-01 · [SIR-D6-86　直接符号与因果次序](atg_e10_mixed/sir_d6_86/README.md)

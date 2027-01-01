@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2027-01-01 · SIR-D6-88　预测块与时序代价
+
+BVI-DVC 拟合 52 条、开发 20 条，LB 16 帧、RA 33 帧。两次只读采集各 1764 帧并核对对照重建。两批 460 点次和 180 点次类别计费为整数重放，不含新候选原生验证或 BD-rate。[来源](results/atg_e10_mixed/sir_d6_88/README.md)
+
 ## 2027-01-01 · SIR-D6-87　条件继续概率与分数传递
 
 BVI-DVC 拟合 52 条、开发 20 条，LB 16 帧、RA 33 帧。共核对 19,404,201 条系数路径。两批各 660 点次含控制，整数重放，未新增 Y、U、V 或 6∶1∶1 BD-rate。[来源](results/atg_e10_mixed/sir_d6_87/README.md)

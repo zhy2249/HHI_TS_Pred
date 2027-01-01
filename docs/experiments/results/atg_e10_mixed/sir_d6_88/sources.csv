@@ -1,0 +1,5 @@
+key,url,scope
+conditional,https://arxiv.org/abs/2510.12479,条件残差视频编码的研究动机
+code,https://github.com/NYCU-MAPL/MHLVC,相关可复现工程入口
+gsm,https://www.cns.nyu.edu/pub/lcv/portilla03-preprint.pdf,高斯尺度混合和邻域变量
+av2,https://arxiv.org/abs/2601.02712,变换与熵编码联合设计的技术参照
