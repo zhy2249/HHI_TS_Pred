@@ -1,0 +1,4 @@
+key,url,scope
+Score,https://arxiv.org/abs/2408.02391,基于得分的更新和期望散度适用边界
+Filter,https://arxiv.org/abs/2609.24571,因果过滤与后验平滑的区别
+gasmodel,https://github.com/vladimirholy/gasmodel/blob/main/README.md,按分布及得分组织更新的公开项目

@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2027-01-01 · [SIR-D6-82　变换分量与空间摘要](atg_e10_mixed/sir_d6_82/README.md)
+
 - 2027-01-01 · [SIR-D6-81　幅值入口与后续判断](atg_e10_mixed/sir_d6_81/README.md)
 
 - 2027-01-01 · [SIR-D6-80　单快历史原生重建与解码时间](atg_e10_mixed/sir_d6_80/README.md)
