@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2027-01-01 · [SIR-D6-68　未选间隔的历史恢复及信息来源](atg_e10_mixed/sir_d6_68.md) · [记录](results/atg_e10_mixed/sir_d6_68/README.md)
+
 - 2027-01-01 · [SIR-D6-67　宽模型的调用预算和历史代价](atg_e10_mixed/sir_d6_67.md) · [记录](results/atg_e10_mixed/sir_d6_67/README.md)
 
 - 2027-01-01 · [SIR-D6-66　跨上下文共享一次选择](atg_e10_mixed/sir_d6_66.md) · [记录](results/atg_e10_mixed/sir_d6_66/README.md)
