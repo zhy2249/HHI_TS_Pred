@@ -1,0 +1,6 @@
+item,url,scope
+HSIC-Lasso,https://arxiv.org/abs/1202.0515,用核矩阵选择少量特征的相关研究
+pyHSICLasso,https://github.com/riken-aip/pyHSICLasso,非线性特征选择开源项目
+GatedDelta,https://arxiv.org/abs/2412.06464,遗忘与误差反馈
+GatedDelta2,https://github.com/NVlabs/GatedDeltaNet-2/blob/main/README.md,分开定义通道衰减和写回
+FastWeight,https://arxiv.org/abs/2608.27763,自回归学习的前缀对齐与反馈顺序

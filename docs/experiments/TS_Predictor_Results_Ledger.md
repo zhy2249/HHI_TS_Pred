@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2027-01-01 · SIR-D6-77　共同校准状态
+
+BVI-DVC 52 条拟合，20 条开发。600 条独立反馈整数载荷和 520 项直接比较。没有新增原生解码时间及分量 BD-rate。[来源](results/atg_e10_mixed/sir_d6_77/README.md)
+
 ## 2027-01-01 · SIR-D6-76　分歧与共同误差写回
 
 BVI-DVC 旧流 20 条、490 帧。固定前缀 1,400 项，独立更新 640 项。只读原参考码流重建核验。无新候选计时及分量 BD-rate。[来源](results/atg_e10_mixed/sir_d6_76/README.md)

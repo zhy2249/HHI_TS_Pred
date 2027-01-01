@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2027-01-01 · [SIR-D6-77　校准历史的共同更新和通道选择](sir_d6_77.md) · [数据](../results/atg_e10_mixed/sir_d6_77/README.md)
+
 2027-01-01 · [SIR-D6-76　分歧分解及单次映射的独立状态反馈](sir_d6_76.md) · [数据](../results/atg_e10_mixed/sir_d6_76/README.md)
 
 2027-01-01 · [SIR-D6-75　配对配置差异与条件评分的实际价值](sir_d6_75.md) · [数据](../results/atg_e10_mixed/sir_d6_75/README.md)
