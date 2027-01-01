@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2027-01-01 · SIR-D6-62　历史交叉更新
+
+历史 BVI-DVC 72 条，LB 16 帧、RA 33 帧，1,764 帧及 71,154,594 个常规判断。开发区基准和 13 个矩阵共 280 项整数载荷。无新增候选原生或 Y/U/V、6∶1∶1 BD-rate。[来源](results/atg_e10_mixed/sir_d6_62/README.md)
+
 ## 2027-01-01 · SIR-D6-61　直接符号的行列证据
 
 历史 BVI-DVC 72 条，LB 16 帧、RA 33 帧。4,229,768 个直接符号。25 组候选各 20 个开发点，共 500 项载荷对照。无新增原生候选或 Y/U/V 与 6∶1∶1 BD-rate。[来源](results/atg_e10_mixed/sir_d6_61/README.md)

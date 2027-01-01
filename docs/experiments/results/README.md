@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2027-01-01 · [SIR-D6-62　历史交叉更新](atg_e10_mixed/sir_d6_62/README.md)
+
 - 2027-01-01 · [SIR-D6-61　直接符号的行列证据](atg_e10_mixed/sir_d6_61/README.md)
 
 - 2027-01-01 · [SIR-D6-60　同 TU 的跨分量可恢复信息](atg_e10_mixed/sir_d6_60/README.md)

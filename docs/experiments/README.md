@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2027-01-01 · [SIR-D6-62　历史通道之间的信息传递与条件顺序](atg_e10_mixed/sir_d6_62.md) · [记录](results/atg_e10_mixed/sir_d6_62/README.md)
+
 - 2027-01-01 · [SIR-D6-61　行列极性与直接符号的连通性](atg_e10_mixed/sir_d6_61.md) · [记录](results/atg_e10_mixed/sir_d6_61/README.md)
 
 - 2027-01-01 · [SIR-D6-60　跨分量幅值和已解符号的条件价值](atg_e10_mixed/sir_d6_60.md) · [记录](results/atg_e10_mixed/sir_d6_60/README.md)
