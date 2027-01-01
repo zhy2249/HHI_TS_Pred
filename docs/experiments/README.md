@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2027-01-01 · [SIR-D6-83　将已预测的条件偏移从慢速上下文更新中扣除](atg_e10_mixed/sir_d6_83.md) · [记录](results/atg_e10_mixed/sir_d6_83/README.md)
+
 - 2027-01-01 · [SIR-D6-82　末位置、显著性与幅值的共同误差状态](atg_e10_mixed/sir_d6_82.md) · [记录](results/atg_e10_mixed/sir_d6_82/README.md)
 
 - 2027-01-01 · [SIR-D6-81　幅值路径的有限响应与入口计算共享](atg_e10_mixed/sir_d6_81.md) · [记录](results/atg_e10_mixed/sir_d6_81/README.md)

@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2027-01-01 · SIR-D6-83　慢速上下文写回
+
+BVI-DVC 开发区各 10 条旧短流，LB 16 帧、RA 33 帧。两版各 490 帧原生重建，四个 QP22 点六版 312 次含预热。实际码量，未新增 Y、U、V 或 6∶1∶1 BD-rate。[来源](results/atg_e10_mixed/sir_d6_83/README.md)
+
 ## 2027-01-01 · SIR-D6-82　变换分量与空间摘要
 
 72 条 BVI-DVC 旧流，1,764 帧。匹配 1,073,010 个变换分量。原 Core57 重建与输出核验，开发三批 560、460、240 项整数价格。未测新增算法视频重建、分量 BD-rate 和 CPU。[来源](results/atg_e10_mixed/sir_d6_82/README.md)
