@@ -2,6 +2,8 @@
 
 更新时间：2026-12-01。仅数据登记，不含实验分析。
 
+- 2027-01-01 · [SIR-D6-79　读写共享及条件转移](atg_e10_mixed/sir_d6_79/README.md)
+
 - 2027-01-01 · [SIR-D6-78　单快历史与方向表](atg_e10_mixed/sir_d6_78/README.md)
 
 - 2027-01-01 · [SIR-D6-77　共同校准状态](atg_e10_mixed/sir_d6_77/README.md)
