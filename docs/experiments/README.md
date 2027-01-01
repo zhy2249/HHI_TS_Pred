@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2027-01-01 · [SIR-D6-78　单快历史与四位方向表原位替换](atg_e10_mixed/sir_d6_78.md) · [记录](results/atg_e10_mixed/sir_d6_78/README.md)
+
 - 2027-01-01 · [SIR-D6-77　校准历史的共同更新和通道选择](atg_e10_mixed/sir_d6_77.md) · [记录](results/atg_e10_mixed/sir_d6_77/README.md)
 
 - 2027-01-01 · [SIR-D6-76　分歧分解及单次映射的独立状态反馈](atg_e10_mixed/sir_d6_76.md) · [记录](results/atg_e10_mixed/sir_d6_76/README.md)
