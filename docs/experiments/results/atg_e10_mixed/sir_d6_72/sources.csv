@@ -1,0 +1,4 @@
+item,url,version,used
+TM-SSM,https://arxiv.org/abs/2612.21828,2612.21828,重复极点与独立方向及不同极点的子空间等价
+Szegő implementation,https://github.com/xiaoyaoyou9/TM-SSM/blob/main/tmssm/szego.py,d7e570f4e3dd4bc72cea8cec7adfaabaa9052790,核构造与 Gram 度量
+Balanced State Subspaces,https://arxiv.org/abs/2610.36617,2610.36617v2,标量衰减与跨通道投影的交换关系
