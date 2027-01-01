@@ -1,0 +1,4 @@
+key,url,application
+HHI,https://www.hhi.fraunhofer.de/fileadmin/PDF/VCA/IVG/main.pdf,固定决策重放与重新搜索的边界
+Scan,https://arxiv.org/abs/2506.10918,检查状态转移可结合性
+Hankel,https://github.com/JoseLlarena/hankel,前缀后缀与可执行状态的候选表示
