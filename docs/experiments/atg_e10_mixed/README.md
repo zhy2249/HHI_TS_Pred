@@ -1,5 +1,7 @@
 # E10-M1　组 1 和组 3 的混合训练
 
+2027-01-01 · [SIR-D6-89　Line89 提前生成亮度预测与原生复核](sir_d6_89.md) · [数据](../results/atg_e10_mixed/sir_d6_89/README.md)
+
 2027-01-01 · [SIR-D6-88　预测信号的条件价值与提前发送变换类别的价格](sir_d6_88.md) · [数据](../results/atg_e10_mixed/sir_d6_88/README.md)
 
 2027-01-01 · [SIR-D6-87　显著性与幅值的联合路径约束和条件赔率复用](sir_d6_87.md) · [数据](../results/atg_e10_mixed/sir_d6_87/README.md)

@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2027-01-01 · [SIR-D6-89　Line89 提前生成亮度预测与原生复核](atg_e10_mixed/sir_d6_89.md) · [记录](results/atg_e10_mixed/sir_d6_89/README.md)
+
 - 2027-01-01 · [SIR-D6-88　预测信号的条件价值与提前发送变换类别的价格](atg_e10_mixed/sir_d6_88.md) · [记录](results/atg_e10_mixed/sir_d6_88/README.md)
 
 - 2027-01-01 · [SIR-D6-87　显著性与幅值的联合路径约束和条件赔率复用](atg_e10_mixed/sir_d6_87.md) · [记录](results/atg_e10_mixed/sir_d6_87/README.md)
