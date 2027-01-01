@@ -1,0 +1,5 @@
+item,url,version,used
+Towards the Limit of Network Quantization,https://arxiv.org/abs/1612.01543,1612.01543,按局部损失曲率评价量化误差
+Extreme Compression via Additive Quantization,https://arxiv.org/abs/2401.06118,2401.06118,依据实际激活的权值与索引选择
+AQLM beam search,https://github.com/Vahe1994/AQLM/blob/main/src/beam_search_xtx.py,90c480102c62866ba6f9428bbddb067526717875,从输入二阶矩计算候选费用
+DuetQ,https://arxiv.org/abs/2612.41241,2612.41241,比较联合确定码本与指派的可行性
