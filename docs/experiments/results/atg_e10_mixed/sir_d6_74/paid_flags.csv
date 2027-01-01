@@ -1,0 +1,7 @@
+cfg,option,total,extra,off,fast4,fast2,fast3,fast1
+LB,paid2,160,144,41,0,119,0,0
+LB,paid5,160,152,36,8,83,30,3
+LB,oracle,160,0,42,10,53,52,3
+RA,paid2,330,208,152,0,178,0,0
+RA,paid5,330,232,137,34,136,21,2
+RA,oracle,330,0,143,52,85,46,4

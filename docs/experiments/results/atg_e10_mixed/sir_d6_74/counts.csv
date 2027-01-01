@@ -1,0 +1,7 @@
+cfg,policy,frames,surcharge,off,fourth,half,three,full
+LB,binary,160,208,49,0,111,0,0
+LB,five,160,184,42,23,91,3,1
+LB,free,160,0,51,20,73,15,1
+RA,binary,330,272,175,0,155,0,0
+RA,five,330,328,154,40,136,0,0
+RA,free,330,0,157,68,93,11,1

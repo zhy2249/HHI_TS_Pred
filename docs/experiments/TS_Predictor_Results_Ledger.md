@@ -22,6 +22,10 @@ R15 的本次范围和分量数值见[历史 LB CE](#r15-lb-ce)与[逐点明细]
 38个采样TU的native回放通过。来源未知字段和CE01缺完整fixture状态见[核验明细](results/r13_dual_decoder_audit_20261025/README.md)。
 本次没有新增编码RD/BD数据，不改正式整体及逐QP查询表，也不将固定q估计码率作为BD-rate。
 
+## 2027-01-01 · SIR-D6-74　分开融合即时项与慢校准
+
+BVI-DVC 固定路径开发 20 条，490 帧，420 项价格与两轮 9,310 及 8,330 条逐帧记录。未测新候选原生计时及分量 BD-rate。[来源](results/atg_e10_mixed/sir_d6_74/README.md)
+
 ## 2027-01-01 · SIR-D6-73　互补门控与九档移位
 
 BVI-DVC 旧流 1,764 帧、77,817,883 个事件。LB 16 帧、RA 33 帧。1,000 项整数载荷，1,600 项直接比较。未测新候选原生 CPU 时间和 BD-rate。[来源](results/atg_e10_mixed/sir_d6_73/README.md)
