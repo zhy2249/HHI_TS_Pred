@@ -1,0 +1,5 @@
+item,url,role
+epistat,https://docs.rs/epistat-epi/latest/epistat_epi/decomposition/index.html,对称分解与无共同支持的边界
+proper,https://arxiv.org/html/2603.15232v1,条件信息与预测评分
+glest,https://github.com/aperezlebel/glest,分组损失估计的开放项目
+beyond,https://arxiv.org/abs/2210.16315,分组损失的样本偏差

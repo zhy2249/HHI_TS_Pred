@@ -7,6 +7,8 @@
 
 - 2026-12-28 · [NJ3 宏 386 组合的四点复算和主窗计时](results/atg_e10_mixed/nj3/s386/README.md)
 
+- 2027-01-01 · [SIR-D6-75　配对配置差异与条件评分的实际价值](atg_e10_mixed/sir_d6_75.md) · [记录](results/atg_e10_mixed/sir_d6_75/README.md)
+
 - 2027-01-01 · [SIR-D6-74　一次映射与共享慢校准的直接检验](atg_e10_mixed/sir_d6_74.md) · [记录](results/atg_e10_mixed/sir_d6_74/README.md)
 
 - 2027-01-01 · [SIR-D6-73　保留旧历史与写入新证据的独立作用](atg_e10_mixed/sir_d6_73.md) · [记录](results/atg_e10_mixed/sir_d6_73/README.md)
